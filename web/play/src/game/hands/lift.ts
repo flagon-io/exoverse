@@ -12,8 +12,11 @@ export type Lifting = { person: Person; /** Whether it is on their back at all, 
 export function startLift(hills: boolean) {
   let worn: { of: string; by: Person; is: Worn } | null = null
   let [time, stuck, told] = [0, 0, -1]
+  let [held, down, flew] = [false, false, false]
   return {
     get pack() { return packOf(story()) },
+    /** Whether it goes down, by whether that key is held. It is the one for running as well, so whoever takes off at a run has to press it anew. */
+    down(key: boolean, aloft: boolean) { down = key && aloft && (down || !held); held = key; return down },
     tick({ person, here, on, push, grounded, over }: Lifting, seconds: number) {
       const pack = packOf(story())
       const of = `${pack.flames} ${pack.fins}`
@@ -23,6 +26,7 @@ export function startLift(hills: boolean) {
       const up = here && on && !grounded && over > 6
       const lift = up ? { over: Math.round(Math.min(over, 9999)), high: pack.high } : null
       if (lift?.over !== hud().lift?.over || lift?.high !== hud().lift?.high) setHud({ lift })
+      if (up && !flew) { flew = true; note('Space goes up, Shift goes down. With both of them you stay where you are', 'jetpack') }
       // said once for each flame, by whoever has pushed against it for a moment
       stuck = up && push && spent(over, pack.high) ? stuck + seconds : 0
       if (stuck > 0.7 && told !== pack.flames) {

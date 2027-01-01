@@ -1,4 +1,5 @@
 /** The map of what is loaded around the player, drawn with the same few pens as everything else. */
+import { WAY } from '../things/trail'
 import { HOME, turned } from '@/rules/home/house'
 import type { Point } from '@/rules/home/plan'
 import { PARTY } from '@/rules/play/party'
@@ -133,7 +134,7 @@ export function drawMap(ctx: CanvasRenderingContext2D, game: Game, frame: Frame,
   if (way.length > 1) {
     ctx.beginPath()
     way.forEach((p, i) => (i ? ctx.lineTo(...p) : ctx.moveTo(...p)))
-    ctx.strokeStyle = main
+    ctx.strokeStyle = WAY
     ctx.lineWidth = 4 * px
     ctx.stroke()
   }

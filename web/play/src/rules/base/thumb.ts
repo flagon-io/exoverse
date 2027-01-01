@@ -29,12 +29,13 @@ export function pushed(t: Thumb, x: number, y: number) {
   t.forward = Math.cos(a) * fast
 }
 
-export type Way = 'foot' | 'car' | 'space'
+export type Way = 'foot' | 'air' | 'car' | 'space'
 export type Knob = { code: string; name: string }
 const k = (code: string, name: string): Knob => ({ code, name })
 /** Those that are always there. */
 export const STANDING: Record<Way, Knob[]> = {
   foot: [k('KeyV', 'View'), k('Ride', 'Drive'), k('KeyE', 'Use'), k('KeyT', 'Throw'), k('Space', 'Jump')],
+  air: [k('KeyV', 'View'), k('KeyE', 'Use'), k('Space', 'Up'), k('ShiftLeft', 'Down')],
   car: [k('KeyV', 'View'), k('KeyH', 'Horn'), k('Ride', 'Get out'), k('KeyE', 'Garage'), k('Space', 'Brake')],
   space: [k('KeyV', 'View'), k('Ride', 'In, out'), k('KeyE', 'Use'), k('Space', 'Up'), k('ShiftLeft', 'Down')],
 }
@@ -49,7 +50,7 @@ const PAGES = ['Escape', 'KeyM', 'KeyL', 'KeyB', 'KeyN', 'KeyY']
 /** What to press for a key; null where a thumb has nothing for it. */
 export function knobFor(code: string, way: Way): Knob | null {
   if (PAGES.includes(code)) return k('Menu', 'Menu')
-  if (code === 'KeyX' && way !== 'foot') code = 'Ride'
+  if (code === 'KeyX' && way !== 'foot' && way !== 'air') code = 'Ride'
   const standing = STANDING[way].find((b) => b.code === code)
   if (standing) return standing
   const name = (way === 'space' && SPACE[code]) || COMING[code]

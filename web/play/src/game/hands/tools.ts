@@ -30,7 +30,7 @@ export const TOOLS: Record<Tool, { name: string; how: 'hold' | 'flip' | 'use'; s
   rake: { name: 'Rake', how: 'hold', say: 'Click at a heap of leaves, or hold the button and keep going. It goes back to the other tools when you are done' },
   ball: { name: 'Ball', how: 'hold', say: 'Click to throw it' },
   light: { name: 'Flashlight', how: 'flip', say: 'On and off' },
-  jet: { name: 'Jetpack', how: 'flip', say: 'On and off, also with J. Hold the space bar to fly' },
+  jet: { name: 'Jetpack', how: 'flip', say: 'On and off, also with J. Space goes up, Shift goes down' },
   fob: { name: 'Ship key', how: 'use', say: 'Calls your ship to where you are, also with U. It flies here from wherever it stands, and that takes a while. Twice sends it back' },
   moonjar: { name: PARTS.moonjar.name, how: 'use', say: PARTS.moonjar.say },
   tuesday: { name: PARTS.tuesday.name, how: 'use', say: PARTS.tuesday.say },

@@ -269,7 +269,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const toys = startToys(v.scene, hood, () => wishes().metric, () => mail.box())
   const walks = startWalks(v.scene, hood)
   const pets = startPets(v.scene, hood, toys, items)
-  const trail = startTrail(v.scene, marks.main)
+  const trail = startTrail(v.scene, () => calm.matches)
   const effects = startEffects(v.scene, theme)
   /** Under a roof, be it one's own, somebody else's or that of a store. A drop asks for a whole square of two feet, once every few seconds. */
   const roofs = new Map<number, boolean>()
@@ -883,7 +883,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     if (code === 'KeyJ') {
       if (!purse().jetpack) return
       jetpack = !jetpack
-      return note(jetpack ? 'Jetpack on: hold the space bar' : 'Jetpack off', 'jetpack')
+      return note(jetpack ? 'Jetpack on: Space goes up, Shift goes down' : 'Jetpack off', 'jetpack')
     }
     if (code === 'Ride') {
       if (!driving && !nearest() && !sail.aboard() && !sail.near(w.x, w.y, w.z) && !company.nearShip(w.x, w.y, w.z) && !traffic.within(w.x, w.z, 11)) return note('No car close enough to get in', 'drive')
@@ -1128,7 +1128,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       parkedCars = hood.cars.size + 100 * (shipThere() ?? -1)
       others()
     }
-    const g = stick(driving ? 'car' : sail.aboard() ? 'ship' : 'foot', canvas, seconds, driving || ghost ? null : stops.takes())
+    const g = stick(driving ? 'car' : sail.aboard() ? 'ship' : hud().lift ? 'air' : 'foot', canvas, seconds, driving || ghost ? null : stops.takes())
     if (g.look[0] || g.look[1]) look(...g.look, 1)
     const stopped = hud().over !== null || travelling()
     const played = !!film
@@ -1303,7 +1303,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
           const sea = flying ? null : stops.wet(w.x, w.z, w.y)
           // out of breath one is taken to the air, whatever one had in mind
           const up = sea?.out ? { forward: +!!sea.air, right: 0, yaw: sea.air ? Math.atan2(w.x - sea.air[0], w.z - sea.air[1]) : yaw, run: true, jump: !sea.air } : null
-          walk(w, { forward, right, yaw, run, jump, fly: flying ? jetted.pack : null, light: working('moonjar'), sees: true, swim: sea && { top: sea.top, pitch: up ? 0 : pitch }, ...up }, seconds, isOpen)
+          walk(w, { forward, right, yaw, run, jump, fly: flying ? jetted.pack : null, down: jetted.down(!halt && !!has('ShiftLeft', 'ShiftRight'), flying && !w.grounded), light: working('moonjar'), sees: true, swim: sea && { top: sea.top, pitch: up ? 0 : pitch }, ...up }, seconds, isOpen)
           swimming = !!sea && swims(w, sea.top)
           const below = swimming && w.y + eyes() < sea!.top
           if (below !== sunk) sunk = below, sound.splash(), splash(w.x, w.z, 2)
@@ -1556,6 +1556,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       way = !to && p ? toPin([x, z], p) : end ? route(hood.charts().map((c) => c.roads), [x, z], end) : []
       trail.show(way)
     }
+    trail.tick(seconds, { x, z, over: driving ? 4 : height + eyes() })
 
     // whoever goes through water leaves rings in it
     tickWater(halt ? 0 : seconds, raining ? 1 : 0)

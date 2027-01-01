@@ -5,7 +5,7 @@ import { useHud } from '@/state/game'
 
 const only = typeof window === 'undefined' ? null : matchMedia('(hover: none)')
 export const useThumbs = () => useSyncExternalStore((l) => (only?.addEventListener('change', l), () => only?.removeEventListener('change', l)), () => !!only?.matches, () => false)
-export const useWay = (): Way => { const { driving, space } = useHud(); return space ? 'space' : driving !== null ? 'car' : 'foot' }
+export const useWay = (): Way => { const { driving, space, lift } = useHud(); return lift ? 'air' : space ? 'space' : driving !== null ? 'car' : 'foot' }
 
 const asked = new Set<Knob[]>()
 const none: Knob[] = []

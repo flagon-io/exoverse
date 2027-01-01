@@ -8,7 +8,7 @@ export type Act = { key: string; does: string }
 export const ACTS: { name: string; acts: Act[] }[] = [
   { name: 'Getting around', acts: [
     { key: 'KeyW', does: 'Forward' }, { key: 'KeyS', does: 'Back, or brake' }, { key: 'KeyA', does: 'Left' }, { key: 'KeyD', does: 'Right' },
-    { key: 'Space', does: 'Jump, or handbrake. In the air, up' }, { key: 'ShiftLeft', does: 'Run. In the air, down' }, { key: 'KeyV', does: 'From outside, or through your own eyes' },
+    { key: 'Space', does: 'Jump, or handbrake. In the air, up' }, { key: 'ShiftLeft', does: 'Run. In the air, with the jetpack as well, down' }, { key: 'KeyV', does: 'From outside, or through your own eyes' },
   ] },
   { name: 'Hands', acts: [
     { key: 'KeyE', does: 'Use, pick up, pet, talk, get into a car' }, { key: 'KeyQ', does: 'The other thing one can do with it' }, { key: 'KeyX', does: 'Get up, get out, put away' }, { key: 'KeyR', does: 'Turn what you place. In a car, the radio' }, { key: 'KeyZ', does: 'Something else to place. In the ship, another eye' },

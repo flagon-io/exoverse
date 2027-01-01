@@ -86,7 +86,7 @@ import { inside as within } from '@/rules/home/house'
 import { berth as spotFor, LOW, PADS, sink } from '@/rules/space/landing'
 import type { Point } from '@/rules/home/plan'
 import { keepOut } from '@/rules/play/walk'
-import { EASY, lifted } from '@/rules/things/pack'
+import { flown } from '@/rules/things/pack'
 import { thinShadow } from '@/engine/render/shade'
 import { placed } from '@/scene/homes/shell'
 import { startSound } from '@/engine/sound/sound'
@@ -1575,7 +1575,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     if (code === 'KeyJ' && on && !aboard && !ride) {
       if (!purse().jetpack) return
       packed = !packed
-      return note(packed ? 'Jetpack on: hold the space bar' : 'Jetpack off', 'jetpack')
+      return note(packed ? 'Jetpack on: Space goes up, Shift goes down' : 'Jetpack off', 'jetpack')
     }
     if (code === 'KeyF') return note('There is light enough here', 'space')
     if (code === 'KeyU') return on?.base?.call(yaw) ? undefined : callShip()
@@ -2792,7 +2792,8 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
       const worn = packed && purse().jetpack
       jet = worn && !flying && !halt && !!has('Space')
       const drift = worn && !flying && !me.grounded
-      const pace = flying ? (run ? 40 : 160) * (dash ? 5 : 1) : drift ? lift.pack.fast * (run ? 1 : EASY) : (run ? 15 : 7) * (g.town?.pace() ?? 1)
+      const down = lift.down(!halt && !!has('ShiftLeft', 'ShiftRight'), !!drift)
+      const pace = flying ? (run ? 40 : 160) * (dash ? 5 : 1) : drift ? lift.pack.fast : (run ? 15 : 7) * (g.town?.pace() ?? 1)
       dash = (dash && !!has('KeyW')) || rushes(thumb)
       const l = Math.max(1, Math.hypot(forward, right))
       const flat = flying ? Math.cos(pitch) : 1
@@ -2816,8 +2817,9 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
         if (me.y > 3000) return leave()
       } else {
         const was = { vy: me.vy, grounded: me.grounded }
-        if (jet) { me.vy = lifted(me.vy, me.y - floor, seconds, lift.pack.high); me.grounded = false } else if (me.grounded && has('Space') && !halt) { me.vy = 13; me.grounded = false; sound.step(false, true) }
-        if (!jet) me.vy -= g.pull * (working('moonjar') ? 1 / 6 : 1) * seconds
+        const pushed = jet || down ? flown(me.vy, me.y - floor, seconds, lift.pack.high, !!jet, down) : null
+        if (pushed !== null) { me.vy = pushed; me.grounded = false } else if (me.grounded && has('Space') && !halt) { me.vy = 13; me.grounded = false; sound.step(false, true) }
+        if (pushed === null) me.vy -= g.pull * (working('moonjar') ? 1 / 6 : 1) * seconds
         me.y += me.vy * seconds
         if (me.y <= floor || (me.grounded && me.y - floor < 0.9 && me.vy <= 0)) {
           if (!me.grounded && me.vy < -7) for (const s of [-0.4, 0.4]) g.prints.one(me.x + Math.cos(yaw) * s, me.z - Math.sin(yaw) * s, yaw, 1.15)
@@ -3073,7 +3075,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     if (played && !film && held.has('Space')) spent = true
     // whoever watches something stands still
     const halt = waits || !!film
-    const g_ = (lean_ = stick(ride ? 'car' : aboard || helm ? 'ship' : 'foot', canvas, seconds, on && !aboard && !ride ? on.stop?.takes() : null))
+    const g_ = (lean_ = stick(ride ? 'car' : aboard || helm ? 'ship' : hud().lift ? 'air' : 'foot', canvas, seconds, on && !aboard && !ride ? on.stop?.takes() : null))
     if (g_.look[0] || g_.look[1]) look(...g_.look, 1 - 0.45 * blaster.aimed())
     const { sound: loud, volume, music, station } = wishes()
     sound.set(station, loud ? volume : 0, music)

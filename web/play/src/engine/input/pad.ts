@@ -4,7 +4,7 @@
  * Only what goes by degrees is asked for: walking, gas, looking around.
  */
 import { useSyncExternalStore } from 'react'
-import { again, BACK, type Box, does, DOWN, EAST, type Hold, type Kind, kindOf, LB, LEFT, LT, type Mode, moved, NOTES, type Raw, RB, type Read, readPad, RIGHT, RT, SOUTH, START, towards, UP, type Way, WEST, wired, type Wires } from '@/rules/base/pad'
+import { afoot, again, BACK, type Box, does, DOWN, EAST, type Hold, type Kind, kindOf, LB, LEFT, LS, LT, type Mode, moved, NOTES, type Raw, RB, type Read, readPad, RIGHT, RT, SOUTH, START, towards, UP, type Way, WEST, wired, type Wires } from '@/rules/base/pad'
 import { hud, note, playing, setHud, voyaging } from '@/state/game'
 import { load, save } from '@/engine/base/storage'
 import { wishes } from '@/engine/base/wishes'
@@ -52,7 +52,7 @@ export function stick(mode: Mode, canvas: HTMLElement, seconds: number, takes: T
   const { look, upside } = state.wishes
   const { mouse, upside: other } = wishes()
   const rate = (2.6 * seconds * look) / Math.max(0.1, mouse)
-  const pedal = mode === 'foot' ? 0 : now.buttons[RT] - now.buttons[LT]
+  const pedal = afoot(mode) ? 0 : now.buttons[RT] - now.buttons[LT]
   return { right: now.left[0], forward: Math.max(-1, Math.min(1, mode === 'car' ? pedal : pedal - now.left[1])), look: [now.right[0] * rate, now.right[1] * rate * (upside === other ? 1 : -1)] }
 }
 
@@ -143,7 +143,7 @@ function play(r: Read, down: boolean[], { mode, canvas, takes }: NonNullable<typ
     const was = doing.get(b)
     if (!down[b]) {
       // whoever starts to run goes on until the stick is let go, or it would take three hands
-      if (was === 'ShiftLeft' && mode === 'foot') runs = true
+      if (was === 'ShiftLeft' && b === LS && mode === 'foot') runs = true
       else if (was) end(was, canvas)
       doing.delete(b)
       continue
@@ -151,7 +151,7 @@ function play(r: Read, down: boolean[], { mode, canvas, takes }: NonNullable<typ
     if (takes === 'code' && NOTES.includes(b)) { if (!down[LB]) { if (b === RIGHT) { strike('keydown', `Digit${digit}`); strike('keyup', `Digit${digit}`) } else { digit = b === LEFT ? 0 : (digit + (b === UP ? 1 : 9)) % 10; note(`${digit}. To the right on the cross puts it in`, 'pad') } } continue }
     const note_ = takes ? NOTES.indexOf(b) : -1
     const what = note_ >= 0 ? `Digit${note_ + 1}` : does(mode, b, down[LB] && b !== LB)
-    if (!what || (mode !== 'foot' && (b === RT || b === LT))) continue
+    if (!what || (!afoot(mode) && (b === RT || b === LT))) continue
     doing.set(b, what)
     if (what === 'ShiftLeft' && runs) strike('keyup', what), (runs = false)
     begin(what, canvas)

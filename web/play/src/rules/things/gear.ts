@@ -32,7 +32,7 @@ export const GEAR_PLACES = {
   gadget: { name: 'Pockets', say: 'As many at once as you like.', bare: NONE, has: (s) => wears(s, ['gadget', 'hand']), slots: ['gadget', 'hand'] },
   pet: { name: 'Company', say: 'They follow you. Some of them were asked.', bare: NONE, has: (s) => wears(s, ['pet']), slots: ['pet'] },
   pack: {
-    name: 'Jetpack', say: 'Hold Space to fly, and Shift to hurry. J takes it off and puts it on.', bare: 'You don’t have one yet. It comes with a ship.', has: (s) => s.jetpack,
+    name: 'Jetpack', say: 'Hold Space to go up, and Shift to go down. With both of them you stay where you are. J takes it off and puts it on.', bare: 'You don’t have one yet. It comes with a ship.', has: (s) => s.jetpack,
     stats: (s, u) => { const p = packOf(s); return [{ name: 'Height', k: Math.sqrt(p.high / HIGH[2]), say: `${u.feet(p.high)} over whatever is below you` }, { name: 'Speed', k: p.fast / FAST[2], say: u.speed(p.fast) }] },
     ups: [FLAMES, FINS],
   },

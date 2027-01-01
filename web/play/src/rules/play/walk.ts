@@ -5,7 +5,7 @@
 import { type Block, HOME, type House, inside, turned } from '../home/house'
 import { along, arch, type Deck } from '../earth/bridges'
 import type { Point } from '../home/plan'
-import { EASY, lifted, type Pack } from '../things/pack'
+import { flown, type Pack } from '../things/pack'
 
 const SPEED = 5.4 // feet a second, a brisk walk
 const RUN = 14
@@ -21,7 +21,7 @@ const LEAF = 0.34 // how close one gets to an open door: close enough to squeeze
 
 export type Walker = { x: number; y: number; z: number; vx: number; vy: number; vz: number; grounded: boolean; spare: number }
 /** What the player asks for: forward and right from -1 to 1, along the way they face. */
-export type Intent = { forward: number; right: number; yaw: number; run: boolean; jump: boolean; /** In water that is deep enough to swim in: how high its surface is, and how far up one looks. */ swim?: { top: number; pitch: number } | null; /** The jetpack that is on: holding the jump goes up. */ fly?: Pack | null; /** Weighs a sixth of it. */ light?: boolean; /** Bumps into doors that stand open as well, which is only fair to whoever can see them and go around. */ sees?: boolean }
+export type Intent = { forward: number; right: number; yaw: number; run: boolean; jump: boolean; /** In water that is deep enough to swim in: how high its surface is, and how far up one looks. */ swim?: { top: number; pitch: number } | null; /** The jetpack that is on: holding the jump goes up. */ fly?: Pack | null; /** In the air with it: down. With the jump as well it stays where it is. */ down?: boolean; /** Weighs a sixth of it. */ light?: boolean; /** Bumps into doors that stand open as well, which is only fair to whoever can see them and go around. */ sees?: boolean }
 
 /** Next to each other in front of the door: to the side, and further back, in feet. */
 const BESIDE = [[0, 0], [3, 0], [-3, 0], [0, 3], [3, 3], [-3, 3], [6, 0], [-6, 0]]
@@ -359,16 +359,17 @@ function tick(w: Walker, want: Intent, open: Open) {
   if (want.swim && !want.fly && swims(w, want.swim.top)) return stroke(w, want, want.swim, open)
   const size = Math.max(1, Math.hypot(want.forward, want.right))
   const up = !!want.fly && !w.grounded
-  const speed = (up ? want.fly!.fast * (want.run ? 1 : EASY) : want.run ? RUN : SPEED) / size
+  const speed = (up ? want.fly!.fast : want.run ? RUN : SPEED) / size
   const [sin, cos] = [Math.sin(want.yaw), Math.cos(want.yaw)]
   const tx = (-sin * want.forward + cos * want.right) * speed
   const tz = (-cos * want.forward - sin * want.right) * speed
   const grip = 1 - Math.exp(-(w.grounded ? 20 : up ? 1.6 : 3) * TICK)
   w.vx += (tx - w.vx) * grip
   w.vz += (tz - w.vz) * grip
-  if (want.fly && want.jump) {
+  const pushed = want.fly && (want.jump || (up && want.down)) ? flown(w.vy, w.y - Math.max(-60, support(w.x, w.z, w.y)), TICK, want.fly.high, want.jump, up && !!want.down) : null
+  if (pushed !== null) {
     // whatever pulls at them further down has been thought of
-    w.vy = lifted(w.vy, w.y - Math.max(-60, support(w.x, w.z, w.y)), TICK, want.fly.high) + (want.light ? GRAVITY / 6 : GRAVITY) * TICK
+    w.vy = pushed + (want.light ? GRAVITY / 6 : GRAVITY) * TICK
     w.grounded = false
   } else if (want.jump && w.grounded) {
     w.vy = JUMP
@@ -393,7 +394,7 @@ function tick(w: Walker, want: Intent, open: Open) {
   }
   const floor = support(w.x, w.z, w.y)
   w.vy -= (want.light ? GRAVITY / 6 : GRAVITY) * TICK
-  if (up && w.vy < -16) w.vy = -16 // it comes down gently too
+  if (up && pushed === null && w.vy < -16) w.vy = -16 // it comes down gently too
   let next = w.y + w.vy * TICK
   if (w.vy > 0 && next + HEAD > ceiling(w.x, w.z, w.y)) {
     w.vy = 0

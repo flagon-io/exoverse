@@ -1,5 +1,5 @@
 import { describe,expect,it } from 'vitest'
-import { HIGH,lifted } from '../things/pack'
+import { flown, HIGH, lifted } from '../things/pack'
 import { startWalk,walk,type Walker } from './walk'
 
 const still = { forward: 0, right: 0, yaw: 0, run: false, jump: false }
@@ -45,6 +45,23 @@ it.each(HIGH)('a jetpack lifts anybody as high as it reaches, %i feet, and lets 
   for (let i = 0; i < 60 * 5; i++) over += (up = lifted(up, over, 1 / 60, high)) / 60
   expect(up).toBeLessThan(-9)
   expect(up).toBeGreaterThan(-11)
+})
+
+it.each(HIGH)('a jetpack goes down on purpose as well, from %i feet, and brakes by itself', (high) => {
+  for (const from of [0, -250]) {
+    let [vy, over, time] = [from, high as number, 0]
+    while (over > 0 && time < 60) { vy = flown(vy, over, 1 / 60, high, false, true)!; over += vy / 60; time += 1 / 60 }
+    expect(time).toBeLessThan(high < 100 ? 4.5 : 17)
+    expect(vy).toBeGreaterThan(-12) // as hard as jumping off a chair
+  }
+})
+it('a jetpack that is told both stays where it is, but never higher than it reaches', () => {
+  let [vy, over] = [-30, 60]
+  for (let i = 0; i < 300; i++) over += (vy = flown(vy, over, 1 / 60, 80, true, true)!) / 60
+  expect(Math.abs(vy)).toBeLessThan(0.01)
+  expect(over).toBeGreaterThan(50)
+  expect(flown(0, 200, 1 / 60, 80, true, true)).toBeLessThan(0)
+  expect(flown(-3, 60, 1 / 60, 80, false, false)).toBe(null)
 })
 
 describe('waking up in a home of several', () => {

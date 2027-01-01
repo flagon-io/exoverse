@@ -75,4 +75,14 @@ describe('a jetpack', () => {
     expect(w.y).toBe(0)
     expect(w.grounded).toBe(true)
   })
+  it('goes down sooner for whoever asks, and no harder', () => {
+    const lands = (down: boolean) => {
+      const w = { ...startWalk(), x: FAR, z: FAR, y: 80, grounded: false }
+      for (let i = 0; i < 1200; i++) { const was = w.vy; walk(w, { forward: 0, right: 0, yaw: 0, run: down, jump: false, down, fly: packOf({ kit: [] }) }, 1 / 60); if (w.grounded) return [i / 60, was] }
+      throw new Error('it never landed')
+    }
+    const [[slow, hard], [fast, soft]] = [lands(false), lands(true)]
+    expect(fast).toBeLessThan(slow * 0.8)
+    expect(soft).toBeGreaterThan(hard)
+  })
 })

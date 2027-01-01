@@ -372,7 +372,7 @@ export function Atlas({ again, onLeave }: Ways) {
   }
   // eslint-disable-next-line react-hooks/refs -- the effect above runs once, and wants the one of now
   show.current = (a) => { frame(); choose(a) }
-  const lead = (a: Aim, d: number) => { choose(a, true); note(`${a.name === 'This spot' ? 'To the pin' : a.name}: ${away(d, metric)}. Follow the arrows on the road`); game.resume() }
+  const lead = (a: Aim, d: number) => { choose(a, true); note(`${a.name === 'This spot' ? 'To the pin' : a.name}: ${away(d, metric)}. Follow the green arrows over the road`); game.resume() }
   const unpin = () => {
     game.setPin(null)
     setAim(null)

@@ -93,12 +93,16 @@ export function again(h: Hold, down: boolean, seconds: number): boolean {
 }
 
 // ---------- what a button does ----------
-export type Mode = 'foot' | 'car' | 'ship'
+/** air: on foot, and off the ground with a jetpack. */
+export type Mode = 'foot' | 'air' | 'car' | 'ship'
+export const afoot = (mode: Mode) => mode === 'foot' || mode === 'air'
 /** Mouse0 and Mouse2 are its buttons, Next and Last its wheel. */
 type Table = Partial<Record<number, string>>
 const EVER: Table = { [BACK]: 'KeyM', [START]: 'Escape', [RS]: 'KeyV', [WEST]: 'KeyE', [NORTH]: 'KeyX', [SOUTH]: 'Space', [UP]: 'KeyF', [LEFT]: 'KeyR' }
+const FOOT: Table = { ...EVER, [EAST]: 'KeyQ', [RB]: 'Next', [RT]: 'Mouse0', [LT]: 'Mouse2', [LS]: 'ShiftLeft', [DOWN]: 'KeyJ', [RIGHT]: 'KeyK' }
 const PLAIN: Record<Mode, Table> = {
-  foot: { ...EVER, [EAST]: 'KeyQ', [RB]: 'Next', [RT]: 'Mouse0', [LT]: 'Mouse2', [LS]: 'ShiftLeft', [DOWN]: 'KeyJ', [RIGHT]: 'KeyK' },
+  foot: FOOT,
+  air: { ...FOOT, [EAST]: 'ShiftLeft' },
   car: { ...EVER, [EAST]: 'KeyH' },
   ship: { ...EVER, [EAST]: 'ShiftLeft', [RB]: 'Mouse0', [DOWN]: 'KeyH', [LEFT]: 'KeyZ', [RIGHT]: 'KeyO' },
 }
@@ -109,15 +113,15 @@ export const does = (mode: Mode, button: number, second: boolean): string | null
 export const NOTES = [LEFT, UP, RIGHT, DOWN]
 /** What to press for a key; more than one is one after the other, held. */
 export function buttonsFor(code: string, mode: Mode): number[] | null {
-  if (code === 'KeyW' && mode !== 'foot') return [RT]
-  if (code === 'KeyS' && mode !== 'foot') return [LT]
+  if (code === 'KeyW' && !afoot(mode)) return [RT]
+  if (code === 'KeyS' && !afoot(mode)) return [LT]
   for (let b = 0; b < BUTTONS; b++) if (does(mode, b, false) === code) return [b]
   for (let b = 0; b < BUTTONS; b++) if (does(mode, b, true) === code) return [LB, b]
   return null
 }
 /** What the buttons are for, for the page of settings. */
 export const DEEDS: [button: number, does: string][] = [
-  [SOUTH, 'Jump, up, handbrake. In a menu: yes'], [EAST, 'The other thing. Down in the ship, horn in a car. In a menu: back'], [WEST, 'Use, pick up, talk, get in'], [NORTH, 'Get up, get out, put away'],
+  [SOUTH, 'Jump, up, handbrake. In a menu: yes'], [EAST, 'The other thing. Down in the ship or with the jetpack, horn in a car. In a menu: back'], [WEST, 'Use, pick up, talk, get in'], [NORTH, 'Get up, get out, put away'],
   [LB, 'Hold it for the second row'], [RB, 'Next thing on the belt. Portal gun of the ship'], [LT, 'Aim, other side of a tool, brake'], [RT, 'Use what is in your hand, gas'],
   [BACK, 'Map'], [START, 'Pause'], [LS, 'Run'], [RS, 'From outside, or through your own eyes'], [UP, 'Flashlight, headlights'], [DOWN, 'Jetpack'], [LEFT, 'Turn what you place, radio'], [RIGHT, 'Put something up'],
 ]

@@ -13,8 +13,6 @@ export type OnPack = (typeof ON_PACK)[number]
 export const HIGH = [80, 300, 1000] as const
 /** Feet a second flat out, by how many of the fins one has: 30, 45 and 70 miles an hour. */
 export const FAST = [44, 66, 102] as const
-/** How much of that one gets without running. */
-export const EASY = 0.65
 export type Pack = { high: number; fast: number; flames: number; fins: number }
 const steps = (kit: readonly string[], all: readonly string[]) => all.filter((k) => kit.includes(k)).length
 export function packOf({ kit }: Pick<Story, 'kit'>): Pack {
@@ -32,6 +30,18 @@ export function lifted(vy: number, over: number, seconds: number, high: number):
   const most = Math.min(RISE, (high - over) * (high > over ? 1.4 : SOFT))
   const want = Math.max(-SINK, most)
   return vy < want ? Math.min(want, vy + (vy < 0 ? 70 : RISE) * seconds) : Math.max(want, vy - 60 * seconds)
+}
+/** Feet a second, down at most, and as it touches the ground. */
+const [DIVE, LAND] = [90, 7]
+/** How fast it goes down a moment later, while it pushes that way: fast from high up, and slower and slower toward whatever is below, so that nobody has to think of braking. */
+export function lowered(vy: number, over: number, seconds: number): number {
+  const want = -Math.min(DIVE, LAND + Math.max(0, over) * 1.1)
+  return vy > want ? Math.max(want, vy - 110 * seconds) : Math.min(want, vy + 600 * seconds)
+}
+/** Up, down, or with both of them where it is, as long as that is within its reach. Null while it does nothing, and whatever pulls at them has them. */
+export function flown(vy: number, over: number, seconds: number, high: number, up: boolean, down: boolean): number | null {
+  if (up && down && over <= high) return vy * Math.exp(-5 * seconds)
+  return up ? lifted(vy, over, seconds, high) : down ? lowered(vy, over, seconds) : null
 }
 /** Whether that is as high as it goes. */
 export const spent = (over: number, high: number) => over > high * 0.97 - 1
