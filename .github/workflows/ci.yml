@@ -152,7 +152,16 @@ jobs:
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.changes.outputs.go
-        uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
+        name: Get flyctl
+        # not Fly's own action: it asks Fly for the newest version every time, and fails whenever that has no answer
+        env:
+          VERSION: 0.5.46
+          SHA256: 9529fcc05a0538c3020273945435e963c912160e62e1cff485be68d4b44a074f
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/flyctl.tar.gz" "https://github.com/superfly/flyctl/releases/download/v$VERSION/flyctl_${VERSION}_Linux_x86_64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/flyctl.tar.gz" | sha256sum -c
+          mkdir "$RUNNER_TEMP/fly" && tar xzf "$RUNNER_TEMP/flyctl.tar.gz" -C "$RUNNER_TEMP/fly"
+          echo "$RUNNER_TEMP/fly" >> "$GITHUB_PATH"
       - if: steps.changes.outputs.go
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
