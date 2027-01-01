@@ -15,7 +15,7 @@
    },
    {
     "name": "The leaf blower",
-    "say": "A leaf blower breaks, and your neighbor steps out of the air. She has a portal gun, the only one there is.",
+    "say": "Something has emptied itself onto your lawn. You still have to rake it.",
     "gets": [
      {
       "id": "cutter",
@@ -25,7 +25,7 @@
      {
       "id": "lab",
       "name": "A lab of your own",
-      "say": "Under your lawn, and larger than your house"
+      "say": "Larger than your house, and not under it"
      }
     ]
    },

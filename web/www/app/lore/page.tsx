@@ -19,7 +19,7 @@ const SHORT = [
   'Portals carried bread and medicine too. One winter a single portal kept four million people from freezing, and let the Muster in to take nine villages. So half of everybody wanted all of them shut, and the other half couldn’t live without them. Both were right. They fought for nine thousand years.',
   '300,000 years ago they made peace, and neither side got its way. No more open portals: nobody may have one of their own. They were shut in one night, and the Muster was sent home. Whoever was on the wrong side had to walk home, over what was left of the bridge. That is Half a Scarf, and it is a comic.',
   'Only the government of all the worlds runs any since then: in a center in the middle of town, with a guard at each end, a form and a stamp. That is how it still is.',
-  'People on earth came along when all of that was over, so nobody has ever told you. Then, in 1951, somebody on earth dug up an old gate. Far away a bell rang, for the first time in nine million years.',
+  'People on earth came along when all of that was over, so nobody has ever told you. Then, in 1951, somebody on earth dug up an old gate. Far away a bell rang that nobody had ever heard.',
 ]
 /** The ages, as they stand in content/lore. */
 const ages = TOLD.map((a) => ({ name: a.name, when: span(a.from!, a.to!) }))

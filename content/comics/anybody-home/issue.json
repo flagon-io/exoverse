@@ -37,7 +37,7 @@
               "size": [2100, 720],
               "seen": "Night, in a deep pit. Two floodlights shine on something as tall as a house, under a tarpaulin. Below its edge there is blue light. Six people in hats stand in front of it.",
               "words": [
-                {"text": "In *1951* somebody on earth dug up a gate. It was older than people.", "at": [33.8, 16], "tall": [50, 11], "wide": 24.3, "tallWide": 80},
+                {"text": "In *1951* somebody on earth dug up a gate. It was as old as people.", "at": [33.8, 16], "tall": [50, 11], "wide": 24.3, "tallWide": 80},
                 {"text": "They told *nobody.*", "at": [66.1, 7.4], "tall": [50, 90], "wide": 27, "tallWide": 34}
               ],
               "tallFocus": [50, 55],
