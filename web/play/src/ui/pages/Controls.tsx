@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Card } from '@/ui/Card'
-import { ask, bulbs, type Color, controls, css, degrees, dim, type Lock, LOCKS, type Mode, status, tint, toggle, useDevices, warm } from '@/rules/home/devices'
+import { bulbs, type Color, controls, css, dim, status, tint, toggle, useDevices } from '@/rules/home/devices'
 import { DEVICES } from '@/rules/home/plan'
 
 const WHITES: [string, number][] = [['Candle', 2000], ['Warm', 2700], ['Neutral', 4000], ['Daylight', 6500]]
 const HUES: [string, number][] = [['Red', 0], ['Orange', 28], ['Yellow', 52], ['Green', 125], ['Cyan', 185], ['Blue', 225], ['Purple', 270], ['Pink', 325]]
-const MODES: [Mode, string][] = [['heat', 'Heat'], ['cool', 'Cool'], ['auto', 'Auto'], ['off', 'Off']]
 const same = (a?: Color, b?: Color) => JSON.stringify(a) === JSON.stringify(b)
 
 /** Everything a device can do, on one card. The plan, the house and the list all open this one. */
@@ -67,37 +66,8 @@ export function Controls({ id, onClose }: { id: string; onClose: () => void }) {
           </label>
         </>
       )}
-      {has.includes('climate') && s && (
-        <>
-          <div className="climate">
-            <button aria-label="Cooler" onClick={() => warm(device.id, (s.target ?? 70) - 1)}>−</button>
-            <output>
-              <b>{degrees(s.target)}</b> set, {degrees(s.temperature)} now
-            </output>
-            <button aria-label="Warmer" onClick={() => warm(device.id, (s.target ?? 70) + 1)}>+</button>
-          </div>
-          {s.mode && <div className="choice" role="group" aria-label="Mode">
-            {MODES.map(([mode, name]) => (
-              <button key={mode} aria-pressed={s.mode === mode} onClick={() => ask(device.id, { mode })}>
-                {name}
-              </button>
-            ))}
-          </div>}
-        </>
-      )}
-      {has.includes('lock') && (
-        <div className="choice" role="group" aria-label="Which way the cat may go">
-          {(Object.keys(LOCKS) as Lock[]).map((lock) => (
-            <button key={lock} aria-pressed={s?.lock === lock} onClick={() => ask(device.id, { lock })}>
-              {LOCKS[lock]}
-            </button>
-          ))}
-        </div>
-      )}
       <dl>
         {whole.note && <Fact name="What" value={whole.note} />}
-        {s?.humidity !== undefined && <Fact name="Humidity" value={`${s.humidity}%`} />}
-        {s?.battery !== undefined && <Fact name="Battery" value={`${s.battery}%`} />}
       </dl>
     </Card>
   )

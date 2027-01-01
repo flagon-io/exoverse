@@ -3,15 +3,15 @@
  * when the hub reports it, not before. Which hub that is, is up to hub.ts.
  */
 import { useSyncExternalStore } from 'react'
-import { type Color, FIXTURES, type Hub, type Lock, running, type State, type States } from './hub'
+import { type Color, FIXTURES, type Hub, type State, type States } from './hub'
 import { type Device, DEVICES } from './plan'
 
 /** Lights that hang in a room and aren't fans. */
 export { FIXTURES } from './hub'
 export type { Color, Lock, Mode, State, States } from './hub'
 
-/** What someone can do with each kind of device; the control card has a part for each. */
-export type Control = 'power' | 'level' | 'color' | 'climate' | 'lock'
+/** What someone can do with each kind of device; the control card has a part for each. Only what makes a difference that one sees: a thermostat or a cat flap just hangs there. */
+export type Control = 'power' | 'level' | 'color'
 const CONTROLS: Record<string, Control[]> = {
   light: ['power', 'level', 'color'],
   bulb: ['power', 'level', 'color'],
@@ -19,8 +19,6 @@ const CONTROLS: Record<string, Control[]> = {
   wallswitch: ['power'],
   fan: ['power', 'level', 'color'],
   cover: ['power'],
-  thermostat: ['climate'],
-  flap: ['lock'],
 }
 export const controls = (d: Device) => CONTROLS[d.kind] ?? []
 export const switchable = (d: Device) => controls(d).includes('power')
@@ -92,8 +90,6 @@ const between = (v: number, low: number, high: number) => Math.max(low, Math.min
 /** Sets how bright a light is and turns it on. */
 export const dim = (id: string, level: number) => ask(id, { on: true, level: between(level, 1, 100) })
 export const tint = (id: string, color: Color) => ask(id, { on: true, color })
-/** What a thermostat can be set to. */
-export const warm = (id: string, target: number) => ask(id, { target: between(target, 45, 90) })
 
 const WHITES: [kelvin: number, rgb: [number, number, number]][] = [[2000, [255, 178, 102]], [2700, [255, 223, 174]], [4000, [255, 240, 220]], [6500, [226, 236, 255]]]
 /** A light's color for a screen, in a form that both CSS and three.js read. */
@@ -105,7 +101,6 @@ export function css(color: Color = { kelvin: 2700 }) {
   return `rgb(${p.map((v, n) => Math.round(v + ((q[n] - v) * (k - a)) / (b - a))).join(', ')})`
 }
 
-export const LOCKS: Record<Lock, string> = { open: 'Both ways', in: 'In only', out: 'Out only', shut: 'Locked' }
 export const degrees = (t?: number) => (t === undefined ? '–' : `${Math.round(t)}°`)
 
 /** What a device is doing, in a few words. */
@@ -117,12 +112,6 @@ export function status(d: Device, s?: State): string {
   switch (d.kind) {
     case 'cover':
       return s.on ? 'open' : 'closed'
-    case 'thermostat':
-      return `${degrees(s.temperature)}, ${s.mode === 'off' ? 'off' : `${running(s) ? `${running(s)} to` : 'holding'} ${degrees(s.target)}`}`
-    case 'sensor':
-      return `${degrees(s.temperature)}, ${s.occupied ? 'someone is there' : 'nobody there'}`
-    case 'flap':
-      return LOCKS[s.lock ?? 'open'].toLowerCase()
     case 'chandelier':
     case 'loops':
     case 'wire':

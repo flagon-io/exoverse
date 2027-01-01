@@ -4,7 +4,7 @@ import { CLERK } from '@/rules/story/journey'
 import { waitsFor } from '@/rules/people/voices'
 import { Color, Fog, Raycaster, Vector2 } from 'three'
 import type { Outside, Where } from '@/rules/base/answers'
-import { controls, deviceStates, switchable, works } from '@/rules/home/devices'
+import { deviceStates, switchable, works } from '@/rules/home/devices'
 import { isDoor, openDoors } from '@/rules/home/doors'
 import type { Here } from '@/rules/base/here'
 import { pushed, rushes, type Thumb, thumbOn, WALKS } from '@/rules/base/thumb'
@@ -765,15 +765,11 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   }
   const home = saved?.seat && [...hood.cars.values()].find((p) => p.car.key === saved.seat)
   if (home) sit(home)
-  /** Whether something on the wall or a shelf does anything when it is pressed. */
+  /** Whether something on the wall or a shelf does anything when it is pressed. What doesn't is nothing to point at. */
   const handy = (id: string) => { const d = DEVICES.find((o) => o.id === works(id)); return isDoor(id) || (!!d && switchable(d)) }
-  /** Whether there is anything to do with it at all. What only hangs there, like a camera or the box of the internet, is nothing to point at. */
-  const usable = (id: string) => { const d = DEVICES.find((o) => o.id === works(id)); return isDoor(id) || (!!d && controls(d).length > 0) }
   /** Uses something, and is heard doing it. */
   function touch(id: string, show: boolean) {
     const kind = DEVICES.find((d) => d.id === works(id))?.kind
-    // what can't be used by hand has a card with its details, and only for whoever asks
-    if (!show && !handy(id)) return
     if (!show) (isDoor(id) ? sound.door : kind === 'cover' ? sound.garage : sound.click)()
     use(id, show)
   }
@@ -1674,10 +1670,8 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       if (behind && !driving) ray.ray.origin.set(w.x, height + eyes(), w.z)
       pet = driving || aloft ? null : pets.near(w.x, w.y, w.z)
       aimed = aloft || home_.busy() ? null : model.pick(ray, 0.05) ?? hood.models().map((m) => m.pick(ray)).find(Boolean) ?? null
-      if (aimed && !usable(aimed)) aimed = null
-      // a seat or a sink in reach comes before what is only set now and then
       const errand = aloft || driving || ghost ? null : ((lab.laying() ? lab.hint() : null) ?? stops.hint() ?? mail.hint() ?? bureaus.hint() ?? (sipping() ? sips.hint(stores.sells()) : null) ?? stores.hint() ?? chores.hint() ?? taps.hint() ?? chalk.hint() ?? doorstep.hint() ?? decor.hint() ?? monuments.hint() ?? season.hint() ?? hatch.hint() ?? lab.hint())
-      if (errand || (aimed && !handy(aimed) && (home_.hint() || garden.hint()))) aimed = null
+      if (errand || (aimed && !handy(aimed))) aimed = null
       setHud({ armed: !driving && !aloft && !ghost && !seated() })
       if (driving) setHud({ driving: Math.round(Math.abs(pace(driving.car)) * 0.6818) })
       const bed = aimed || aloft ? null : (errand ?? home_.hint() ?? garden.hint() ?? (pet || driving || ghost ? null : sips.hint()) ?? (ballAt() ? { say: 'The ball', hint: 'E to pick it up' } : null))
