@@ -3,7 +3,7 @@
 name: exoverse-dev
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: exoverse-dev-db
     ports: ["127.0.0.1:${EXOVERSE_DEV_DATABASE_PORT:-15435}:5432"]
     environment:
@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
   # The same two for the tests, which keep nothing: docker compose --profile test up -d --wait (docs/server.md, "Tests")
   test-db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     profiles: [test]
     ports: ["127.0.0.1:15499:5432"]
     environment: { POSTGRES_PASSWORD: test }
