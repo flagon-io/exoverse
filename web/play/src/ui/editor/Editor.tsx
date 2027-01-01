@@ -268,7 +268,7 @@ export function Editor({ onClose, pick, first }: Props) {
             {mine.filter((b) => !b.home).map(card)}
             {pick && <li className="homecard">{bringing}</li>}
           </ul>
-          {host && !pick && mine.length > 0 && <p className="hint">You live with {host.name}. To live in one of your own, move out first: that is under <a href="/social">Social</a>.</p>}
+          {host && !pick && mine.length > 0 && <p className="hint">You live with {host.name}. To live in one of your own, move out first: that is under <a href="/social/home">Social</a>.</p>}
           {!pick && <>
             <h2>Start another one</h2>
             <ul className="homes less">

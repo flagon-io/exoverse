@@ -57,6 +57,8 @@ type Somebody struct {
 	Banned bool `json:"banned,omitzero"`
 	// Tie is what one has to do with them, if anything.
 	Tie social.Tie `json:"tie,omitzero"`
+	// Asked is since when one of the two has been waiting for an answer, and until when that stands.
+	Asked *social.Pending `json:"asked,omitzero"`
 	// Party: they are in the same one. As long as that is so each of them knows where the others are, and no more than that.
 	Party bool `json:"party,omitzero"`
 	// With is whose home they live in, if it isn't their own. Heir is who gets theirs if they are shown out: somebody who lives there.
@@ -282,6 +284,10 @@ func (a *App) around(ctx context.Context, me *accounts.Player, only *accounts.Ac
 	if err != nil {
 		return nil, err
 	}
+	waiting, err := a.social.Waiting(ctx, me.ID)
+	if err != nil {
+		return nil, err
+	}
 	fellows, err := a.social.Fellows(ctx, me.ID)
 	if err != nil {
 		return nil, err
@@ -314,6 +320,9 @@ func (a *App) around(ctx context.Context, me *accounts.Player, only *accounts.Ac
 	for i := range all {
 		p := &all[i]
 		out[i] = Somebody{ID: p.ID, Name: p.Name, Host: p.Host, Looks: p.Looks, Admin: p.Runs(), Banned: slices.Contains(banned, p.ID), Tie: ties[p.ID], With: with[p.ID], Heir: heir[p.ID], Party: slices.Contains(fellows, p.ID)}
+		if w, ok := waiting[p.ID]; ok && (out[i].Tie == social.Asked || out[i].Tie == social.Asks) {
+			out[i].Asked = &w
+		}
 		if out[i].Lots, err = a.homes.LotsOf(ctx, p.ID); err != nil {
 			return nil, err
 		}

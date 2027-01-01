@@ -65,7 +65,7 @@ The host makes others admins, by typing in the chat of the game: `/op name`, and
 
 Sign-ups are closed until you say `OPEN=true`. Friends come in by invitation:
 
-- **From the game:** *Social* in the menu (`/social`) makes a link. It works once, for a day. Everybody who plays can make one, not only you.
+- **From the game:** *Social* in the menu (`/social`) makes a link, under *Not playing yet?*. It works once, for a day. Everybody who plays can make one, not only you.
 - **From the terminal:** `docker exec exoverse exoverse pair friend`. It works once, for 15 minutes.
 
 Whoever has an account opens your address and signs in. From another server they get to yours with *Change* above the sign-in, or *Servers* in the menu: they add the address, see its name and how many play, and join. It stays in the list of that browser. **Nothing comes along:** an account, a home and a story belong to the server they were made on.

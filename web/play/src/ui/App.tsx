@@ -161,7 +161,7 @@ export function App() {
         {mode === 'look' && panel === 'players' && !wardrobe && <Window name="Players" kind="players" onClose={shut}><Players whom={part ?? ''} /></Window>}
         {mode === 'look' && page && !editing && (
           <Window name={SHARED.find(([p]) => p === page)![1]} kind={page} onClose={shut}>
-            {page === 'social' && <Social />}
+            {page === 'social' && <Social part={part} onPart={(p) => openPanel('social', p)} />}
             {page === 'feats' && <Achievements />}
             {page === 'comics' && <Comics />}
             {page === 'settings' && <Options part={part} onPart={(p) => openPanel('settings', p)} onMove={me?.household?.mine === false ? undefined : () => (shut(), setMoving(true))} />}

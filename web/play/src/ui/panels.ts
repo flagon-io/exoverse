@@ -13,7 +13,7 @@ export const PANELS = {
   explore: [],
   players: [],
   settings: ['controls', 'controller', 'belt', 'display', 'sound', 'sky', 'playing', 'start-over'],
-  social: [],
+  social: ['home', 'admin'],
 } as const satisfies Record<string, readonly string[]>
 export type Panel = keyof typeof PANELS
 type PartOf = { [P in Panel]: P extends 'players' ? string : (typeof PANELS)[P][number] }

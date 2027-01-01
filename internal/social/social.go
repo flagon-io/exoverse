@@ -19,7 +19,8 @@ import (
 const (
 	mostFriends = 200
 	mostBlocks  = 500
-	quiet       = 24 * time.Hour // a no stands for so long
+	quiet       = 24 * time.Hour      // a no stands for so long
+	open        = 14 * 24 * time.Hour // and a question for so long, if nobody answers
 )
 
 // Others are what the rest of the server does for this.
@@ -94,7 +95,8 @@ func NewService(db *database.DB, who *accounts.Service, do Others, log *slog.Log
 // Tidy throws away what was said more than a day ago, and parties that nobody is in any more.
 func (s *Service) Tidy(ctx context.Context) error {
 	_, err := s.db.Q(ctx).Exec(ctx, "DELETE FROM social.said WHERE created_at < now() - $1::interval", kept)
-	return errors.Join(err, s.tidyParties(ctx))
+	_, old := s.db.Q(ctx).Exec(ctx, "DELETE FROM social.friends WHERE since IS NULL AND created_at < now() - $1::interval", open)
+	return errors.Join(err, old, s.tidyParties(ctx))
 }
 
 // Tie is what one has to do with somebody.
@@ -111,12 +113,33 @@ const (
 func (s *Service) Ties(ctx context.Context, who string) (map[string]Tie, error) {
 	type row struct{ Other, Tie string }
 	all, err := database.All[row](ctx, s.db.Q(ctx), `SELECT CASE WHEN asker = $1 THEN asked ELSE asker END, CASE WHEN since IS NOT NULL THEN 'friend' WHEN asker = $1 THEN 'asked' ELSE 'asks' END
-			FROM social.friends WHERE asker = $1 OR asked = $1 AND declined_at IS NULL
-		UNION ALL SELECT other, 'blocked' FROM social.blocks WHERE account = $1`, who)
+			FROM social.friends WHERE since IS NOT NULL AND $1 IN (asker, asked) OR since IS NULL AND created_at > now() - $2::interval AND (asker = $1 AND NOT withdrawn OR asked = $1 AND declined_at IS NULL)
+		UNION ALL SELECT other, 'blocked' FROM social.blocks WHERE account = $1`, who, open)
 	out := make(map[string]Tie, len(all))
 	for _, r := range all {
 		// the last word is the block, and it comes last
 		out[r.Other] = Tie(r.Tie)
+	}
+	return out, err
+}
+
+// Pending is a question that nobody has answered yet: since when, and until when it stands, in milliseconds.
+type Pending struct {
+	At    int64 `json:"at"`
+	Until int64 `json:"until"`
+}
+
+// Waiting are those whom somebody has asked to be friends, or who asked them. A no isn't told: to whoever asked it looks the same.
+func (s *Service) Waiting(ctx context.Context, who string) (map[string]Pending, error) {
+	type row struct {
+		Other string
+		At    int64
+	}
+	all, err := database.All[row](ctx, s.db.Q(ctx), `SELECT CASE WHEN asker = $1 THEN asked ELSE asker END, (extract(epoch FROM created_at) * 1000)::bigint FROM social.friends
+		WHERE since IS NULL AND created_at > now() - $2::interval AND (asker = $1 AND NOT withdrawn OR asked = $1 AND declined_at IS NULL)`, who, open)
+	out := make(map[string]Pending, len(all))
+	for _, r := range all {
+		out[r.Other] = Pending{r.At, r.At + open.Milliseconds()}
 	}
 	return out, err
 }
@@ -206,7 +229,7 @@ func (s *Service) Befriend(ctx context.Context, me *accounts.Account, id string)
 		}
 		// they asked first, and that counts also after a no
 		if !shunned && len(theirs) < mostFriends {
-			t, err := s.db.Q(ctx).Exec(ctx, "UPDATE social.friends SET since = now(), declined_at = NULL WHERE asker = $1 AND asked = $2", id, me.ID)
+			t, err := s.db.Q(ctx).Exec(ctx, "UPDATE social.friends SET since = now(), declined_at = NULL, withdrawn = false WHERE asker = $1 AND asked = $2 AND NOT withdrawn AND created_at > now() - $3::interval", id, me.ID, open)
 			if err != nil {
 				return err
 			}
@@ -218,10 +241,16 @@ func (s *Service) Befriend(ctx context.Context, me *accounts.Account, id string)
 		if err := s.slow(ctx, "friends", me.ID, 20, time.Hour, "You ask a lot of people. Wait a while"); err != nil {
 			return err
 		}
-		t, err := s.db.Q(ctx).Exec(ctx, `INSERT INTO social.friends AS f (asker, asked) VALUES ($1, $2) ON CONFLICT (asker, asked) DO UPDATE SET created_at = now(), declined_at = NULL
-			WHERE f.declined_at < now() - $3::interval`, me.ID, id, quiet)
+		t, err := s.db.Q(ctx).Exec(ctx, `INSERT INTO social.friends AS f (asker, asked) VALUES ($1, $2) ON CONFLICT (asker, asked) DO UPDATE SET created_at = now(), declined_at = NULL, withdrawn = false
+			WHERE f.declined_at < now() - $3::interval OR f.declined_at IS NULL AND f.created_at < now() - $4::interval`, me.ID, id, quiet, open)
 		if err != nil {
 			return err
+		}
+		if t.RowsAffected() == 0 {
+			// they said no not long ago. It looks as if it was asked once more, and nobody hears of it
+			if _, err := s.db.Q(ctx).Exec(ctx, "UPDATE social.friends SET created_at = now(), withdrawn = false WHERE asker = $1 AND asked = $2 AND withdrawn", me.ID, id); err != nil {
+				return err
+			}
 		}
 		// whoever blocked them never hears of it, and a no isn't told either
 		tell = t.RowsAffected() > 0 && !shunned
@@ -250,7 +279,7 @@ func (s *Service) Unfriend(ctx context.Context, me *accounts.Account, id string)
 		if err := s.pair(ctx, me.ID, id); err != nil {
 			return err
 		}
-		t, err := s.db.Q(ctx).Exec(ctx, "UPDATE social.friends SET declined_at = now() WHERE asker = $1 AND asked = $2 AND since IS NULL AND declined_at IS NULL", id, me.ID)
+		t, err := s.db.Q(ctx).Exec(ctx, "UPDATE social.friends SET declined_at = now() WHERE asker = $1 AND asked = $2 AND since IS NULL AND declined_at IS NULL AND NOT withdrawn AND created_at > now() - $3::interval", id, me.ID, open)
 		if err != nil || t.RowsAffected() > 0 {
 			return err
 		}
@@ -259,8 +288,8 @@ func (s *Service) Unfriend(ctx context.Context, me *accounts.Account, id string)
 			return err
 		}
 		if t.RowsAffected() == 0 {
-			// somebody who said no hides behind the same words as somebody who didn't answer
-			if t, err = s.db.Q(ctx).Exec(ctx, "SELECT 1 FROM social.friends WHERE asker = $1 AND asked = $2", me.ID, id); err != nil {
+			// somebody who said no hides behind the same words as somebody who didn't answer, and their no stands
+			if t, err = s.db.Q(ctx).Exec(ctx, "UPDATE social.friends SET withdrawn = true WHERE asker = $1 AND asked = $2 AND NOT withdrawn", me.ID, id); err != nil {
 				return err
 			}
 			if t.RowsAffected() == 0 {

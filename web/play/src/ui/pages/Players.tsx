@@ -138,7 +138,7 @@ function Place({ place, of }: { place: number; of: number }) {
 function Tie({ who }: { who: Somebody }) {
   const { run, busy, said } = useWork()
   const ask = (text: string) => <button className="primary" disabled={busy} onClick={() => void run(() => call('PUT', `/api/friends/${who.id}`))}>{text}</button>
-  return <>{who.tie === 'friend' ? <b className="tied">You are friends</b> : who.tie === 'asked' ? <b className="tied">You asked to be friends</b> : ask(who.tie === 'asks' ? 'Be friends too' : 'Be friends')}{said}</>
+  return <>{who.tie === 'friend' ? <b className="tied">You are friends</b> : who.tie === 'asked' ? <><b className="tied">Request pending</b><button disabled={busy} onClick={() => void run(() => call('DELETE', `/api/friends/${who.id}`))}>Cancel it</button></> : ask(who.tie === 'asks' ? 'Be friends too' : 'Be friends')}{said}</>
 }
 
 /** Who is best at what, and where one looks for somebody. */

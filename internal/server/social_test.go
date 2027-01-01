@@ -262,6 +262,79 @@ func TestSomebodySaysNoToAFriend(t *testing.T) {
 	ben.ask(http.StatusConflict, "PUT", "/api/friends/"+ann.id, nil, nil)
 }
 
+func TestAskingToBeFriendsCanBeTakenBackAndRunsOut(t *testing.T) {
+	aside(t)
+	p := start(t, conf(t))
+	ann, ben := p.enter("Ann"), p.enter("Ben")
+	ask := func(from, to *somebody) { from.ask(http.StatusOK, "PUT", "/api/friends/"+to.id, nil, nil) }
+	back := func(from, to *somebody, want int) { from.ask(want, "DELETE", "/api/friends/"+to.id, nil, nil) }
+	days := func(n int) {
+		if _, err := p.app.db.Q(t.Context()).Exec(t.Context(), "UPDATE social.friends SET created_at = created_at - make_interval(days => $1)", n); err != nil {
+			t.Fatal(err)
+		}
+	}
+	tie := func(when string, his, hers social.Tie) {
+		t.Helper()
+		if a, b := ben.sees(ann), ann.sees(ben); a.Tie != his || b.Tie != hers || (a.Asked != nil) != (his != "") || (b.Asked != nil) != (hers != "") {
+			t.Errorf("%s he sees %q (%v), and she %q (%v)", when, a.Tie, a.Asked, b.Tie, b.Asked)
+		}
+	}
+	news := ann.listen()
+	ask(ben, ann)
+	waits(t, news, "would like to be your friend")
+	tie("asked,", social.Asked, social.Asks)
+	if a := ben.sees(ann).Asked; time.Duration(a.Until-a.At)*time.Millisecond != 14*24*time.Hour {
+		t.Errorf("it stands until %+v", a)
+	}
+	back(ben, ann, http.StatusNoContent)
+	tie("taken back,", "", "")
+	back(ben, ann, http.StatusNotFound)
+
+	// after a no he can take it back just the same. It doesn't get him around the no, and doesn't tell him of it
+	ask(ben, ann)
+	waits(t, news, "would like to be your friend")
+	back(ann, ben, http.StatusNoContent)
+	tie("after a no", social.Asked, "")
+	back(ben, ann, http.StatusNoContent)
+	tie("after a no, taken back,", "", "")
+	ask(ben, ann)
+	quiet(t, news, "would like")
+	tie("asked again after a no,", social.Asked, "")
+	back(ben, ann, http.StatusNoContent)
+	// what was taken back is no yes either
+	ask(ann, ben)
+	tie("she asks", social.Asks, social.Asked)
+	back(ann, ben, http.StatusNoContent)
+
+	// two weeks without an answer, and it is as if nobody had asked
+	cleo := p.enter("Cleo")
+	ask(cleo, ann)
+	waits(t, news, "Cleo would like")
+	days(13)
+	if cleo.sees(ann).Tie != social.Asked {
+		t.Error("it ran out early")
+	}
+	days(2)
+	if cleo.sees(ann).Tie != "" || ann.sees(cleo).Tie != "" {
+		t.Error("it never runs out")
+	}
+	ask(ann, cleo)
+	if cleo.sees(ann).Tie != social.Asks {
+		t.Error("a question that ran out still counts as a yes")
+	}
+	back(ann, cleo, http.StatusNoContent)
+	ask(cleo, ann)
+	waits(t, news, "Cleo would like")
+	days(15)
+	if err := p.app.social.Tidy(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	var left int
+	if err := p.app.db.Q(t.Context()).QueryRow(t.Context(), "SELECT count(*) FROM social.friends").Scan(&left); err != nil || left != 0 {
+		t.Errorf("%d are left, %v", left, err)
+	}
+}
+
 func TestBlockedPeopleHaveNothingToDoWithEachOther(t *testing.T) {
 	aside(t)
 	p := start(t, conf(t))

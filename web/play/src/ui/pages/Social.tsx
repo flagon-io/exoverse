@@ -1,5 +1,5 @@
-/** Everybody else: friends, who else plays in this world, who lives with whom, and what those have to look after who run it. What belongs to one's account is on its own page. */
-import { useEffect, useState } from 'react'
+/** Everybody else, a page each: friends and the party, who lives with one, and what those look after who run this world. What belongs to one's account is on its own page. */
+import { type ReactNode, useEffect, useState } from 'react'
 import type { Around, Called, Noted, Report, Somebody } from '@/rules/base/answers'
 import { body, type BodyId } from '@/rules/space/planets'
 import { write } from '@/state/speech'
@@ -8,27 +8,32 @@ import { WhoLivesHere } from './Household'
 import { call, useServer } from '@/state/live'
 import { useMe } from '@/state/me'
 import { openPlayers } from '@/ui/players'
-import { useFreshParty, withParty } from '@/state/party'
+import { useFreshParty, useParty, withParty } from '@/state/party'
 import { among, room, standing } from '@/rules/play/party'
 import type { Plan } from '@/rules/home/plan'
 import { Credit } from '@/ui/Credit'
 import { Code, type Codes, Part, useWork } from '@/ui/door/Parts'
 import type { Again } from '@/game/visiting'
 
-/** again: there is a game to go on with, and to visit somebody in. */
-export function Social({ again }: { again?: Again }) {
+const ROOMS = ['home', 'admin'] as const
+type Room = (typeof ROOMS)[number]
+/** again: there is a game to go on with, and to visit somebody in. part and onPart: where the address says which page is open. */
+export function Social({ again, part, onPart }: { again?: Again; part?: string | null; onPart?: (to: Room | null) => void }) {
   const me = useMe()
+  const [own, setOwn] = useState<Room | null>(null)
+  const may = (r: Room) => (r === 'home' ? !!me?.household : !!me?.admin)
+  const at = ROOMS.find((r) => r === (onPart ? part : own) && may(r)) ?? null
+  const rooms = [null, ...ROOMS.filter(may)]
+  const friends = useServer<Somebody[]>('/api/people', 'people')
+  const asks = friends.data?.filter((p) => p.tie === 'asks').length ?? 0
   return (
-    <div className="sheet social">
-      <div>
-        <Together again={again} />
-        <Friends again={again} />
-      </div>
-      <div>
-        <Invite />
-        <WhoLivesHere />
-        {me?.admin && <Admins />}
-      </div>
+    <div className="sheet social" data-room={at ?? 'friends'}>
+      {rooms.length > 1 && (
+        <nav aria-label="Social">
+          {rooms.map((r) => <button key={r ?? ''} aria-current={at === r || undefined} onClick={() => (onPart ?? setOwn)(r)}>{r === 'home' ? 'Who lives with you' : r === 'admin' ? 'Admin' : 'Friends'}{!r && asks > 0 && <b>{asks}</b>}</button>)}
+        </nav>
+      )}
+      {at === 'home' ? <div className="one"><WhoLivesHere /></div> : at === 'admin' ? <Admins /> : <><div><Friends again={again} all={friends.data ?? null} /></div><div><Together again={again} /><Invite /></div></>}
     </div>
   )
 }
@@ -63,83 +68,93 @@ function Together({ again }: { again?: Again }) {
           <div className="row"><button className="primary" disabled={busy} onClick={() => act('PUT', `/bids/${b.party}`)}>Join</button><button disabled={busy} onClick={() => act('DELETE', `/bids/${b.party}`)}>No</button></div>
         </div>
       ))}
-      {id ? (
-        <>
-          <ul className="party">
-            {people.map((p) => (
-              <li key={p.id} data-here={!!p.at || p.id === me?.id || undefined}>
-                <b>{p.id === me?.id ? 'You' : p.name}</b>{p.id === lead && <small>Leads</small>}
-                {p.id !== me?.id && <span className="tag">{p.at ? <Whereabouts at={p.at} /> : 'Not playing'}</span>}
-                {lead === me?.id && p.id !== me?.id && <button disabled={busy} onClick={() => act('DELETE', `/people/${p.id}`)}>Take out</button>}
-              </li>
-            ))}
-            {asked.map((p) => <li key={p.id}><b>{p.name}</b><span className="tag">Asked. No answer yet</span><button disabled={busy} onClick={() => act('DELETE', `/people/${p.id}`)}>Take it back</button></li>)}
-          </ul>
-          <div className="row">{again && people.length > 1 && <button onClick={() => write('/party ')}>Say something</button>}<button disabled={busy} onClick={() => act('DELETE')}>{people.length > 1 ? 'Leave the party' : 'Never mind'}</button></div>
-          {!room(party) && <p className="tag">{party.most} is as many as there can be, with those you asked.</p>}
-        </>
-      ) : <p>You are in none. Pick a friend below and invite them, or anybody from their page. A party stays together, however full a place is, and has a chat of its own.</p>}
+      <ul className="party">
+        {id && people.map((p) => (
+          <li key={p.id} data-here={!!p.at || p.id === me?.id || undefined}>
+            <b>{p.id === me?.id ? 'You' : p.name}</b>{p.id === lead && <small>Leads</small>}
+            {p.id !== me?.id && <span className="tag">{p.at ? <Whereabouts at={p.at} /> : 'Not playing'}</span>}
+            {lead === me?.id && p.id !== me?.id && <button disabled={busy} onClick={() => act('DELETE', `/people/${p.id}`)}>Take out</button>}
+          </li>
+        ))}
+        {!id && <li data-here><b>You</b></li>}
+        {asked.map((p) => <li key={p.id}><b>{p.name}</b><span className="tag">Asked. No answer yet</span><button disabled={busy} onClick={() => act('DELETE', `/people/${p.id}`)}>Cancel</button></li>)}
+        {Array.from({ length: Math.max(0, party.most - Math.max(1, people.length) - asked.length) }, (_, i) => <li key={i} className="free">Free</li>)}
+      </ul>
+      {id
+        ? <div className="row">{again && people.length > 1 && <button onClick={() => write('/party ')}>Say something</button>}<button disabled={busy} onClick={() => act('DELETE')}>{people.length > 1 ? 'Leave the party' : 'Never mind'}</button></div>
+        : <p>Invite a friend, or anybody from their page. A party stays together wherever it goes, and has a chat of its own.</p>}
       {said}
     </Part>
   )
 }
 
-function Friends({ again }: { again?: Again }) {
+/** How long ago something was. */
+const days = (ms: number) => { const n = Math.floor(ms / 86_400_000); return n < 1 ? 'less than a day' : n === 1 ? 'a day' : `${n} days` }
+/** How long is left, with the day that has begun. */
+const left = (ms: number) => days(ms + 86_399_999)
+function Friends({ again, all }: { again?: Again; all: Somebody[] | null }) {
   const me = useMe()
+  const party = useParty()
   const { run, busy, said } = useWork()
-  const { data: all } = useServer<Somebody[]>('/api/people', 'people')
   const [open, setOpen] = useState('')
   const [name, setName] = useState('')
   const [done, setDone] = useState('')
+  const [now] = useState(Date.now)
   const others = (all ?? []).filter((p) => p.id !== me?.id)
-  const called = (id?: string) => (id === me?.id ? 'you' : all?.find((p) => p.id === id)?.name)
   const near = livesWith(me)
   const by = (p: Somebody) => (p.at ? 0 : 1)
-  const [asks, friends, mine, asked, blocked] = [others.filter((p) => p.tie === 'asks'), others.filter((p) => p.tie === 'friend').sort((a, b) => by(a) - by(b)), others.filter((p) => near(p) && p.tie !== 'friend'), others.filter((p) => p.tie === 'asked' && !near(p)), others.filter((p) => p.tie === 'blocked')]
-  const act = (work: () => Promise<unknown>) => void run(async () => { setDone(''); await work() })
+  const [asks, friends, pending, blocked] = [others.filter((p) => p.tie === 'asks'), others.filter((p) => p.tie === 'friend' || (near(p) && !p.tie)).sort((a, b) => by(a) - by(b)), others.filter((p) => p.tie === 'asked'), others.filter((p) => p.tie === 'blocked')]
+  const act = (work: () => Promise<unknown>, then = '') => void run(async () => { setDone(''); await work(); setDone(then) })
   /** Whoever is asked needn't be there: it waits for them. */
-  const ask = () => act(async () => {
+  const ask = () => void run(async () => {
+    setDone('')
     const to = await call<{ friends: boolean; name: string }>('POST', '/api/friends', { name: name.trim() })
     setName('')
     setDone(to.friends ? `You and ${to.name} are friends` : `${to.name} was asked. If they aren’t here they will see it when they are`)
   })
-  const list = (people: Somebody[]) => (
-    <ul>
-      {people.map((p) => (
-        <li key={p.id} data-here={!!p.at || undefined}>
-          <button className="somebody" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? '' : p.id)}>
-            <b>{p.name}</b>
-            {(p.host || p.admin || p.banned) && <small>{p.host ? 'Host' : p.admin ? 'Admin' : 'Banned'}</small>}
-            <span className="tag">{p.at ? <Whereabouts at={p.at} /> : p.tie === 'asked' ? 'You asked. No answer yet' : p.tie === 'friend' || near(p) ? 'Not playing' : p.with && called(p.with) ? `Lives with ${called(p.with)}` : ''}</span>
-          </button>
-          {open === p.id && <Doings p={p} again={again} from="social" />}
-        </li>
-      ))}
-    </ul>
+  const invited = (p: Somebody) => [...party.people, ...party.asked].some((m) => m.id === p.id)
+  const one = (p: Somebody, say: ReactNode, quick?: ReactNode) => (
+    <li key={p.id} data-here={!!p.at || undefined}>
+      <div className="friend">
+        <button className="somebody" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? '' : p.id)}>
+          <b>{p.name}</b>
+          {(p.host || p.admin || p.banned) && <small>{p.host ? 'Host' : p.admin ? 'Admin' : 'Banned'}</small>}
+          <span className="tag">{say}</span>
+        </button>
+        {quick}
+      </div>
+      {open === p.id && <Doings p={p} again={again} from="social" />}
+    </li>
   )
   return (
     <Part title="Friends">
+      <form className="byname" onSubmit={(e) => (e.preventDefault(), name.trim() && ask())}>
+        <label>Add a friend<input type="text" value={name} maxLength={25} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Their username" onChange={(e) => (setName(e.target.value), setDone(''))} /></label>
+        <button className="primary" disabled={busy || !name.trim()}>Ask</button>
+      </form>
+      {said}
+      {done && <p role="status">{done}</p>}
       {!all ? <p role="status">Looking who is around…</p> : (
         <>
           {asks.map((p) => (
             <div key={p.id} className="asks">
-              <p><b>{p.name}</b> would like to be your friend. Friends see where you are, and where you live.</p>
-              <div className="row"><button className="primary" disabled={busy} onClick={() => act(() => call('PUT', `/api/friends/${p.id}`))}>Yes</button><button disabled={busy} onClick={() => act(() => call('DELETE', `/api/friends/${p.id}`))}>No</button><button disabled={busy} onClick={() => act(() => call('PUT', `/api/blocks/${p.id}`))}>Block</button></div>
+              <p><b>{p.name}</b> would like to be your friend. Friends see where you are, and where you live.{p.asked && <small>Asked {days(now - p.asked.at)} ago. Runs out in {left(p.asked.until - now)}</small>}</p>
+              <div className="row"><button className="primary" disabled={busy} onClick={() => act(() => call('PUT', `/api/friends/${p.id}`), `You and ${p.name} are friends`)}>Yes</button><button disabled={busy} onClick={() => act(() => call('DELETE', `/api/friends/${p.id}`))}>No</button><button disabled={busy} onClick={() => act(() => call('PUT', `/api/blocks/${p.id}`))}>Block</button></div>
             </div>
           ))}
-          <form className="byname" onSubmit={(e) => (e.preventDefault(), name.trim() && ask())}>
-            <label>Add a friend<input type="text" value={name} maxLength={25} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Their username" onChange={(e) => (setName(e.target.value), setDone(''))} /></label>
-            <button className="primary" disabled={busy || !name.trim()}>Ask</button>
-          </form>
-          {said}
-          {done && <p role="status">{done}</p>}
-          {friends.length ? list(friends) : <p>None yet. Ask somebody whose username you know, or send a link.</p>}
-          {mine.length > 0 && <><h3>You live together</h3>{list(mine)}</>}
-          {asked.length > 0 && <><h3>Waiting for an answer</h3>{list(asked)}</>}
-          {blocked.length > 0 && <><h3>Blocked</h3>{list(blocked)}</>}
-          {me && <div className="row"><button onClick={() => openPlayers(me.name, 'social')}>Your page</button><button onClick={() => openPlayers('', 'social')}>Who is best</button></div>}
+          {friends.length > 0
+            ? <ul>{friends.map((p) => one(p, <>{p.at ? <Whereabouts at={p.at} /> : 'Not playing'}{near(p) && '. Lives with you'}</>, room(party) && !invited(p) && <button disabled={busy} onClick={() => act(() => withParty('PUT', `/people/${p.id}`), `${p.name} has ten minutes to say yes`)}>Invite</button>))}</ul>
+            : pending.length + asks.length === 0 && <p className="none">Nobody yet. Ask somebody whose username you know. They don’t have to be online.</p>}
+          {pending.length > 0 && (
+            <>
+              <h3>Pending</h3>
+              <ul>{pending.map((p) => one(p, p.asked && <>Asked {days(now - p.asked.at)} ago. Runs out in {left(p.asked.until - now)}</>, <button disabled={busy} onClick={() => act(() => call('DELETE', `/api/friends/${p.id}`), `You no longer ask ${p.name}`)}>Cancel</button>))}</ul>
+            </>
+          )}
+          {blocked.length > 0 && <details><summary>Blocked: {blocked.length}</summary><ul>{blocked.map((p) => one(p, '', <button disabled={busy} onClick={() => act(() => call('DELETE', `/api/blocks/${p.id}`))}>Unblock</button>))}</ul></details>}
         </>
       )}
+      {me && <div className="row ends"><button onClick={() => openPlayers(me.name, 'social')}>Your page</button><button onClick={() => openPlayers('', 'social')}>Who is best</button></div>}
     </Part>
   )
 }
@@ -148,9 +163,9 @@ function Invite() {
   const { run, busy, said } = useWork()
   const [codes, setCodes] = useState<Codes | null>(null)
   return (
-    <Part title="Invite a friend">
-      <p>A link makes your friend a player in this world, with a lot of their own to claim. Where you live they see once you are friends in here as well.</p>
-      <button className="primary" disabled={busy} onClick={() => void run(async () => setCodes(await call('POST', '/api/pairings', { friend: true })))}>{codes ? 'Make another link' : 'Make a link'}</button>
+    <Part title="Not playing yet?">
+      <p>A link lets somebody new into this world, with a lot of their own to claim.</p>
+      <button disabled={busy} onClick={() => void run(async () => setCodes(await call('POST', '/api/pairings', { friend: true })))}>{codes ? 'Make another link' : 'Make a link'}</button>
       {said}
       {codes && <Code key={codes.links[0]?.url} codes={codes} />}
     </Part>
@@ -214,7 +229,7 @@ function Admins() {
   const { data: log, load: look } = useServer<Noted[]>('/api/log', 'people')
   return (
     <>
-      <Part title="Reports">
+      <div><Part title="Reports">
         {!reports?.length ? <p>Nothing is open.</p> : (
           <ul>
             {reports.map((r) => (
@@ -229,11 +244,11 @@ function Admins() {
         )}
         {said}
       </Part>
-      <Models after={look} />
-      <Part title="What admins did">
+      <Models after={look} /></div>
+      <div><Part title="What admins did">
         {!log?.length ? <p>Nothing yet.</p> : <ol className="log">{log.map((l) => <li key={l.id}><small>{when(l.at)}</small> <b>{l.who}</b> {DID[l.did] ?? l.did}{l.whom && ` ${l.whom}`}{l.note && l.did !== 'settle' && `${l.did === 'god' ? '' : ','} ${l.note}`}</li>)}</ol>}
         <p className="tag">Nobody can clear this.</p>
-      </Part>
+      </Part></div>
     </>
   )
 }

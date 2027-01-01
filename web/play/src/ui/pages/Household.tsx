@@ -22,7 +22,7 @@ export function WhoLivesHere() {
     <button disabled={busy} onBlur={() => setSure('')} onClick={() => (sure === id ? void run(work) : setSure(id))}>{sure === id ? ask : name}</button>
   )
   return (
-    <Part title="Who lives here">
+    <Part title="Who lives with you">
       {home.mine
         ? <p>Whoever lives with you has the run of the place: the lights, the furniture, all of it. Moving house and changing the building stay with you. Everybody keeps their own story and their own money.</p>
         : <p>This is {home.name}’s home, and yours to use. Furnish it, switch what you like. Moving it, changing the building and asking people in is up to {home.name}.</p>}

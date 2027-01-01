@@ -45,7 +45,7 @@ export function Doings({ p, again, from }: { p: Somebody; again?: Again; from?: 
     <div className="doings">
       <div className="row">
         {from && p.tie !== 'blocked' && <button onClick={() => openPlayers(p.name, from)}>Their page</button>}
-        {p.tie === 'asked' && button('Take it back', () => call('DELETE', `/api/friends/${p.id}`))}
+        {!from && p.tie === 'asked' && button('Cancel the request', () => call('DELETE', `/api/friends/${p.id}`))}
         {p.tie !== 'blocked' && !party.people.some((m) => m.id === p.id) && !party.asked.some((m) => m.id === p.id) && room(party) && button('Invite to your party', () => withParty('PUT', `/people/${p.id}`), `${p.name} has ten minutes to say yes`)}
         {again && p.tie !== 'blocked' && <button onClick={() => write(`/whisper ${p.name} `)}>Whisper</button>}
         {close && !near(p) && p.home && game && <button disabled={busy} onClick={() => void run(async () => { const no = visit(p, again); if (no) throw new Error(no) })}>Visit</button>}

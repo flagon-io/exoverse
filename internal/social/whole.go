@@ -44,7 +44,7 @@ func (s *Service) Whole(ctx context.Context, id string) (*Whole, error) {
 	}{
 		{&w.Friends, "SELECT CASE WHEN asker = $1 THEN asked ELSE asker END, since FROM social.friends WHERE (asker = $1 OR asked = $1) AND since IS NOT NULL ORDER BY 2"},
 		// that somebody said no is theirs to tell
-		{&w.Asked, "SELECT asked, created_at FROM social.friends WHERE asker = $1 AND since IS NULL ORDER BY 2"},
+		{&w.Asked, "SELECT asked, created_at FROM social.friends WHERE asker = $1 AND since IS NULL AND NOT withdrawn ORDER BY 2"},
 		{&w.Asks, "SELECT asker, created_at FROM social.friends WHERE asked = $1 AND since IS NULL AND declined_at IS NULL ORDER BY 2"},
 		{&w.Refused, "SELECT asker, declined_at FROM social.friends WHERE asked = $1 AND declined_at IS NOT NULL ORDER BY 2"},
 		{&w.Blocked, "SELECT other, created_at FROM social.blocks WHERE account = $1 ORDER BY 2"},

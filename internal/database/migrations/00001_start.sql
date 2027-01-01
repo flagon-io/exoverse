@@ -487,13 +487,15 @@ CREATE INDEX ideas_account ON ideas.ideas (account, created_at);
 -- ---------- social: playing together ----------
 
 CREATE SCHEMA social;
--- since: from when on they are friends. Until then one of them has asked, and declined_at is when the other one said no.
+-- since: from when on they are friends. Until then one of them has asked, which runs out after a while, and declined_at is when the other one
+-- said no. Whoever asked isn't told that, and can take it back as if nobody had: withdrawn.
 CREATE TABLE social.friends (
   asker       uuid NOT NULL,
   asked       uuid NOT NULL,
   created_at  timestamptz NOT NULL DEFAULT now(),
   since       timestamptz,
   declined_at timestamptz,
+  withdrawn   boolean NOT NULL DEFAULT false,
   PRIMARY KEY (asker, asked),
   CHECK (asker <> asked)
 );
