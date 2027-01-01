@@ -88,3 +88,15 @@ it('is the same player after the page was loaded again, and another one in a sec
   startLine(() => {}, () => {}).close()
   expect(now().url).toBe(url)
 })
+it('says where one goes once a second while nobody is near, and hardly anything while one stands', () => {
+  const line = startLine(() => {}, () => {})
+  now().up()
+  const at = (x: number) => ({ ...here, at: { ...here.at, x } })
+  for (let i = 0; i < 50; i++) line.tell(at(i), 0.1)
+  expect(now().sent.length).toBeGreaterThanOrEqual(5)
+  expect(now().sent.length).toBeLessThan(8)
+  const so_far = now().sent.length
+  for (let i = 0; i < 100; i++) line.tell(at(49), 0.1)
+  expect(now().sent.length).toBeLessThanOrEqual(so_far + 1)
+  line.close()
+})

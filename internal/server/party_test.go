@@ -250,6 +250,7 @@ func TestAPartyFindsItselfInAFullPlaceAcrossServers(t *testing.T) {
 	x, y := c, c
 	cluster(t, &x, &y)
 	one, two := alone(t, x), alone(t, y)
+	one.meets(0)
 	host, ann, ben, cleo := one.enter("Host"), one.enter("Ann"), one.enter("Ben"), one.enter("Cleo")
 	all := []*somebody{host, ann, ben, cleo}
 	for i, who := range all {
@@ -262,7 +263,7 @@ func TestAPartyFindsItselfInAFullPlaceAcrossServers(t *testing.T) {
 	}
 	// two and two
 	near := func(who *somebody) []string {
-		a, b := one.app.play.Near(who.id), two.app.play.Near(who.id)
+		a, b := one.near(who), two.near(who)
 		if !slices.Equal(a, b) {
 			return []string{"they don't agree"}
 		}

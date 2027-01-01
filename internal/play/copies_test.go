@@ -44,7 +44,7 @@ func crowded(t *testing.T, crowd, servers int) *town {
 	quiet := slog.New(slog.DiscardHandler)
 	for range servers {
 		s := NewService(b, nil, live.NewTeller(b, quiet), nil, quiet)
-		s.Crowd = crowd
+		s.Crowd, s.Meeting = crowd, anywhere
 		s.Ties = func(_ context.Context, who string) (Ties, error) {
 			w.mu.Lock()
 			defer w.mu.Unlock()
@@ -141,7 +141,7 @@ func (w *town) fair() {
 			p.mu.Lock()
 			sees := p.sees[other]
 			p.mu.Unlock()
-			want := hears(p.at, o.at) && (p.copy == o.copy || p.party != "" && p.party == o.party)
+			want := close(p.at, o.at, false) && p.player.on.Public && o.player.on.Public && (p.copy == o.copy || p.party != "" && p.party == o.party) || p.at.With == o.id || o.at.With == p.id
 			if sees != want {
 				w.t.Fatalf("%s in copy %d sees %s in copy %d: %v, want %v", name, p.copy, other, o.copy, sees, want)
 			}
@@ -289,7 +289,9 @@ func TestAPartyIsAlwaysTogether(t *testing.T) {
 		w.fair()
 		// and one who comes later lands with them, full or not
 		w.belong("them", append(who, "late")...)
-		if p := w.comes("late", 2); p.in() != lead {
+		late := w.comes("late", 2)
+		synctest.Wait()
+		if p := late; p.in() != lead {
 			t.Errorf("late is in %d and not in %d", p.in(), lead)
 		}
 		// however many more come
@@ -401,12 +403,14 @@ func TestWhoeverRidesAlongIsWhereThePilotIs(t *testing.T) {
 	eachWay(t, 4, func(t *testing.T, w *town) {
 		pilot, rider := w.comes("pilot", 300), w.comes("rider", 300)
 		synctest.Wait()
+		pilot.on.move(pilot.player, flying(300))
+		synctest.Wait()
 		in := at(300)
 		in.With = pilot.id
 		rider.on.move(rider.player, in)
 		w.come(16, "a", 0)
 		for e := 290; e >= 0; e -= 10 {
-			pilot.goes(e)
+			pilot.on.move(pilot.player, flying(e))
 			in := at(e)
 			in.With = pilot.id
 			rider.on.move(rider.player, in)
@@ -434,7 +438,7 @@ func TestOnlyThoseInTheSameCopyHearWhatIsSaid(t *testing.T) {
 				}
 			}
 			slices.Sort(want)
-			if got := s.Near(n); !slices.Equal(got, want) {
+			if got, err := s.Near(context.Background(), n); err != nil || !slices.Equal(got, want) {
 				t.Errorf("%s is heard by %v, want %v", n, got, want)
 			}
 			for o, at := range s.Present(Frame{}, n) {

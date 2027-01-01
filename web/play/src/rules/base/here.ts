@@ -37,8 +37,5 @@ export type ShipAt = z.infer<typeof SHIP>
 export type OutAt = z.infer<typeof OUT>
 /** What the server says: who is near and where, who left, and how many there are to tell where one is. */
 export type Told = { kind: 'here'; id: string; /** Whose account it is. */ who: string; name: string; here: Here } | { kind: 'gone'; id: string } | { kind: 'near'; count: number } | { kind: 'you'; /** What one is called on the line oneself. */ id: string } | { kind: 'beat' } | { kind: 'full'; /** How many can play at once. The line is closed after it, and tried again. */ count: number }
-/** Tiles between two players who still hear of each other: from the ground, and when one of them is in the air. */
-export const [EARSHOT, IN_THE_AIR] = [5, 40]
+/** How many tiles one is from another. Who hears of whom the server decides alone: see internal/play/hears.go. */
 export const apart = (a: Here, b: Here) => Math.max(Math.abs(a.at.e - b.at.e), Math.abs(a.at.s - b.at.s))
-/** Whether two players hear of each other. Off the earth there are so few that everybody does. */
-export const hears = (a: Here, b: Here) => (a.out || b.out ? !!a.out && !!b.out : apart(a, b) <= (a.ship?.up || b.ship?.up ? IN_THE_AIR : EARSHOT))

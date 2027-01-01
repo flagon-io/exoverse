@@ -28,7 +28,7 @@ const (
 // Others are what the rest of the server does for this.
 type Others struct {
 	// Near is who is close enough to hear somebody talk, and Playing whether they walk around at all.
-	Near    func(who string) []string
+	Near    func(ctx context.Context, who string) ([]string, error)
 	Playing func(who string) bool
 	// Mates are those who live with somebody, themselves included.
 	Mates func(ctx context.Context, who string) ([]string, error)

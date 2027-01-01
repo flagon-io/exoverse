@@ -64,6 +64,7 @@ import type { View } from '@/ui/Stack'
 import { load, save } from '@/engine/base/storage'
 import { visiting } from '@/state/visited'
 import { me as myself, nest } from '@/state/me'
+import { housemate } from '@/state/people'
 import { fellow, party } from '@/state/party'
 import { startTitles } from '@/state/titles'
 import { startFall } from './fall'
@@ -730,6 +731,15 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   function leadOf(): Lead | null {
     const o = company.lead()
     return o && { ship: o.here.ship, out: o.here.out, age: ageOf(o) }
+  }
+  let warned = false
+  /** Tells whoever flies home with somebody who may not know where that is, before they are there. Says whether they have been told. */
+  function guests(x: number, z: number) {
+    const [with_, home] = [sail.aboard() && !sail.seat() ? company.riders().filter((o) => !housemate(o.who, myself()?.id)) : [], hood.home()]
+    const there = (sail.homing() && !sail.goal()) || Math.hypot(home.x - x, home.z - z) < 3000
+    if (!with_.length || !there) return false
+    if (!warned) note(`${new Intl.ListFormat('en').format(with_.map((o) => o.name))} will see where you live if you land at home`, 'guests')
+    return true
   }
   /** For whoever rides along: the seat they have, or the wheel once the pilot is gone. */
   function guest(): Lead | null {
@@ -1567,6 +1577,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
 
     forecast(seconds, x, z)
     weather.tick(w.y > 5000 ? 'clear' : outside, v.eyes.position, covered, travelling() ? seconds * 40 : seconds, hard, live && real ? Math.min(30, real.wind) : 7)
+    if (count % 30 === 0) warned = guests(x, z)
     if (count % 30 === 0) hood.snow(icy ? 1 : weather.lying(), icy)
     sky.tick(v.eyes.position, seconds)
     sky.thin(sail.hazy(), aloft ? Math.min(1, Math.max(0, w.y - 500) / 5000) : 0)

@@ -185,8 +185,16 @@ func New(ctx context.Context, cfg config.Config, log *slog.Logger) (*App, error)
 			return play.Ties{}, err
 		}
 		mates, err := a.homes.Household(ctx, who)
-		return play.Ties{Party: at.Party, Lead: at.Lead, Close: append(friends, mates...)}, err
+		if err != nil {
+			return play.Ties{}, err
+		}
+		home, err := a.homes.Shared(ctx, who)
+		if err != nil {
+			return play.Ties{}, err
+		}
+		return play.Ties{Party: at.Party, Lead: at.Lead, Close: append(friends, mates...), Sees: home.Sees, SeenBy: home.SeenBy, Yards: home.Yards}, nil
 	}
+	a.play.Meeting = a.homes.Meeting
 	if a.who != nil {
 		a.together()
 	}

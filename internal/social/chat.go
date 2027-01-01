@@ -135,7 +135,9 @@ func (s *Service) say(ctx context.Context, me *accounts.Account, to string, whom
 	switch to {
 	case near:
 		// whoever is alone can talk to themselves
-		heard = s.do.Near(me.ID)
+		if heard, err = s.do.Near(ctx, me.ID); err != nil {
+			return Answer{}, err
+		}
 	case friends:
 		if heard, err = s.circle(ctx, me.ID); err != nil {
 			return Answer{}, err

@@ -338,7 +338,11 @@ func (s *Service) whoIsThere(ctx context.Context, me *accounts.Account, _ string
 	if err != nil {
 		return Answer{}, err
 	}
-	b, err := list("Near you: ", "Nobody is near", slices.DeleteFunc(s.do.Near(me.ID), func(id string) bool { return slices.Contains(apart, id) }))
+	near, err := s.do.Near(ctx, me.ID)
+	if err != nil {
+		return Answer{}, err
+	}
+	b, err := list("Near you: ", "Nobody is near", slices.DeleteFunc(near, func(id string) bool { return slices.Contains(apart, id) }))
 	return told(err, a, b)
 }
 

@@ -2742,11 +2742,13 @@ Players can't give each other goods or money yet.
 | From episode | With others |
 |---|---|
 | 1 | Nobody. The world is yours while you learn it |
-| 3 | You see people, talk, visit and ride along |
+| 3 | You see people at places worth seeing, talk, visit and ride along |
 | 25 | A spoonful of Mother for a friend. Company in the lab |
 | 41 | Bases, and whole planets to hold |
 | 47 | Green portals for each other |
 | 57 | Allhours, where everybody meets |
+
+**You meet players where there is something to see:** at landmarks, capitols and Visitors' Bureaus, and off the earth. On your own street you are by yourself, with whoever lives with you and whoever you gave a key to ([why](server.md#who-hears-of-whom)).
 
 **You see players early, but not their doors.** A door only takes whoever has got that far: until you have made your own green, somebody else's is light on a wall, and you are told so.
 
@@ -2799,6 +2801,10 @@ The chain that is there now stays playable until each new piece takes its place.
 - **Places of the story are made,** with their map data, a centerpiece, an inside and one moment.
 - **The player is the one who discovers things.** Everybody one meets is onto something and can't put it together.
 - **One main line, and episodes around it** that bring achievements, money and odd things, and are never needed.
+- **Nobody can link a username to a home unless that player shared it** (the user, January 1, 2027: "so we protect people, and make the game fun for real life"). Real streets and real homes stay. [Who hears of whom](server.md#who-hears-of-whom) is one rule on the server.
+  - **Chosen over** friends and parties who see each other on any street. That is more fun, and the place where somebody vanishes each evening is their home.
+  - **A stranger may ride along to somebody's home.** The pilot is told before landing, and it is up to them.
+  - **What is left:** whoever lives with somebody or ever had a key can tell others; a house can be recognized by who knows it in real life; and somebody last seen at a Bureau next to few houses lives in one of few.
 - **No standing line of keys** (December 2026). The screen names a key only for what is right in front of you. Everything else is on the controls page.
 - **One set of actions, for keys and controllers** (December 2026). A button of a controller is a key by another name, so no quest or toy needs to know about it. Hints are written with keys, and shown with buttons to whoever has them in their hands.
 - **On foot, the jetpack is the only way to fly.** It comes with the ship (quest `ship`), and has a ceiling: 80 feet at first, 300 and 1,000 with better flames. It isn't fast either, until one buys fins. Free flight is for whoever runs the place.

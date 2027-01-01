@@ -354,6 +354,8 @@ export function startCompany(scene: T.Scene, hood: Neighborhood, paper: string) 
     /** Which seat is one's own there. */
     seat: () => (riding ? Math.min(3, 1 + crew(riding).indexOf(line.id())) : 0),
     ride(id: string | null) { riding = id },
+    /** Who rides along with oneself. */
+    riders: () => [...others.values()].filter((o) => o.here.with === line.id()) as Other[],
     /** Somebody's ship to get into, where one stands. */
     nearShip(x: number, y: number, z: number) {
       return [...others.values()].find((o) => o.at && !o.here.out && Math.abs(o.at.y - lift(x, z) - STANDS - y) < 9 && Math.hypot(o.at.x - x, o.at.z - z) < REACH + 6 && crew(o.id).length < 3) ?? null

@@ -37,6 +37,8 @@ type View struct {
 	Signs []Sign `json:"signs,omitempty"`
 	// More will be known in a moment.
 	More bool `json:"more"`
+	// lots: whatever is known of the lots here is in it.
+	lots bool
 	at   Tile
 	turn float64
 }
@@ -542,6 +544,7 @@ func (s *Service) view(ctx context.Context, own *Anchor, t Tile) (*View, error) 
 	}
 	frame := t.Frame(a.Turn)
 	v := &View{Tile: whole, at: t, turn: a.Turn, More: !treesIn || !plotsIn || !signsIn || !aroundIn || !topsIn || !topsKnown}
+	v.lots = plotsIn && (!parcels.mapped || len(parcels.all) > 0)
 	v.East, v.South = t.Sides(a.Turn)
 	v.Buildings, v.Roads, v.Barriers, v.Things = s.roomFor(a, t, whole)
 	v.Beside = around

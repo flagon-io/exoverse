@@ -1,13 +1,16 @@
 package play
 
 import (
+	"context"
 	"log/slog"
 	"testing"
 	"testing/synctest"
 	"time"
 
 	"github.com/flagon-io/exoverse/internal/bus"
+	"github.com/flagon-io/exoverse/internal/clients/homes"
 	"github.com/flagon-io/exoverse/internal/clients/live"
+	"github.com/flagon-io/exoverse/internal/geo"
 )
 
 // ears is somebody who writes down what they are told.
@@ -30,9 +33,23 @@ func world(t *testing.T) *Service {
 		t.Fatal(err)
 	}
 	t.Cleanup(b.Close)
-	return NewService(b, nil, live.NewTeller(b, slog.New(slog.DiscardHandler)), nil, slog.New(slog.DiscardHandler))
+	s := NewService(b, nil, live.NewTeller(b, slog.New(slog.DiscardHandler)), nil, slog.New(slog.DiscardHandler))
+	s.Meeting = anywhere
+	return s
+}
+
+// anywhere is a world in which strangers can meet on every tile.
+func anywhere(context.Context, geo.Tile) (*homes.Meeting, error) {
+	return &homes.Meeting{Known: true, Rounds: [][3]float64{{0, 0, 1e6}}}, nil
 }
 func at(e int) *where { return &where{At: spot{E: e + 1000, S: 1000}} }
+
+// flying is somebody at the wheel of a ship up there.
+func flying(e int) *where {
+	w := at(e)
+	w.Ship = &ship{At: w.At, Y: 500, Up: true}
+	return w
+}
 
 func TestALineThatBrokeIsTheSamePlayerAgain(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
@@ -76,19 +93,19 @@ func TestOneOnlyRidesWithSomebodyWhoIsThere(t *testing.T) {
 		s := world(t)
 		one, two := ears{newMail()}, ears{newMail()}
 		pilot, rider := s.join("ada", "Ada", "", Frame{}, nil, Ties{}, one.say, func() {}), s.join("ben", "Ben", "", Frame{}, nil, Ties{}, two.say, func() {})
-		s.move(pilot, at(0))
+		s.move(pilot, flying(0))
 		s.move(rider, at(3000))
 		synctest.Wait()
 		far := at(3000)
 		far.With = pilot.id
 		s.move(rider, far)
-		s.move(pilot, at(0))
+		s.move(pilot, flying(0))
 		if two.heard("here", pilot.id) > 0 {
 			t.Error("whoever is far off can't listen in on them")
 		}
-		near := at(1)
+		near := at(0)
 		s.move(rider, near)
-		near = at(1)
+		near = at(0)
 		near.With = pilot.id
 		synctest.Wait()
 		s.move(rider, near)
@@ -96,7 +113,7 @@ func TestOneOnlyRidesWithSomebodyWhoIsThere(t *testing.T) {
 		away.With = pilot.id
 		s.move(rider, away) // the ship is faster than its own word
 		two.heard("", "")
-		s.move(pilot, at(1900))
+		s.move(pilot, flying(1900))
 		if two.heard("here", pilot.id) == 0 {
 			t.Error("whoever rides along hears of them wherever they go")
 		}

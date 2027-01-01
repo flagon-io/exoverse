@@ -49,9 +49,11 @@ export const names = () => [...new Map([...[...faces.values()].filter((f) => f !
 /** What a name over a head is written on: gold for whoever looks after this world, a color of its own for one's party, and white for everybody else. */
 export const plate = (who: string) => (face(who)?.admin ? '#ffd23f' : fellow(who) ? PARTY : '#ffffff')
 /** Whether somebody is a friend, is in one's party, or lives in the same home as oneself. */
-export function close(who: string, self: string | undefined) {
+export const close = (who: string, self: string | undefined) => fellow(who) || all.find((p) => p.id === who)?.tie === 'friend' || housemate(who, self)
+/** Whether somebody lives in the same home as oneself. */
+export function housemate(who: string, self: string | undefined) {
   const [they, one] = [all.find((p) => p.id === who), all.find((p) => p.id === self)]
-  return fellow(who) || !!they && (they.tie === 'friend' || (!!one && (they.with ?? they.id) === (one.with ?? one.id)))
+  return !!they && !!one && (they.with ?? they.id) === (one.with ?? one.id)
 }
 export function watchPeople(l: () => void) {
   listeners.add(l)

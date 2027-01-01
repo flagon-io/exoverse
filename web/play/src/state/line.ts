@@ -1,9 +1,10 @@
-/** The line to the other players: a socket that is opened again whenever it breaks, and stays quiet while nobody is near. */
+/** The line to the other players: a socket that is opened again whenever it breaks, and says little while nobody is near. */
 import { fresh } from '@/rules/base/fresh'
 import { apart, type Here, type Told } from '@/rules/base/here'
 
 const OFTEN = 0.1 // seconds between two words about oneself while someone is near
-const SELDOM = 20 // and while nobody is, unless one gets to another tile
+const ALONE = 1 // and while nobody is but one moves: the server has to know when one comes to where others are
+const SELDOM = 20 // and while one stands still
 /** The server says something every ten seconds. A line that is silent for this long is dead, whatever the browser thinks. */
 const DEAD = 25_000
 /** So long the others stay where they were when the line breaks, and then again until they have all been heard of. */
@@ -91,7 +92,7 @@ export function startLine(hear: (t: Extract<Told, { kind: 'here' | 'gone' }>) =>
     tell(here: Here, seconds: number) {
       since += seconds
       if (socket?.readyState !== WebSocket.OPEN) return
-      const due = !said || since > SELDOM || (since > OFTEN && (apart(said, here) > 0 || said.with !== here.with || !!said.out !== !!here.out || (near > 0 && !same(said, here))))
+      const due = !said || since > SELDOM || (since > OFTEN && (apart(said, here) > 0 || said.with !== here.with || !!said.out !== !!here.out || (since > (near > 0 ? OFTEN : ALONE) && !same(said, here))))
       if (!due) return
       socket.send(JSON.stringify(here))
       said = here

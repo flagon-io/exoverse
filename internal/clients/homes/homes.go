@@ -479,6 +479,8 @@ type Answers interface {
 	LivedOn(ctx context.Context, at geo.LatLon) (Lived, error)
 	Bar(ctx context.Context, by, home, why string) error
 	Unbar(ctx context.Context, by, home string) error
+	Meeting(ctx context.Context, t geo.Tile) (*Meeting, error)
+	Shared(ctx context.Context, who string) (*Shared, error)
 }
 
 // Answer has the domain answer. now: what every device in somebody's home does, which another package of the domain knows.
@@ -534,6 +536,8 @@ func Answer(d *calls.Desk, s Answers, now func(ctx context.Context, who string) 
 		return done(s.ShowWork(ctx, in.By, in.ID, in.In))
 	})
 	calls.Answer(d, livedOn, s.LivedOn)
+	calls.Answer(d, meeting, s.Meeting)
+	calls.Answer(d, shared, s.Shared)
 	calls.Answer(d, bar, func(ctx context.Context, in barring) (calls.None, error) {
 		return done(s.Bar(ctx, in.By, in.Home, in.Why))
 	})

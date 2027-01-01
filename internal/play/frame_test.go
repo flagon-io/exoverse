@@ -52,7 +52,7 @@ func TestTwoWhoseHomesLieDifferentlyMeanTheSamePlace(t *testing.T) {
 
 func TestTheWorldGoesOnBehindTheDateLine(t *testing.T) {
 	near := func(e int) *where { return &where{At: spot{e, 500, 0, 0}} }
-	if !hears(near(geo.N-1), near(1)) || hears(near(geo.N-1), near(9)) {
+	if !close(near(geo.N-1), near(1), false) || close(near(geo.N-1), near(9), false) {
 		t.Error("two next to each other on both sides of it")
 	}
 	found := false

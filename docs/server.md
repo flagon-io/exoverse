@@ -378,13 +378,38 @@ The server sends a Content-Security-Policy with every page of the game (`interna
 - **From the first release on, nothing that breaks is deployed.** The server from before runs on the new tables for a moment, and for good if a deploy is taken back, so each change has to do for both. A server starts on tables that are newer than it. What would break is taken apart into deploys of their own ([the pattern](https://www.syntaqx.com/docs/database/zero-downtime-migrations)): add the new next to the old; write both; copy what is there, as a job and in batches; read the new; stop writing the old; and drop it last and alone, one deploy later at least. Never rename or change a type in one step. `exoverse migrate` brings up the tables and ends, and Fly runs it before it replaces the machine. A change that waits more than 5 seconds for a table gives up. An index on a table with something in it is made `CONCURRENTLY`, in a file with `-- +goose NO TRANSACTION`. From then on a file that has been used is never touched again, and a change is another file.
 - **What we name ourselves is a `uuid`,** in Go a string from `secret.ID()` (UUIDv7, so an index grows at its end). What others name is `text`: lots, tiles, sites, apps, devices on a plan. Nobody is `NULL`, never an empty string. An id in an address that is none gets a 404.
 
+### Who hears of whom
+
+A username that shows up in front of a house says who lives there. So the server decides who hears of whom (`internal/play/hears.go`), and everything that says who is near goes by it: where somebody is, that they are gone, how many are near, their ship, riding along, the chat near by, and `/who`.
+
+| Where they are | Who hears of them, if close enough |
+| --- | --- |
+| Anywhere on the earth, on foot, at the wheel or in the air | Whoever they live with, and whoever has a key to their home |
+| In front of something public | Everybody who stands in front of it as well |
+| On the ground of a home that is not theirs | Besides, whoever is there too, may know that home, and is a friend or in the same party |
+| In a ship that is under way | Besides, everybody who sits in it |
+| Off the earth | Everybody off the earth |
+
+- **Friends and a party are strangers here.** If they saw somebody everywhere but at home, the gap would say where that is. So a friend without a key sees them where strangers do. What it costs: two friends can't walk down an ordinary street together unless they gave each other a key.
+- **It goes one way.** A key shows its owner to whoever has it, and says nothing about the home of whoever has it.
+- **Public is** what stands within 40 feet of the ground of a landmark or capitol, or of a Visitors' Bureau. A lot wins over it, whether somebody lives there or only could. The server knows all of it by itself (`internal/world/meeting.go`), and what a page says about itself changes nothing. As long as the map or the lots of a tile aren't there, nothing on it is public.
+- **No looser rule in the air.** Whoever has a key hears of a ship from 40 tiles off; for strangers it is five, and both have to be over something public.
+- **It is over at once.** Whoever steps away from a landmark is gone for those who have no key, and the last they heard is from in front of it. So is whoever takes a key back.
+- **A ship that stands somewhere** is left out for those who may not know of that spot, and so is one that comes flying when it is called.
+- **Off the earth** nobody is told where somebody was on it.
+- **A seat is given by the server too.** One gets in next to a ship whose pilot one hears of. When it comes down where one may not know of the pilot, one is on one's own.
+- **What is said near by** is heard by those who see each other. Nobody listens in unseen.
+- **If nobody can say who belongs to whom,** because a part of the server is away, they belong to nobody until it is back.
+
+What it doesn't do is in [the decision](progression.md#decided).
+
 ### When a place is full
 
 A browser copes with a crowd by itself ([how](engine.md#a-crowd)), but it still hears of everybody near, and so does everybody else: a hundred in one spot are a hundred thousand words a second when all of them walk. So a place that gets too full is split into copies (`internal/play/copies.go`).
 
-- **A copy is of a place, not of the world.** Homes, the map, the story and what one owns are the same in all of them. Only whom one sees and hears differs. Most of the earth never has more than one.
+- **A copy is of a place, not of the world.** Homes, the map, the story and what one owns are the same in all of them. Only whom one sees and hears differs. There are only copies where strangers can meet: nowhere else is there a crowd to split.
 - **`EXOVERSE_CROWD` is how many fit into one,** 60 if nothing else is said, and `0` never splits. A place is what one hears of: five squares of the map in each direction. Whoever comes goes into the first copy with room.
-- **A party is always together.** They see and hear each other in whichever copy they are, and everybody in it goes to where its lead is, also into a full one.
+- **A party is always together.** Where strangers can meet, they see and hear each other in whichever copy they are, and everybody in it goes to where its lead is, also into a full one.
 - **Friends and housemates come next.** Whoever arrives goes to where theirs are, even if it is full, up to twice the number. Strangers stop at the number itself.
 - **Nobody ends up alone.** People who are in one copy and walk together into a full place may overfill it. At one and a half times the number, those who came last go on into another copy, half the number of them at once.
 - **They grow together again** once two of them fit into one.

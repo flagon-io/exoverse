@@ -43,6 +43,9 @@ func (s *Service) line(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "They have no home yet", http.StatusConflict)
 		return
 	}
+	s.mu.Lock()
+	turns := s.turns
+	s.mu.Unlock()
 	var apart []string
 	if s.Apart != nil {
 		if apart, err = s.Apart(r.Context(), me.ID); err != nil {
@@ -86,6 +89,11 @@ func (s *Service) line(w http.ResponseWriter, r *http.Request) {
 			stop() // they come again, and hear everything anew
 		}
 	}, stop)
+	s.mu.Lock()
+	if s.turns != turns {
+		go s.again(p) // somebody may have taken a key back since that was looked up
+	}
+	s.mu.Unlock()
 	gone := s.broke
 	defer func() { gone(p) }()
 	say.put(told{Kind: "you", ID: p.id})

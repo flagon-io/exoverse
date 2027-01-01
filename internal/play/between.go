@@ -3,11 +3,8 @@ package play
 import (
 	"context"
 	"encoding/json/v2"
-	"math"
 	"slices"
 	"time"
-
-	"github.com/flagon-io/exoverse/internal/geo"
 )
 
 // What is between two players, wherever they hang: that they are to have nothing to do with each other, that one of them has to go, and how
@@ -154,34 +151,45 @@ func (s *Service) full(who string) bool {
 	return !all[who] && len(all) >= s.Most
 }
 
-// Near is who hears somebody that talks, without themselves. Off the earth those do who are by the same body, and in
-// a place that is full those in the same copy of it.
-func (s *Service) Near(who string) []string {
+// Near is who hears somebody that talks, without themselves: whoever is close, and hears of them in the world as they do of them. So nobody
+// listens in whom they can't see. Off the earth those do who are by the same body, and in a place that is full those in the same copy of it.
+func (s *Service) Near(ctx context.Context, who string) ([]string, error) {
+	var t Ties
+	if s.Ties != nil {
+		var err error
+		if t, err = s.Ties(ctx, who); err != nil {
+			return nil, err
+		}
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	last := s.last()
 	me, ok := last[who]
 	if !ok {
-		return nil
+		return nil, nil
 	}
 	var out []string
 	for id, p := range last {
-		if id != who && same(me, p) && within(me.At, p.At, voice) {
+		if id != who && same(me, p) && within(me.At, p.At, voice) && t.both(me, p) {
 			out = append(out, id)
 		}
 	}
 	slices.Sort(out)
-	return out
+	return out, nil
+}
+
+// both says whether two hear of each other, for the one whose ties these are.
+func (t Ties) both(me, they presence) bool {
+	if me.On.Public && they.On.Public || me.Ship != "" && me.Ship == they.Ship {
+		return true
+	}
+	tied := slices.Contains(t.Close, they.Who) || t.Party != "" && t.Party == they.Party
+	home := tied && me.On.Home != "" && me.On.Home == they.On.Home
+	return (home && !they.On.Lives || slices.Contains(t.Sees, they.Who)) && (home && !me.On.Lives || slices.Contains(t.SeenBy, they.Who))
 }
 func within(a, b *At, feet float64) bool {
 	if a.Out != "" || b.Out != "" {
 		return a.Out == b.Out
 	}
-	t := geo.Tile{a.E, a.S}
-	e, so := t.Steps(geo.Tile{b.E, b.S})
-	if max(e, -e, so, -so) > earshot {
-		return false
-	}
-	east, south := t.Sides(0)
-	return math.Hypot(b.X-a.X+float64(e)*east[0]+float64(so)*south[0], b.Z-a.Z+float64(e)*east[1]+float64(so)*south[1]) <= feet
+	return a.feet(b.spot) <= feet
 }

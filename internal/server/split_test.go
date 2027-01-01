@@ -99,7 +99,7 @@ func apart(t *testing.T, c config.Config) *place {
 	p := alone(t, front)
 	a := parts["accounts"]
 	p.app = &App{cfg: c, log: p.app.log, db: a.db, who: a.who, social: a.social, players: a.players, story: parts["story"].story, comics: parts["story"].comics,
-		world: parts["homes"].world, house: parts["homes"].house, space: parts["space"].space, ideas: parts["ideas"].ideas, agent: parts["apps"].agent, play: parts["gateway"].play, live: parts["gateway"].live}
+		world: parts["homes"].world, house: parts["homes"].house, space: parts["space"].space, ideas: parts["ideas"].ideas, agent: parts["apps"].agent, play: parts["gateway"].play, live: parts["gateway"].live, homes: parts["gateway"].homes}
 	return p
 }
 
@@ -288,6 +288,7 @@ func TestItMakesNoDifferenceWhichOfTwoServersOneIsOn(t *testing.T) {
 	x, y := c, c
 	cluster(t, &x, &y)
 	one, two := alone(t, x), alone(t, y)
+	one.meets(0)
 	host, ann, ben, cleo := one.enter("Host"), one.enter("Ann"), one.enter("Ben"), one.enter("Cleo")
 	for i, who := range []*somebody{ann, ben, cleo} {
 		who.settle(i, 0)
@@ -297,14 +298,14 @@ func TestItMakesNoDifferenceWhichOfTwoServersOneIsOn(t *testing.T) {
 	page = strings.ReplaceAll(page, " ", "-")
 	a, b, d := ann.play(), away.playAs(page), cleo.at(two).play()
 	for _, l := range []*line{a, b, d} {
-		l.stand(t, 0) // each at home, and they are neighbors
+		l.stand(t, 0) // in front of the same Bureau
 	}
 	is := func(kind, name string) func(m map[string]any) bool {
 		return func(m map[string]any) bool { return m["kind"] == kind && (name == "" || m["name"] == name) }
 	}
 	a.hear(t, "Ben, who is on the other server", is("here", "Ben"))
 	soon(t, "both servers know that they play", func() bool {
-		return one.app.play.Playing(ben.id) && two.app.play.Playing(ann.id) && len(one.app.play.Near(ann.id)) == 2 && len(two.app.play.Near(ben.id)) == 2
+		return one.app.play.Playing(ben.id) && two.app.play.Playing(ann.id) && len(one.near(ann)) == 2 && len(two.near(ben)) == 2
 	})
 
 	// what one says is heard on the other, by whoever it is for
@@ -322,7 +323,7 @@ func TestItMakesNoDifferenceWhichOfTwoServersOneIsOn(t *testing.T) {
 	_ = b.CloseNow()
 	b = ben.playAs(page)
 	b.stand(t, 0)
-	soon(t, "Ben is on the first one now", func() bool { return len(one.app.play.Near(ben.id)) == 2 })
+	soon(t, "Ben is on the first one now", func() bool { return len(one.near(ben)) == 2 })
 	for end := time.After(16 * time.Second); ; {
 		select {
 		case m := <-a.heard:

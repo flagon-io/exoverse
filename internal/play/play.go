@@ -4,6 +4,7 @@
 package play
 
 import (
+	"cmp"
 	"context"
 	"encoding/json/v2"
 	"fmt"
@@ -14,6 +15,7 @@ import (
 
 	"github.com/flagon-io/exoverse/internal/bus"
 	"github.com/flagon-io/exoverse/internal/clients/accounts"
+	"github.com/flagon-io/exoverse/internal/clients/homes"
 	"github.com/flagon-io/exoverse/internal/clients/live"
 	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/secret"
@@ -88,19 +90,6 @@ type site struct {
 	Craft  *[4]float64 `json:"craft"`
 }
 
-// hears says whether two players hear of each other. Off the earth there are so few that everybody does.
-func hears(a, b *where) bool {
-	if a.Out != nil || b.Out != nil {
-		return a.Out != nil && b.Out != nil
-	}
-	e, so := geo.Tile{a.At.E, a.At.S}.Steps(geo.Tile{b.At.E, b.At.S})
-	far := max(e, -e, so, -so)
-	if (a.Ship != nil && a.Ship.Up) || (b.Ship != nil && b.Ship.Up) {
-		return far <= inTheAir
-	}
-	return far <= earshot
-}
-
 type cell struct {
 	out  bool
 	x, z int
@@ -148,6 +137,9 @@ type word struct {
 	Lead  bool   `json:"lead,omitzero"`
 	Copy  int    `json:"copy,omitzero"`
 	Since int64  `json:"since,omitzero"`
+	// On is what ground they are on, and Berth what their ship is on: see hears.go.
+	On    lies `json:"on,omitzero"`
+	Berth lies `json:"berth,omitzero"`
 }
 
 // told is what a client hears: see Told in src/rules/base/here.ts.
@@ -190,6 +182,15 @@ type player struct {
 	since int64
 	// fades are those who went to another copy, and from when on they are seen no more.
 	fades map[string]time.Time
+	// sees are those whose home they may know, and yards the ground of those homes. stale: that couldn't be looked up.
+	sees  map[string]bool
+	holds []link
+	yards []homes.Yard
+	stale bool
+	// pass is the last time they were counted among those who may hear of something.
+	pass int
+	// on is the ground they are on, and berth what their ship is on.
+	on, berth lies
 	// off: their line broke, and they may still come back to it.
 	off bool
 	// when others last heard where they are, by the list of everybody
@@ -210,6 +211,9 @@ type presence struct {
 	At    *At    `json:"at"`
 	Party string `json:"party,omitzero"`
 	Copy  int    `json:"copy,omitzero"`
+	// Ship is which one they are under way in, by its pilot.
+	Ship  string `json:"ship,omitzero"`
+	On    lies   `json:"on,omitzero"`
 	heard time.Time
 }
 
@@ -224,6 +228,8 @@ type Service struct {
 	Apart func(ctx context.Context, who string) ([]string, error)
 	// Ties is whom somebody belongs to.
 	Ties func(ctx context.Context, who string) (Ties, error)
+	// Meeting is where on a tile strangers can meet. Without it, nowhere on the earth.
+	Meeting func(ctx context.Context, t geo.Tile) (*homes.Meeting, error)
 	// Most is how many can be around at once, or 0. Crowd is how many see each other in one place before there is another copy of it, or 0.
 	Most, Crowd int
 
@@ -231,11 +237,16 @@ type Service struct {
 	mine map[string]*player
 	// known is the same by what connects them to others: see links.
 	known map[link]map[string]*player
-	// fades are those who still see somebody that went to another copy.
-	fades map[string]map[string]*player
 	all   map[string]*somebody
-	hears map[cell]func()
-	here  map[string]presence
+	// heardBy are those who hear of somebody right now, so that none of them is left out when that is over.
+	heardBy map[string]map[string]*player
+	listens map[cell]func()
+	ground  map[geo.Tile]*patch
+	asking  chan struct{}
+	// turns counts how often it changed who belongs to whom. round: everybody is looked up again, and more: once more after that.
+	turns, passes int
+	round, more   bool
+	here          map[string]presence
 	// news: pages are about to be told that somebody came or went.
 	news bool
 	// sorts: the crowds are about to be looked at.
@@ -244,7 +255,7 @@ type Service struct {
 }
 
 func NewService(b bus.Bus, who *accounts.Client, l *live.Teller, from func(ctx context.Context, who string) (*Frame, error), log *slog.Logger) *Service {
-	return &Service{bus: b, who: who, live: l, from: from, log: log, mine: map[string]*player{}, known: map[link]map[string]*player{}, fades: map[string]map[string]*player{}, all: map[string]*somebody{}, hears: map[cell]func(){}, here: map[string]presence{}}
+	return &Service{bus: b, who: who, live: l, from: from, log: log, mine: map[string]*player{}, known: map[link]map[string]*player{}, all: map[string]*somebody{}, heardBy: map[string]map[string]*player{}, listens: map[cell]func(){}, ground: map[geo.Tile]*patch{}, asking: make(chan struct{}, asks), here: map[string]presence{}}
 }
 
 // Start listens for who is here, and says again now and then where those are that hang on this server.
@@ -270,9 +281,16 @@ func (s *Service) Start(ctx context.Context) error {
 		stop()
 		return err
 	}
+	still, err := s.bus.Subscribe(live.Subject, s.changed)
+	if err != nil {
+		stop()
+		deaf()
+		return err
+	}
 	go func() {
 		defer stop()
 		defer deaf()
+		defer still()
 		t := time.NewTicker(again)
 		defer t.Stop()
 		for {
@@ -310,8 +328,11 @@ func (s *Service) last() map[string]presence {
 	return last
 }
 
-// same says whether two see each other who are close: they are in the same copy of the place, or in one party.
-func same(a, b presence) bool { return a.Copy == b.Copy || a.Party != "" && a.Party == b.Party }
+// same says whether no crowd is between two who are close: they are in the same copy of the place, in one party or ship, or where there are
+// no copies.
+func same(a, b presence) bool {
+	return a.Copy == b.Copy || !a.On.Public || !b.On.Public || a.Ship != "" && a.Ship == b.Ship || a.Party != "" && a.Party == b.Party
+}
 func (a *At) ground() ground {
 	if a.Out != "" {
 		return ground{out: true}
@@ -329,7 +350,7 @@ func (s *Service) publish(ctx context.Context, subject string, v any) {
 	}
 }
 func (p *player) word(kind string) word {
-	return word{kind, p.id, p.n, p.who, p.name, p.at, p.party, p.lead, p.copy, p.since}
+	return word{kind, p.id, p.n, p.who, p.name, p.at, p.party, p.lead, p.copy, p.since, p.on, p.berth}
 }
 
 // about has the pages look again who is there. When many come at once, after a new start for example, once is enough for all of them.
@@ -365,9 +386,8 @@ func (s *Service) join(who, name, key string, f Frame, apart []string, t Ties, s
 		p.copy, p.since = was.copy, was.since
 		at := was.at
 		s.put(was, nil)
-		for id := range was.fades {
-			s.clear(was, id)
-		}
+		s.deafen(was)
+		p.on, p.berth = was.on, was.berth
 		s.put(p, at)
 	}
 	s.mine[p.id] = p
@@ -385,14 +405,18 @@ func (s *Service) move(p *player, at *where) {
 	was := p.at
 	p.n++
 	at = p.frame.told(at)
-	// whoever rides with somebody hears of them wherever they go, so they have to be there when they get in
-	if at.With != "" && (was == nil || was.With != at.With) {
-		if o := s.all[at.With]; o == nil || o.left || p.apart[o.Who] || !hears(at, o.Here) {
-			at.With = ""
-		}
+	if at.Out != nil {
+		// where they were on the earth is nothing to tell, and nobody out there needs it
+		at.At, at.Y, at.Yaw, at.Car, at.Ship = spot{}, 0, 0, nil, nil
 	}
+	if at.With != "" && !s.rides(p, was, at) {
+		at.With = ""
+	}
+	on := p.on
+	p.at = at
+	other := s.lay(p)
 	s.put(p, at)
-	came := was == nil || !was.ground().beside(at.ground())
+	came := p.on.Public && !on.Public || was == nil || !was.ground().beside(at.ground())
 	moved := false
 	if came || was.ground() != at.ground() || was.With != at.With {
 		moved = s.place(p, came)
@@ -410,7 +434,7 @@ func (s *Service) move(p *player, at *where) {
 	if was != nil {
 		old = spotOf(was)
 	}
-	other := spot.E != old.E || spot.S != old.S || spot.Out != old.Out
+	other = other || spot.E != old.E || spot.S != old.S || spot.Out != old.Out
 	if fresh := !s.isHere(p.who); fresh || other || moved || time.Since(p.shown) > 2*time.Second {
 		s.show(p)
 		if fresh {
@@ -428,7 +452,11 @@ func (s *Service) show(p *player) {
 	s.publish(context.Background(), present, p.presence())
 }
 func (p *player) presence() presence {
-	return presence{ID: p.id, Who: p.who, At: spotOf(p.at), Party: p.party, Copy: p.copy}
+	pr := presence{ID: p.id, Who: p.who, At: spotOf(p.at), Party: p.party, Copy: p.copy, On: p.on}
+	if p.at.With != "" || p.at.flies() {
+		pr.Ship = cmp.Or(p.at.With, p.id)
+	}
+	return pr
 }
 func spotOf(w *where) *At {
 	at := &At{spot: w.At}
@@ -466,9 +494,7 @@ func (s *Service) leave(p *player) {
 	here := p.at
 	s.put(p, nil)
 	p.at = here
-	for id := range p.fades {
-		s.clear(p, id)
-	}
+	s.deafen(p)
 	// they came back to another server
 	if o := s.all[p.id]; o != nil && o.N > p.n {
 		s.listen()
@@ -495,7 +521,7 @@ func (s *Service) listen() {
 	}
 	var fresh []cell
 	for c := range want {
-		if s.hears[c] != nil {
+		if s.listens[c] != nil {
 			continue
 		}
 		stop, err := s.bus.Subscribe(c.subject(), func(_ context.Context, raw []byte) { s.heard(c, raw) })
@@ -503,7 +529,7 @@ func (s *Service) listen() {
 			s.log.Warn("can't hear a part of the world", "error", web.Kind(err))
 			continue
 		}
-		s.hears[c] = stop
+		s.listens[c] = stop
 		s.publish(context.Background(), c.subject(), word{Kind: "ask"})
 		fresh = append(fresh, c)
 	}
@@ -513,18 +539,18 @@ func (s *Service) listen() {
 			s.mu.Lock()
 			defer s.mu.Unlock()
 			for _, c := range fresh {
-				if s.hears[c] != nil {
+				if s.listens[c] != nil {
 					s.publish(context.Background(), c.subject(), word{Kind: "ask"})
 				}
 			}
 		})
 	}
-	for c, stop := range s.hears {
+	for c, stop := range s.listens {
 		if want[c] {
 			continue
 		}
 		stop()
-		delete(s.hears, c)
+		delete(s.listens, c)
 		for id, o := range s.all {
 			if s.mine[id] == nil && o.Here.cell() == c {
 				s.forget(id)
@@ -541,7 +567,7 @@ func (s *Service) heard(c cell, raw []byte) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.hears[c] == nil {
+	if s.listens[c] == nil {
 		return // said just before the last one here left: nobody would ever forget it again
 	}
 	if w.Kind == "ask" {
@@ -583,8 +609,18 @@ func (s *Service) heard(c cell, raw []byte) {
 		}
 		s.meet(p, o, true)
 	}
+	// those who ride with them hear of each other only as long as the ship is under way
+	if old != nil && old.Here.flies() != w.Here.flies() {
+		for _, p := range s.known[link{ship: w.ID}] {
+			for id, other := range s.all {
+				if id != p.id && other.Here.With == w.ID {
+					s.meet(p, other, false)
+				}
+			}
+		}
+	}
 	// who is near whoever hasn't gone anywhere they hear from those
-	if p := s.mine[w.ID]; p != nil && p.at != nil && (!p.looked || old == nil || old.Copy != w.Copy || old.Party != w.Party || old.Here.reach() != w.Here.reach()) {
+	if p := s.mine[w.ID]; p != nil && p.at != nil && (!p.looked || old == nil || old.Copy != w.Copy || old.Party != w.Party || old.On != w.On || old.Here.reach() != w.Here.reach()) {
 		p.looked = true
 		for id, other := range s.all {
 			if id != w.ID {
@@ -599,6 +635,8 @@ type link struct {
 	cell        cell
 	copy        int
 	party, ship string
+	// sees is somebody whose home they may know, and home whose ground they are on.
+	sees, home string
 }
 
 // put has somebody of this server stand somewhere else, or nowhere. It has to be said again when their copy or their party has changed.
@@ -613,6 +651,10 @@ func (s *Service) put(p *player, at *where) {
 		if at.With != "" {
 			now = append(now, link{ship: at.With})
 		}
+		if p.on.Home != "" {
+			now = append(now, link{home: p.on.Home})
+		}
+		now = append(now, p.holds...)
 	}
 	if slices.Equal(now, p.links) {
 		return
@@ -632,14 +674,19 @@ func (s *Service) put(p *player, at *where) {
 }
 
 // within are those of this server who can have to do with somebody: whoever is near in the same copy, in one party, or in one ship with
-// them, and whoever was so until now. Somebody can be in it twice, which does no harm.
+// them, may know their home, or is on the same ground, and whoever was so until now.
 func (s *Service) within(was, o *somebody) []*player {
 	var all []*player
+	s.passes++
+	this := func(p *player) {
+		if p.id != o.ID && p.pass != s.passes {
+			p.pass = s.passes
+			all = append(all, p)
+		}
+	}
 	these := func(l map[string]*player) {
 		for _, p := range l {
-			if p.id != o.ID {
-				all = append(all, p)
-			}
+			this(p)
 		}
 	}
 	add := func(o *somebody) {
@@ -647,10 +694,16 @@ func (s *Service) within(was, o *somebody) []*player {
 			these(s.known[link{cell: c, copy: o.Copy}])
 		}
 		if p := s.mine[o.Here.With]; p != nil {
-			all = append(all, p)
+			this(p)
+		}
+		if o.Here.With != "" {
+			these(s.known[link{ship: o.Here.With}])
 		}
 		if o.Party != "" {
 			these(s.known[link{party: o.Party}])
+		}
+		if o.On.Home != "" {
+			these(s.known[link{home: o.On.Home}])
 		}
 	}
 	add(o)
@@ -658,8 +711,8 @@ func (s *Service) within(was, o *somebody) []*player {
 		add(was)
 	}
 	these(s.known[link{ship: o.ID}])
-	// they are in another copy now, and still seen for a moment
-	these(s.fades[o.ID])
+	these(s.known[link{sees: o.Who}])
+	these(s.heardBy[o.ID])
 	return all
 }
 
@@ -677,24 +730,33 @@ func (s *Service) meet(p *player, o *somebody, moved bool) {
 	if p.at == nil || o.left {
 		return
 	}
-	// whoever rides along hears of the pilot wherever they go
-	aboard := p.at.With == o.ID || o.Here.With == p.id
-	if p.apart[o.Who] || !aboard && !hears(p.at, o.Here) {
+	if !s.hears(p, &o.word) {
 		s.part(p, o.ID)
+		if p.at.With == o.ID {
+			// the ship came down where they may not know of the pilot, so they are on their own
+			at := *p.at
+			at.With = ""
+			p.at = &at
+			s.tell(p)
+		}
 		return
 	}
 	known := p.near[o.ID]
-	if aboard || o.Copy == p.copy || p.party != "" && o.Party == p.party {
-		s.clear(p, o.ID)
+	if o.Copy == p.copy || !p.on.Public || !o.On.Public || s.aboard(p, &o.word) || p.party != "" && o.Party == p.party {
+		delete(p.fades, o.ID)
 	} else if !s.fading(p, o.ID) {
 		s.part(p, o.ID)
 		return
 	}
 	if !known || moved {
-		p.say(told{Kind: "here", ID: o.ID, Who: &o.Who, Name: &o.Name, Here: p.frame.heard(o.Here)})
+		p.say(told{Kind: "here", ID: o.ID, Who: &o.Who, Name: &o.Name, Here: s.tells(p, &o.word)})
 	}
 	if !known {
 		p.near[o.ID] = true
+		if s.heardBy[o.ID] == nil {
+			s.heardBy[o.ID] = map[string]*player{}
+		}
+		s.heardBy[o.ID][p.id] = p
 		p.count()
 	}
 }
@@ -707,10 +769,6 @@ func (s *Service) fading(p *player, id string) bool {
 	until, is := p.fades[id]
 	if !is {
 		p.fades[id] = time.Now().Add(lingers)
-		if s.fades[id] == nil {
-			s.fades[id] = map[string]*player{}
-		}
-		s.fades[id][p.id] = p
 		time.AfterFunc(lingers, func() {
 			s.mu.Lock()
 			defer s.mu.Unlock()
@@ -722,20 +780,24 @@ func (s *Service) fading(p *player, id string) bool {
 	}
 	return time.Now().Before(until)
 }
-func (s *Service) clear(p *player, id string) {
-	if _, is := p.fades[id]; !is {
-		return
+
+// deafen is for somebody who goes: nobody tells them anything any more.
+func (s *Service) deafen(p *player) {
+	for id := range p.near {
+		s.unheard(p, id)
 	}
-	delete(p.fades, id)
-	if delete(s.fades[id], p.id); len(s.fades[id]) == 0 {
-		delete(s.fades, id)
+}
+func (s *Service) unheard(p *player, id string) {
+	if delete(s.heardBy[id], p.id); len(s.heardBy[id]) == 0 {
+		delete(s.heardBy, id)
 	}
 }
 func (p *player) count() { n := len(p.near); p.say(told{Kind: "near", Count: &n}) }
 func (s *Service) part(p *player, id string) {
-	s.clear(p, id)
+	delete(p.fades, id)
 	if p.near[id] {
 		delete(p.near, id)
+		s.unheard(p, id)
 		p.say(told{Kind: "gone", ID: id})
 		p.count()
 	}
@@ -755,7 +817,11 @@ func (s *Service) sweep() {
 		defer telemetry.Beat("sweep")()
 	}
 	for _, p := range s.mine {
+		if p.stale {
+			go s.again(p)
+		}
 		if p.at != nil && !p.off {
+			s.look(p) // what is public there may have changed
 			s.publish(context.Background(), p.at.cell().subject(), p.word("here"))
 			s.publish(context.Background(), present, p.presence())
 		}
@@ -770,5 +836,6 @@ func (s *Service) sweep() {
 			delete(s.here, id)
 		}
 	}
+	s.tidy()
 	s.sort()
 }

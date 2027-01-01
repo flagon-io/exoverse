@@ -24,7 +24,7 @@ func BenchmarkPlaying(b *testing.B) {
 			defer over.Close()
 			quiet := slog.New(slog.DiscardHandler)
 			s := NewService(over, nil, live.NewTeller(over, quiet), nil, quiet)
-			s.Crowd = n.crowd
+			s.Crowd, s.Meeting = n.crowd, anywhere
 			var said, sent, bytes atomic.Int64
 			all := make([]*player, n.players)
 			for i := range all {

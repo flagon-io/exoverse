@@ -338,6 +338,7 @@ func TestAskingToBeFriendsCanBeTakenBackAndRunsOut(t *testing.T) {
 func TestBlockedPeopleHaveNothingToDoWithEachOther(t *testing.T) {
 	aside(t)
 	p := start(t, conf(t))
+	p.meets(0)
 	ann, ben := p.enter("Ann"), p.enter("Ben")
 	ann.settle(0, 0)
 	ben.settle(2, 0)
@@ -414,6 +415,7 @@ func TestBlockedPeopleHaveNothingToDoWithEachOther(t *testing.T) {
 func TestWhatIsSaidIsHeardByWhoeverItIsFor(t *testing.T) {
 	aside(t)
 	p := start(t, conf(t))
+	p.meets(0, 3)
 	ann, ben, cleo, dan := p.enter("Ann"), p.enter("Ben"), p.enter("Cleo"), p.enter("Dan")
 	ann.settle(0, 0)
 	ben.settle(1, 0)
@@ -601,6 +603,7 @@ func TestAdminsAreMadeAndTheHostStays(t *testing.T) {
 func TestKickedAndBanned(t *testing.T) {
 	aside(t)
 	p := start(t, conf(t))
+	p.meets(0)
 	host, ann, ben := p.enter("Host"), p.enter("Ann"), p.enter("Ben")
 	ann.settle(0, 0)
 	ben.settle(1, 0)

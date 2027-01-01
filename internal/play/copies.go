@@ -7,6 +7,7 @@ import (
 	"slices"
 	"time"
 
+	"github.com/flagon-io/exoverse/internal/clients/homes"
 	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/web"
 )
@@ -23,17 +24,34 @@ const (
 	soon    = time.Second
 )
 
-// Ties are those whom somebody is not to lose in a crowd: their party, whether they lead it, and their friends and housemates.
+// Ties are those whom somebody is not to lose in a crowd: their party, whether they lead it, and their friends and housemates. Sees are those
+// whose home they may know, SeenBy those who may know theirs, and Yards the ground of those homes: see hears.go.
 type Ties struct {
 	Party string
 	Lead  bool
 	Close []string
+
+	Sees, SeenBy []string
+	Yards        []homes.Yard
 }
 
 func (p *player) tie(t Ties) {
 	p.party, p.lead, p.close = t.Party, t.Lead, map[string]bool{p.who: true}
 	for _, id := range t.Close {
 		p.close[id] = true
+	}
+	p.stale, p.yards = false, t.Yards
+	p.know(t.Sees)
+}
+
+// know writes down whose home they may know.
+func (p *player) know(all []string) {
+	p.sees, p.holds = map[string]bool{}, nil
+	for _, id := range append([]string{p.who}, all...) {
+		if !p.sees[id] {
+			p.sees[id] = true
+			p.holds = append(p.holds, link{sees: id})
+		}
 	}
 }
 
@@ -66,17 +84,23 @@ func (s *Service) again(p *player) {
 	}
 	if err != nil {
 		s.log.Warn("whom somebody belongs to isn't known", "error", web.Kind(err))
-		return
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.mine[p.id] != p || p.asked != turn {
 		return // they left, or there is newer word already
 	}
-	p.tie(t)
+	if err == nil {
+		p.tie(t)
+	} else {
+		// until somebody can say, they may know of nobody
+		p.stale, p.yards = true, nil
+		p.know(nil)
+	}
 	if p.at == nil {
 		return
 	}
+	s.lay(p)
 	s.place(p, false)
 	s.tell(p)
 	for id, o := range s.all {
@@ -133,16 +157,16 @@ func (g ground) cell() cell {
 	return cell{x: g.e / square, z: g.s / square}
 }
 
-// souls are all whom this server knows of. Of its own it knows the newest, before the bus has brought it.
+// souls are all whom this server knows of where strangers meet: nowhere else is there a crowd. Of its own it knows the newest, before the bus has brought it.
 func (s *Service) souls() []soul {
 	all := make([]soul, 0, len(s.all))
 	for id, p := range s.mine {
-		if p.at != nil {
+		if p.at != nil && p.on.Public {
 			all = append(all, soul{id, p.who, p.party, p.lead, p.at.Bowls != nil, p.copy, p.since, p.at.ground(), p})
 		}
 	}
 	for id, o := range s.all {
-		if s.mine[id] == nil && !o.left {
+		if s.mine[id] == nil && !o.left && o.On.Public {
 			all = append(all, soul{id, o.Who, o.Party, o.Lead, o.Here.Bowls != nil, o.Copy, o.Since, o.Here.ground(), nil})
 		}
 	}
@@ -188,7 +212,7 @@ func (s *Service) place(p *player, came bool) bool {
 		}
 		return p.copy != was
 	}
-	if p.at.Bowls != nil {
+	if !p.on.Public || p.at.Bowls != nil {
 		return false // nobody is taken out of a game
 	}
 	on := p.at.ground()

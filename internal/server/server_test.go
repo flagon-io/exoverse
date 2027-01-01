@@ -1083,6 +1083,7 @@ func TestServersShareTheWork(t *testing.T) {
 			b.ClusterSecret = a.ClusterSecret
 			a.ClusterRoutes, b.ClusterRoutes = []string{fmt.Sprintf("127.0.0.1:%d", b.ClusterPort)}, []string{fmt.Sprintf("127.0.0.1:%d", a.ClusterPort)}
 			one, two := start(t, a), start(t, b)
+			one.meets(0, 3)
 			host, friend := one.enter("Host"), one.enter("Friend")
 			if roles[1] == "gateway" {
 				friend.at(two).ask(http.StatusNotFound, "GET", "/api/me", nil, nil)
@@ -1235,21 +1236,15 @@ func TestEverybodyHasAWorldAroundTheirOwnHome(t *testing.T) {
 	if id == "" || geo.Dist(one[id], two[id]) < 100 {
 		t.Fatalf("%q is at %v for one and at %v for the other", id, one[id], two[id])
 	}
-	mine, theirs := host.play(), friend.play()
-	mine.stand(t, 0)
-	if err := theirs.Write(t.Context(), websocket.MessageText, fmt.Appendf(nil, `{"at":{"e":0,"s":0,"x":%f,"z":%f},"y":0,"yaw":0,"car":null}`, two[id][0], two[id][1])); err != nil {
-		t.Fatal(err)
+	p.bureau(public)
+	mine, theirs := host.opens(), friend.opens()
+	mine.says(public, nil)
+	theirs.says(public, nil)
+	at := mine.hears("Friend", true)["at"].(map[string]any)
+	want := mine.spot(public)
+	if got := (geo.Point{at["x"].(float64), at["z"].(float64)}); geo.Dist(got, geo.Point{want["x"].(float64), want["z"].(float64)}) > 0.5 {
+		t.Errorf("on the map of the host they are at %v, want %v", got, want)
 	}
-	mine.hear(t, "where the friend is on the map of the host", func(m map[string]any) bool {
-		if m["kind"] != "here" {
-			return false
-		}
-		at := m["here"].(map[string]any)["at"].(map[string]any)
-		if got := (geo.Point{at["x"].(float64), at["z"].(float64)}); geo.Dist(got, one[id]) > 0.5 {
-			t.Errorf("they are at %v, want %v", got, one[id])
-		}
-		return true
-	})
 	var all []Somebody
 	host.ask(http.StatusOK, "GET", "/api/people", nil, &all)
 	for _, s := range all {
