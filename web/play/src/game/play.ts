@@ -29,6 +29,7 @@ import { buildMarker } from '@/scene/things/marker'
 import { startBureaus } from '@/game/places/bureaus'
 import { crossingAt, streetAt, tellSpot } from '@/rules/earth/streets'
 import { startMonuments } from '@/scene/earth/monuments'
+import { startNotches } from '@/engine/input/notch'
 import { hold, takeMouse, theirs } from '@/engine/input/keys'
 import { padded, rumble, stick } from '@/engine/input/pad'
 import { LIGHTS } from '@/state/lights'
@@ -187,11 +188,13 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   /** Whether every lot has a color of its own: only when somebody asks for it. */
   let told_ = false
   let carried = 0 // how high the land is under whoever flies, evened out so that hills don't shake them
+  const notches = startNotches()
   const wheel = (e: WheelEvent) => {
     if (hud().over || trip) return
-    if (tillWheel(e.deltaY > 0 ? 1 : -1) || watching()) return e.preventDefault()
+    const by = notches(e)
+    if ((by && tillWheel(by)) || watching()) return e.preventDefault()
     if (sail.aboard()) return e.preventDefault(), sail.zoom(Math.exp(e.deltaY * 0.0011))
-    if (!ghost && !driving) return e.preventDefault(), void (lab.wheel(e.deltaY > 0 ? 1 : -1) || decor.wheel(e.deltaY > 0 ? 1 : -1) || turnTool(rowOf(story(), purse().jetpack, tools().ball), e.deltaY > 0 ? 1 : -1))
+    if (!ghost && !driving) return e.preventDefault(), void (by && (lab.wheel(by) || decor.wheel(by) || turnTool(rowOf(story(), purse().jetpack, tools().ball), by)))
     if (!ghost) return
     e.preventDefault()
     pace_ = ghost = Math.max(6, Math.min(1500, ghost * Math.exp(-e.deltaY * 0.0012)))

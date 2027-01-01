@@ -42,6 +42,7 @@ import { type Eye, EYES, isSight, lieOf, nextEye, SIGHTS } from '@/rules/space/s
 import { AIMS } from '@/rules/space/beyond'
 import { isFar, wholeOf } from '@/rules/space/deep'
 import { buildGlobe, earthSheet, type Globe, globeOf } from '@/scene/earth/globe'
+import { startNotches } from '@/engine/input/notch'
 import { takeMouse, theirs } from '@/engine/input/keys'
 import { padded, rumble, stick } from '@/engine/input/pad'
 import { type Find, startGather } from '@/game/hands/gather'
@@ -1910,11 +1911,13 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     if (drag && far < 5 && e.type === 'pointerup' && e.pointerType === 'mouse') grab()
     drag = null
   }
+  const notches = startNotches()
   const wheel = (e: WheelEvent) => {
     if (hud().over) return
-    if (tillWheel(e.deltaY > 0 ? 1 : -1) || watching()) return e.preventDefault()
+    const by = notches(e)
+    if ((by && tillWheel(by)) || watching()) return e.preventDefault()
     if (helm || aboard) return e.preventDefault(), void (back = Math.max(20, Math.min(110, back * Math.exp(e.deltaY * 0.0011))))
-    if (on) return e.preventDefault(), void (on.camp.wheel(e.deltaY > 0 ? 1 : -1) || ride || turnTo_(rowOf(story(), false), e.deltaY > 0 ? 1 : -1))
+    if (on) return e.preventDefault(), void (by && (on.camp.wheel(by) || ride || turnTo_(rowOf(story(), false), by)))
     e.preventDefault()
     k = Math.max(SMALL, Math.min(LARGE, k * Math.exp(-e.deltaY * 0.0016)))
     glide = null

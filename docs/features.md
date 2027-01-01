@@ -167,7 +167,7 @@ All of them can be walked into, unless it says otherwise.
 
 ## Money and things
 
-- **The server counts it:** a wallet, a belt with ten places, pockets, and storage at home, in the lockers that say STORAGE, in the shed and the garage, and in the wall of drawers in the lab, all with the same contents ([where they stand](homes.md)). Whatever pays or costs is a deed with a most for each kind and hour (`rules/story/money.ts`, `internal/story/`).
+- **The server counts it:** a wallet, a belt with ten places (the wheel goes along it one notch at a time, on a touchpad as well: `engine/input/notch.ts`), pockets, and storage at home, in the lockers that say STORAGE, in the shed and the garage, and in the wall of drawers in the lab, all with the same contents ([where they stand](homes.md)). Whatever pays or costs is a deed with a most for each kind and hour (`rules/story/money.ts`, `internal/story/`).
 - **Shops sell what they have:** a hundred things to eat, carry, wear or put up at home, each of which does something small. What a shop has out follows from its number and the day ([the rules](progression.md#what-it-buys), `rules/things/stock.ts`).
 - **Jobs,** and things to gather: rock, fiber and more to cut.
 - **The counter of the Bureau** buys what is not from here, less for each the more it has, and posts up to three orders a day.
