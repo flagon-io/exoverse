@@ -344,7 +344,8 @@ export function Moving({ onClose, onYou, onOut }: { onClose?: () => void; onYou?
           <Info key={step} about={['your address', 'finding your lot', 'your house'][step]}>
             {step === 0 && !minor && <>
               <p>The house stands where it stands on the real earth, with your street around it. Not your real street? Any other one{us ? ' in the country' : ' on earth'} will do.</p>
-              <p>Only the street and the town are looked up elsewhere. The number stays on this server, and nobody else gets to see where you live or what it looks like inside.</p>
+              <p>Only the street and the town are looked up elsewhere. The number stays on this server.</p>
+              <p>Everybody can see the outside of your house, as they can of any other, and not whose it is. Who lives there, and what it looks like inside, is for whoever lives with you, whoever you give a key, and the admins of this server.</p>
             </>}
             {step === 1 && <p>Drag to look around, scroll to zoom. Next you see your lot in 3D, and choose what stands on it.</p>}
             {step === 2 && <p>It stands where the house on the map stands, with its front door to the street. If the map has that wrong, turn it. You can furnish and change it later.</p>}

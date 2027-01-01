@@ -85,7 +85,7 @@ function Together({ again }: { again?: Again }) {
       </ul>
       {id
         ? <div className="row">{again && people.length > 1 && <button onClick={() => write('/party ')}>Say something</button>}<button disabled={busy} onClick={() => act('DELETE')}>{people.length > 1 ? 'Leave the party' : 'Never mind'}</button></div>
-        : <p>Invite a friend, or anybody from their page. A party stays together wherever it goes, and has a chat of its own.</p>}
+        : <p>Invite a friend, or anybody from their page. A party has a chat of its own. You see each other at landmarks, in one ship and off the earth, and at home with a key.</p>}
       {said}
     </Part>
   )

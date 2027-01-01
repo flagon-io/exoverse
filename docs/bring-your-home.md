@@ -230,7 +230,7 @@ Built for homes, and not yet for buildings. Decided on December 31, 2026: **noth
 
 - **It is in the file** (`credit`), so it goes along to other servers. A file that has it all is only asked to be confirmed. One that lacks something is asked for it, and the server refuses it without.
 - **It stays with the home:** copied, moved, taken apart or lived in by somebody else. Whoever changes it is added, and the author stays. A license that asks for the same license keeps it.
-- **It is shown** on the card in Explore, under the name of whoever claimed the lot and when, in the Editor, on the map and to whoever lives there. Always in two short lines: who, and below it how. A long name or title is cut, and all of it shows when one points at it. The name of somebody else's work and its author are no secret, but who lives there still is, for whoever isn't a friend.
+- **It is shown** on the card in Explore, under the name of whoever claimed the lot and when, in the Editor, on the map and to whoever lives there. Always in two short lines: who, and below it how. A long name or title is cut, and all of it shows when one points at it. The name of somebody else's work and its author are no secret, but who lives there still is, for whoever neither lives there nor has a key.
 - **A home of a real address** never names its source by an address that says where it is. The form says so.
 
 ## Who looks at it
@@ -240,7 +240,7 @@ Decided on December 31, 2026: **nobody has to let a home in.** A building of the
 | What | Where | Who sees it at once |
 | --- | --- | --- |
 | A home file | One's own lot | Everybody. It holds walls, roofs and furniture that the game draws itself, and no picture or shape from outside. The server checks every one |
-| A model as the outside of a home | One's own lot | Whoever lives there, and their friends. Strangers see the drawn walls until an admin had a look |
+| A model as the outside of a home | One's own lot | Whoever lives there or has a key. Everybody else sees the drawn walls until an admin had a look |
 | A model of a real building | The city, for everybody | Nobody, until an admin lets it in |
 
 - **Nobody waits to play.** One moves in at once, model or not.
