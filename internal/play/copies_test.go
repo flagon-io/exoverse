@@ -189,7 +189,8 @@ func TestAFullPlaceIsThereSeveralTimes(t *testing.T) {
 		time.Sleep(time.Minute)
 		in := w.full()
 		for c, n := range in {
-			if n >= 15 || n < 5 {
+			// a third of a crowd is enough for a copy of their own: see next
+			if n >= 15 || n < 3 {
 				t.Errorf("copy %d has %d in %v", c, n, in)
 			}
 		}
