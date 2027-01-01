@@ -3177,7 +3177,8 @@
     90,
     -830,
     830
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "eiffel",
@@ -3686,7 +3687,8 @@
    "hollow": [
     264,
     212
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "peters",
@@ -3890,7 +3892,8 @@
      2931,
      9
     ]
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "angelo",
@@ -3909,7 +3912,8 @@
     30,
     196,
     652
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "milan",
@@ -4019,7 +4023,8 @@
      93
     ]
    ],
-   "bare": true
+   "bare": true,
+   "stays": true
   },
   {
    "id": "florence",
@@ -4054,7 +4059,8 @@
      148
     ]
    ],
-   "bare": true
+   "bare": true,
+   "stays": true
   },
   {
    "id": "bigben",
@@ -4130,7 +4136,8 @@
     40,
     -470,
     470
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "empire",
@@ -4207,7 +4214,8 @@
     70,
     -4400,
     4400
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "transamerica",
@@ -4365,7 +4373,8 @@
    "pad": [
     175,
     215
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "independence",
@@ -4404,7 +4413,8 @@
    "pad": [
     150,
     225
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "library",
@@ -4437,7 +4447,8 @@
    "pad": [
     240,
     275
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "launchpad",
@@ -4494,7 +4505,8 @@
      "half": 200,
      "deep": 150
     }
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "rushmore",
@@ -4524,7 +4536,8 @@
     440,
     700
    ],
-   "peak": 1640
+   "peak": 1640,
+   "stays": true
   },
   {
    "id": "maros",
@@ -4558,7 +4571,8 @@
    "pad": [
     330,
     300
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "pharos",
@@ -4588,7 +4602,8 @@
     470,
     400
    ],
-   "peak": 0.3
+   "peak": 0.3,
+   "stays": true
   },
   {
    "id": "concern",
@@ -4606,7 +4621,8 @@
    "pad": [
     150,
     150
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "chair",
@@ -4624,7 +4640,8 @@
    "pad": [
     50,
     90
-   ]
+   ],
+   "stays": true
   },
   {
    "id": "temple",

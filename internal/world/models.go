@@ -55,12 +55,11 @@ func (s *Service) stored(ctx context.Context, who string, raw jsontext.Value) (j
 	if m.GLB == nil {
 		return raw, s.known(ctx, m.ID)
 	}
-	facts, err := hull.Check(m.GLB)
+	facts, err := hull.Check(m.GLB, hull.Home)
 	if err != nil {
 		return nil, bad(err)
 	}
-	sum := sha256.Sum256(m.GLB)
-	id := hex.EncodeToString(sum[:])
+	id := printOf(m.GLB)
 	if m.ID != "" && m.ID != id {
 		return nil, web.Refuse(http.StatusUnprocessableEntity, "The model in this file isn’t the one it says")
 	}
@@ -86,16 +85,24 @@ func (s *Service) stored(ctx context.Context, who string, raw jsontext.Value) (j
 	return json.Marshal(all)
 }
 
+func printOf(glb []byte) string {
+	sum := sha256.Sum256(glb)
+	return hex.EncodeToString(sum[:])
+}
+
+// unused is a model m that nothing names any more: no home, no draft, no older version of one, and nothing that stands there for everybody.
+const unused = `state <> 'out' AND NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id)
+		AND NOT EXISTS (SELECT 1 FROM world.blueprints WHERE m.id IN (data #>> '{house,model,id}', whole #>> '{house,model,id}', ahead #>> '{house,model,id}', ahead_whole #>> '{house,model,id}'))
+		AND NOT EXISTS (SELECT 1 FROM world.versions WHERE m.id IN (data #>> '{house,model,id}', whole #>> '{house,model,id}'))`
+
 // spareModels lets go of what no home of anybody names any more, and refuses the one too many.
 func (s *Service) spareModels(ctx context.Context, who string) error {
 	q := s.db.Q(ctx)
-	if _, err := q.Exec(ctx, `DELETE FROM world.models m WHERE who = $1 AND state <> 'out' AND came < now() - interval '1 day'
-		AND NOT EXISTS (SELECT 1 FROM world.blueprints WHERE m.id IN (data #>> '{house,model,id}', whole #>> '{house,model,id}', ahead #>> '{house,model,id}', ahead_whole #>> '{house,model,id}'))
-		AND NOT EXISTS (SELECT 1 FROM world.versions WHERE m.id IN (data #>> '{house,model,id}', whole #>> '{house,model,id}'))`, who); err != nil {
+	if _, err := q.Exec(ctx, `DELETE FROM world.models m WHERE who = $1 AND came < now() - interval '1 day' AND `+unused, who); err != nil {
 		return err
 	}
 	var n int
-	if err := q.QueryRow(ctx, "SELECT count(*) FROM world.models WHERE who = $1 AND state <> 'out'", who).Scan(&n); err != nil {
+	if err := q.QueryRow(ctx, "SELECT count(*) FROM world.models m WHERE who = $1 AND state <> 'out' AND NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id)", who).Scan(&n); err != nil {
 		return err
 	}
 	if n >= mostModels {
@@ -250,6 +257,7 @@ func (s *Service) decide(ctx context.Context, by, id, state, why string) error {
 			for _, sql := range []string{
 				"UPDATE world.blueprints SET data = data" + without + ", whole = whole" + without + ", ahead = ahead" + without + ", ahead_whole = ahead_whole" + without + ", revision = revision + 1, updated_at = now() WHERE data" + has + " OR whole" + has + " OR ahead" + has + " OR ahead_whole" + has,
 				"UPDATE world.versions SET data = data" + without + ", whole = whole" + without + " WHERE data" + has + " OR whole" + has,
+				"DELETE FROM world.works WHERE model = $1", // one of ours stands there as we drew it again
 				"UPDATE world.models SET body = '' WHERE id = $1",
 			} {
 				if _, err := q.Exec(ctx, sql, id); err != nil {

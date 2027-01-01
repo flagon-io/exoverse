@@ -12,6 +12,7 @@ import { daylight } from '@/scene/light/daylight'
 import { LAND, SHOWN, STAGED, still } from './land'
 import { free, slim } from '@/engine/render/slim'
 import { BLANK } from '@/engine/paint/tints'
+import { rooms } from './rooms'
 import { squareOf } from './squares'
 import { CUTS, type Picture, ROOFS, shapeOf, SOIL, type Name, type Square, type Town, type Wanted, weave } from './square'
 
@@ -372,7 +373,7 @@ export function startQuilt() {
       if (!wanted()) return void (p.state = 'none')
       if (!bytes) throw new Error('not to be had')
       if (gone) return
-      s = await draw({ z: p.z, x: p.x, y: p.y, bytes, pack }, wanted)
+      s = await draw({ z: p.z, x: p.x, y: p.y, bytes, rooms: await rooms(), pack }, wanted)
       if (!s && !wanted()) return void (p.state = 'none')
     } catch (e) {
       console.warn('No square of the map:', (e as Error).message)
@@ -388,7 +389,7 @@ export function startQuilt() {
     late.coming = true
     const wanted = () => !gone && p.late === late && patches.get(keyOf(p.z, p.x, p.y)) === p && p.seen >= turnCount - 20
     const bytes = await squareOf(p.z, p.x, p.y, wanted, true)
-    const s = bytes && wanted() ? await draw({ z: p.z, x: p.x, y: p.y, bytes, pack }, wanted) : null
+    const s = bytes && wanted() ? await draw({ z: p.z, x: p.x, y: p.y, bytes, rooms: await rooms(), pack }, wanted) : null
     late.coming = false
     if (s && !s.later && wanted()) return void ready.push({ p, s, anew: true })
     if (s) for (const b of [s.drawing, s.lights]) letGo(b)

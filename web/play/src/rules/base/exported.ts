@@ -18,7 +18,7 @@ import { KNOWN } from '../home/furniture'
 import { HERE } from './here'
 import { STANDS } from '../home/hub'
 import { labRules } from '../lab/labwork'
-import { LANDMARKS } from '../earth/landmarks'
+import { LANDMARKS, stays } from '../earth/landmarks'
 import { LAYOUT } from '../home/layout.schema'
 import { LOOKS } from '../people/looks'
 import { FIRST as FIRST_WORDS, nounsOf, OWN } from '../earth/names'
@@ -49,7 +49,7 @@ export const world = () => ({
     first: FIRST_WORDS.map((w) => w.replaceAll('-', ' ')), own: Object.fromEntries(Object.entries(OWN).map(([t, o]) => [t, { hand: o.hand.map(([name]) => name), nouns: nounsOf(t as keyof typeof OWN), ...(o.the && { the: true }) }])),
     regions: REGIONS.map(([look, boxes]) => ({ look, boxes })),
   },
-  landmarks: LANDMARKS,
+  landmarks: LANDMARKS.map((l) => ({ ...l, stays: stays(l) || undefined })),
   /** What roofs are painted in, and what those look like from the air. */
   roofing: ROOFING,
   /** Around what is really there nothing is made up: x, y, z and how far, in light years. See deep.ts. */

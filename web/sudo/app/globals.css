@@ -21,6 +21,7 @@ p { margin: 0 0 12px; }
 h1, h2, .brand, nav a, button, .button { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
 h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 40px; font-style: italic; line-height: 1; overflow-wrap: anywhere; }
 h2 { display: flex; align-items: center; gap: 10px; margin: 36px 0 10px; font-size: 22px; line-height: 1.1; }
+h2 .count { color: var(--dim); font-size: 15px; }
 h2 small { font: 600 14px/1 var(--font); text-transform: none; letter-spacing: 0; color: var(--bad); }
 
 .console { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
@@ -34,7 +35,7 @@ nav a[aria-current] { color: #fff; border-color: var(--goo); background: rgb(160
 nav b { min-width: 26px; padding: 3px 7px; font: 700 15px/1.25 var(--font); text-align: center; color: #12101f; background: #ffa066; border-radius: 13px; }
 .me { margin: auto 22px 0; font-size: 14px; color: #a9add4; overflow-wrap: anywhere; }
 .me b { color: #fff; }
-main { width: 100%; max-width: 1080px; padding: 34px 40px 80px; }
+main { width: 100%; max-width: 1480px; padding: 34px 40px 80px; }
 .lead, .empty, .back { color: var(--dim); }
 .back { margin-bottom: 18px; }
 
@@ -67,7 +68,7 @@ td.one { white-space: nowrap; }
 .facts div { flex: 1 1 30%; padding: 11px 14px; background: var(--solid); }
 dt { font-size: 14px; color: var(--dim); }
 dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
-.deeds { display: flex; flex-wrap: wrap; gap: 10px; }
+.deeds { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
 .ask { order: 1; flex: 0 0 100%; display: grid; gap: 12px; padding: 16px; background: var(--solid); border: 1.5px solid var(--edge); border-radius: 3px; }
 .ask p { margin: 0; }
 .ask-trouble { order: 1; flex: 0 0 100%; }
@@ -93,16 +94,44 @@ q { overflow-wrap: anywhere; }
 .wide table { margin: 0; }
 td small { display: block; font-size: 14px; font-weight: 500; }
 td .mark { display: inline-block; font-weight: 700; }
-.pic { width: 70px; padding: 6px 0 6px 10px; }
-.plan { display: block; width: 100%; aspect-ratio: 1; }
-.plan .lot { fill: light-dark(#cfeebb, #2f5a33); stroke: light-dark(#3d7a2b, #8dfc5a); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.plan .house { fill: light-dark(#6a6fc4, #b9c0ff); stroke: light-dark(#1b1933, #12101f); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.two { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; align-items: start; }
-figure { margin: 0; padding: 12px; background: var(--solid); border: 1px solid var(--rule); }
-figure img { display: block; width: 100%; }
-figcaption { margin-top: 8px; font-size: 14px; color: var(--dim); }
+.lots { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin: 16px 0; }
+.lots li { display: flex; flex-direction: column; padding-bottom: 12px; background: var(--solid); border: 1px solid var(--rule); }
+.lots li:hover { border-color: var(--edge); }
+.lots :is(h3, p) { margin: 0; padding: 0 14px; overflow-wrap: anywhere; }
+.lots h3 { margin: 11px 0 3px; font-size: 18px; line-height: 1.25; }
+.lots h3 a { text-decoration: none; }
+.lots h3 a:hover { text-decoration: underline; }
+.lots p { font-size: 15px; color: var(--dim); }
+.lots .deeds { margin: 12px 14px 2px; }
+.shot.gone { display: grid; place-items: center; font-size: 15px; color: var(--dim); background: var(--rule); }
+/* a line of things to choose from, and something to look for */
+.sift { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+.sift input { flex: 1 1 200px; max-width: 320px; margin: 0; }
+.head-row { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 10px 20px; }
+.bring { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr); gap: 24px; align-items: start; margin-top: 16px; }
+.bring .board { position: sticky; top: 16px; margin: 0; }
+.bring fieldset { display: grid; gap: 12px; margin: 0 0 20px; padding: 0; border: 0; }
+.bring legend { padding: 0; margin-bottom: 8px; font: 700 20px/1.1 var(--display); text-transform: uppercase; }
+.bring .hint.last { min-height: 1.45em; margin-top: 10px; }
+.bring .hint { margin: 0; font-size: 14px; color: var(--dim); }
+input[type='range'] { min-height: 30px; padding: 0; accent-color: var(--edge); background: none; border: 0; }
+input[type='file'] { padding: 8px; }
+/* the lawn of the pictures of homes, by day and by night: it is a picture as well */
+.shot { display: block; aspect-ratio: 600 / 380; overflow: hidden; background: #b4db74; }
+.shot[data-waits] { background: var(--rule); }
+.shot > * { display: block; width: 100%; height: 100%; }
+.land polygon { fill: #c6ec87; stroke: #1d1733; stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.land .edge { fill: #86b765; }
+figure { margin: 0; }
+figure.shot { max-width: 760px; border: 1px solid var(--rule); }
+.board { margin: 16px 0; }
+.board .viewer { height: min(66vh, 640px); }
+.board figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 10px; }
+.board .row { gap: 6px; }
+button[aria-pressed='true'] { color: light-dark(#fff, #16142a); background: light-dark(#262345, #e9ecff); border-color: transparent; }
 .mark[data-state='waiting'] { color: #12101f; background: #ffa066; }
-.mark[data-state='in'] { color: #12101f; background: var(--goo); }
+.mark[data-state='away'] { color: #fff; background: #b3261e; }
+.mark[data-state='new'], .mark[data-state='added'], .mark[data-state='in'] { color: #12101f; background: var(--goo); }
 .count { padding: 4px 10px; font: 700 17px/1.2 var(--font); letter-spacing: 0; color: var(--dim); background: var(--rule); border-radius: 15px; }
 .viewer { height: min(56vh, 520px); background: light-dark(#dfe4fb, #221f3c); border: 1px solid var(--rule); cursor: grab; }
 .viewer:active { cursor: grabbing; }
@@ -123,6 +152,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--dim); }
   h1 { font-size: 34px; }
   th, td { padding: 10px; }
   .facts div { flex-basis: 45%; }
-  .two { grid-template-columns: 1fr; }
-  .plan { max-height: 300px; }
+  nav { overflow-x: auto; }
+  .bring { grid-template-columns: 1fr; }
+  .bring .board { position: static; }
 }

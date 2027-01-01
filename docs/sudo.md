@@ -8,7 +8,7 @@
 
 Two doors, and one alone opens nothing:
 
-1. **Cloudflare Access.** The address is behind it, and lets in one person by name, signed in, on a device of the team with WARP on. It goes through a tunnel (`cloudflared`) to a port that the server opens to nobody else, so there is no address to find behind it.
+1. **Cloudflare Access.** The address is behind it, and lets in one person by name, once they have signed in. It can ask for WARP on their device as well, and should once more than one person looks after this world. It goes through a tunnel (`cloudflared`) to a port that the server opens to nobody else, so there is no address to find behind it.
 2. **The server itself.** It checks the token that Access puts on every request (`Cf-Access-Jwt-Assertion`: its signature, who it is for, until when), and finds an admin with that confirmed address. A request without one gets nothing, also if the tunnel is set up wrong.
 
 - **A role of its own:** `EXOVERSE_ROLES=sudo`, off unless it is named, on a port of its own. The public game doesn't have its routes at all.
@@ -22,8 +22,9 @@ Every place has an address of its own, so that a letter can link to it.
 | Page | What |
 | --- | --- |
 | `/reports` | What players reported and nobody has looked into, the oldest first, with the last that was said |
-| `/models`, `/models/{id}` | The 3D models that players put around their homes: first the queue of those that wait, then the others. One turns it around, reads who made it, under which license and who brought it, and lets it in or takes it out |
-| `/lots`, `/lots/{id}` | Every lot that is taken, and every home that Exoverse put somewhere: whose, the address, the plan from above, a drawing of the house, and its model |
+| `/models`, `/models/{id}` | The 3D models that players put around their homes: the pending ones first, then those that were approved, and those that were removed. One turns it around, reads who made it, under which license and who brought it, and approves or removes it |
+| `/works`, `/works/{id}` | [Our own models](#our-own-models): landmarks, capitols, drawn buildings, and what was added since. Each can be put away, most can be replaced, and `/works/new` adds one |
+| `/lots`, `/lots/{id}` | Every lot that is taken, and every home that Exoverse put somewhere: whose, the address, and the house as the Editor shows it, to turn around and to look into floor by floor |
 | `/players`, `/players/{id}` | Found by a part of their name or a whole email address. Their email, lots, models and reports. Sign out, ban for some time, let in again, send the letter for a new password |
 
 - **Nothing asks why, and nothing is hidden.** It is for the few who run this, and they see it all. A ban can have a reason, since the player gets to read it. What the game writes down by itself (`/log`) goes on.
@@ -33,16 +34,28 @@ Every place has an address of its own, so that a letter can link to it.
 - **It can't be somebody else.** No signing in as a player, no reading of passwords or private chat, beyond what was reported.
 - **Models of buildings** come into the same queue once they can be sent in ([buildings](bring-a-building.md#letting-it-in)).
 
+## Our own models
+
+What stands in the world for everybody comes with the release, and `/works` changes it without one ([`internal/world/works.go`](../internal/world/works.go)). Only what differs from the release is written down (`world.works`), and a deploy keeps what an admin brought.
+
+- **Add:** a `.glb`, a name, a spot (latitude and longitude, as every map has it to copy), and whose work it is. The browser makes it into one of ours, as the Editor does with homes, up to 20,000 triangles, 1.4 MB and 2,800 feet. The server refuses a spot where somebody lives, where a bureau is, or where something else of ours stands.
+- **Replace:** the same for a landmark or a capitol. It stays the same place with the same name, so quests still find it. *Back to ours* undoes it.
+- **Put away:** nothing of ours stands there, and the map's own building comes back. What was added is deleted for good, and so is a model that nothing uses any more.
+- **What stays:** the landmarks the story goes inside of, and bridges that carry a road (`stays` in `rules/earth/landmarks.ts`).
+- **A drawn building** can be put away, and a model added on its spot. To change the drawing itself takes a release ([how](real-buildings.md)).
+
+Whoever comes there from then on sees it, without a new build. One that is brought has walls where its faces reach the ground (`rules/earth/walls.ts`), and its card says who made it. There are no stairs or rooms in it.
+
 ## Putting it online
 
 The game's server opens port 3100 to Fly's private network alone. A small app of its own, `exoverse-sudo`, runs `cloudflared` there. It calls Cloudflare, and nothing calls it: it has no address and no open port.
 
-1. **In Cloudflare Zero Trust,** in the account that holds the domain: a posture check of the kind *Gateway*, and a self-hosted application for `sudo.exoverse.io` with one policy, which allows the emails that may come in and requires that check. Its *AUD* tag is for the next step.
+1. **In Cloudflare Zero Trust,** in the account that holds the domain: a self-hosted application for `sudo.exoverse.io` with one policy, which allows the emails that may come in. To ask for WARP too, add a posture check of the kind *Gateway* and have the policy require it. Whoever has WARP off is then refused before they can sign in. Its *AUD* tag is for the next step.
 2. **On the game:** `fly secrets set --stage -a exoverse EXOVERSE_ROLES=all,sudo SUDO_ACCESS_TEAM=https://<team>.cloudflareaccess.com SUDO_ACCESS_AUDIENCE=<AUD>`, then deploy it. Port 3100 is in no `[http_service]`, so the internet can't reach it.
 3. **The tunnel:** `cloudflared tunnel login`, `cloudflared tunnel create exoverse-sudo`, and its token (`cloudflared tunnel token exoverse-sudo`) into the app: `fly apps create exoverse-sudo`, `fly secrets set --stage -a exoverse-sudo TUNNEL_TOKEN=...`, `fly deploy --ha=false --config .deploy/fly/sudo/fly.toml`.
 4. **The name, last of all,** when the application from step 1 stands in front of it: `cloudflared tunnel route dns exoverse-sudo sudo.exoverse.io`. Then delete `cert.pem` and the credentials that `cloudflared` left on your computer.
 
-Whoever comes in needs an account in the game that is host or admin, with that email address confirmed.
+Whoever comes in needs an account in the game that is host or admin, with that email address confirmed (`/account` says so, and sends the letter). Otherwise Access lets them through and the server says "Nothing to see here".
 
 ## Take it down
 

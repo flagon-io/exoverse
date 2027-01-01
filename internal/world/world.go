@@ -56,6 +56,7 @@ type Service struct {
 	level     levels
 	plans     shelf[*drawn]
 	facades   shelf[facade]
+	works     *shown
 	thinTries tries
 	handing   []func(ctx context.Context, from, to string) error
 	// Inside is what stands in the homes.
@@ -63,7 +64,7 @@ type Service struct {
 }
 
 func NewService(db *database.DB, who *accounts.Client, m *maps.Maps, l *live.Teller, told owed.Purse, log *slog.Logger) *Service {
-	s := &Service{db: db, who: who, maps: m, live: l, owes: owed.New(db, "world.owed", log), log: log}
+	s := &Service{db: db, who: who, maps: m, live: l, owes: owed.New(db, "world.owed", log), log: log, works: &shown{db: db, log: log}}
 	s.owes.Paying(told)
 	s.errands.all = map[string]*errand{}
 	s.promises()

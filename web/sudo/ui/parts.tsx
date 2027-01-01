@@ -1,6 +1,10 @@
 'use client'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
-import { call, PAGE } from '@/lib/api'
+import { call, PAGE } from '~/lib/api'
+
+export const MOVED = 'console:moved'
+/** To another place in here. */
+export const goTo = (path: string) => { history.pushState(null, '', path); dispatchEvent(new Event(MOVED)) }
 
 /** Something the server knows, and how to ask it again. What was there stays until the new answer is. */
 export function useAsked<T>(path: string) {

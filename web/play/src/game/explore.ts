@@ -32,7 +32,8 @@ import { measure } from './roofs'
 import type { Outlook } from './outlook'
 import { goOn, type Steps, warm } from '@/engine/render/warm'
 import { RADIUS, upAt } from '@/rules/base/ball'
-import { LANDMARKS } from '@/rules/earth/landmarks'
+import type { Stood } from '@/rules/base/answers'
+import type { Mark } from '@/rules/earth/landmarks'
 import { roofName } from '@/rules/earth/roofs'
 
 /** What was clicked, and how much of it is real. */
@@ -44,6 +45,7 @@ export type Shown = {
   /** What its file tells about a real one. */ of?: Modeled
   /** Whose model it is, where somebody else made it. */ work?: Work
   added?: Added
+  /** The same for a model that was added to this world since. */ brought?: Stood
   lot: Owned | null
   at: { lat: number; lon: number } | null
 }
@@ -282,7 +284,8 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
   /** What is at a height over a spot of the land. Not even nothing, if that is in the air. */
   function told(all: ReturnType<typeof buildings>, x: number, y: number, z: number): Shown | null | undefined {
     let hit = all.find((q) => y < q.high && x > q.box[0] && x < q.box[2] && z > q.box[1] && z < q.box[3] && inside(q.b.outline, x - q.by[0], z - q.by[1]))
-    const famous = y < 1200 && y > -2 && monuments.near(x, z)
+    const mark = y < 1200 && y > -2 ? monuments.at(x, z) : null
+    const famous = mark && monuments.near(x, z)
     if (!hit && y > 0) return undefined
     const lot = hood.plot(x, z)
     // who points at a yard means the house in it, the largest there is
@@ -294,9 +297,9 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     const kept = !!lot && (lot.whose === 'mine' || lot.of !== null)
     const outline = lot?.outline ?? hit?.b.outline.map(([x, z]): Point => [x + hit.by[0], z + hit.by[1]]) ?? null
     if (famous) {
-      const mark = LANDMARKS.find((l) => l.name === famous)
-      const is = mark && madeBy(mark.id)
-      return around(outline), { name: famous, floors: 0, feet: 0, as: 'made', work: is?.credit, added: is?.added, lot: null, at }
+      const by = mark.work
+      const is = by || mark.capital ? undefined : madeBy(mark.id as Mark)
+      return around(outline), { name: famous, floors: 0, feet: 0, as: 'made', work: is?.credit, added: is?.added, brought: by, lot: null, at }
     }
     if (!hit && !lot) return around(null), null
     if (hit?.b.made) return around(hit.b.outline.map(([x, z]): Point => [x + hit!.by[0], z + hit!.by[1]])), { name: hit.b.made.name, floors, feet, as: 'made', of: hit.b.made, added: hit.b.made.added, lot: null, at }

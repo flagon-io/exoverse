@@ -1,7 +1,9 @@
 /** Famous things, drawn by hand from their public measurements, or around a model (models.ts), in feet: x to the right, z to the front, and north at the back. */
 import { site } from '@/game/places/assembly/site'
 import * as T from 'three'
+import type { Part } from '@/rules/base/glb'
 import { rect, turned } from '@/rules/home/house'
+import { wallsOf } from '@/rules/earth/walls'
 import type { Mark } from '@/rules/earth/landmarks'
 import type { Point } from '@/rules/home/plan'
 import type { Bare } from '@/rules/play/walk'
@@ -755,6 +757,17 @@ export async function drawLandmark(id: Mark) {
     else k.s.triangles(faces, paint(color))
   }
   return { mesh: k.s.arrays(), solids: k.blocks, alive: ALIVE }
+}
+/** A model of ours that somebody brought, in place of one of them or as one more. */
+export function drawBrought(parts: Part[]) {
+  const s = new Solid()
+  s.stand([0, 0])
+  for (const { corners, triangles, color, lines } of parts) {
+    const at = (i: number): V => [corners[i * 3], corners[i * 3 + 1], corners[i * 3 + 2]]
+    s.triangles(Array.from(triangles, at), paint(color))
+    if (lines) for (let i = 0; i < lines.length; i += 2) s.line(at(lines[i]), at(lines[i + 1]))
+  }
+  return { mesh: s.arrays(), solids: wallsOf(parts).map((w): Bare => ({ kind: 'wall', ...w })) }
 }
 /** The same with fewer corners, for whoever is miles away, if it has that many. */
 const PLAIN: Partial<Record<Mark, (k: Kit) => void>> = { peters: (k) => placed(k, 'peters', false), angelo: (k) => placed(k, 'angelo', false), milan: (k) => placed(k, 'milan', false), florence: (k) => placed(k, 'florence', false), launchpad: launchpadFar, rushmore: rushmoreFar, maros: marosFar, pharos: pharosFar, colosseum: (k) => (colosseumFar(k), lidded(k)) }

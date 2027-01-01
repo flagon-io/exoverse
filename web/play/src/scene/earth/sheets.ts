@@ -1,8 +1,10 @@
 /** The whole world on one sheet of paper: the squares one sees from the ship, laid flat under the map. */
 import { SMALL } from '@/engine/base/machine'
 import type { Neighborhood } from './neighborhood'
+import type { Room } from '@/rules/earth/landmarks'
 import type { Square, Town } from './square'
 import type { Frame } from './map'
+import { rooms } from './rooms'
 import { squareOf } from './squares'
 
 const [TOP, DEEPEST] = [3, 14]
@@ -28,7 +30,7 @@ function hire(): Hand {
   hands.push(hand)
   return hand
 }
-function draw(z: number, x: number, y: number, bytes: ArrayBuffer) {
+function draw(z: number, x: number, y: number, bytes: ArrayBuffer, taken: Room[]) {
   let hand = hands.reduce<Hand | null>((a, b) => (a && a.busy <= b.busy ? a : b), null)
   if (!hand || (hand.busy && hands.length < HANDS)) hand = hire()
   const one = hand
@@ -37,7 +39,7 @@ function draw(z: number, x: number, y: number, bytes: ArrayBuffer) {
   return new Promise<Square | null>((done) => {
     const id = ++count
     waiting.set(id, { with: one, done })
-    one.w.postMessage({ id, z, x, y, bytes }, [bytes])
+    one.w.postMessage({ id, z, x, y, bytes, rooms: taken }, [bytes])
   })
 }
 async function load(key: string, z: number, x: number, y: number) {
@@ -47,7 +49,7 @@ async function load(key: string, z: number, x: number, y: number) {
   try {
     const bytes = await squareOf(z, x, y)
     if (!bytes) throw new Error('not to be had')
-    const q = await draw(z, x, y, bytes)
+    const q = await draw(z, x, y, bytes, await rooms())
     if (!q) throw new Error('not drawn')
     ;(q.lights as ImageBitmap).close()
     const towns = q.towns.map((t) => ({ ...t, lat: (Math.asin(t.at[1]) * 180) / Math.PI, lon: (Math.atan2(-t.at[2], t.at[0]) * 180) / Math.PI }))

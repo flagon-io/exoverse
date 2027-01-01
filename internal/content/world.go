@@ -72,6 +72,8 @@ type Landmark struct {
 	Peak  *float64     `json:"peak"`
 	Span  *[3]float64  `json:"span"`
 	Bare  bool         `json:"bare"`
+	// Stays: the story goes inside of it, or a road goes over it, so nothing else can take its place.
+	Stays bool `json:"stays"`
 }
 
 // Roofing is a color of ours for roofs, and what such a roof looks like from the air. See src/rules/earth/roofing.ts.

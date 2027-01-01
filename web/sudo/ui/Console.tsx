@@ -1,14 +1,18 @@
 'use client'
 import { type MouseEvent, useEffect, useSyncExternalStore, useState } from 'react'
-import type { Me, Model, Report } from '@/lib/api'
-import { type Place, placeOf } from '@/lib/say'
+import { nobodys } from '@/rules/base/early'
+import type { Me, Model, Report } from '~/lib/api'
+import { type Place, placeOf } from '~/lib/say'
 import { Lot, Lots } from './Lots'
 import { ModelPage, Models } from './Models'
-import { Trouble, useAsked } from './parts'
+import { MOVED, Trouble, useAsked } from './parts'
 import { Player, Players } from './Players'
 import { Reports } from './Reports'
+import { NewWork, WorkPage, Works } from './Works'
 
-const MOVED = 'console:moved'
+// nobody lives here: the game's code would wait for the home of whoever plays
+nobodys()
+
 const moves = (f: () => void) => {
   addEventListener('popstate', f), addEventListener(MOVED, f)
   return () => { removeEventListener('popstate', f), removeEventListener(MOVED, f) }
@@ -40,6 +44,7 @@ export function Console() {
         <nav aria-label="The console">
           {tab('reports', 'Reports', reports.data?.length)}
           {tab('models', 'Models', models.data?.filter((m) => m.state === 'waiting').length)}
+          {tab('works', 'Our models')}
           {tab('lots', 'Lots')}
           {tab('players', 'Players')}
         </nav>
@@ -48,7 +53,8 @@ export function Console() {
       <main>
         <Trouble say={me.error} />
         {place?.at === 'reports' && <Reports all={reports.data} error={reports.error} again={reports.load} />}
-        {place?.at === 'models' && (id ? <ModelPage key={id} id={id} changed={models.load} /> : <Models />)}
+        {place?.at === 'models' && (id ? <ModelPage key={id} id={id} changed={models.load} /> : <Models changed={models.load} />)}
+        {place?.at === 'works' && (id === 'new' ? <NewWork /> : id ? <WorkPage key={id} id={id} /> : <Works />)}
         {place?.at === 'lots' && (id ? <Lot key={id} id={id} /> : <Lots />)}
         {place?.at === 'players' && (id ? <Player key={id} id={id} changed={reports.load} /> : <Players find={find} setFind={setFind} />)}
       </main>

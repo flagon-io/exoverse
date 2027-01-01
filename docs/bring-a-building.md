@@ -1,6 +1,6 @@
 # Buildings people bring: the plan
 
-Not built yet. Players add models of real buildings to their city, an admin lets them in, and cities can be passed from server to server. Decided on December 31, 2026, after being asked for on December 28. It is about buildings anybody can look at from the street: homes [have their own way](bring-your-home.md), and [our own drawn buildings](real-buildings.md) stay what they are.
+Not built yet for players. An admin can already stand a model anywhere, in [the console](sudo.md#our-own-models). Players add models of real buildings to their city, an admin lets them in, and cities can be passed from server to server. Decided on December 31, 2026, after being asked for on December 28. It is about buildings anybody can look at from the street: homes [have their own way](bring-your-home.md), and [our own drawn buildings](real-buildings.md) stay what they are.
 
 [Bringing one](#bringing-one) · [What has to be said about it](#what-has-to-be-said-about-it) · [The gate](#the-gate) · [Letting it in](#letting-it-in) · [The letter](#the-letter) · [What is kept](#what-is-kept) · [Packs](#packs) · [What it costs](#what-it-costs) · [In which order](#in-which-order) · [Still open](#still-open)
 

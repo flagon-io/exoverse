@@ -27,7 +27,9 @@ const FAR: Partial<Record<string, number>> = { goldengate: 3300, harbour: 2600, 
 /** Where the story hasn't sent anybody yet, or what nobody should find in a list. */
 const SECRET = new Set(['chair', 'concern', 'maros', 'pharos', 'launchpad'])
 /** By country, and the tour goes the same way: one country after the other. */
-const PLACES = LANDMARKS.filter((l) => !SECRET.has(l.id)).map((l) => ({ ...l, country: LANDS[l.id][0], near: LANDS[l.id][1] })).sort((a, b) => a.country.localeCompare(b.country) || a.name.localeCompare(b.name))
+const PLACES = LANDMARKS.filter((l) => !SECRET.has(l.id)).map((l) => ({ ...l, country: LANDS[l.id][0], near: LANDS[l.id][1] }))
+/** What was added since comes first, wherever it is. */
+const NEW = 'New'
 const SAYS: Record<Shown['as'], [title: string, text: string]> = {
   made: ['Modeled', 'Its shape and its front are the real ones.'],
   kept: ['Claimed', ''],
@@ -86,7 +88,13 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
     return () => removeEventListener('keydown', key)
   }, [shown])
   const go = (name: string | null, to: Where, far?: number, open?: boolean) => { setHere(name); setOff(null); setRegion(null); setFound(null); at.current?.go(to, far, open); (document.activeElement as HTMLElement | null)?.blur() }
-  const list = sights ? PLACES.flatMap((l) => { const s = sights.find((o) => o.id === l.id); return s ? [{ id: l.id as string, name: l.name, country: l.country, near: l.near, at: s.at }] : [] }) : []
+  const list = (sights ?? []).flatMap((s) => {
+    if (s.gone) return []
+    const far = s.size ? Math.max(260, s.size * 2.6) : FAR[s.id]
+    if (s.name) return [{ id: s.id, name: s.name, country: NEW, near: [s.near, s.country].filter(Boolean).join(', '), at: s.at, far }]
+    const l = PLACES.find((l) => l.id === s.id)
+    return l ? [{ id: l.id as string, name: l.name, country: l.country, near: l.near, at: s.at, far }] : []
+  }).sort((a, b) => +(b.country === NEW) - +(a.country === NEW) || a.country.localeCompare(b.country) || a.name.localeCompare(b.name))
   const { open, shut } = region ? outlooks(region, s, !!me?.admin) : { open: [], shut: 0 }
   const leave = (l: Look) => {
     setHere(null); setOff(l); setFound(null); setWrong('')
@@ -101,7 +109,7 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
     if (!list.length) return
     const i = list.findIndex((l) => l.id === here)
     const next = list[(i < 0 ? (by > 0 ? 0 : -1) + list.length : i + by + list.length) % list.length]
-    go(next.id, next.at, FAR[next.id])
+    go(next.id, next.at, next.far)
   }
   const search = async (e: FormEvent) => {
     e.preventDefault()
@@ -162,7 +170,7 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
         <h2>Worth a look</h2>
         <div className="places" ref={rows}>{[...Map.groupBy(list, (l) => l.country)].map(([country, all]) => <section key={country}>
           <h3>{country}</h3>
-          <ul>{all.map((l) => <li key={l.id}><button aria-pressed={l.id === here} onClick={() => go(l.id, l.at, FAR[l.id])}>{l.name}<small>{l.near}</small></button></li>)}</ul>
+          <ul>{all.map((l) => <li key={l.id}><button aria-pressed={l.id === here} onClick={() => go(l.id, l.at, l.far)}>{l.name}<small>{l.near}</small></button></li>)}</ul>
         </section>)}</div>
         </>}
       </aside>
@@ -180,8 +188,9 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
       {shown && !off && (
         <section className="about" aria-live="polite" data-as={shown.as}>
           <h2>{shown.name}</h2>
-          {shown.as === 'kept' && shown.lot ? <p className="as"><b>Claimed by {shown.lot.of || (shown.lot.whose === 'mine' ? me?.name : 'a neighbor')}</b>{shown.lot.since && <> on {dayOf(shown.lot.since)}</>}</p> : <p className="as"><b>{SAYS[shown.as][0]}</b> {SAYS[shown.as][1]}</p>}
+          {shown.as === 'kept' && shown.lot ? <p className="as"><b>Claimed by {shown.lot.of || (shown.lot.whose === 'mine' ? me?.name : 'a neighbor')}</b>{shown.lot.since && <> on {dayOf(shown.lot.since)}</>}</p> : <p className="as"><b>{SAYS[shown.as][0]}</b> {!shown.brought && SAYS[shown.as][1]}</p>}
           {shown.lot?.made && <Credit of={shown.lot.made} />}
+          {shown.brought && <><Credit of={shown.brought} /><p>Added{shown.brought.by && <> by <b>{shown.brought.by}</b></>} on {dayOf(shown.brought.since / 1000)}</p></>}
           {shown.added && <p>Added by <b>{shown.added.by}</b> on {dayOf(Date.parse(`${shown.added.on}T12:00`) / 1000)}</p>}
           {shown.of?.say && <p>{shown.of.say}</p>}
           {shown.lot?.whose === 'mine' && <p className="mine"><Icon of="home" />This is your lot</p>}
@@ -191,7 +200,7 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
             {shown.of?.year && <><dt>Built</dt><dd>{shown.of.year}</dd></>}
           </dl>
           {shown.of && <p className="after">Built in Exoverse, after {shown.of.credit.map((c, i) => <Fragment key={c.at}>{i > 0 && ' and '}<a href={c.at} target="_blank" rel="noreferrer">a photo by {c.by}</a> ({c.license})</Fragment>)}. Height from the laser scans of the USGS.</p>}
-          {shown.as === 'made' && !shown.of && !shown.work && !shown.lot?.made && <p className="after">Built in Exoverse.</p>}
+          {shown.as === 'made' && !shown.of && !shown.work && !shown.brought && !shown.lot?.made && <p className="after">Built in Exoverse.</p>}
           {shown.work && <p className="after"><a href={shown.work.at} target="_blank" rel="noreferrer">{shown.work.what}</a> by {shown.work.by} ({shown.work.license}). Changed: {shown.work.changed[0].toLowerCase()}{shown.work.changed.slice(1)}.</p>}
           {me?.admin && shown.at && shown.lot && shown.lot.of === null && shown.lot.whose !== 'mine' && !shown.lot.why && <Unclaimed key={shown.lot.id} at={shown.at} there={shown.lot.unclaimed} onDone={() => setShown(null)} />}
           {me?.admin && shown.at && shown.lot && shown.lot.of !== null && shown.lot.whose !== 'mine' && <Help key={shown.lot.id} at={shown.at} onDone={() => setShown(null)} />}

@@ -6,7 +6,7 @@ import { type Pack, type Packed, packed } from '@/engine/render/bc7'
 import { ShapeUtils, Vector2 } from 'three'
 import { latOf, lonOf, RADIUS, upAt } from '@/rules/base/ball'
 import { bare, stoneAt, air, type Air, EARTH, landColor, type Rgb, seaColor } from '@/rules/earth/climate'
-import { cleared, LANDMARKS } from '@/rules/earth/landmarks'
+import { cleared, LANDMARKS, type Room } from '@/rules/earth/landmarks'
 import { free } from '@/engine/render/slim'
 import { BLANK } from '@/engine/paint/tints'
 import { type Feature, features } from '@/rules/base/mvt'
@@ -16,7 +16,7 @@ export const CUTS = 32 // the squares of land along a side
 const SAMPLES = 129 // heights along a side, as the server sends them
 const INK = '#1d1526'
 const RAD = Math.PI / 180
-export type Wanted = { id: number; z: number; x: number; y: number; bytes: ArrayBuffer; /** Its pictures packed for the graphics card, for whoever has one that reads them so. */ pack?: Pack }
+export type Wanted = { id: number; z: number; x: number; y: number; bytes: ArrayBuffer; /** What makes room there besides what we drew. */ rooms?: Room[]; /** Its pictures packed for the graphics card, for whoever has one that reads them so. */ pack?: Pack }
 export type Picture = ImageBitmap | Packed[]
 export type Town = { name: string; at: [number, number, number]; high: number; size: number }
 /** Something that has a name on the map. rank: how much it matters, of its kind; way and long: which way a street runs there, and for how many feet. */
@@ -128,7 +128,7 @@ const LAYERS = new Set(['aeroway', 'boundary', 'building', 'landcover', 'landuse
 const used: OffscreenCanvas[] = []
 const blank = (w: number, h: number) => { const c = new OffscreenCanvas(w, h); used.push(c); return c }
 const wipe = () => { for (const c of used) c.width = c.height = 0; used.length = 0 }
-export function drawSquare({ id, z, x, y, bytes, pack }: Wanted): Square {
+export function drawSquare({ id, z, x, y, bytes, rooms, pack }: Wanted): Square {
   wipe()
   const long = new DataView(bytes).getUint32(0, true)
   let all: Feature[] = []
@@ -189,7 +189,7 @@ export function drawSquare({ id, z, x, y, bytes, pack }: Wanted): Square {
   const foot = N / (((40_075_017 * Math.cos(latOf(y + 0.5, z) * RAD)) / 2 ** z) * FT)
   const midst = (r: Feature['rings'][number]) => [0, 1].map((k) => (Math.min(...r.map((p) => p[k])) + Math.max(...r.map((p) => p[k]))) / 2)
   // what is drawn by hand stands there itself, out to where one can see it
-  const taken = (r: Feature['rings'][number]) => { const [u, v] = midst(r); return cleared(latOf(y + v, z), lonOf(x + u, z)) }
+  const taken = (r: Feature['rings'][number]) => { const [u, v] = midst(r); return cleared(latOf(y + v, z), lonOf(x + u, z), rooms) }
   // the map says many houses at once, each with a ring of its own
   const homes = layer('building').filter((f) => f.type === 3 && !f.tags.hide_3d).map((f) => (z === 14 ? { ...f, rings: f.rings.filter((r) => !taken(r)) } : f)).filter((f) => f.rings.length)
   const many = homes.reduce((n, f) => n + f.rings.length, 0)

@@ -1,11 +1,12 @@
 'use client'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
-import { call, type Credit, type Model, PAGE, type State as Stands } from '@/lib/api'
-import { ago, author, faces, measures, STATE, weight, when } from '@/lib/say'
+import { useCallback, useState } from 'react'
+import { call, type Credit, type Model, PAGE, type State as Stands } from '~/lib/api'
+import { ago, author, measures, STATE, weight, when } from '~/lib/say'
 import { Act, Facts, Trouble, useAsked, useList } from './parts'
+import { Shot } from './Shot'
 
-const Viewer = dynamic(() => import('./Viewer'), { ssr: false, loading: () => <div className="viewer" /> })
+const Stand = dynamic(() => import('./Stand'), { ssr: false, loading: () => <figure className="board"><div className="viewer" aria-busy /></figure> })
 
 export const State = ({ of, model }: { of: Stands; /** Where nothing else says what it is about. */ model?: boolean }) => <small className="mark" data-state={of}>{model && 'Model: '}{model ? STATE[of].toLowerCase() : STATE[of]}</small>
 
@@ -20,36 +21,57 @@ export function Work({ by, of: c }: { by: string; of: Credit }) {
   )
 }
 
-export function ModelTable({ all, mine }: { all: Model[]; mine?: boolean }) {
+/** What one does about a model, wherever it is shown. */
+function Deeds({ of: m, then }: { of: Model; then: (say: string) => void }) {
+  if (m.state === 'out') return null
   return (
-    <div className="wide"><table>
-      <thead><tr><th>Model</th>{!mine && <th>Brought by</th>}<th>Made by</th><th>Size</th><th>Came</th></tr></thead>
-      <tbody>{all.map((m) => (
-        <tr key={m.id}>
-          <td><a href={`/models/${m.id}`}>{m.credit.what || m.home || 'A model without a home'}</a> <State of={m.state} /></td>
-          {!mine && <td>{m.who && m.by ? <a href={`/players/${m.who}`}>{m.by}</a> : 'Somebody who is gone'}</td>}
-          <td>{m.home ? author(m.credit, m.by) : ''}{m.credit.license && <small>{m.credit.license}</small>}</td>
-          <td className="one">{m.state === 'out' ? '' : weight(m.bytes)}<small>{faces(m)}</small></td>
-          <td className="one"><time title={when(m.came)} dateTime={new Date(m.came).toISOString()}>{ago(m.came)}</time></td>
-        </tr>
-      ))}</tbody>
-    </table></div>
+    <div className="deeds">
+      {m.state === 'waiting' && <Act name="Approve" path={`/api/models/${m.id}/in`} then={() => then('Approved. Everybody sees it now')} />}
+      <Act grave name="Remove" go="Remove it for good" path={`/api/models/${m.id}/out`} then={() => then('Removed')}>
+        <p>It goes from every home that has it, and the file is deleted. This can’t be undone. The houses stay, without it.</p>
+      </Act>
+    </div>
+  )
+}
+const called = (m: Model) => m.credit.what || m.home || 'A model without a home'
+const whose = (m: Model) => (m.who && m.by ? <a href={`/players/${m.who}`}>{m.by}</a> : 'Somebody who is gone')
+
+export function ModelCards({ all, mine, then }: { all: Model[]; /** All of them are of the player that it stands below. */ mine?: boolean; then: () => void }) {
+  return (
+    <ul className="lots">{all.map((m) => (
+      <li key={m.id}>
+        {m.state === 'out' ? <span className="shot gone">The file is gone</span> : <a className="to" href={`/models/${m.id}`} aria-label={called(m)}><Shot of={{ id: m.id, kind: 'added', model: m.id }} /></a>}
+        <h3><a href={`/models/${m.id}`}>{called(m)}</a>{mine && <> <State of={m.state} /></>}</h3>
+        <p>{!mine && <>{whose(m)}, </>}<time title={when(m.came)} dateTime={new Date(m.came).toISOString()}>{ago(m.came)}</time></p>
+        {m.home && <p>Made by {author(m.credit, m.by)}{m.credit.license && <>, {m.credit.license}</>}</p>}
+        <Deeds of={m} then={then} />
+      </li>
+    ))}</ul>
   )
 }
 
-export function Models() {
-  const { all, more, busy, error, next } = useList<Model>((have) => call('GET', `/api/models?skip=${have.length}`), 'models')
-  const waiting = all?.filter((m) => m.state === 'waiting') ?? [], rest = all?.filter((m) => m.state !== 'waiting') ?? []
+const NONE = { waiting: 'Nothing is waiting for you.', in: 'Nothing was approved yet.' } as const
+export function Models({ changed }: { changed: () => Promise<void> }) {
+  /** Whatever was done asks for the whole list again. */
+  const [round, setRound] = useState(0)
+  const { all, more, busy, error, next } = useList<Model>((have) => call('GET', `/api/models?skip=${have.length}`), `models ${round}`)
+  const then = () => { setRound((n) => n + 1); void changed() }
+  const of = (state: Stands) => all?.filter((m) => m.state === state) ?? []
   return (
     <>
       <h1>Models</h1>
-      <p className="lead">3D models that players put around their homes. Until you let one in, the street sees the house without it. After one that you let in, the next ones of the same player go straight in.</p>
+      <p className="lead">3D models that players put around their homes. Until you approve one, the street sees the house without it. After one that you approve, the next ones of the same player go straight in.</p>
       <Trouble say={error} />
-      {all && <>
-        <h2>Waiting for you</h2>
-        {waiting.length ? <ModelTable all={waiting} /> : <p className="empty">Nothing. You are done here.</p>}
-        {rest.length > 0 && <><h2>You had a look at</h2><ModelTable all={rest} /></>}
-      </>}
+      {all && (['waiting', 'in', 'out'] as const).map((state) => {
+        const some = of(state)
+        if (state === 'out' && !some.length) return null
+        return (
+          <section key={state}>
+            <h2>{STATE[state]}{some.length > 0 && <small className="count">{some.length}{more && state !== 'waiting' && '+'}</small>}</h2>
+            {some.length || state === 'out' ? <ModelCards all={some} then={then} /> : <p className="empty">{NONE[state]}</p>}
+          </section>
+        )
+      })}
       {more && <button disabled={busy} onClick={next}>{PAGE} more</button>}
     </>
   )
@@ -58,30 +80,24 @@ export function Models() {
 export function ModelPage({ id, changed }: { id: string; changed: () => Promise<void> }) {
   const { data: m, error, load } = useAsked<Model>(`/api/models/${id}`)
   const [done, setDone] = useState('')
+  const shape = useCallback(async () => (await import('~/lib/works')).shapeOf({ id, kind: 'added', model: id }), [id])
   const back = <p className="back"><a href="/models">All models</a></p>
   if (!m) return <>{back}<Trouble say={error} /></>
-  const then = (say: string) => () => { setDone(say); void load(); void changed() }
+  const then = (say: string) => { setDone(say); void load(); void changed() }
   return (
     <>
       {back}
-      <h1>{m.credit.what || m.home || 'A model without a home'} <State of={m.state} /></h1>
+      <h1>{called(m)} <State of={m.state} /></h1>
       <Trouble say={error} />
-      {m.state === 'out' ? <p className="shut">It was taken out of every home that had it. The file is gone, and nobody can bring the same one again.</p> : <Viewer id={m.id} />}
-      {m.state !== 'out' && (
-        <div className="deeds">
-          {m.state === 'waiting' && <Act name="Let it in" path={`/api/models/${id}/in`} then={then('It is in. Everybody sees it now')} />}
-          <Act grave name="Take it out" go="Take it out for good" path={`/api/models/${id}/out`} then={then('It is out')}>
-            <p>It goes from every home that has it, and the file is deleted. This can’t be undone. The houses stay, without it.</p>
-          </Act>
-        </div>
-      )}
+      {m.state === 'out' ? <p className="shut">It was removed from every home that had it. The file is gone, and nobody can bring the same one again.</p> : <Stand shape={shape} />}
+      <Deeds of={m} then={then} />
       <p className="done" role="status">{done}</p>
       {m.home && <Work by={author(m.credit, m.by)} of={m.credit} />}
       <Facts of={[
-        ['Brought by', m.who && m.by ? <a href={`/players/${m.who}`}>{m.by}</a> : 'Somebody who is gone'],
+        ['Brought by', whose(m)],
         ['Came', when(m.came)],
         ['Around', m.home ? <>{m.home}{m.lot ? <>. <a href={`/lots/${m.lot}`}>See the lot</a></> : ', a draft that stands nowhere yet'}</> : 'Nothing'],
-        ['Size', measures(m)],
+        ['Size', measures(m.size)],
         ['Triangles', m.faces.toLocaleString('en-US')],
         ['File', m.state === 'out' ? 'Gone' : weight(m.bytes)],
       ]} />

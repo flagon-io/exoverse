@@ -7,6 +7,8 @@ import { coarse, type Mesh, thinned, welded } from './thin'
 
 /** What a home's model may be. The server asks the same: internal/hull. */
 export const MOST = { faces: 14_000, bytes: 1_000_000, colors: 16, high: 120, wide: 200 }
+/** And what Exoverse stands somewhere for everybody, which may be a tower, and there is only one of it. */
+export const WORKS: typeof MOST = { faces: 20_000, bytes: 1_400_000, colors: 16, high: 2800, wide: 2800 }
 /** What somebody can hand in, before it gets smaller. */
 export const BROUGHT = { bytes: 120_000_000, faces: 3_000_000 }
 /** The color of a picture at a spot of it, as three numbers from 0 to 255. */
@@ -48,7 +50,7 @@ function fewer(all: { color: number[]; kind: number; area: number }[], most: num
 }
 
 /** Reads a file. pictures: how to look at those in it, one for each, or null for one that can't be opened. */
-export async function gather(bytes: Uint8Array, pictures: (Picture | null)[], rest: () => Promise<unknown> = async () => {}): Promise<Gathered> {
+export async function gather(bytes: Uint8Array, pictures: (Picture | null)[], rest: () => Promise<unknown> = async () => {}, most = MOST): Promise<Gathered> {
   const parts: Worn[] = readWorn(bytes).filter((p) => p.triangles.length)
   const faces = parts.reduce((n, p) => n + p.triangles.length / 3, 0)
   if (!faces) throw new Error('there is nothing in it to see')
@@ -100,7 +102,7 @@ export async function gather(bytes: Uint8Array, pictures: (Picture | null)[], re
   // the many shades of a picture are told apart by what covers the most
   const seen = all.map((o, i) => ({ ...o, i })).toSorted((a, b) => b.area - a.area)
   const [main, tail] = [seen.slice(0, 160), seen.slice(160)]
-  const groups = fewer(main, MOST.colors)
+  const groups = fewer(main, most.colors)
   const to = new Uint8Array(all.length)
   groups.forEach((g, n) => g.of.forEach((i) => { to[main[i].i] = n }))
   for (const o of tail) {
@@ -119,7 +121,7 @@ export async function gather(bytes: Uint8Array, pictures: (Picture | null)[], re
   await rest()
   const one = coarse(welded(mesh, long / 6000), 260_000, long)
   await rest()
-  const few = await thinned(one, MOST.faces, long / 2500, rest)
+  const few = await thinned(one, most.faces, long / 2500, rest)
   return { mesh: few, colors: groups.map((g) => hexOf(g.color)), kinds: groups.map((g) => g.kind), size, faces, askew: askewOf(few) }
 }
 
@@ -178,9 +180,11 @@ export function stood({ mesh, askew }: Gathered, { high, turn, tip, off }: Stanc
 }
 
 /** How high it probably is: as it says, for files are in meters, unless that is no house. */
-export function guessed({ size }: Gathered): number {
+export function guessed({ size }: Gathered, most = MOST): number {
   const [feet, wide] = [size[1] * 3.28084, Math.max(size[0], size[2]) * 3.28084]
-  if (feet >= 9 && feet <= MOST.high && wide <= MOST.wide) return Math.round(feet)
+  if (feet >= 9 && feet <= most.high && wide <= most.wide) return Math.round(feet)
+  // no house is that large, but a tower may have come in feet
+  if (most.high > 1000 && size[1] >= 9 && size[1] <= most.high) return Math.round(size[1])
   return Math.round(Math.min(26, (size[1] / Math.max(size[0], size[2])) * 60))
 }
 /** How much of its foot is a plate it was put on: where it suddenly gets a lot narrower, close to the ground. */

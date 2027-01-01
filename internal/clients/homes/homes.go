@@ -285,6 +285,40 @@ type Model struct {
 	Credit Credit `json:"credit"`
 }
 
+// Work is something that Exoverse stands somewhere for everybody: a landmark, a capitol, a building that was drawn from photos, or one
+// that was added. State is new where a model stands in the place of ours, away where nothing does, and nothing as the release has it.
+type Work struct {
+	ID    string      `json:"id"`
+	Kind  string      `json:"kind"`
+	Name  string      `json:"name"`
+	Near  string      `json:"near,omitzero"`
+	At    *geo.LatLon `json:"at,omitzero"`
+	Turn  float64     `json:"turn,omitzero"`
+	State string      `json:"state,omitzero"`
+	// Stays: the story goes inside of it, so it can't be changed.
+	Stays bool `json:"stays,omitzero"`
+	// Draw is what the game draws it from, if that is a file.
+	Draw   jsontext.Value `json:"draw,omitzero"`
+	Model  string         `json:"model,omitzero"`
+	Faces  int            `json:"faces,omitzero"`
+	Bytes  int            `json:"bytes,omitzero"`
+	Size   [3]float64     `json:"size,omitzero"`
+	Credit Credit         `json:"credit,omitzero"`
+	By     string         `json:"by,omitzero"`
+	Since  int64          `json:"since,omitzero"`
+}
+
+// Putting is a model on its way to one of them, or to a spot of its own if there is no id. Without a model only the rest of it changes.
+type Putting struct {
+	By     string      `json:"by"`
+	ID     string      `json:"id,omitzero"`
+	Name   string      `json:"name,omitzero"`
+	At     *geo.LatLon `json:"at,omitzero"`
+	Turn   float64     `json:"turn,omitzero"`
+	GLB    []byte      `json:"glb,omitzero"`
+	Credit Credit      `json:"credit"`
+}
+
 type (
 	deciding struct {
 		By string `json:"by"`
@@ -362,10 +396,13 @@ var (
 	putOn     = calls.Once[standing, *Stood]("homes.put_on_lot").Within(60 * time.Second)
 	takeOff   = calls.Once[seeking, calls.None]("homes.take_off_lot")
 	taken     = calls.Reading[Which, []Taken]("homes.taken").Within(20 * time.Second)
-	drawing   = calls.Reading[string, []byte]("homes.drawing").Within(30 * time.Second)
+	planned   = calls.Reading[string, jsontext.Value]("homes.plan").Within(20 * time.Second)
 	models    = calls.Reading[Which, []Model]("homes.models")
 	modelFile = calls.Reading[string, []byte]("homes.model").Within(30 * time.Second)
 	decide    = calls.Once[deciding, calls.None]("homes.decide")
+	works     = calls.Reading[calls.None, []Work]("homes.works")
+	putWork   = calls.Once[Putting, string]("homes.put_work").Within(30 * time.Second)
+	showWork  = calls.Once[deciding, calls.None]("homes.show_work")
 	// how many to own, so that asking twice buys once
 	buy = calls.Again[buying, calls.None]("homes.buy")
 )
@@ -400,10 +437,13 @@ type Answers interface {
 	PutOnLot(ctx context.Context, who *accounts.Account, q Looking) (*Stood, error)
 	TakeOffLot(ctx context.Context, who *accounts.Account, id string) error
 	Taken(ctx context.Context, q Which) ([]Taken, error)
-	Drawing(ctx context.Context, home string) ([]byte, error)
+	PlanOn(ctx context.Context, home string) (jsontext.Value, error)
 	Models(ctx context.Context, q Which) ([]Model, error)
 	ModelFile(ctx context.Context, id string) ([]byte, error)
 	Decide(ctx context.Context, by, id string, in bool) error
+	Works(ctx context.Context) ([]Work, error)
+	PutWork(ctx context.Context, p Putting) (string, error)
+	ShowWork(ctx context.Context, by, id string, show bool) error
 }
 
 // Answer has the domain answer. now: what every device in somebody's home does, which another package of the domain knows.
@@ -447,11 +487,16 @@ func Answer(d *calls.Desk, s Answers, now func(ctx context.Context, who string) 
 		return done(s.TakeOffLot(ctx, in.Who, in.What))
 	})
 	calls.Answer(d, taken, s.Taken)
-	calls.Answer(d, drawing, s.Drawing)
+	calls.Answer(d, planned, s.PlanOn)
 	calls.Answer(d, models, s.Models)
 	calls.Answer(d, modelFile, s.ModelFile)
 	calls.Answer(d, decide, func(ctx context.Context, in deciding) (calls.None, error) {
 		return done(s.Decide(ctx, in.By, in.ID, in.In))
+	})
+	calls.Answer(d, works, func(ctx context.Context, _ calls.None) ([]Work, error) { return s.Works(ctx) })
+	calls.Answer(d, putWork, s.PutWork)
+	calls.Answer(d, showWork, func(ctx context.Context, in deciding) (calls.None, error) {
+		return done(s.ShowWork(ctx, in.By, in.ID, in.In))
 	})
 	calls.Answer(d, whole, func(ctx context.Context, in owning) (jsontext.Value, error) {
 		return s.WholeHouse(ctx, in.Who, in.What)
@@ -578,14 +623,14 @@ func (c *Client) TakeOffLot(ctx context.Context, who *accounts.Account, id strin
 	return calls.Do(ctx, c.to, takeOff, seeking{who, id})
 }
 
-// Taken, Drawing, Models, ModelFile and Decide are for the console: the lots that aren't free, the newest first; a picture of a home, as
-// PNG; the 3D models that somebody brought, those first that nobody has looked at; one of them, as GLB; and whether the street sees it.
+// Taken, PlanOn, Models, ModelFile and Decide are for the console: the lots that aren't free, the newest first; the plan of a home that
+// stands on one; the 3D models that somebody brought, those first that nobody has looked at; one of them, as GLB; and whether the street sees it.
 // One that isn't let in is taken out of every home that has it, for good.
 func (c *Client) Taken(ctx context.Context, q Which) ([]Taken, error) {
 	return calls.Ask(ctx, c.to, taken, q)
 }
-func (c *Client) Drawing(ctx context.Context, home string) ([]byte, error) {
-	return calls.Ask(ctx, c.to, drawing, home)
+func (c *Client) PlanOn(ctx context.Context, home string) (jsontext.Value, error) {
+	return calls.Ask(ctx, c.to, planned, home)
 }
 func (c *Client) Models(ctx context.Context, q Which) ([]Model, error) {
 	return calls.Ask(ctx, c.to, models, q)
@@ -595,6 +640,18 @@ func (c *Client) ModelFile(ctx context.Context, id string) ([]byte, error) {
 }
 func (c *Client) Decide(ctx context.Context, by, id string, in bool) error {
 	return calls.Do(ctx, c.to, decide, deciding{by, id, in})
+}
+
+// Works is all that Exoverse stands somewhere for everybody. PutWork stands a model there and says what it goes by. ShowWork puts one away,
+// or has it stand there again as the release has it. What was added goes for good.
+func (c *Client) Works(ctx context.Context) ([]Work, error) {
+	return calls.Ask(ctx, c.to, works, calls.None{})
+}
+func (c *Client) PutWork(ctx context.Context, p Putting) (string, error) {
+	return calls.Ask(ctx, c.to, putWork, p)
+}
+func (c *Client) ShowWork(ctx context.Context, by, id string, show bool) error {
+	return calls.Do(ctx, c.to, showWork, deciding{by, id, show})
 }
 
 // WholeHouse is everything there is about one of them, for whoever it belongs to: its file, what it was before, and its furniture.

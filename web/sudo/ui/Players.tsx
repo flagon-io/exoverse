@@ -1,9 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { call, type Entry, type Person } from '@/lib/api'
-import { ago, day, when } from '@/lib/say'
-import { LotTable } from './Lots'
-import { ModelTable } from './Models'
+import { call, type Entry, type Person } from '~/lib/api'
+import { ago, day, when } from '~/lib/say'
+import { LotCards } from './Lots'
+import { ModelCards } from './Models'
 import { Act, Facts, Trouble, useAsked, useList } from './parts'
 import { One } from './Reports'
 
@@ -69,8 +69,8 @@ export function Player({ id, changed }: { id: string; changed: () => Promise<voi
       <p className="done" role="status">{done}</p>
       <h2>Where they live</h2>
       {p.lives && <p>With {p.lives}.</p>}
-      {p.lots.length ? <LotTable all={p.lots} mine /> : !p.lives && <p className="empty">Nowhere yet.</p>}
-      {p.models.length > 0 && <><h2>Their models</h2><ModelTable all={p.models} mine /></>}
+      {p.lots.length ? <LotCards all={p.lots} mine /> : !p.lives && <p className="empty">Nowhere yet.</p>}
+      {p.models.length > 0 && <><h2>Their models</h2><ModelCards all={p.models} mine then={() => { void load(); void changed() }} /></>}
       <h2>Reports about {p.name}{waiting > 0 && <small>{waiting} open</small>}</h2>
       {p.reports.length ? <ul className="reports">{p.reports.map((r) => <One key={r.id} of={r} />)}</ul> : <p className="empty">None.</p>}
     </>

@@ -5,10 +5,12 @@ import (
 	"log/slog"
 	"net/http"
 	"strconv"
+	"strings"
 	"uuid"
 
 	"github.com/flagon-io/exoverse/internal/accounts"
 	"github.com/flagon-io/exoverse/internal/clients/homes"
+	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/social"
 	"github.com/flagon-io/exoverse/internal/web"
 )
@@ -180,12 +182,12 @@ func (s *Service) Handler(pages http.Handler) http.Handler {
 	get("/api/lots/{id}", func(ctx context.Context, r *http.Request) (any, error) {
 		return one(s.homes.Taken(ctx, homes.Which{ID: r.PathValue("id"), Most: 1}))
 	})
-	file("/api/homes/{id}/drawing", "image/png", func(ctx context.Context, id string) ([]byte, error) {
-		id, err := known(id)
+	get("/api/homes/{id}/plan", func(ctx context.Context, r *http.Request) (any, error) {
+		id, err := known(r.PathValue("id"))
 		if err != nil {
 			return nil, err
 		}
-		return s.homes.Drawing(ctx, id)
+		return s.homes.PlanOn(ctx, id)
 	})
 
 	get("/api/models", func(ctx context.Context, r *http.Request) (any, error) {
@@ -206,9 +208,37 @@ func (s *Service) Handler(pages http.Handler) http.Handler {
 		return s.homes.Decide(ctx, by.ID, id, false)
 	})
 
+	// what stands there for everybody. An id has a space in it for a capitol, which an address has as a line
+	get("/api/works", func(ctx context.Context, _ *http.Request) (any, error) { return s.homes.Works(ctx) })
+	put := func(w http.ResponseWriter, r *http.Request) error {
+		var in struct {
+			Name   string       `json:"name,omitzero"`
+			At     *geo.LatLon  `json:"at,omitzero"`
+			Turn   float64      `json:"turn,omitzero"`
+			GLB    []byte       `json:"glb,omitzero"`
+			Credit homes.Credit `json:"credit"`
+		}
+		if err := web.Read(w, r, 2<<20, &in); err != nil {
+			return err
+		}
+		id, err := s.homes.PutWork(r.Context(), homes.Putting{By: admin(r.Context()).ID, ID: spaced(r.PathValue("id")), Name: in.Name, At: in.At, Turn: in.Turn, GLB: in.GLB, Credit: in.Credit})
+		if err != nil {
+			return err
+		}
+		return web.Answer(w, http.StatusOK, map[string]string{"id": id})
+	}
+	on("POST /api/works", put)
+	on("POST /api/works/{id}", put)
+	act("/api/works/{id}/away", func(ctx context.Context, by *accounts.Account, id string) error {
+		return s.homes.ShowWork(ctx, by.ID, spaced(id), false)
+	})
+	act("/api/works/{id}/back", func(ctx context.Context, by *accounts.Account, id string) error {
+		return s.homes.ShowWork(ctx, by.ID, spaced(id), true)
+	})
+
 	on("/api/", func(http.ResponseWriter, *http.Request) error { return errNothing })
 	// it is one page, and every place in it has an address of its own
-	for _, at := range []string{"/reports", "/players", "/players/{id}", "/lots", "/lots/{id}", "/models", "/models/{id}"} {
+	for _, at := range []string{"/reports", "/players", "/players/{id}", "/lots", "/lots/{id}", "/models", "/models/{id}", "/works", "/works/{id}"} {
 		mux.HandleFunc("GET "+at, func(w http.ResponseWriter, r *http.Request) {
 			r = r.Clone(r.Context())
 			r.URL.Path, r.URL.RawPath = "/", ""
@@ -249,6 +279,8 @@ func one[T any](all []T, err error) (any, error) {
 	}
 	return all[0], nil
 }
+
+func spaced(id string) string { return strings.ReplaceAll(id, "_", " ") }
 
 // known is an id, or a no: the database would say so less kindly.
 func known(id string) (string, error) {

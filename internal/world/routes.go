@@ -142,7 +142,11 @@ func (s *Service) Routes(mux *http.ServeMux) {
 		if err != nil {
 			return err
 		}
-		return web.Answer(w, http.StatusOK, sights(a))
+		return web.Answer(w, http.StatusOK, s.sights(a))
+	})
+	// what makes room on the map from afar, where nobody asks tile by tile
+	api("GET /api/world/works", func(w http.ResponseWriter, _ *http.Request, _ *accounts.Player) error {
+		return web.Answer(w, http.StatusOK, s.standIn())
 	})
 	around("/api/world/landmarks", func(_ context.Context, w http.ResponseWriter, a Anchor, t Tile, _, _ int) error {
 		// not for long: a new release may have drawn one of them anew

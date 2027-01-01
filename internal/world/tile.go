@@ -109,15 +109,21 @@ func (s *Service) beside(a Anchor, t Tile) (streets []land.Road, whole bool) {
 	return out, whole
 }
 
-// famous is what is drawn by hand: the landmarks, and the capitols that nobody drew.
-func (s *Service) famous() []land.Landmark {
+// everything is what stands there for everybody: the landmarks, the capitols that nobody drew, and what was added since (works.go). Also
+// what was put away.
+func (s *Service) everything() []land.Landmark {
 	all := slices.Clone(content.Earth().Landmarks)
 	for _, c := range s.capitals() {
 		if l, ok := land.CapitolOf(c); ok {
 			all = append(all, l)
 		}
 	}
-	return all
+	return s.works.onto(all)
+}
+
+// famous is what of that can be seen.
+func (s *Service) famous() []land.Landmark {
+	return slices.DeleteFunc(s.everything(), func(l land.Landmark) bool { return s.works.away(l.ID) })
 }
 func (s *Service) capitals() []land.Capital {
 	all := make([]land.Capital, 0, len(s.maps.Capitals))
@@ -150,7 +156,10 @@ func (s *Service) seats() []Seat {
 	return out
 }
 func (s *Service) nearby(at LatLon, within float64) []land.Landmark {
-	return slices.DeleteFunc(s.famous(), func(l land.Landmark) bool {
+	return closeTo(s.famous(), at, within)
+}
+func closeTo(all []land.Landmark, at LatLon, within float64) []land.Landmark {
+	return slices.DeleteFunc(all, func(l land.Landmark) bool {
 		return math.Abs(l.Lat-at.Lat) >= within || math.Abs(geo.East(l.Lon, at.Lon))*math.Cos(at.Lat*math.Pi/180) >= within
 	})
 }
@@ -163,6 +172,9 @@ type Standing struct {
 	Turn    float64 `json:"turn"`
 	High    float64 `json:"high"`
 	Capital *seated `json:"capital,omitzero"`
+	// Work is the model that stands there in the place of ours, and Gone says that nothing does.
+	Work *Work `json:"work,omitzero"`
+	Gone bool  `json:"gone,omitzero"`
 }
 type seated struct {
 	Region   string                `json:"region"`
@@ -174,19 +186,35 @@ type Sight struct {
 	ID   string  `json:"id"`
 	At   Where   `json:"at"`
 	Turn float64 `json:"turn"`
+	// Gone: nothing stands there at the moment. Size: how large it is, for a model that the client doesn't know.
+	Gone bool    `json:"gone,omitzero"`
+	Size float64 `json:"size,omitzero"`
+	// For one that was added: what it is called, and the town and the country it is in. The client knows its own.
+	Name    string `json:"name,omitzero"`
+	Near    string `json:"near,omitzero"`
+	Country string `json:"country,omitzero"`
 }
 
-func sights(a Anchor) []Sight {
-	all := content.Earth().Landmarks
-	out := make([]Sight, len(all))
-	for i, l := range all {
-		out[i] = Sight{ID: l.ID, At: find(a, LatLon{Lat: l.Lat, Lon: l.Lon}), Turn: l.Turn + a.Turn}
+func (s *Service) sights(a Anchor) []Sight {
+	var out []Sight
+	for _, l := range s.works.onto(slices.Clone(content.Earth().Landmarks)) {
+		o := Sight{ID: l.ID, At: find(a, LatLon{Lat: l.Lat, Lon: l.Lon}), Turn: l.Turn + a.Turn}
+		if p := s.works.of(l.ID); p != nil {
+			if o.Gone = p.Model == nil; !o.Gone {
+				wide, high, deep := p.size()
+				o.Size = geo.Round(max(wide, high, deep))
+			}
+			if added(l.ID) {
+				o.Name, o.Near, o.Country = p.Name, p.Near, p.Country
+			}
+		}
+		out = append(out, o)
 	}
 	return out
 }
 
 func (s *Service) marks(a Anchor, t Tile) []Standing {
-	all := s.nearby(t.Corner(), famousFar)
+	all := closeTo(s.everything(), t.Corner(), famousFar)
 	out := make([]Standing, len(all))
 	if len(all) == 0 {
 		return out
@@ -196,6 +224,11 @@ func (s *Service) marks(a Anchor, t Tile) []Standing {
 	for i, l := range all {
 		at := LatLon{Lat: l.Lat, Lon: l.Lon}
 		out[i] = Standing{ID: l.ID, At: find(a, at), Turn: l.Turn + a.Turn}
+		if p := s.works.of(l.ID); p != nil {
+			if out[i].Gone = p.Model == nil; !out[i].Gone {
+				out[i].Work = s.workOf(p)
+			}
+		}
 		if region, is := strings.CutPrefix(l.ID, "capitol "); is {
 			out[i].Capital = &seated{region, s.maps.Capitals[region].Building}
 		}
@@ -698,7 +731,7 @@ func overTheEdge(all map[Tile][]Lot, t Tile, a Anchor) (out []Lot) {
 func (s *Service) modeled(all []land.Building) {
 	for i := range all {
 		b := &all[i]
-		if m := s.maps.Modeled[b.ID]; m != nil {
+		if m := s.maps.Modeled[b.ID]; m != nil && !s.works.away(m.ID) {
 			b.Made, b.High, b.Parts, b.Holes = m.Raw, m.High, nil, nil
 			b.Trade, b.Sign, b.Pumps = "", 0, nil
 		}

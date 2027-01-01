@@ -23,9 +23,8 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "~/*": ["./*"],
+      "@/*": ["../play/src/*"]
     },
     "allowImportingTsExtensions": true,
     "noUnusedLocals": true,

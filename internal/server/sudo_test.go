@@ -8,6 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json/v2"
+	"fmt"
 	"io"
 	"math/big"
 	"net"
@@ -206,7 +207,7 @@ func TestTheConsoleShowsEverything(t *testing.T) {
 	ada.settle(0, 0)
 
 	// every place has an address of its own, and it is the same page
-	for _, at := range []string{"/reports", "/players", "/players/" + ada.id, "/lots", "/lots/abc", "/models", "/models/abc"} {
+	for _, at := range []string{"/reports", "/players", "/players/" + ada.id, "/lots", "/lots/abc", "/models", "/models/abc", "/works", "/works/capitol_US-CO"} {
 		if got := in.ask(http.StatusOK, "GET", at, nil, nil); !strings.Contains(got, "the console") {
 			t.Errorf("%s is %s", at, got)
 		}
@@ -307,9 +308,18 @@ func TestTheConsoleShowsLotsAndModels(t *testing.T) {
 		t.Errorf("after the last one come %+v", lots)
 	}
 	in.ask(http.StatusBadRequest, "GET", "/api/lots?skip=-1", nil, nil)
-	if got := in.ask(http.StatusOK, "GET", "/api/homes/"+l.Home.ID+"/drawing", nil, nil); !strings.HasPrefix(got, "\x89PNG") {
-		t.Errorf("a drawing of her home is %.20q", got)
+	// the console draws it like the Editor, with the rooms and with the model that nobody has looked at yet
+	var plan struct {
+		House struct {
+			Model struct{ ID string }
+			Zones struct{ Main []any }
+		}
 	}
+	in.ask(http.StatusOK, "GET", "/api/homes/"+l.Home.ID+"/plan", nil, &plan)
+	if plan.House.Model.ID != id || len(plan.House.Zones.Main) == 0 {
+		t.Errorf("the plan of her home: %+v", plan)
+	}
+	in.ask(http.StatusNotFound, "GET", "/api/homes/"+ada.id+"/plan", nil, nil)
 
 	if all := queue(); all[0].Lot != l.ID {
 		t.Errorf("her model stands on %q, and not on %q", all[0].Lot, l.ID)
@@ -329,4 +339,142 @@ func TestTheConsoleShowsLotsAndModels(t *testing.T) {
 	in.ask(http.StatusNotFound, "GET", at+"/file", nil, nil)
 	in.ask(http.StatusUnprocessableEntity, "POST", at+"/in", nil, nil)
 	in.ask(http.StatusNotFound, "POST", "/api/models/none/in", nil, nil)
+}
+
+func TestOurOwnModels(t *testing.T) {
+	p, a, in := running(t)
+	host, ada := p.enter("Host"), p.enter("Ada")
+	host.login("host@example.com", true)
+	in.pass = a.pass("host@example.com", nil)
+	ada.settle(0, 0)
+	_, glb := modeled(t, 0)
+	_, other := modeled(t, 1)
+	credit := homes.Credit{What: "A tower", By: "Carla", At: "https://example.com/tower", License: "CC BY 4.0"}
+	works := func() map[string]homes.Work {
+		t.Helper()
+		var all []homes.Work
+		in.ask(http.StatusOK, "GET", "/api/works", nil, &all)
+		out := map[string]homes.Work{}
+		for _, w := range all {
+			out[w.ID] = w
+		}
+		return out
+	}
+	type mark struct {
+		ID   string
+		Gone bool
+		Work *struct {
+			Model, Name, By string
+			Clear           [][3]float64
+			Credit          homes.Credit
+		}
+	}
+	// what somebody next to a spot sees there
+	marks := func(at geo.LatLon) map[string]mark {
+		t.Helper()
+		e, s := geo.TileOf(sea).Steps(geo.TileOf(at))
+		var all []mark
+		ada.ask(http.StatusOK, "GET", fmt.Sprintf("/api/world/landmarks?e=%d&s=%d", e, s), nil, &all)
+		out := map[string]mark{}
+		for _, m := range all {
+			out[m.ID] = m
+		}
+		return out
+	}
+	models := func() (n int) {
+		t.Helper()
+		if err := p.app.db.Q(t.Context()).QueryRow(t.Context(), "SELECT count(*) FROM world.models").Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+
+	all := works()
+	if all["chrysler"].Kind != "landmark" || all["chrysler"].State != "" || !all["colosseum"].Stays || !all["goldengate"].Stays {
+		t.Fatalf("ours: %+v", all)
+	}
+	tower := *all["chrysler"].At
+
+	// one of ours makes way for another
+	in.ask(http.StatusUnprocessableEntity, "POST", "/api/works/chrysler", map[string]any{"credit": homes.Credit{}, "glb": glb}, nil)
+	in.ask(http.StatusUnprocessableEntity, "POST", "/api/works/chrysler", map[string]any{"credit": credit}, nil)
+	in.ask(http.StatusBadRequest, "POST", "/api/works/chrysler", map[string]any{"credit": credit, "glb": []byte("glTF")}, nil)
+	in.ask(http.StatusUnprocessableEntity, "POST", "/api/works/colosseum", map[string]any{"credit": credit, "glb": glb}, nil)
+	in.ask(http.StatusNotFound, "POST", "/api/works/elsewhere", map[string]any{"credit": credit, "glb": glb}, nil)
+	in.ask(http.StatusOK, "POST", "/api/works/chrysler", map[string]any{"credit": credit, "glb": glb}, nil)
+	if w := works()["chrysler"]; w.State != "new" || w.By != "Host" || w.Credit.By != "Carla" || w.Bytes != len(glb) || w.Size[1] < 5 {
+		t.Errorf("after that it is %+v", w)
+	}
+	m := marks(tower)["chrysler"]
+	if m.Gone || m.Work == nil || m.Work.By != "Host" || m.Work.Credit.By != "Carla" || len(m.Work.Clear) == 0 {
+		t.Fatalf("whoever stands there sees %+v", m)
+	}
+	if got := ada.ask(http.StatusOK, "GET", "/api/models/"+m.Work.Model, nil, nil); got != string(glb) {
+		t.Error("another model comes out than went in")
+	}
+	// it is ours, and nobody has to look at it
+	var queue []homes.Model
+	in.ask(http.StatusOK, "GET", "/api/models", nil, &queue)
+	if len(queue) != 0 {
+		t.Errorf("it is among those of the players: %+v", queue)
+	}
+	// only what is said about it changes, and then the model
+	credit.Changed = "Fewer faces"
+	in.ask(http.StatusOK, "POST", "/api/works/chrysler", map[string]any{"credit": credit}, nil)
+	in.ask(http.StatusOK, "POST", "/api/works/chrysler", map[string]any{"credit": credit, "glb": other}, nil)
+	if w := works()["chrysler"]; w.Bytes != len(other) || w.Credit.Changed == "" || models() != 1 {
+		t.Errorf("after the other model it is %+v, with %d models in all", w, models())
+	}
+
+	// put away, and back again
+	in.ask(http.StatusNoContent, "POST", "/api/works/chrysler/away", nil, nil)
+	if m := marks(tower)["chrysler"]; !m.Gone || m.Work != nil || works()["chrysler"].State != "away" || models() != 0 {
+		t.Errorf("put away it is %+v, with %d models left", m, models())
+	}
+	in.ask(http.StatusNoContent, "POST", "/api/works/chrysler/back", nil, nil)
+	in.ask(http.StatusNotFound, "POST", "/api/works/chrysler/back", nil, nil)
+	in.ask(http.StatusUnprocessableEntity, "POST", "/api/works/colosseum/away", nil, nil)
+	if m := marks(tower)["chrysler"]; m.ID == "" || m.Gone || m.Work != nil || works()["chrysler"].State != "" {
+		t.Errorf("back again it is %+v", m)
+	}
+
+	// one of its own, but not on top of anybody
+	add := func(want int, at geo.LatLon) (id string) {
+		t.Helper()
+		var out struct{ ID string }
+		in.ask(want, "POST", "/api/works", map[string]any{"name": "The Tower", "at": at, "turn": 30, "credit": credit, "glb": glb}, &out)
+		return out.ID
+	}
+	add(http.StatusConflict, along(0))
+	add(http.StatusConflict, tower)
+	add(http.StatusUnprocessableEntity, geo.LatLon{Lat: 89})
+	spot := along(6)
+	id := add(http.StatusOK, spot)
+	if w := works()[id]; w.Kind != "added" || w.Name != "The Tower" || w.Turn != 30 || w.At == nil || geo.TileOf(*w.At) != geo.TileOf(spot) {
+		t.Errorf("what was added is %+v", w)
+	}
+	if m := marks(spot)[id]; m.Work == nil || m.Work.Name != "The Tower" {
+		t.Errorf("whoever stands there sees %+v", m)
+	}
+	var sights, rooms []struct{ ID, Name string }
+	ada.ask(http.StatusOK, "GET", "/api/world/sights", nil, &sights)
+	ada.ask(http.StatusOK, "GET", "/api/world/works", nil, &rooms)
+	if len(sights) == 0 || sights[len(sights)-1].Name != "The Tower" || len(rooms) != 1 || rooms[0].ID != id {
+		t.Errorf("on the list of places: %+v, and on the map: %+v", sights[max(0, len(sights)-1):], rooms)
+	}
+	// a little to the side, which is over its own old spot
+	in.ask(http.StatusOK, "POST", "/api/works/"+id, map[string]any{"name": "The Old Tower", "at": along(5), "turn": 0, "credit": credit}, nil)
+	in.ask(http.StatusNoContent, "POST", "/api/works/"+id+"/away", nil, nil)
+	if _, still := works()[id]; still || models() != 0 {
+		t.Errorf("it is still there, or one of %d models is", models())
+	}
+	// a model that has to go takes what stands there with it, and nobody can bring it again
+	id = add(http.StatusOK, spot)
+	in.ask(http.StatusNoContent, "POST", "/api/models/"+works()[id].Model+"/out", nil, nil)
+	if _, still := works()[id]; still {
+		t.Error("it stands there without its model")
+	}
+	add(http.StatusUnprocessableEntity, spot)
+	// players have no say in any of it
+	ada.ask(http.StatusNotFound, "GET", "/api/works", nil, nil)
 }

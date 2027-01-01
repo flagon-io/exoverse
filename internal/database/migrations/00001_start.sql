@@ -230,6 +230,24 @@ CREATE TABLE world.models (
 );
 CREATE INDEX models_who ON world.models (who);
 CREATE INDEX models_waiting ON world.models (came) WHERE state = 'waiting';
+-- What Exoverse stands somewhere for everybody, as far as it isn't as the release has it. id: one of ours ('chrysler', 'capitol US-CO'), or
+-- of a building that we drew ('w33194160'), or one of its own ('own-...') for what was added. Without a model it was put away
+CREATE TABLE world.works (
+  id          text PRIMARY KEY,
+  model       text REFERENCES world.models (id),
+  -- for what was added: what it is called, where that is, and where its front looks
+  name        text NOT NULL DEFAULT '',
+  near        text NOT NULL DEFAULT '',
+  country     text NOT NULL DEFAULT '',
+  lat         double precision NOT NULL DEFAULT 0,
+  lon         double precision NOT NULL DEFAULT 0,
+  turn        double precision NOT NULL DEFAULT 0,
+  credit      jsonb NOT NULL DEFAULT '{}',
+  who         uuid,
+  at          timestamptz NOT NULL DEFAULT now(),
+  CHECK (model IS NOT NULL OR id NOT LIKE 'own-%')
+);
+CREATE INDEX works_model ON world.works (model);
 CREATE INDEX blueprints_model ON world.blueprints ((data #>> '{house,model,id}'));
 
 -- Everybody has a home of their own, and the world is laid out from it for them.

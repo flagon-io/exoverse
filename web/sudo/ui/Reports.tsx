@@ -1,6 +1,6 @@
 'use client'
-import type { Report } from '@/lib/api'
-import { ago, when } from '@/lib/say'
+import type { Report } from '~/lib/api'
+import { ago, when } from '~/lib/say'
 import { Act, Trouble } from './parts'
 
 export function One({ of: r, children, linked }: { of: Report; children?: React.ReactNode; linked?: boolean }) {

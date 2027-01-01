@@ -6,7 +6,9 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"path"
 	"strconv"
+	"strings"
 
 	share "github.com/flagon-io/exoverse/content"
 	"github.com/flagon-io/exoverse/internal/content"
@@ -15,9 +17,11 @@ import (
 // Modeled is a real building from its file under content/buildings. The client draws it (web/play/src/scene/earth/faced.ts); all the server
 // needs to know is which one it is, and how high.
 type Modeled struct {
-	Name string
-	High float64
-	Raw  jsontext.Value
+	ID     string // as the map has it: w and its number
+	Name   string
+	Region string // like US-UT, from the name of its folder
+	High   float64
+	Raw    jsontext.Value
 }
 
 // ReadModeled reads them by the number their building has on a tile, and says what is wrong with those it leaves out.
@@ -65,7 +69,7 @@ func readModel(in fs.FS, file string) (id int64, m *Modeled, err error) {
 	if id, err = strconv.ParseInt(is.ID[1:], 10, 64); err != nil {
 		return 0, nil, err
 	}
-	m = &Modeled{Name: is.Name, Raw: raw}
+	m = &Modeled{ID: is.ID, Name: is.Name, Region: strings.ToUpper(path.Base(path.Dir(file))), Raw: raw}
 	for _, p := range is.Masses {
 		m.High = max(m.High, p.To+p.Top.Rise)
 	}

@@ -3,6 +3,8 @@ package world
 import (
 	"cmp"
 	"context"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"regexp"
 	"sync"
 
@@ -10,7 +12,6 @@ import (
 	"github.com/flagon-io/exoverse/internal/clients/live"
 	"github.com/flagon-io/exoverse/internal/database"
 	"github.com/flagon-io/exoverse/internal/geo"
-	"github.com/flagon-io/exoverse/internal/sketch"
 )
 
 // What the console of whoever runs this world asks about lots and models (package sudo). Everybody else is told where homes are as seen
@@ -131,26 +132,22 @@ func (s *Service) addressOf(t Tile, lot []Point, at LatLon) (address, town strin
 	return address, town
 }
 
-// Drawing is a picture of a home that stands somewhere, seen from the front. A home that never was anything but a plan has none until a
-// game has read it.
-func (s *Service) Drawing(ctx context.Context, home string) ([]byte, error) {
+// PlanOn is the whole plan of a home that stands somewhere, as the game draws it for whoever may go inside.
+func (s *Service) PlanOn(ctx context.Context, home string) (jsontext.Value, error) {
 	var stands bool
 	if err := s.db.Q(ctx).QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM world.blueprints WHERE id = $1 AND tile IS NOT NULL)", home).Scan(&stands); err != nil || !stands {
 		return nil, cmp.Or(err, errNone)
 	}
-	file, err := s.file(ctx, home)
-	if err != nil || file == nil {
-		return nil, cmp.Or(err, errUnread)
-	}
-	all, floors, _, err := toDraw(file)
+	raw, err := s.standing(ctx, home)
 	if err != nil {
 		return nil, err
 	}
-	d, err := sketch.Draw(all, nil, floors, sketch.View{From: "front"})
-	if err != nil {
+	var all map[string]jsontext.Value
+	if err := json.Unmarshal(raw, &all); err != nil {
 		return nil, err
 	}
-	return d.PNG, nil
+	delete(all, "drawn")
+	return json.Marshal(all)
 }
 
 // Models are those that somebody brought: first those that nobody has looked at, the oldest first, then those the street sees, and last
@@ -168,7 +165,7 @@ func (s *Service) Models(ctx context.Context, q homes.Which) ([]homes.Model, err
 	all, err := database.All[row](ctx, s.db.Q(ctx), `SELECT m.id, m.state, m.who, (extract(epoch FROM m.came) * 1000)::bigint, m.faces, length(m.body), m.low, m.high, b.name, b.lot, coalesce(b.credit, '{}')
 		FROM world.models m LEFT JOIN LATERAL (SELECT b.name, b.credit, CASE WHEN b.tile IS NOT NULL THEN coalesce((SELECT plot FROM world.claims c WHERE c.account = b.account), b.id::text) END AS lot
 			FROM world.blueprints b WHERE m.id IN (b.data #>> '{house,model,id}', b.whole #>> '{house,model,id}', b.ahead #>> '{house,model,id}', b.ahead_whole #>> '{house,model,id}') ORDER BY b.tile IS NULL, b.created_at LIMIT 1) b ON true
-		WHERE ($1 = '' OR m.id = $1) AND ($2 = '' OR m.who::text = $2)
+		WHERE ($1 = '' OR m.id = $1) AND ($2 = '' OR m.who::text = $2) AND (b.name IS NOT NULL OR NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id))
 		ORDER BY array_position(ARRAY['waiting', 'in', 'out'], m.state), CASE WHEN m.state = 'waiting' THEN m.came END, m.came DESC, m.id OFFSET $3 LIMIT $4`, q.ID, q.Who, q.Skip, q.Most)
 	if err != nil {
 		return nil, err

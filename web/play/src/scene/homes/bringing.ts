@@ -1,6 +1,6 @@
 /** A 3D model from a file, on its way to become the outside of a home: its pictures are looked at here, since only a browser can open them. */
 import { picturesOf } from '@/rules/base/glb'
-import { BROUGHT, gather, type Gathered, type Picture } from '@/rules/home/outer/bring'
+import { BROUGHT, gather, type Gathered, MOST, type Picture } from '@/rules/home/outer/bring'
 
 const DOTS = 512 // as wide as a picture has to be to tell what color a wall is
 /** A breath for the page, so that it stays alive while a large file is worked on. */
@@ -24,13 +24,13 @@ async function look({ kind, bytes }: { kind: string; bytes: Uint8Array }): Promi
   }
 }
 
-/** Reads a file. It says in words what is wrong with one. */
-export async function openModel(file: File): Promise<Gathered> {
+/** Reads a file. It says in words what is wrong with one. most: what it may be in the end. */
+export async function openModel(file: File, most = MOST): Promise<Gathered> {
   if (file.size > BROUGHT.bytes) throw new Error(`it has ${Math.round(file.size / 1e6)} MB. ${BROUGHT.bytes / 1e6} is the most`)
   const bytes = new Uint8Array(await file.arrayBuffer())
   const pictures: (Picture | null)[] = []
   for (const p of picturesOf(bytes)) { pictures.push(p && (await look(p))); await rest() }
-  return gather(bytes, pictures, rest)
+  return gather(bytes, pictures, rest, most)
 }
 
 const PIECE = 0x8000

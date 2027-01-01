@@ -17,7 +17,8 @@ import { lit, startColosseum } from '@/scene/earth/famous/colosseum-live'
 import type { Alive } from '@/scene/earth/famous/rushmore'
 import { startPieces } from '@/scene/earth/grand/pieces'
 import { PLACES } from '@/scene/earth/grand/places'
-import { drawLandmark, drawPlain } from './landmarks'
+import { partsOf } from '@/scene/homes/outer'
+import { drawBrought, drawLandmark, drawPlain } from './landmarks'
 import { GROUND } from './grass'
 import { footShadow, lift, litRoom, snowy, stands } from './land'
 import type { Neighborhood, Pad } from './neighborhood'
@@ -26,7 +27,12 @@ import { meshOf, pen, Solid } from '@/engine/paint/solid'
 
 type Up = Standing & { /** How high it stands on the land that is drawn, once that was known. */ stood?: number; group: T.Group; made: T.BufferGeometry[]; spot: Point; /** The same with less to it, for far away. */ plain: { near: T.Object3D[]; far: T.Object3D[] } | null; alive: ReturnType<typeof startAlive> | null; /** The one that has something under it. */ deep: ReturnType<typeof startColosseum> | null; /** What it is made of, if that is more than one building. */ parts: ReturnType<typeof startPieces> | null }
 /** What there is to know about one, whether it is in the list or came out of a file. */
-const about = (o: Standing): Omit<Landmark, 'id'> => (o.capital ? markOf({ ...o.capital, name: '', city: '', at: [0, 0] })! : landmark(o.id as Mark))
+const ours = (o: Standing): Omit<Landmark, 'id'> | undefined => (o.capital ? markOf({ ...o.capital, name: '', city: '', at: [0, 0] })! : landmark(o.id as Mark))
+function about(o: Standing): Omit<Landmark, 'id'> {
+  const is = ours(o)
+  if (!o.work) return is!
+  return { name: is?.name ?? o.work.name ?? '', lat: 0, lon: 0, turn: 0, clear: o.work.clear, pad: o.work.pad, ...(is?.peak !== undefined && { peak: is.peak }) }
+}
 export type Monuments = {
   /** Has the land level under something else that stands there for everybody. */
   also: (pads: Pad[]) => void
@@ -46,6 +52,8 @@ export type Monuments = {
   shops: () => (Kept & { s: Store })[]
   /** The name of the one that someone stands at. */
   near: (x: number, z: number) => string | null
+  /** And that one itself. */
+  at: (x: number, z: number) => Standing | null
   /** For whoever arrives: where to stand and which way to look, if there is something to look at. */
   view: (x: number, z: number) => { x: number; z: number; yaw: number; pitch: number } | null
   /** Something that each of them wears, or nothing: from its id and the corners of what is drawn of it, on its own plan. */
@@ -60,6 +68,8 @@ const OPEN: Partial<Record<string, Point[]>> = { maros: FIELD, pharos: HARBOR }
 const PLAIN = 1500
 /** And from here on nobody sees whether its lamps are on: there are only so many rooms that can have them on at once. */
 const LAMPS = 1400
+/** What it is made of, if that is in pieces. */
+const placesOf = (o: Standing) => (o.capital || o.work || o.gone ? undefined : PLACES[o.id as Mark])
 const LAID = 3600 // feet around the middle for which the lay of the land is known
 
 export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text: string) => void): Monuments {
@@ -91,11 +101,12 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
     asked = name
     call<Standing[]>('GET', `/api/world/landmarks?v=1&e=${e}&s=${s}`).then(async (all) => {
       if (gone || asked !== name) return
-      for (const [id, m] of up) if (!all.some((o) => o.id === id)) drop(id, m)
+      for (const [id, m] of up) if (!all.some((o) => o.id === id && o.gone === m.gone && o.work?.model === m.work?.model)) drop(id, m)
       for (const o of all) {
         if (up.has(o.id)) continue
-        const pieces = o.capital ? undefined : PLACES[o.id as Mark]
-        const drawn = pieces ? { mesh: new Solid().arrays(), solids: [] } : o.capital ? drawCapitol(o.capital.building) : await drawLandmark(o.id as Mark).catch((e: Error) => {
+        const pieces = placesOf(o)
+        const late = o.work && (await partsOf(o.work.model))
+        const drawn = pieces || o.gone || late === null ? { mesh: new Solid().arrays(), solids: [] } : late ? drawBrought(late) : o.capital ? drawCapitol(o.capital.building) : await drawLandmark(o.id as Mark).catch((e: Error) => {
           console.warn(`No ${o.id}:`, e.message)
           setTimeout(() => asked === name && (asked = ''), 20_000)
           return null
@@ -105,7 +116,7 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
         if (gone || asked !== name) return
         if (!drawn || up.has(o.id)) continue
         const { mesh, solids } = drawn
-        const less = o.capital || pieces ? null : drawPlain(o.id as Mark)
+        const less = o.capital || pieces || o.work || o.gone ? null : drawPlain(o.id as Mark)
         const group = new T.Group()
         const [sx, sz] = hood.scene(o.at)
         const at = { x: sx, z: sz, turn: o.turn }
@@ -162,6 +173,7 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
     worn.set(id, o)
   }
   const pave = () => hood.level([...[...up.values()].flatMap((m) => {
+        if (m.gone) return []
         const { pad, peak, also = [] } = about(m)
         const [x, z] = hood.scene(m.at)
         const more = (m.deep ?? m.parts)?.pads.map((p): Pad => ({ at: hood.where(...turned(x, z, m.turn, p.at)), turn: m.turn + p.turn, half: p.half, deep: p.deep, high: m.high + p.rise })) ?? []
@@ -172,7 +184,7 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
   const dig = () => hood.dig([...up.values()].flatMap((m) => { const outline = m.deep?.pit ?? OPEN[m.id]; return outline ? [{ at: m.at, turn: m.turn, outline }] : [] }))
   /** The lamps in one of them light whoever walks there as well. */
   function lamps(m: Up, on: boolean) {
-    for (const [i, l] of (PLACES[m.id as Mark]?.lamps ?? []).entries()) {
+    for (const [i, l] of (placesOf(m)?.lamps ?? []).entries()) {
       const [x, z] = turned(...m.spot, m.turn, l.at)
       litRoom(`mark ${m.id} ${i}`, on ? { x, z, y: lift(x, z) - 0.2, turn: m.turn + l.turn, half: l.half, deep: l.deep, high: l.high } : null)
     }
@@ -187,7 +199,18 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
     dropLot(`mark ${id}`)
     up.delete(id)
   }
+  const at = (x: number, z: number) => {
+    for (const m of up.values()) {
+      if (m.gone) continue
+      const { clear, span } = about(m)
+      const [dx, dz] = [x - m.spot[0], z - m.spot[1]]
+      const reach = Math.max(span ? span[2] : 0, ...clear.map(([a, b, r]) => Math.hypot(a, b) + r))
+      if (Math.hypot(dx, dz) < reach + 40) return m
+    }
+    return null
+  }
   return {
+    at,
     known: () => told,
     also(pads) {
       others = pads
@@ -218,20 +241,12 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
     },
     key: (code) => [...up.values()].some((m) => m.deep?.key(code)),
     talk: (id, who, seconds) => up.get(id)?.alive?.talk(who, seconds),
-    shops: () => [...up.values()].flatMap((m) => (PLACES[m.id as Mark]?.shops ?? []).map(({ front, turn, ...kept }) => { const [x, z] = turned(...m.spot, m.turn, front); return { ...kept, s: { ...HALL, x, z, turn: m.turn + turn } } })),
-    near(x, z) {
-      for (const m of up.values()) {
-        const { clear, span, name } = about(m)
-        const [dx, dz] = [x - m.spot[0], z - m.spot[1]]
-        const reach = Math.max(span ? span[2] : 0, ...clear.map(([a, b, r]) => Math.hypot(a, b) + r))
-        if (Math.hypot(dx, dz) < reach + 40) return name
-      }
-      return null
-    },
+    shops: () => [...up.values()].flatMap((m) => (placesOf(m)?.shops ?? []).map(({ front, turn, ...kept }) => { const [x, z] = turned(...m.spot, m.turn, front); return { ...kept, s: { ...HALL, x, z, turn: m.turn + turn } } })),
+    near: (x, z) => { const m = at(x, z); return m && about(m).name },
     view(x, z) {
       let best: [number, Up] | null = null
       for (const m of up.values()) {
-        const d = Math.hypot(x - m.spot[0], z - m.spot[1])
+        const d = m.gone ? Infinity : Math.hypot(x - m.spot[0], z - m.spot[1])
         if (d < 3200 && d < (best?.[0] ?? Infinity)) best = [d, m]
       }
       if (!best) return null

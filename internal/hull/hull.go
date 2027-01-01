@@ -1,4 +1,4 @@
-// Package hull checks the 3D models that people put around their homes. A browser makes them (web/play/src/rules/home/outer), always in the
+// Package hull checks the 3D models that people bring, for their homes or for everybody. A browser makes them (web/play/src/rules/home/outer), always in the
 // same simple way: one shape of flat colors, in feet. Whatever is anything else is refused, so that nothing gets to another player's
 // graphics card that nobody here has looked at.
 package hull
@@ -12,16 +12,17 @@ import (
 	"math"
 )
 
-// What a model may be, the same as MOST in bring.ts.
-const (
-	MostBytes  = 1_000_000
-	mostFaces  = 14_000
-	mostLines  = 42_000
-	mostColors = 16
-	mostHigh   = 121
-	lowest     = -3
-	mostWide   = 201
+// Most is what a model may be. High and Wide are in feet.
+type Most struct{ Bytes, Faces, Lines, Colors, High, Wide int }
+
+// Home is for what stands around a home, the same as MOST in bring.ts, and Work for what stands somewhere for everybody, the same as
+// WORKS there. lowest is how far one may reach into the ground.
+var (
+	Home = Most{Bytes: 1_000_000, Faces: 14_000, Lines: 42_000, Colors: 16, High: 120, Wide: 200}
+	Work = Most{Bytes: 1_400_000, Faces: 20_000, Lines: 60_000, Colors: 16, High: 2_800, Wide: 2_800}
 )
+
+const lowest = -3
 
 // Facts is what there is to know about one: how many faces, and the box it fills.
 type Facts struct {
@@ -90,9 +91,9 @@ type (
 var errOther = errors.New("the model isn’t one that the Editor made. Bring it into the Editor first, and save the home from there")
 
 // Check reads all of a model and says what it is, or what is wrong with it.
-func Check(raw []byte) (f Facts, err error) {
-	if len(raw) > MostBytes {
-		return f, fmt.Errorf("the model has %d kB, and %d are the most", len(raw)/1000, MostBytes/1000)
+func Check(raw []byte, most Most) (f Facts, err error) {
+	if len(raw) > most.Bytes {
+		return f, fmt.Errorf("the model has %d kB, and %d are the most", len(raw)/1000, most.Bytes/1000)
 	}
 	u32 := func(at int) int { return int(binary.LittleEndian.Uint32(raw[at:])) }
 	if len(raw) < 28 || u32(0) != 0x46546c67 || u32(4) != 2 || u32(8) != len(raw) || u32(16) != 0x4e4f534a {
@@ -117,12 +118,12 @@ func Check(raw []byte) (f Facts, err error) {
 	}
 	scale := g.Nodes[0].Scale
 	for _, s := range scale {
-		if !(s > 0 && s <= 1000) {
+		if !(s > 0 && s <= 3000) {
 			return f, errOther
 		}
 	}
-	if n := len(g.Materials); n == 0 || n > mostColors || len(g.Meshes[0].Primitives) > mostColors*2 {
-		return f, fmt.Errorf("the model has %d colors, and %d are the most", n, mostColors)
+	if n := len(g.Materials); n == 0 || n > most.Colors || len(g.Meshes[0].Primitives) > most.Colors*2 {
+		return f, fmt.Errorf("the model has %d colors, and %d are the most", n, most.Colors)
 	}
 	for _, m := range g.Materials {
 		for _, c := range m.Look.Color {
@@ -199,14 +200,14 @@ func Check(raw []byte) (f Facts, err error) {
 	switch {
 	case f.Faces == 0:
 		return f, errors.New("there is nothing in the model to see")
-	case f.Faces > mostFaces || lines > mostLines:
-		return f, fmt.Errorf("the model has %d faces, and %d are the most", f.Faces, mostFaces)
-	case f.High[1] > mostHigh:
-		return f, fmt.Errorf("the model is %.0f feet high, and 120 are the most", f.High[1])
+	case f.Faces > most.Faces || lines > most.Lines:
+		return f, fmt.Errorf("the model has %d faces, and %d are the most", f.Faces, most.Faces)
+	case f.High[1] > float64(most.High+1):
+		return f, fmt.Errorf("the model is %.0f feet high, and %d are the most", f.High[1], most.High)
 	case f.Low[1] < lowest || f.High[1] < 6:
 		return f, errors.New("the model doesn’t stand on the ground")
-	case f.High[0]-f.Low[0] > mostWide || f.High[2]-f.Low[2] > mostWide || max(-f.Low[0], f.High[0], -f.Low[2], f.High[2]) > mostWide:
-		return f, errors.New("the model is wider than 200 feet")
+	case max(f.High[0]-f.Low[0], f.High[2]-f.Low[2], -f.Low[0], f.High[0], -f.Low[2], f.High[2]) > float64(most.Wide+1):
+		return f, fmt.Errorf("the model is wider than %d feet", most.Wide)
 	}
 	return f, nil
 }

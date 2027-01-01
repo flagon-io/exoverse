@@ -17,17 +17,26 @@ func CapitolOf(c Capital) (Landmark, bool) {
 	if b == nil || b.Drawn != "" {
 		return Landmark{}, false
 	}
-	r, long := b.Deep/2, max(0, b.Wide/2-b.Deep/2)
-	l := Landmark{ID: "capitol " + c.Region, Name: b.Name, Lat: c.At[0], Lon: c.At[1], Turn: b.Turn}
+	return Landmark{ID: "capitol " + c.Region, Name: b.Name, Lat: c.At[0], Lon: c.At[1], Turn: b.Turn, Clear: RoomFor(b.Wide, b.Deep)}, true
+}
+
+// RoomFor is where buildings of the map make room for one that is so wide and so deep: circles along the longer way of it.
+func RoomFor(wide, deep float64) [][3]float64 {
+	r, long := min(wide, deep)/2, math.Abs(wide-deep)/2
 	if long == 0 {
-		l.Clear = [][3]float64{{0, 0, r*1.15 + 12}}
-		return l, true
+		return [][3]float64{{0, 0, r*1.15 + 12}}
 	}
+	var out [][3]float64
 	n := max(1, math.Ceil(long/max(30, r)))
 	for i := 0.0; i < n*2+1; i++ {
-		l.Clear = append(l.Clear, [3]float64{-long + long*i/n, 0, r*1.15 + 12})
+		at := -long + long*i/n
+		if wide < deep {
+			out = append(out, [3]float64{0, at, r*1.15 + 12})
+		} else {
+			out = append(out, [3]float64{at, 0, r*1.15 + 12})
+		}
 	}
-	return l, true
+	return out
 }
 
 // Without leaves out the parts of a line that lie in a strip along a bridge. at: a spot as the bridge's own plan has it.

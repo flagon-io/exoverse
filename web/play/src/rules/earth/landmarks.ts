@@ -80,9 +80,14 @@ export const LANDMARKS: Landmark[] = [
   { id: 'statehouse', name: 'Massachusetts State House', lat: 42.358653, lon: -71.063813, turn: -11.2, clear: [[0, -170, 95], [0, -60, 95], [0, 60, 95], [0, 180, 105], [-200, 180, 62], [200, 180, 62]], pad: [240, 266] },
   { id: 'capitol', name: 'Utah State Capitol', lat: 40.777397, lon: -111.888219, turn: 0, clear: [[-130, 0, 110], [0, 0, 130], [130, 0, 110]], pad: [240, 190] },
 ]
+/** Those that stay as they are, whoever runs the world: the story goes inside of them, or the road itself goes over them. */
+const INSIDE = new Set<Mark>(['colosseum', 'peters', 'angelo', 'milan', 'florence', 'rushmore', 'archives', 'independence', 'library', 'launchpad', 'maros', 'pharos', 'concern', 'chair'])
+export const stays = (l: Landmark): boolean => INSIDE.has(l.id) || !!l.span
+/** Where one of them takes another room than here, or none, and where one is that was added to them. The server knows: internal/world/works.go. */
+export type Room = Pick<Landmark, 'lat' | 'lon' | 'turn' | 'clear'> & { id: string }
 /** Whether what the map has at a spot makes room for one of them. The server does the same for what one walks up to; this is for whoever flies. */
-export function cleared(lat: number, lon: number): boolean {
-  return LANDMARKS.some((l) => {
+export function cleared(lat: number, lon: number, rooms: Room[] = []): boolean {
+  return [...rooms, ...(rooms.length ? LANDMARKS.filter((l) => !rooms.some((r) => r.id === l.id)) : LANDMARKS)].some((l) => {
     const [s, e] = [(l.lat - lat) * FEET, (((lon - l.lon + 540) % 360) - 180) * FEET * Math.cos((l.lat * Math.PI) / 180)]
     if (Math.abs(s) > 9000 || Math.abs(e) > 9000) return false
     const [c, n] = [Math.cos((l.turn * Math.PI) / 180), Math.sin((l.turn * Math.PI) / 180)]

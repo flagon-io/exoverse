@@ -46,7 +46,7 @@ func with(t *testing.T, raw []byte, old, now string) []byte {
 
 func TestWhatTheEditorMakesIsFine(t *testing.T) {
 	for i, raw := range ours(t) {
-		f, err := Check(raw)
+		f, err := Check(raw, Home)
 		if err != nil {
 			t.Fatalf("%d: %v", i, err)
 		}
@@ -69,12 +69,12 @@ func TestAnythingElseIsRefused(t *testing.T) {
 		"numbers":        {`"componentType":5122`, `"componentType":5126`},
 		"huge":           {`"scale":[`, `"scale":[1e30,1,1],"scale":[`},
 	} {
-		if _, err := Check(with(t, good, c[0], c[1])); err == nil {
+		if _, err := Check(with(t, good, c[0], c[1]), Home); err == nil {
 			t.Errorf("%s came in", name)
 		}
 	}
-	for _, raw := range [][]byte{nil, []byte("glTF"), good[:len(good)-4], append(append([]byte{}, good...), 0, 0, 0, 0), make([]byte, MostBytes+1)} {
-		if _, err := Check(raw); err == nil {
+	for _, raw := range [][]byte{nil, []byte("glTF"), good[:len(good)-4], append(append([]byte{}, good...), 0, 0, 0, 0), make([]byte, Home.Bytes+1)} {
+		if _, err := Check(raw, Home); err == nil {
 			t.Errorf("%d bytes of something came in", len(raw))
 		}
 	}
@@ -83,7 +83,7 @@ func TestAnythingElseIsRefused(t *testing.T) {
 	for i := len(bad) - 40; i < len(bad); i++ {
 		bad[i] = 0xff
 	}
-	if _, err := Check(bad); err == nil {
+	if _, err := Check(bad, Home); err == nil {
 		t.Error("faces without corners came in")
 	}
 }
@@ -102,5 +102,5 @@ func FuzzCheck(f *testing.F) {
 	for _, h := range homes {
 		f.Add(h.GLB)
 	}
-	f.Fuzz(func(_ *testing.T, raw []byte) { _, _ = Check(raw) })
+	f.Fuzz(func(_ *testing.T, raw []byte) { _, _ = Check(raw, Home) })
 }
