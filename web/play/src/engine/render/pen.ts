@@ -50,6 +50,44 @@ const WAYS = /* glsl */ `
     return normalize(cross(a, b));
   }
   void main() { float sure; vec3 way = facing(page, place(page), sure); gl_FragColor = vec4(way, sure); }`
+/** How many dots across a square of SPOTS is. */
+const SQUARE = 8
+/**
+ * In which squares of the picture there may be ink at all. Most of a picture is a wall, a street or the sky, where nothing bends for a long way. How steeply
+ * depth runs there stays the same from dot to dot, whichever way a flat face is turned, so that is all it has to look at, and the next pass skips the rest.
+ * The limits are well below what LINES takes for an edge: where it is in doubt there is a square too many, and never a stroke too few.
+ */
+const SPOTS = /* glsl */ `
+  precision highp float;
+  uniform highp sampler2D depth;
+  uniform vec2 size, lens, range;
+  uniform float flip, reach;
+  float steep(ivec2 at) { // one over how far away it is, but for a factor
+    float d = texelFetch(depth, clamp(at, ivec2(0), ivec2(size) - 1), 0).x * (range.y - range.x);
+    return flip > 0.5 ? range.x + d : range.y - d;
+  }
+  float bend(float a, float b, float c) {
+    float most = max(a, max(b, c));
+    float fine = clamp(size.y / 950.0, 0.8, 2.0);
+    // an inside corner gets its line from how the faces are turned, but only close by
+    float least = min(0.0015, 0.0017 / (fine * fine));
+    if (range.x * range.y < most * reach * 0.8) least = min(least, 0.25 * lens.y / size.y);
+    return step(least, abs(a + c - 2.0 * b) / most);
+  }
+  void main() {
+    ivec2 from = ivec2(gl_FragCoord.xy) * ${SQUARE};
+    float any = 0.0;
+    for (int i = 0; i < ${SQUARE}; i++) {
+      float a = steep(from + ivec2(-1, i)), b = steep(from + ivec2(0, i));
+      float d = steep(from + ivec2(i, -1)), e = steep(from + ivec2(i, 0));
+      for (int j = 1; j <= ${SQUARE}; j++) {
+        float c = steep(from + ivec2(j, i)), f = steep(from + ivec2(i, j));
+        any = max(any, max(bend(a, b, c), bend(d, e, f)));
+        a = b; b = c; d = e; e = f;
+      }
+    }
+    gl_FragColor = vec4(any);
+  }`
 /** What both passes begin with: the hand that draws, which is never quite the same twice. */
 const HAND = /* glsl */ `
   uniform float boil; // which drawing of the few that take turns, or none when it is less than 0
@@ -69,6 +107,7 @@ const HAND = /* glsl */ `
 const LINES = /* glsl */ `
   precision highp float;
   uniform sampler2D ways;
+  uniform sampler2D spots; // see SPOTS
   uniform sampler2D picture;
   uniform float ghosts; // whether something is only half there: fade.ts
   uniform float reach; // feet at which it starts to fade
@@ -84,6 +123,10 @@ const LINES = /* glsl */ `
     float fine = clamp(size.y / 950.0, 0.8, 2.0);
     // at the rim of the picture there is nothing beyond to compare with
     vec2 spot = clamp(hand(), px * 6.0 * fine, 1.0 - px * 6.0 * fine);
+    // four looks halfway between squares take in all that are closer than one of them is wide
+    vec2 tile = vec2(textureSize(spots, 0)) * ${SQUARE}.0;
+    vec2 lies = spot * size, by_ = vec2(${SQUARE}.0 * 0.5), to = vec2(by_.x, -by_.y);
+    if (texture2D(spots, (lies + by_) / tile).r + texture2D(spots, (lies - by_) / tile).r + texture2D(spots, (lies + to) / tile).r + texture2D(spots, (lies - to) / tile).r <= 0.0) { gl_FragColor = vec4(0.0); return; }
     float raw = texture2D(depth, spot).x;
     bool sky = flip > 0.5 ? raw <= 0.0 : raw > 0.99999;
     float far = sky ? 1.0e6 : away(spot);
@@ -316,9 +359,11 @@ export function startPen(renderer: T.WebGLRenderer, { whole = false } = {}) {
     blending: T.NoBlending,
   })
   const edges = new T.WebGLRenderTarget(4, 4, { depthBuffer: false, format: T.RedFormat, minFilter: T.NearestFilter, magFilter: T.NearestFilter })
+  const bent = new T.WebGLRenderTarget(1, 1, { depthBuffer: false, format: T.RedFormat })
   const { depth, size: dots, lens, range, flip, boil, reach: fades, stand } = material.uniforms
   material.uniforms.lines = { value: edges.texture }
-  const lines = new T.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: LINES, uniforms: { ways: { value: ways.texture }, picture: { value: target.texture }, ghosts: GHOSTS, depth, size: dots, lens, range, flip, boil, reach: fades, stand }, depthTest: false, depthWrite: false, blending: T.NoBlending })
+  const lines = new T.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: LINES, uniforms: { spots: { value: bent.texture }, ways: { value: ways.texture }, picture: { value: target.texture }, ghosts: GHOSTS, depth, size: dots, lens, range, flip, boil, reach: fades, stand }, depthTest: false, depthWrite: false, blending: T.NoBlending })
+  const spots = new T.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: SPOTS, uniforms: { depth, size: dots, lens, range, flip, reach: fades }, depthTest: false, depthWrite: false, blending: T.NoBlending })
   const faces = new T.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: WAYS, uniforms: { depth, size: dots, lens, range, flip }, depthTest: false, depthWrite: false, blending: T.NoBlending })
   const smooth = new T.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: SMOOTH, uniforms: { picture: { value: inked.texture }, size: { value: new T.Vector2() } }, depthTest: false, depthWrite: false, blending: T.NoBlending })
   const page = new T.Mesh(new T.PlaneGeometry(2, 2), material as T.ShaderMaterial)
@@ -344,6 +389,7 @@ export function startPen(renderer: T.WebGLRenderer, { whole = false } = {}) {
       renderer.getDrawingBufferSize(size)
       if (target.samples !== quality.samples) { target.samples = quality.samples; target.dispose() }
       if (target.width !== size.x || target.height !== size.y) for (const t of [target, ways, edges, inked]) t.setSize(size.x, size.y)
+      if (bent.width !== Math.ceil(size.x / SQUARE) || bent.height !== Math.ceil(size.y / SQUARE)) bent.setSize(Math.ceil(size.x / SQUARE), Math.ceil(size.y / SQUARE))
       const u = material.uniforms
       u.size.value.copy(size)
       smooth.uniforms.size.value.copy(size)
@@ -364,6 +410,9 @@ export function startPen(renderer: T.WebGLRenderer, { whole = false } = {}) {
         page.material = faces
         renderer.setRenderTarget(ways)
         renderer.render(scene, flat)
+        page.material = spots
+        renderer.setRenderTarget(bent)
+        renderer.render(scene, flat)
         page.material = lines
         renderer.setRenderTarget(edges)
         renderer.render(scene, flat)
@@ -383,6 +432,8 @@ export function startPen(renderer: T.WebGLRenderer, { whole = false } = {}) {
       target.dispose()
       inked.dispose()
       ways.dispose()
+      bent.dispose()
+      spots.dispose()
       edges.dispose()
       material.dispose()
       faces.dispose()
