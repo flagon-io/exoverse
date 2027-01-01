@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
+	"errors"
 	"math"
 	"net/http"
 	"regexp"
@@ -79,6 +80,11 @@ func (s *Service) stored(ctx context.Context, who string, raw jsontext.Value) (j
 		ON CONFLICT (id) DO NOTHING`, id, m.GLB, facts.Faces, facts.Low[:], facts.High[:], who, admin); err != nil {
 		return nil, err
 	}
+	if !admin {
+		if err := s.toTell(ctx, who); err != nil {
+			return nil, err
+		}
+	}
 	if err := s.known(ctx, id); err != nil {
 		return nil, err
 	}
@@ -94,8 +100,9 @@ func printOf(glb []byte) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// unused is a model m that nothing names any more: no home, no draft, no older version of one, and nothing that stands there for everybody.
-const unused = `state <> 'out' AND NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id)
+// unused is a model m that nothing names any more: no home, no draft, no older version of one, and nothing that stands there for everybody
+// or waits to.
+const unused = `state <> 'out' AND NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id) AND NOT EXISTS (SELECT 1 FROM world.brought WHERE model = m.id AND state = 'waiting')
 		AND NOT EXISTS (SELECT 1 FROM world.blueprints WHERE m.id IN (data #>> '{house,model,id}', whole #>> '{house,model,id}', ahead #>> '{house,model,id}', ahead_whole #>> '{house,model,id}'))
 		AND NOT EXISTS (SELECT 1 FROM world.versions WHERE m.id IN (data #>> '{house,model,id}', whole #>> '{house,model,id}'))`
 
@@ -106,7 +113,7 @@ func (s *Service) spareModels(ctx context.Context, who string) error {
 		return err
 	}
 	var n int
-	if err := q.QueryRow(ctx, "SELECT count(*) FROM world.models m WHERE who = $1 AND state <> 'out' AND NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id)", who).Scan(&n); err != nil {
+	if err := q.QueryRow(ctx, "SELECT count(*) FROM world.models m WHERE who = $1 AND state <> 'out' AND NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id) AND NOT EXISTS (SELECT 1 FROM world.brought WHERE model = m.id)", who).Scan(&n); err != nil {
 		return err
 	}
 	if n >= mostModels {
@@ -284,6 +291,7 @@ func (s *Service) decide(ctx context.Context, by, id, state, why string) error {
 				from("world.versions", "blueprint, n", "false", "data", "whole"),
 				"UPDATE world.blueprints SET " + without("data") + ", " + without("whole") + ", " + without("ahead") + ", " + without("ahead_whole") + ", revision = revision + 1, updated_at = now() WHERE data" + has + " OR whole" + has + " OR ahead" + has + " OR ahead_whole" + has,
 				"UPDATE world.versions SET " + without("data") + ", " + without("whole") + " WHERE data" + has + " OR whole" + has,
+				"UPDATE world.brought SET state = 'back', model = NULL, looked_at = now() WHERE model = $1 AND state = 'waiting'",
 				"DELETE FROM world.works WHERE model = $1", // one of ours stands there as we drew it again
 			} {
 				if _, err := q.Exec(ctx, sql, id); err != nil {
@@ -320,9 +328,9 @@ func (s *Service) emptied(ctx context.Context, which string, args ...any) error 
 	return err
 }
 
-// Tidy deletes the files of models that have been out for so long that nobody can ask for them back.
+// Tidy deletes the files of models that have been out for so long that nobody can ask for them back, and what was sent back a while ago.
 func (s *Service) Tidy(ctx context.Context) error {
-	return s.emptied(ctx, "looked_at < now() - "+backFor)
+	return errors.Join(s.emptied(ctx, "looked_at < now() - "+backFor), s.TidyBrought(ctx))
 }
 
 func (s *Service) modelRoutes(api func(string, accounts.Handler)) {

@@ -90,8 +90,31 @@ type (
 
 var errOther = errors.New("the model isn’t one that the Editor made. Bring it into the Editor first, and save the home from there")
 
+// Face is a triangle of a model, in feet, and its color as a screen shows it.
+type Face struct {
+	At    [3][3]float64
+	Color [3]uint8
+}
+
+// Faces are all of a model that Check has nothing against.
+func Faces(raw []byte, most Most) (all []Face, err error) {
+	_, err = read(raw, most, func(f Face) { all = append(all, f) })
+	return
+}
+
 // Check reads all of a model and says what it is, or what is wrong with it.
-func Check(raw []byte, most Most) (f Facts, err error) {
+func Check(raw []byte, most Most) (Facts, error) { return read(raw, most, nil) }
+
+// screen turns a color as a model has it into what a screen wants.
+func screen(linear float64) uint8 {
+	if linear <= 0.0031308 {
+		return uint8(linear*12.92*255 + 0.5)
+	}
+	return uint8((1.055*math.Pow(linear, 1/2.4)-0.055)*255 + 0.5)
+}
+
+// read checks one, and shows each face to see, if there is somebody to see it.
+func read(raw []byte, most Most, see func(Face)) (f Facts, err error) {
 	if len(raw) > most.Bytes {
 		return f, fmt.Errorf("the model has %d kB, and %d are the most", len(raw)/1000, most.Bytes/1000)
 	}
@@ -177,6 +200,11 @@ func Check(raw []byte, most Most) (f Facts, err error) {
 				return f, errOther
 			}
 		}
+		var face Face
+		for k := range face.Color {
+			face.Color[k] = screen(g.Materials[p.Material].Look.Color[k])
+		}
+		flat := p.Mode == nil || *p.Mode == 4
 		for i := range many {
 			n := 0
 			if size == 2 {
@@ -186,6 +214,15 @@ func Check(raw []byte, most Most) (f Facts, err error) {
 			}
 			if n >= corners {
 				return f, errOther
+			}
+			if see == nil || !flat {
+				continue
+			}
+			for k := range 3 {
+				face.At[i%3][k] = float64(int16(binary.LittleEndian.Uint16(body[at+n*step+k*2:]))) / 32767 * scale[k]
+			}
+			if i%3 == 2 {
+				see(face)
 			}
 		}
 		switch {

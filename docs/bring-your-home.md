@@ -219,7 +219,7 @@ The inside of a real home is only sent to those who may see it, so there is noth
 
 ## Whose work it is
 
-Built for homes, and not yet for buildings. Decided on December 31, 2026: **nothing comes in without credit,** neither a home nor [a building](bring-a-building.md), also if one made it oneself. Not everybody builds their own house. Some live in a castle that somebody else drew.
+Built for homes and for buildings. Decided on December 31, 2026: **nothing comes in without credit,** neither a home nor [a building](bring-a-building.md), also if one made it oneself. Not everybody builds their own house. Some live in a castle that somebody else drew.
 
 | How it came | What it says | Who fills it in |
 | --- | --- | --- |

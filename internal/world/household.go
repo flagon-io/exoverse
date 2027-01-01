@@ -286,7 +286,9 @@ func (s *Service) leave(ctx context.Context, id string) error {
 			return err
 		}
 	}
-	for _, sql := range []string{"DELETE FROM world.housemates WHERE account = $1", "DELETE FROM world.asked WHERE account = $1 OR owner = $1", "DELETE FROM world.keys WHERE account = $1 OR owner = $1", "DELETE FROM world.homes WHERE account = $1", "DELETE FROM world.offers WHERE account = $1", "DELETE FROM world.claims WHERE account = $1", "DELETE FROM world.blueprints WHERE account = $1", "DELETE FROM world.goods WHERE account = $1", "UPDATE world.blueprints SET builder = NULL, credit = CASE WHEN credit ? 'what' THEN credit ELSE credit - 'by' END WHERE builder = $1"} {
+	for _, sql := range []string{"DELETE FROM world.housemates WHERE account = $1", "DELETE FROM world.asked WHERE account = $1 OR owner = $1", "DELETE FROM world.keys WHERE account = $1 OR owner = $1", "DELETE FROM world.homes WHERE account = $1", "DELETE FROM world.offers WHERE account = $1", "DELETE FROM world.claims WHERE account = $1", "DELETE FROM world.blueprints WHERE account = $1", "DELETE FROM world.goods WHERE account = $1", "UPDATE world.blueprints SET builder = NULL, credit = CASE WHEN credit ? 'what' THEN credit ELSE credit - 'by' END WHERE builder = $1",
+		// a building that was let in stays, under the name of its author, and what was waiting goes
+		"DELETE FROM world.brought WHERE who = $1 AND state <> 'in'", "UPDATE world.brought SET who = NULL WHERE who = $1", "UPDATE world.works SET who = NULL WHERE who = $1", "DELETE FROM world.models m WHERE who = $1 AND " + unused, "UPDATE world.models SET who = NULL WHERE who = $1"} {
 		if _, err := s.db.Q(ctx).Exec(ctx, sql, id); err != nil {
 			return err
 		}

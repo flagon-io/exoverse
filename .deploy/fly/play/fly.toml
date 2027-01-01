@@ -26,6 +26,8 @@ kill_timeout = "30s"
   # The same machine under a second name, for AIs: fly certs add mcp.exoverse.io
   MCP_URL = "https://mcp.exoverse.io"
   SITE_URL = "https://exoverse.io"
+  # Where the letters to admins lead: docs/sudo.md
+  SUDO_URL = "https://sudo.exoverse.io"
   CLIENT_IP_HEADER = "Fly-Client-IP"
   # Nobody makes an account here yet, but for the one address in ADMIN_EMAIL: /signup sends it a letter. Both of these are secrets, and
   # wait for the next deploy: docs/server.md, "Mail"

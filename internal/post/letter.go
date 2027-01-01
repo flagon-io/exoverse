@@ -4,6 +4,7 @@ import (
 	"bytes"
 	_ "embed"
 	"encoding/base64"
+	"fmt"
 	"html/template"
 	"mime"
 	"mime/quotedprintable"
@@ -20,7 +21,15 @@ type Letter struct {
 	Name        string   // whom it greets
 	Say         []string // paragraphs, one at least
 	Go, Link    string   // a button and where it leads, if there is anything to open
+	Shown       []Exhibit
 	After       []string
+}
+
+// Exhibit is something that a letter is about: a picture, a PNG of 550 by 412, and what there is to say about it.
+type Exhibit struct {
+	Name    string
+	Picture []byte
+	Facts   [][2]string
 }
 
 //go:embed letter.html
@@ -37,6 +46,13 @@ var page = template.Must(template.New("letter").Parse(drawn))
 // Plain is all of it without a picture.
 func (l Letter) Plain() string {
 	all := append([]string{"Hello " + l.Name + ","}, l.Say...)
+	for _, x := range l.Shown {
+		lines := []string{x.Name}
+		for _, f := range x.Facts {
+			lines = append(lines, f[0]+": "+f[1])
+		}
+		all = append(all, strings.Join(lines, "\n"))
+	}
 	if l.Link != "" {
 		all = append(all, l.Link)
 	}
@@ -64,11 +80,19 @@ func (o *Office) write(l Letter) ([]byte, error) {
 	if err := q.Close(); err != nil {
 		return nil, err
 	}
-	lines("", "--"+whole, "Content-Type: image/png", "Content-Transfer-Encoding: base64", "Content-ID: <head@exoverse>", `Content-Disposition: inline; filename="exoverse.png"`, "")
-	for picture := base64.StdEncoding.EncodeToString(head); picture != ""; {
-		n := min(76, len(picture))
-		lines(picture[:n])
-		picture = picture[n:]
+	enclose := func(name string, png []byte) {
+		lines("", "--"+whole, "Content-Type: image/png", "Content-Transfer-Encoding: base64", "Content-ID: <"+name+"@exoverse>", `Content-Disposition: inline; filename="`+name+`.png"`, "")
+		for picture := base64.StdEncoding.EncodeToString(png); picture != ""; {
+			n := min(76, len(picture))
+			lines(picture[:n])
+			picture = picture[n:]
+		}
+	}
+	enclose("head", head)
+	for i, x := range l.Shown {
+		if len(x.Picture) > 0 {
+			enclose(fmt.Sprintf("shown-%d", i), x.Picture)
+		}
 	}
 	lines("--"+whole+"--", "", "--"+either+"--")
 	return b.Bytes(), nil

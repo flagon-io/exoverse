@@ -27,9 +27,10 @@ const (
 	Followups  What = "followups"
 	Outposts   What = "outposts"
 	Finds      What = "finds"
-	Story      What = "story"  // how far they are, or what they have, was changed by somebody else
-	Offer      What = "offer"  // their AI has a home for them to look at
-	Unread     What = "unread" // their AI wants to read a home that only the game can take apart
+	Story      What = "story"   // how far they are, or what they have, was changed by somebody else
+	Offer      What = "offer"   // their AI has a home for them to look at
+	Unread     What = "unread"  // their AI wants to read a home that only the game can take apart
+	Brought    What = "brought" // an admin has answered to a building that they brought
 )
 
 // Event is something that happened at the house, like somebody at the door. Only the host hears of those.

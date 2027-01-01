@@ -105,6 +105,8 @@ type Config struct {
 		Audience string `env:"SUDO_ACCESS_AUDIENCE"`
 		// Client is the folder that its pages were built into, or the address of their development server.
 		Client string `env:"SUDO_CLIENT" envDefault:"web/sudo/out"`
+		// URL is the address that admins open it at, for the letters that they get.
+		URL string `env:"SUDO_URL"`
 	}
 	// InternalAddr is where the other processes ask the domains in here. Nobody outside is to reach it. Without one nobody can ask.
 	InternalAddr string `env:"EXOVERSE_INTERNAL_ADDR"`
@@ -167,6 +169,7 @@ func Load() (Config, error) {
 		return Config{}, fmt.Errorf("config: %w", err)
 	}
 	c.Sudo.Team = strings.TrimSuffix(c.Sudo.Team, "/")
+	c.Sudo.URL = strings.TrimSuffix(c.Sudo.URL, "/")
 	c.PublicURL, c.MCPURL = strings.TrimSuffix(c.PublicURL, "/"), strings.ToLower(strings.TrimSuffix(c.MCPURL, "/"))
 	c.Name = strings.TrimSpace(c.Name)
 	if c.MailFrom == "" {

@@ -338,7 +338,36 @@ type Putting struct {
 	Credit Credit      `json:"credit"`
 }
 
+// Brought is a building that a player brought for everybody. State is waiting, in, or back with what an admin says to it. Work is what it
+// goes by once it stands there, for as long as it does.
+type Brought struct {
+	ID     string     `json:"id"`
+	State  string     `json:"state"`
+	Who    string     `json:"who,omitzero"`
+	By     string     `json:"by,omitzero"`
+	Name   string     `json:"name"`
+	Near   string     `json:"near,omitzero"`
+	At     geo.LatLon `json:"at"`
+	Turn   float64    `json:"turn"`
+	Model  string     `json:"model,omitzero"`
+	Faces  int        `json:"faces,omitzero"`
+	Bytes  int        `json:"bytes,omitzero"`
+	Size   [3]float64 `json:"size,omitzero"`
+	Credit Credit     `json:"credit"`
+	Came   int64      `json:"came"`
+	Why    string     `json:"why,omitzero"`
+	Work   string     `json:"work,omitzero"`
+	// Before counts what of theirs was let in, and sent back.
+	Before [2]int `json:"before"`
+}
+
 type (
+	answering struct {
+		By  string `json:"by"`
+		ID  string `json:"id"`
+		In  bool   `json:"in"`
+		Why string `json:"why,omitzero"`
+	}
 	deciding struct {
 		By string `json:"by"`
 		ID string `json:"id"`
@@ -432,6 +461,8 @@ var (
 	works     = calls.Reading[calls.None, []Work]("homes.works")
 	putWork   = calls.Once[Putting, string]("homes.put_work").Within(30 * time.Second)
 	showWork  = calls.Once[deciding, calls.None]("homes.show_work")
+	brought   = calls.Reading[Which, []Brought]("homes.brought")
+	answered  = calls.Once[answering, calls.None]("homes.answer_brought").Within(20 * time.Second)
 	livedOn   = calls.Reading[geo.LatLon, Lived]("homes.lived_on").Within(30 * time.Second)
 	bar       = calls.Once[barring, calls.None]("homes.bar").Within(30 * time.Second)
 	unbar     = calls.Once[deciding, calls.None]("homes.unbar")
@@ -476,6 +507,8 @@ type Answers interface {
 	Works(ctx context.Context) ([]Work, error)
 	PutWork(ctx context.Context, p Putting) (string, error)
 	ShowWork(ctx context.Context, by, id string, show bool) error
+	Brought(ctx context.Context, q Which) ([]Brought, error)
+	AnswerBrought(ctx context.Context, by, id string, in bool, why string) error
 	LivedOn(ctx context.Context, at geo.LatLon) (Lived, error)
 	Bar(ctx context.Context, by, home, why string) error
 	Unbar(ctx context.Context, by, home string) error
@@ -534,6 +567,10 @@ func Answer(d *calls.Desk, s Answers, now func(ctx context.Context, who string) 
 	calls.Answer(d, putWork, s.PutWork)
 	calls.Answer(d, showWork, func(ctx context.Context, in deciding) (calls.None, error) {
 		return done(s.ShowWork(ctx, in.By, in.ID, in.In))
+	})
+	calls.Answer(d, brought, s.Brought)
+	calls.Answer(d, answered, func(ctx context.Context, in answering) (calls.None, error) {
+		return done(s.AnswerBrought(ctx, in.By, in.ID, in.In, in.Why))
 	})
 	calls.Answer(d, livedOn, s.LivedOn)
 	calls.Answer(d, meeting, s.Meeting)
@@ -696,6 +733,15 @@ func (c *Client) PutWork(ctx context.Context, p Putting) (string, error) {
 }
 func (c *Client) ShowWork(ctx context.Context, by, id string, show bool) error {
 	return calls.Do(ctx, c.to, showWork, deciding{by, id, show})
+}
+
+// Brought are the buildings that players brought for everybody: first those that wait, the oldest first, and then the newest of the others.
+// AnswerBrought lets one in, or sends it back with a word about why.
+func (c *Client) Brought(ctx context.Context, q Which) ([]Brought, error) {
+	return calls.Ask(ctx, c.to, brought, q)
+}
+func (c *Client) AnswerBrought(ctx context.Context, by, id string, in bool, why string) error {
+	return calls.Do(ctx, c.to, answered, answering{by, id, in, why})
 }
 
 // LivedOn is the home that somebody lives in on the lot at a spot. Bar takes one off the street: a starter home stands there instead, and

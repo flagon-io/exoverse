@@ -107,6 +107,20 @@ func (s *Service) whole(ctx context.Context, who string) (jsontext.Value, error)
 		}
 		out[name] = names
 	}
+	type brought struct {
+		Name   string         `json:"name"`
+		Near   string         `json:"near,omitzero"`
+		Lat    float64        `json:"lat"`
+		Lon    float64        `json:"lon"`
+		Turn   float64        `json:"turn"`
+		Credit jsontext.Value `json:"credit"`
+		State  string         `json:"state"`
+		Why    string         `json:"why,omitzero"`
+		Came   time.Time      `json:"brought"`
+	}
+	if out["buildings_brought"], err = database.All[brought](ctx, q, "SELECT name, near, lat, lon, turn, credit, state, why, came FROM world.brought WHERE who = $1 ORDER BY came", who); err != nil {
+		return nil, err
+	}
 	bought, err := s.owned(ctx, who)
 	if err != nil {
 		return nil, err

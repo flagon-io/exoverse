@@ -12,6 +12,7 @@ export const PAGES = [
   { slug: 'hosting', name: 'Run your own server', line: 'From an empty computer to friends at the door: https, invitations, backups, and moving out.' },
   { slug: 'settings', name: 'Settings and commands', line: 'Everything a server can be told, and what admins type into the chat.' },
   { slug: 'bring-a-home', name: 'Bring a home', line: 'From another server, as a 3D model you made or found, or drawn by an AI.' },
+  { slug: 'bring-a-building', name: 'Bring a building', line: 'A 3D model of a real one, for everybody: how it goes, and what has to be said about it.' },
   { slug: 'home-file', name: 'The home file', line: 'One house in one file, to write, share and check. With an example and a schema.' },
   { slug: 'connect-an-ai', name: 'Let an AI build your house', line: 'Paste three lines into Claude, ChatGPT, Codex or anything else that speaks MCP. What it may do, and what it never can.' },
 ] as const

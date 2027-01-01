@@ -236,6 +236,50 @@ func (s *Service) Handler(pages http.Handler) http.Handler {
 		})
 	}
 
+	// what players brought for everybody, and what an admin says to it
+	get("/api/buildings", func(ctx context.Context, r *http.Request) (any, error) {
+		skip, err := skipped(r)
+		if err != nil {
+			return nil, err
+		}
+		return s.homes.Brought(ctx, homes.Which{Skip: skip, Most: page})
+	})
+	get("/api/buildings/{id}", func(ctx context.Context, r *http.Request) (any, error) {
+		id, err := known(r.PathValue("id"))
+		if err != nil {
+			return nil, err
+		}
+		return one(s.homes.Brought(ctx, homes.Which{ID: id, Most: 1}))
+	})
+	act("/api/buildings/{id}/in", func(ctx context.Context, by *accounts.Account, id string) error {
+		id, err := known(id)
+		if err != nil {
+			return err
+		}
+		return s.homes.AnswerBrought(ctx, by.ID, id, true, "")
+	})
+	on("POST /api/buildings/{id}/back", func(w http.ResponseWriter, r *http.Request) error {
+		var in struct {
+			// Why is for whoever brought it, if there is anything to say.
+			Why string `json:"why,omitzero"`
+		}
+		if err := web.Read(w, r, 4096, &in); err != nil {
+			return err
+		}
+		id, err := known(r.PathValue("id"))
+		if err != nil {
+			return err
+		}
+		why, err := web.Text("why", in.Why, 0, 300)
+		if err != nil {
+			return err
+		}
+		if err := s.homes.AnswerBrought(r.Context(), admin(r.Context()).ID, id, false, why); err != nil {
+			return err
+		}
+		return web.Done(w)
+	})
+
 	// what stands there for everybody. An id has a space in it for a capitol, which an address has as a line
 	get("/api/works", func(ctx context.Context, _ *http.Request) (any, error) { return s.homes.Works(ctx) })
 	put := func(w http.ResponseWriter, r *http.Request) error {
@@ -266,7 +310,7 @@ func (s *Service) Handler(pages http.Handler) http.Handler {
 
 	on("/api/", func(http.ResponseWriter, *http.Request) error { return errNothing })
 	// it is one page, and every place in it has an address of its own
-	for _, at := range []string{"/reports", "/players", "/players/{id}", "/lots", "/lots/{id}", "/models", "/models/{id}", "/works", "/works/{id}"} {
+	for _, at := range []string{"/reports", "/players", "/players/{id}", "/lots", "/lots/{id}", "/models", "/models/{id}", "/buildings", "/buildings/{id}", "/works", "/works/{id}"} {
 		mux.HandleFunc("GET "+at, func(w http.ResponseWriter, r *http.Request) {
 			r = r.Clone(r.Context())
 			r.URL.Path, r.URL.RawPath = "/", ""

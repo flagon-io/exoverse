@@ -1,8 +1,9 @@
 'use client'
 import { type MouseEvent, useEffect, useSyncExternalStore, useState } from 'react'
 import { nobodys } from '@/rules/base/early'
-import type { Me, Model, Report } from '~/lib/api'
+import type { Building, Me, Model, Report } from '~/lib/api'
 import { type Place, placeOf } from '~/lib/say'
+import { BuildingPage, Buildings } from './Buildings'
 import { Lot, Lots } from './Lots'
 import { ModelPage, Models } from './Models'
 import { MOVED, Trouble, useAsked } from './parts'
@@ -32,6 +33,7 @@ export function Console() {
   const me = useAsked<Me>('/api/me')
   const reports = useAsked<Report[]>('/api/reports')
   const models = useAsked<Model[]>('/api/models')
+  const buildings = useAsked<Building[]>('/api/buildings')
   /** What is typed into the search, kept while one looks at a player and comes back. */
   const [find, setFind] = useState('')
   useEffect(() => { scrollTo(0, 0) }, [path])
@@ -44,6 +46,7 @@ export function Console() {
         <nav aria-label="The console">
           {tab('reports', 'Reports', reports.data?.length)}
           {tab('models', 'Models', models.data?.filter((m) => m.state === 'waiting').length)}
+          {tab('buildings', 'Buildings', buildings.data?.filter((b) => b.state === 'waiting').length)}
           {tab('works', 'Our models')}
           {tab('lots', 'Lots')}
           {tab('players', 'Players')}
@@ -54,6 +57,7 @@ export function Console() {
         <Trouble say={me.error} />
         {place?.at === 'reports' && <Reports all={reports.data} error={reports.error} again={reports.load} />}
         {place?.at === 'models' && (id ? <ModelPage key={id} id={id} changed={models.load} /> : <Models changed={models.load} />)}
+        {place?.at === 'buildings' && (id ? <BuildingPage key={id} id={id} changed={buildings.load} /> : <Buildings changed={buildings.load} />)}
         {place?.at === 'works' && (id === 'new' ? <NewWork /> : id ? <WorkPage key={id} id={id} /> : <Works />)}
         {place?.at === 'lots' && (id ? <Lot key={id} id={id} /> : <Lots />)}
         {place?.at === 'players' && (id ? <Player key={id} id={id} changed={reports.load} /> : <Players find={find} setFind={setFind} />)}

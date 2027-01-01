@@ -118,7 +118,7 @@ export type Status = 'open' | 'doing' | 'done'
 export type Media = { id: string; type: string; size: number; of: string | null; at: number | null }
 export type Followup = { id: string; text: string; room: string | null; status: Status; source: string; result: string | null; created_at: number; updated_at: number; media: Media[] }
 export type HouseEvent = { source: string; type: string; text: string | null; at: number }
-export type Message = { kind: 'states'; states: States } | { kind: 'changed'; what: 'followups' | 'layouts' | 'lab' | 'world' | 'people' | 'about' | 'outposts' | 'finds' | 'story' | 'offer' | 'unread' | 'all' } | { kind: 'event'; event: HouseEvent } | { kind: 'said'; said: Said } | /** They were signed out by an admin. */ { kind: 'out' }
+export type Message = { kind: 'states'; states: States } | { kind: 'changed'; what: 'followups' | 'layouts' | 'lab' | 'world' | 'people' | 'about' | 'outposts' | 'finds' | 'story' | 'offer' | 'unread' | 'brought' | 'all' } | { kind: 'event'; event: HouseEvent } | { kind: 'said'; said: Said } | /** They were signed out by an admin. */ { kind: 'out' }
 /** A line of the chat. It is text and never anything else. news are from the server itself. whose: whom it was whispered to. admin: the server says that whoever said it looks after this world. */
 export type Said = { id: string; who: string; name: string; admin?: boolean; to: 'near' | 'friends' | 'party' | 'whisper' | 'news'; whom?: string; whose?: string; text: string; at: number }
 /** Something to type instead of a line. whom: a username comes first. */

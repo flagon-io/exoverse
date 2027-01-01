@@ -23,6 +23,7 @@ import (
 
 	"github.com/flagon-io/exoverse/internal/accounts"
 	"github.com/flagon-io/exoverse/internal/clients/homes"
+	"github.com/flagon-io/exoverse/internal/config"
 	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/social"
 	"github.com/flagon-io/exoverse/internal/sudo"
@@ -127,7 +128,7 @@ func (s *somebody) login(email string, confirmed bool) {
 	}
 }
 
-func running(t *testing.T) (*place, *access, console) {
+func running(t *testing.T, more ...func(*config.Config)) (*place, *access, console) {
 	t.Helper()
 	aside(t)
 	a, c := signing(t), conf(t)
@@ -141,6 +142,9 @@ func running(t *testing.T) (*place, *access, console) {
 	}
 	c.Roles, c.Dev, c.Sudo.Team, c.Sudo.Audience, c.Sudo.Client, c.Sudo.Addr = "all,sudo", true, a.url, "the console", folder, line.Addr().String()
 	_ = line.Close()
+	for _, set := range more {
+		set(&c)
+	}
 	p := start(t, c)
 	return p, a, console{t, "http://" + c.Sudo.Addr, ""}
 }

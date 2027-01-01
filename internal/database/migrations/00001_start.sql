@@ -241,7 +241,9 @@ CREATE TABLE world.models (
   looked      uuid,
   looked_at   timestamptz,
   why         text NOT NULL DEFAULT '',
-  came        timestamptz NOT NULL DEFAULT now()
+  came        timestamptz NOT NULL DEFAULT now(),
+  -- when the admins got a letter about it
+  told_at     timestamptz
 );
 CREATE INDEX models_who ON world.models (who);
 CREATE INDEX models_waiting ON world.models (came) WHERE state = 'waiting';
@@ -275,6 +277,31 @@ CREATE TABLE world.works (
   CHECK (model IS NOT NULL OR id NOT LIKE 'own-%')
 );
 CREATE INDEX works_model ON world.works (model);
+-- Buildings that players brought for everybody. state: waiting for an admin, in, or sent back. One that is in stands in world.works, for as
+-- long as it does. turn is clockwise from north
+CREATE TABLE world.brought (
+  id          uuid PRIMARY KEY,
+  who         uuid,
+  model       text REFERENCES world.models (id) ON DELETE SET NULL,
+  name        text NOT NULL,
+  near        text NOT NULL DEFAULT '',
+  country     text NOT NULL DEFAULT '',
+  lat         double precision NOT NULL,
+  lon         double precision NOT NULL,
+  turn        double precision NOT NULL,
+  credit      jsonb NOT NULL,
+  state       text NOT NULL DEFAULT 'waiting' CHECK (state IN ('waiting', 'in', 'back')),
+  why         text NOT NULL DEFAULT '',
+  work        text REFERENCES world.works (id) ON DELETE SET NULL,
+  came        timestamptz NOT NULL DEFAULT now(),
+  looked      uuid,
+  looked_at   timestamptz,
+  told_at     timestamptz
+);
+CREATE INDEX brought_who ON world.brought (who);
+CREATE INDEX brought_model ON world.brought (model);
+CREATE INDEX brought_work ON world.brought (work);
+CREATE INDEX brought_waiting ON world.brought (came) WHERE state = 'waiting';
 CREATE INDEX blueprints_model ON world.blueprints ((data #>> '{house,model,id}'));
 
 -- Everybody has a home of their own, and the world is laid out from it for them.

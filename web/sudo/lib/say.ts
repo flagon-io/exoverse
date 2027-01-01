@@ -1,4 +1,4 @@
-import type { Credit, Lot, State, Work } from './api'
+import type { Building, Credit, Lot, State, Work } from './api'
 
 /** Everything here in words. Times are those of whoever reads them. */
 export const when = (at: number) => new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
@@ -25,6 +25,7 @@ export const weight = (bytes: number) => (bytes < 1e6 ? `${Math.max(1, Math.roun
 export const measures = ([w, h, d]: [number, number, number]) => `${Math.round(w)} × ${Math.round(d)} ft, ${Math.round(h)} ft high`
 export const faces = (n: number) => `${whole(n)} triangles`
 export const STATE: Record<State, string> = { waiting: 'Pending', in: 'Approved', out: 'Removed' }
+export const ANSWER: Record<Building['state'], string> = { waiting: 'Waiting', in: 'Let in', back: 'Sent back' }
 /** Whose work it is, by what its file says. by: who built it in the game. */
 export const author = (c: Credit, by?: string) => c.by || by || 'Exoverse'
 
@@ -42,7 +43,7 @@ export function spotIn(text: string): { lat: number; lon: number } | null {
 }
 
 /** What is open, by the address: every place has one of its own, and the server hands out the same page for all of them (internal/sudo). */
-export const PLACES = ['reports', 'models', 'works', 'lots', 'players'] as const
+export const PLACES = ['reports', 'models', 'buildings', 'works', 'lots', 'players'] as const
 export type Place = { at: typeof PLACES[number]; id?: string }
 export function placeOf(path: string): Place {
   const [, first, id] = path.split('/')

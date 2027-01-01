@@ -392,6 +392,7 @@ func (s *Service) Routes(mux *http.ServeMux) {
 	s.goodsRoutes(api)
 	s.appRoutes(api)
 	s.modelRoutes(api)
+	s.broughtRoutes(api)
 	s.unclaimedRoutes(api)
 	s.helpRoutes(api)
 

@@ -1,6 +1,7 @@
 /** Puts famous things where they belong. They can be seen for miles, so they don't come and go with the tiles around them. */
 import * as T from 'three'
-import type { Standing } from '@/rules/base/answers'
+import type { Standing, Where } from '@/rules/base/answers'
+import type { Part } from '@/rules/base/glb'
 import { turned } from '@/rules/home/house'
 import { markOf } from '@/rules/earth/capitals'
 import { landmark, type Landmark, type Mark } from '@/rules/earth/landmarks'
@@ -34,6 +35,10 @@ function about(o: Standing): Omit<Landmark, 'id'> {
   return { name: is?.name ?? o.work.name ?? '', lat: 0, lon: 0, turn: 0, clear: o.work.clear, pad: o.work.pad, ...(is?.peak !== undefined && { peak: is.peak }) }
 }
 export type Monuments = {
+  /** Stands a model there that only this page sees, as the server would: to try it on. Nothing takes it away again. */
+  trial: (o: { at: Where; turn: number; size: [wide: number, high: number, deep: number]; parts: Part[] } | null) => void
+  /** Asks again what stands around here. */
+  anew: () => void
   /** Has the land level under something else that stands there for everybody. */
   also: (pads: Pad[]) => void
   /** Whether it is known what stands around here. */
@@ -157,6 +162,9 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
     })
   }
   let others: Pad[] = []
+  let tried: Pad[] = []
+  let model: { at: Where; group: T.Group; made: T.BufferGeometry[] } | null = null
+  let later: ReturnType<typeof setTimeout> | undefined
   let hats: Parameters<Monuments['wear']>[0] = null
   const worn = new Map<string, T.Group>()
   function bare(id: string) { const o = worn.get(id); o?.removeFromParent(); o?.traverse((m) => { if (m instanceof T.Mesh || m instanceof T.LineSegments) m.geometry.dispose() }); worn.delete(id) }
@@ -180,7 +188,7 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
         for (const p of also) more.push({ at: hood.where(...turned(x, z, m.turn, p.at)), turn: m.turn, half: p.half, deep: p.deep, high: m.high })
         return pad ? [{ at: m.at, turn: m.turn, half: pad[0], deep: pad[1], ...((peak || also.length) && { high: m.high }) }, ...more] : more
       // what stands beside it gives way: a bureau at its foot had cut a corner of fifty feet out of the ground under the Colosseum
-      }), ...others])
+      }), ...others, ...tried])
   const dig = () => hood.dig([...up.values()].flatMap((m) => { const outline = m.deep?.pit ?? OPEN[m.id]; return outline ? [{ at: m.at, turn: m.turn, outline }] : [] }))
   /** The lamps in one of them light whoever walks there as well. */
   function lamps(m: Up, on: boolean) {
@@ -209,8 +217,29 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
     }
     return null
   }
+  function trial(o: Parameters<Monuments['trial']>[0]) {
+    if (model) { model.group.removeFromParent(); model.made.forEach((g) => g.dispose()); model = null }
+    clearTimeout(later)
+    if (o) {
+      const group = new T.Group()
+      const made = meshOf(drawBrought(o.parts).mesh, faces, lines, true) as T.Mesh[]
+      made[0].customDepthMaterial = shadow
+      made[0].layers.enable(GROUND)
+      for (const m of made) m.frustumCulled = false
+      group.add(...made)
+      group.rotation.y = (-o.turn * Math.PI) / 180
+      group.position.set(hood.scene(o.at)[0], 0, hood.scene(o.at)[1])
+      root.add(group)
+      model = { at: o.at, group, made: made.map((m) => m.geometry) }
+    }
+    // the land takes a while to be laid anew, so that waits until nobody pulls at it
+    const next: Pad[] = o ? [{ at: o.at, turn: o.turn, half: o.size[0] / 2 + 20, deep: o.size[2] / 2 + 20 }] : []
+    later = setTimeout(() => { tried = next; if (!gone) pave() }, o ? 500 : 0)
+  }
   return {
     at,
+    trial,
+    anew: () => void (asked = ''),
     known: () => told,
     also(pads) {
       others = pads
@@ -222,6 +251,7 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
       const [e, s] = [w.e, w.s].map((n) => Math.round(n / 6) * 6)
       if (asked !== `${e} ${s}`) fetchThem(`${e} ${s}`, e, s)
       for (const m of up.values()) place(m, x, z)
+      if (model) { const [u, w] = hood.scene(model.at); model.group.position.set(u, 0, w) }
     },
     live(x, z, seconds, y = 0) {
       for (const m of up.values()) {
@@ -267,6 +297,8 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
     },
     dispose() {
       gone = true
+      trial(null)
+      clearTimeout(later)
       for (const [id, m] of up) drop(id, m)
       hood.level([])
       hood.dig([])

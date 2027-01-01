@@ -287,10 +287,11 @@ func (s *Service) PutWork(ctx context.Context, in homes.Putting) (string, error)
 		if err := s.freeFor(ctx, &p); err != nil {
 			return "", err
 		}
-		// the map may not know, or not answer. Then it goes by its name alone
-		if c, err := s.maps.NamesAt(p.Lat, p.Lon); err == nil && c != nil {
-			p.Near, p.Country = c.Name, or(c.Of)
-		}
+		s.placed(&p)
+	}
+	// what somebody brought stays theirs when an admin puts it right
+	if p.Who = &in.By; own && was != nil {
+		p.Who = was.Who
 	}
 	defer s.works.forget()
 	return p.ID, s.db.Do(ctx, func(ctx context.Context) error {
@@ -304,13 +305,19 @@ func (s *Service) PutWork(ctx context.Context, in homes.Putting) (string, error)
 				return err
 			}
 		}
-		if _, err := q.Exec(ctx, `INSERT INTO world.works (id, model, name, near, country, lat, lon, turn, credit, who) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-			ON CONFLICT (id) DO UPDATE SET model = excluded.model, name = excluded.name, near = excluded.near, country = excluded.country, lat = excluded.lat, lon = excluded.lon, turn = excluded.turn, credit = excluded.credit, who = excluded.who, at = now()`,
-			p.ID, p.Model, p.Name, p.Near, p.Country, p.Lat, p.Lon, p.Turn, p.Credit, in.By); err != nil {
+		if err := s.setUp(ctx, &p); err != nil {
 			return err
 		}
 		return s.dropped(ctx, was)
 	})
+}
+
+// setUp writes down that something stands there for everybody.
+func (s *Service) setUp(ctx context.Context, p *put) error {
+	_, err := s.db.Q(ctx).Exec(ctx, `INSERT INTO world.works (id, model, name, near, country, lat, lon, turn, credit, who) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		ON CONFLICT (id) DO UPDATE SET model = excluded.model, name = excluded.name, near = excluded.near, country = excluded.country, lat = excluded.lat, lon = excluded.lon, turn = excluded.turn, credit = excluded.credit, who = excluded.who, at = now()`,
+		p.ID, p.Model, p.Name, p.Near, p.Country, p.Lat, p.Lon, p.Turn, p.Credit, p.Who)
+	return err
 }
 
 // dropped lets go of the model that something had, if nothing else has it.
@@ -320,6 +327,13 @@ func (s *Service) dropped(ctx context.Context, was *put) error {
 	}
 	_, err := s.db.Q(ctx).Exec(ctx, "DELETE FROM world.models m WHERE id = $1 AND "+unused, *was.Model)
 	return err
+}
+
+// placed says which town it is in. The map may not know, or not answer: then it goes by its name alone.
+func (s *Service) placed(p *put) {
+	if c, err := s.maps.NamesAt(p.Lat, p.Lon); err == nil && c != nil {
+		p.Near, p.Country = c.Name, or(c.Of)
+	}
 }
 
 // freeFor refuses a spot where somebody lives, or where something else stands for everybody.

@@ -23,6 +23,7 @@ Every place has an address of its own, so that a letter can link to it.
 | --- | --- |
 | `/reports` | What players reported and nobody has looked into, the oldest first, with the last that was said. One can be about a home, and leads to its lot |
 | `/models`, `/models/{id}` | The 3D models that players put around their homes: the pending ones first, then those that were approved, and those that were removed. One turns it around, reads who made it, under which license and who brought it, and approves, removes or brings it back |
+| `/buildings`, `/buildings/{id}` | [Models of real buildings](bring-a-building.md#letting-it-in) that players brought for everybody: in 3D, whose work it is, where, and how many of theirs were let in and sent back before. *Let it in*, or *Send it back* with a word to them |
 | `/works`, `/works/{id}` | [Our own models](#our-own-models): landmarks, capitols, drawn buildings, and what was added since. Each can be put away, most can be replaced, and `/works/new` adds one |
 | `/lots`, `/lots/{id}` | Every lot that is taken, and every home that Exoverse put somewhere: whose, the address, and the house as the Editor shows it, to turn around and to look into floor by floor. A home that somebody lives in can be [taken off the street](#a-home-that-cant-stay) |
 | `/players`, `/players/{id}` | Found by a part of their name or a whole email address. Their email, lots, models and reports. Sign out, ban for some time, let in again, send the letter for a new password |
@@ -32,7 +33,7 @@ Every place has an address of its own, so that a letter can link to it.
 - **No link leads to a map of somebody else:** that would tell them where a player lives.
 - **What was removed is kept for 60 days** (`decide` in [`internal/world/models.go`](../internal/world/models.go)). Only the console has the file by then. *Bring it back* puts it around every home again that it was taken from, also in drafts and versions, but for those that have another model since. What stood in the world for everybody has to be added again. After 60 days, or at once with *Delete the file*, only the fingerprint is left, so that nobody can bring it again.
 - **It can't be somebody else.** No signing in as a player, no reading of passwords or private chat, beyond what was reported.
-- **Models of buildings** come into the same queue once they can be sent in ([buildings](bring-a-building.md#letting-it-in)).
+- **Admins get a letter** when something waits, with a picture of it and a button to its page here. For that the game has to know the address of the console: `SUDO_URL`.
 
 ## A home that can't stay
 
@@ -61,7 +62,7 @@ Whoever comes there from then on sees it, without a new build. One that is broug
 The game's server opens port 3100 to Fly's private network alone. A small app of its own, `exoverse-sudo`, runs `cloudflared` there. It calls Cloudflare, and nothing calls it: it has no address and no open port.
 
 1. **In Cloudflare Zero Trust,** in the account that holds the domain: a self-hosted application for `sudo.exoverse.io` with one policy, which allows the emails that may come in. To ask for WARP too, add a posture check of the kind *Gateway* and have the policy require it. Whoever has WARP off is then refused before they can sign in. Its *AUD* tag is for the next step.
-2. **On the game:** `fly secrets set --stage -a exoverse EXOVERSE_ROLES=all,sudo SUDO_ACCESS_TEAM=https://<team>.cloudflareaccess.com SUDO_ACCESS_AUDIENCE=<AUD>`, then deploy it. Port 3100 is in no `[http_service]`, so the internet can't reach it.
+2. **On the game:** `fly secrets set --stage -a exoverse EXOVERSE_ROLES=all,sudo SUDO_ACCESS_TEAM=https://<team>.cloudflareaccess.com SUDO_ACCESS_AUDIENCE=<AUD>`, then deploy it. `SUDO_URL` stands in its `fly.toml`. Port 3100 is in no `[http_service]`, so the internet can't reach it.
 3. **The tunnel:** `cloudflared tunnel login`, `cloudflared tunnel create exoverse-sudo`, and its token (`cloudflared tunnel token exoverse-sudo`) into the app: `fly apps create exoverse-sudo`, `fly secrets set --stage -a exoverse-sudo TUNNEL_TOKEN=...`, `fly deploy --ha=false --config .deploy/fly/sudo/fly.toml`.
 4. **The name, last of all,** when the application from step 1 stands in front of it: `cloudflared tunnel route dns exoverse-sudo sudo.exoverse.io`. Then delete `cert.pem` and the credentials that `cloudflared` left on your computer.
 
@@ -86,5 +87,4 @@ Before sign-ups open, Flagon, Inc. has to name an agent for these letters at the
 
 ## What comes next
 
-1. [The cases](#take-it-down). Before sign-ups open.
-2. Models of buildings, together with the first one that can be sent in.
+[The cases](#take-it-down). Before sign-ups open.

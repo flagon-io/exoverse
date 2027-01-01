@@ -5,8 +5,10 @@
 import { Color, DoubleSide, Fog, Group, Mesh, MeshBasicMaterial, Raycaster, SphereGeometry, Spherical, Vector2, Vector3 } from 'three'
 import type { Where } from '@/rules/base/answers'
 import { HOME, inside } from '@/rules/home/house'
+import type { Part } from '@/rules/base/glb'
 import type { Point } from '@/rules/home/plan'
 import { brandOf, signOf } from '@/rules/earth/brands'
+import { roomFor, siteOf } from '@/rules/earth/site'
 import { middle } from '@/rules/earth/tile'
 import type { Added, Modeled, Work } from '@/rules/earth/modeled'
 import { madeBy } from '@/scene/earth/models'
@@ -51,6 +53,7 @@ export type Shown = {
   /** The same for a model that was added to this world since. */ brought?: Stood
   lot: Owned | null
   at: { lat: number; lon: number } | null
+  /** Where a model of it would go, if anybody may bring one: nobody lives in it, and nobody has made it. */ site?: { at: Where; turn: number; wide: number; deep: number; high: number }
 }
 const KINDS: Partial<Record<What, string>> = {
   house: 'A house', terrace: 'A row house', apartments: 'Apartments', hut: 'A cabin', farmhouse: 'A farmhouse', shop: 'A shop', mall: 'A mall', office: 'Offices', hotel: 'A hotel', warehouse: 'A warehouse', factory: 'A factory', kiosk: 'A kiosk',
@@ -89,6 +92,10 @@ export type Exploring = {
   north: () => void
   /** Lets go of what was clicked. */
   drop: () => void
+  /** Stands a model there that only this page sees, and what the map has there makes room. Nothing: it is as it was. */
+  tryOn: (o: { at: Where; turn: number; size: [wide: number, high: number, deep: number]; parts: Part[] } | null) => void
+  /** Something that stands there for everybody has changed. */
+  anew: () => void
   stop: () => void
 }
 
@@ -294,6 +301,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     }
     return around(null), null
   }
+  const outlineOf = ({ b, by }: ReturnType<typeof buildings>[number]) => b.outline.map(([x, z]): Point => [x + by[0], z + by[1]])
   /** What is at a height over a spot of the land. Not even nothing, if that is in the air. */
   function told(all: ReturnType<typeof buildings>, x: number, y: number, z: number): Shown | null | undefined {
     let hit = all.find((q) => y < q.high && x > q.box[0] && x < q.box[2] && z > q.box[1] && z < q.box[3] && inside(q.b.outline, x - q.by[0], z - q.by[1]))
@@ -320,14 +328,17 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     const { b } = hit ?? {}
     const brand = b?.trade && brandOf(b.trade, signOf(b))
     const name = !b ? (lot?.made ? 'A home' : kept ? 'A yard' : 'Open ground') : (brand && brand.sign) || (b.is === 'canopy' || b.kind === 'roof' ? roofName(b, hit!.near) : null) || (b.is && KINDS[b.is]) || (b.kind === 'house' ? 'A house' : b.kind === 'shed' ? 'A shed' : 'A building')
-    return { name: lot?.unclaimed ? 'A home' : name, floors, feet: lot?.unclaimed ? 0 : feet, as: kept ? 'kept' : lot?.unclaimed ? 'made' : !b ? 'land' : isPlain(b) ? 'sketch' : 'drawn', lot, at }
+    const open = b && !kept && !lot?.unclaimed && !lot?.made && b.kind === 'hall'
+    const site = open && siteOf(outlineOf(hit!), feet, b.front && [b.front[0] + hit!.by[0], b.front[1] + hit!.by[1]])
+    return { ...(site && { site: { ...site, at: hood.where(...site.mid) } }), name: lot?.unclaimed ? 'A home' : name, floors, feet: lot?.unclaimed ? 0 : feet, as: kept ? 'kept' : lot?.unclaimed ? 'made' : !b ? 'land' : isPlain(b) ? 'sketch' : 'drawn', lot, at }
   }
   /** Where one is going to be told what is there. */
   let asks: Where | null = null
   let pressed: PointerEvent | null = null
+  let trying = false
   const press = (e: PointerEvent) => { pressed = e; asks = null }
   const release = (e: PointerEvent) => {
-    if (!pressed || e.button || waits || out || above || Math.hypot(e.clientX - pressed.clientX, e.clientY - pressed.clientY) > 5) return
+    if (!pressed || e.button || waits || out || above || trying || Math.hypot(e.clientX - pressed.clientX, e.clientY - pressed.clientY) > 5) return
     tell.shown(under(e))
   }
   const typing = (e: KeyboardEvent) => !!(e.target as HTMLElement | null)?.closest?.('input, textarea, select')
@@ -622,6 +633,13 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
       grip.turn(Math.atan2(Math.sin(by), Math.cos(by)))
     },
     drop: () => around(null),
+    tryOn(o) {
+      trying = !!o
+      if (o) around(null)
+      hood.vacate(o && { at: o.at, turn: o.turn, clear: roomFor(o.size[0], o.size[2]) })
+      monuments.trial(o)
+    },
+    anew: () => monuments.anew(),
     stop() {
       gone = true
       land()
@@ -638,6 +656,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
       around(null)
       mark.removeFromParent()
       line.dispose()
+      hood.vacate(null)
       monuments.dispose()
       walks.dispose()
       sky.root.removeFromParent()

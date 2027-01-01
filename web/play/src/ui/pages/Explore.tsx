@@ -1,5 +1,5 @@
 /** Explore: the whole world and what is past it, without being anybody in it. The camera is game/explore.ts; this is what one reads and presses. */
-import { type CSSProperties, type FormEvent, Fragment, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, type FormEvent, Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import type { Sight, Where } from '@/rules/base/answers'
 import { LANDMARKS, LANDS } from '@/rules/earth/landmarks'
 import { EAST } from '@/rules/base/pad'
@@ -18,6 +18,7 @@ import { Cap } from '@/ui/hud/Said'
 import { Credit } from '@/ui/Credit'
 import { Postcard, usePostcard } from '@/ui/Postcard'
 import type { Blueprint } from '@/rules/base/answers'
+import { Bring, Brought, type Site } from '@/ui/pages/Bring'
 import { Help } from '@/ui/pages/Help'
 import { Report } from '@/ui/pages/Report'
 import { recent, Unclaimed } from '@/ui/pages/Unclaimed'
@@ -48,6 +49,11 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
   const [late] = useState(!stage) // whoever comes straight here has seen nothing yet that could be waited in front of
   const card = usePostcard()
   const [shown, setShown] = useState<Shown | null>(null)
+  /** The building that somebody brings a model of. */
+  const [brings, setBrings] = useState<Site | null>(null)
+  /** How many times one is done with that, after which the list of them is another. */
+  const [sent, setSent] = useState(0)
+  const exploring = useCallback(() => at.current, [])
   const [coming, setComing] = useState({ share: 0, say: 'Reading the map' })
   const [drawing, setDrawing] = useState(1)
   const [sights, setSights] = useState<Sight[] | null>(null)
@@ -94,12 +100,13 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
     const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       e.preventDefault()
+      if (brings) return // what was put together there isn't lost to one key
       if (shown) return setShown(null), at.current?.drop()
       close.current()
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
-  }, [shown])
+  }, [shown, brings])
   const go = (name: string | null, to: Where, far?: number, open?: boolean) => { setHere(name); setOff(null); setRegion(null); setFound(null); move((e) => e.go(to, far, open)); (document.activeElement as HTMLElement | null)?.blur() }
   const list = (sights ?? []).flatMap((s) => {
     if (s.gone) return []
@@ -179,6 +186,7 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
         {wrong && <p role="alert">{wrong}</p>}
         {found && found.length > 0 && <ul>{found.map((f, i) => <li key={i}><button onClick={() => void visit(f)}>{f.name}{f.near && <small>{f.near}</small>}</button></li>)}</ul>}
         {own && <button className="home" onClick={() => go(null, own.at)}>Your street</button>}
+        <Brought key={sent} onGo={(to, name) => go(name, to)} />
         {meant.length > 0 && <><h2>Homes with an address</h2><ul>{meant.map((b) => <li key={b.id}><button onClick={() => void toLot(b)}>{b.name}<small>{b.address}</small></button></li>)}</ul></>}
         <h2>Worth a look</h2>
         <div className="places" ref={rows}>{[...Map.groupBy(list, (l) => l.country)].map(([country, all]) => <section key={country}>
@@ -198,7 +206,8 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
         <button aria-pressed={lots} onClick={() => { setLots(!lots); if (at.current) at.current.lots(!lots); else early.current.lots = !lots }}>Lots</button>
       </div>}
       {off && coming.share >= 1 && <section className="about" aria-live="polite"><h2>{off.name}</h2><p>{off.say}.</p></section>}
-      {shown && !off && (
+      {brings && <div hidden={!!off}><Bring key={`${brings.at.e} ${brings.at.s} ${brings.at.x} ${brings.at.z}`} site={brings} explore={exploring} onLeave={() => { setBrings(null), setSent((n) => n + 1) }} /></div>}
+      {shown && !off && !brings && (
         <section className="about" aria-live="polite" data-as={shown.as}>
           <h2>{shown.name}</h2>
           {shown.as === 'kept' && shown.lot ? <p className="as"><b>Claimed by {shown.lot.of || (shown.lot.whose === 'mine' ? me?.name : 'a neighbor')}</b>{shown.lot.since && <> on {dayOf(shown.lot.since)}</>}</p> : <p className="as"><b>{SAYS[shown.as][0]}</b> {!shown.brought && SAYS[shown.as][1]}</p>}
@@ -218,6 +227,7 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
           {me?.admin && shown.at && shown.lot && shown.lot.of === null && shown.lot.whose !== 'mine' && !shown.lot.why && <Unclaimed key={shown.lot.id} at={shown.at} there={shown.lot.unclaimed} onDone={() => setShown(null)} />}
           {me?.admin && shown.at && shown.lot && shown.lot.of !== null && shown.lot.whose !== 'mine' && <Help key={shown.lot.id} at={shown.at} onDone={() => setShown(null)} />}
           {shown.at && shown.as === 'kept' && shown.lot && shown.lot.of !== null && shown.lot.whose !== 'mine' && <Report key={`report ${shown.lot.id}`} at={shown.at} />}
+          {shown.site && me && <button onClick={() => setBrings(shown.site!)}>Bring a model of it</button>}
           {free && onMove && <button className="primary" onClick={() => onMove(shown.at!)}>Live here</button>}
         </section>
       )}

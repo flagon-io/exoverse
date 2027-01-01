@@ -20,7 +20,7 @@ var paths = map[string][]string{
 	},
 	"apps": {"/mcp", "/llms.txt", "/.well-known/", "/oauth/register", "/oauth/token", "/oauth/revoke", "/api/agents", "/api/agents/", "/api/connect", "/api/connect/"},
 	"homes": {
-		"/api/world", "/api/world/", "/api/claims", "/api/claims/", "/api/settle", "/api/settle/", "/api/blueprints", "/api/blueprints/", "/api/starters", "/api/drafts", "/api/drafts/", "/api/goods", "/api/models", "/api/models/", "/api/offer", "/api/unread", "/api/unread/", "/api/unclaimed", "/api/unclaimed/", "/api/help/",
+		"/api/world", "/api/world/", "/api/claims", "/api/claims/", "/api/settle", "/api/settle/", "/api/blueprints", "/api/blueprints/", "/api/starters", "/api/drafts", "/api/drafts/", "/api/goods", "/api/models", "/api/models/", "/api/brought", "/api/brought/", "/api/offer", "/api/unread", "/api/unread/", "/api/unclaimed", "/api/unclaimed/", "/api/help/",
 		"/api/household", "/api/household/", "/api/keys", "/api/keys/", "/api/keyring/", "/api/sights/",
 		"/api/house", "/api/devices/", "/api/layouts", "/api/layouts/", "/api/lab", "/api/followups", "/api/followups/", "/api/media/", "/api/webhooks", "/api/webhooks/",
 	},

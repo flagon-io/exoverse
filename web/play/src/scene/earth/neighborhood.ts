@@ -148,6 +148,8 @@ export type Neighborhood = {
   stage: (on: boolean, seconds: number) => boolean
   /** Opens the doors of a shop that has a room behind them now, or shuts them. */
   openShop: (id: number, on: boolean) => void
+  /** Takes the buildings away whose middle is in one of these circles, as the server does for what stands there for everybody. Nothing: all of them are back. */
+  vacate: (room: { at: Where; turn: number; clear: [x: number, z: number, r: number][] } | null) => void
   /** Has all of it stand there again. */
   unstage: () => void
   /** Whether the tile at a spot stands there, among the map. */
@@ -998,6 +1000,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       t.yards.push(...stay)
       relieve(t)
       for (const y of stay) { const share = y.guest && t.shares.get(y.guest.b.id); if (share) hide(share, t.pairs[share.block], true) }
+      make(t) // that may have changed while this was drawn
       t.shown = over_.shown
       unload(name)
       if (staged) showTile(e, s, t.shown)
@@ -1056,6 +1059,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     // what is a house by now is no sketch any more
     for (const y of t.yards) if (y.guest) { const share = t.shares.get(y.guest.b.id); if (share?.block === t.pairs.length) hide(share, made, true) }
     for (const id of ajar) { const share = t.shut.get(id); if (share?.block === t.pairs.length) hide(share, made, true) }
+    for (const id of leftBy(t)) { const share = t.shares.get(id); if (share?.block === t.pairs.length) hide(share, made, true) }
     const own = t.before.find((h) => h.block === t.pairs.length)
     if (own) pending.dress(own.id, made[0])
     t.pairs.push(made)
@@ -1094,7 +1098,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       const { x: dx, z: dz } = t.root.position
       for (const h of t.hulls) {
         const q = h.outline
-        if (Math.hypot(q[0] + dx - x, q[1] + dz - z) > HIDES_TO || ajar.has(h.id)) continue
+        if (Math.hypot(q[0] + dx - x, q[1] + dz - z) > HIDES_TO || ajar.has(h.id) || left.get(t)?.has(h.id)) continue
         // the blocks come one by one, and what isn't drawn yet hides nothing
         if (!t.pairs[t.shares.get(h.id)!.block]) continue
         h.far = 0
@@ -1140,6 +1144,35 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if (on) ajar.add(id)
     else ajar.delete(id)
     for (const t of loaded()) { const share = t.shut.get(id); if (share && t.pairs[share.block]) hide(share, t.pairs[share.block], on) }
+  }
+  /** What makes room for a model that somebody tries on, and the buildings of each tile that do. */
+  let vacant: Parameters<Neighborhood['vacate']>[0] = null
+  const left = new WeakMap<Loaded, Set<number>>()
+  function leftBy(t: Loaded): Set<number> {
+    const known = left.get(t)
+    if (known) return known
+    const all = new Set<number>()
+    if (vacant) {
+      const [[x, z], [px, pz]] = [scene(vacant.at), place(t.e, t.s)]
+      for (const b of t.buildings) {
+        const [u, v] = middle(b.outline)
+        const [a, c] = turned(0, 0, -vacant.turn, [u + px - x, v + pz - z])
+        if (vacant.clear.some(([cx, cz, r]) => Math.hypot(a - cx, c - cz) < r) && !t.yards.some((y) => y.guest?.b.id === b.id)) all.add(b.id)
+      }
+    }
+    left.set(t, all)
+    return all
+  }
+  function vacate(room: typeof vacant) {
+    vacant = room
+    for (const t of loaded()) make(t)
+  }
+  /** Goes by what makes room now. */
+  function make(t: Loaded) {
+    const old = left.get(t) ?? new Set()
+    left.delete(t)
+    const now = leftBy(t)
+    for (const id of old.symmetricDifference(now)) { const share = t.shares.get(id); if (share && t.pairs[share.block]) hide(share, t.pairs[share.block], now.has(id)) }
   }
   /** One that was never finished. */
   function drop(t: Loaded) {
@@ -1535,6 +1568,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       return changed_
     },
     openShop,
+    vacate,
     unstage() { staged = false; for (const t of loaded()) t.leaves = undefined; stage(false) },
     stands: standsAt,
     reach(x, z) {

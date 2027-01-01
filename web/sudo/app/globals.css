@@ -151,7 +151,7 @@ button[aria-pressed='true'] { color: light-dark(#fff, #16142a); background: ligh
   .brand { margin: 0 16px 8px; font-size: 22px; }
   .me { display: none; }
   nav { display: flex; }
-  nav a { flex: 1; justify-content: center; gap: 7px; min-height: 44px; padding: 0 8px; font-size: 17px; white-space: nowrap; border: 0; border-bottom: 4px solid transparent; }
+  nav a { flex: 1 0 auto; justify-content: center; gap: 7px; min-height: 44px; padding: 0 10px; font-size: 17px; white-space: nowrap; border: 0; border-bottom: 4px solid transparent; }
   main { padding: 22px 16px 60px; }
   h1 { font-size: 34px; }
   th, td { padding: 10px; }

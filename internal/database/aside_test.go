@@ -20,7 +20,7 @@ var (
 
 // leftBehind are the tables with somebody in them that a world which is thrown away takes along: what is under way, what others said, and
 // what is written down about everybody.
-var leftBehind = []string{"accounts.bans", "accounts.letters", "accounts.log", "accounts.owed", "accounts.pairings", "accounts.tries", "agent.codes", "ideas.ideas", "social.bids", "social.members", "social.reports", "social.said", "space.owed", "world.offers", "world.owed"}
+var leftBehind = []string{"accounts.bans", "accounts.letters", "accounts.log", "accounts.owed", "accounts.pairings", "accounts.tries", "agent.codes", "ideas.ideas", "social.bids", "social.members", "social.reports", "social.said", "space.owed", "world.brought", "world.offers", "world.owed"}
 
 // Whoever adds a table with an account in it has to say what becomes of it.
 func TestEveryTableWithSomebodyInItIsKeptOrLeftOnPurpose(t *testing.T) {

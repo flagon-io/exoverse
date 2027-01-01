@@ -11,6 +11,7 @@ test('the address says what is open', () => {
   expect(placeOf(`/players/${ID}`)).toEqual({ at: 'players', id: ID })
   expect(placeOf('/models/' + 'a'.repeat(64))).toEqual({ at: 'models', id: 'a'.repeat(64) })
   expect(placeOf(workAt('capitol US-CO'))).toEqual({ at: 'works', id: 'capitol_US-CO' })
+  expect(placeOf(`/buildings/${ID}`)).toEqual({ at: 'buildings', id: ID })
   expect(placeOf('/players/../lots')).toEqual({ at: 'players' })
   expect(placeOf('/players/%2e%2e')).toEqual({ at: 'players' })
 })

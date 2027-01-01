@@ -170,7 +170,7 @@ func (s *Service) Models(ctx context.Context, q homes.Which) ([]homes.Model, err
 		FROM world.models m LEFT JOIN LATERAL (SELECT b.name, b.credit, CASE WHEN b.tile IS NOT NULL THEN coalesce((SELECT plot FROM world.claims c WHERE c.account = b.account), b.id::text) END AS lot
 			FROM world.blueprints b WHERE m.id IN (b.data #>> '{house,model,id}', b.whole #>> '{house,model,id}', b.ahead #>> '{house,model,id}', b.ahead_whole #>> '{house,model,id}')
 				OR b.id IN (SELECT blueprint FROM world.removed WHERE model = m.id) ORDER BY b.tile IS NULL, b.created_at LIMIT 1) b ON true
-		WHERE ($1 = '' OR m.id = $1) AND ($2 = '' OR m.who::text = $2) AND (b.name IS NOT NULL OR NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id))
+		WHERE ($1 = '' OR m.id = $1) AND ($2 = '' OR m.who::text = $2) AND (b.name IS NOT NULL OR NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id) AND NOT EXISTS (SELECT 1 FROM world.brought WHERE model = m.id AND state = 'waiting'))
 		ORDER BY array_position(ARRAY['waiting', 'in', 'out'], m.state), CASE WHEN m.state = 'waiting' THEN m.came END, m.came DESC, m.id OFFSET $3 LIMIT $4`, q.ID, q.Who, q.Skip, q.Most)
 	if err != nil {
 		return nil, err

@@ -91,6 +91,22 @@ type Used struct {
 	Until time.Time `json:"until"`
 }
 
+// Waits is a letter to whoever runs this world: how many buildings wait for them, and how many models around homes, what the first of them
+// look like, and the page of the console that has them.
+type Waits struct {
+	Buildings int       `json:"buildings"`
+	Homes     int       `json:"homes"`
+	Shown     []Exhibit `json:"shown"`
+	Path      string    `json:"path"`
+}
+
+// Exhibit is one thing in a letter: a picture, and what there is to say about it.
+type Exhibit struct {
+	Name    string      `json:"name"`
+	Picture []byte      `json:"picture"`
+	Facts   [][2]string `json:"facts"`
+}
+
 type (
 	homed struct {
 		ID   string  `json:"id"`
@@ -147,6 +163,7 @@ var (
 	use         = calls.Once[string, Used]("accounts.use_invitation")
 	unuse       = calls.Again[reuse, calls.None]("accounts.unuse_invitation")
 	slowly      = calls.Once[tries, calls.None]("accounts.slowly")
+	waits       = calls.Once[Waits, calls.None]("accounts.tell_admins").Within(20 * time.Second)
 	note        = calls.Once[noted, calls.None]("accounts.note")
 )
 
@@ -168,6 +185,7 @@ type Answers interface {
 	UseInvitation(ctx context.Context, code string) (Used, error)
 	UnuseInvitation(ctx context.Context, code string, u Used) error
 	Slowly(ctx context.Context, what, who string, most int, in time.Duration) error
+	TellAdmins(ctx context.Context, w Waits) error
 	NoteOf(ctx context.Context, by, did string, whom *string, note string) error
 }
 
@@ -205,6 +223,7 @@ func Answer(d *calls.Desk, s Answers) {
 	calls.Answer(d, note, func(ctx context.Context, in noted) (calls.None, error) {
 		return done(s.NoteOf(ctx, in.By, in.Did, in.Whom, in.Note))
 	})
+	calls.Answer(d, waits, func(ctx context.Context, in Waits) (calls.None, error) { return done(s.TellAdmins(ctx, in)) })
 	calls.Answer(d, unuse, func(ctx context.Context, in reuse) (calls.None, error) {
 		return done(s.UnuseInvitation(ctx, in.Code, in.Used))
 	})
@@ -245,6 +264,11 @@ func (c *Client) Get(ctx context.Context, id string) (*Account, error) {
 func (c *Client) Note(ctx context.Context, by, did string, whom *string, why string) error {
 	_, err := calls.Ask(ctx, c.to, note, noted{By: by, Did: did, Whom: whom, Note: why})
 	return err
+}
+
+// TellAdmins writes to everybody who looks after this world that something waits for them.
+func (c *Client) TellAdmins(ctx context.Context, w Waits) error {
+	return calls.Do(ctx, c.to, waits, w)
 }
 
 // Host is whoever runs this world, or nil as long as there is nobody.

@@ -61,6 +61,9 @@ func (c Credit) Lacks() string {
 	return c.odd()
 }
 
+// Shared says whether others may pass it on, as they have to with what stands there for everybody.
+func (c Credit) Shared() bool { return c.License != alone && c.License != permitted }
+
 // odd is what can't be right about it, whether something is missing or not.
 func (c Credit) odd() string {
 	for of, has := range map[string]struct {

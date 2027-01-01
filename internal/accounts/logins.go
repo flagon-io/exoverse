@@ -213,6 +213,11 @@ func (s *Service) tell(ctx context.Context, account string, l post.Letter) {
 		return
 	}
 	l.Name = a.Name
+	s.send(ctx, l)
+}
+
+// send has a letter go out while nobody waits for it.
+func (s *Service) send(ctx context.Context, l post.Letter) {
 	go func() {
 		if err := s.cfg.Post.Send(context.WithoutCancel(ctx), l); err != nil {
 			s.log.Error("a letter was not sent", "about", l.Subject, "error", web.Kind(err))

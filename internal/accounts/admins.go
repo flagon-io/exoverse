@@ -2,11 +2,14 @@ package accounts
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"strings"
 	"time"
 
+	"github.com/flagon-io/exoverse/internal/clients/accounts"
 	"github.com/flagon-io/exoverse/internal/database"
+	"github.com/flagon-io/exoverse/internal/post"
 	"github.com/flagon-io/exoverse/internal/secret"
 	"github.com/flagon-io/exoverse/internal/web"
 )
@@ -208,6 +211,54 @@ func (s *Service) Note(ctx context.Context, by *Account, did string, whom *Accou
 	}
 	_, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.log (id, who, name, did, whom, whose, note) VALUES ($1, $2, $3, $4, $5, $6, $7)", secret.ID(), by.ID, by.Name, did, id, name, note)
 	return err
+}
+
+// TellAdmins writes to everybody who looks after this world and has an address that is theirs.
+func (s *Service) TellAdmins(ctx context.Context, w accounts.Waits) error {
+	all, err := database.All[struct{ Name, Email string }](ctx, s.db.Q(ctx), "SELECT a.name, l.email FROM accounts.accounts a JOIN accounts.logins l ON l.account = a.id WHERE (a.host OR a.admin) AND l.confirmed_at IS NOT NULL ORDER BY a.created_at")
+	if err != nil || len(all) == 0 {
+		return err
+	}
+	l := post.Letter{Title: "To look at", Go: "Look at it"}
+	some := func(n int, one, many string) string {
+		if n == 1 {
+			return one
+		}
+		return fmt.Sprintf(many, n)
+	}
+	var what []string
+	if w.Buildings > 0 {
+		what = append(what, some(w.Buildings, "a building", "%d buildings"))
+	}
+	if w.Homes > 0 {
+		what = append(what, some(w.Homes, "a model around a home", "%d models around homes"))
+	}
+	l.Subject = "To look at: " + strings.Join(what, " and ")
+	if w.Buildings == 1 && w.Homes == 0 && len(w.Shown) == 1 {
+		l.Subject = "To look at: " + w.Shown[0].Name
+	}
+	them := "It waits"
+	if w.Buildings+w.Homes > 1 {
+		them, l.Go = "They wait", "Look at them"
+	}
+	l.Say = []string{"Somebody brought " + strings.Join(what, " and ") + ". " + them + " for an admin: nobody else sees it before you let it in."}
+	if w.Buildings+w.Homes > 1 {
+		l.Say[0] = "Players brought " + strings.Join(what, " and ") + ". " + them + " for an admin: nobody else sees them before you let them in."
+	}
+	for _, x := range w.Shown {
+		l.Shown = append(l.Shown, post.Exhibit(x))
+	}
+	if n := w.Buildings - len(w.Shown); n > 0 {
+		l.After = append(l.After, some(n, "And one more.", "And %d more."))
+	}
+	if s.cfg.Console != "" {
+		l.Link = s.cfg.Console + w.Path
+	}
+	for _, a := range all {
+		l.To, l.Name = a.Email, a.Name
+		s.send(ctx, l)
+	}
+	return nil
 }
 
 // NoteOf is the same for another part of the game, which only knows who it was by their id.

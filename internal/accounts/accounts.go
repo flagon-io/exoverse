@@ -63,6 +63,8 @@ type Config struct {
 	IPHeader string
 	// Admin is the email address of whoever is to be the host, instead of the first one who comes.
 	Admin string
+	// Console is the address of the console, for letters to the admins.
+	Console string
 }
 type Service struct {
 	db   *database.DB

@@ -115,7 +115,7 @@ func New(ctx context.Context, cfg config.Config, log *slog.Logger) (*App, error)
 	}
 
 	if in("accounts") {
-		a.who = accounts.NewService(a.db, accounts.Config{Open: cfg.Open, Dev: cfg.Dev, PublicURL: cfg.PublicURL, Addr: cfg.Addr, Post: office, IPHeader: cfg.IPHeader, Admin: cfg.Admin}, log)
+		a.who = accounts.NewService(a.db, accounts.Config{Open: cfg.Open, Dev: cfg.Dev, PublicURL: cfg.PublicURL, Addr: cfg.Addr, Post: office, IPHeader: cfg.IPHeader, Admin: cfg.Admin, Console: cfg.Sudo.URL}, log)
 		a.who.Changed = func(ctx context.Context) { tell.Changed(ctx, news.People) }
 		open("accounts", a.who.Desk())
 	}

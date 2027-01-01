@@ -7,7 +7,7 @@ import type { HouseEvent, Message, Said } from '@/rules/base/answers'
 import type { Hub, States } from '@/rules/home/hub'
 
 type Hello = { kind: 'hello'; real: boolean; states: States }
-type What = 'followups' | 'layouts' | 'lab' | 'world' | 'people' | 'about' | 'outposts' | 'finds' | 'story' | 'offer' | 'unread'
+type What = 'followups' | 'layouts' | 'lab' | 'world' | 'people' | 'about' | 'outposts' | 'finds' | 'story' | 'offer' | 'unread' | 'brought'
 export type Line = 'opening' | 'open' | 'lost'
 
 let source: EventSource | null = null

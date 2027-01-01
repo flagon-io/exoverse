@@ -31,6 +31,7 @@ type around struct {
 }
 
 func (s *Service) promises() {
+	s.owes.To(tellAdmins, s.told)
 	s.owes.To(homeIs, func(ctx context.Context, raw jsontext.Value) error {
 		var in homed
 		if err := json.Unmarshal(raw, &in); err != nil {

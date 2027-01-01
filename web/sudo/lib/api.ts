@@ -33,6 +33,12 @@ export type Work = {
   /** The story needs it as it is. */ stays?: boolean
   draw?: unknown; model?: string; faces?: number; bytes?: number; size?: [number, number, number]; credit: Credit; by?: string; since?: number
 }
+/** A model of a real building that a player brought for everybody. near: the town. work: what it goes by since it was let in, for as long as it stands. */
+export type Building = {
+  id: string; state: 'waiting' | 'in' | 'back'; who?: string; by?: string; name: string; near?: string; at: { lat: number; lon: number }; turn: number
+  model?: string; faces?: number; bytes?: number; size?: [number, number, number]; credit: Credit; came: number; why?: string; work?: string
+  /** How many of theirs were let in, and sent back. */ before: [number, number]
+}
 /** How much of a list comes at once. */
 export const PAGE = 50
 
