@@ -26,8 +26,10 @@ export type Square = { id: number; /** Whether the colors of its roofs are still
 /**
  * What stands there, as plain blocks. foot: the middle of the house a corner belongs to, in pieces of `step` feet from the middle of the square,
  * and its blue; corner: where it is from there, in pieces of `fine` feet, and its red and green. In whole numbers, since there are millions of them.
+ * index: the triangles. The paint of each is that of its first corner, so that a wall and the next one, and the roof on them, can do with the same corners:
+ * ten for a house with a ridge, which were 42, and the graphics card works out every one of them in every picture.
  */
-export type Blocks = { corner: Int16Array; foot: Int16Array; fine: number; step: number }
+export type Blocks = { corner: Int16Array; foot: Int16Array; index: Uint16Array | Uint32Array; fine: number; step: number }
 
 /** Into how many pieces a square is cut along each side to say how high its houses are. */
 export const ROOFS = 128
@@ -504,10 +506,15 @@ function houses(rings: Feature['rings']): Feature['rings'][] {
 /** Corners of houses, in lists that grow by themselves. */
 class Heap {
   many = 0
+  /** How much of the index there is. */
+  named = 0
+  index = new Uint32Array(3 << 12)
   points = new Float32Array(3 << 12); foot = new Float32Array(3 << 12); colors = new Uint8Array(3 << 12)
   room(more: number) {
+    const doubled = <A extends Float32Array | Uint8Array | Uint32Array>(a: A): A => { const b = new (a.constructor as new (n: number) => A)(a.length * 2); b.set(a); return b }
+    // a corner is in no more than six triangles, as a rule, so the two grow each at its own pace
+    while (this.named + more * 9 > this.index.length) this.index = doubled(this.index)
     if ((this.many + more) * 3 <= this.points.length) return
-    const doubled = <A extends Float32Array | Uint8Array>(a: A): A => { const b = new (a.constructor as new (n: number) => A)(a.length * 2); b.set(a); return b }
     ;[this.points, this.foot] = [this.points, this.foot].map(doubled) as Float32Array<ArrayBuffer>[]
     this.colors = doubled(this.colors)
   }
@@ -522,16 +529,16 @@ class Heap {
       corner[k * 4 + 3] = colors[k * 3] * 256 + colors[k * 3 + 1] - 32768
       feet[k * 4 + 3] = colors[k * 3 + 2]
     }
-    return { corner, foot: feet, fine, step }
+    return { corner, foot: feet, index: n < 65_536 ? Uint16Array.from(this.index.subarray(0, this.named)) : this.index.slice(0, this.named), fine, step }
   }
 }
 /** The great ones and the small ones, for one square after the other: they grow to what the largest of them needs. */
 let heaps: Heap[] = []
 /** The houses of a square stood up: walls, and a roof with a ridge where one can tell which way it runs. */
-function raise(all_: Feature[], z: number, x: number, y: number, middle: [number, number, number], high: (u: number, v: number) => number, tops: Tops): { blocks: Blocks | null; small: Blocks | null; tall: Uint16Array } {
+export function raise(all_: Feature[], z: number, x: number, y: number, middle: [number, number, number], high: (u: number, v: number) => number, tops: Tops): { blocks: Blocks | null; small: Blocks | null; tall: Uint16Array } {
   const tall = new Uint16Array(ROOFS * ROOFS)
   if (!heaps.length) heaps = [new Heap(), new Heap()]
-  for (const h of heaps) h.many = 0
+  for (const h of heaps) h.many = h.named = 0
   const at = (u: number, v: number) => upAt(latOf(y + v, z), lonOf(x + u, z)).map((n) => n * RADIUS) as [number, number, number]
   const [o, e, s] = [at(0, 0), at(1, 0), at(0, 1)]
   const up = upAt(latOf(y + 0.5, z), lonOf(x + 0.5, z))
@@ -577,31 +584,41 @@ function raise(all_: Feature[], z: number, x: number, y: number, middle: [number
     const { wall } = BLANK
     const cover = tops.over(ring) ?? BLANK.roof
     const spot = [0, 1, 2].map((i) => o[i] + (e[i] - o[i]) * mu + (s[i] - o[i]) * mv + up[i] * base - middle[i])
-    const put = (q: P[], c: number[]) => {
-      heap.room(q.length)
+    heap.room(ring.length * 2 + 2)
+    /** Puts corners there, and says what number each has. c: the paint of the triangles it leads. */
+    const put = (q: P[], c: (i: number) => number[]) => {
       const { points, foot, colors } = heap
-      for (const [u, v, h] of q) {
+      return q.map(([u, v, h], n) => {
+        const paint = c(n)
         const r = base + h
         const k = heap.many++
         for (let i = 0; i < 3; i++) {
           points[k * 3 + i] = o[i] + (e[i] - o[i]) * u + (s[i] - o[i]) * v + up[i] * r - middle[i] - spot[i]
           foot[k * 3 + i] = spot[i]
-          colors[k * 3 + i] = c[i]
+          colors[k * 3 + i] = paint[i]
         }
-      }
+        return k
+      })
     }
+    const face = (...corners: number[]) => { for (const k of corners) heap.index[heap.named++] = k }
     const roofed = !big && ring.length === 4
     const eave = roofed ? own * 0.78 : own
-    ring.forEach((p, i) => {
+    const low = put(ring.map(([u, v]): P => [u, v, -8]), (i) => {
+      const p = ring[i]
       const q = ring[(i + 1) % ring.length]
       const [du, dv] = [q[0] - p[0], q[1] - p[1]]
       // light from the top left, in three tones
       const lit = (dv * -0.6 + -du * -0.8) / (Math.hypot(du, dv) || 1)
-      put([[...p, -8], [...q, -8], [...q, eave], [...p, -8], [...q, eave], [...p, eave]] as P[], rgb(wall, shade, lit > 0.35 ? SUNNY : lit > -0.35 ? ASIDE : SHADY))
+      return rgb(wall, shade, lit > 0.35 ? SUNNY : lit > -0.35 ? ASIDE : SHADY)
     })
+    const walls = (top: number[]) => low.forEach((p, i) => { const j = (i + 1) % low.length; face(p, low[j], top[j], p, top[j], top[i]) })
+    const edge = ring.map(([u, v]): P => [u, v, eave])
     if (!roofed) {
       const flat = ring.map(([u, v]) => new Vector2(u, v))
-      for (const t of ShapeUtils.triangulateShape(flat, [])) put(t.map((i): P => [ring[i][0], ring[i][1], eave]), rgb(cover, shade * 1.02, ROOF))
+      const paint = rgb(cover, shade * 1.02, ROOF)
+      const top = put(edge, () => paint)
+      walls(top)
+      for (const t of ShapeUtils.triangulateShape(flat, [])) face(...t.map((i) => top[i]))
       continue
     }
     const long = (i: number) => Math.hypot(ring[(i + 1) % 4][0] - ring[i][0], ring[(i + 1) % 4][1] - ring[i][1])
@@ -609,12 +626,14 @@ function raise(all_: Feature[], z: number, x: number, y: number, middle: [number
     const q = [0, 1, 2, 3].map((i) => ring[(i + k) % 4])
     const top = eave + (Math.min(long(k), long(k + 2 > 3 ? k - 2 : k + 2)) * wide) / 2 * 0.42
     const end = (a: number[], b: number[], c: number[], d: number[]): P => { const [m, w] = [[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2]]; return [m[0] + (w[0] - m[0]) * 0.12, m[1] + (w[1] - m[1]) * 0.12, top] }
-    const [a, b] = [end(q[0], q[1], q[2], q[3]), end(q[2], q[3], q[0], q[1])]
-    const c = q.map((p): P => [p[0], p[1], eave])
-    put([c[1], c[2], b, c[1], b, a], rgb(cover, shade * 1.05, ROOF))
-    put([c[3], c[0], a, c[3], a, b], rgb(cover, shade * 0.88, ROOF))
-    put([c[0], c[1], a], rgb(cover, shade * 0.95, ROOF))
-    put([c[2], c[3], b], rgb(cover, shade * 0.95, ROOF))
+    const ridge = [end(q[0], q[1], q[2], q[3]), end(q[2], q[3], q[0], q[1])]
+    // one corner leads each side of the roof
+    const sides = [0.95, 1.05, 0.95, 0.88].map((light) => rgb(cover, shade * light, ROOF))
+    const top4 = put(edge, (i) => sides[(i + 4 - k) % 4])
+    walls(top4)
+    const [a, b] = put(ridge, () => sides[0])
+    const c = [0, 1, 2, 3].map((i) => top4[(i + k) % 4])
+    face(c[1], c[2], b, c[1], b, a, c[3], c[0], a, c[3], a, b, c[0], c[1], a, c[2], c[3], b)
   }
   const [blocks, small] = heaps.map((h) => (h.many ? h.done() : null))
   return { blocks, small, tall }

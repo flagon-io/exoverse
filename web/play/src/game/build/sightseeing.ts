@@ -14,6 +14,7 @@ import { detailed, still } from '@/scene/earth/land'
 import { drawLandmark, Kit, ringOf } from '@/scene/earth/landmarks'
 import buildings from '../../../../../content/skylines/newyork.json'
 import { made as of } from '@/engine/paint/finishes'
+import { leadWithFirst } from '@/engine/render/lead'
 import { startPen } from '@/engine/render/pen'
 import { thinShadow } from '@/engine/render/shade'
 import { buildSky } from '@/scene/earth/sky'
@@ -146,6 +147,7 @@ export function startVista(el: HTMLElement, ready: () => void): (() => void) | n
   let renderer: T.WebGLRenderer
   try {
     renderer = new T.WebGLRenderer({ antialias: false, reversedDepthBuffer: true, alpha: true, powerPreference: 'high-performance' })
+    leadWithFirst(renderer)
   } catch {
     return null
   }

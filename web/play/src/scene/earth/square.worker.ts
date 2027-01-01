@@ -8,7 +8,7 @@ const square = bringHome(true).then(() => import('./square'))
 self.onmessage = async ({ data }: MessageEvent<Wanted>) => {
   try {
     const s = (await square).drawSquare(data)
-    self.postMessage(s, { transfer: [whole(s.drawing), whole(s.lights), s.points.buffer, s.ups.buffer, s.sheet.buffer, ...(s.tall ? [s.tall.buffer] : []), ...(s.soil ? [s.soil.buffer] : []), ...[s.blocks, s.small].flatMap((b) => (b ? [b.corner.buffer, b.foot.buffer] : []))] as Transferable[] })
+    self.postMessage(s, { transfer: [whole(s.drawing), whole(s.lights), s.points.buffer, s.ups.buffer, s.sheet.buffer, ...(s.tall ? [s.tall.buffer] : []), ...(s.soil ? [s.soil.buffer] : []), ...[s.blocks, s.small].flatMap((b) => (b ? [b.corner.buffer, b.foot.buffer, b.index.buffer] : []))] as Transferable[] })
   } catch (e) {
     self.postMessage({ id: data.id, failed: (e as Error).message })
   }

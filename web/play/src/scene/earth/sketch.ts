@@ -6,6 +6,7 @@ import { type Corner as Crossing, corners } from '@/rules/earth/streets'
 import { arrow, bulbs, neonText, OPEN, shopSign, topper, windowText } from './signs'
 import * as T from 'three'
 import { shared } from '@/engine/paint/share'
+import { type Square, squared } from '@/engine/paint/squares'
 import { type Arm, type Crossing as Halting, crossings } from '@/rules/earth/signals'
 import type { WorldTile } from '@/rules/base/answers'
 import { type Car, PARKED, parked } from '@/rules/play/drive'
@@ -55,7 +56,7 @@ export type Paint = 'grass' | 'lawn' | 'rim' | 'bound' | 'line' | 'lot0' | 'lot1
 export type Order = { e: number; s: number; map: WorldTile; theme: Theme; yard: Point | null; /** The number of whoever looks at it, so that their own lots stand out. */ mine?: string; /** A corner of the squares of the land, from the corner of the tile. */ lattice: Point; /** The land it lies on, as it was before there were streets. */ land?: Lattice | null }
 /** Level triangles with their corners in the order that faces the sky; from the other side the sun would light them from below. */
 function facingUp(corners: number[], lattice: Point) {
-  const points = new Float32Array(fitted(corners, lattice))
+  const { points, squares } = squared(new Float32Array(fitted(corners, lattice)))
   for (let i = 0; i < points.length; i += 9) {
     const [ax, , az, bx, , bz, cx, , cz] = points.subarray(i, i + 9)
     if ((bx - ax) * (cz - az) - (bz - az) * (cx - ax) > 0) points.set([cx, points[i + 7], cz, bx, points[i + 4], bz], i + 3)
@@ -63,11 +64,11 @@ function facingUp(corners: number[], lattice: Point) {
   // cut along the hills, every corner of it belongs to six triangles
   const list = { of: points, each: 3 }
   const { only, index } = shared(points.length / 3, [list])
-  return { points: only(list), index }
+  return { points: only(list), index, squares }
 }
 /** Which part of a block is one house: the first and last of its numbers. */
 export type Share = { block: number; faces: [number, number]; lines: [number, number] }
-export type Drawn = { flat: Record<Paint, { points: Float32Array; index: Uint16Array | Uint32Array }>; blocks: Mesh[]; /** By the number of the building. */ shares: Map<number, Share>; /** The doors of those one can walk into, which are there while no room is. */ shut: Map<number, Share>; /** What the map has where homes stand, each home's in a block of its own. */ before: { id: string; block: number }[]; solids: Bare[]; cars: Car[]; fun: Fun; bridges: Bridge[]; decks: Deck[]; crossings: Halting[]; /** What its streets do to the land. */ grade: Grade | null }
+export type Drawn = { flat: Record<Paint, { points: Float32Array; index: Uint16Array | Uint32Array; /** Stretches of the index that lie close together. */ squares: Square[] }>; blocks: Mesh[]; /** By the number of the building. */ shares: Map<number, Share>; /** The doors of those one can walk into, which are there while no room is. */ shut: Map<number, Share>; /** What the map has where homes stand, each home's in a block of its own. */ before: { id: string; block: number }[]; solids: Bare[]; cars: Car[]; fun: Fun; bridges: Bridge[]; decks: Deck[]; crossings: Halting[]; /** What its streets do to the land. */ grade: Grade | null }
 
 const area = (out: number[], q: Point[]) => {
   for (const t of T.ShapeUtils.triangulateShape(q.map(([x, z]) => new T.Vector2(x, z)), [])) for (const i of t) out.push(q[i][0], 0, q[i][1])

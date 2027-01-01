@@ -6,6 +6,7 @@ import type { Plan, Point } from '@/rules/home/plan'
 import { daylight } from '@/scene/light/daylight'
 import { onStage, still } from '@/scene/earth/land'
 import { buildModel, type Model } from '@/scene/homes/model'
+import { leadWithFirst } from '@/engine/render/lead'
 import { startPen } from '@/engine/render/pen'
 import { pen, Solid } from '@/engine/paint/solid'
 import { wishes } from '@/engine/base/wishes'
@@ -43,6 +44,7 @@ export function startPlacing(el: HTMLElement, street: Street, spot: Point, label
   let renderer: T.WebGLRenderer
   try {
     renderer = new T.WebGLRenderer({ antialias: false, reversedDepthBuffer: true, powerPreference: 'high-performance' })
+    leadWithFirst(renderer)
   } catch {
     return null
   }

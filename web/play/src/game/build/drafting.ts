@@ -12,6 +12,7 @@ import { FLOORS } from '@/rules/home/plan'
 import { AFTERNOON } from '@/scene/light/daylight'
 import { onStage, still } from '@/scene/earth/land'
 import { buildModel, type Model } from '@/scene/homes/model'
+import { leadWithFirst } from '@/engine/render/lead'
 import { startPen } from '@/engine/render/pen'
 import { thinShadow } from '@/engine/render/shade'
 import { mix, pen, Solid, WORLD } from '@/engine/paint/solid'
@@ -94,6 +95,7 @@ export function startDrafting(onLost: () => void) {
   let renderer: T.WebGLRenderer
   try {
     renderer = new T.WebGLRenderer({ antialias: false, reversedDepthBuffer: true, powerPreference: 'high-performance' })
+    leadWithFirst(renderer)
   } catch {
     return null
   }

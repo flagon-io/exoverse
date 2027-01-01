@@ -10,6 +10,7 @@ import { RADIUS } from '@/rules/base/ball'
 import type { Pack } from '@/engine/render/bc7'
 import { daylight } from '@/scene/light/daylight'
 import { LAND, SHOWN, STAGED, still } from './land'
+import { led } from '@/engine/render/lead'
 import { free, slim } from '@/engine/render/slim'
 import { BLANK } from '@/engine/paint/tints'
 import { rooms } from './rooms'
@@ -150,7 +151,7 @@ const BLOCK_VERTEX = /* glsl */ `
   uniform vec3 eye; uniform vec3 over; uniform vec3 up; uniform float scale; uniform float hole; uniform float little; uniform vec4 cover;
   ${SHOWN}
   uniform vec3 risen; varying float off;
-  varying vec3 paint; varying float far; varying float floor_; varying vec3 spot; varying float near_by;
+  flat varying vec3 paint; varying float far; varying float floor_; varying vec3 spot; varying float near_by;
   void main() {
     float two = corner.w + 32768.0;
     paint = vec3(floor(two / 256.0), mod(two, 256.0), base.w) / 255.0;
@@ -185,7 +186,7 @@ const BLOCK_VERTEX = /* glsl */ `
 const BLOCK_FRAGMENT = /* glsl */ `
   uniform vec3 haze; uniform float near; uniform float farthest; uniform float day; uniform vec3 land; uniform float share;
   uniform vec3 up; uniform float there; uniform float dry; uniform vec3 blank; varying float off;
-  varying vec3 paint; varying float far; varying float floor_; varying vec3 spot; varying float near_by;
+  flat varying vec3 paint; varying float far; varying float floor_; varying vec3 spot; varying float near_by;
   float lit(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
   void main() {
     // where nothing stood before it comes in dot by dot, like a print
@@ -328,11 +329,11 @@ export function startQuilt() {
     const g = new T.BufferGeometry()
     g.setAttribute('corner', new T.BufferAttribute(b.corner, 4))
     g.setAttribute('base', new T.BufferAttribute(b.foot, 4))
-    g.setDrawRange(0, b.corner.length / 4)
+    g.setIndex(new T.BufferAttribute(led(b.index), 1))
     g.boundingSphere = new T.Sphere(new T.Vector3(), s.round + 900)
     // nobody asks them anything any more, and all of them together are a third of a gigabyte
     slim(g)
-    for (const [name, all] of [['corner', b.corner], ['base', b.foot]] as const) { const a = g.getAttribute(name) as T.BufferAttribute; const done = a.onUploadCallback; a.onUpload(function (this: T.BufferAttribute) { done.call(this); free(all) }) }
+    for (const a of [g.getAttribute('corner'), g.getAttribute('base'), g.index!] as T.BufferAttribute[]) { const all = a.array; const done = a.onUploadCallback; a.onUpload(function (this: T.BufferAttribute) { done.call(this); free(all) }) }
     const o = new T.Mesh(g, still(new T.ShaderMaterial({ vertexShader: BLOCK_VERTEX, fragmentShader: BLOCK_FRAGMENT, side: T.DoubleSide, uniforms: { ...common, fine: { value: b.fine }, step_: { value: b.step }, up: { value: new T.Vector3(...s.middle).normalize() }, there: { value: stoodThere ? 1 : 0 }, dry: { value: anew ? 0 : 1 }, blank: { value: PALE }, cover: m.material.uniforms.cover, little: { value: small ? 1 : 0 } } })))
     if (!stoodThere) rising.push(o.material as T.ShaderMaterial)
     if (anew) drying.push(o)
@@ -410,7 +411,7 @@ export function startQuilt() {
       if (!one) return 0
       if (!one.p.mesh) { if (one.anew) drop(one.on); return 0.01 }
       const b = (one.small ? one.s.small : one.s.blocks)!
-      const much = b.corner.length / 1_300_000
+      const much = (b.corner.byteLength + b.foot.byteLength + b.index.byteLength) / 5_200_000
       block(one.on, one.s, b, one.small, one.anew || builtBefore(one.p, one.small), one.anew)
       if (!stood.some((o) => o.on === one.on)) (one.anew ? recolor : arrive)(one.p, one.s, one.on)
       return much

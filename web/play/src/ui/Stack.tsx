@@ -27,6 +27,7 @@ import { buildModel, type Model } from '@/scene/homes/model'
 import type { Coming } from './Dawn'
 import { startRising } from '@/scene/homes/rising'
 import { buildNeighborhood, type Neighborhood } from '@/scene/earth/neighborhood'
+import { leadWithFirst } from '@/engine/render/lead'
 import { startMeter } from '@/engine/render/meter'
 import { type Pen, startPen } from '@/engine/render/pen'
 import { ask, goOn, type Steps } from '@/engine/render/warm'
@@ -156,6 +157,7 @@ export function Stack({ mode, trip, veiled, coming, onThere, items: all, onPick,
     let renderer: WebGLRenderer
     try {
       renderer = new WebGLRenderer({ antialias: false, reversedDepthBuffer: true, alpha: true, powerPreference: 'high-performance' })
+    leadWithFirst(renderer)
     } catch {
       return onFail()
     }
