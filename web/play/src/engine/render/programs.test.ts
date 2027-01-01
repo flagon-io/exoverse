@@ -51,7 +51,7 @@ function pretend() {
   const known = new Map<string, unknown>()
   const make = (is = { ready: true }) => { const p = { cacheKey: `${known.size}`, usedTimes: 1, gone: false, seen: 0, is, isReady: () => is.ready, getUniforms(this: unknown) { if (this !== p) throw new Error('called without itself'); p.seen++; return p }, destroy() { p.gone = true } }; programs.push(p); known.set(p.cacheKey, p); return p }
   const draw = (p: unknown) => all.draw(() => renderer.renderBufferDirect(null as never, {} as never, undefined as never, { program: p } as never, { userData: {} } as never, null as never))
-  return { all, programs, known, make, draw }
+  return { all, renderer, programs, known, make, draw }
 }
 it('leaves out what is not ready, and asks a program as three.js does', () => {
   const { all, make, draw } = pretend()
@@ -60,6 +60,15 @@ it('leaves out what is not ready, and asks a program as three.js does', () => {
   expect([draw(p), all.waiting(), p.seen]).toEqual([false, 1, 0])
   is.ready = true
   expect([all.waiting(), draw(p), p.seen]).toEqual([0, true, 1]) // with a warning in it, three.js writes into the program itself
+})
+it('draws shadows without a color, also of what is hidden, and nothing else that is', () => {
+  const { all, renderer, make } = pretend()
+  const [p, hidden] = [make(), { userData: { hidden: true } } as never]
+  const [seen, shade] = [{ program: p, colorWrite: true }, { program: p, colorWrite: true }]
+  all.draw(() => renderer.renderBufferDirect(null as never, {} as never, undefined as never, seen as never, hidden, null as never))
+  expect([p.seen, seen.colorWrite]).toEqual([0, true])
+  all.draw(() => renderer.renderBufferDirect(null as never, null as never, undefined as never, shade as never, hidden, null as never))
+  expect([p.seen, shade.colorWrite]).toEqual([1, false])
 })
 it('leaves nothing out for who takes a single picture', () => {
   const { all, make, draw } = pretend()
