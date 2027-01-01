@@ -5777,6 +5777,116 @@
    "starter"
   ]
  },
+ "records": [
+  {
+   "id": "steps",
+   "of": [
+    "steps"
+   ]
+  },
+  {
+   "id": "quests",
+   "of": [
+    "quests"
+   ]
+  },
+  {
+   "id": "wonders",
+   "of": [
+    "been:seen:*"
+   ]
+  },
+  {
+   "id": "capitals",
+   "of": [
+    "been:capital:*"
+   ]
+  },
+  {
+   "id": "stamps",
+   "of": [
+    "stamps"
+   ]
+  },
+  {
+   "id": "landed",
+   "of": [
+    "been:land:*"
+   ]
+  },
+  {
+   "id": "launched",
+   "of": [
+    "tally:launched"
+   ]
+  },
+  {
+   "id": "opened",
+   "of": [
+    "tally:opened"
+   ]
+  },
+  {
+   "id": "doors",
+   "of": [
+    "tally:doors"
+   ]
+  },
+  {
+   "id": "brewed",
+   "of": [
+    "tally:brewed"
+   ]
+  },
+  {
+   "id": "met",
+   "of": [
+    "lore:people/*"
+   ]
+  },
+  {
+   "id": "errands",
+   "of": [
+    "errands"
+   ]
+  },
+  {
+   "id": "picked",
+   "of": [
+    "tally:picked"
+   ]
+  },
+  {
+   "id": "best",
+   "of": [
+    "tally:best"
+   ]
+  },
+  {
+   "id": "earned",
+   "of": [
+    "tally:earned"
+   ]
+  },
+  {
+   "id": "sold",
+   "of": [
+    "tally:sold"
+   ]
+  },
+  {
+   "id": "skulks",
+   "of": [
+    "tally:skulks"
+   ]
+  },
+  {
+   "id": "finds",
+   "of": [
+    "tally:finds"
+   ]
+  }
+ ],
  "quests": [
   {
    "id": "up",

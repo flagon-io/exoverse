@@ -136,6 +136,11 @@ func (s Story) fact(been map[string]bool, what string) int {
 		return s.Cash
 	case "jetpack":
 		return one(s.Jetpack)
+	case "steps":
+		for _, a := range content.Get().Achievements.List {
+			n += min(len(a.Steps), len(s.Won[a.ID]))
+		}
+		return n
 	case "share":
 		all := 0
 		for _, a := range content.Get().Achievements.List {

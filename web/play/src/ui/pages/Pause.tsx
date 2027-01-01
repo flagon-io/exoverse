@@ -31,6 +31,7 @@ import { Boutique } from './Shopkeep'
 import { BagPage, BenchPage, StoragePage, StoryPage } from '@/ui/hud/Belt'
 import { Palette } from './Palette'
 import { Social } from './Social'
+import { Players } from './Players'
 import { Gear } from './Gear'
 import { Cap } from '@/ui/hud/Said'
 import { EAST } from '@/rules/base/pad'
@@ -48,7 +49,7 @@ const TABS: [Tab, string, string][] = [
 /** Pages of things in the house, which say what they are instead of the tabs. */
 const THINGS: Partial<Record<Tab, [string, string]>> = { counter: ['The counter', 'What is not from here, sold here.'], departures: ['Departures', 'Mind the edge.'], storage: ['Your storage', 'It holds more than it should.'], bench: ['Your workbench', 'Mind your fingers. You have ten, for now.'], taps: ['The taps', 'One color at a time. Or not.'], flag: ['Your flag', 'Nobody asked for one. That makes it art.'] }
 /** Pages that one gets to from the menu only. */
-const ALONE: Partial<Record<Tab, [string]>> = { you: ['Your character'], settings: ['Settings'], ideas: ['Mailbox'], comics: ['Comics'], social: ['Social'] }
+const ALONE: Partial<Record<Tab, [string]>> = { you: ['Your character'], settings: ['Settings'], ideas: ['Mailbox'], comics: ['Comics'], social: ['Social'], players: ['Players'] }
 const OFF_EARTH: Tab[] = ['story', 'notebook', 'guide', 'feats', 'gear', 'bag', 'map', 'stars']
 
 /** What Escape brings up, over the game that waits: back into it, what belongs to the game that is on, what the menu at home has as well, and the ways out. */
@@ -83,7 +84,7 @@ function Menu({ onLeave, again }: { onLeave: () => void; again: () => void }) {
   )
 }
 export function Pause({ tab: asked, onLeave, again }: Ways & { tab: Tab }) {
-  const { space, store } = useHud()
+  const { space, store, whom } = useHud()
   const { cash } = usePurse()
   useStory()
   const tab = asked
@@ -117,6 +118,7 @@ export function Pause({ tab: asked, onLeave, again }: Ways & { tab: Tab }) {
           {tab === 'feats' && <Achievements />}
           {tab === 'comics' && <Comics />}
           {tab === 'social' && <Social again={again} />}
+          {tab === 'players' && <Players whom={whom} again={again} />}
           {tab === 'storage' && <StoragePage />}
           {tab === 'bench' && <BenchPage />}
           {tab === 'taps' && <Palette />}

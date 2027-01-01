@@ -11,11 +11,14 @@ export const PANELS = {
   comics: [],
   editor: [],
   explore: [],
+  players: [],
   settings: ['controls', 'controller', 'belt', 'display', 'sound', 'sky', 'playing', 'start-over'],
   social: [],
 } as const satisfies Record<string, readonly string[]>
 export type Panel = keyof typeof PANELS
-type PartOf = { [P in Panel]: (typeof PANELS)[P][number] }
+type PartOf = { [P in Panel]: P extends 'players' ? string : (typeof PANELS)[P][number] }
+/** Whose page it is, or who is best at what. Nobody can write out a page for everybody there is: the server hands out /players for all of them (internal/server/players.go). */
+const WHOM = /^(by\/[a-z]+|[A-Za-z0-9][A-Za-z0-9_-]*)$/
 
 /** Every address there is, the title's own first. */
 export const ADDRESSES: string[][] = [[], ...Object.entries(PANELS).flatMap(([p, parts]) => [[p], ...parts.map((s) => [p, s])])]
@@ -25,6 +28,10 @@ export function panelOf(path: string): { panel: Panel | null; part: string | nul
   const [first = '', second] = path.split('/').filter(Boolean)
   if (!Object.hasOwn(PANELS, first)) return { panel: null, part: null }
   const panel = first as Panel
+  if (panel === 'players') {
+    const whom = path.split('/').filter(Boolean).slice(1).join('/')
+    return { panel, part: WHOM.test(whom) ? whom : null }
+  }
   return { panel, part: second && (PANELS[panel] as readonly string[]).includes(second) ? second : null }
 }
 

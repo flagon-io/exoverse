@@ -406,6 +406,7 @@ func (a *App) Handler() (http.Handler, error) {
 		a.who.Routes(mux)
 		a.meRoutes(mux)
 		a.social.Routes(mux)
+		a.playersRoutes(mux)
 	}
 	if a.cfg.Serves("story") {
 		a.story.Routes(mux, a.players)

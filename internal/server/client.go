@@ -39,7 +39,7 @@ func client(from string, log *slog.Logger) (*pages, error) {
 	if strings.HasPrefix(from, "http://") || strings.HasPrefix(from, "https://") {
 		to, err := url.Parse(from)
 		if err != nil {
-			return nil, fmt.Errorf("EXOVERSE_CLIENT: %w", err)
+			return nil, err
 		}
 		proxy := &httputil.ReverseProxy{
 			Rewrite: func(r *httputil.ProxyRequest) {
@@ -61,7 +61,7 @@ func client(from string, log *slog.Logger) (*pages, error) {
 		}), policy: func([]byte) string { return making }}, nil
 	}
 	if _, err := os.Stat(path.Join(from, "index.html")); err != nil {
-		return nil, fmt.Errorf("EXOVERSE_CLIENT: the game for the browser isn't in %q: build it with \"npm run build\" in web/play/, or name the address of its development server: %w", from, err)
+		return nil, fmt.Errorf("the pages aren't in %q: build them with \"make build-web\", or name the address of their development server: %w", from, err)
 	}
 	return &pages{Handler: built(os.DirFS(from)), policy: policy}, nil
 }
@@ -230,6 +230,10 @@ func atTheDoor(log *slog.Logger, pages *pages, open bool, public string, in, awa
 			}
 			doorway(pages, w, r, site, marks)
 		case is:
+			if playerPage.MatchString(at) {
+				r = r.Clone(r.Context())
+				r.URL.Path, r.URL.RawPath = "/players", ""
+			}
 			pages.ServeHTTP(w, r)
 		case r.Method != http.MethodGet && r.Method != http.MethodHead:
 			return web.Refuse(http.StatusUnauthorized, "Come in first")

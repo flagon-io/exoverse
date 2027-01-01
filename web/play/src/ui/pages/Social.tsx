@@ -1,19 +1,19 @@
 /** Everybody else: friends, who else plays in this world, who lives with whom, and what those have to look after who run it. What belongs to one's account is on its own page. */
-import { type ReactNode, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Around, Called, Noted, Report, Somebody } from '@/rules/base/answers'
 import { body, type BodyId } from '@/rules/space/planets'
-import { order, write } from '@/state/speech'
-import { playing, setHud } from '@/state/game'
+import { write } from '@/state/speech'
+import { Doings, livesWith } from './Doings'
 import { WhoLivesHere } from './Household'
-import { useKeys } from './Keyring'
 import { call, useServer } from '@/state/live'
 import { useMe } from '@/state/me'
-import { useFreshParty, useParty, withParty } from '@/state/party'
+import { openPlayers } from '@/ui/players'
+import { useFreshParty, withParty } from '@/state/party'
 import { among, room, standing } from '@/rules/play/party'
 import type { Plan } from '@/rules/home/plan'
 import { Credit } from '@/ui/Credit'
 import { Code, type Codes, Part, useWork } from '@/ui/door/Parts'
-import { type Again, visit } from '@/game/visiting'
+import type { Again } from '@/game/visiting'
 
 /** again: there is a game to go on with, and to visit somebody in. */
 export function Social({ again }: { again?: Again }) {
@@ -22,7 +22,7 @@ export function Social({ again }: { again?: Again }) {
     <div className="sheet social">
       <div>
         <Together again={again} />
-        <Players again={again} />
+        <Friends again={again} />
       </div>
       <div>
         <Invite />
@@ -47,8 +47,6 @@ function Whereabouts({ at }: { at: NonNullable<Somebody['at']> }) {
   if (apart) return <>Close by, in another copy of the place. Get into one party to meet</>
   return <>Playing{town ? `, in ${town}` : ' right now'}</>
 }
-
-const BANS = [['1h', 'An hour'], ['1d', 'A day'], ['7d', 'A week'], ['30d', 'A month'], ['forever', 'For good']] as const
 
 /** Who plays together, and whoever asks one to. */
 function Together({ again }: { again?: Again }) {
@@ -80,93 +78,41 @@ function Together({ again }: { again?: Again }) {
           <div className="row">{again && people.length > 1 && <button onClick={() => write('/party ')}>Say something</button>}<button disabled={busy} onClick={() => act('DELETE')}>{people.length > 1 ? 'Leave the party' : 'Never mind'}</button></div>
           {!room(party) && <p className="tag">{party.most} is as many as there can be, with those you asked.</p>}
         </>
-      ) : <p>You are in none. Pick somebody below and invite them. A party stays together, however full a place is, and has a chat of its own.</p>}
+      ) : <p>You are in none. Pick a friend below and invite them, or anybody from their page. A party stays together, however full a place is, and has a chat of its own.</p>}
       {said}
     </Part>
   )
 }
 
-function Players({ again }: { again?: Again }) {
+function Friends({ again }: { again?: Again }) {
   const me = useMe()
   const { run, busy, said } = useWork()
   const { data: all } = useServer<Somebody[]>('/api/people', 'people')
-  const { data: keys, load: again_ } = useKeys()
-  const party = useParty()
   const [open, setOpen] = useState('')
-  /** What is asked before it is done, and the words for it. */
-  const [ask, setAsk] = useState('')
-  const [why, setWhy] = useState('')
-  const [long, setLong] = useState<string>('1d')
+  const [name, setName] = useState('')
   const [done, setDone] = useState('')
   const others = (all ?? []).filter((p) => p.id !== me?.id)
-  const name = (id?: string) => (id === me?.id ? 'you' : all?.find((p) => p.id === id)?.name)
-  const owner = me?.household?.owner
-  const near = (p: Somebody) => !!owner && (p.id === owner || p.with === owner)
+  const called = (id?: string) => (id === me?.id ? 'you' : all?.find((p) => p.id === id)?.name)
+  const near = livesWith(me)
   const by = (p: Somebody) => (p.at ? 0 : 1)
-  const [asks, friends, mine, blocked] = [others.filter((p) => p.tie === 'asks'), others.filter((p) => p.tie === 'friend').sort((a, b) => by(a) - by(b)), others.filter((p) => near(p) && p.tie !== 'friend'), others.filter((p) => p.tie === 'blocked')]
-  const rest = others.filter((p) => ![asks, friends, mine, blocked].some((l) => l.includes(p)))
-
-  const toggle = (id: string) => (setOpen(open === id ? '' : id), setAsk(''), setWhy(''), setDone(''))
-  const act = (work: () => Promise<unknown>, then = '') => void run(async () => { await work(); await again_(); setAsk(''); setWhy(''); setDone(then) })
-  const button = (text: string, work: () => Promise<unknown>, then?: string) => <button key={text} disabled={busy} onClick={() => act(work, then)}>{text}</button>
-  /** One that is asked about once more before it happens. */
-  const sure = (text: string, really: string, work: () => Promise<unknown>, then?: string, grave = false) => <button key={text} disabled={busy} className={ask === text ? 'danger' : grave ? 'grave' : undefined} onClick={() => (ask === text ? act(work, then) : setAsk(text))}>{ask === text ? really : text}</button>
-  const reason = (what: string, go: string, work: () => Promise<unknown>, then: string, needed = false, more?: ReactNode) => ask === what && (
-    <form onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), setAsk(''))} onSubmit={(e) => (e.preventDefault(), act(work, then))}>
-      <label>{needed ? 'What did they do?' : 'Why, if you like. They get to read it'}<input type="text" maxLength={160} required={needed} autoFocus value={why} onChange={(e) => setWhy(e.target.value)} /></label>
-      {more}
-      <div className="row"><button className="danger" disabled={busy}>{go}</button><button type="button" onClick={() => setAsk('')}>Never mind</button></div>
-    </form>
-  )
-  const doings = (p: Somebody) => {
-    const [friend, close] = [p.tie === 'friend', p.tie === 'friend' || near(p)]
-    const game = again && playing()
-    return (
-      <div className="doings">
-        <div className="row">
-          {p.tie === undefined && !near(p) && button('Be friends', () => call('PUT', `/api/friends/${p.id}`))}
-          {p.tie === 'asked' && button('Take it back', () => call('DELETE', `/api/friends/${p.id}`))}
-          {p.tie !== 'blocked' && !party.people.some((m) => m.id === p.id) && !party.asked.some((m) => m.id === p.id) && room(party) && button('Invite to your party', () => withParty('PUT', `/people/${p.id}`), `${p.name} has ten minutes to say yes`)}
-          {again && p.tie !== 'blocked' && <button onClick={() => write(`/whisper ${p.name} `)}>Whisper</button>}
-          {close && !near(p) && p.home && game && <button disabled={busy} onClick={() => void run(async () => { const no = visit(p, again); if (no) throw new Error(no) })}>Visit</button>}
-          {(close || p.party) && p.at && !p.at.out && game && <button onClick={() => (game.setPin(p.at), setHud({ over: 'map' }))}>Show on the map</button>}
-          {friend && me?.home && me.household?.mine !== false && !near(p) && (keys?.given.some((k) => k.id === p.id)
-            ? button('Take back the key', () => call('DELETE', `/api/keys/${p.id}`))
-            : sure('Give a key', 'Really? They can walk in, and see the inside', () => call('PUT', `/api/keys/${p.id}`), `${p.name} has a key to your home`))}
-          {friend && sure('Unfriend', 'Really?', () => call('DELETE', `/api/friends/${p.id}`))}
-          {p.tie === 'blocked' ? button('Unblock', () => call('DELETE', `/api/blocks/${p.id}`)) : !near(p) && sure('Block', 'Really? Neither of you sees the other', () => call('PUT', `/api/blocks/${p.id}`))}
-          <button disabled={busy} aria-pressed={ask === 'report'} onClick={() => setAsk(ask === 'report' ? '' : 'report')}>Report</button>
-        </div>
-        {reason('report', 'Report', () => call('POST', '/api/reports', { whom: p.id, why }), 'The admins will read it', true, <p>The admins get this, and the last lines you heard from {p.name}.</p>)}
-        {me?.admin && !p.host && (
-          <div className="row">
-            {p.admin ? sure('Take admin away', 'Really?', () => order(`/deop ${p.name}`)) : <>
-              {sure('Make admin', 'Really? They can kick, ban and make admins too', () => order(`/op ${p.name}`))}
-              {!p.banned && <button disabled={busy} aria-pressed={ask === 'kick'} onClick={() => setAsk(ask === 'kick' ? '' : 'kick')}>Kick</button>}
-              {p.banned
-                ? button('Unban', () => order(`/unban ${p.name}`), `${p.name} may come in again`)
-                : <button disabled={busy} aria-pressed={ask === 'ban'} onClick={() => setAsk(ask === 'ban' ? '' : 'ban')}>Ban</button>}
-            </>}
-            {me.host && !p.admin && sure('Remove for good', p.heir ? `Really? Their home goes to ${name(p.heir)}` : 'Really? Their houses go too', () => call('DELETE', `/api/people/${p.id}`), undefined, true)}
-          </div>
-        )}
-        {reason('kick', 'Sign them out', () => order(`/kick ${p.name} ${why}`), `${p.name} was signed out`)}
-        {reason('ban', 'Ban them', () => order(`/ban ${p.name} ${long} ${why}`), `${p.name} is banned`, false, <label>For how long<select value={long} onChange={(e) => setLong(e.target.value)}>{BANS.map(([v, text]) => <option key={v} value={v}>{text}</option>)}</select></label>)}
-        {said}
-        {done && <p role="status">{done}</p>}
-      </div>
-    )
-  }
+  const [asks, friends, mine, asked, blocked] = [others.filter((p) => p.tie === 'asks'), others.filter((p) => p.tie === 'friend').sort((a, b) => by(a) - by(b)), others.filter((p) => near(p) && p.tie !== 'friend'), others.filter((p) => p.tie === 'asked' && !near(p)), others.filter((p) => p.tie === 'blocked')]
+  const act = (work: () => Promise<unknown>) => void run(async () => { setDone(''); await work() })
+  /** Whoever is asked needn't be there: it waits for them. */
+  const ask = () => act(async () => {
+    const to = await call<{ friends: boolean; name: string }>('POST', '/api/friends', { name: name.trim() })
+    setName('')
+    setDone(to.friends ? `You and ${to.name} are friends` : `${to.name} was asked. If they aren’t here they will see it when they are`)
+  })
   const list = (people: Somebody[]) => (
     <ul>
       {people.map((p) => (
         <li key={p.id} data-here={!!p.at || undefined}>
-          <button className="somebody" aria-expanded={open === p.id} onClick={() => toggle(p.id)}>
+          <button className="somebody" aria-expanded={open === p.id} onClick={() => setOpen(open === p.id ? '' : p.id)}>
             <b>{p.name}</b>
             {(p.host || p.admin || p.banned) && <small>{p.host ? 'Host' : p.admin ? 'Admin' : 'Banned'}</small>}
-            <span className="tag">{p.at ? <Whereabouts at={p.at} /> : p.tie === 'asked' ? 'You asked. No answer yet' : p.tie === 'friend' || near(p) ? 'Not playing' : p.with ? `Lives with ${name(p.with)}` : ''}</span>
+            <span className="tag">{p.at ? <Whereabouts at={p.at} /> : p.tie === 'asked' ? 'You asked. No answer yet' : p.tie === 'friend' || near(p) ? 'Not playing' : p.with && called(p.with) ? `Lives with ${called(p.with)}` : ''}</span>
           </button>
-          {open === p.id && doings(p)}
+          {open === p.id && <Doings p={p} again={again} from="social" />}
         </li>
       ))}
     </ul>
@@ -181,11 +127,17 @@ function Players({ again }: { again?: Again }) {
               <div className="row"><button className="primary" disabled={busy} onClick={() => act(() => call('PUT', `/api/friends/${p.id}`))}>Yes</button><button disabled={busy} onClick={() => act(() => call('DELETE', `/api/friends/${p.id}`))}>No</button><button disabled={busy} onClick={() => act(() => call('PUT', `/api/blocks/${p.id}`))}>Block</button></div>
             </div>
           ))}
-          {!open && said}
-          {friends.length ? list(friends) : <p>{others.length ? 'None yet. Pick somebody below and ask them.' : 'Nobody but you so far. Invite somebody.'}</p>}
+          <form className="byname" onSubmit={(e) => (e.preventDefault(), name.trim() && ask())}>
+            <label>Add a friend<input type="text" value={name} maxLength={25} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Their username" onChange={(e) => (setName(e.target.value), setDone(''))} /></label>
+            <button className="primary" disabled={busy || !name.trim()}>Ask</button>
+          </form>
+          {said}
+          {done && <p role="status">{done}</p>}
+          {friends.length ? list(friends) : <p>None yet. Ask somebody whose username you know, or send a link.</p>}
           {mine.length > 0 && <><h3>You live together</h3>{list(mine)}</>}
-          {rest.length > 0 && <><h3>Everybody else</h3>{list(rest)}</>}
+          {asked.length > 0 && <><h3>Waiting for an answer</h3>{list(asked)}</>}
           {blocked.length > 0 && <><h3>Blocked</h3>{list(blocked)}</>}
+          {me && <div className="row"><button onClick={() => openPlayers(me.name, 'social')}>Your page</button><button onClick={() => openPlayers('', 'social')}>Who is best</button></div>}
         </>
       )}
     </Part>

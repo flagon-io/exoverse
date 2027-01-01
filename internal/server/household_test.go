@@ -370,12 +370,8 @@ func TestHousematesComeAlongOrStayWithoutTheOwner(t *testing.T) {
 	ada.ask(http.StatusCreated, "POST", "/api/layouts", map[string]any{"name": "Ours", "data": none}, &l)
 	ada.ask(http.StatusNoContent, "PUT", "/api/house", map[string]string{"layout": l.ID}, nil)
 	ben.ask(http.StatusCreated, "POST", "/api/layouts", map[string]any{"name": "Next", "data": none}, nil)
-	var all []Somebody
-	host.ask(http.StatusOK, "GET", "/api/people", nil, &all)
-	for _, s := range all {
-		if s.ID == ada.id && s.Heir != ben.id || s.ID == cleo.id && s.With != ada.id {
-			t.Errorf("the list says %+v", s)
-		}
+	if a, c := host.finds(ada.me().Name), host.finds(cleo.me().Name); a.Heir != ben.id || c.With != ada.id {
+		t.Errorf("found are %+v and %+v", a, c)
 	}
 	// where somebody lives is for those who live there, whoever runs the server
 	// and so is where she has put her hatch, once Tilda has given her the lab

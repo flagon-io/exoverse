@@ -13,6 +13,12 @@ describe('addresses of what opens over the title', () => {
     expect(panelOf('/toString')).toEqual({ panel: null, part: null })
     expect(panelOf('/account/nonsense')).toEqual({ panel: 'account', part: null })
   })
+  test('players have one each', () => {
+    expect(panelOf('/players')).toEqual({ panel: 'players', part: null })
+    expect(panelOf('/players/Some_body-1')).toEqual({ panel: 'players', part: 'Some_body-1' })
+    expect(panelOf('/players/by/quests')).toEqual({ panel: 'players', part: 'by/quests' })
+    expect(panelOf('/players/a/b')).toEqual({ panel: 'players', part: null })
+  })
   test('every page of the menu has one', () => expect(Object.values(TABS).sort()).toEqual(SHARED.map(([p]) => p).sort()))
   test('the guides only link to those that exist', () => {
     const guide = join(import.meta.dirname, '../../../../docs/guide')

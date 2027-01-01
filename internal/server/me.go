@@ -4,8 +4,10 @@ import (
 	"cmp"
 	"context"
 	"encoding/json/jsontext"
+	"maps"
 	"net/http"
 	"slices"
+	"strings"
 
 	"github.com/flagon-io/exoverse/internal/accounts"
 	"github.com/flagon-io/exoverse/internal/clients/homes"
@@ -173,73 +175,169 @@ func (a *App) meRoutes(mux *http.ServeMux) {
 		return web.Done(w)
 	}))
 	a.leavingRoutes(mux)
+	// Nobody gets a list of everybody: only whom they have something to do with, or the one whose username they know.
 	mux.Handle("GET /api/people", a.who.API(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
 		ctx := r.Context()
-		all, err := a.who.All(ctx)
-		if err != nil {
-			return err
-		}
-		here, err := a.whereabouts(ctx, me.ID)
-		if err != nil {
-			return err
-		}
-		mates, err := a.homes.Mates(ctx)
-		if err != nil {
-			return err
-		}
-		with, heir := map[string]string{}, map[string]string{}
-		for _, m := range mates {
-			with[m.Account] = m.Owner
-			if heir[m.Owner] == "" {
-				heir[m.Owner] = m.Account
-			}
-		}
-		ties, err := a.social.Ties(ctx, me.ID)
-		if err != nil {
-			return err
-		}
-		fellows, err := a.social.Fellows(ctx, me.ID)
-		if err != nil {
-			return err
-		}
-		var banned []string
-		if me.Runs() {
-			if banned, err = a.who.Banned(ctx); err != nil {
+		name := r.URL.Query().Get("name")
+		if name == "" {
+			out, err := a.around(ctx, me, nil)
+			if err != nil {
 				return err
 			}
+			return web.Answer(w, http.StatusOK, out)
 		}
-		// where somebody is, and where they live, is for whoever they live with and for friends
-		homeOf := func(id string) string { return cmp.Or(with[id], id) }
-		mine := homeOf(me.ID)
-		out := make([]Somebody, len(all))
-		for i := range all {
-			p := &all[i]
-			out[i] = Somebody{ID: p.ID, Name: p.Name, Host: p.Host, Looks: p.Looks, Admin: p.Runs(), Banned: slices.Contains(banned, p.ID), Tie: ties[p.ID], With: with[p.ID], Heir: heir[p.ID], Party: slices.Contains(fellows, p.ID)}
-			if out[i].Lots, err = a.homes.LotsOf(ctx, p.ID); err != nil {
-				return err
-			}
-			near := homeOf(p.ID) == mine || ties[p.ID] == social.Friend
-			if at, ok := here[p.ID]; ok && (near || out[i].Party) {
-				out[i].At = &at
-			}
-			if !near {
-				continue
-			}
-			// a friend can live with somebody who is none: then it isn't theirs to show
-			if owner := homeOf(p.ID); owner == mine || ties[owner] == social.Friend {
-				home, err := a.homes.HomeOf(ctx, p)
-				if err != nil {
-					return err
-				}
-				if home != nil {
-					hatch, err := a.told.HatchOf(ctx, p.ID, home.Plot)
-					if err != nil {
-						return err
-					}
-					out[i].Home = &address{At: home.At, Yaw: home.Yaw, First: home.Plot == accounts.House, Hatch: hatch}
-				}
-			}
+		p, err := a.find(ctx, me, name)
+		if err != nil {
+			return err
 		}
+		out, err := a.around(ctx, me, p)
+		if err != nil {
+			return err
+		}
+		w.Header().Set("Cache-Control", "private, no-store")
+		return web.Answer(w, http.StatusOK, out[0])
+	}))
+	// what those look like whom one runs into: their ids come with where they stand
+	mux.Handle("GET /api/faces", a.who.API(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+		ctx := r.Context()
+		ids := strings.Split(r.URL.Query().Get("who"), ",")
+		if len(ids) > mostFaces {
+			return web.Refuse(http.StatusBadRequest, "That is a crowd")
+		}
+		apart, err := a.social.Apart(ctx, me.ID)
+		if err != nil {
+			return err
+		}
+		ids = slices.DeleteFunc(ids, func(id string) bool { return slices.Contains(apart, id) })
+		all, err := a.who.Some(ctx, ids)
+		if err != nil {
+			return err
+		}
+		out := make([]Face, len(all))
+		for i, p := range all {
+			out[i] = Face{ID: p.ID, Name: p.Name, Looks: p.Looks, Host: p.Host, Admin: p.Runs()}
+		}
+		w.Header().Set("Cache-Control", "private, no-store")
 		return web.Answer(w, http.StatusOK, out)
 	}))
+}
+
+// Face is what one sees of somebody by standing next to them.
+type Face struct {
+	ID    string         `json:"id"`
+	Name  string         `json:"name"`
+	Looks jsontext.Value `json:"looks"`
+	Host  bool           `json:"host,omitzero"`
+	Admin bool           `json:"admin,omitzero"`
+}
+
+const mostFaces = 100
+
+// find is whoever goes by that username. Whoever blocked the one who asks isn't there, and is told apart from nobody in no way.
+func (a *App) find(ctx context.Context, me *accounts.Player, name string) (*accounts.Account, error) {
+	p, err := a.who.Called(ctx, name)
+	if err != nil {
+		return nil, err
+	}
+	if p != nil && p.ID != me.ID {
+		apart, err := a.social.Apart(ctx, me.ID)
+		if err != nil {
+			return nil, err
+		}
+		if slices.Contains(apart, p.ID) {
+			// one still finds those whom one blocked oneself, to take it back
+			ties, err := a.social.Ties(ctx, me.ID)
+			if err != nil {
+				return nil, err
+			}
+			if ties[p.ID] != social.Blocked {
+				p = nil
+			}
+		}
+	}
+	if p == nil {
+		return nil, web.Refuse(http.StatusNotFound, "Nobody here goes by that name")
+	}
+	return p, nil
+}
+
+// around is whom somebody has something to do with, themselves included: friends, whoever asked to be one or was asked, those they live with,
+// their party, and whom they blocked. Or only that one, whoever it is.
+func (a *App) around(ctx context.Context, me *accounts.Player, only *accounts.Account) ([]Somebody, error) {
+	mates, err := a.homes.Mates(ctx)
+	if err != nil {
+		return nil, err
+	}
+	with, heir := map[string]string{}, map[string]string{}
+	for _, m := range mates {
+		with[m.Account] = m.Owner
+		if heir[m.Owner] == "" {
+			heir[m.Owner] = m.Account
+		}
+	}
+	// where somebody is, and where they live, is for whoever they live with and for friends
+	homeOf := func(id string) string { return cmp.Or(with[id], id) }
+	mine := homeOf(me.ID)
+	ties, err := a.social.Ties(ctx, me.ID)
+	if err != nil {
+		return nil, err
+	}
+	fellows, err := a.social.Fellows(ctx, me.ID)
+	if err != nil {
+		return nil, err
+	}
+	var all []accounts.Account
+	if only != nil {
+		all = []accounts.Account{*only}
+	} else {
+		ids := slices.Concat([]string{me.ID, mine}, slices.Collect(maps.Keys(ties)), fellows)
+		for id, owner := range with {
+			if owner == mine {
+				ids = append(ids, id)
+			}
+		}
+		if all, err = a.who.Some(ctx, ids); err != nil {
+			return nil, err
+		}
+	}
+	here, err := a.whereabouts(ctx, me.ID)
+	if err != nil {
+		return nil, err
+	}
+	var banned []string
+	if me.Runs() {
+		if banned, err = a.who.Banned(ctx); err != nil {
+			return nil, err
+		}
+	}
+	out := make([]Somebody, len(all))
+	for i := range all {
+		p := &all[i]
+		out[i] = Somebody{ID: p.ID, Name: p.Name, Host: p.Host, Looks: p.Looks, Admin: p.Runs(), Banned: slices.Contains(banned, p.ID), Tie: ties[p.ID], With: with[p.ID], Heir: heir[p.ID], Party: slices.Contains(fellows, p.ID)}
+		if out[i].Lots, err = a.homes.LotsOf(ctx, p.ID); err != nil {
+			return nil, err
+		}
+		near := homeOf(p.ID) == mine || ties[p.ID] == social.Friend
+		if at, ok := here[p.ID]; ok && (near || out[i].Party) {
+			out[i].At = &at
+		}
+		if !near {
+			continue
+		}
+		// a friend can live with somebody who is none: then it isn't theirs to show
+		if owner := homeOf(p.ID); owner == mine || ties[owner] == social.Friend {
+			home, err := a.homes.HomeOf(ctx, p)
+			if err != nil {
+				return nil, err
+			}
+			if home != nil {
+				hatch, err := a.told.HatchOf(ctx, p.ID, home.Plot)
+				if err != nil {
+					return nil, err
+				}
+				out[i].Home = &address{At: home.At, Yaw: home.Yaw, First: home.Plot == accounts.House, Hatch: hatch}
+			}
+		}
+	}
+	return out, nil
 }

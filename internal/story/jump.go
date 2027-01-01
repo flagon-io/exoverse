@@ -335,8 +335,11 @@ func (s *Service) Jump(ctx context.Context, who, do, kind, which string) (string
 		if err != nil {
 			return err
 		}
-		_, err = s.db.Q(ctx).Exec(ctx, "UPDATE story.stories SET story = $2, updated_at = now() WHERE account = $1", who, r.Story.jump(do, episodes, time.Now().Unix()))
-		return err
+		now := r.Story.jump(do, episodes, time.Now().Unix())
+		if _, err = s.db.Q(ctx).Exec(ctx, "UPDATE story.stories SET story = $2, updated_at = now() WHERE account = $1", who, now); err != nil {
+			return err
+		}
+		return s.rank(ctx, who, now)
 	})
 	return map[string]string{jumpStart: "at the beginning of ", jumpDone: "past ", jumpUndone: "back before "}[do] + "“" + name + "”", err
 }

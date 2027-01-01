@@ -226,16 +226,18 @@ function fact(s: Story, been: Set<string>, what: string): number {
     case 'crops': return Object.keys(s.basket).length
     case 'cash': return s.cash
     case 'jetpack': return s.jetpack ? 1 : 0
+    case 'steps': return tallyOf(s)[0]
     case 'share': { const [has, all] = tallyOf(s, ACHIEVEMENTS.filter((a) => a.id !== 'whole')); return Math.floor((has * 100) / all) }
   }
   throw new Error(`Nobody keeps ${what}`)
 }
 /** What one is handed, and does not make. */
 export const GIVEN: string[] = ['cutter', 'portalgun', 'chalk', 'blaster', 'door', 'starter']
+export const sumOf = (s: Story, been: Set<string>, of: string[]) => of.reduce((sum, f) => sum + fact(s, been, f), 0)
 /** How far somebody is with each of them. */
 export function progress(s: Story): Map<string, number> {
   const been = beenTo(s)
-  return new Map(ACHIEVEMENTS.map((a) => [a.id, a.of.reduce((sum, f) => sum + fact(s, been, f), 0)]))
+  return new Map(ACHIEVEMENTS.map((a) => [a.id, sumOf(s, been, a.of)]))
 }
 export type Reached = { of: Achievement; /** Which of its steps, from 0. */ step: number }
 /** What has been reached, and is not written down yet. */
@@ -259,10 +261,12 @@ export function award(s: Story, now: number): Story | null {
 export const titles = (s: Story) => ACHIEVEMENTS.flatMap((a) => a.steps.flatMap((_, i) => (i < (s.won[a.id]?.length ?? 0) && a.pays?.[i]?.title ? [a.pays[i].title] : [])))
 /** Whether the story is behind somebody, as far as it is written. From then on nothing on the list is hidden, and all that is left is all the rest. */
 export const finished = (s: Story) => QUESTS.every((q) => q.soon || q.hush || past(s, q.id))
+/** Whether somebody may hear of what only comes up with a quest. */
+export const heard = (s: Story, until: string | undefined, open: { id: string }[]) => !until || finished(s) || past(s, until) || (until === 'layover' ? knows(s) : open.some((q) => q.id === until))
 /** Whether somebody may know what it is. The rest is there as something they have yet to come across. */
-export const told = (s: Story, a: Achievement, open: { id: string }[]) => finished(s) || !!s.won[a.id] || !a.until || past(s, a.until) || (a.until === 'layover' ? knows(s) : open.some((q) => q.id === a.until))
+export const told = (s: Story, a: Achievement, open: { id: string }[]) => !!s.won[a.id] || heard(s, a.until, open)
 /** How many steps there are, and how many of them somebody has. */
-export const tallyOf = (s: Story, of = ACHIEVEMENTS): [has: number, all: number] => [of.reduce((n, a) => n + Math.min(a.steps.length, s.won[a.id]?.length ?? 0), 0), of.reduce((n, a) => n + a.steps.length, 0)]
+export const tallyOf = (s: Pick<Story, 'won'>, of = ACHIEVEMENTS): [has: number, all: number] => [of.reduce((n, a) => n + Math.min(a.steps.length, s.won[a.id]?.length ?? 0), 0), of.reduce((n, a) => n + a.steps.length, 0)]
 /** One more of something, for whatever only counts how often. */
 export const more = (s: Story, what: string, by = 1): Story => ({ ...s, tally: { ...s.tally, [what]: (s.tally[what] ?? 0) + by } })
 /** What the server has to know. */

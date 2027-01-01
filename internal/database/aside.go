@@ -34,6 +34,7 @@ var aside = []struct{ table, where string }{
 	{"house.devices", "account IN " + ours},
 	{"story.stories", "account IN " + ours},
 	{"story.receipts", "account IN " + ours},
+	{"story.records", "account IN " + ours},
 	{"agent.clients", "id IN (SELECT client FROM agent.agents WHERE account IN " + ours + ")"},
 	{"agent.agents", "account IN " + ours},
 	{"agent.tokens", "agent IN (SELECT id FROM agent.agents WHERE account IN " + ours + ")"},

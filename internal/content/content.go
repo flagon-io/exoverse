@@ -364,6 +364,12 @@ type Achievement struct {
 	Steps []int     `json:"steps"`
 	Pays  []*Reward `json:"pays"`
 }
+
+// Record is one of the numbers on a player's page, and what counts for it.
+type Record struct {
+	ID string   `json:"id"`
+	Of []string `json:"of"`
+}
 type Reward struct {
 	Cash   int      `json:"cash"`
 	Things []string `json:"things"` // for home, in a box
@@ -387,6 +393,8 @@ type Rules struct {
 	Acts []Act `json:"acts"`
 	// Achievements are what one can do apart from the story, and what is written down for it.
 	Achievements Achievements `json:"achievements"`
+	// Records are the numbers by which players are compared.
+	Records []Record `json:"records"`
 	// Needs is what the story looks for in somebody's home: see Lacks.
 	Needs []Need `json:"needs"`
 	// Lore is what there is to find out about everybody else, and how often it counts.

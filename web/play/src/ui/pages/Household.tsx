@@ -14,13 +14,10 @@ export function WhoLivesHere() {
   const me = useMe()
   const { run, busy, said } = useWork()
   const { data: home } = useServer<Household | null>('/api/household', 'people')
-  const { data: all } = useServer<Somebody[]>('/api/people', 'people')
   const [codes, setCodes] = useState<Codes | null>(null)
   const [sure, setSure] = useState('')
   const [who, setWho] = useState('')
   if (!me || !home) return null
-  const others = (all ?? []).filter((p) => ![...home.people, ...home.asked].some((h) => h.id === p.id))
-  const asking = others.find((p) => p.id === who) ?? others[0]
   const really = (id: string, ask: string, name: string, work: () => Promise<unknown>) => (
     <button disabled={busy} onBlur={() => setSure('')} onClick={() => (sure === id ? void run(work) : setSure(id))}>{sure === id ? ask : name}</button>
   )
@@ -56,15 +53,10 @@ export function WhoLivesHere() {
           <p><b>Whoever lives with you sees where the house stands.</b> If that is your real address, only ask people who may know it. Until they say yes they see your name, and nothing else.</p>
           <button className="primary" disabled={busy} onClick={() => void run(async () => setCodes(await call('POST', '/api/household/links')))}>{codes ? 'Make another link' : 'Invite somebody to live here'}</button>
           {codes && <Code key={codes.links[0]?.url} codes={codes} />}
-          {asking && (
-            <form onSubmit={(e) => (e.preventDefault(), void run(() => call('PUT', `/api/household/asked/${asking.id}`)))}>
-              <label>
-                Or ask somebody who plays here already
-                <select value={asking.id} onChange={(e) => setWho(e.target.value)}>{others.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
-              </label>
-              <button disabled={busy}>Ask {asking.name}</button>
-            </form>
-          )}
+          <form className="byname" onSubmit={(e) => (e.preventDefault(), void run(async () => { await call('PUT', `/api/household/asked/${(await call<Somebody>('GET', `/api/people?name=${encodeURIComponent(who.trim())}`)).id}`); setWho('') }))}>
+            <label>Or ask somebody who plays here already<input type="text" value={who} maxLength={25} autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="Their username" onChange={(e) => setWho(e.target.value)} /></label>
+            <button disabled={busy || !who.trim()}>Ask</button>
+          </form>
         </>
       )}
       {said}

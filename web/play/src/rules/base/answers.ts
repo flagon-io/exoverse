@@ -85,11 +85,17 @@ export type Member = { id: string; name: string; at?: At }
 export type Bid = { party: string; by: Member; with: string[]; at: number }
 /** The party one is in, if any, whom it has asked, and those one may come into. */
 export type Party = { id?: string; lead?: string; people: Member[]; asked: Member[]; bids: Bid[]; most: number }
-/** Everyone who lives in this world. at: where they are, while they play; out: what they are close to, off the earth. home and at are told of friends and housemates only. */
+/** What one sees of somebody by standing next to them. */
+export type Face = { id: string; name: string; looks: Looks | null; host?: boolean; admin?: boolean }
+/** Somebody one has something to do with, or whose username one typed. at: where they are, while they play; out: what they are close to, off the earth. home and at are told of friends and housemates only. */
 export type Somebody = { id: string; name: string; host: boolean; admin?: boolean; /** Shut out right now. Only admins are told. */ banned?: boolean; tie?: Tie; looks: Looks | null; lots: number; /** Whose home they live in, if not their own. */ with?: string; /** Who gets their home if they are shown out. */ heir?: string; home: { at: Where; yaw: number | null; /** The house this world is laid out from. */ first?: boolean; /** Their way down, on the plan of that home. */ hatch?: Placed } | null; /** In the same party. */ party?: boolean; at: At | null }
 /** What lets somebody's AI in. */
 /** key: one that was made by hand, before apps could sign in. host: where an app is, and may: what the player ticked. */
 export type Agent = { id: string; name: string; key: boolean; host: string; may: string[]; created_at: number; seen_at: number | null }
+/** A player's page. Nothing in it says where they live, where they are, or how much money they have. won: when they reached each step of an achievement, in seconds. */
+export type Profile = { id: string; name: string; looks: Looks | null; host?: boolean; admin?: boolean; since: number; won: Record<string, number[]>; title: string; /** n: how much. place: whether that is the most, and of: among how many players who have any. */ numbers: Record<string, { n: number; place: number; of: number }> }
+/** Somebody on the list of the best at something. */
+export type Best = { name: string; n: number; place: number }
 export type Called = { name: string; of: string | null }
 export type Sky = 'clear' | 'cloudy' | 'fog' | 'rain' | 'snow'
 /** cloud: from 0 to 1. hard: how hard it rains or snows, from 0 to 1. wind in feet a second, temperature in °F. */

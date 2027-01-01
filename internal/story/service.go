@@ -66,8 +66,12 @@ func (s *Service) Put(ctx context.Context, account string, t accounts.Thing) err
 	if err := json.Unmarshal(t.Value, &told); err != nil {
 		return fmt.Errorf("story: of %s: %w", account, err)
 	}
-	_, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO story.stories (account, story, updated_at) VALUES ($1, $2, $3) ON CONFLICT (account) DO UPDATE SET story = excluded.story, bundles = '{}', refused = 0, updated_at = excluded.updated_at", account, told, time.UnixMilli(int64(t.At)))
-	return err
+	return s.db.Do(ctx, func(ctx context.Context) error {
+		if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO story.stories (account, story, updated_at) VALUES ($1, $2, $3) ON CONFLICT (account) DO UPDATE SET story = excluded.story, bundles = '{}', refused = 0, updated_at = excluded.updated_at", account, told, time.UnixMilli(int64(t.At))); err != nil {
+			return err
+		}
+		return s.rank(ctx, account, told)
+	})
 }
 
 // Desk is where the other domains ask.
@@ -82,7 +86,7 @@ func (s *Service) Desk() *calls.Desk {
 // Forget drops a story and its receipts: those of somebody who left.
 func (s *Service) Forget(ctx context.Context, account string) error {
 	return s.db.Do(ctx, func(ctx context.Context) error {
-		for _, sql := range []string{"DELETE FROM story.stories WHERE account = $1", "DELETE FROM story.receipts WHERE account = $1"} {
+		for _, sql := range []string{"DELETE FROM story.stories WHERE account = $1", "DELETE FROM story.receipts WHERE account = $1", "DELETE FROM story.records WHERE account = $1"} {
 			if _, err := s.db.Q(ctx).Exec(ctx, sql, account); err != nil {
 				return err
 			}
@@ -93,7 +97,7 @@ func (s *Service) Forget(ctx context.Context, account string) error {
 
 // Clear drops all of them, for when a saved world takes the place of this one.
 func (s *Service) Clear(ctx context.Context) error {
-	for _, sql := range []string{"DELETE FROM story.stories", "DELETE FROM story.receipts"} {
+	for _, sql := range []string{"DELETE FROM story.stories", "DELETE FROM story.receipts", "DELETE FROM story.records"} {
 		if _, err := s.db.Q(ctx).Exec(ctx, sql); err != nil {
 			return err
 		}
@@ -151,8 +155,10 @@ func (s *Service) Do(ctx context.Context, account, bundle string, deeds []Deed) 
 		if bundle != "" {
 			r.Bundles, refused = append([]string{bundle}, r.Bundles[:min(len(r.Bundles), remembered-1)]...), out.Refused
 		}
-		_, err = s.db.Q(ctx).Exec(ctx, "UPDATE story.stories SET story = $2, bundles = $3, refused = $4, updated_at = now() WHERE account = $1", account, out.Story, r.Bundles, refused)
-		return err
+		if _, err = s.db.Q(ctx).Exec(ctx, "UPDATE story.stories SET story = $2, bundles = $3, refused = $4, updated_at = now() WHERE account = $1", account, out.Story, r.Bundles, refused); err != nil {
+			return err
+		}
+		return s.rank(ctx, account, out.Story)
 	})
 }
 

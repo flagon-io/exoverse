@@ -25,6 +25,7 @@ import { AFTER, ENOUGH, EVENING, TONIGHT } from '../story/evening'
 import { ACTS } from '../story/episodes'
 import { LEARN } from '../lore/learnt'
 import { TOLD } from '../lore/tellers'
+import { RECORDS } from '../story/records'
 import { achievements } from '../story/achievements'
 import { CARRIED, DOORS, FAR, RING_OF } from '../space/range'
 import { ENGINES } from '../space/warp'
@@ -81,6 +82,8 @@ export const content = () => ({
   evening: { on: TONIGHT.on, hours: EVENING, after: AFTER, enough: ENOUGH },
   /** What one can achieve apart from the story, and what is written down for it. */
   achievements: achievements(),
+  /** The numbers by which players are compared. */
+  records: RECORDS.map(({ id, of }) => ({ id, of })),
   quests: QUESTS,
   /** The chapters with their episodes, for whoever puts a story somewhere else: see internal/story/jump.go. */
   acts: ACTS.map(({ name, side, episodes }) => ({ name, side, episodes: episodes.map((e) => e.name) })),

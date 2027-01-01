@@ -17,11 +17,17 @@ func (s *somebody) sees(who *somebody) Somebody {
 	s.t.Helper()
 	var all []Somebody
 	s.ask(http.StatusOK, "GET", "/api/people", nil, &all)
-	i := slices.IndexFunc(all, func(p Somebody) bool { return p.ID == who.id })
-	if i < 0 {
-		s.t.Fatal("they aren't on the list at all")
+	if i := slices.IndexFunc(all, func(p Somebody) bool { return p.ID == who.id }); i >= 0 {
+		return all[i]
 	}
-	return all[i]
+	return Somebody{}
+}
+
+// finds is what they get for a username that they typed.
+func (s *somebody) finds(name string) (one Somebody) {
+	s.t.Helper()
+	s.ask(http.StatusOK, "GET", "/api/people?name="+name, nil, &one)
+	return
 }
 func (s *somebody) befriend(who *somebody) {
 	s.t.Helper()
@@ -122,6 +128,47 @@ func quiet(t *testing.T, news chan string, never string) {
 		case <-end:
 			return
 		}
+	}
+}
+
+// Nobody is handed a list of who plays here. Whoever wants to be friends types a username, whether the other one is there or not.
+func TestFriendsAreFoundByTheirUsername(t *testing.T) {
+	aside(t)
+	p := start(t, conf(t))
+	host, ann, ben := p.enter("Host"), p.enter("Ann"), p.enter("Ben")
+	for _, who := range []*somebody{host, ann, ben} {
+		var all []Somebody
+		if who.ask(http.StatusOK, "GET", "/api/people", nil, &all); len(all) != 1 || all[0].ID != who.id {
+			t.Errorf("without any friends the list has %d on it", len(all))
+		}
+	}
+	if s := ben.finds("ann"); s.ID != ann.id || s.Tie != "" || s.At != nil || s.Home != nil {
+		t.Errorf("her username finds %+v", s)
+	}
+	ben.ask(http.StatusNotFound, "POST", "/api/friends", map[string]string{"name": "Nobody"}, nil)
+	ben.ask(http.StatusUnprocessableEntity, "POST", "/api/friends", map[string]string{"name": "Ben"}, nil)
+	ben.ask(http.StatusOK, "POST", "/api/friends", map[string]string{"name": " @ann "}, nil)
+	if ben.sees(ann).Tie != social.Asked || ann.sees(ben).Tie != social.Asks {
+		t.Error("nobody was asked")
+	}
+	var now struct{ Friends bool }
+	if ann.ask(http.StatusOK, "POST", "/api/friends", map[string]string{"name": "Ben"}, &now); !now.Friends || ben.sees(ann).Tie != social.Friend {
+		t.Error("two who ask each other are no friends")
+	}
+	// standing next to somebody shows what they look like, and who they are
+	var faces []Face
+	if ben.ask(http.StatusOK, "GET", "/api/faces?who="+host.id+","+ann.id+",nonsense", nil, &faces); len(faces) != 2 || !faces[0].Host {
+		t.Errorf("the faces are %+v", faces)
+	}
+	// whoever is blocked finds nobody, and can ask without learning why there is no answer
+	host.ask(http.StatusNoContent, "PUT", "/api/blocks/"+ben.id, nil, nil)
+	ben.ask(http.StatusNotFound, "GET", "/api/people?name=Host", nil, nil)
+	if ben.ask(http.StatusOK, "GET", "/api/faces?who="+host.id, nil, &faces); len(faces) != 0 {
+		t.Error("they still see the face of whoever blocked them")
+	}
+	ben.ask(http.StatusOK, "POST", "/api/friends", map[string]string{"name": "Host"}, nil)
+	if host.sees(ben).Tie != social.Blocked || host.finds("Ben").Tie != social.Blocked {
+		t.Error("whom one blocked can't be found again")
 	}
 }
 
@@ -428,7 +475,7 @@ func TestAdminsAreMadeAndTheHostStays(t *testing.T) {
 	if len(chat.Said) == 0 || slices.ContainsFunc(chat.Said, func(l social.Line) bool { return l.Admin != (l.Name != "Ben") }) {
 		t.Errorf("and read again it says %+v", chat.Said)
 	}
-	if !ann.me().Admin || !ann.me().God || ann.me().Host || !ben.sees(ann).Admin {
+	if !ann.me().Admin || !ann.me().God || ann.me().Host || !ben.finds("Ann").Admin {
 		t.Error("she is no admin")
 	}
 	ann.types(http.StatusForbidden, "", "/deop Host")
@@ -525,7 +572,11 @@ func TestKickedAndBanned(t *testing.T) {
 			ID     string `json:"id"`
 			Banned bool   `json:"banned"`
 		}
-		who.ask(http.StatusOK, "GET", "/api/people", nil, &all)
+		all = append(all, struct {
+			ID     string `json:"id"`
+			Banned bool   `json:"banned"`
+		}{})
+		who.ask(http.StatusOK, "GET", "/api/people?name=Ann", nil, &all[0])
 		return slices.ContainsFunc(all, func(p struct {
 			ID     string `json:"id"`
 			Banned bool   `json:"banned"`

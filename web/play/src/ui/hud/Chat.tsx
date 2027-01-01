@@ -4,7 +4,7 @@ import { guesses, nextChannel, type Shown, silent, whisperTo } from '@/rules/bas
 import { cameAt, send, shut, speakTo, useChat, write } from '@/state/speech'
 import { hud } from '@/state/game'
 import { useMe } from '@/state/me'
-import { people } from '@/state/people'
+import { names, people } from '@/state/people'
 import { useParty } from '@/state/party'
 import type { Again } from '@/game/visiting'
 import { useTill } from '@/state/till'
@@ -91,12 +91,12 @@ export function Chat({ again }: { again: Again }) {
   const now = Date.now()
   const seen = writes ? lines : lines.filter((l) => now - cameAt(l.id) < STAYS * 1000).slice(-7)
 
-  const names = () => {
-    const all = people().filter((p) => p.id !== me?.id && p.tie !== 'blocked')
-    const near = (p: (typeof all)[number]) => +!!p.at * 2 + +(p.tie === 'friend')
-    return all.sort((a, b) => near(b) - near(a) || a.name.localeCompare(b.name)).map((p) => p.name)
+  const whom = () => {
+    const known = people()
+    const near = (o: { id: string }) => { const p = known.find((k) => k.id === o.id); return +!!p?.at * 2 + +(p?.tie === 'friend') }
+    return names().filter((o) => o.id !== me?.id && !known.some((p) => p.id === o.id && p.tie === 'blocked')).sort((a, b) => near(b) - near(a) || a.name.localeCompare(b.name)).map((p) => p.name)
   }
-  const all = writes && text !== failed ? guesses(text, commands, text.startsWith('/unblock') ? people().filter((p) => p.tie === 'blocked').map((p) => p.name) : names()) : []
+  const all = writes && text !== failed ? guesses(text, commands, text.startsWith('/unblock') ? people().filter((p) => p.tie === 'blocked').map((p) => p.name) : whom()) : []
   const at = Math.min(pick, all.length - 1)
   const change = (next: string) => (setText(next), setPick(0), setFailed(null))
   const go = async () => {

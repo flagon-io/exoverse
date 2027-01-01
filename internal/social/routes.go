@@ -3,6 +3,7 @@ package social
 import (
 	"context"
 	"net/http"
+	"strings"
 
 	"github.com/flagon-io/exoverse/internal/accounts"
 	"github.com/flagon-io/exoverse/internal/web"
@@ -12,6 +13,27 @@ func (s *Service) Routes(mux *http.ServeMux) {
 	api := func(path string, do accounts.Handler) { mux.Handle(path, s.who.API(do)) }
 	admin := func(path string, do accounts.Handler) { mux.Handle(path, s.who.AdminAPI(do)) }
 
+	// by the username that somebody typed: they may not be there, and hear of it when they are
+	api("POST /api/friends", func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+		var in struct {
+			Name string `json:"name"`
+		}
+		if err := web.Read(w, r, 1<<10, &in); err != nil {
+			return err
+		}
+		a, err := s.who.Called(r.Context(), strings.TrimPrefix(strings.TrimSpace(in.Name), "@"))
+		if err != nil {
+			return err
+		}
+		if a == nil {
+			return web.Refuse(http.StatusNotFound, "Nobody here goes by that name")
+		}
+		now, err := s.Befriend(r.Context(), &me.Account, a.ID)
+		if err != nil {
+			return err
+		}
+		return web.Answer(w, http.StatusOK, map[string]any{"friends": now, "name": a.Name})
+	})
 	api("PUT /api/friends/{id}", func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
 		now, err := s.Befriend(r.Context(), &me.Account, r.PathValue("id"))
 		if err != nil {

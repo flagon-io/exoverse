@@ -118,7 +118,7 @@ import { ask as askFor, goOn, rush, type Steps, warm } from '@/engine/render/war
 import { LANDING } from '@/rules/space/launch'
 import { layTown, LEVEL, type Town } from '@/game/places/towns'
 import { startScrap } from '@/game/places/inns'
-import { people } from '@/state/people'
+import { face as faceOf } from '@/state/people'
 import { heldBy, HOLDS, standings } from '@/rules/space/outposts'
 
 export type Bound = { /** In the seat next to the crate, a mile over the ground. */ seat?: Seated; space: BodyId; /** Where to land right away. */ site?: string; /** Over which part of the earth one left it. */ over?: { lat: number; lon: number }; /** In the ship, and just where. */ ship?: Sailing; /** High over the galaxy rather than close by. */ above?: boolean; /** Where one stood there. */ stood?: Stood; /** Up in the air over it, in the ship, which came along through the door. */ wheel?: true }
@@ -350,7 +350,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
       flags.delete(b.id)
       const here = posts.filter((o) => o.on === b.id)
       if (!here.length) continue
-      const color = (who: string) => new T.Color(colorOf(who, who === myself()?.id ? !!myself()?.host : !!people().find((p) => p.id === who)?.host))
+      const color = (who: string) => new T.Color(colorOf(who, who === myself()?.id ? !!myself()?.host : !!faceOf(who)?.host))
       const root = new T.Group()
       const spots = (size: number, colors: T.Color[], out: number) => {
         const g = new T.BufferGeometry().setFromPoints(here.map((o) => new T.Vector3(...onGlobe(o.lat, o.lon)).multiplyScalar(out)))

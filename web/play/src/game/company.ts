@@ -18,7 +18,7 @@ import { startLine } from '@/state/line'
 import { note } from '@/state/game'
 import type { Neighborhood, Rig } from '@/scene/earth/neighborhood'
 import { me } from '@/state/me'
-import { close, people, plate, watchPeople } from '@/state/people'
+import { close, face, plate, watchPeople } from '@/state/people'
 import { watchParty } from '@/state/party'
 import { type Arm, arm } from '@/game/hands/guns/armed'
 import { buildPerson, type Person } from '@/scene/people/person'
@@ -28,6 +28,8 @@ import { buildShip, hullOf, REACH, SEATS, type Ship, STANDS } from '@/scene/vehi
 /** heard: when the last word of them came, to work out where they have got to since. */
 export type Other = { id: string; who: string; name: string; here: Here; heard: number }
 type Drawn = Other & {
+  /** The color of the ship that is drawn for them in full. */
+  hull?: string
   /** What they say to whoever is near, and for how much longer. */
   says?: { is: Balloon; left: number; age: number }
   /** What is in their hand. */
@@ -126,7 +128,7 @@ export function startCompany(scene: T.Scene, hood: Neighborhood, paper: string) 
     o.at = null
   }
   /** What a player looks like, as far as anyone knows yet. */
-  const looksOf = (o: Pick<Other, 'who' | 'id'>) => people().find((p) => p.id === o.who)?.looks ?? (parseInt(o.id.slice(0, 4), 16) % 97) / 97
+  const looksOf = (o: Pick<Other, 'who' | 'id'>) => face(o.who)?.looks ?? (parseInt(o.id.slice(0, 4), 16) % 97) / 97
   const everyone = () => {
     for (const o of [...others.values()]) leave(o)
     leaving.forEach(drop)
@@ -218,10 +220,11 @@ export function startCompany(scene: T.Scene, hood: Neighborhood, paper: string) 
       if (!s || o.wantShip === 'none') { if (o.ship || o.afar) sink(o); continue }
       const hull = hullOf(o.who)
       const [is, name] = [o.ship ? 'all' : o.afar ? 'less' : 'none', (yard ??= shipyard()).name(hull, s.up, s.fuel)]
-      if (is === o.wantShip && (is === 'all' || o.afar!.name === name)) continue
+      if (is === o.wantShip && (is === 'all' ? o.hull === hull : o.afar!.name === name)) continue
       const [x, z] = hood.scene(s.at)
       all.push({ far: Math.hypot(x - eyes.x, z - eyes.z), do: () => {
         park(o)
+        o.hull = hull
         scene.add(o.wantShip === 'all' ? (o.ship = buildShip(hull)).root : (o.afar = yard!.build(hull, s.up, s.fuel)))
       } })
     }

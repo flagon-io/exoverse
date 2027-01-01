@@ -24,6 +24,7 @@ import { Logo } from './Logo'
 import { Moving } from '@/ui/door/Moving'
 import { usePurse } from '@/state/purse'
 import { Social } from '@/ui/pages/Social'
+import { Players } from '@/ui/pages/Players'
 import { Vista } from './Vista'
 import { Wardrobe } from '@/ui/pages/Wardrobe'
 import { going } from '@/state/lots'
@@ -150,13 +151,14 @@ export function App() {
             <Edition />
           </div>
         )}
-        {mode === 'look' && !moving && !editing && !exploring && !wardrobe && !page && !own && (
+        {mode === 'look' && !moving && !editing && !exploring && !wardrobe && !page && !own && panel !== 'players' && (
           <aside className="self" aria-label="You">
             <p><b>{me?.name}</b><span className="chip cash"><Sticker of="coin" size={28} color="#ffd16b" />${cash.toLocaleString('en-US')}</span></p>
           </aside>
         )}
         {mode === 'look' && wardrobe}
         {mode === 'look' && own}
+        {mode === 'look' && panel === 'players' && !wardrobe && <Window name="Players" kind="players" onClose={shut}><Players whom={part ?? ''} /></Window>}
         {mode === 'look' && page && !editing && (
           <Window name={SHARED.find(([p]) => p === page)![1]} kind={page} onClose={shut}>
             {page === 'social' && <Social />}

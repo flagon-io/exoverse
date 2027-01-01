@@ -1,3 +1,4 @@
+import { numbers } from '../story/records'
 import { MARKS, titles } from '../story/achievements'
 import { ACTS } from '../story/episodes'
 import { ASIDE } from '../story/aside'
@@ -240,5 +241,5 @@ it('records what comes of what, for the server to do the same', async () => {
 it('plays the main line for the server', async () => {
   const { played, stuck, story } = mainline()
   expect(stuck).toEqual([])
-  await expect(`${JSON.stringify({ fill: FILL, played, story })}\n`).toMatchFileSnapshot('../../../../../internal/story/testdata/mainline.json')
+  await expect(`${JSON.stringify({ fill: FILL, played, story, numbers: Object.fromEntries([...numbers(story)].filter(([, n]) => n)) })}\n`).toMatchFileSnapshot('../../../../../internal/story/testdata/mainline.json')
 })

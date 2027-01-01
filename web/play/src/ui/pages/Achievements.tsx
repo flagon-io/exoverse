@@ -17,9 +17,10 @@ import { type Picture, Sticker } from '@/ui/icons'
 import { useMe } from '@/state/me'
 import { look } from '@/state/places'
 import { covered, travelling } from '@/game/portal'
+import { openPlayers } from '@/ui/players'
 import { chime, deed, useStory } from '@/state/story'
 
-const COLORS: Record<Group, string> = { story: '#8dfc5a', here: '#7cc8ff', up: '#b98cff', doors: '#3f9dff', people: '#ff8fb3', home: '#ffb04d', money: '#ffd16b', odd: '#ff785c' }
+export const COLORS: Record<Group, string> = { story: '#8dfc5a', here: '#7cc8ff', up: '#b98cff', doors: '#3f9dff', people: '#ff8fb3', home: '#ffb04d', money: '#ffd16b', odd: '#ff785c' }
 const day = (at: number) => new Date(at * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 const amount = (a: Achievement, n: number) => (a.of[0] === 'cash' || a.of[0] === 'tally:earned' ? `$${n.toLocaleString('en-US')}` : n.toLocaleString('en-US'))
 const tell = (r?: Reward | null) => [r?.cash && `$${r.cash.toLocaleString('en-US')}`, ...(r?.things ?? []).map((t) => SHELF[t].name), r?.title && `Title: ${r.title}`].filter(Boolean).join(', ')
@@ -67,6 +68,7 @@ export function Achievements() {
         {finished(s) && <button aria-pressed={show === 'left'} onClick={() => setShow('left')}>What is left<small>{ACHIEVEMENTS.filter((a) => stepsOf(a) < a.steps.length).length}</small></button>}
         <button aria-pressed={show === 'all'} onClick={() => setShow('all')}>All of them</button>
         <button aria-pressed={near} onClick={() => setShow('near')}>Nearly there<small>{close.length}</small></button>
+        {me && <button className="apart" onClick={() => openPlayers(me.name, 'feats')}>Next to everybody else’s</button>}
       </div>
       {near ? (
         close.length ? <ul className="cards">{close.map(card)}</ul> : <p className="empty">Nothing is nearly done. That is also a kind of freedom.</p>

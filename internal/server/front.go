@@ -16,7 +16,7 @@ var paths = map[string][]string{
 	"accounts": {
 		"/api/me", "/api/me/", "/api/people", "/api/people/", "/api/signin", "/api/signout", "/api/signup", "/api/signup/", "/api/invitation",
 		"/api/password/", "/api/email/", "/api/sessions", "/api/sessions/", "/api/pairings", "/pair/",
-		"/api/chat", "/api/friends/", "/api/blocks/", "/api/party", "/api/party/", "/api/reports", "/api/reports/", "/api/log",
+		"/api/chat", "/api/friends", "/api/friends/", "/api/players/", "/api/records/", "/api/faces", "/api/blocks/", "/api/party", "/api/party/", "/api/reports", "/api/reports/", "/api/log",
 	},
 	"apps": {"/mcp", "/llms.txt", "/.well-known/", "/oauth/register", "/oauth/token", "/oauth/revoke", "/api/agents", "/api/agents/", "/api/connect", "/api/connect/"},
 	"homes": {

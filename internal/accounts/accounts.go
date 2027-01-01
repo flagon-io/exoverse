@@ -159,6 +159,11 @@ func (s *Service) All(ctx context.Context) ([]Account, error) {
 	return database.All[Account](ctx, s.db.Q(ctx), "SELECT "+columns+" FROM accounts.accounts ORDER BY created_at, id")
 }
 
+// Some is those with these ids, whoever of them there is.
+func (s *Service) Some(ctx context.Context, ids []string) ([]Account, error) {
+	return database.All[Account](ctx, s.db.Q(ctx), "SELECT "+columns+" FROM accounts.accounts WHERE id::text = ANY($1::text[]) ORDER BY created_at, id", ids)
+}
+
 // Names is what everybody is called, by their ids.
 func (s *Service) Names(ctx context.Context) (map[string]string, error) {
 	all, err := s.All(ctx)
@@ -179,6 +184,17 @@ func (s *Service) one(ctx context.Context, where string, by ...any) (*Account, e
 // Get is somebody, or nil.
 func (s *Service) Get(ctx context.Context, id string) (*Account, error) {
 	return s.one(ctx, "id = $1", id)
+}
+
+// Called is whoever goes by that username, or nil.
+func (s *Service) Called(ctx context.Context, name string) (*Account, error) {
+	return s.one(ctx, "lower(name) = lower($1)", name)
+}
+
+// Since is when somebody came.
+func (s *Service) Since(ctx context.Context, id string) (ms int64, err error) {
+	err = s.db.Q(ctx).QueryRow(ctx, "SELECT (extract(epoch FROM created_at) * 1000)::bigint FROM accounts.accounts WHERE id = $1", id).Scan(&ms)
+	return
 }
 
 // Host is whoever runs this world, or nil as long as there is nobody.

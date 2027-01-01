@@ -409,6 +409,14 @@ CREATE TABLE story.receipts (
 );
 CREATE INDEX receipts_account ON story.receipts (account);
 CREATE INDEX receipts_created ON story.receipts (created_at);
+-- The numbers by which players are compared, worked out of each story whenever it is saved. What somebody has none of isn't in here.
+CREATE TABLE story.records (
+  account     uuid NOT NULL,
+  stat        text NOT NULL,
+  n           bigint NOT NULL,
+  PRIMARY KEY (account, stat)
+);
+CREATE INDEX records_best ON story.records (stat, n DESC, account);
 
 -- ---------- agent: the apps that players signed in with ----------
 

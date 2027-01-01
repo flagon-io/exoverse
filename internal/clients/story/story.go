@@ -27,7 +27,34 @@ type Hatch struct {
 	Up   bool    `json:"up,omitzero"`
 }
 
+// Card is what anybody may know of how far somebody is: when they reached each step of an achievement, what they call themselves, and their
+// numbers, by the names in the content.
+type Card struct {
+	Won     map[string][]int64 `json:"won"` // in seconds
+	Title   string             `json:"title"`
+	Numbers map[string]Number  `json:"numbers"`
+}
+
+// Number is one by which players are compared: how much, in which place that is, and how many players have any.
+type Number struct {
+	N     int64 `json:"n"`
+	Place int   `json:"place"`
+	Of    int   `json:"of"`
+}
+
+// Ranked is somebody on the list of the best.
+type Ranked struct {
+	Account string `json:"account"`
+	N       int64  `json:"n"`
+	Place   int    `json:"place"`
+}
+
 type (
+	ranking struct {
+		Stat    string   `json:"stat"`
+		Without []string `json:"without"`
+		Most    int      `json:"most"`
+	}
 	jumping struct {
 		Who   string `json:"who"`
 		Do    string `json:"do"`
@@ -55,6 +82,8 @@ type (
 
 var (
 	grown  = calls.Reading[string, Grown]("story.grown")
+	card   = calls.Reading[string, Card]("story.card")
+	best   = calls.Reading[ranking, []Ranked]("story.best")
 	cash   = calls.Reading[string, int]("story.cash")
 	hatch  = calls.Reading[dug, *Hatch]("story.hatch")
 	tells  = calls.Reading[string, told]("story.told")
@@ -67,6 +96,8 @@ var (
 // Answers is what the domain has to know and do.
 type Answers interface {
 	Grown(ctx context.Context, who string) (Grown, error)
+	Card(ctx context.Context, who string) (Card, error)
+	Best(ctx context.Context, stat string, without []string, most int) ([]Ranked, error)
 	Cash(ctx context.Context, who string) (int, error)
 	HatchOf(ctx context.Context, who, home string) (*Hatch, error)
 	Told(ctx context.Context, who string) (accounts.Thing, bool, error)
@@ -79,6 +110,10 @@ type Answers interface {
 // Answer has the domain answer.
 func Answer(d *calls.Desk, s Answers) {
 	calls.Answer(d, grown, s.Grown)
+	calls.Answer(d, card, s.Card)
+	calls.Answer(d, best, func(ctx context.Context, in ranking) ([]Ranked, error) {
+		return s.Best(ctx, in.Stat, in.Without, in.Most)
+	})
 	calls.Answer(d, cash, s.Cash)
 	calls.Answer(d, hatch, func(ctx context.Context, in dug) (*Hatch, error) { return s.HatchOf(ctx, in.Who, in.Home) })
 	calls.Answer(d, tells, func(ctx context.Context, who string) (told, error) {
@@ -106,6 +141,16 @@ func NewClient(to calls.Way) *Client { return &Client{to} }
 // Grown is how far somebody is.
 func (c *Client) Grown(ctx context.Context, who string) (Grown, error) {
 	return calls.Ask(ctx, c.to, grown, who)
+}
+
+// Card is what anybody may know of how far somebody is.
+func (c *Client) Card(ctx context.Context, who string) (Card, error) {
+	return calls.Ask(ctx, c.to, card, who)
+}
+
+// Best is who has the most of something, the best first, leaving out whoever shouldn't be on that list.
+func (c *Client) Best(ctx context.Context, stat string, without []string, most int) ([]Ranked, error) {
+	return calls.Ask(ctx, c.to, best, ranking{stat, without, most})
 }
 
 // Cash is how much money somebody has.

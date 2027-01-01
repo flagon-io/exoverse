@@ -7,7 +7,7 @@ import * as T from 'three'
 import { type Piece, PIECES } from '@/rules/story/story'
 import { still } from '@/scene/earth/land'
 import { me } from '@/state/me'
-import { people } from '@/state/people'
+import { face } from '@/state/people'
 import type { Point } from '@/rules/home/plan'
 import type { Shell } from '@/rules/home/shell'
 import { shellsOf } from '@/scene/homes/shell'
@@ -24,7 +24,7 @@ export const [STANDS, REACH] = [3.7, 9]
 export const HULLS = ['#35b3a8', '#e0a04c', '#9db7d6', '#c79ac0', '#a7c78a', '#d98a78']
 /** Everybody's has a color of its own. who: an account. */
 export function hullOf(who: string | undefined) {
-  if (!who || people().find((p) => p.id === who)?.host || (who === me()?.id && me()?.host)) return HULLS[0]
+  if (!who || face(who)?.host || (who === me()?.id && me()?.host)) return HULLS[0]
   return HULLS[1 + ([...who].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) % (HULLS.length - 1))]
 }
 export type Ship = ReturnType<typeof buildShip>
