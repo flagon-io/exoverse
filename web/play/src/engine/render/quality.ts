@@ -34,15 +34,16 @@ const KEPT = 'house:step'
 const heard = new Set<() => void>()
 /** Calls back when it has changed. Returns how to stop. */
 export const onQuality = (f: () => void) => { heard.add(f); return () => void heard.delete(f) }
-export function setStep(n: number) {
+/** keep: whether the next visit begins with it. */
+export function setStep(n: number, keep = true) {
   const { ratio, samples, sparse, inked, shade, crowd } = LADDER[Math.max(0, Math.min(LADDER.length - 1, n))]
-  if (typeof localStorage !== 'undefined') save(KEPT, n, localStorage)
+  if (keep && typeof localStorage !== 'undefined') save(KEPT, n, localStorage)
   Object.assign(quality, { ratio, samples, sparse, inked, shade, crowd })
   for (const f of heard) f()
 }
 /** Where this machine was the last time, so that nobody sits through the same search twice. It begins one better than that: whatever was slow may be gone. */
-export function lastStep() {
+export function lastStep(keep = true) {
   const n = Math.max(0, Math.min(LADDER.length - 1, (load<number>(KEPT, localStorage) ?? 0) - 1))
-  if (n !== LADDER.findIndex((l) => l.ratio === quality.ratio && l.samples === quality.samples && l.sparse === quality.sparse)) setStep(n)
+  if (n !== LADDER.findIndex((l) => l.ratio === quality.ratio && l.samples === quality.samples && l.sparse === quality.sparse)) setStep(n, keep)
   return n
 }

@@ -98,17 +98,22 @@ export function buildGround(leaf: T.Color, meadow: T.Color, snow: T.Color) {
         float rim = fwidth(bare) + 0.008;
         float earth = smoothstep(EARTHY - rim, EARTHY + rim, bare), stone = smoothstep(ROCKY - rim, ROCKY + rim, bare);
         float finest = max(fwidth(fixedAt.x), fwidth(fixedAt.y));
-        vec3 scree = mix(diffuseColor.rgb, stoneTint * vec3(0.9, 0.76, 0.6), 0.8);
-        float pebble = wash(fixedAt / 1.7);
-        scree *= 1.0 + (0.16 * smoothstep(0.66, 0.7, pebble) - 0.14 * smoothstep(0.34, 0.3, pebble)) * (1.0 - smoothstep(0.25, 0.9, finest));
-        diffuseColor.rgb = mix(diffuseColor.rgb, scree, earth);
+        if (earth > 0.0) {
+          vec3 scree = mix(diffuseColor.rgb, stoneTint * vec3(0.9, 0.76, 0.6), 0.8);
+          float pebble = wash(fixedAt / 1.7);
+          scree *= 1.0 + (0.16 * smoothstep(0.66, 0.7, pebble) - 0.14 * smoothstep(0.34, 0.3, pebble)) * (1.0 - smoothstep(0.25, 0.9, finest));
+          diffuseColor.rgb = mix(diffuseColor.rgb, scree, earth);
+        }
         // rock lies in beds, which run around a hill at one height, however steep it is there. How high that is comes from the land itself,
         // since the squares it is drawn with get larger further out
-        float high = landLift(spot.xz);
+        float high = landLift(spot.xz), higher = fwidth(high);
+        // most of the ground is a lawn, and working out the rock for it takes as long as everything else here. A dot may only ask its neighbors
+        // where all of them come by, so how fine a bed is goes by how steep it is, and by how far the waves in it bend at the most places
+        if (stone > 0.0) {
         float layered = mix(0.35, 1.0, smoothstep(0.12, 0.4, 1.0 - min(stoneTint.r, min(stoneTint.g, stoneTint.b)) / max(stoneTint.r, 0.01)));
         float bed = (high + 7.0 * wash(fixedAt / 70.0) + 1.6 * wash(fixedAt / 11.0)) / 6.5;
         float thick = (high + 26.0 * wash(fixedAt / 170.0)) / 44.0;
-        float fine_ = fwidth(bed), wide_ = fwidth(thick);
+        float fine_ = (higher + 0.15 * finest) / 6.5, wide_ = (higher + 0.1 * finest) / 44.0;
         float tone = (rockGrain(vec2(floor(bed), 3.0)) - 0.5) * (1.0 - smoothstep(0.25, 0.7, fine_)) * 0.16 + (rockGrain(vec2(floor(thick), 8.0)) - 0.5) * (1.0 - smoothstep(0.25, 0.7, wide_)) * 0.2;
         vec3 granite = stoneTint * (1.0 + tone * mix(0.6, 1.3, layered)) * mix(vec3(0.93, 0.9, 0.93), vec3(1.07, 1.05, 1.02), smoothstep(0.45, 0.55, wash(fixedAt / 38.0)));
         float broken = smoothstep(0.42, 0.5, wash(fixedAt / 16.0 + floor(bed + 0.5) * 7.3));
@@ -119,6 +124,7 @@ export function buildGround(leaf: T.Color, meadow: T.Color, snow: T.Color) {
         float crack = (1.0 - smoothstep(0.012, 0.012 + finest * 0.32, joint)) * smoothstep(0.5, 0.56, wash(fixedAt / 19.0 + floor(bed * 0.5) * 11.0)) * (1.0 - smoothstep(0.3, 1.1, finest));
         granite *= 1.0 - 0.5 * max(max(seam, great), crack);
         diffuseColor.rgb = mix(diffuseColor.rgb, granite, stone);
+        }
         // a pen's edge around it
         diffuseColor.rgb *= 1.0 - 0.5 * (1.0 - smoothstep(rim, rim * 2.2, abs(bare - ROCKY))) * (1.0 - smoothstep(0.02, 0.09, rim));
         // and on it a few broad strokes with an edge

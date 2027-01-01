@@ -15,6 +15,8 @@ import { drawLandmark, Kit, ringOf } from '@/scene/earth/landmarks'
 import buildings from '../../../../../content/skylines/newyork.json'
 import { made as of } from '@/engine/paint/finishes'
 import { leadWithFirst } from '@/engine/render/lead'
+import { startPace } from '@/engine/render/pace'
+import { LADDER, lastStep, onQuality, setStep, quality } from '@/engine/render/quality'
 import { startPen } from '@/engine/render/pen'
 import { thinShadow } from '@/engine/render/shade'
 import { buildSky } from '@/scene/earth/sky'
@@ -152,7 +154,11 @@ export function startVista(el: HTMLElement, ready: () => void): (() => void) | n
     return null
   }
   const quiet = matchMedia('(prefers-reduced-motion: reduce)')
-  renderer.setPixelRatio(wishes().sharp ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 1) * 0.75)
+  const sharp = () => renderer.setPixelRatio((wishes().sharp ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 1) * 0.75) * quality.ratio)
+  // it is kept as quick as the game is, but there is far less in it: what it finds out about this machine is no use to the game
+  const rhythm = startPace({ worth: LADDER.map((l) => l.worth), at: lastStep(false), go: (n) => setStep(n, false) })
+  const unquality = onQuality(sharp)
+  sharp()
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
@@ -216,6 +222,7 @@ export function startVista(el: HTMLElement, ready: () => void): (() => void) | n
     if (gone) return
     frame = requestAnimationFrame(step)
     const seconds = Math.min(0.05, (at - before) / 1000)
+    if (told && at - before < 400 && !document.hidden) rhythm(at - before)
     before = at
     if (whole && !told) told = true, ready()
     if (quiet.matches) return void (whole || look(0))
@@ -244,6 +251,7 @@ export function startVista(el: HTMLElement, ready: () => void): (() => void) | n
   }).catch((e: Error) => console.warn('No New York, only its picture:', e.message))
   return () => {
     gone = true
+    unquality()
     cancelAnimationFrame(frame)
     removeEventListener('pointermove', touch)
     removeEventListener('pointerdown', touch)

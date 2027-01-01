@@ -69,12 +69,18 @@ On January 1, 2027, in Central Park, where this chip draws three million triangl
 | Pictures a second | 33, at 0.72 of the sharpness | 43 to 50, at 0.85 |
 | Walls and things | 8.6 ms | 4.4 ms |
 | Houses far away | 3.2 ms | 1.0 ms |
+| The ground | 2.2 ms | 1.4 ms |
+| The title, in pictures a second | 21 | 58 |
 
 What held it up there was corners and not dots: drawn four dots wide, a picture took nearly as long. So a plainer step of the ladder was little help, and these were:
 
 - **Which corner says what is flat over a triangle** (`engine/render/lead.ts`). WebGL takes the last one and Direct3D the first, and on Windows a browser makes up for that with one more program for every triangle. Asked for the first one, it has nothing to make up for. Every renderer that draws something `flat` has to be told.
 - **A far house has 10 corners instead of 42** (`raise` in `square.ts`). Each of its walls has a shade of its own, and that is now said by one corner for the whole triangle, so that two walls and the roof can share the rest.
 - **What lies on the ground comes in squares** (`engine/paint/squares.ts`), and those out of sight are not drawn. They are stretches of one list, which `programs.ts` picks from in every picture. With a mesh for each there were 900 calls instead of 600, and the processor lost what the chip had won: 43 pictures a second instead of 50.
+- **The ground only works out rock where there is some** (`ground.ts`). What goes by its neighbors, such as how wide a line may be, has to be known before that: a dot can't ask them where not all of them come by.
+- **The title uses the ladder as well.** It looked at each dot four times on every machine. What it finds out is not kept, as there is far less in it than in the game.
+
+The last of the five passes of a picture sometimes seems to take 5 ms on a timer. That is the chip waiting for the screen.
 
 Now the processor has as much to do as the chip. Two thirds of its time go into the picture, most of that into handing over one thing after the other, so what helps next is fewer of them. The game itself (doors, people, weather, walking) takes a tenth. A list of numbers for a shader
 that hardly ever changes is best kept in a `Float32Array`: one of vectors is packed anew for every material.
