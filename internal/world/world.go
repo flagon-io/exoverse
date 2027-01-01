@@ -49,6 +49,8 @@ type Service struct {
 	log  *slog.Logger
 	// HomesIn is where homes may stand: us, or anywhere.
 	HomesIn string
+	// OfferWithin is how many feet around a capital somebody under 18 is offered a street.
+	OfferWithin float64
 
 	edges     edges
 	errands   errands
@@ -64,7 +66,7 @@ type Service struct {
 }
 
 func NewService(db *database.DB, who *accounts.Client, m *maps.Maps, l *live.Teller, told owed.Purse, log *slog.Logger) *Service {
-	s := &Service{db: db, who: who, maps: m, live: l, owes: owed.New(db, "world.owed", log), log: log, works: &shown{db: db, log: log}}
+	s := &Service{db: db, who: who, maps: m, live: l, owes: owed.New(db, "world.owed", log), log: log, works: &shown{db: db, log: log}, OfferWithin: 2 * 5280}
 	s.owes.Paying(told)
 	s.errands.all = map[string]*errand{}
 	s.promises()

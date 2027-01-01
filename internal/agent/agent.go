@@ -396,6 +396,9 @@ func (s *Service) as(ctx context.Context, do func(context.Context, *accounts.Acc
 	if me == nil {
 		return nil, web.Refuse(http.StatusUnauthorized, "That player is gone")
 	}
+	if !me.Aged {
+		return nil, web.Refuse(http.StatusForbidden, "They have to open the game and say when they were born first")
+	}
 	return do(accounts.As(ctx, me.ID), me)
 }
 

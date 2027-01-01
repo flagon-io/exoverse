@@ -77,6 +77,15 @@ type place struct {
 	url  string
 	app  *App
 	conf config.Config
+	// more: the other servers that answer under this address
+	more []*App
+}
+
+// mark looks who is at home, on every server.
+func (p *place) mark() {
+	for _, a := range append(p.more, p.app) {
+		a.play.Mark()
+	}
 }
 
 // data is a folder that goes away afterwards. A map may still be on its way into it when the server has stopped.
@@ -174,7 +183,7 @@ func alone(t *testing.T, c config.Config) *place {
 		}
 		a.Close()
 	})
-	p := &place{t, "http://" + c.Addr, a, c}
+	p := &place{t: t, url: "http://" + c.Addr, app: a, conf: c}
 	soon(t, "the server is up", func() bool {
 		r, err := http.Get(p.url + "/readyz")
 		if err != nil {
@@ -326,7 +335,7 @@ func TestTheDoor(t *testing.T) {
 	if r, err := browser.Get(p.url + "/pair/" + code); err != nil || r.Header.Get("Location") != "/signup#invite="+code {
 		t.Fatalf("the invitation leads to %v, %v", r, err)
 	}
-	in := map[string]string{"name": "Friend", "email": "friend@example.com", "password": "a boat full of bees", "invite": code}
+	in := map[string]string{"name": "Friend", "born": "1990-05-17", "email": "friend@example.com", "password": "a boat full of bees", "invite": code}
 	// a username is one word that anybody can type
 	for _, name := range []string{"Two Words", "a@b", "x", "-dash", "Ünal", "waytoolongtobeausernamehere"} {
 		wrong := maps.Clone(in)
@@ -483,7 +492,7 @@ func TestSomebodyMakesAnAccountAndLosesThePassword(t *testing.T) {
 	}
 	const word = "a boat full of bees"
 	up := func(name, email, password string) *http.Response {
-		return p.post("/api/signup", map[string]string{"name": name, "email": email, "password": password})
+		return p.post("/api/signup", map[string]string{"name": name, "born": "1990-05-17", "email": email, "password": password})
 	}
 	as(up("Ada", "not an address", word), http.StatusUnprocessableEntity)
 	as(up("Ada", "ada@example.com", "short"), http.StatusUnprocessableEntity)
@@ -581,7 +590,7 @@ func TestTheHostIsWhoeverTheSettingsName(t *testing.T) {
 	word := "seven dusty lampshades"
 	up := func(name, email string) string {
 		t.Helper()
-		r := p.post("/api/signup", map[string]string{"name": name, "email": email, "password": word})
+		r := p.post("/api/signup", map[string]string{"name": name, "born": "1990-05-17", "email": email, "password": word})
 		if r.StatusCode != http.StatusNoContent {
 			t.Fatalf("%s: %d", name, r.StatusCode)
 		}
@@ -645,7 +654,7 @@ func TestSignUpsAreClosedForEverybodyButTheHost(t *testing.T) {
 	}
 	// not with a password of one's own, whoever one says one is
 	for _, email := range []string{"boss@example.com", "other@example.com"} {
-		nobody.ask(http.StatusForbidden, "POST", "/api/signup", map[string]string{"name": "Thief", "email": email, "password": word}, nil)
+		nobody.ask(http.StatusForbidden, "POST", "/api/signup", map[string]string{"name": "Thief", "born": "1990-05-17", "email": email, "password": word}, nil)
 	}
 	// anybody can ask, all get the same answer, and only one gets a letter
 	for _, email := range []string{"other@example.com", "boss@example.com", "BOSS@example.com"} {

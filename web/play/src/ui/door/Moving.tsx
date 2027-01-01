@@ -1,6 +1,6 @@
 /** Where one lives: an address, one's house on the map, and what to put there. The first thing for whoever is new, and for whoever moves. */
 import { lazy, type PointerEvent, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import type { Blueprint, Draft, Household } from '@/rules/base/answers'
+import type { Blueprint, Draft, Household, Picked } from '@/rules/base/answers'
 import { bare, leftOut, ON_ROAD } from '@/rules/home/bare'
 import { toEarth, toPlan } from '@/rules/base/geo'
 import { inside } from '@/rules/home/house'
@@ -186,6 +186,7 @@ function Preview({ known, picked, id, plan, placed }: { known: Known; picked: Sp
 
 const SEARCHING = 'Looking for it…'
 const LEAVING = 'Moving in…'
+const PICKING = 'Picking a street…'
 const READING = 'Reading the plan…'
 const CARRYING = 'Carrying it in…'
 
@@ -193,20 +194,22 @@ const CARRYING = 'Carrying it in…'
 export function Moving({ onClose, onYou, onOut }: { onClose?: () => void; onYou?: () => void; onOut?: () => void }) {
   const me = useMe()
   const us = me?.homesIn === 'us'
+  const minor = !!me?.minor
   const { cash } = usePurse()
   const { data: blueprints, load } = useServer<Blueprint[]>('/api/blueprints', 'world')
   const { data: household } = useServer<Household | null>('/api/household', 'people')
   const [text, setText] = useState('')
   const [found, setFound] = useState<Found[] | null>(null)
   // from the map of the game one comes with a lot in mind
-  const [at, setAt] = useState<Spot | null>(going.to)
+  const [at, setAt] = useState<Spot | null>(minor ? null : going.to)
   const [picked, setPicked] = useState<Spot | null>(null)
   const { data: starters } = useServer<Starter[]>('/api/starters')
   const [chosen, setChosen] = useState<string | null>(null)
   const [fits, setFits] = useState<{ at: Spot; of: Record<string, Placed> } | null>(null)
   // the first one that fits, until somebody picks another
   const room = picked && fits?.at === picked ? fits.of : null
-  const plan = chosen ?? starters?.find((s) => room && room[s.id] && !room[s.id].why)?.id ?? 'starter:family'
+  const forced = minor && !!me?.household?.mine && !me.home // their house stands where they said, and comes along to where nobody knows them
+  const plan = chosen ?? (forced ? blueprints?.find((b) => b.who === me?.id && b.home)?.id : undefined) ?? starters?.find((s) => room && room[s.id] && !room[s.id].why)?.id ?? 'starter:family'
   const setPlan = (id: string) => setChosen(id)
   const [known, setKnown] = useState<Known | null>(null)
   const [drawn, setDrawn] = useState<{ id: string; plan: Plan } | null>(null)
@@ -266,6 +269,20 @@ export function Moving({ onClose, onYou, onOut }: { onClose?: () => void; onYou?
     await work().catch((e: Error) => setWrong(e.message))
     setBusy('')
   }
+  /** For whoever is under 18 there is no address to type: the server picks the street, and takes no other. */
+  const [offer, setOffer] = useState<Picked<Street> | null>(null)
+  const pick = (another = false) => run(PICKING, async () => {
+    const o = await call<Picked<Street>>('POST', '/api/settle/offer', { another })
+    going.to = null
+    setOffer(o)
+    setKnown({ of: o.at, street: o.street })
+    setAt(o.at)
+    setPicked(o.at)
+    setPlaced(null)
+    setQuarters(0)
+  })
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- there is nothing to choose before it is there
+  useEffect(() => { if (minor) void pick() }, [minor]) // eslint-disable-line react-hooks/exhaustive-deps
   const go = (f: Found) => {
     setAt(f.at)
     setKnown(null)
@@ -293,9 +310,9 @@ export function Moving({ onClose, onYou, onOut }: { onClose?: () => void; onYou?
       await load()
       setPlan(d.id)
       setBrought(null)
-      if (form.address?.trim()) setText(form.address)
+      if (form.address?.trim() && !minor) setText(form.address)
     })
-    if (form.address?.trim()) await search(form.address)
+    if (form.address?.trim() && !minor) await search(form.address)
   }
   /** A copy without its yard. The one with everything on it stays as it is. */
   const strip = () => run(READING, async () => {
@@ -317,15 +334,15 @@ export function Moving({ onClose, onYou, onOut }: { onClose?: () => void; onYou?
   return (
     <>
       {picking && <Suspense><Editor onClose={() => (setPicking(false), void load())} pick={{ fits: room, use: (id) => { void load(); setPlan(id); setQuarters(0); setPicking(false) } }} /></Suspense>}
-      {at && (picked && known ? <Preview known={known} picked={picked} id={plan} plan={placed?.of === plan ? placed.plan ?? shown : null} placed={placed} /> : <Plat key={`${at.lat} ${at.lon}`} at={at} picked={picked} known={known} setKnown={(k) => { setKnown(k); if (going.to) setPicked(houseAt(k, going.to)); going.to = null }} onPick={(p) => (setPicked(p), setPlaced(null), setQuarters(0))} />)}
+      {at && (!minor || offer) && (picked && known ? <Preview known={known} picked={picked} id={plan} plan={placed?.of === plan ? placed.plan ?? shown : null} placed={placed} /> : <Plat key={`${at.lat} ${at.lon}`} at={at} picked={picked} known={known} setKnown={(k) => { setKnown(k); if (going.to) setPicked(houseAt(k, going.to)); going.to = null }} onPick={(p) => (setPicked(p), setPlaced(null), setQuarters(0))} />)}
       <div className="title moving">
         <ol className="way" aria-label="Steps">
-          {['Address', 'Lot', 'House'].map((s, i) => <li key={s} aria-current={i === step ? 'step' : undefined} data-done={i < step || undefined}>{s}</li>)}
+          {!minor && ['Address', 'Lot', 'House'].map((s, i) => <li key={s} aria-current={i === step ? 'step' : undefined} data-done={i < step || undefined}>{s}</li>)}
         </ol>
         <header>
-          <h1>{[onClose ? 'Where to?' : 'Where do you live?', 'Which one is yours?', 'What stands there?'][step]}</h1>
+          <h1>{minor ? 'Your new street' : [onClose ? 'Where to?' : 'Where do you live?', 'Which one is yours?', 'What stands there?'][step]}</h1>
           <Info key={step} about={['your address', 'finding your lot', 'your house'][step]}>
-            {step === 0 && <>
+            {step === 0 && !minor && <>
               <p>The house stands where it stands on the real earth, with your street around it. Not your real street? Any other one{us ? ' in the country' : ' on earth'} will do.</p>
               <p>Only the street and the town are looked up elsewhere. The number stays on this server, and nobody else gets to see where you live or what it looks like inside.</p>
             </>}
@@ -334,13 +351,19 @@ export function Moving({ onClose, onYou, onOut }: { onClose?: () => void; onYou?
             {onClose && <p>Your things and your money come along. Everybody has one lot. The first is free, and so is another one for a day after that, in case it was the wrong one.</p>}
           </Info>
         </header>
-        {!at && <p>Your story starts at your own front door. The house number never leaves this server.</p>}
-        {!at && us && !brought && <p className="hint">Homes are in the United States for now, and we are working on the rest of the world. You can travel all of it already.</p>}
-        {step < 2 && !brought && <form onSubmit={(e) => (e.preventDefault(), void search(text))}>
+        {minor && <>
+          <p>{offer ? <><b>{offer.name || 'A street'}, near {offer.town}.</b> </> : ''}You’re under 18, so we pick the street: that way nobody can find your real home through the game.</p>
+          {forced && <p>Your house, your things and your money come along, and it costs nothing.</p>}
+          {busy === PICKING && !offer && <Waiting say={busy} />}
+          <button disabled={!!busy} onClick={() => void pick(!!offer)}>{busy === PICKING ? busy : offer ? 'Another street' : 'Try again'}</button>
+        </>}
+        {!minor && !at && <p>Your story starts at your own front door. The house number never leaves this server.</p>}
+        {!minor && !at && us && !brought && <p className="hint">Homes are in the United States for now, and we are working on the rest of the world. You can travel all of it already.</p>}
+        {!minor && step < 2 && !brought && <form onSubmit={(e) => (e.preventDefault(), void search(text))}>
           <label>Address<input type="text" autoFocus autoComplete="off" enterKeyHint="search" placeholder="Number, street, town" value={text} onChange={(e) => setText(e.target.value)} /></label>
           <button disabled={!!busy || text.trim().length < 2}>Search</button>
         </form>}
-        {step === 0 && !brought && <>
+        {!minor && step === 0 && !brought && <>
           <button disabled={!!busy} onClick={() => file.current?.click()}>Bring your house as a file</button>
           <input ref={file} type="file" hidden accept=".json,application/json" onChange={(e) => { void read(e.target.files?.[0]); e.target.value = '' }} />
           <p className="hint">If it has its address in it, there is nothing to search for.</p>
@@ -380,20 +403,20 @@ export function Moving({ onClose, onYou, onOut }: { onClose?: () => void; onYou?
                 {placed.yard && !own?.craft && <button disabled={!!busy} onClick={() => void strip()}>Use a copy without its yard</button>}
               </div>
             )}
-            {placed && !placed.why && !plan.startsWith('starter') && placed.share > 0 && placed.share < 0.6 && <p className="hint">The plan covers {Math.round(placed.share * 100)}% of the house on the map. Is it the right one, and the right way around?</p>}
+            {!minor && placed && !placed.why && !plan.startsWith('starter') && placed.share > 0 && placed.share < 0.6 && <p className="hint">The plan covers {Math.round(placed.share * 100)}% of the house on the map. Is it the right one, and the right way around?</p>}
             {start && !shed && !placed?.why && <p className="hint">There is no room behind it for the shed. The hatch goes in the yard.</p>}
             {placed?.road && !placed.why && <p className="hint"><b>{ON_ROAD}</b> Turn it, or pick another lot, if you don’t want cars in the hall.</p>}
             {placed?.left && !placed.why && <p className="hint">{leftOut(placed.left)}</p>}
             {asks && stops ? <Sure all={missing} busy={!!busy} onFill={mine && shown ? () => void run(CARRYING, async () => { const left = await addMissing(mine, shown); setRound((n) => n + 1); if (left.some((l) => l.stops)) throw new Error('There was no room for the rest. Make some in the Editor') }) : undefined} onBack={() => setAsks(false)} onAnyway={() => void moveIn()} />
               : missing.length > 0 && <div className="short" data-stops={stops || undefined}><p><b>{tell(missing)}</b></p><Lacking all={missing} /></div>}
-            <button onClick={() => (setPicked(null), setPlaced(null), setQuarters(0))}>Not my lot: back to the map</button>
+            {!minor && <button onClick={() => (setPicked(null), setPlaced(null), setQuarters(0))}>Not my lot: back to the map</button>}
           </>
         )}
         {onClose && step === 2 && <p className="hint">The beds you dug and the pins on your map stay behind.{household && household.people.length > 1 && ' Whoever lives with you comes along.'}</p>}
         <p role="alert" className="wrong">{wrong}</p>
         {onClose && <button onClick={onClose}>Stay where I am</button>}
-        {onYou && !at && <button onClick={onYou}>Back to how you look</button>}
-        {onOut && !at && <button type="button" className="plain" onClick={onOut}>Sign out</button>}
+        {onYou && (!at || minor) && <button onClick={onYou}>Back to how you look</button>}
+        {onOut && (!at || minor) && <button type="button" className="plain" onClick={onOut}>Sign out</button>}
       </div>
     </>
   )

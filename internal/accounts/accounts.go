@@ -52,7 +52,7 @@ const (
 	Cookie = accounts.Cookie
 )
 
-const columns = "id, name, looks, host, home, admin"
+const columns = "id, name, looks, host, home, admin, aged, minor_until"
 
 type Config struct {
 	Open, Dev bool
@@ -216,10 +216,13 @@ func (s *Service) taken(ctx context.Context, name string, but *string) (is bool,
 	return
 }
 
-// Add is for somebody new. The first one here is the host, unless the settings say who that is.
+// Add is for somebody new, who is grown up. The first one here is the host, unless the settings say who that is.
 func (s *Service) Add(ctx context.Context, name string) (*Account, error) {
-	return s.add(ctx, name, false)
+	return s.add(ctx, name, false, &age{})
 }
+
+// age is what is known of somebody's age: until when they are a minor, if they are. None at all for whoever wasn't asked yet.
+type age struct{ until *time.Time }
 
 // A username is one word that anybody can type: to sign in, and to name somebody in the chat. Nothing in it looks like something else, and
 // without an @ it is never taken for an address.
@@ -269,7 +272,7 @@ func (s *Service) posing(ctx context.Context, name string, id *string) (bool, er
 var errPosing = web.Refuse(http.StatusConflict, "That one could be taken for an admin. Pick another")
 
 // exactly: that very name, or none at all.
-func (s *Service) add(ctx context.Context, name string, exactly bool) (*Account, error) {
+func (s *Service) add(ctx context.Context, name string, exactly bool, is *age) (*Account, error) {
 	if !exactly {
 		name = strings.Trim(cut(strings.TrimLeft(unusual.ReplaceAllString(name, "-"), "-_"), 24), "-")
 	}
@@ -316,7 +319,11 @@ func (s *Service) add(ctx context.Context, name string, exactly bool) (*Account,
 		if err != nil {
 			return err
 		}
-		_, err = s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.accounts (id, name, host) VALUES ($1, $2, $3)", id, free, host == nil && s.cfg.Admin == "")
+		var until *time.Time
+		if is != nil {
+			until = is.until
+		}
+		_, err = s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.accounts (id, name, host, aged, minor_until) VALUES ($1, $2, $3, $4, $5)", id, free, host == nil && s.cfg.Admin == "", is != nil, until)
 		return err
 	})
 	if err != nil {

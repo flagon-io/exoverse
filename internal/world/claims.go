@@ -26,6 +26,8 @@ type claim struct {
 	Outline []Point
 	Account string
 	Created time.Time
+	// Offered: it was picked for somebody under 18, and isn't an address they typed or clicked.
+	Offered bool
 }
 
 func (c claim) tile() Tile { t, _ := geo.ParseTile(c.Tile); return t }
@@ -33,7 +35,7 @@ func (c *claim) turn(by float64) {
 	c.Outline = geo.Map(c.Outline, func(p Point) Point { return geo.Turned(0, 0, by, p) })
 }
 
-const claimColumns = "SELECT plot, tile, outline, account, created_at AS created FROM world.claims "
+const claimColumns = "SELECT plot, tile, outline, account, created_at AS created, offered FROM world.claims "
 
 // Held is what the others get to know of a claim. Who and Name are empty for whoever has no business knowing where they live.
 type Held struct {
@@ -110,9 +112,10 @@ type Terms struct {
 }
 
 // terms says them for somebody and a lot, and which one they have now. stays: it is the one they have, however the map draws it today. For a
-// day after somebody got a lot another one costs nothing, as one can click the wrong house. in: how the lot lies on earth.
-func (s *Service) terms(ctx context.Context, who string, plot land.Plot, in geo.Anchor) (t Terms, had *claim, stays bool, err error) {
-	c, ok, err := database.One[claim](ctx, s.db.Q(ctx), claimColumns+"WHERE account = $1", who)
+// day after somebody got a lot another one costs nothing, as one can click the wrong house, and nor does it for somebody who has to move
+// (offers.go). in: how the lot lies on earth.
+func (s *Service) terms(ctx context.Context, who *accounts.Account, plot land.Plot, in geo.Anchor) (t Terms, had *claim, stays bool, err error) {
+	c, ok, err := database.One[claim](ctx, s.db.Q(ctx), claimColumns+"WHERE account = $1", who.ID)
 	if err != nil || !ok {
 		return t, nil, false, err
 	}
@@ -124,7 +127,7 @@ func (s *Service) terms(ctx context.Context, who string, plot land.Plot, in geo.
 	if err := s.db.Q(ctx).QueryRow(ctx, "SELECT created_at > now() - interval '1 day' FROM world.claims WHERE plot = $1", c.Plot).Scan(&fresh); err != nil {
 		return t, nil, false, err
 	}
-	if fresh {
+	if fresh || who.Minor() && !c.Offered {
 		t.Price = 0
 	}
 	return t, &c, false, nil
@@ -170,9 +173,19 @@ func (s *Service) claim(ctx context.Context, till *owed.Till, who *accounts.Acco
 				return s.isOf(ctx, c.Account)
 			}
 		}
-		is, had, stays, err := s.terms(ctx, who.ID, plot, t.Frame(by))
+		is, had, stays, err := s.terms(ctx, who, plot, t.Frame(by))
 		if err != nil || stays {
 			return err
+		}
+		if who.Minor() {
+			if o, ok, err := s.pending(ctx, who.ID); err != nil {
+				return err
+			} else if !ok || o.Plot != plot.ID {
+				return errOffered
+			}
+			if _, err := s.db.Q(ctx).Exec(ctx, "DELETE FROM world.offers WHERE account = $1", who.ID); err != nil {
+				return err
+			}
 		}
 		if price = is.Price; price > agreed {
 			return web.Refuse(http.StatusConflict, "This lot costs $%d. Look at it again before you move", price)
@@ -191,7 +204,7 @@ func (s *Service) claim(ctx context.Context, till *owed.Till, who *accounts.Acco
 				since = was
 			}
 		}
-		if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO world.claims (plot, tile, outline, account, created_at) VALUES ($1, $2, $3, $4, $5)", plot.ID, t.String(), geo.Map(plot.Outline, func(p Point) Point { return geo.Turned(0, 0, -by, p) }), who.ID, since); err != nil {
+		if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO world.claims (plot, tile, outline, account, created_at, offered) VALUES ($1, $2, $3, $4, $5, $6)", plot.ID, t.String(), geo.Map(plot.Outline, func(p Point) Point { return geo.Turned(0, 0, -by, p) }), who.ID, since, who.Minor()); err != nil {
 			return err
 		}
 		if err := s.giveRoom(ctx, t, geo.Map(plot.Outline, func(p Point) Point { return geo.Turned(0, 0, -by, p) })); err != nil {
@@ -326,12 +339,19 @@ type About struct {
 	Why string `json:"why,omitzero"`
 }
 
-func (s *Service) about(ctx context.Context, who string, l *lot) (*About, error) {
+func (s *Service) about(ctx context.Context, who *accounts.Account, l *lot) (*About, error) {
 	in := l.tile.Frame(l.turn)
 	out := &About{At: in.ToEarth(geo.Middle(l.plot.Outline))}
 	err := s.mayLive(out.At)
 	if web.IsRefused(err) {
 		out.Why = err.Error()
+	}
+	if who.Minor() && out.Why == "" {
+		if err := s.mayTry(ctx, who, out.At); web.IsRefused(err) {
+			out.Why = offerLine
+		} else if err != nil {
+			return nil, err
+		}
 	}
 	if out.Terms, _, _, err = s.terms(ctx, who, l.plot, in); err != nil || l.held == nil || l.held.Who == "" {
 		return out, err
@@ -384,6 +404,10 @@ func (s *Service) lotOf(ctx context.Context, at Where) (*lot, error) {
 func (s *Service) HomeOf(ctx context.Context, who *accounts.Account) (*Home, error) {
 	if who.Home == nil {
 		return nil, nil
+	}
+	// as good as none, until they have one that was picked for them
+	if is, err := s.mustMove(ctx, who); err != nil || is {
+		return nil, err
 	}
 	a, err := s.Anchor(ctx)
 	if a == nil {

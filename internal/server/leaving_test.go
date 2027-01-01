@@ -19,7 +19,7 @@ import (
 // signUp makes an account with a password, the way a browser does.
 func (p *place) signUp(name string) *somebody {
 	p.t.Helper()
-	r := p.post("/api/signup", map[string]string{"name": name, "email": strings.ToLower(name) + "@example.com", "password": said + " " + name[:1]})
+	r := p.post("/api/signup", map[string]string{"name": name, "born": "1990-05-17", "email": strings.ToLower(name) + "@example.com", "password": said + " " + name[:1]})
 	if r.StatusCode != http.StatusNoContent {
 		p.t.Fatal(name, r.StatusCode)
 	}

@@ -142,7 +142,9 @@ func (s *Service) Slowly(ctx context.Context, what, who string, most int, in tim
 
 // Tidy throws away what is over: links that ran out, what was counted, and accounts that were deleted a while ago.
 func (s *Service) Tidy(ctx context.Context) error {
-	for _, sql := range []string{"DELETE FROM accounts.letters WHERE expires_at < now()", "DELETE FROM accounts.tries WHERE since < now() - interval '1 day'"} {
+	for _, sql := range []string{"DELETE FROM accounts.letters WHERE expires_at < now()", "DELETE FROM accounts.tries WHERE since < now() - interval '1 day'",
+		// whoever is 18 is like everybody else, and nobody can tell that they weren't
+		"UPDATE accounts.accounts SET minor_until = NULL WHERE minor_until <= now()"} {
 		if _, err := s.db.Q(ctx).Exec(ctx, sql); err != nil {
 			return err
 		}
@@ -299,7 +301,7 @@ func (s *Service) expect(ctx context.Context, name string) (a *Account, err erro
 			a, err = s.Get(ctx, l.Account)
 			return err
 		}
-		if a, err = s.add(ctx, name, false); err != nil {
+		if a, err = s.add(ctx, name, false, nil); err != nil {
 			return err
 		}
 		_, err = s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.logins (account, email, password) VALUES ($1, $2, $3)", a.ID, s.cfg.Admin, nobodys)
@@ -323,7 +325,7 @@ func (s *Service) Seed(ctx context.Context, all string) error {
 			return err
 		}
 		if a == nil {
-			if a, err = s.add(ctx, name, true); err != nil {
+			if a, err = s.add(ctx, name, true, &age{}); err != nil {
 				return err
 			}
 		}
@@ -394,11 +396,25 @@ func (s *Service) loginRoutes(mux *http.ServeMux) {
 		return web.Done(w)
 	}
 
+	// Asked before anything else, so that whoever gets no account hasn't typed anything else yet.
+	door("POST /api/signup/age", 256, func(w http.ResponseWriter, r *http.Request) error {
+		var in struct {
+			Born string `json:"born"`
+		}
+		if err := web.Read(w, r, 256, &in); err != nil {
+			return err
+		}
+		if _, err := ask(w, r, in.Born); err != nil {
+			return err
+		}
+		return web.Done(w)
+	})
 	door("POST /api/signup", 8192, func(w http.ResponseWriter, r *http.Request) error {
 		var in struct {
 			Name     string `json:"name"`
 			Email    string `json:"email"`
 			Password string `json:"password"`
+			Born     string `json:"born"`
 			Invite   string `json:"invite,omitzero"`
 		}
 		if err := web.Read(w, r, 8192, &in); err != nil {
@@ -407,6 +423,10 @@ func (s *Service) loginRoutes(mux *http.ServeMux) {
 		ctx := r.Context()
 		if in.Invite == "" && !s.cfg.Open {
 			return web.Refuse(http.StatusForbidden, "This world takes nobody in without an invitation")
+		}
+		until, err := ask(w, r, in.Born)
+		if err != nil {
+			return err
 		}
 		if err := good(in.Password, in.Name, in.Email); err != nil {
 			return web.About("password", err)
@@ -433,7 +453,7 @@ func (s *Service) loginRoutes(mux *http.ServeMux) {
 					return errInvitation
 				}
 			}
-			if a, err = s.add(ctx, in.Name, true); err != nil {
+			if a, err = s.add(ctx, in.Name, true, &age{until}); err != nil {
 				return web.About("name", err)
 			}
 			if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.logins (account, email, password) VALUES ($1, $2, $3)", a.ID, email, word); err != nil {
@@ -557,7 +577,7 @@ func (s *Service) loginRoutes(mux *http.ServeMux) {
 		return enter(w, r, l.Account)
 	})
 
-	mux.Handle("POST /api/signout", s.API(func(w http.ResponseWriter, r *http.Request, me *Player) error {
+	mux.Handle("POST /api/signout", s.Early(func(w http.ResponseWriter, r *http.Request, me *Player) error {
 		if _, err := s.Forget(r.Context(), me.ID, me.Session.ID); err != nil {
 			return err
 		}

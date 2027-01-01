@@ -36,7 +36,13 @@ func (s *Service) Save(ctx context.Context, w *saved.World) (err error) {
 // Load puts what was saved in the place of what is here.
 func (s *Service) Load(ctx context.Context, w *saved.World) error {
 	q := s.db.Q(ctx)
-	for _, sql := range []string{"DELETE FROM world.asked", "DELETE FROM world.keys", "DELETE FROM world.housemates", "DELETE FROM world.homes", "DELETE FROM world.claims", "DELETE FROM world.blueprints", "DELETE FROM world.goods"} {
+	// a saved world doesn't say which lots were picked for somebody: that would say who is under 18
+	type picked struct{ Plot, Account string }
+	offered, err := database.All[picked](ctx, q, "SELECT plot, account FROM world.claims WHERE offered")
+	if err != nil {
+		return err
+	}
+	for _, sql := range []string{"DELETE FROM world.offers", "DELETE FROM world.asked", "DELETE FROM world.keys", "DELETE FROM world.housemates", "DELETE FROM world.homes", "DELETE FROM world.claims", "DELETE FROM world.blueprints", "DELETE FROM world.goods"} {
 		if _, err := q.Exec(ctx, sql); err != nil {
 			return err
 		}
@@ -51,6 +57,11 @@ func (s *Service) Load(ctx context.Context, w *saved.World) error {
 	}
 	for _, c := range w.Claims {
 		if _, err := q.Exec(ctx, "INSERT INTO world.claims (plot, tile, outline, account, created_at) VALUES ($1, $2, $3::text::jsonb, $4, $5)", c.Plot, c.Tile, c.Outline, c.Account, saved.When(c.Created)); err != nil {
+			return err
+		}
+	}
+	for _, o := range offered {
+		if _, err := q.Exec(ctx, "UPDATE world.claims SET offered = true WHERE plot = $1 AND account = $2", o.Plot, o.Account); err != nil {
 			return err
 		}
 	}

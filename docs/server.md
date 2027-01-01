@@ -188,7 +188,7 @@ The dashboard *Exoverse* (`.deploy/observe/dashboards`) has requests, errors, pl
 | Page | What |
 | --- | --- |
 | `/login` | Where everybody ends up who isn't signed in. `?return_to=/account/apps` leads there afterwards; only to pages of this server |
-| `/signup` | A new account. Without `OPEN` it says that sign-ups are closed, unless the address has an invitation: `/signup#invite=…`. Until the host has an account it has "I run this world" as well: a name and the address in `ADMIN_EMAIL` get a letter, and the password is chosen with that. Every address gets the same answer, and typing somebody else's leads nowhere |
+| `/signup` | A new account. It asks [when somebody was born](#how-old-somebody-is) before anything else. Without `OPEN` it says that sign-ups are closed, unless the address has an invitation: `/signup#invite=…`. Until the host has an account it has "I run this world" as well: a name and the address in `ADMIN_EMAIL` get a letter, and the password is chosen with that. Every address gets the same answer, and typing somebody else's leads nowhere |
 | `/pair/…` | Where links and QR codes lead. One into a home goes on to `/signup#invite=…`, which says whose home it is and nothing about where; whoever is signed in is asked in the game. It works once, for a day, and also while sign-ups are closed ([living together](homes.md#living-together)) |
 | `/account`, `/account/apps`, `/settings/sound`, `/editor`, `/explore`, `/social` … | What opens over the title, for whoever is signed in; everybody else comes by way of `/login`. All of them: `web/play/src/ui/panels.ts` |
 | `/password_reset`, `/password_reset/new#code=…` | A letter with a link, and what it leads to. Whoever is signed in gets to `/account/password` instead of the first. The new password ends every session, device and connected app of the account |
@@ -202,6 +202,20 @@ A username is 2 to 24 letters, digits, `-` and `_`, with a letter or digit first
 Codes stand behind the `#`, which no browser sends along, so they are in no log. Whoever is signed in and opens `/login` or `/signup` goes straight on, so the site links to those two. A letter tells somebody when their password or their email was changed.
 Each page is written out whole when the client is built, with its form in it, and the scripts take over from there.
 A link to any page of the game, an invitation too, shows a card with a picture where it is sent. It says nothing about who sent it or where they live. Those cards want whole addresses, so the server writes its own into these pages: `PUBLIC_URL`, or the one it was asked at.
+
+### How old somebody is
+
+Accounts are for people of 13 and older (`internal/accounts/age.go`, `internal/server/age_test.go`).
+
+- **The question comes first,** and says nothing about what the answer is for. The server looks at the date, at `POST /api/signup/age` and again at `POST /api/signup`, with an invitation as well as without. Its day is the one where it comes last on earth.
+- **Under 13 there is no account.** The answer is that we can't make one, and not why. Nothing typed is kept or logged. A cookie that only says `1` stays in that browser for a day, and until then no other date is taken there. Another browser doesn't have it: nobody can hold that up without keeping something about a child.
+- **The date of birth is kept nowhere.** An account has `aged`, that somebody answered, and for whoever is under 18 `minor_until`: the first of the month after their 18th birthday, so that the birthday can't be read from it. Once it has passed it is emptied.
+- **Nobody else is told.** Only `GET /api/me` and one's own data file say it. It is not on a player's page, not in the console and not in a saved world.
+- **Whoever had an account before this** is asked once, before they can do anything else, admins too. Until then the server answers nothing but that question, signing out, one's own data and deleting the account, and the game's line and apps stay shut. Somebody under 13 is deleted at once, with everything in the account. The host's account can't be, as the world is theirs: it is signed out everywhere, and is asked again.
+- **Whoever is under 18 types no address.** The server picks a street for them, around a capital ([how](homes.md#somebody-under-18)).
+- **A mistyped date** can't be changed yet, not by the host either. So the game reads it back before it counts.
+
+This is what the game does, and not a statement on what any law asks for.
 
 ### What a server says about itself
 
@@ -321,6 +335,8 @@ Cloudflare in front takes what is too big for one machine.
 Under Account in the menu everybody can download what there is about them, and delete their account (`internal/accounts/leaving.go`, `internal/server/leaving.go`).
 
 **The file** (`GET /api/me/data`) is one JSON. Each domain hands in its part (`whole` in `internal/clients/leaving`), so it is the same when they run apart. In it: the account with its email and browsers, friends and whoever was blocked by username, what they wrote in the last day, what they reported, apps, land, who lives with them, story and payments, bases, ideas, and each home as a file in [the open format](homes.md) (or as its plan, as long as its walls were never changed) with its earlier versions, its furniture and where it stands. Not in it: passwords, cookies, codes, tokens or a hash of any of them, the words and addresses of others, and that somebody reported them. A new table with something about players goes into the `whole` of its domain, and into its `forget`.
+
+Whoever is under 18 finds in it until when that is so.
 
 **Deleting** (`POST /api/me/leave`) asks for the password again. Every browser, link and app ends at once, and a letter says until when it can be taken back: for seven days, by signing in. Until then all of it stands as it was, the lot included. After that it goes: on that day, or the next time that somebody plays, as no clock wakes the server for it. Whoever never had a password types their username, and it is over right away, since they could not come back in. The host stays, and so does whoever has confirmed the address in `ADMIN_EMAIL`.
 

@@ -598,7 +598,7 @@ func TestWhatTheListsSayOfSomebody(t *testing.T) {
 			still()
 		}
 		if is.mark {
-			c.app.play.Mark()
+			c.mark()
 		}
 		for _, p := range c.others() {
 			name := p.nameOf()
@@ -702,7 +702,7 @@ func TestAPartyIsNotToldWhereSomebodyLives(t *testing.T) {
 	c.fellow.says(tower.at, nil)
 	c.fellow.hears("Ann", true)
 	soon(t, "they meet at the landmark", func() bool { got := ann(); return strings.Contains(got, `"spot"`) && strings.Contains(got, tower.name) })
-	c.app.play.Mark()
+	c.mark()
 	c.fellow.forget()
 	// she goes home, and for the others she is playing, somewhere, whatever it is that she passes
 	for _, at := range []geo.LatLon{road, on(150, 600), along(0)} {
@@ -713,7 +713,8 @@ func TestAPartyIsNotToldWhereSomebodyLives(t *testing.T) {
 			t.Errorf("on the way home the party reads %s", got)
 		}
 	}
-	c.app.play.Mark()
+	still()
+	c.mark()
 	if got := ann(); !strings.Contains(got, `"at":{"home":true}`) {
 		t.Errorf("at home the party reads %s", got)
 	}

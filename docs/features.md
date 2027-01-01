@@ -231,6 +231,7 @@ Each is a sight of its own from outside, in a void with threads and motes. You f
 
 A window over the menu, with a tab each: account, password, devices, connected apps (`ui/pages/settings`). Everything that opens over the title has an address, so that anything can link to it: `/account/apps`, `/settings/controller`, `/editor`, `/explore`, `/social`, `/comics`, `/achievements`, `/character` (`ui/panels.ts`). The frame is there before the server has answered, and what is on its way has its place already. The save file (`/api/save`) and webhooks (`/api/webhooks/tokens`) are for whoever runs a server, and have no page.
 
+- **When were you born** comes first at sign-up, and is made for typing: `1`, `jan` or `January`, then day and year without touching the mouse, or a whole date pasted (`ui/door/BirthDate.tsx`, `ui/door/months.ts`). The date is looked at once and not kept. Under 13 there is no account, and under 18 a street is picked for somebody, who never types an address ([how](server.md#how-old-somebody-is)).
 - **Signing in** at `/login`, `/signup` and `/password_reset`, with an email address and a password. A reset ends every session, device and connected app, and letters say when something changed ([how](server.md#coming-in)).
 - **Your data in one file:** homes in the open format, story, belongings, friends and what you wrote (`internal/server/leaving.go`).
 - **Deleting your account** takes your password, and can be taken back for seven days by signing in. [What goes and what stays](server.md#leaving-and-taking-everything-along).

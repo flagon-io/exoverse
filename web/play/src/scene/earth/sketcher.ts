@@ -19,7 +19,11 @@ export function getReady() {
     early.push(w)
     w.onerror = () => { const k = early.indexOf(w); if (k >= 0) early.splice(k, 1); w.terminate() }
   }
-  setTimeout(() => { for (const w of early.splice(0)) w.terminate() }, 30_000)
+  setTimeout(dismiss, 30_000)
+}
+/** Sends those home that nobody has given a tile. */
+export function dismiss() {
+  for (const w of early.splice(0)) w.terminate()
 }
 
 export function startSketcher() {

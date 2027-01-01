@@ -21,7 +21,7 @@ export const me = () => state
 export const useMe = () => useSyncExternalStore((l) => (listeners.add(l), () => void listeners.delete(l)), me, me)
 const set = (next: Me) => {
   state = next
-  save(LAST, { ...next, kept: {}, email: undefined }, localStorage)
+  save(LAST, { ...next, kept: {}, email: undefined, minor: undefined }, localStorage)
   listeners.forEach((l) => l())
 }
 /** Where one lives, if that isn't the house one's own world is laid out from. */

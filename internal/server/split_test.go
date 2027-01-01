@@ -97,6 +97,10 @@ func apart(t *testing.T, c config.Config) *place {
 		t.Fatal(err)
 	}
 	p := alone(t, front)
+	p.more = []*App{p.app}
+	for _, one := range parts {
+		p.more = append(p.more, one)
+	}
 	a := parts["accounts"]
 	p.app = &App{cfg: c, log: p.app.log, db: a.db, who: a.who, social: a.social, players: a.players, story: parts["story"].story, comics: parts["story"].comics,
 		world: parts["homes"].world, house: parts["homes"].house, space: parts["space"].space, ideas: parts["ideas"].ideas, agent: parts["apps"].agent, play: parts["gateway"].play, live: parts["gateway"].live, homes: parts["gateway"].homes}
@@ -127,7 +131,7 @@ func twice(t *testing.T, c config.Config) *place {
 		r.Out.Host = r.In.Host
 	}})
 	t.Cleanup(front.Close)
-	return &place{t, front.URL, a.app, c}
+	return &place{t, front.URL, a.app, c, []*App{b.app}}
 }
 
 func TestMain(m *testing.M) {

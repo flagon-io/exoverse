@@ -23,7 +23,8 @@ const House = "house"
 const Cookie = "house"
 
 // Account is a player. Host: runs this world. Admin: looks after it as well; use Runs, since the host does that anyway. Home: House, or the
-// id of a lot of theirs.
+// id of a lot of theirs. Aged: they have said when they were born, and nobody plays before that. Until: when somebody under 18 isn't any more.
+// Both are for the server alone.
 type Account struct {
 	ID    string         `json:"id"`
 	Name  string         `json:"name"`
@@ -31,10 +32,15 @@ type Account struct {
 	Host  bool           `json:"host"`
 	Home  *string        `json:"home"`
 	Admin bool           `json:"admin"`
+	Aged  bool           `json:"aged"`
+	Until *time.Time     `json:"until,omitzero"`
 }
 
 // Runs says whether somebody looks after this world: its host, or an admin.
 func (a *Account) Runs() bool { return a.Host || a.Admin }
+
+// Minor says whether somebody is under 18. Whoever hasn't said how old they are counts as one.
+func (a *Account) Minor() bool { return !a.Aged || a.Until != nil && time.Now().Before(*a.Until) }
 
 // Session is a browser that is in.
 type Session struct {
@@ -342,6 +348,18 @@ type Handler func(w http.ResponseWriter, r *http.Request, me *Player) error
 
 // API lets only paired browsers in, and only from our own pages.
 func (c *Client) API(do Handler) http.Handler {
+	return c.Early(func(w http.ResponseWriter, r *http.Request, me *Player) error {
+		if !me.Aged {
+			return errUnasked
+		}
+		return do(w, r, me)
+	})
+}
+
+var errUnasked = web.Refuse(http.StatusForbidden, "Say when you were born first")
+
+// Early is the same for the little that somebody can do who hasn't said yet when they were born: say so, look at who they are, and leave.
+func (c *Client) Early(do Handler) http.Handler {
 	return web.Handle(c.log, func(w http.ResponseWriter, r *http.Request) error {
 		me, err := c.Who(r.Context(), r)
 		if err != nil {

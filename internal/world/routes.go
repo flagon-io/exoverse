@@ -342,7 +342,7 @@ func (s *Service) Routes(mux *http.ServeMux) {
 		if err != nil {
 			return err
 		}
-		out, err := s.about(r.Context(), me.ID, l)
+		out, err := s.about(r.Context(), &me.Account, l)
 		if err != nil {
 			return err
 		}

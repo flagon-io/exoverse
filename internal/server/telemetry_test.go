@@ -86,7 +86,7 @@ func TestTelemetryNamesNobody(t *testing.T) {
 		_ = got.Body.Close()
 		return got
 	}
-	in := send("POST", "/api/signup", fmt.Sprintf(`{"name":%q,"email":%q,"password":%q}`, name, email, word), "")
+	in := send("POST", "/api/signup", fmt.Sprintf(`{"name":%q,"email":%q,"password":%q,"born":"1990-05-17"}`, name, email, word), "")
 	if in.StatusCode != http.StatusNoContent || len(in.Cookies()) != 1 {
 		t.Fatalf("signing up: %d", in.StatusCode)
 	}

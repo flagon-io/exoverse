@@ -43,6 +43,9 @@ type Me struct {
 	Kept      accounts.Kept `json:"kept"`
 	// HomesIn is where homes may stand in this world, if not anywhere.
 	HomesIn string `json:"homesIn,omitzero"`
+	// Ask: they have to say when they were born before anything else. Minor: they are under 18, and get a street picked for them.
+	Ask   bool `json:"ask,omitzero"`
+	Minor bool `json:"minor,omitzero"`
 }
 
 // Somebody is anyone who lives in this world. Home is for those who live there or have a key to it. At, where they are while they play, is for
@@ -78,9 +81,9 @@ type address struct {
 }
 
 func (a *App) meRoutes(mux *http.ServeMux) {
-	mux.Handle("GET /api/me", a.who.API(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+	mux.Handle("GET /api/me", a.who.Early(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
 		ctx := r.Context()
-		out := Me{ID: me.ID, Name: me.Name, Looks: me.Looks, Host: me.Host, Admin: me.Runs(), God: a.who.God(&me.Account), Dev: a.cfg.Dev, Of: me.Name}
+		out := Me{ID: me.ID, Name: me.Name, Looks: me.Looks, Host: me.Host, Admin: me.Runs(), God: a.who.God(&me.Account), Dev: a.cfg.Dev, Of: me.Name, Ask: !me.Aged, Minor: me.Aged && me.Minor()}
 		if a.cfg.HomesIn != world.Anywhere {
 			out.HomesIn = a.cfg.HomesIn
 		}

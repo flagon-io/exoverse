@@ -8,6 +8,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type ComponentProps, type ReactNode, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { call } from '@/state/live'
+import { BirthDate } from './BirthDate'
+import { dateOf, MONTHS, monthOf } from './months'
 
 type No = Error & { status?: number; field?: string }
 type Fields = Record<string, string>
@@ -51,11 +53,64 @@ export const USERNAME = { minLength: 2, maxLength: 24, pattern: '[A-Za-z0-9][A-Z
 /** What is missing, in words of our own, in the same place as what the server says. */
 const lacking = (i: HTMLInputElement) => {
   const v = i.validity
+  if (i.name in BORN) return 'It takes a month, a day and a year'
   if (v.valueMissing) return { who: 'Your username or email goes here', name: 'What should everybody call you?', email: 'Your email goes here', password: 'A password goes here' }[i.name] ?? 'This one is needed'
   if (v.patternMismatch) return 'Letters, digits, - and _, and a letter or digit first'
   if (v.typeMismatch) return 'That is not an email address'
   if (v.tooShort) return `At least ${i.minLength} characters, and there are ${i.value.length}`
   return i.validationMessage
+}
+
+const BORN = { month: 1, day: 1, year: 1 }
+/** Says which part of a date can't be. */
+const noDate = (f: Fields) => Object.assign(new Error(!monthOf(f.month) ? 'A month is a name, or a number from 1 to 12' : f.year.length < 4 ? 'The year takes all four digits' : 'There is no such day'), { status: 422, field: !monthOf(f.month) ? 'month' : f.year.length < 4 ? 'year' : 'day' })
+const inWords = (born: string) => { const [y, m, d] = born.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}` }
+
+/**
+ * Asks when somebody was born, by itself and without a word about which answer leads where. They read it once more before it is sent: nobody can
+ * change it later. What the server says then is for whoever asked.
+ */
+export function Born({ onSay, why, children }: { onSay: (born: string) => Promise<unknown>; why: string; children?: ReactNode }) {
+  const [typed, setTyped] = useState<Fields>({})
+  const [born, setBorn] = useState('')
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { if (born) title.current?.focus() }, [born])
+  if (born)
+    return (
+      <>
+        {/* Enter goes on from here, but not the one that is still held from before: it is there to be read */}
+        <h1 ref={title} tabIndex={-1} onKeyDown={(e) => { if (e.key === 'Enter' && !e.repeat) e.currentTarget.parentElement?.querySelector('form')?.requestSubmit() }}>{inWords(born)}</h1>
+        <p>Is that when you were born? You can’t change it later.</p>
+        <Form go="That’s right" busy="One moment…" onSend={() => onSay(born)}>{(wrong) => wrong.born && <p role="alert" className="refused">{wrong.born}</p>}</Form>
+        <p className="aside"><button type="button" onClick={() => setBorn('')}>Change it</button></p>
+      </>
+    )
+  return (
+    <>
+      {children}
+      <Form go="Go on" busy="One moment…" onSend={async (f) => { setTyped(f); const is = dateOf(f.month, f.day, f.year); if (!is) throw noDate(f); setBorn(is) }}>
+        {(all) => <BirthDate was={typed} wrong={all.born ?? all.month ?? all.day ?? all.year} hint={why} />}
+      </Form>
+    </>
+  )
+}
+
+/** For whoever has an account from before this was asked: nothing else goes before they have said it. */
+export function AskBorn() {
+  const [gone, setGone] = useState(false)
+  if (gone)
+    return (
+      <>
+        <h1>We can’t keep your account</h1>
+        <p role="status">It is closed, and nothing you typed just now was kept.</p>
+        <p className="aside"><a href="/login">Back to the door</a></p>
+      </>
+    )
+  return (
+    <Born why="We look at the date once, and don’t keep it." onSay={(born) => call<{ gone: boolean }>('POST', '/api/me/born', { born }).then((r) => (r.gone ? setGone(true) : location.reload()))}>
+      <p>One question before you go on. We ask everybody, and only once.</p>
+    </Born>
+  )
 }
 
 function Form({ go, busy: wait, onSend, children }: { go: string; busy: string; onSend: (f: Fields) => Promise<unknown>; children: (wrong: Fields) => ReactNode }) {
@@ -186,6 +241,9 @@ function Whose() {
 export function SignUp() {
   // the account is there, but the home it was meant for had filled up at that very moment
   const [late, setLate] = useState('')
+  const [born, setBorn] = useState('')
+  const [no, setNo] = useState('')
+  if (no) return <><h1>We can’t make an account for you</h1><p role="status">Nothing you typed was kept.</p></>
   if (late) return <Read title="You’re in, but not in that home" say={late} />
   return (
     <>
@@ -197,13 +255,14 @@ export function SignUp() {
         <Host />
       </div>
       <Whose />
-      <Form go="Create account" busy="Creating…" onSend={(f) => { const invite = behind('invite'); return call<{ say?: string } | undefined>('POST', '/api/signup', { name: f.name, email: f.email, password: f.password, ...(invite && { invite }) }).then((r) => { try { sessionStorage.setItem('house:new', '1') } catch { /* then the sky comes up for a moment */ } if (r?.say) setLate(r.say); else enter() }) }}>
+      {!born ? <Born why="We look at the date once, and don’t keep it." onSay={(at) => call('POST', '/api/signup/age', { born: at }).then(() => setBorn(at), (e: No) => { if (e.status !== 403) throw e; setNo(e.message) })} /> :
+      <Form go="Create account" busy="Creating…" onSend={(f) => { const invite = behind('invite'); return call<{ say?: string } | undefined>('POST', '/api/signup', { name: f.name, email: f.email, password: f.password, born, ...(invite && { invite }) }).then((r) => { try { sessionStorage.setItem('house:new', '1') } catch { /* then the sky comes up for a moment */ } if (r?.say) setLate(r.say); else enter() }) }}>
         {(wrong) => <>
           <Field label="Username" hint="Everybody gets to see it" {...USERNAME} type="text" name="name" required autoFocus autoComplete="username" wrong={wrong.name} />
           <Field label="Email" hint="Only for letters about your account" type="email" name="email" required autoComplete="email" wrong={wrong.email} />
           <Field label="Password" hint="At least 10 characters. A few words in a row make a good one" type="password" name="password" data-secret="" required minLength={10} autoComplete="new-password" wrong={wrong.password} />
         </>}
-      </Form>
+      </Form>}
     </>
   )
 }

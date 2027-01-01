@@ -46,6 +46,15 @@ func (s *Service) Load(ctx context.Context, w *saved.World, session string) erro
 	if err != nil {
 		return err
 	}
+	// nor how old anybody is: whoever isn't here is asked again
+	type person struct {
+		ID    string
+		Until *time.Time
+	}
+	people, err := database.All[person](ctx, q, "SELECT id, minor_until FROM accounts.accounts WHERE aged")
+	if err != nil {
+		return err
+	}
 	if _, err := q.Exec(ctx, "DELETE FROM accounts.accounts"); err != nil {
 		return err
 	}
@@ -70,6 +79,11 @@ func (s *Service) Load(ctx context.Context, w *saved.World, session string) erro
 	}
 	for _, a := range admins {
 		if _, err := q.Exec(ctx, "UPDATE accounts.accounts SET admin = true WHERE id = $1", a.ID); err != nil {
+			return err
+		}
+	}
+	for _, a := range people {
+		if _, err := q.Exec(ctx, "UPDATE accounts.accounts SET aged = true, minor_until = $2 WHERE id = $1", a.ID, a.Until); err != nil {
 			return err
 		}
 	}

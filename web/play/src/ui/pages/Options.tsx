@@ -100,7 +100,7 @@ export function Options({ onMove, part: open, onPart }: { onMove?: () => void; p
     <>
     <ul className="sections">
       {SECTIONS.map(([key, name, say, of]) => <li key={key}><button type="button" onClick={() => setAt(key)}><Icon of={of} size={34} /><span><b>{name}</b><small>{say}</small></span></button></li>)}
-      {onMove && <li><button type="button" onClick={onMove}><Icon of="home" size={34} /><span><b>Move house</b><small>Another address, or another house on it</small></span></button></li>}
+      {onMove && <li><button type="button" onClick={onMove}><Icon of="home" size={34} /><span><b>Move house</b><small>Another street, or another house on it</small></span></button></li>}
     </ul>
     <Edition />
     </>

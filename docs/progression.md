@@ -2805,6 +2805,7 @@ The chain that is there now stays playable until each new piece takes its place.
   - **Chosen over** friends and parties who see each other on any street. That is more fun, and the place where somebody vanishes each evening is their home.
   - **A stranger may ride along to somebody's home.** The pilot is told before landing, and it is up to them.
   - **What is left:** whoever lives with somebody or ever had a key can tell others; a house can be recognized by who knows it in real life; and somebody last seen at a Bureau next to few houses lives in one of few.
+- **Under 18 one lives on a street that was picked** (the user, January 1, 2027). No address is asked for, and a teenager at home in the game says nothing about where they are. Living with somebody at a real address takes that person's invitation. Accounts from before are asked once how old they are ([how](server.md#how-old-somebody-is)).
 - **No standing line of keys** (December 2026). The screen names a key only for what is right in front of you. Everything else is on the controls page.
 - **One set of actions, for keys and controllers** (December 2026). A button of a controller is a key by another name, so no quest or toy needs to know about it. Hints are written with keys, and shown with buttons to whoever has them in their hands.
 - **On foot, the jetpack is the only way to fly.** It comes with the ship (quest `ship`), and has a ceiling: 80 feet at first, 300 and 1,000 with better flames. It isn't fast either, until one buys fins. Free flight is for whoever runs the place.

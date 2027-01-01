@@ -90,7 +90,7 @@ func TestSomebodyNewComesByALinkIntoAHome(t *testing.T) {
 			t.Errorf("the link says %s", got)
 		}
 	}
-	in := map[string]string{"name": "Ben", "email": "ben@example.com", "password": said, "invite": code}
+	in := map[string]string{"name": "Ben", "born": "1990-05-17", "email": "ben@example.com", "password": said, "invite": code}
 	r := p.post("/api/signup", in)
 	if r.StatusCode != http.StatusNoContent || len(r.Cookies()) != 1 {
 		t.Fatalf("came in with %d", r.StatusCode)
@@ -507,7 +507,7 @@ func TestAHomeThatFillsUpAtThatVeryMoment(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	raw, _ := json.Marshal(map[string]string{"name": "Ben", "email": "ben@example.com", "password": said, "invite": code})
+	raw, _ := json.Marshal(map[string]string{"name": "Ben", "born": "1990-05-17", "email": "ben@example.com", "password": said, "invite": code})
 	r, err := http.Post(p.url+"/api/signup", "application/json", bytes.NewReader(raw))
 	if err != nil {
 		t.Fatal(err)

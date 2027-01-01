@@ -18,7 +18,11 @@ CREATE TABLE accounts.accounts (
   kept        jsonb NOT NULL DEFAULT '{}',
   created_at  timestamptz NOT NULL DEFAULT now(),
   -- when an account goes for good that whoever has it deleted. Signing in before then takes it back
-  leaves_at   timestamptz
+  leaves_at   timestamptz,
+  -- whether they have said when they were born. The date itself is kept nowhere, only the first of the month from which on they are 18, for
+  -- whoever isn't
+  aged        boolean NOT NULL DEFAULT false,
+  minor_until date
 );
 CREATE UNIQUE INDEX accounts_name ON accounts.accounts (lower(name));
 CREATE UNIQUE INDEX accounts_one_host ON accounts.accounts (host) WHERE host;
@@ -120,7 +124,16 @@ CREATE TABLE world.claims (
   -- in feet on its tile, as it was when it was claimed, so that nobody loses land to a new map
   outline     jsonb NOT NULL,
   account     uuid NOT NULL UNIQUE,
-  created_at  timestamptz NOT NULL DEFAULT now()
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  -- whether it was picked for them, and isn't an address that they typed or clicked
+  offered     boolean NOT NULL DEFAULT false
+);
+-- a lot that was picked for somebody under 18, and that they haven't moved to yet
+CREATE TABLE world.offers (
+  account     uuid PRIMARY KEY,
+  plot        text NOT NULL,
+  lat         double precision NOT NULL,
+  lon         double precision NOT NULL
 );
 CREATE INDEX claims_tile ON world.claims (tile);
 -- when somebody was last in a square of the map, in days since 1970: what nobody goes to is forgotten (internal/maps/keep.go). Not who.

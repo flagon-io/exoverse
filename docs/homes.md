@@ -112,6 +112,16 @@ In the United States for now: the fifty states, DC and Puerto Rico. Decided on 2
 - A coarse outline in the code answers nearly always. Close to Canada and Mexico the map is asked which country a map tile is in, never a home. If it doesn't answer, the outline decides.
 - `HOMES_IN=anywhere` lifts it, for a server of one's own. Homes that stand elsewhere already stay where they are.
 
+### Somebody under 18
+
+They don't say where they live, so that nobody can find it through the game (`internal/world/offers.go`).
+
+- **The server picks a lot** with a house on it that is free, within two miles of the middle of a capital where homes may stand, and remembers which. *Another street* picks a new one, 40 times an hour. What one tries and where one moves in is checked against it, so a browser can't ask for a lot of its own choosing.
+- **No search, and no lot from the map.** The address in a file they bring is dropped.
+- **Whoever had a home before** they said how old they are moves before they play on. The house, the things in it and the money come along, and it costs nothing. So does whoever takes over the home they live in.
+- **With a housemate they may live at a real address,** if whoever it belongs to asked them in by name or with a link.
+- **At 18** all of that ends by itself. The lot stays theirs.
+
 ## Living together
 
 Up to eight players can live in one home. It belongs to one of them, and the others live with them. **The place is everybody's, the progress is yours.**

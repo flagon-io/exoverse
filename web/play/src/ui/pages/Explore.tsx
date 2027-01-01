@@ -143,7 +143,7 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
   }
   /** One's homes that say which lot they are meant for. */
   const { data: homes } = useServer<Blueprint[]>('/api/blueprints', 'world')
-  const meant = (homes ?? []).filter((b) => b.who === me?.id && b.address && !b.home)
+  const meant = (me?.minor ? [] : homes ?? []).filter((b) => b.who === me?.id && b.address && !b.home)
   const toLot = async (b: Blueprint) => {
     setWrong('')
     try {
@@ -172,10 +172,10 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
             {shut > 0 && <li className="shut">{shut === 1 ? 'One more place' : `${shut} more places`}, once you have been there</li>}
           </ul>
         </> : <>
-        <form onSubmit={(e) => void search(e)} role="search">
+        {!me?.minor && <form onSubmit={(e) => void search(e)} role="search">
           <input type="search" aria-label="A street or a town" placeholder="A street or a town" autoComplete="off" enterKeyHint="search" value={text} onChange={(e) => { setText(e.target.value); setFound(null) }} />
           <button>Go</button>
-        </form>
+        </form>}
         {wrong && <p role="alert">{wrong}</p>}
         {found && found.length > 0 && <ul>{found.map((f, i) => <li key={i}><button onClick={() => void visit(f)}>{f.name}{f.near && <small>{f.near}</small>}</button></li>)}</ul>}
         {own && <button className="home" onClick={() => go(null, own.at)}>Your street</button>}

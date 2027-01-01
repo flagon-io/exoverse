@@ -827,7 +827,7 @@ func (s *Service) tryHome(ctx context.Context, who, id string, plan *drawn, at L
 }
 
 // asks adds what the lot costs that a house would stand on, and says no if it is somebody's.
-func (s *Service) asks(ctx context.Context, who string, plan *drawn, p *Placed) error {
+func (s *Service) asks(ctx context.Context, who *accounts.Account, plan *drawn, p *Placed) error {
 	if p.to == nil {
 		return nil
 	}
@@ -837,7 +837,7 @@ func (s *Service) asks(ctx context.Context, who string, plan *drawn, p *Placed) 
 		return err
 	}
 	if lot == nil { // where nobody knows of any lot there is none to pay for
-		c, ok, err := database.One[claim](ctx, s.db.Q(ctx), claimColumns+"WHERE account = $1", who)
+		c, ok, err := database.One[claim](ctx, s.db.Q(ctx), claimColumns+"WHERE account = $1", who.ID)
 		p.Terms = &Terms{Leaves: ok && !c.holds(mid)}
 		return err
 	}
@@ -847,7 +847,7 @@ func (s *Service) asks(ctx context.Context, who string, plan *drawn, p *Placed) 
 	}
 	p.Terms = &t
 	held, err := s.claimed(ctx, lot.ID)
-	if held != nil && held.Account != who && p.Why == "" {
+	if held != nil && held.Account != who.ID && p.Why == "" {
 		p.Why = "This lot is somebody’s."
 	}
 	return err
@@ -918,6 +918,10 @@ func (s *Service) MoveIn(ctx context.Context, till *owed.Till, who *accounts.Acc
 		if lot != nil {
 			_, err = s.claim(ctx, till, who, on, 0, *lot, price)
 		} else if !p.stays {
+			// where nobody knows of a lot there is none that was picked for anybody
+			if err := byAddress(who); err != nil {
+				return err
+			}
 			err = s.letGo(ctx, who.ID, mid)
 		}
 		if err != nil {
@@ -1013,8 +1017,14 @@ func (s *Service) hasOwn(ctx context.Context, who string) (is bool, err error) {
 }
 
 // Lies is how somebody's world lies on the map: the tile their home is on, how far their plan is turned from north up, and how high the
-// ground is there, in feet over the sea. nil while they have no home.
+// ground is there, in feet over the sea. nil while they have no home, or none that
+// they may play from.
 func (s *Service) Lies(ctx context.Context, who string) (*homes.Lie, error) {
+	if of, err := s.who.Get(ctx, who); err != nil || of == nil {
+		return nil, err
+	} else if is, err := s.mustMove(ctx, of); err != nil || is {
+		return nil, err
+	}
 	a, err := s.anchorOf(ctx, who)
 	if a == nil {
 		return nil, err

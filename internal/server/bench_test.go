@@ -137,7 +137,7 @@ func run(t *testing.T, name string) *runner {
 		return r.Cookies(), took
 	}
 	enter := func(name string, house int) string {
-		in, _ := ask("", http.StatusNoContent, "POST", "/api/signup", map[string]string{"name": name, "email": name + "@example.com", "password": "a boat full of bees"}, nil)
+		in, _ := ask("", http.StatusNoContent, "POST", "/api/signup", map[string]string{"name": name, "born": "1990-05-17", "email": name + "@example.com", "password": "a boat full of bees"}, nil)
 		ask(in[0].Value, http.StatusOK, "POST", "/api/settle", map[string]any{"at": along(house), "plan": "starter", "quarters": 0}, nil)
 		return in[0].Value
 	}

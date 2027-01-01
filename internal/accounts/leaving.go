@@ -105,17 +105,19 @@ func (s *Service) gone(ctx context.Context) error {
 // Whole is what is kept about somebody in here, for themselves. Nothing in it lets anybody in: no password, no cookie, no code, nor what
 // any of them was hashed to.
 type Whole struct {
-	ID        string         `json:"id"`
-	Username  string         `json:"username"`
-	Email     string         `json:"email,omitzero"`
-	Confirmed *time.Time     `json:"email_confirmed,omitzero"`
-	Changed   *time.Time     `json:"sign_in_changed,omitzero"`
-	Created   time.Time      `json:"created"`
-	Host      bool           `json:"runs_this_world"`
-	Admin     bool           `json:"admin"`
-	Looks     jsontext.Value `json:"looks"`
-	Carries   Kept           `json:"carries"`
-	Browsers  []Browser      `json:"browsers"`
+	ID        string     `json:"id"`
+	Username  string     `json:"username"`
+	Email     string     `json:"email,omitzero"`
+	Confirmed *time.Time `json:"email_confirmed,omitzero"`
+	Changed   *time.Time `json:"sign_in_changed,omitzero"`
+	Created   time.Time  `json:"created"`
+	// Minor is from when on they are 18, if they aren't. When they were born is kept nowhere.
+	Minor    *time.Time     `json:"under_18_until,omitzero"`
+	Host     bool           `json:"runs_this_world"`
+	Admin    bool           `json:"admin"`
+	Looks    jsontext.Value `json:"looks"`
+	Carries  Kept           `json:"carries"`
+	Browsers []Browser      `json:"browsers"`
 	// Did is what they did as an admin, and Done what admins did about them.
 	Did  []Deed `json:"did_as_admin"`
 	Done []Deed `json:"done_by_admins"`
@@ -137,12 +139,13 @@ func (s *Service) Whole(ctx context.Context, id string) (*Whole, error) {
 		Email              *string
 		Confirmed, Changed *time.Time
 		Created            time.Time
+		Minor              *time.Time
 		Host, Admin        bool
 		Looks              jsontext.Value
 		Kept               Kept
 	}
 	q := s.db.Q(ctx)
-	r, ok, err := database.One[row](ctx, q, "SELECT a.id, a.name, l.email, l.confirmed_at, l.changed_at, a.created_at, a.host, a.admin, a.looks, a.kept FROM accounts.accounts a LEFT JOIN accounts.logins l ON l.account = a.id WHERE a.id = $1", id)
+	r, ok, err := database.One[row](ctx, q, "SELECT a.id, a.name, l.email, l.confirmed_at, l.changed_at, a.created_at, a.minor_until, a.host, a.admin, a.looks, a.kept FROM accounts.accounts a LEFT JOIN accounts.logins l ON l.account = a.id WHERE a.id = $1", id)
 	if err == nil && !ok {
 		err = web.Refuse(http.StatusNotFound, "No such player")
 	}
@@ -150,7 +153,7 @@ func (s *Service) Whole(ctx context.Context, id string) (*Whole, error) {
 		return nil, err
 	}
 	delete(r.Kept, Told) // the story has it, as it is now
-	w := &Whole{ID: r.ID, Username: r.Name, Confirmed: r.Confirmed, Changed: r.Changed, Created: r.Created, Host: r.Host, Admin: r.Admin, Looks: r.Looks, Carries: r.Kept}
+	w := &Whole{ID: r.ID, Username: r.Name, Confirmed: r.Confirmed, Changed: r.Changed, Created: r.Created, Minor: r.Minor, Host: r.Host, Admin: r.Admin, Looks: r.Looks, Carries: r.Kept}
 	if r.Email != nil {
 		w.Email = *r.Email
 	}

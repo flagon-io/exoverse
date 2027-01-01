@@ -363,7 +363,7 @@ func TestWhoeverIsntInSignsInFirstAndKeepsWhatTheAppWanted(t *testing.T) {
 	if err != nil || at.Path != "/login" || at.Query().Get("return_to") != to {
 		t.Fatalf("somebody who isn't in goes to %q", r.Header.Get("Location"))
 	}
-	made := p.post("/api/signup", map[string]string{"name": "Ada", "email": "ada@example.com", "password": "a boat full of bees"})
+	made := p.post("/api/signup", map[string]string{"name": "Ada", "born": "1990-05-17", "email": "ada@example.com", "password": "a boat full of bees"})
 	if made.StatusCode != http.StatusNoContent {
 		t.Fatal(made.StatusCode)
 	}
@@ -583,7 +583,7 @@ func TestAPasswordResetEndsAppsToo(t *testing.T) {
 	c.SMTP, mail = letterbox(t)
 	c.MailFrom = "Exoverse <noreply@example.com>"
 	p := start(t, c)
-	made := p.post("/api/signup", map[string]string{"name": "Ada", "email": "ada@example.com", "password": "a boat full of bees"})
+	made := p.post("/api/signup", map[string]string{"name": "Ada", "born": "1990-05-17", "email": "ada@example.com", "password": "a boat full of bees"})
 	ada := &somebody{place: p, cookie: made.Cookies()[0].Value}
 	a := p.introduce("App", home)
 	got := a.in(ada)

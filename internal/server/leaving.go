@@ -13,9 +13,33 @@ import (
 	"github.com/flagon-io/exoverse/internal/web"
 )
 
+// bornRoutes are for somebody who has an account from before anybody was asked when they were born.
+func (a *App) bornRoutes(mux *http.ServeMux) {
+	mux.Handle("POST /api/me/born", a.who.Early(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+		var in struct {
+			Born string `json:"born"`
+		}
+		if err := web.Read(w, r, 256, &in); err != nil {
+			return err
+		}
+		gone, err := a.who.Born(r.Context(), w, r, &me.Account, in.Born)
+		if err != nil {
+			return err
+		}
+		if gone {
+			a.live.Out(r.Context(), me.ID)
+			a.play.Out(r.Context(), me.ID)
+			a.who.Changed(r.Context())
+			http.SetCookie(w, &http.Cookie{Name: accounts.Cookie, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, MaxAge: -1, Secure: web.Origin(r).Scheme == "https"})
+		}
+		return web.Answer(w, http.StatusOK, map[string]bool{"gone": gone})
+	}))
+}
+
 // leavingRoutes are how somebody gets everything there is about them, and how they go for good.
 func (a *App) leavingRoutes(mux *http.ServeMux) {
-	mux.Handle("GET /api/me/data", a.who.API(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+	a.bornRoutes(mux)
+	mux.Handle("GET /api/me/data", a.who.Early(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
 		ctx := r.Context()
 		if err := a.who.Slowly(ctx, "data", me.ID, 10, time.Hour); err != nil {
 			return err
@@ -75,7 +99,7 @@ func (a *App) leavingRoutes(mux *http.ServeMux) {
 		put(to.WriteToken(jsontext.EndObject))
 		return nil
 	}))
-	mux.Handle("POST /api/me/leave", a.who.API(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+	mux.Handle("POST /api/me/leave", a.who.Early(func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
 		var in struct {
 			// Word is their password, or their username if they never had one.
 			Word string `json:"word"`

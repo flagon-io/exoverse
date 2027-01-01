@@ -141,7 +141,31 @@ func onEarth(at LatLon) error {
 
 func (s *Service) settling(mux *http.ServeMux) {
 	api := func(path string, do accounts.Handler) { mux.Handle(path, s.who.API(do)) }
-	api("POST /api/settle/search", func(w http.ResponseWriter, r *http.Request, _ *accounts.Player) error {
+	// for whoever is under 18, in the place of the search
+	api("POST /api/settle/offer", func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+		var in struct {
+			Another bool `json:"another,omitzero"`
+		}
+		if err := web.Read(w, r, 256, &in); err != nil {
+			return err
+		}
+		if !me.Minor() {
+			return web.Refuse(http.StatusConflict, "Pick the street yourself")
+		}
+		if err := s.who.Slowly(r.Context(), "offer", me.ID, 40, time.Hour); err != nil {
+			return err
+		}
+		out, err := s.offer(r.Context(), me.ID, in.Another)
+		if err != nil {
+			return err
+		}
+		w.Header().Set("Cache-Control", "private, no-store")
+		return web.Answer(w, http.StatusOK, out)
+	})
+	api("POST /api/settle/search", func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+		if err := byAddress(&me.Account); err != nil {
+			return err
+		}
 		var in struct {
 			Text string `json:"text"`
 		}
@@ -164,7 +188,10 @@ func (s *Service) settling(mux *http.ServeMux) {
 		}
 		return web.Answer(w, http.StatusOK, all)
 	})
-	api("POST /api/settle/street", func(w http.ResponseWriter, r *http.Request, _ *accounts.Player) error {
+	api("POST /api/settle/street", func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
+		if err := byAddress(&me.Account); err != nil {
+			return err
+		}
 		var at LatLon
 		if err := web.Read(w, r, 1024, &at); err != nil {
 			return err
@@ -207,6 +234,9 @@ func (s *Service) settling(mux *http.ServeMux) {
 		if err = s.mayLive(in.At); err != nil {
 			return
 		}
+		if err = s.mayTry(r.Context(), &me.Account, in.At); err != nil {
+			return
+		}
 		if err = web.Within("quarters", float64(in.Quarters), 0, 3); err != nil {
 			return
 		}
@@ -243,7 +273,7 @@ func (s *Service) settling(mux *http.ServeMux) {
 			if err != nil {
 				return err
 			}
-			if err := s.asks(r.Context(), me.ID, plan, out); err != nil {
+			if err := s.asks(r.Context(), &me.Account, plan, out); err != nil {
 				return err
 			}
 			return web.Answer(w, http.StatusOK, out)
@@ -260,7 +290,7 @@ func (s *Service) settling(mux *http.ServeMux) {
 		if out.Plan, err = out.to.left.off(raw); err != nil {
 			return err
 		}
-		if err := s.asks(r.Context(), me.ID, plan, out); err != nil {
+		if err := s.asks(r.Context(), &me.Account, plan, out); err != nil {
 			return err
 		}
 		return web.Answer(w, http.StatusOK, out)
@@ -272,6 +302,9 @@ func (s *Service) settling(mux *http.ServeMux) {
 			return err
 		}
 		if err := s.mayLive(at); err != nil {
+			return err
+		}
+		if err := s.mayTry(r.Context(), &me.Account, at); err != nil {
 			return err
 		}
 		g, err := s.groundAt(r.Context(), at)

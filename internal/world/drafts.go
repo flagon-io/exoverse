@@ -551,12 +551,21 @@ func (s *Service) begin(ctx context.Context, who, from, name string, craft, draw
 	return
 }
 
-// addressed keeps which lot a home is meant for, if its file says so.
+// addressed keeps which lot a home is meant for, if its file says so, and not for whoever is under 18.
 func (s *Service) addressed(ctx context.Context, id string, address *string) error {
 	if address == nil {
 		return nil
 	}
-	_, err := s.db.Q(ctx).Exec(ctx, "UPDATE world.blueprints SET address = $2 WHERE id = $1", id, *address)
+	r, _, err := database.One[struct{ Account *string }](ctx, s.db.Q(ctx), "SELECT account FROM world.blueprints WHERE id = $1", id)
+	if err != nil {
+		return err
+	}
+	if r.Account != nil {
+		if of, err := s.who.Get(ctx, *r.Account); err != nil || of == nil || of.Minor() {
+			return err
+		}
+	}
+	_, err = s.db.Q(ctx).Exec(ctx, "UPDATE world.blueprints SET address = $2 WHERE id = $1", id, *address)
 	return err
 }
 
