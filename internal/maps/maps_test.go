@@ -221,6 +221,8 @@ func TestCalled(t *testing.T) {
 		{"and the other way around", "Bigville", []land.Feature{limit(Point{-1, -9}, Point{-1, 9})}},
 		{"the nearest one where the map has no limits", "Bigville", nil},
 		{"the part of town comes first", "Oldtown, Smallton", []land.Feature{limit(Point{1, -9}, Point{1, 9}), place("Oldtown", "suburb", -0.4, 0)}},
+		{"an island over the water isn't where one is", "Bigville", []land.Feature{place("Gull Island", "island", 0, 2.5)}},
+		{"but one that is right here is", "Gull Island, Bigville", []land.Feature{place("Gull Island", "island", 0, 0.5)}},
 	} {
 		got := calledOf(append(append([]land.Feature{}, both...), c.more...))
 		if got == nil {
@@ -234,6 +236,9 @@ func TestCalled(t *testing.T) {
 		if name != c.want {
 			t.Errorf("%s: %s, want %s", c.say, name, c.want)
 		}
+	}
+	if got := calledOf([]land.Feature{place("Gull Island", "island", 0, 2.5)}); got == nil || got.Name != "Gull Island" {
+		t.Errorf("a large island with no town on it is called %v", got)
 	}
 	if got := calledOf(nil); got != nil {
 		t.Errorf("nowhere is called %s", got.Name)

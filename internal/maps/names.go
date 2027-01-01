@@ -20,7 +20,11 @@ type Called struct {
 }
 
 // goesOn is how many miles around its middle a place goes on, near enough.
-var goesOn = map[string]float64{"city": 7, "town": 3, "village": 1.6, "suburb": 1.4, "borough": 3, "quarter": 0.9, "neighbourhood": 0.7, "hamlet": 0.8, "island": 3, "isolated_dwelling": 0.4}
+var goesOn = map[string]float64{"city": 7, "town": 3, "village": 1.6, "suburb": 1.4, "borough": 3, "quarter": 0.9, "neighbourhood": 0.7, "hamlet": 0.8, "island": 0.8, "isolated_dwelling": 0.4}
+
+// islandOn is how far an island goes on where nothing else has a name. Where something has, the next one over the water isn't where one is.
+const islandOn = 3.0
+
 var (
 	largeKind = regexp.MustCompile(`^(city|town|borough)$`)
 	parkKind  = regexp.MustCompile(`national_park|national_monument|state_park|national_forest`)
@@ -54,7 +58,8 @@ func calledOf(all []land.Feature) *Called {
 		large bool
 		off   float64
 	}
-	var park string
+	var park, island string
+	sea := islandOn
 	var places []place
 	var limits [][]point
 	for i := range all {
@@ -68,6 +73,9 @@ func calledOf(all []land.Feature) *Called {
 			reach, name := goesOn[f.Text("class")], nameOf(f)
 			if len(f.Rings) > 0 && len(f.Rings[0]) > 0 && reach > 0 && name != "" {
 				at := f.Rings[0][0]
+				if far := math.Hypot(at[0], at[1]); f.Text("class") == "island" && far < sea {
+					island, sea = name, far
+				}
 				places = append(places, place{name, at, largeKind.MatchString(f.Text("class")), math.Hypot(at[0], at[1]) / reach})
 			}
 		case "boundary":
@@ -100,7 +108,7 @@ func calledOf(all []land.Feature) *Called {
 	if park != "" {
 		first, next = park, cmp.Or(small, large)
 	}
-	if first == "" {
+	if first = cmp.Or(first, island); first == "" {
 		return nil
 	}
 	out := &Called{Name: first}
