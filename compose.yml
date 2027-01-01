@@ -56,7 +56,7 @@ services:
   # An object storage for the map, photos and videos, as on Fly. The server uses it with the five lines for it from .env.example, and makes
   # the bucket. Without them all of it is in a folder, which is enough for one server.
   files:
-    image: rustfs/rustfs:1.0.0
+    image: rustfs/rustfs:1.1.0
     container_name: exoverse-dev-files
     ports: ["127.0.0.1:${EXOVERSE_DEV_FILES_PORT:-19000}:9000"]
     environment:
@@ -67,7 +67,7 @@ services:
     restart: unless-stopped
   # every letter the server sends while one works on it ends up here: http://localhost:18025
   mail:
-    image: axllent/mailpit:v1.34
+    image: axllent/mailpit:v1.35
     container_name: exoverse-dev-mail
     ports: ["127.0.0.1:${EXOVERSE_DEV_SMTP_PORT:-11025}:1025", "127.0.0.1:${EXOVERSE_DEV_MAIL_PORT:-18025}:8025"]
     restart: unless-stopped
