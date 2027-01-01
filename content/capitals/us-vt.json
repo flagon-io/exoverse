@@ -1,0 +1,14 @@
+{
+  "region": "US-VT",
+  "name": "Vermont",
+  "city": "Montpelier",
+  "at": [44.26269, -72.58055],
+  "building": {
+    "name": "Vermont State Capitol",
+    "wide": 233,
+    "deep": 225,
+    "turn": 17.5,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

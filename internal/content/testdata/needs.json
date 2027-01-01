@@ -1,0 +1,1324 @@
+[
+ {
+  "name": "cottage",
+  "drop": [],
+  "layout": null,
+  "lacks": [
+   "tools",
+   "garden"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [],
+  "layout": {
+   "moved": {},
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "tools"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": null,
+  "lacks": [
+   "bed",
+   "online",
+   "tools",
+   "garden"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": {
+   "moved": {},
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "bed",
+   "online",
+   "tools"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": null,
+  "lacks": [
+   "kitchen",
+   "dishes",
+   "computer",
+   "tools",
+   "garden"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": {
+   "moved": {},
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "kitchen",
+   "dishes",
+   "computer",
+   "tools"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": null,
+  "lacks": [
+   "table",
+   "tools",
+   "garden"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": {
+   "moved": {},
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "table",
+   "tools"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": null,
+  "lacks": [
+   "dryer",
+   "chair",
+   "tools",
+   "garden"
+  ]
+ },
+ {
+  "name": "cottage",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": {
+   "moved": {},
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "dryer",
+   "chair",
+   "tools"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [],
+  "layout": null,
+  "lacks": []
+ },
+ {
+  "name": "starters/family",
+  "drop": [],
+  "layout": {
+   "moved": {
+    "main.greenchair.1": {
+     "layer": "main",
+     "x": 400,
+     "y": 1,
+     "z": 10.2,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": null,
+  "lacks": [
+   "bed"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": {
+   "moved": {
+    "main.greenchair.1": {
+     "layer": "main",
+     "x": 400,
+     "y": 1,
+     "z": 10.2,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "bed",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": null,
+  "lacks": [
+   "kitchen"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": {
+   "moved": {
+    "main.greenchair.1": {
+     "layer": "main",
+     "x": 400,
+     "y": 1,
+     "z": 10.2,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "kitchen"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": null,
+  "lacks": [
+   "table"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": {
+   "moved": {
+    "main.greenchair.1": {
+     "layer": "main",
+     "x": 400,
+     "y": 1,
+     "z": 10.2,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "table",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": null,
+  "lacks": [
+   "dryer",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/family",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": {
+   "moved": {},
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "dryer",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [],
+  "layout": null,
+  "lacks": []
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [],
+  "layout": {
+   "moved": {
+    "up.greenchair.1": {
+     "layer": "up",
+     "x": 400,
+     "y": 11,
+     "z": 8.8,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": null,
+  "lacks": [
+   "bed"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": {
+   "moved": {
+    "up.greenchair.1": {
+     "layer": "up",
+     "x": 400,
+     "y": 11,
+     "z": 8.8,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "bed",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": null,
+  "lacks": [
+   "kitchen"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": {
+   "moved": {
+    "up.greenchair.1": {
+     "layer": "up",
+     "x": 400,
+     "y": 11,
+     "z": 8.8,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "kitchen"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": null,
+  "lacks": [
+   "table"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": {
+   "moved": {
+    "up.greenchair.1": {
+     "layer": "up",
+     "x": 400,
+     "y": 11,
+     "z": 8.8,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "table",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": null,
+  "lacks": [
+   "dryer",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/narrow",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": {
+   "moved": {},
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "dryer",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [],
+  "layout": null,
+  "lacks": []
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [],
+  "layout": {
+   "moved": {
+    "main.greenchair.1": {
+     "layer": "main",
+     "x": 400,
+     "y": 1,
+     "z": 11,
+     "turn": 360
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": null,
+  "lacks": [
+   "bed"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": {
+   "moved": {
+    "main.greenchair.1": {
+     "layer": "main",
+     "x": 400,
+     "y": 1,
+     "z": 11,
+     "turn": 360
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "bed",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": null,
+  "lacks": [
+   "kitchen"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": {
+   "moved": {
+    "main.greenchair.1": {
+     "layer": "main",
+     "x": 400,
+     "y": 1,
+     "z": 11,
+     "turn": 360
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "kitchen"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": null,
+  "lacks": [
+   "table"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": {
+   "moved": {
+    "main.greenchair.1": {
+     "layer": "main",
+     "x": 400,
+     "y": 1,
+     "z": 11,
+     "turn": 360
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "table",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": null,
+  "lacks": [
+   "dryer",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/bungalow",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": {
+   "moved": {},
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "dryer",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [],
+  "layout": null,
+  "lacks": []
+ },
+ {
+  "name": "starters/town",
+  "drop": [],
+  "layout": {
+   "moved": {
+    "up.greenchair.1": {
+     "layer": "up",
+     "x": 400,
+     "y": 11,
+     "z": 11.6,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": null,
+  "lacks": [
+   "bed"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [
+   "bed",
+   "sofa"
+  ],
+  "layout": {
+   "moved": {
+    "up.greenchair.1": {
+     "layer": "up",
+     "x": 400,
+     "y": 11,
+     "z": 11.6,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "bed",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": null,
+  "lacks": [
+   "kitchen"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [
+   "monitor",
+   "fridge",
+   "range",
+   "sink"
+  ],
+  "layout": {
+   "moved": {
+    "up.greenchair.1": {
+     "layer": "up",
+     "x": 400,
+     "y": 11,
+     "z": 11.6,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "kitchen"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": null,
+  "lacks": [
+   "table"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [
+   "garagedesk",
+   "workbench",
+   "table",
+   "worktable",
+   "desktop",
+   "island",
+   "dresser",
+   "sideboard",
+   "darkdesk",
+   "desk",
+   "ottoman",
+   "bench"
+  ],
+  "layout": {
+   "moved": {
+    "up.greenchair.1": {
+     "layer": "up",
+     "x": 400,
+     "y": 11,
+     "z": 11.6,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "table",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": null,
+  "lacks": [
+   "dryer",
+   "chair"
+  ]
+ },
+ {
+  "name": "starters/town",
+  "drop": [
+   "chair",
+   "gamer",
+   "greenchair",
+   "redchair",
+   "stool",
+   "dryer",
+   "range",
+   "tub"
+  ],
+  "layout": {
+   "moved": {},
+   "removed": [
+    "main.washer.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "garden",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 30,
+     "turn": 0,
+     "w": 4,
+     "d": 4,
+     "h": 1
+    }
+   ]
+  },
+  "lacks": [
+   "dryer",
+   "chair"
+  ]
+ }
+]

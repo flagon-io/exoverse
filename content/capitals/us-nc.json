@@ -1,0 +1,14 @@
+{
+  "region": "US-NC",
+  "name": "North Carolina",
+  "city": "Raleigh",
+  "at": [35.7804, -78.6391],
+  "building": {
+    "name": "North Carolina State Capitol",
+    "wide": 158,
+    "deep": 143,
+    "turn": -87.5,
+    "style": "dome",
+    "dome": "#7fa58c"
+  }
+}

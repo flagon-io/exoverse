@@ -1,0 +1,7520 @@
+{
+ "homes": [
+  {
+   "id": "x90000",
+   "name": "Candlemas",
+   "radius": 512601.20876437286,
+   "star": true
+  },
+  {
+   "id": "x90001",
+   "name": "Sulk",
+   "radius": 709834.230201222,
+   "star": true
+  },
+  {
+   "id": "x90002",
+   "name": "Verrin",
+   "radius": 1181670.461241223,
+   "star": true
+  },
+  {
+   "id": "x90003",
+   "name": "Perrin",
+   "radius": 1245207.0571371093,
+   "star": true
+  },
+  {
+   "id": "x90004",
+   "name": "Drizzle",
+   "radius": 820535.3872012162,
+   "star": true
+  },
+  {
+   "id": "x90005",
+   "name": "Saltmarket",
+   "radius": 496140.614627595,
+   "star": true
+  },
+  {
+   "id": "x90006",
+   "name": "Kettle",
+   "radius": 475917.7444835007,
+   "star": true
+  },
+  {
+   "id": "x90007",
+   "name": "Saucer",
+   "radius": 752067.4143003412,
+   "star": true
+  },
+  {
+   "id": "x90008",
+   "name": "Doorstop",
+   "radius": 214803.5228824351,
+   "star": true
+  },
+  {
+   "id": "x90009",
+   "name": "Slant",
+   "radius": 16293273.956378885,
+   "star": true
+  },
+  {
+   "id": "x90010",
+   "name": "Milepost",
+   "radius": 775992.3961265198,
+   "star": true
+  },
+  {
+   "id": "x90011",
+   "name": "Tarry",
+   "radius": 525011.4568573586,
+   "star": true
+  },
+  {
+   "id": "x90012",
+   "name": "Sexton",
+   "radius": 7906.063132221736,
+   "star": true
+  },
+  {
+   "id": "x90013",
+   "name": "Ledger",
+   "radius": 1232867.8499854803,
+   "star": true
+  },
+  {
+   "id": "x90014",
+   "name": "Gong",
+   "radius": 23176698.828895506,
+   "star": true
+  },
+  {
+   "id": "x90015",
+   "name": "Squint",
+   "radius": 3406572.2468489427,
+   "star": true
+  },
+  {
+   "id": "x90016",
+   "name": "Brolly",
+   "radius": 215286.2048064759,
+   "star": true
+  },
+  {
+   "id": "x90017",
+   "name": "Mitten",
+   "radius": 479017.4974366533,
+   "star": true
+  },
+  {
+   "id": "x90018",
+   "name": "Monocle",
+   "radius": 1233025.8758202866,
+   "star": true
+  },
+  {
+   "id": "x90019",
+   "name": "Teaspoon",
+   "radius": 756350.5138076396,
+   "star": true
+  },
+  {
+   "id": "x90020",
+   "name": "Afterthought",
+   "radius": 803245.9859381542,
+   "star": true
+  },
+  {
+   "id": "x90021",
+   "name": "Mantel",
+   "radius": 511047.05958010163,
+   "star": true
+  },
+  {
+   "id": "x90022",
+   "name": "Gable",
+   "radius": 1195698.3406857625,
+   "star": true
+  },
+  {
+   "id": "x90023",
+   "name": "Postscript",
+   "radius": 809200.8369933553,
+   "star": true
+  },
+  {
+   "id": "x90000b",
+   "name": "Vesper",
+   "radius": 5200,
+   "gravity": 0.85,
+   "kind": "lush",
+   "green": 0.7
+  },
+  {
+   "id": "x90000c",
+   "name": "Tuffet",
+   "radius": 4100,
+   "gravity": 0.76,
+   "kind": "lush",
+   "green": 0.95
+  },
+  {
+   "id": "x90001b",
+   "name": "Scoria",
+   "radius": 6100,
+   "gravity": 0.93,
+   "kind": "desert",
+   "green": 0.2
+  },
+  {
+   "id": "x90001b1",
+   "name": "Karst",
+   "radius": 1700,
+   "gravity": 0.47,
+   "kind": "barren",
+   "green": 0.05
+  },
+  {
+   "id": "x90002b",
+   "name": "Loam",
+   "radius": 6800,
+   "gravity": 0.99,
+   "kind": "lush",
+   "green": 1
+  },
+  {
+   "id": "x90002c",
+   "name": "Hollin",
+   "radius": 5600,
+   "gravity": 0.89,
+   "kind": "lush",
+   "green": 0.9
+  },
+  {
+   "id": "x90003b",
+   "name": "Brack",
+   "radius": 6900,
+   "gravity": 1,
+   "kind": "ocean",
+   "green": 0.5
+  },
+  {
+   "id": "x90003b1",
+   "name": "Oriel",
+   "radius": 2300,
+   "gravity": 0.53,
+   "kind": "ocean",
+   "green": 0.6
+  },
+  {
+   "id": "x90004b",
+   "name": "Sump",
+   "radius": 5900,
+   "gravity": 0.91,
+   "kind": "lush",
+   "green": 0.95
+  },
+  {
+   "id": "x90004c",
+   "name": "Brine",
+   "radius": 4700,
+   "gravity": 0.81,
+   "kind": "ocean",
+   "green": 0.35
+  },
+  {
+   "id": "x90004d",
+   "name": "Cochlea",
+   "radius": 3900,
+   "gravity": 0.74,
+   "kind": "crystal",
+   "green": 0.35
+  },
+  {
+   "id": "x90005b",
+   "name": "Mere",
+   "radius": 6300,
+   "gravity": 0.95,
+   "kind": "ocean",
+   "green": 0.3
+  },
+  {
+   "id": "x90005c",
+   "name": "Nadir",
+   "radius": 7200,
+   "gravity": 1.03,
+   "kind": "ocean",
+   "green": 0.4
+  },
+  {
+   "id": "x90006b",
+   "name": "Lug’s End",
+   "radius": 6400,
+   "gravity": 0.96,
+   "kind": "lush",
+   "green": 0.8
+  },
+  {
+   "id": "x90006c",
+   "name": "Drape",
+   "radius": 5100,
+   "gravity": 0.84,
+   "kind": "desert",
+   "green": 0.35
+  },
+  {
+   "id": "x90006d",
+   "name": "Mull",
+   "radius": 4600,
+   "gravity": 0.8,
+   "kind": "lush",
+   "green": 0.6
+  },
+  {
+   "id": "x90007b",
+   "name": "Dovecote",
+   "radius": 5400,
+   "gravity": 0.87,
+   "kind": "crystal",
+   "green": 0.4
+  },
+  {
+   "id": "x90007c",
+   "name": "Gullet Row",
+   "radius": 4300,
+   "gravity": 0.77,
+   "kind": "desert",
+   "green": 0.3
+  },
+  {
+   "id": "x90007d",
+   "name": "Heft",
+   "radius": 6000,
+   "gravity": 0.92,
+   "kind": "lush",
+   "green": 0.7
+  },
+  {
+   "id": "x90008b",
+   "name": "Port Mandible",
+   "radius": 7000,
+   "gravity": 1.01,
+   "kind": "toxic",
+   "green": 0.3
+  },
+  {
+   "id": "x90008c",
+   "name": "Tingle",
+   "radius": 3700,
+   "gravity": 0.72,
+   "kind": "desert",
+   "green": 0.15
+  },
+  {
+   "id": "x90008c1",
+   "name": "Antipode",
+   "radius": 1500,
+   "gravity": 0.45,
+   "kind": "barren",
+   "green": 0.2
+  },
+  {
+   "id": "x90009b",
+   "name": "Tilt",
+   "radius": 8200,
+   "gravity": 1.11,
+   "kind": "lush",
+   "green": 0.75
+  },
+  {
+   "id": "x90010b",
+   "name": "Orrery",
+   "radius": 7900,
+   "gravity": 1.09,
+   "kind": "lush",
+   "green": 0.85
+  },
+  {
+   "id": "x90010c",
+   "name": "Lee",
+   "radius": 5700,
+   "gravity": 0.9,
+   "kind": "desert",
+   "green": 0.4
+  },
+  {
+   "id": "x90011b",
+   "name": "Withy",
+   "radius": 5000,
+   "gravity": 0.83,
+   "kind": "lush",
+   "green": 0.8
+  },
+  {
+   "id": "x90011c",
+   "name": "Halt",
+   "radius": 4400,
+   "gravity": 0.78,
+   "kind": "desert",
+   "green": 0.25
+  },
+  {
+   "id": "x90012b",
+   "name": "Mortmain",
+   "radius": 3300,
+   "gravity": 0.69,
+   "kind": "barren",
+   "green": 0.3
+  },
+  {
+   "id": "x90012c",
+   "name": "Ansel",
+   "radius": 5300,
+   "gravity": 0.86,
+   "kind": "lush",
+   "green": 0.9
+  },
+  {
+   "id": "x90013b",
+   "name": "Linger",
+   "radius": 6600,
+   "gravity": 0.97,
+   "kind": "crystal",
+   "green": 0.45
+  },
+  {
+   "id": "x90013c",
+   "name": "Pinch",
+   "radius": 3600,
+   "gravity": 0.71,
+   "kind": "desert",
+   "green": 0.15
+  },
+  {
+   "id": "x90014b",
+   "name": "Hexham Six",
+   "radius": 5800,
+   "gravity": 0.9,
+   "kind": "lava",
+   "green": 0.05
+  },
+  {
+   "id": "x90014c",
+   "name": "Tuck",
+   "radius": 6200,
+   "gravity": 0.94,
+   "kind": "lush",
+   "green": 0.8
+  },
+  {
+   "id": "x90015b",
+   "name": "Focus",
+   "radius": 4900,
+   "gravity": 0.83,
+   "kind": "barren",
+   "green": 0.25
+  },
+  {
+   "id": "x90015c",
+   "name": "Bellow",
+   "radius": 48000,
+   "kind": "gas",
+   "green": 0
+  },
+  {
+   "id": "x90015c1",
+   "name": "Tether",
+   "radius": 2100,
+   "gravity": 0.51,
+   "kind": "ice",
+   "green": 0.2
+  },
+  {
+   "id": "x90016b",
+   "name": "Rookery",
+   "radius": 3800,
+   "gravity": 0.73,
+   "kind": "crystal",
+   "green": 0.35
+  },
+  {
+   "id": "x90016c",
+   "name": "Drip",
+   "radius": 4500,
+   "gravity": 0.79,
+   "kind": "toxic",
+   "green": 0.75
+  },
+  {
+   "id": "x90016d",
+   "name": "Lint",
+   "radius": 3100,
+   "gravity": 0.67,
+   "kind": "desert",
+   "green": 0.3
+  },
+  {
+   "id": "x90017b",
+   "name": "Sidelong",
+   "radius": 5500,
+   "gravity": 0.88,
+   "kind": "ocean",
+   "green": 0.45
+  },
+  {
+   "id": "x90017c",
+   "name": "Tailback",
+   "radius": 6700,
+   "gravity": 0.98,
+   "kind": "lush",
+   "green": 0.65
+  },
+  {
+   "id": "x90017d",
+   "name": "Ditto",
+   "radius": 4200,
+   "gravity": 0.77,
+   "kind": "lush",
+   "green": 0.6
+  },
+  {
+   "id": "x90018b",
+   "name": "Matinee",
+   "radius": 5000,
+   "gravity": 0.83,
+   "kind": "desert",
+   "green": 0.2
+  },
+  {
+   "id": "x90018c",
+   "name": "Rung",
+   "radius": 4000,
+   "gravity": 0.75,
+   "kind": "barren",
+   "green": 0.3
+  },
+  {
+   "id": "x90018d",
+   "name": "Hoop",
+   "radius": 5200,
+   "gravity": 0.85,
+   "kind": "ice",
+   "green": 0.25
+  },
+  {
+   "id": "x90019b",
+   "name": "Basin",
+   "radius": 6500,
+   "gravity": 0.97,
+   "kind": "toxic",
+   "green": 0.5
+  },
+  {
+   "id": "x90019c",
+   "name": "Tierce",
+   "radius": 5900,
+   "gravity": 0.91,
+   "kind": "ice",
+   "green": 0.2
+  },
+  {
+   "id": "x90019d",
+   "name": "Ledge",
+   "radius": 6100,
+   "gravity": 0.93,
+   "kind": "barren",
+   "green": 0.1
+  },
+  {
+   "id": "x90020b",
+   "name": "Hum",
+   "radius": 4800,
+   "gravity": 0.82,
+   "kind": "crystal",
+   "green": 0.1
+  },
+  {
+   "id": "x90020c",
+   "name": "Crate",
+   "radius": 3500,
+   "gravity": 0.7,
+   "kind": "desert",
+   "green": 0.15
+  },
+  {
+   "id": "x90020d",
+   "name": "Outtray",
+   "radius": 4100,
+   "gravity": 0.76,
+   "kind": "ice",
+   "green": 0.1
+  },
+  {
+   "id": "x90021b",
+   "name": "Sill",
+   "radius": 4900,
+   "gravity": 0.83,
+   "kind": "lush",
+   "green": 1
+  },
+  {
+   "id": "x90021c",
+   "name": "Divan",
+   "radius": 5300,
+   "gravity": 0.86,
+   "kind": "desert",
+   "green": 0.25
+  },
+  {
+   "id": "x90021d",
+   "name": "Drawer",
+   "radius": 2900,
+   "gravity": 0.65,
+   "kind": "barren",
+   "green": 0.1
+  },
+  {
+   "id": "x90021e",
+   "name": "Porthole",
+   "radius": 4600,
+   "gravity": 0.8,
+   "kind": "ocean",
+   "green": 0.6
+  },
+  {
+   "id": "x90022b",
+   "name": "Westerly",
+   "radius": 5700,
+   "gravity": 0.9,
+   "kind": "lush",
+   "green": 0.6
+  },
+  {
+   "id": "x90022c",
+   "name": "Incline",
+   "radius": 6300,
+   "gravity": 0.95,
+   "kind": "desert",
+   "green": 0.3
+  },
+  {
+   "id": "x90022d",
+   "name": "Halloway",
+   "radius": 5000,
+   "gravity": 0.83,
+   "kind": "lush",
+   "green": 0.65
+  },
+  {
+   "id": "x90023b",
+   "name": "Fallow",
+   "radius": 6600,
+   "gravity": 0.97,
+   "kind": "lush",
+   "green": 1
+  },
+  {
+   "id": "x90023c",
+   "name": "Whereabouts",
+   "radius": 4400,
+   "gravity": 0.78,
+   "kind": "barren",
+   "green": 0.15
+  }
+ ],
+ "brands": {
+  "trades": {
+   "groceries": "Groceries",
+   "hardware": "Hardware",
+   "coffee": "Coffee",
+   "food": "Food",
+   "fuel": "Gas",
+   "bank": "Bank",
+   "pharmacy": "Pharmacy",
+   "library": "Library",
+   "cinema": "Cinema",
+   "clothes": "Clothes",
+   "doctor": "Clinic",
+   "school": "School",
+   "gym": "Gym",
+   "park": "Park",
+   "garage": "Garage",
+   "wash": "Car wash",
+   "salon": "Hair and nails",
+   "pets": "Pets",
+   "sports": "Sports",
+   "stuff": "Shop",
+   "burgers": "Burgers",
+   "pizza": "Pizza",
+   "tacos": "Tacos",
+   "noodles": "Noodles",
+   "ice": "Ice cream",
+   "donuts": "Donuts",
+   "bar": "Bar",
+   "pub": "Pub",
+   "club": "Nightclub",
+   "garden": "Beer garden",
+   "theater": "Theater",
+   "trattoria": "Trattoria",
+   "bistro": "Bistro",
+   "sushi": "Sushi",
+   "curry": "Curry",
+   "steak": "Steakhouse",
+   "seafood": "Fish",
+   "chicken": "Chicken",
+   "kebab": "Kebab",
+   "sandwiches": "Sandwiches",
+   "tea": "Tea",
+   "bakery": "Bakery",
+   "sweets": "Sweets",
+   "butcher": "Butcher",
+   "greens": "Fruit and vegetables",
+   "corner": "Corner shop",
+   "wine": "Wine",
+   "florist": "Flowers",
+   "books": "Books",
+   "optician": "Glasses",
+   "laundry": "Laundry",
+   "hotel": "Hotel",
+   "souvenirs": "Souvenirs",
+   "jewelry": "Jewelry",
+   "furniture": "Furniture",
+   "phones": "Phones and gadgets",
+   "toys": "Toys",
+   "shoes": "Shoes",
+   "beauty": "Beauty",
+   "bikes": "Bicycles",
+   "antiques": "Antiques",
+   "kiosk": "Newsstand",
+   "office": "Office",
+   "post": "Post office",
+   "bowling": "Bowling",
+   "pool": "Pool hall",
+   "arcade": "Arcade",
+   "lasertag": "Laser tag",
+   "rink": "Skating rink",
+   "escape": "Escape room",
+   "art": "Gallery"
+  },
+  "names": {
+   "corner": "Always Ajar",
+   "fuel": "Glug",
+   "groceries": "Plenty-ish",
+   "hardware": "Nails & Fails",
+   "donuts": "Holes",
+   "ice": "Cold Snap",
+   "coffee": "Moonbean",
+   "tea": "Steep",
+   "pharmacy": "Feel Better",
+   "garage": "Clunk",
+   "wash": "Sudsy",
+   "burgers": "Flip & Flop",
+   "chicken": "Some of the Bird",
+   "pizza": "Slice of Life",
+   "tacos": "Folded",
+   "noodles": "Slurp",
+   "sushi": "Round and Raw",
+   "sandwiches": "Two Breads",
+   "food": "Grubble",
+   "bank": "Totally a Bank",
+   "cinema": "Pop & Plot",
+   "gym": "Grunt",
+   "pets": "Good Boys",
+   "shoes": "Left & Right",
+   "clothes": "Sleeves",
+   "sports": "Out of Breath",
+   "furniture": "One Screw Left",
+   "phones": "Low Battery",
+   "toys": "Some Assembly",
+   "beauty": "Smells Expensive",
+   "books": "Mostly Spines",
+   "optician": "Better or Worse",
+   "bakery": "Crust Issues",
+   "wine": "Second Bottle",
+   "hotel": "Adequate Suites",
+   "post": "Sorry We Missed You",
+   "office": "Reply All",
+   "stuff": "Things",
+   "bowling": "Mostly Gutter",
+   "arcade": "It Ate My Quarter",
+   "theater": "Mostly Standing",
+   "bar": "Some Bar",
+   "pub": "Some Pub",
+   "club": "Somewhere Loud",
+   "garden": "Some Benches",
+   "salon": "Snip",
+   "trattoria": "Some Trattoria",
+   "bistro": "Some Bistro",
+   "curry": "Some Curry House",
+   "steak": "Some Steakhouse",
+   "seafood": "Some Fish Place",
+   "kebab": "Some Kebab",
+   "sweets": "Some Sweets",
+   "butcher": "Some Butcher",
+   "greens": "Some Greengrocer",
+   "florist": "Some Florist",
+   "laundry": "Some Laundry",
+   "souvenirs": "Some Souvenirs",
+   "jewelry": "Some Jeweler",
+   "bikes": "Some Bike Shop",
+   "antiques": "Some Antiques",
+   "kiosk": "Some Newsstand",
+   "pool": "Some Pool Hall",
+   "lasertag": "Some Laser Tag",
+   "rink": "Some Rink",
+   "escape": "Some Locked Room",
+   "art": "Some Gallery"
+  },
+  "front": [
+   "Golden",
+   "Corner",
+   "Lucky",
+   "Old Mill",
+   "Blue Door",
+   "Two Crows",
+   "Sunny Side",
+   "Paper Moon",
+   "Honest",
+   "Little Giant",
+   "Third",
+   "Left Hand",
+   "Copper Kettle",
+   "Wobbly"
+  ],
+  "ours": {
+   "corner": [
+    "Always Ajar",
+    "Night Milk",
+    "Round the Clock-ish"
+   ],
+   "fuel": [
+    "Glug",
+    "Full-ish",
+    "Fumes"
+   ],
+   "groceries": [
+    "Plenty-ish",
+    "Aisle or Two",
+    "Basket and Regret",
+    "Good for You"
+   ],
+   "hardware": [
+    "Nails & Fails",
+    "The Wrong Screw"
+   ],
+   "donuts": [
+    "Holes"
+   ],
+   "ice": [
+    "Cold Snap"
+   ],
+   "coffee": [
+    "Moonbean",
+    "Wrong Name, Right Cup",
+    "Mild Panic"
+   ],
+   "tea": [
+    "Steep"
+   ],
+   "pharmacy": [
+    "Feel Better",
+    "Twice a Day",
+    "May Cause Drowsiness"
+   ],
+   "garage": [
+    "Clunk",
+    "It Was Fine Before"
+   ],
+   "wash": [
+    "Sudsy"
+   ],
+   "burgers": [
+    "Flip & Flop",
+    "Stack Overdo",
+    "Bun and Done"
+   ],
+   "chicken": [
+    "Some of the Bird",
+    "Mostly Drumsticks"
+   ],
+   "pizza": [
+    "Slice of Life",
+    "Thirty Minutes-ish"
+   ],
+   "tacos": [
+    "Folded",
+    "Extra Guac"
+   ],
+   "noodles": [
+    "Slurp"
+   ],
+   "sushi": [
+    "Round and Raw"
+   ],
+   "sandwiches": [
+    "Two Breads",
+    "The Middle Bit"
+   ],
+   "food": [
+    "Grubble",
+    "Laminated Menu"
+   ],
+   "bank": [
+    "Totally a Bank",
+    "Small Print",
+    "Mostly Yours"
+   ],
+   "cinema": [
+    "Pop & Plot",
+    "Row Q"
+   ],
+   "gym": [
+    "Grunt",
+    "Leg Day, Again"
+   ],
+   "pets": [
+    "Good Boys"
+   ],
+   "shoes": [
+    "Left & Right"
+   ],
+   "clothes": [
+    "Sleeves",
+    "Same But Beige",
+    "It Shrank",
+    "Four Floors of It"
+   ],
+   "sports": [
+    "Out of Breath",
+    "Personal Worst"
+   ],
+   "furniture": [
+    "One Screw Left"
+   ],
+   "phones": [
+    "Low Battery",
+    "No Signal"
+   ],
+   "toys": [
+    "Some Assembly"
+   ],
+   "beauty": [
+    "Smells Expensive"
+   ],
+   "books": [
+    "Mostly Spines"
+   ],
+   "optician": [
+    "Better or Worse"
+   ],
+   "bakery": [
+    "Crust Issues"
+   ],
+   "wine": [
+    "Second Bottle"
+   ],
+   "hotel": [
+    "Adequate Suites",
+    "The Late Checkout",
+    "Two Queens and a Kettle",
+    "Top Bunk"
+   ],
+   "post": [
+    "Sorry We Missed You"
+   ],
+   "office": [
+    "Reply All"
+   ],
+   "stuff": [
+    "Things",
+    "Bins of It"
+   ],
+   "bowling": [
+    "Mostly Gutter"
+   ],
+   "arcade": [
+    "It Ate My Quarter"
+   ],
+   "theater": [
+    "Mostly Standing"
+   ],
+   "bar": [
+    "Some Bar"
+   ],
+   "pub": [
+    "Some Pub"
+   ],
+   "club": [
+    "Somewhere Loud"
+   ],
+   "garden": [
+    "Some Benches"
+   ],
+   "salon": [
+    "Snip"
+   ],
+   "trattoria": [
+    "Some Trattoria"
+   ],
+   "bistro": [
+    "Some Bistro"
+   ],
+   "curry": [
+    "Some Curry House"
+   ],
+   "steak": [
+    "Some Steakhouse"
+   ],
+   "seafood": [
+    "Some Fish Place"
+   ],
+   "kebab": [
+    "Some Kebab"
+   ],
+   "sweets": [
+    "Some Sweets"
+   ],
+   "butcher": [
+    "Some Butcher"
+   ],
+   "greens": [
+    "Some Greengrocer"
+   ],
+   "florist": [
+    "Some Florist"
+   ],
+   "laundry": [
+    "Some Laundry"
+   ],
+   "souvenirs": [
+    "Some Souvenirs"
+   ],
+   "jewelry": [
+    "Some Jeweler"
+   ],
+   "bikes": [
+    "Some Bike Shop"
+   ],
+   "antiques": [
+    "Some Antiques"
+   ],
+   "kiosk": [
+    "Some Newsstand"
+   ],
+   "pool": [
+    "Some Pool Hall"
+   ],
+   "lasertag": [
+    "Some Laser Tag"
+   ],
+   "rink": [
+    "Some Rink"
+   ],
+   "escape": [
+    "Some Locked Room"
+   ],
+   "art": [
+    "Some Gallery"
+   ]
+  },
+  "eats": [
+   "food",
+   "burgers",
+   "pizza",
+   "tacos",
+   "noodles",
+   "ice",
+   "donuts",
+   "trattoria",
+   "bistro",
+   "sushi",
+   "curry",
+   "steak",
+   "seafood",
+   "chicken",
+   "kebab",
+   "sandwiches"
+  ],
+  "homely": [
+   "salon",
+   "beauty",
+   "office",
+   "doctor",
+   "pets",
+   "garage",
+   "gym",
+   "antiques",
+   "stuff",
+   "phones",
+   "bikes",
+   "toys",
+   "sports",
+   "clothes",
+   "florist",
+   "sweets",
+   "tea",
+   "furniture",
+   "wash"
+  ],
+  "shop": {
+   "supermarket": "groceries",
+   "wholesale": "groceries",
+   "frozen_food": "groceries",
+   "greengrocer": "greens",
+   "farm": "greens",
+   "health_food": "greens",
+   "butcher": "butcher",
+   "bakery": "bakery",
+   "pastry": "bakery",
+   "coffee": "coffee",
+   "tea": "tea",
+   "confectionery": "sweets",
+   "chocolate": "sweets",
+   "ice_cream": "ice",
+   "deli": "sandwiches",
+   "cheese": "sandwiches",
+   "seafood": "seafood",
+   "convenience": "corner",
+   "variety_store": "stuff",
+   "gas": "fuel",
+   "alcohol": "wine",
+   "wine": "wine",
+   "beverages": "wine",
+   "doityourself": "hardware",
+   "hardware": "hardware",
+   "garden_centre": "hardware",
+   "trade": "hardware",
+   "paint": "hardware",
+   "locksmith": "hardware",
+   "electrical": "hardware",
+   "chemist": "pharmacy",
+   "hearing_aids": "optician",
+   "optician": "optician",
+   "medical_supply": "pharmacy",
+   "perfumery": "beauty",
+   "cosmetics": "beauty",
+   "beauty": "beauty",
+   "massage": "beauty",
+   "hairdresser": "salon",
+   "tattoo": "salon",
+   "clothes": "clothes",
+   "boutique": "clothes",
+   "fabric": "clothes",
+   "tailor": "clothes",
+   "bag": "clothes",
+   "leather": "clothes",
+   "fashion_accessories": "clothes",
+   "second_hand": "clothes",
+   "department_store": "clothes",
+   "mall": "clothes",
+   "shoes": "shoes",
+   "jewelry": "jewelry",
+   "watches": "jewelry",
+   "car_repair": "garage",
+   "car_parts": "garage",
+   "tyres": "garage",
+   "car": "garage",
+   "motorcycle": "garage",
+   "bicycle": "bikes",
+   "pet": "pets",
+   "pet_grooming": "pets",
+   "sports": "sports",
+   "golf": "sports",
+   "outdoor": "sports",
+   "florist": "florist",
+   "books": "books",
+   "stationery": "books",
+   "comics": "books",
+   "copyshop": "office",
+   "travel_agency": "office",
+   "estate_agent": "office",
+   "laundry": "laundry",
+   "dry_cleaning": "laundry",
+   "gift": "souvenirs",
+   "souvenir": "souvenirs",
+   "furniture": "furniture",
+   "interior_decoration": "furniture",
+   "bed": "furniture",
+   "carpet": "furniture",
+   "kitchen": "furniture",
+   "lamps": "furniture",
+   "houseware": "furniture",
+   "antiques": "antiques",
+   "art": "art",
+   "music": "antiques",
+   "musical_instrument": "antiques",
+   "mobile_phone": "phones",
+   "electronics": "phones",
+   "computer": "phones",
+   "hifi": "phones",
+   "video_games": "toys",
+   "toys": "toys",
+   "games": "toys",
+   "kiosk": "kiosk",
+   "newsagent": "kiosk",
+   "tobacco": "kiosk",
+   "e-cigarette": "kiosk",
+   "lottery": "kiosk",
+   "ticket": "kiosk"
+  },
+  "amenity": {
+   "restaurant": "food",
+   "fast_food": "food",
+   "food_court": "food",
+   "pub": "pub",
+   "bar": "bar",
+   "nightclub": "club",
+   "biergarten": "garden",
+   "cafe": "coffee",
+   "ice_cream": "ice",
+   "fuel": "fuel",
+   "bank": "bank",
+   "pharmacy": "pharmacy",
+   "library": "library",
+   "cinema": "cinema",
+   "theatre": "theater",
+   "clinic": "doctor",
+   "hospital": "doctor",
+   "doctors": "doctor",
+   "dentist": "doctor",
+   "school": "school",
+   "kindergarten": "school",
+   "car_wash": "wash",
+   "veterinary": "pets",
+   "post_office": "post",
+   "bureau_de_change": "bank"
+  },
+  "tourism": {
+   "hotel": "hotel",
+   "hostel": "hotel",
+   "motel": "hotel",
+   "guest_house": "hotel"
+  },
+  "leisure": {
+   "fitness_centre": "gym",
+   "sports_centre": "gym",
+   "bowling_alley": "bowling",
+   "amusement_arcade": "arcade",
+   "ice_rink": "rink",
+   "escape_game": "escape"
+  },
+  "local": {
+   "rome": [
+    "trattoria",
+    "trattoria",
+    "trattoria",
+    "trattoria",
+    "pizza",
+    "seafood"
+   ],
+   "paris": [
+    "bistro",
+    "bistro",
+    "bistro",
+    "bistro",
+    "food",
+    "seafood"
+   ],
+   "south": [
+    "food",
+    "food",
+    "seafood",
+    "trattoria",
+    "steak"
+   ],
+   "london": [
+    "food",
+    "food",
+    "curry",
+    "bistro",
+    "steak",
+    "seafood"
+   ],
+   "dutch": [
+    "food",
+    "food",
+    "bistro",
+    "steak",
+    "noodles"
+   ],
+   "central": [
+    "food",
+    "food",
+    "food",
+    "trattoria",
+    "steak"
+   ],
+   "tokyo": [
+    "noodles",
+    "noodles",
+    "sushi",
+    "sushi",
+    "curry",
+    "steak",
+    "chicken",
+    "food"
+   ],
+   "newyork": [
+    "food",
+    "food",
+    "trattoria",
+    "steak",
+    "bistro",
+    "noodles",
+    "sandwiches"
+   ],
+   "american": [
+    "food",
+    "food",
+    "food",
+    "steak",
+    "trattoria",
+    "seafood"
+   ]
+  },
+  "found": {
+   "restaurant": "food",
+   "fast_food_restaurant": "food",
+   "diner": "food",
+   "food_court": "food",
+   "tapas_bar": "food",
+   "gastropub": "food",
+   "cafeteria": "food",
+   "asian_restaurant": "noodles",
+   "sushi_restaurant": "sushi",
+   "poke_restaurant": "sushi",
+   "italian_restaurant": "trattoria",
+   "mediterranean_restaurant": "trattoria",
+   "pizza_restaurant": "pizza",
+   "burger_restaurant": "burgers",
+   "hot_dog_restaurant": "burgers",
+   "meat_restaurant": "steak",
+   "steakhouse": "steak",
+   "barbecue_restaurant": "steak",
+   "brazilian_restaurant": "steak",
+   "latin_american_restaurant": "tacos",
+   "french_restaurant": "bistro",
+   "bistro": "bistro",
+   "seafood_restaurant": "seafood",
+   "south_asian_restaurant": "curry",
+   "chicken_restaurant": "chicken",
+   "chicken_wings_restaurant": "chicken",
+   "middle_eastern_restaurant": "kebab",
+   "sandwich_shop": "sandwiches",
+   "delicatessen": "sandwiches",
+   "bagel_shop": "sandwiches",
+   "bakery": "bakery",
+   "dessert_shop": "bakery",
+   "ice_cream_shop": "ice",
+   "gelato_shop": "ice",
+   "frozen_yogurt_shop": "ice",
+   "donut_shop": "donuts",
+   "candy_store": "sweets",
+   "cafe": "coffee",
+   "coffee_shop": "coffee",
+   "smoothie_juice_bar": "coffee",
+   "bubble_tea_shop": "tea",
+   "tea_room": "tea",
+   "bar": "bar",
+   "lounge": "bar",
+   "comedy_club": "bar",
+   "karaoke_venue": "bar",
+   "brewery": "bar",
+   "distillery": "bar",
+   "pub": "pub",
+   "dance_club": "club",
+   "beer_garden": "garden",
+   "grocery_store": "groceries",
+   "superstore": "groceries",
+   "warehouse_club_store": "groceries",
+   "specialty_foods_store": "groceries",
+   "convenience_store": "corner",
+   "produce_store": "greens",
+   "butcher_shop": "butcher",
+   "liquor_store": "wine",
+   "beer_wine_spirits_store": "wine",
+   "tobacco_shop": "kiosk",
+   "smoke_and_vape_store": "kiosk",
+   "newspaper_and_magazines_store": "kiosk",
+   "fashion_and_apparel_store": "clothes",
+   "department_store": "clothes",
+   "second_hand_clothing_store": "clothes",
+   "tailor": "clothes",
+   "fabric_store": "clothes",
+   "shoe_store": "shoes",
+   "jewelry_store": "jewelry",
+   "eyewear_store": "optician",
+   "optometry": "optician",
+   "furniture_store": "furniture",
+   "home_goods_store": "furniture",
+   "home_decor_store": "furniture",
+   "carpet_store": "furniture",
+   "lighting_store": "furniture",
+   "mattress_store": "furniture",
+   "hardware_home_and_garden_store": "hardware",
+   "key_and_locksmith": "hardware",
+   "pharmacy_and_drug_store": "pharmacy",
+   "medical_supply_store": "pharmacy",
+   "gift_shop": "souvenirs",
+   "souvenir_store": "souvenirs",
+   "flowers_and_gifts_store": "souvenirs",
+   "florist": "florist",
+   "books_music_and_video_store": "books",
+   "office_supply_store": "books",
+   "electronics_store": "phones",
+   "it_service_and_computer_repair": "phones",
+   "personal_care_and_beauty_store": "beauty",
+   "spa": "beauty",
+   "skin_care_and_makeup": "beauty",
+   "massage_therapy": "beauty",
+   "eyelash_service": "beauty",
+   "hair_removal": "beauty",
+   "sporting_goods_store": "sports",
+   "bike_store": "bikes",
+   "bike_rental": "bikes",
+   "toys_and_games_store": "toys",
+   "hobby_shop": "toys",
+   "video_game_store": "toys",
+   "second_hand_store": "antiques",
+   "musical_instrument_and_pro_audio_store": "antiques",
+   "vinyl_record_store": "antiques",
+   "specialty_store": "stuff",
+   "discount_store": "stuff",
+   "animal_and_pet_store": "pets",
+   "veterinary_care": "pets",
+   "pet_care_service": "pets",
+   "hair_salon": "salon",
+   "beauty_salon": "salon",
+   "nail_salon": "salon",
+   "barber": "salon",
+   "body_modification": "salon",
+   "gym": "gym",
+   "fitness_studio": "gym",
+   "martial_arts_club": "gym",
+   "dance_studio": "gym",
+   "dental_clinic": "doctor",
+   "doctors_office": "doctor",
+   "primary_care_or_general_clinic": "doctor",
+   "walk_in_clinic": "doctor",
+   "urgent_care_clinic": "doctor",
+   "emergency_or_urgent_care_facility": "doctor",
+   "bank_or_credit_union": "bank",
+   "post_office": "post",
+   "laundry_service": "laundry",
+   "travel_agent": "office",
+   "real_estate_agent": "office",
+   "printing_service": "office",
+   "insurance_agency": "office",
+   "hotel": "hotel",
+   "hostel": "hotel",
+   "resort": "hotel",
+   "inn": "hotel",
+   "movie_theater": "cinema",
+   "theatre_venue": "theater",
+   "automotive_service": "garage",
+   "vehicle_parts_store": "garage",
+   "vehicle_dealer": "garage",
+   "car_wash": "wash",
+   "gas_station": "fuel",
+   "library": "library",
+   "bowling_alley": "bowling",
+   "pool_billiards": "pool",
+   "arcade": "arcade",
+   "laser_tag": "lasertag",
+   "skating_rink": "rink",
+   "escape_room": "escape",
+   "art_gallery": "art",
+   "food_truck_stand": "none",
+   "holiday_rental_home": "none",
+   "atm": "none",
+   "adult_entertainment_venue": "none",
+   "food_delivery_service": "none",
+   "rental_kiosk": "none",
+   "pop_up_store": "none",
+   "fitness_trainer": "none",
+   "casino": "none",
+   "farmers_market": "none"
+  },
+  "sorts": {
+   "corporate_or_business_office": "office",
+   "professional_service": "office",
+   "legal_service": "office",
+   "financial_service": "office",
+   "real_estate_service": "office",
+   "media_service": "office",
+   "design_service": "office",
+   "technical_service": "office",
+   "b2b_service": "office",
+   "building_or_construction_service": "office",
+   "government_office": "office",
+   "outpatient_care_facility": "office",
+   "medical_service": "office",
+   "insurance_agency": "office",
+   "civic_organization": "office",
+   "labor_union": "office",
+   "hotel": "hotel",
+   "hostel": "hotel",
+   "resort": "hotel",
+   "shopping_mall": "mall",
+   "school": "school",
+   "college_university": "university",
+   "hospital": "hospital",
+   "manufacturer": "factory",
+   "industrial_facility_or_service": "factory"
+  },
+  "chains": [
+   {
+    "trade": "corner",
+    "no": 0,
+    "is": "7.?eleven|\\bcircle k\\b|セブン|\\bspar\\b|\\bnisa\\b|\\bwawa\\b|\\bsheetz\\b"
+   },
+   {
+    "trade": "corner",
+    "no": 1,
+    "is": "family ?mart|ファミリーマート|carrefour (express|city)|tesco express|co.?op food|\\bspati\\b|ah to go"
+   },
+   {
+    "trade": "corner",
+    "no": 2,
+    "is": "\\blawson\\b|ローソン|ministop|ミニストップ|franprix|monop'|sainsbury'?s local|\\blittle waitrose\\b"
+   },
+   {
+    "trade": "fuel",
+    "no": 0,
+    "is": "maveri[ck]k?\\b|chevron|\\bshell\\b|phillips 66|conoco|holiday (oil|station)|\\barco\\b|gasoline|fuel (cent|stat)|\\beni\\b|\\baral\\b"
+   },
+   {
+    "trade": "fuel",
+    "no": 1,
+    "is": "exxon|\\bmobil\\b|sinclair|speedway|\\besso\\b|total ?energies|\\brepsol\\b|\\bavia\\b|love'?s travel|common cents"
+   },
+   {
+    "trade": "fuel",
+    "no": 2,
+    "is": "texaco|valero|\\bbp\\b|flying j|pilot travel|top stop|\\bq8\\b|\\beneos\\b|\\bidemitsu\\b|\\btamoil\\b"
+   },
+   {
+    "trade": "groceries",
+    "no": 0,
+    "is": "smith'?s|walmart|harmons|kroger|safeway|publix|ridley'?s|\\btesco\\b|carrefour|albert heijn|\\bconad\\b|\\bedeka\\b|\\blife supermarket"
+   },
+   {
+    "trade": "groceries",
+    "no": 1,
+    "is": "\\btarget\\b|costco|albertsons|macey'?s|winco|lee'?s market|sainsbury|auchan|\\brewe\\b|\\bcoop\\b|\\bseiyu\\b|\\bjumbo\\b|\\besselunga\\b"
+   },
+   {
+    "trade": "groceries",
+    "no": 2,
+    "is": "\\baldi\\b|\\blidl\\b|sam'?s club|\\bnetto\\b|\\bpenny\\b|\\beurospin\\b|leader price|\\bcasino\\b|\\bdirk\\b|\\biceland\\b|\\basda\\b"
+   },
+   {
+    "trade": "groceries",
+    "no": 3,
+    "is": "whole foods|trader joe|sprouts|fresh market|waitrose|marks (&|and) spencer|m&s (food|simply)|monoprix|bio ?c('| )?bon|naturalia|biocoop"
+   },
+   {
+    "trade": "hardware",
+    "no": 0,
+    "is": "home depot|ace hardware|harbor freight|sherwin|leroy merlin|\\bb&q\\b|\\bobi\\b|\\bgamma\\b"
+   },
+   {
+    "trade": "hardware",
+    "no": 1,
+    "is": "lowe'?s|true value|menards|tractor supply|castorama|screwfix|\\bbauhaus\\b|\\bpraxis\\b|bricorama"
+   },
+   {
+    "trade": "donuts",
+    "no": 0,
+    "is": "dunkin|krispy kreme|do(ugh)?nut|crumbl"
+   },
+   {
+    "trade": "ice",
+    "no": 0,
+    "is": "baskin|dairy queen|cold stone|ben (&|and) jerry|h(ä|a)agen|frozen yogurt|froyo|creamery|ice cream|custard|nielsen'?s"
+   },
+   {
+    "trade": "coffee",
+    "no": 0,
+    "is": "starbucks|スターバックス|dutch bros|tim hortons|\\bdoutor\\b|ドトール"
+   },
+   {
+    "trade": "coffee",
+    "no": 1,
+    "is": "\\bswig\\b|\\bsodalicious|fiiz|beans (&|and) brews|costa( coffee)?\\b|columbus caf|\\btully'?s|タリーズ|coffee ?company"
+   },
+   {
+    "trade": "coffee",
+    "no": 2,
+    "is": "caff(e|è) nero|\\bpeet'?s\\b|\\bblank street\\b|gregory'?s coffee|saint marc|excelsior caf|starbucks reserve"
+   },
+   {
+    "trade": "tea",
+    "no": 0,
+    "is": "\\bgong cha\\b|\\bpalais des th|mariage fr|\\bwhittard\\b|kusmi|bubble tea|\\bt2 tea\\b"
+   },
+   {
+    "trade": "pharmacy",
+    "no": 0,
+    "is": "walgreens|\\bboots\\b|\\bfarmacie comunali|citypharma|matsumoto ?kiyoshi|マツモトキヨシ"
+   },
+   {
+    "trade": "pharmacy",
+    "no": 1,
+    "is": "\\bcvs\\b|superdrug|\\bsundrug\\b|サンドラッグ|\\bkruidvat\\b|\\bdm\\b"
+   },
+   {
+    "trade": "pharmacy",
+    "no": 2,
+    "is": "rite aid|duane reade|welcia|ウエルシア|\\betos\\b|rossmann|lloyds ?pharmacy"
+   },
+   {
+    "trade": "garage",
+    "no": 0,
+    "is": "autozone|jiffy|valvoline|big o tires|discount tire|napa auto|midas|goodyear|\\bnorauto\\b|kwik.?fit"
+   },
+   {
+    "trade": "garage",
+    "no": 1,
+    "is": "o'?reilly|take 5|les schwab|grease monkey|firestone|pep boys|feu vert|\\bspeedy\\b|\\bhalfords\\b"
+   },
+   {
+    "trade": "wash",
+    "no": 0,
+    "is": "car ?wash|auto spa|quick quack"
+   },
+   {
+    "trade": "burgers",
+    "no": 0,
+    "is": "mcdonald|マクドナルド|culver'?s|arctic circle|hardee'?s|in.?n.?out|jack in the box|hires big h|\\bquick\\b"
+   },
+   {
+    "trade": "burgers",
+    "no": 1,
+    "is": "burger king|wendy'?s|carl'?s jr|\\bsonic\\b|freddy'?s|whataburger|white castle|\\bmos ?burger|モスバーガー|\\bwimpy\\b"
+   },
+   {
+    "trade": "burgers",
+    "no": 2,
+    "is": "five guys|shake shack|smashburger|\\bbyron\\b|honest burgers|big fernand|\\bburger"
+   },
+   {
+    "trade": "chicken",
+    "no": 0,
+    "is": "chick.?fil|\\bkfc\\b|ケンタッキー|kentucky fried|church'?s chicken|\\bnando"
+   },
+   {
+    "trade": "chicken",
+    "no": 1,
+    "is": "popeyes|raising cane|wingstop|bojangles|zaxby|torikizoku|鳥貴族"
+   },
+   {
+    "trade": "pizza",
+    "no": 0,
+    "is": "pizza hut|papa john|marco'?s pizza|round table|pizza ?express|\\bsbarro\\b"
+   },
+   {
+    "trade": "pizza",
+    "no": 1,
+    "is": "domino|papa murphy|little caesar|pizza ?pilgrims|pizza[- ]?la\\b"
+   },
+   {
+    "trade": "tacos",
+    "no": 0,
+    "is": "taco bell|taco time|chipotle|costa vida|del taco|o'?tacos"
+   },
+   {
+    "trade": "tacos",
+    "no": 1,
+    "is": "cafe rio|qdoba|\\bmoe'?s southwest|tortilla mexican|\\bwahaca\\b"
+   },
+   {
+    "trade": "noodles",
+    "no": 0,
+    "is": "panda express|wagamama|noodles? (&|and) co|\\bichiran\\b|一蘭|\\bippudo\\b|一風堂|yoshinoya|吉野家|sukiya|すき家|wok to walk"
+   },
+   {
+    "trade": "sushi",
+    "no": 0,
+    "is": "yo!? ?sushi|sushi ?shop|sushiro|スシロー|kura sushi|くら寿司|itsu\\b|genki sushi"
+   },
+   {
+    "trade": "sandwiches",
+    "no": 0,
+    "is": "subway|サブウェイ|jimmy john|jersey mike|quiznos|firehouse subs"
+   },
+   {
+    "trade": "sandwiches",
+    "no": 1,
+    "is": "pret a manger|zupas|panera|\\bpaul\\b|brioche dor|\\bgreggs\\b|\\beat\\.|schlotzsky"
+   },
+   {
+    "trade": "food",
+    "no": 0,
+    "is": "arby'?s|denny'?s|デニーズ|\\bihop\\b|waffle house|gusto|ガスト|saizeriya|サイゼリヤ|flunch|\\bautogrill\\b"
+   },
+   {
+    "trade": "food",
+    "no": 1,
+    "is": "applebee|chili'?s|olive garden|cheesecake factory|hippopotamus|buffalo grill|\\bprezzo\\b|\\bzizzi\\b|cracker barrel|\\bpizza e"
+   },
+   {
+    "trade": "bank",
+    "no": 0,
+    "is": "wells fargo|zions|bank of america|\\bbarclays\\b|bnp paribas|\\bunicredit\\b|\\bing\\b|\\bmufg\\b|三菱"
+   },
+   {
+    "trade": "bank",
+    "no": 1,
+    "is": "\\bchase\\b|\\bhsbc\\b|soci(é|e)t(é|e) g(é|e)n(é|e)rale|intesa|\\bsantander\\b|\\bmizuho\\b|みずほ|abn amro"
+   },
+   {
+    "trade": "bank",
+    "no": 2,
+    "is": "credit union|\\btd bank\\b|\\blloyds\\b|cr(é|e)dit agricole|\\brabobank\\b|\\bmps\\b|三井住友|\\bcitibank\\b"
+   },
+   {
+    "trade": "cinema",
+    "no": 0,
+    "is": "\\bamc\\b|cinemark|\\bodeon\\b|\\bugc\\b|\\btoho\\b"
+   },
+   {
+    "trade": "cinema",
+    "no": 1,
+    "is": "megaplex|regal cinema|\\bvue\\b|\\bpath(é|e)\\b|\\bmk2\\b|cineworld|gaumont"
+   },
+   {
+    "trade": "gym",
+    "no": 0,
+    "is": "vasa|planet fitness|crunch|\\beos fitness|basic.?fit|puregym|\\banytime fitness"
+   },
+   {
+    "trade": "gym",
+    "no": 1,
+    "is": "gold'?s gym|orangetheory|fitness park|the gym group|equinox|virgin active|\\bneoness\\b"
+   },
+   {
+    "trade": "pets",
+    "no": 0,
+    "is": "petsmart|petco|\\bvet\\b|veterinary|maxi ?zoo|pets at home"
+   },
+   {
+    "trade": "shoes",
+    "no": 0,
+    "is": "foot ?locker|\\bdsw\\b|payless|famous footwear|\\bclarks\\b|\\bskechers\\b|\\bgeox\\b|\\babc.?mart\\b|\\bbata\\b"
+   },
+   {
+    "trade": "clothes",
+    "no": 0,
+    "is": "old navy|\\bross\\b|\\bh ?(&|and) ?m\\b|\\bgap\\b|\\bprimark\\b|\\bkiabi\\b|deseret industries"
+   },
+   {
+    "trade": "clothes",
+    "no": 1,
+    "is": "\\bzara\\b|\\bmango\\b|massimo dutti|\\bcos\\b|\\bmuji\\b|無印良品|banana republic|\\bnordstrom\\b|\\bsandro\\b"
+   },
+   {
+    "trade": "clothes",
+    "no": 2,
+    "is": "uniqlo|ユニクロ|\\bgu\\b|t\\.?j\\.? ?maxx|t\\.?k\\.? ?maxx|marshalls|goodwill|\\bc ?& ?a\\b|\\bbershka\\b|pull ?& ?bear"
+   },
+   {
+    "trade": "clothes",
+    "no": 3,
+    "is": "kohl'?s|macy'?s|galeries lafayette|printemps|selfridges|john lewis|\\brinascente\\b|isetan|伊勢丹|bloomingdale|\\bcoin\\b"
+   },
+   {
+    "trade": "sports",
+    "no": 0,
+    "is": "dick'?s sporting|academy sports|big 5 sport|sportsman'?s warehouse|\\bal'?s sporting|decathlon|sports direct"
+   },
+   {
+    "trade": "sports",
+    "no": 1,
+    "is": "\\brei\\b|scheels|golf galaxy|pga tour superstore|\\bnike\\b|\\badidas\\b|\\bjd sports\\b|go sport|intersport"
+   },
+   {
+    "trade": "furniture",
+    "no": 0,
+    "is": "\\bikea\\b|conforama|maisons du monde|^but\\b|nitori|ニトリ|\\bjysk\\b|ashley (home|furn)"
+   },
+   {
+    "trade": "phones",
+    "no": 0,
+    "is": "best buy|\\bapple\\b|\\bfnac\\b|\\bdarty\\b|\\bcurrys\\b|media ?markt|bic camera|ビックカメラ|yodobashi|ヨドバシ"
+   },
+   {
+    "trade": "phones",
+    "no": 1,
+    "is": "t.?mobile|verizon|\\bat ?(&|and) ?t\\b|vodafone|\\borange\\b|\\bsfr\\b|\\bee\\b|\\bo2\\b|softbank|ソフトバンク|docomo|ドコモ|\\btim\\b|bouygues"
+   },
+   {
+    "trade": "toys",
+    "no": 0,
+    "is": "\\blego\\b|toys ?.?r.? ?us|hamleys|la grande r(é|e)cr(é|e)|jou(é|e)club|smyths"
+   },
+   {
+    "trade": "beauty",
+    "no": 0,
+    "is": "sephora|\\bulta\\b|marionnaud|nocib(é|e)|\\bkiko\\b|douglas\\b|l'?occitane|yves rocher|the body shop|\\blush\\b"
+   },
+   {
+    "trade": "books",
+    "no": 0,
+    "is": "barnes (&|and) noble|waterstones|gibert|feltrinelli|kinokuniya|紀伊國屋|book ?off|ブックオフ|\\bfoyles\\b"
+   },
+   {
+    "trade": "optician",
+    "no": 0,
+    "is": "specsavers|vision express|\\bafflelou\\b|krys\\b|\\batol\\b|optic 2000|lenscrafters|\\bjins\\b|zoff\\b|\\bgrandvision|pearle"
+   },
+   {
+    "trade": "bakery",
+    "no": 0,
+    "is": "le pain quotidien|\\bgail'?s\\b|eric kayser|andersen bakery|\\bbackwerk\\b|great harvest"
+   },
+   {
+    "trade": "wine",
+    "no": 0,
+    "is": "\\bnicolas\\b|majestic wine|\\bgall ?(&|en) ?gall|total wine|\\blavinia\\b"
+   },
+   {
+    "trade": "hotel",
+    "no": 0,
+    "is": "holiday inn|hampton|best western|\\bibis\\b|novotel|premier inn|travelodge|courtyard|toyoko inn|東横|\\bapa hotel|アパホテル|\\bnh\\b"
+   },
+   {
+    "trade": "hotel",
+    "no": 1,
+    "is": "hilton|marriott|hyatt|sheraton|westin|intercontinental|sofitel|\\britz\\b|four seasons|pullman|\\bmelia\\b|radisson"
+   },
+   {
+    "trade": "hotel",
+    "no": 2,
+    "is": "motel|super 8|days inn|la quinta|econo ?lodge|comfort inn|red roof|quality inn|knights inn|rodeway"
+   },
+   {
+    "trade": "hotel",
+    "no": 3,
+    "is": "hostel|generator\\b|\\bmeininger|\\byha\\b|st\\.? christopher'?s|\\ba&o\\b|auberge de jeunesse"
+   },
+   {
+    "trade": "post",
+    "no": 0,
+    "is": "\\busps\\b|\\bfedex\\b|\\bups\\b|\\bdhl\\b|mondial relay"
+   },
+   {
+    "trade": "office",
+    "no": 0,
+    "is": "regus|wework|\\bspaces\\b"
+   },
+   {
+    "trade": "stuff",
+    "no": 0,
+    "is": "dollar (tree|general)|family dollar|hobby lobby|michaels|staples|office depot|don quijote|ドン・キホーテ|\\baction\\b|poundland"
+   },
+   {
+    "trade": "stuff",
+    "no": 1,
+    "is": "five below|big lots|daiso|ダイソー|flying tiger|\\bhema\\b|\\bgifi\\b|wilko|søstrene"
+   },
+   {
+    "trade": "bowling",
+    "no": 0,
+    "is": "\\b(amf|bowlero|main event|lucky strike|round ?1|hollywood bowl|tenpin)\\b|ラウンドワン"
+   },
+   {
+    "trade": "arcade",
+    "no": 0,
+    "is": "dave (&|and) buster|chuck e|\\bround ?one\\b|taito|タイトー|\\bgigo\\b|namco|namja|アドアーズ"
+   },
+   {
+    "trade": "salon",
+    "no": 0,
+    "is": "great clips|supercuts|jean louis david|toni ?(&|and) ?guy|franck provost|dessange|sport clips"
+   }
+  ],
+  "cuisine": [
+   {
+    "trade": "ice",
+    "is": "ice_cream|gelat|glacier|frozen_yogurt|custard|eisdiele"
+   },
+   {
+    "trade": "donuts",
+    "is": "donut|doughnut|cookie"
+   },
+   {
+    "trade": "sushi",
+    "is": "sushi|寿司|鮨|すし"
+   },
+   {
+    "trade": "noodles",
+    "is": "noodle|ramen|ラーメン|らーめん|soba|蕎麦|そば|udon|うどん|chinese|japanese|vietnamese|thai|korean|asian|\\bpho\\b|dim ?sum|中華|\\bwok\\b|teriyaki"
+   },
+   {
+    "trade": "curry",
+    "is": "indian|curry|カレー|tandoor|pakistani|bangladeshi|nepal|masala|punjab"
+   },
+   {
+    "trade": "kebab",
+    "is": "kebab|kebap|turkish|lebanese|falafel|d(ö|o)ner|gyros?\\b|shawarma|middle_eastern"
+   },
+   {
+    "trade": "pizza",
+    "is": "pizz"
+   },
+   {
+    "trade": "trattoria",
+    "is": "italian|trattoria|osteria|ristorante|pasta|hostaria"
+   },
+   {
+    "trade": "tacos",
+    "is": "mexican|taco|tex-mex|burrito|latin|taqueria"
+   },
+   {
+    "trade": "steak",
+    "is": "steak|churrasc|焼肉|barbecue|\\bbbq\\b|argentinian|korean_bbq"
+   },
+   {
+    "trade": "chicken",
+    "is": "chicken|poulet|\\bwings\\b|yakitori|焼き?鳥"
+   },
+   {
+    "trade": "seafood",
+    "is": "seafood|fish|poisson|oyster|hu(î|i)tre|海鮮"
+   },
+   {
+    "trade": "burgers",
+    "is": "burger|american|grill"
+   },
+   {
+    "trade": "bistro",
+    "is": "french|bistro|brasserie|bouillon|regional"
+   },
+   {
+    "trade": "sandwiches",
+    "is": "sandwich|bagel|\\bdeli\\b|panini|baguette"
+   },
+   {
+    "trade": "tea",
+    "is": "\\btea\\b|\\bth(é|e)s?\\b|bubble_tea|茶"
+   },
+   {
+    "trade": "bakery",
+    "is": "bakery|pastry|boulangerie|p(â|a)tisserie|cr(ê|e)pe|cake"
+   }
+  ],
+  "first": [
+   "Polite",
+   "Crooked",
+   "Third",
+   "Borrowed",
+   "Quiet",
+   "Reluctant",
+   "Sudden",
+   "Leftover",
+   "Honest",
+   "Damp",
+   "Spare",
+   "Patient",
+   "Tilted",
+   "Unlikely",
+   "Second Best",
+   "Other",
+   "Modest",
+   "Late",
+   "Nervous",
+   "Wobbly",
+   "Sleepy",
+   "Missing",
+   "Ordinary",
+   "Lopsided",
+   "Cautious",
+   "Upstairs",
+   "Stubborn",
+   "Accidental",
+   "Humble",
+   "Early",
+   "Forgetful",
+   "Grumpy",
+   "Unfinished",
+   "Hopeful",
+   "Narrow",
+   "Wandering",
+   "Blunt",
+   "Surprised",
+   "Folding",
+   "Portable",
+   "Suspicious",
+   "Tired",
+   "Unsupervised",
+   "Punctual",
+   "Slightly Used",
+   "Overdue",
+   "Backup",
+   "Regional"
+  ],
+  "own": {
+   "food": {
+    "hand": [
+     "Whatever Is Hot",
+     "Sit Down",
+     "No Substitutions",
+     "Table for Nobody"
+    ],
+    "nouns": [
+     "Spoon",
+     "Ladle",
+     "Plate",
+     "Napkin",
+     "Saucepan",
+     "Tablecloth",
+     "Kitchen",
+     "Apron",
+     "Casserole",
+     "Pantry"
+    ]
+   },
+   "trattoria": {
+    "hand": [
+     "Nonna Said No",
+     "A Bit Past Al Dente",
+     "More Cheese",
+     "The Same Uncle",
+     "Two Forks, One Plate"
+    ],
+    "nouns": [
+     "Fork",
+     "Meatball",
+     "Tomato",
+     "Artichoke",
+     "Colander",
+     "Ravioli",
+     "Olive",
+     "Basil",
+     "Aubergine",
+     "Carafe"
+    ]
+   },
+   "bistro": {
+    "hand": [
+     "Butter, Mostly",
+     "The Rude Waiter",
+     "Snails Again",
+     "Under the Awning",
+     "Three Hours for Lunch"
+    ],
+    "nouns": [
+     "Snail",
+     "Corkscrew",
+     "Onion",
+     "Cutlet",
+     "Leek",
+     "Decanter",
+     "Mustard",
+     "Radish",
+     "Parasol",
+     "Omelette",
+     "Shallot",
+     "Terrine"
+    ]
+   },
+   "burgers": {
+    "hand": [
+     "Napkins Required",
+     "Too Tall to Bite"
+    ],
+    "nouns": [
+     "Bun",
+     "Patty",
+     "Gherkin",
+     "Griddle",
+     "Milkshake",
+     "Ketchup"
+    ]
+   },
+   "pizza": {
+    "hand": [
+     "Corner Piece",
+     "Carry It Flat"
+    ],
+    "nouns": [
+     "Crust",
+     "Oven",
+     "Anchovy",
+     "Peel",
+     "Topping",
+     "Mozzarella"
+    ]
+   },
+   "tacos": {
+    "hand": [
+     "Lean Forward",
+     "The Green One Is Hot"
+    ],
+    "nouns": [
+     "Tortilla",
+     "Salsa",
+     "Avocado",
+     "Chili",
+     "Lime",
+     "Coriander"
+    ]
+   },
+   "noodles": {
+    "hand": [
+     "Elbow Room",
+     "Long Life, Short Lunch",
+     "Broth First"
+    ],
+    "nouns": [
+     "Broth",
+     "Noodle",
+     "Chopstick",
+     "Dumpling",
+     "Wok",
+     "Steamer",
+     "Scallion",
+     "Bowl"
+    ]
+   },
+   "sushi": {
+    "hand": [
+     "Mind the Belt",
+     "Yesterday, the Sea"
+    ],
+    "nouns": [
+     "Mackerel",
+     "Cucumber",
+     "Seaweed",
+     "Wasabi",
+     "Tuna",
+     "Urchin"
+    ]
+   },
+   "curry": {
+    "hand": [
+     "Medium, He Said",
+     "Bring Milk"
+    ],
+    "nouns": [
+     "Cardamom",
+     "Tandoor",
+     "Chutney",
+     "Lentil",
+     "Turmeric",
+     "Samosa"
+    ]
+   },
+   "steak": {
+    "hand": [
+     "Well Done, You",
+     "Sharp Knives"
+    ],
+    "nouns": [
+     "Sirloin",
+     "Cleaver",
+     "Ember",
+     "Cowbell",
+     "Skewer"
+    ]
+   },
+   "seafood": {
+    "hand": [
+     "It Was Alive",
+     "Bones in It"
+    ],
+    "nouns": [
+     "Haddock",
+     "Oyster",
+     "Lobster",
+     "Barnacle",
+     "Sardine",
+     "Shrimp"
+    ]
+   },
+   "chicken": {
+    "hand": [
+     "The Other Drumstick"
+    ],
+    "nouns": [
+     "Drumstick",
+     "Rooster",
+     "Henhouse",
+     "Gravy",
+     "Feather"
+    ]
+   },
+   "kebab": {
+    "hand": [
+     "It Turns",
+     "Two in the Morning"
+    ],
+    "nouns": [
+     "Spit",
+     "Pita",
+     "Falafel",
+     "Hummus",
+     "Flatbread"
+    ]
+   },
+   "sandwiches": {
+    "hand": [
+     "Something Between Bread",
+     "Crusts Cost Extra"
+    ],
+    "nouns": [
+     "Pickle",
+     "Baguette",
+     "Mayonnaise",
+     "Toastie",
+     "Pastrami",
+     "Rye"
+    ]
+   },
+   "ice": {
+    "hand": [
+     "Two Scoops of Regret",
+     "It Is Dripping"
+    ],
+    "nouns": [
+     "Scoop",
+     "Cone",
+     "Sorbet",
+     "Wafer",
+     "Pistachio",
+     "Sprinkle"
+    ]
+   },
+   "donuts": {
+    "hand": [
+     "Eleven in a Dozen"
+    ],
+    "nouns": [
+     "Cruller",
+     "Glaze",
+     "Fritter",
+     "Sugarcoat"
+    ]
+   },
+   "coffee": {
+    "hand": [
+     "Spilled Again",
+     "One Plug, Six Laptops",
+     "Before I Speak",
+     "Lukewarm Reception",
+     "The Table Wobbles"
+    ],
+    "nouns": [
+     "Mug",
+     "Teaspoon",
+     "Saucer",
+     "Kettle",
+     "Biscuit",
+     "Percolator",
+     "Crumb",
+     "Foam",
+     "Barista"
+    ]
+   },
+   "tea": {
+    "hand": [
+     "Milk in First",
+     "Leaves on the Bottom"
+    ],
+    "nouns": [
+     "Teapot",
+     "Teabag",
+     "Doily",
+     "Scone"
+    ]
+   },
+   "bakery": {
+    "hand": [
+     "Up Since Three",
+     "The Heel of the Loaf",
+     "Still Warm",
+     "Crumbs Everywhere"
+    ],
+    "nouns": [
+     "Loaf",
+     "Crumpet",
+     "Rolling Pin",
+     "Brioche",
+     "Croissant",
+     "Yeast",
+     "Bun Tin"
+    ]
+   },
+   "sweets": {
+    "hand": [
+     "One for the Road",
+     "Before Dinner"
+    ],
+    "nouns": [
+     "Truffle",
+     "Nougat",
+     "Toffee",
+     "Bonbon",
+     "Praline",
+     "Marzipan",
+     "Licorice"
+    ]
+   },
+   "butcher": {
+    "hand": [
+     "Ask About the Sausage",
+     "The Good Knife"
+    ],
+    "nouns": [
+     "Sausage",
+     "Hambone",
+     "Chop",
+     "Meathook"
+    ]
+   },
+   "greens": {
+    "hand": [
+     "Do Not Squeeze",
+     "Mostly Ripe"
+    ],
+    "nouns": [
+     "Turnip",
+     "Peach",
+     "Cabbage",
+     "Lettuce",
+     "Pear",
+     "Marrow"
+    ]
+   },
+   "groceries": {
+    "hand": [
+     "The Other Aisle",
+     "The Bag Is Extra"
+    ],
+    "nouns": [
+     "Basket",
+     "Trolley",
+     "Receipt",
+     "Coupon",
+     "Barcode"
+    ]
+   },
+   "corner": {
+    "hand": [
+     "Only Milk",
+     "Open Late, Sorry",
+     "Batteries and Bananas"
+    ],
+    "nouns": [
+     "Milk Carton",
+     "Lightbulb",
+     "Matchbox",
+     "Doorbell",
+     "Shoelace"
+    ]
+   },
+   "wine": {
+    "hand": [
+     "Notes of Grape",
+     "For Cooking"
+    ],
+    "nouns": [
+     "Cork",
+     "Vineyard",
+     "Grape",
+     "Cellar",
+     "Bottleneck"
+    ]
+   },
+   "florist": {
+    "hand": [
+     "Sorry Again",
+     "Mostly Stems",
+     "She Said Tulips"
+    ],
+    "nouns": [
+     "Tulip",
+     "Petal",
+     "Thistle",
+     "Daffodil",
+     "Vase",
+     "Peony"
+    ]
+   },
+   "books": {
+    "hand": [
+     "The Last Page First",
+     "Unread",
+     "No, There Is No Film"
+    ],
+    "nouns": [
+     "Bookmark",
+     "Chapter",
+     "Footnote",
+     "Paperback",
+     "Appendix",
+     "Epilogue"
+    ]
+   },
+   "optician": {
+    "hand": [
+     "One or Two",
+     "Is That a Door"
+    ],
+    "nouns": [
+     "Monocle",
+     "Lens",
+     "Eyebrow",
+     "Squint"
+    ]
+   },
+   "laundry": {
+    "hand": [
+     "One Sock Short",
+     "It Was White"
+    ],
+    "nouns": [
+     "Sock",
+     "Clothesline",
+     "Lint",
+     "Peg"
+    ]
+   },
+   "hotel": {
+    "hand": [
+     "The Lobby Smell",
+     "Towels Are Counted",
+     "Ice Down the Hall",
+     "View of a Wall"
+    ],
+    "nouns": [
+     "Pillow",
+     "Keycard",
+     "Bathrobe",
+     "Elevator",
+     "Wake up Call",
+     "Minibar"
+    ],
+    "the": true
+   },
+   "souvenirs": {
+    "hand": [
+     "You Were Here",
+     "Made Elsewhere",
+     "Magnets"
+    ],
+    "nouns": [
+     "Magnet",
+     "Keyring",
+     "Postcard",
+     "Snow Globe",
+     "Thimble"
+    ]
+   },
+   "jewelry": {
+    "hand": [
+     "He Panicked",
+     "It Is Real"
+    ],
+    "nouns": [
+     "Locket",
+     "Cufflink",
+     "Pebble",
+     "Pocketwatch",
+     "Brooch"
+    ]
+   },
+   "furniture": {
+    "hand": [
+     "It Will Not Fit",
+     "Do Not Sit on That"
+    ],
+    "nouns": [
+     "Footstool",
+     "Lampshade",
+     "Cushion",
+     "Wardrobe",
+     "Doorstop",
+     "Rug"
+    ]
+   },
+   "phones": {
+    "hand": [
+     "One Per Cent"
+    ],
+    "nouns": [
+     "Charger",
+     "Antenna",
+     "Dial Tone",
+     "Screenshot"
+    ]
+   },
+   "toys": {
+    "hand": [
+     "It Had Three Hundred Pieces"
+    ],
+    "nouns": [
+     "Yo-yo",
+     "Kite",
+     "Marble",
+     "Teddy",
+     "Spinning Top"
+    ]
+   },
+   "shoes": {
+    "hand": [
+     "They Will Stretch",
+     "Only the Left One"
+    ],
+    "nouns": [
+     "Loafer",
+     "Bootstrap",
+     "Slipper",
+     "Insole",
+     "Heel"
+    ]
+   },
+   "clothes": {
+    "hand": [
+     "It Is a Look",
+     "Hold Your Breath",
+     "Who Wears That",
+     "Beige, but Expensive"
+    ],
+    "nouns": [
+     "Button",
+     "Collar",
+     "Buttonhole",
+     "Cardigan",
+     "Lapel",
+     "Waistcoat",
+     "Zipper",
+     "Mitten",
+     "Hatstand",
+     "Hemline",
+     "Scarf"
+    ]
+   },
+   "sports": {
+    "hand": [
+     "Next Monday"
+    ],
+    "nouns": [
+     "Whistle",
+     "Shuttlecock",
+     "Dumbbell",
+     "Snorkel"
+    ]
+   },
+   "bikes": {
+    "hand": [
+     "It Was Locked"
+    ],
+    "nouns": [
+     "Puncture",
+     "Bicycle",
+     "Spoke",
+     "Handlebar"
+    ]
+   },
+   "antiques": {
+    "hand": [
+     "Older Than You",
+     "Somebody’s Grandmother"
+    ],
+    "nouns": [
+     "Candlestick",
+     "Gramophone",
+     "Clock",
+     "Porcelain",
+     "Armoire"
+    ]
+   },
+   "kiosk": {
+    "hand": [
+     "Gum and Headlines"
+    ],
+    "nouns": [
+     "Headline",
+     "Crossword",
+     "Chewing Gum"
+    ]
+   },
+   "hardware": {
+    "hand": [
+     "It Takes a Different Screw"
+    ],
+    "nouns": [
+     "Hammer",
+     "Hinge",
+     "Washer",
+     "Spanner",
+     "Doorknob"
+    ]
+   },
+   "stuff": {
+    "hand": [
+     "Odds, No Ends",
+     "You Do Not Need It"
+    ],
+    "nouns": [
+     "Trinket",
+     "Gadget",
+     "Gizmo",
+     "Widget",
+     "Knick Knack",
+     "Oddment"
+    ]
+   },
+   "salon": {
+    "hand": [
+     "He Heard Half",
+     "Holiday Plans"
+    ],
+    "nouns": [
+     "Comb",
+     "Fringe",
+     "Hairpin",
+     "Curl",
+     "Moustache",
+     "Hairdryer"
+    ]
+   },
+   "beauty": {
+    "hand": [
+     "Two Hours, Same Face",
+     "Smells of Something"
+    ],
+    "nouns": [
+     "Lotion",
+     "Powder Puff",
+     "Eyelash",
+     "Soapdish",
+     "Perfume"
+    ]
+   },
+   "pharmacy": {
+    "hand": [
+     "Probably Not Contagious"
+    ],
+    "nouns": [
+     "Thermometer",
+     "Bandage",
+     "Aspirin",
+     "Cough Drop"
+    ]
+   },
+   "bank": {
+    "hand": [
+     "Mostly Fees"
+    ],
+    "nouns": [
+     "Ledger",
+     "Sixpence",
+     "Vault",
+     "Overdraft"
+    ]
+   },
+   "office": {
+    "hand": [
+     "Per My Last Email",
+     "Meetings About Meetings",
+     "Somebody & Somebody"
+    ],
+    "nouns": [
+     "Stapler",
+     "Paperclip",
+     "Photocopier",
+     "Spreadsheet",
+     "Clipboard",
+     "Agenda"
+    ]
+   },
+   "post": {
+    "hand": [
+     "It Is on Its Way"
+    ],
+    "nouns": [
+     "Stamp",
+     "Envelope",
+     "Parcel"
+    ]
+   },
+   "gym": {
+    "hand": [
+     "See You in February"
+    ],
+    "nouns": [
+     "Treadmill",
+     "Kneepad",
+     "Sweatband"
+    ]
+   },
+   "garage": {
+    "hand": [
+     "That Will Cost You"
+    ],
+    "nouns": [
+     "Gasket",
+     "Dipstick",
+     "Hubcap",
+     "Crankshaft"
+    ]
+   },
+   "wash": {
+    "hand": [
+     "The Birds Know"
+    ],
+    "nouns": [
+     "Sponge",
+     "Bucket",
+     "Bubble"
+    ]
+   },
+   "pets": {
+    "hand": [
+     "He Never Bites"
+    ],
+    "nouns": [
+     "Hamster",
+     "Goldfish",
+     "Parrot",
+     "Tortoise"
+    ]
+   },
+   "cinema": {
+    "hand": [
+     "Behind Somebody Tall"
+    ],
+    "nouns": [
+     "Matinee",
+     "Projector",
+     "Popcorn"
+    ]
+   },
+   "theater": {
+    "hand": [
+     "They Die at the End"
+    ],
+    "nouns": [
+     "Understudy",
+     "Curtain",
+     "Prompter"
+    ]
+   },
+   "fuel": {
+    "hand": [
+     "The Other Side"
+    ],
+    "nouns": [
+     "Jerrycan",
+     "Nozzle",
+     "Dashboard"
+    ]
+   },
+   "bowling": {
+    "hand": [
+     "The Seven Ten",
+     "Rented Shoes",
+     "It Curves"
+    ],
+    "nouns": [
+     "Gutter",
+     "Bowling Pin",
+     "Bumper",
+     "Split"
+    ]
+   },
+   "pool": {
+    "hand": [
+     "Wrong Pocket",
+     "He Calls It"
+    ],
+    "nouns": [
+     "Chalk",
+     "Cue Ball",
+     "Side Pocket"
+    ]
+   },
+   "arcade": {
+    "hand": [
+     "The Claw Lets Go",
+     "High Score, Mum"
+    ],
+    "nouns": [
+     "Joystick",
+     "Token",
+     "Pinball",
+     "Claw Machine"
+    ]
+   },
+   "lasertag": {
+    "hand": [
+     "I Got You First"
+    ],
+    "nouns": [
+     "Fog Machine",
+     "Laser Beam",
+     "Hiding Place"
+    ]
+   },
+   "rink": {
+    "hand": [
+     "Bend Your Knees",
+     "Everybody Falls"
+    ],
+    "nouns": [
+     "Skate",
+     "Snowplow",
+     "Penguin",
+     "Handrail"
+    ]
+   },
+   "escape": {
+    "hand": [
+     "Try the Bookshelf",
+     "Fifty-Nine Minutes"
+    ],
+    "nouns": [
+     "Padlock",
+     "Secret Door",
+     "Riddle"
+    ]
+   },
+   "art": {
+    "hand": [
+     "It Is Upside Down",
+     "Mostly White Walls",
+     "A Nail and a Price"
+    ],
+    "nouns": [
+     "Easel",
+     "Picture Frame",
+     "Inkblot",
+     "Canvas"
+    ]
+   },
+   "bar": {
+    "hand": [
+     "Not My Stool",
+     "One More Then",
+     "Nobody You Know",
+     "A Quiet Word",
+     "The Second Opinion",
+     "Half Past Maybe",
+     "The Short Answer",
+     "Fine - Stay",
+     "Ask Again Later",
+     "Bad Idea No. 4",
+     "The Spare Coat",
+     "Mostly Ice"
+    ],
+    "nouns": [
+     "Barstool",
+     "Coaster",
+     "Cocktail",
+     "Tumbler",
+     "Ashtray",
+     "Hangover",
+     "Swizzle Stick",
+     "Ice Cube"
+    ]
+   },
+   "pub": {
+    "hand": [
+     "The Damp Badger",
+     "The Tilted Crown",
+     "The Reluctant Goose",
+     "The Duke of Nowhere",
+     "Two Left Shoes",
+     "The Anchor & Regret",
+     "The Polite Bear",
+     "The Borrowed Ladder",
+     "The Leaking Barrel",
+     "The Goat & Committee",
+     "The Late Vicar",
+     "The Loud Turnip"
+    ],
+    "nouns": [
+     "Heron",
+     "Ferret",
+     "Bishop",
+     "Otter",
+     "Haystack",
+     "Blacksmith",
+     "Hedgehog",
+     "Admiral",
+     "Ploughman",
+     "Weasel"
+    ],
+    "the": true
+   },
+   "club": {
+    "hand": [
+     "Thud",
+     "Sorry What",
+     "Very Loud Room",
+     "Coat Check",
+     "Basement Weather",
+     "Oontz",
+     "Too Late Now",
+     "Same Song"
+    ],
+    "nouns": [
+     "Bassline",
+     "Earplug",
+     "Smoke Machine",
+     "Cloakroom"
+    ]
+   },
+   "garden": {
+    "hand": [
+     "Wasp Season",
+     "Foam & Gravel",
+     "Partly Sunny",
+     "The Long Table",
+     "Splinters",
+     "Under a Tree",
+     "Bring a Sweater",
+     "Elbows & Pretzels"
+    ],
+    "nouns": [
+     "Pretzel",
+     "Picnic",
+     "Bench",
+     "Tankard"
+    ]
+   }
+  },
+  "regions": [
+   {
+    "look": "newyork",
+    "boxes": [
+     [
+      40.55,
+      40.92,
+      -74.06,
+      -73.7
+     ],
+     [
+      40.7,
+      40.77,
+      -74.09,
+      -74.02
+     ],
+     [
+      42.33,
+      42.39,
+      -71.12,
+      -71.03
+     ],
+     [
+      39.93,
+      39.98,
+      -75.2,
+      -75.13
+     ],
+     [
+      41.85,
+      41.95,
+      -87.7,
+      -87.6
+     ]
+    ]
+   },
+   {
+    "look": "american",
+    "boxes": [
+     [
+      31.3,
+      49.5,
+      -125,
+      -66.5
+     ],
+     [
+      25.8,
+      31.3,
+      -99.6,
+      -79.8
+     ],
+     [
+      24.4,
+      25.8,
+      -83,
+      -79.8
+     ],
+     [
+      28.9,
+      31.3,
+      -104.5,
+      -99.6
+     ],
+     [
+      42,
+      72,
+      -170,
+      -52
+     ],
+     [
+      18.8,
+      22.4,
+      -160.5,
+      -154.7
+     ]
+    ]
+   },
+   {
+    "look": "dutch",
+    "boxes": [
+     [
+      51.3,
+      51.95,
+      3.3,
+      6.1
+     ],
+     [
+      51.95,
+      53.6,
+      4,
+      7
+     ],
+     [
+      50.7,
+      51.3,
+      5.6,
+      6.05
+     ],
+     [
+      50.75,
+      51.5,
+      2.6,
+      5.6
+     ]
+    ]
+   },
+   {
+    "look": "london",
+    "boxes": [
+     [
+      51.2,
+      61,
+      -11,
+      1.8
+     ],
+     [
+      49.9,
+      51.2,
+      -6.6,
+      1.42
+     ]
+    ]
+   },
+   {
+    "look": "rome",
+    "boxes": [
+     [
+      43.75,
+      46.6,
+      7.5,
+      13.8
+     ],
+     [
+      41.2,
+      43.75,
+      9.8,
+      14.6
+     ],
+     [
+      37.8,
+      41.9,
+      12.4,
+      18.6
+     ],
+     [
+      38.8,
+      41.3,
+      8,
+      9.9
+     ],
+     [
+      36.5,
+      38.4,
+      12.3,
+      15.7
+     ]
+    ]
+   },
+   {
+    "look": "central",
+    "boxes": [
+     [
+      49.1,
+      55.5,
+      6.3,
+      24
+     ],
+     [
+      47.3,
+      49.1,
+      8.2,
+      23
+     ],
+     [
+      45.8,
+      47.9,
+      6.8,
+      17
+     ],
+     [
+      54.5,
+      71.5,
+      4,
+      31
+     ]
+    ]
+   },
+   {
+    "look": "paris",
+    "boxes": [
+     [
+      42.3,
+      51.1,
+      -5.2,
+      8.2
+     ],
+     [
+      41.3,
+      43.1,
+      8.5,
+      9.8
+     ]
+    ]
+   },
+   {
+    "look": "south",
+    "boxes": [
+     [
+      35,
+      43.9,
+      -10,
+      4.4
+     ],
+     [
+      34,
+      46,
+      13.4,
+      30
+     ],
+     [
+      -56,
+      32.7,
+      -118,
+      -34
+     ]
+    ]
+   },
+   {
+    "look": "tokyo",
+    "boxes": [
+     [
+      30,
+      40,
+      129.4,
+      142.5
+     ],
+     [
+      40,
+      46,
+      139,
+      146.5
+     ],
+     [
+      24,
+      30,
+      122.9,
+      131
+     ]
+    ]
+   }
+  ]
+ },
+ "landmarks": [
+  {
+   "id": "opera",
+   "name": "Sydney Opera House",
+   "lat": -33.8571,
+   "lon": 151.2152,
+   "turn": 9,
+   "clear": [
+    [
+     0,
+     -120,
+     230
+    ],
+    [
+     0,
+     130,
+     230
+    ]
+   ],
+   "pad": [
+    230,
+    370
+   ],
+   "peak": 1.8
+  },
+  {
+   "id": "harbour",
+   "name": "Sydney Harbour Bridge",
+   "lat": -33.85225,
+   "lon": 151.2107,
+   "turn": 25,
+   "clear": [],
+   "span": [
+    90,
+    -830,
+    830
+   ]
+  },
+  {
+   "id": "eiffel",
+   "name": "Eiffel Tower",
+   "lat": 48.85837,
+   "lon": 2.29448,
+   "turn": 45,
+   "clear": [
+    [
+     0,
+     0,
+     260
+    ]
+   ],
+   "pad": [
+    230,
+    230
+   ],
+   "peak": 33
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo Tower",
+   "lat": 35.65858,
+   "lon": 139.74543,
+   "turn": 20,
+   "clear": [
+    [
+     0,
+     0,
+     190
+    ]
+   ],
+   "pad": [
+    170,
+    170
+   ]
+  },
+  {
+   "id": "colosseum",
+   "name": "Colosseum",
+   "lat": 41.89021,
+   "lon": 12.49223,
+   "turn": 20,
+   "clear": [
+    [
+     0,
+     0,
+     330
+    ],
+    [
+     -348,
+     305,
+     62
+    ],
+    [
+     -560,
+     11,
+     150
+    ],
+    [
+     -712,
+     11,
+     150
+    ],
+    [
+     -860,
+     11,
+     150
+    ],
+    [
+     -1000,
+     0,
+     115
+    ],
+    [
+     -985,
+     180,
+     40
+    ],
+    [
+     -1290,
+     -250,
+     110
+    ],
+    [
+     -1190,
+     -250,
+     130
+    ],
+    [
+     -1080,
+     -250,
+     120
+    ],
+    [
+     -1190,
+     -110,
+     120
+    ],
+    [
+     -1360,
+     -160,
+     95
+    ],
+    [
+     -1480,
+     -200,
+     135
+    ],
+    [
+     -1560,
+     -210,
+     125
+    ],
+    [
+     -1645,
+     -190,
+     80
+    ],
+    [
+     -1600,
+     90,
+     130
+    ],
+    [
+     -1480,
+     90,
+     125
+    ],
+    [
+     -1430,
+     150,
+     100
+    ],
+    [
+     -1560,
+     0,
+     100
+    ],
+    [
+     -1700,
+     20,
+     90
+    ],
+    [
+     -1860,
+     100,
+     110
+    ],
+    [
+     -1800,
+     -40,
+     80
+    ],
+    [
+     -1880,
+     -230,
+     150
+    ],
+    [
+     -1770,
+     -190,
+     90
+    ],
+    [
+     -2000,
+     -270,
+     80
+    ],
+    [
+     -1990,
+     -110,
+     120
+    ],
+    [
+     -2095,
+     -315,
+     100
+    ],
+    [
+     -2130,
+     -120,
+     130
+    ],
+    [
+     -2230,
+     -190,
+     90
+    ],
+    [
+     -2100,
+     90,
+     130
+    ],
+    [
+     -2220,
+     90,
+     110
+    ],
+    [
+     -1980,
+     100,
+     110
+    ],
+    [
+     -2330,
+     -10,
+     90
+    ],
+    [
+     -2430,
+     -100,
+     60
+    ],
+    [
+     -1795,
+     350,
+     95
+    ],
+    [
+     -2547,
+     -128,
+     122
+    ],
+    [
+     -2780,
+     -447,
+     75
+    ],
+    [
+     -2622,
+     -494,
+     40
+    ],
+    [
+     -2850,
+     -657,
+     225
+    ],
+    [
+     -2690,
+     -540,
+     60
+    ],
+    [
+     -2720,
+     -700,
+     90
+    ],
+    [
+     -1690,
+     270,
+     80
+    ],
+    [
+     -1590,
+     275,
+     85
+    ],
+    [
+     -1480,
+     270,
+     85
+    ],
+    [
+     -404,
+     60,
+     34
+    ],
+    [
+     -416,
+     104,
+     34
+    ],
+    [
+     -428,
+     148,
+     34
+    ],
+    [
+     -448,
+     171,
+     34
+    ],
+    [
+     -468,
+     194,
+     34
+    ],
+    [
+     -499,
+     199,
+     34
+    ],
+    [
+     -530,
+     204,
+     34
+    ],
+    [
+     -565,
+     203,
+     34
+    ],
+    [
+     -600,
+     202,
+     34
+    ],
+    [
+     -653,
+     201,
+     34
+    ],
+    [
+     -707,
+     200,
+     34
+    ],
+    [
+     -760,
+     199,
+     34
+    ],
+    [
+     -807,
+     197,
+     34
+    ],
+    [
+     -853,
+     194,
+     34
+    ],
+    [
+     -900,
+     192,
+     34
+    ],
+    [
+     -943,
+     186,
+     34
+    ],
+    [
+     -987,
+     180,
+     34
+    ],
+    [
+     -1011,
+     165,
+     34
+    ],
+    [
+     -1036,
+     150,
+     34
+    ],
+    [
+     -1058,
+     117,
+     34
+    ],
+    [
+     -1080,
+     84,
+     34
+    ],
+    [
+     -1105,
+     51,
+     34
+    ],
+    [
+     -1130,
+     18,
+     34
+    ],
+    [
+     -1165,
+     -5,
+     34
+    ],
+    [
+     -1200,
+     -28,
+     34
+    ],
+    [
+     -1250,
+     -35,
+     34
+    ],
+    [
+     -1300,
+     -42,
+     34
+    ],
+    [
+     -1350,
+     -42,
+     34
+    ],
+    [
+     -1400,
+     -42,
+     34
+    ],
+    [
+     -1450,
+     -41,
+     34
+    ],
+    [
+     -1500,
+     -40,
+     34
+    ],
+    [
+     -1540,
+     -50,
+     34
+    ],
+    [
+     -1580,
+     -60,
+     34
+    ],
+    [
+     -1620,
+     -69,
+     34
+    ],
+    [
+     -1660,
+     -77,
+     34
+    ],
+    [
+     -1700,
+     -86,
+     34
+    ],
+    [
+     -1750,
+     -97,
+     34
+    ],
+    [
+     -1800,
+     -108,
+     34
+    ],
+    [
+     -1843,
+     -119,
+     34
+    ],
+    [
+     -1887,
+     -129,
+     34
+    ],
+    [
+     -1930,
+     -140,
+     34
+    ],
+    [
+     -1970,
+     -149,
+     34
+    ],
+    [
+     -2010,
+     -157,
+     34
+    ],
+    [
+     -2050,
+     -166,
+     34
+    ],
+    [
+     -2100,
+     -176,
+     34
+    ],
+    [
+     -2150,
+     -186,
+     34
+    ],
+    [
+     -2193,
+     -195,
+     34
+    ]
+   ],
+   "pad": [
+    330,
+    280
+   ],
+   "hollow": [
+    264,
+    212
+   ]
+  },
+  {
+   "id": "peters",
+   "name": "Saint Peter's Basilica",
+   "lat": 41.902155,
+   "lon": 12.453373,
+   "turn": -91.7,
+   "clear": [
+    [
+     0,
+     -60,
+     250
+    ],
+    [
+     0,
+     200,
+     215
+    ],
+    [
+     0,
+     400,
+     200
+    ],
+    [
+     190,
+     580,
+     130
+    ],
+    [
+     -195,
+     560,
+     130
+    ],
+    [
+     0,
+     1056,
+     335
+    ],
+    [
+     470,
+     700,
+     260
+    ],
+    [
+     300,
+     300,
+     130
+    ],
+    [
+     640,
+     350,
+     300
+    ],
+    [
+     1000,
+     350,
+     290
+    ],
+    [
+     1340,
+     350,
+     300
+    ],
+    [
+     -47,
+     1722,
+     9
+    ],
+    [
+     47,
+     1722,
+     9
+    ],
+    [
+     -45.6,
+     1815,
+     9
+    ],
+    [
+     45.6,
+     1815,
+     9
+    ],
+    [
+     -44.2,
+     1908,
+     9
+    ],
+    [
+     44.2,
+     1908,
+     9
+    ],
+    [
+     -42.8,
+     2001,
+     9
+    ],
+    [
+     42.8,
+     2001,
+     9
+    ],
+    [
+     -41.4,
+     2094,
+     9
+    ],
+    [
+     41.4,
+     2094,
+     9
+    ],
+    [
+     -40,
+     2187,
+     9
+    ],
+    [
+     40,
+     2187,
+     9
+    ],
+    [
+     -38.6,
+     2280,
+     9
+    ],
+    [
+     38.6,
+     2280,
+     9
+    ],
+    [
+     -37.2,
+     2373,
+     9
+    ],
+    [
+     37.2,
+     2373,
+     9
+    ],
+    [
+     -35.8,
+     2466,
+     9
+    ],
+    [
+     35.8,
+     2466,
+     9
+    ],
+    [
+     -34.4,
+     2559,
+     9
+    ],
+    [
+     34.4,
+     2559,
+     9
+    ],
+    [
+     -33,
+     2652,
+     9
+    ],
+    [
+     33,
+     2652,
+     9
+    ],
+    [
+     -31.6,
+     2745,
+     9
+    ],
+    [
+     31.6,
+     2745,
+     9
+    ],
+    [
+     -30.200000000000003,
+     2838,
+     9
+    ],
+    [
+     30.200000000000003,
+     2838,
+     9
+    ],
+    [
+     -28.8,
+     2931,
+     9
+    ],
+    [
+     28.8,
+     2931,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "angelo",
+   "name": "Castel Sant'Angelo",
+   "lat": 41.903035,
+   "lon": 12.466362,
+   "turn": -2.5,
+   "clear": [
+    [
+     0,
+     0,
+     225
+    ]
+   ],
+   "span": [
+    30,
+    196,
+    652
+   ]
+  },
+  {
+   "id": "milan",
+   "name": "Milan Cathedral and the Galleria",
+   "lat": 45.464187,
+   "lon": 9.1919,
+   "turn": 90,
+   "clear": [
+    [
+     0,
+     0,
+     140
+    ],
+    [
+     0,
+     275,
+     99
+    ],
+    [
+     -381,
+     514,
+     169
+    ],
+    [
+     -123,
+     585,
+     156
+    ],
+    [
+     -610,
+     486,
+     153
+    ],
+    [
+     0,
+     430,
+     150
+    ],
+    [
+     0,
+     650,
+     120
+    ],
+    [
+     -205,
+     415,
+     8
+    ],
+    [
+     87,
+     708,
+     150
+    ],
+    [
+     -192,
+     762,
+     150
+    ],
+    [
+     -740,
+     528,
+     150
+    ],
+    [
+     -284,
+     378,
+     148
+    ],
+    [
+     117,
+     450,
+     150
+    ],
+    [
+     -37,
+     158,
+     150
+    ],
+    [
+     -524,
+     327,
+     112
+    ],
+    [
+     -587,
+     591,
+     144
+    ],
+    [
+     -19,
+     -70,
+     150
+    ],
+    [
+     45,
+     822,
+     148
+    ],
+    [
+     -785,
+     363,
+     63
+    ],
+    [
+     3,
+     320,
+     93
+    ]
+   ],
+   "bare": true
+  },
+  {
+   "id": "florence",
+   "name": "Florence Cathedral",
+   "lat": 43.773121,
+   "lon": 11.256947,
+   "turn": 91.9,
+   "clear": [
+    [
+     0,
+     0,
+     155
+    ],
+    [
+     6,
+     500,
+     75
+    ],
+    [
+     0,
+     270,
+     120
+    ],
+    [
+     109,
+     325,
+     45
+    ],
+    [
+     -18,
+     78,
+     148
+    ]
+   ],
+   "bare": true
+  },
+  {
+   "id": "bigben",
+   "name": "Big Ben and the Palace of Westminster",
+   "lat": 51.50072,
+   "lon": -0.12463,
+   "turn": 7,
+   "clear": [
+    [
+     0,
+     0,
+     60
+    ],
+    [
+     60,
+     130,
+     170
+    ],
+    [
+     40,
+     330,
+     220
+    ],
+    [
+     30,
+     520,
+     220
+    ],
+    [
+     30,
+     700,
+     220
+    ],
+    [
+     -20,
+     860,
+     200
+    ]
+   ],
+   "pad": [
+    210,
+    940
+   ]
+  },
+  {
+   "id": "wheel",
+   "name": "London Eye",
+   "lat": 51.50332,
+   "lon": -0.11955,
+   "turn": 7,
+   "clear": [
+    [
+     0,
+     0,
+     60
+    ]
+   ]
+  },
+  {
+   "id": "towerbridge",
+   "name": "Tower Bridge",
+   "lat": 51.50548,
+   "lon": -0.07536,
+   "turn": -22,
+   "clear": [
+    [
+     0,
+     0,
+     220
+    ]
+   ],
+   "span": [
+    40,
+    -470,
+    470
+   ]
+  },
+  {
+   "id": "empire",
+   "name": "Empire State Building",
+   "lat": 40.74844,
+   "lon": -73.98566,
+   "turn": 29,
+   "clear": [
+    [
+     -130,
+     0,
+     110
+    ],
+    [
+     0,
+     0,
+     110
+    ],
+    [
+     130,
+     0,
+     110
+    ]
+   ],
+   "pad": [
+    230,
+    110
+   ]
+  },
+  {
+   "id": "chrysler",
+   "name": "Chrysler Building",
+   "lat": 40.75162,
+   "lon": -73.97538,
+   "turn": 29,
+   "clear": [
+    [
+     0,
+     0,
+     120
+    ]
+   ],
+   "pad": [
+    110,
+    110
+   ]
+  },
+  {
+   "id": "liberty",
+   "name": "Statue of Liberty",
+   "lat": 40.68925,
+   "lon": -74.04451,
+   "turn": -37,
+   "clear": [
+    [
+     0,
+     0,
+     200
+    ]
+   ],
+   "pad": [
+    170,
+    170
+   ]
+  },
+  {
+   "id": "goldengate",
+   "name": "Golden Gate Bridge",
+   "lat": 37.81985,
+   "lon": -122.47855,
+   "turn": -6.4,
+   "clear": [],
+   "span": [
+    70,
+    -4400,
+    4400
+   ]
+  },
+  {
+   "id": "transamerica",
+   "name": "Transamerica Pyramid",
+   "lat": 37.79516,
+   "lon": -122.40279,
+   "turn": -10,
+   "clear": [
+    [
+     0,
+     0,
+     130
+    ]
+   ],
+   "pad": [
+    100,
+    100
+   ]
+  },
+  {
+   "id": "coit",
+   "name": "Coit Tower",
+   "lat": 37.80239,
+   "lon": -122.40582,
+   "turn": 0,
+   "clear": [
+    [
+     0,
+     0,
+     60
+    ]
+   ],
+   "pad": [
+    50,
+    50
+   ]
+  },
+  {
+   "id": "christ",
+   "name": "Christ the Redeemer",
+   "lat": -22.95192,
+   "lon": -43.21049,
+   "turn": -95,
+   "clear": [
+    [
+     0,
+     0,
+     330
+    ]
+   ],
+   "pad": [
+    40,
+    40
+   ],
+   "peak": 704
+  },
+  {
+   "id": "pyramids",
+   "name": "Pyramids of Giza",
+   "lat": 29.97605,
+   "lon": 31.13095,
+   "turn": 0,
+   "clear": [
+    [
+     1080,
+     -1140,
+     560
+    ],
+    [
+     0,
+     0,
+     520
+    ],
+    [
+     -830,
+     1360,
+     300
+    ],
+    [
+     2140,
+     290,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "henge",
+   "name": "Stonehenge",
+   "lat": 51.17889,
+   "lon": -1.82617,
+   "turn": 49,
+   "clear": [
+    [
+     0,
+     0,
+     90
+    ]
+   ],
+   "pad": [
+    70,
+    70
+   ]
+  },
+  {
+   "id": "shuttle",
+   "name": "Space Shuttle",
+   "lat": 28.5247154,
+   "lon": -80.6804878,
+   "turn": 0,
+   "clear": [
+    [
+     0,
+     0,
+     75
+    ],
+    [
+     0,
+     110,
+     120
+    ],
+    [
+     0,
+     -150,
+     170
+    ]
+   ],
+   "pad": [
+    60,
+    60
+   ]
+  },
+  {
+   "id": "archives",
+   "name": "National Archives",
+   "lat": 38.8929,
+   "lon": -77.023,
+   "turn": 0,
+   "clear": [
+    [
+     -90,
+     0,
+     125
+    ],
+    [
+     90,
+     0,
+     125
+    ],
+    [
+     0,
+     170,
+     150
+    ]
+   ],
+   "pad": [
+    175,
+    215
+   ]
+  },
+  {
+   "id": "independence",
+   "name": "Independence Hall",
+   "lat": 39.94889,
+   "lon": -75.15003,
+   "turn": 189.5,
+   "clear": [
+    [
+     -90,
+     0,
+     70
+    ],
+    [
+     0,
+     0,
+     80
+    ],
+    [
+     90,
+     0,
+     70
+    ],
+    [
+     -60,
+     120,
+     110
+    ],
+    [
+     60,
+     120,
+     110
+    ]
+   ],
+   "bare": true,
+   "pad": [
+    150,
+    225
+   ]
+  },
+  {
+   "id": "library",
+   "name": "Library of Congress",
+   "lat": 38.88869,
+   "lon": -77.0047,
+   "turn": 90,
+   "clear": [
+    [
+     -120,
+     0,
+     170
+    ],
+    [
+     0,
+     0,
+     190
+    ],
+    [
+     120,
+     0,
+     170
+    ],
+    [
+     0,
+     200,
+     150
+    ]
+   ],
+   "pad": [
+    240,
+    275
+   ]
+  },
+  {
+   "id": "launchpad",
+   "name": "Altitude Administration, the pad",
+   "lat": 28.5965,
+   "lon": -80.5885,
+   "turn": 73,
+   "clear": [
+    [
+     0,
+     0,
+     460
+    ],
+    [
+     0,
+     470,
+     340
+    ],
+    [
+     900,
+     300,
+     420
+    ],
+    [
+     -2300,
+     -260,
+     260
+    ],
+    [
+     0,
+     6860,
+     240
+    ]
+   ],
+   "bare": true,
+   "pad": [
+    330,
+    660
+   ],
+   "also": [
+    {
+     "at": [
+      0,
+      3700
+     ],
+     "half": 70,
+     "deep": 3140
+    },
+    {
+     "at": [
+      0,
+      6860
+     ],
+     "half": 200,
+     "deep": 150
+    }
+   ]
+  },
+  {
+   "id": "rushmore",
+   "name": "Mount Rushmore",
+   "lat": 43.8791,
+   "lon": -103.4591,
+   "turn": -45,
+   "clear": [
+    [
+     0,
+     0,
+     440
+    ],
+    [
+     0,
+     440,
+     170
+    ],
+    [
+     0,
+     600,
+     110
+    ]
+   ],
+   "bare": true,
+   "pad": [
+    440,
+    700
+   ],
+   "peak": 1640
+  },
+  {
+   "id": "maros",
+   "name": "A cave near Maros, on Sulawesi",
+   "lat": -4.992,
+   "lon": 119.6385,
+   "turn": 90,
+   "clear": [
+    [
+     0,
+     0,
+     420
+    ],
+    [
+     0,
+     -330,
+     190
+    ],
+    [
+     -236,
+     -300,
+     130
+    ],
+    [
+     250,
+     -300,
+     140
+    ]
+   ],
+   "bare": true,
+   "pad": [
+    330,
+    300
+   ]
+  },
+  {
+   "id": "pharos",
+   "name": "The fort of Qaitbay, where the lighthouse stood",
+   "lat": 31.214,
+   "lon": 29.8856,
+   "turn": 0,
+   "clear": [
+    [
+     -40,
+     90,
+     250
+    ],
+    [
+     60,
+     -60,
+     130
+    ],
+    [
+     200,
+     180,
+     75
+    ]
+   ],
+   "bare": true,
+   "pad": [
+    470,
+    400
+   ],
+   "peak": 0.3
+  },
+  {
+   "id": "concern",
+   "name": "A room in Antarctica",
+   "lat": -74.0269,
+   "lon": -113.817,
+   "turn": 0,
+   "clear": [
+    [
+     0,
+     0,
+     400
+    ]
+   ],
+   "pad": [
+    150,
+    150
+   ]
+  },
+  {
+   "id": "chair",
+   "name": "A chair, in Nice",
+   "lat": 43.69497,
+   "lon": 7.2656,
+   "turn": -20,
+   "clear": [
+    [
+     0,
+     0,
+     60
+    ]
+   ],
+   "pad": [
+    50,
+    90
+   ]
+  },
+  {
+   "id": "temple",
+   "name": "Salt Lake Temple",
+   "lat": 40.77043,
+   "lon": -111.89189,
+   "turn": 0,
+   "clear": [
+    [
+     -55,
+     0,
+     75
+    ],
+    [
+     55,
+     0,
+     75
+    ]
+   ],
+   "pad": [
+    130,
+    95
+   ]
+  },
+  {
+   "id": "statehouse",
+   "name": "Massachusetts State House",
+   "lat": 42.358653,
+   "lon": -71.063813,
+   "turn": -11.2,
+   "clear": [
+    [
+     0,
+     -170,
+     95
+    ],
+    [
+     0,
+     -60,
+     95
+    ],
+    [
+     0,
+     60,
+     95
+    ],
+    [
+     0,
+     180,
+     105
+    ],
+    [
+     -200,
+     180,
+     62
+    ],
+    [
+     200,
+     180,
+     62
+    ]
+   ],
+   "pad": [
+    240,
+    266
+   ]
+  },
+  {
+   "id": "capitol",
+   "name": "Utah State Capitol",
+   "lat": 40.777397,
+   "lon": -111.888219,
+   "turn": 0,
+   "clear": [
+    [
+     -130,
+     0,
+     110
+    ],
+    [
+     0,
+     0,
+     130
+    ],
+    [
+     130,
+     0,
+     110
+    ]
+   ],
+   "pad": [
+    240,
+    190
+   ]
+  }
+ ],
+ "roofing": [
+  {
+   "name": "white",
+   "paint": "#efebe2",
+   "seen": [
+    "#f6f6f4",
+    "#e2e2e0"
+   ]
+  },
+  {
+   "name": "light gray",
+   "paint": "#c8c5c0",
+   "seen": [
+    "#c9c8c6",
+    "#b9b9b8"
+   ]
+  },
+  {
+   "name": "gray",
+   "paint": "#a19f9d",
+   "seen": [
+    "#a3a2a0",
+    "#8e8d8c"
+   ]
+  },
+  {
+   "name": "slate",
+   "paint": "#74808e",
+   "seen": [
+    "#7d858f",
+    "#66707c"
+   ]
+  },
+  {
+   "name": "charcoal",
+   "paint": "#63626a",
+   "seen": [
+    "#6c6b6b",
+    "#4d4d50"
+   ]
+  },
+  {
+   "name": "tan",
+   "paint": "#d2ba95",
+   "seen": [
+    "#d6c8b8",
+    "#b8a797"
+   ]
+  },
+  {
+   "name": "brown",
+   "paint": "#96755b",
+   "seen": [
+    "#998878",
+    "#74665a"
+   ]
+  },
+  {
+   "name": "terracotta",
+   "paint": "#c87a56",
+   "seen": [
+    "#cba491",
+    "#b47c66"
+   ]
+  },
+  {
+   "name": "dark red",
+   "paint": "#99493f",
+   "seen": [
+    "#a4605a",
+    "#805650"
+   ]
+  },
+  {
+   "name": "green",
+   "paint": "#71927a",
+   "seen": [
+    "#8fa99a",
+    "#5a7a6b"
+   ]
+  },
+  {
+   "name": "blue",
+   "paint": "#6489ae",
+   "seen": [
+    "#86a0bd",
+    "#4d6c98"
+   ]
+  }
+ ],
+ "quiet": [
+  [
+   26670,
+   -2.4868995751603507e-14,
+   0,
+   20
+  ],
+  [
+   26667.051512739512,
+   -0.14080389412911742,
+   -3.0527625829940916,
+   2.5
+  ],
+  [
+   26666.88605542748,
+   -0.04939850556374026,
+   -3.0284063444155436,
+   2.5
+  ],
+  [
+   26665.04659757896,
+   1.4519925113933105,
+   2.985446566605333,
+   2.5
+  ],
+  [
+   26675.76189756765,
+   -1.332576453118694,
+   -6.243779017272118,
+   2.5
+  ],
+  [
+   26660.962484403943,
+   8.25562600417567,
+   21.844210929446945,
+   2.5
+  ],
+  [
+   26662.251062522748,
+   -33.95853324862726,
+   20.97635782435873,
+   2.5
+  ],
+  [
+   26640.93811546948,
+   73.1426322679862,
+   232.01414226819134,
+   2.5
+  ],
+  [
+   27179.094720875848,
+   -85.66358709579133,
+   -183.81598141137647,
+   2.5
+  ],
+  [
+   0,
+   0,
+   0,
+   3
+  ]
+ ],
+ "taken": [
+  [
+   0,
+   0,
+   0,
+   12000000
+  ],
+  [
+   1846469.9802697916,
+   1374346.2117563968,
+   -975561.9417511726,
+   4000000
+  ],
+  [
+   28093067.268418808,
+   2969851.4258545875,
+   -15031951.102915598,
+   4000000
+  ],
+  [
+   410290727.75645274,
+   -281713957.4263249,
+   47945436.78265136,
+   4000000
+  ],
+  [
+   224539823.02519888,
+   182937290.26436225,
+   14690667.328098044,
+   4000000
+  ]
+ ],
+ "bodies": [
+  {
+   "id": "sun",
+   "name": "The Sun",
+   "radius": 695700,
+   "gravity": 1,
+   "star": true
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "radius": 2440,
+   "gravity": 0.38
+  },
+  {
+   "id": "venus",
+   "name": "Venus",
+   "radius": 6052,
+   "gravity": 0.91
+  },
+  {
+   "id": "earth",
+   "name": "Earth",
+   "radius": 6371,
+   "gravity": 1
+  },
+  {
+   "id": "moon",
+   "name": "The Moon",
+   "radius": 1737,
+   "gravity": 0.165
+  },
+  {
+   "id": "mars",
+   "name": "Mars",
+   "radius": 3390,
+   "gravity": 0.38
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter",
+   "radius": 69911
+  },
+  {
+   "id": "saturn",
+   "name": "Saturn",
+   "radius": 58232
+  },
+  {
+   "id": "uranus",
+   "name": "Uranus",
+   "radius": 25362
+  },
+  {
+   "id": "neptune",
+   "name": "Neptune",
+   "radius": 24622
+  },
+  {
+   "id": "pluto",
+   "name": "Pluto",
+   "radius": 1188,
+   "gravity": 0.063
+  },
+  {
+   "id": "hole",
+   "name": "Sagittarius A*",
+   "radius": 12690000
+  },
+  {
+   "id": "proxima",
+   "name": "Proxima Centauri",
+   "radius": 107137.8,
+   "star": true
+  },
+  {
+   "id": "proximab",
+   "name": "Proxima b",
+   "radius": 6560,
+   "gravity": 1.05
+  },
+  {
+   "id": "alpha",
+   "name": "Alpha Centauri",
+   "radius": 847362.6,
+   "star": true
+  },
+  {
+   "id": "barnard",
+   "name": "Barnard’s Star",
+   "radius": 130095.9,
+   "star": true
+  },
+  {
+   "id": "thursday",
+   "name": "Next Thursday",
+   "radius": 3300,
+   "gravity": 0.85
+  },
+  {
+   "id": "sirius",
+   "name": "Sirius",
+   "radius": 1190342.7,
+   "star": true
+  },
+  {
+   "id": "vega",
+   "name": "Vega",
+   "radius": 1669680,
+   "star": true
+  },
+  {
+   "id": "trappist",
+   "name": "TRAPPIST-1",
+   "radius": 82788.3,
+   "star": true
+  },
+  {
+   "id": "trappiste",
+   "name": "TRAPPIST-1e",
+   "radius": 5861,
+   "gravity": 0.82
+  },
+  {
+   "id": "kepler",
+   "name": "Kepler-16",
+   "radius": 451509.3,
+   "star": true
+  },
+  {
+   "id": "keplertwin",
+   "name": "Kepler-16 B",
+   "radius": 157228.2,
+   "star": true
+  },
+  {
+   "id": "keplerb",
+   "name": "Kepler-16b",
+   "radius": 52900
+  },
+  {
+   "id": "twindunes",
+   "name": "Twin Dunes",
+   "radius": 2900,
+   "gravity": 0.6
+  },
+  {
+   "id": "betelgeuse",
+   "name": "Betelgeuse",
+   "radius": 531514800,
+   "star": true
+  },
+  {
+   "id": "diner",
+   "name": "The Last Stop",
+   "radius": 900,
+   "gravity": 0.8
+  },
+  {
+   "id": "andromeda",
+   "name": "Andromeda",
+   "radius": 410000000
+  },
+  {
+   "id": "pillars",
+   "name": "The Pillars of Creation",
+   "radius": 42573287126613.6
+  },
+  {
+   "id": "cliffs",
+   "name": "The Cosmic Cliffs",
+   "radius": 75685843780646.4
+  },
+  {
+   "id": "ringnebula",
+   "name": "The Ring Nebula",
+   "radius": 12298949614355.041
+  },
+  {
+   "id": "phantom",
+   "name": "The Phantom Galaxy",
+   "radius": 449384697447588030
+  },
+  {
+   "id": "cartwheel",
+   "name": "The Cartwheel Galaxy",
+   "radius": 709554785443560100
+  },
+  {
+   "id": "quintet",
+   "name": "Stephan’s Quintet",
+   "radius": 1419109570887120100
+  },
+  {
+   "id": "plaza",
+   "name": "Zorbo Plaza",
+   "radius": 1500,
+   "gravity": 0.7
+  },
+  {
+   "id": "exo",
+   "name": "Exo",
+   "radius": 4100,
+   "gravity": 1
+  },
+  {
+   "id": "candy",
+   "name": "Sugarfall",
+   "radius": 1900,
+   "gravity": 0.35
+  },
+  {
+   "id": "draft",
+   "name": "The First Draft",
+   "radius": 2400,
+   "gravity": 0.8
+  },
+  {
+   "id": "offkey",
+   "name": "Offkey",
+   "radius": 1400,
+   "gravity": 0.9
+  },
+  {
+   "id": "checkout",
+   "name": "Late Checkout",
+   "radius": 1400,
+   "gravity": 0.9
+  },
+  {
+   "id": "onfoot",
+   "name": "Earth, on Foot",
+   "radius": 1400,
+   "gravity": 1
+  },
+  {
+   "id": "yours",
+   "name": "Your Idea Here",
+   "radius": 1400,
+   "gravity": 0.9
+  },
+  {
+   "id": "iss",
+   "name": "International Space Station",
+   "radius": 0.055
+  },
+  {
+   "id": "tiangong",
+   "name": "Tiangong",
+   "radius": 0.028
+  },
+  {
+   "id": "hubble",
+   "name": "Hubble",
+   "radius": 0.0075
+  },
+  {
+   "id": "chandra",
+   "name": "Chandra",
+   "radius": 0.01
+  },
+  {
+   "id": "webb",
+   "name": "James Webb",
+   "radius": 0.012
+  },
+  {
+   "id": "gps",
+   "name": "A GPS satellite",
+   "radius": 0.009
+  },
+  {
+   "id": "starlink",
+   "name": "A Starlink",
+   "radius": 0.008
+  },
+  {
+   "id": "voyager1",
+   "name": "Voyager 1",
+   "radius": 0.009
+  },
+  {
+   "id": "voyager2",
+   "name": "Voyager 2",
+   "radius": 0.009
+  },
+  {
+   "id": "pioneer10",
+   "name": "Pioneer 10",
+   "radius": 0.006
+  },
+  {
+   "id": "pioneer11",
+   "name": "Pioneer 11",
+   "radius": 0.006
+  },
+  {
+   "id": "newhorizons",
+   "name": "New Horizons",
+   "radius": 0.0035
+  },
+  {
+   "id": "parker",
+   "name": "Parker Solar Probe",
+   "radius": 0.003
+  },
+  {
+   "id": "juno",
+   "name": "Juno",
+   "radius": 0.011
+  },
+  {
+   "id": "roadster",
+   "name": "Somebody’s car",
+   "radius": 0.003
+  },
+  {
+   "id": "layover",
+   "name": "The Layover",
+   "radius": 0.15
+  },
+  {
+   "id": "teapot",
+   "name": "A teapot",
+   "radius": 0.004
+  }
+ ],
+ "sites": [
+  {
+   "id": "apollo11",
+   "on": "moon",
+   "name": "Tranquility Base",
+   "lat": 0.674,
+   "lon": 23.473,
+   "open": false
+  },
+  {
+   "id": "wreck",
+   "on": "moon",
+   "name": "Behind the ridge",
+   "lat": -4.2,
+   "lon": 27.1,
+   "open": true
+  },
+  {
+   "id": "apollo12",
+   "on": "moon",
+   "name": "Ocean of Storms",
+   "lat": -3.012,
+   "lon": -23.422,
+   "open": false
+  },
+  {
+   "id": "apollo14",
+   "on": "moon",
+   "name": "Fra Mauro",
+   "lat": -3.645,
+   "lon": -17.471,
+   "open": false
+  },
+  {
+   "id": "apollo15",
+   "on": "moon",
+   "name": "Hadley Rille",
+   "lat": 26.132,
+   "lon": 3.634,
+   "open": false
+  },
+  {
+   "id": "apollo16",
+   "on": "moon",
+   "name": "Descartes Highlands",
+   "lat": -8.973,
+   "lon": 15.501,
+   "open": false
+  },
+  {
+   "id": "apollo17",
+   "on": "moon",
+   "name": "Taurus-Littrow",
+   "lat": 20.191,
+   "lon": 30.772,
+   "open": false
+  },
+  {
+   "id": "jezero",
+   "on": "mars",
+   "name": "Jezero Crater",
+   "lat": 18.445,
+   "lon": 77.451,
+   "open": false
+  },
+  {
+   "id": "gale",
+   "on": "mars",
+   "name": "Gale Crater",
+   "lat": -4.59,
+   "lon": 137.44,
+   "open": false
+  },
+  {
+   "id": "meridiani",
+   "on": "mars",
+   "name": "Meridiani Planum",
+   "lat": -2.33,
+   "lon": -5.35,
+   "open": false
+  },
+  {
+   "id": "utopia",
+   "on": "mars",
+   "name": "Utopia Planitia",
+   "lat": 25.07,
+   "lon": 109.93,
+   "open": false
+  },
+  {
+   "id": "viking1",
+   "on": "mars",
+   "name": "Chryse Planitia",
+   "lat": 22.27,
+   "lon": -47.95,
+   "open": false
+  },
+  {
+   "id": "aresvallis",
+   "on": "mars",
+   "name": "Ares Vallis",
+   "lat": 19.13,
+   "lon": -33.22,
+   "open": false
+  },
+  {
+   "id": "lunokhod1",
+   "on": "moon",
+   "name": "Sea of Rains",
+   "lat": 38.315,
+   "lon": -35.008,
+   "open": false
+  },
+  {
+   "id": "venera13",
+   "on": "venus",
+   "name": "Phoebe Regio",
+   "lat": -7.5,
+   "lon": -56.5,
+   "open": false
+  },
+  {
+   "id": "vonkarman",
+   "on": "moon",
+   "name": "Von Kármán Crater",
+   "lat": -45.46,
+   "lon": 177.6,
+   "open": false
+  },
+  {
+   "id": "mercury",
+   "on": "mercury",
+   "name": "Mercury",
+   "lat": 0,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "venus",
+   "on": "venus",
+   "name": "Venus",
+   "lat": 0,
+   "lon": 0,
+   "open": true
+  },
+  {
+   "id": "pluto",
+   "on": "pluto",
+   "name": "Pluto",
+   "lat": 25,
+   "lon": 175,
+   "open": false
+  },
+  {
+   "id": "tycho",
+   "on": "moon",
+   "name": "Tycho",
+   "lat": -43.3,
+   "lon": -11.2,
+   "open": false
+  },
+  {
+   "id": "proximab",
+   "on": "proximab",
+   "name": "Proxima b",
+   "lat": 4,
+   "lon": 30,
+   "open": false
+  },
+  {
+   "id": "farside",
+   "on": "proximab",
+   "name": "The side that is never lit",
+   "lat": 2,
+   "lon": -150,
+   "open": false
+  },
+  {
+   "id": "oldmars",
+   "on": "mars",
+   "name": "The old landing",
+   "lat": -14.5,
+   "lon": -92,
+   "open": false
+  },
+  {
+   "id": "trappiste",
+   "on": "trappiste",
+   "name": "TRAPPIST-1e",
+   "lat": 12,
+   "lon": 8,
+   "open": false
+  },
+  {
+   "id": "dunes",
+   "on": "twindunes",
+   "name": "Twin Dunes",
+   "lat": 6,
+   "lon": 20,
+   "open": false
+  },
+  {
+   "id": "thursday",
+   "on": "thursday",
+   "name": "Next Thursday",
+   "lat": 9,
+   "lon": -14,
+   "open": false
+  },
+  {
+   "id": "umbra",
+   "on": "sun",
+   "name": "Umbra",
+   "lat": 15,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "laststop",
+   "on": "diner",
+   "name": "The Last Stop",
+   "lat": 10,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "plaza",
+   "on": "plaza",
+   "name": "Zorbo Plaza",
+   "lat": 8,
+   "lon": 12,
+   "open": false
+  },
+  {
+   "id": "exo",
+   "on": "exo",
+   "name": "Allhours",
+   "lat": 15,
+   "lon": 40,
+   "open": false
+  },
+  {
+   "id": "sugarfall",
+   "on": "candy",
+   "name": "Sugarfall",
+   "lat": 20,
+   "lon": -30,
+   "open": false
+  },
+  {
+   "id": "draft",
+   "on": "draft",
+   "name": "The First Draft",
+   "lat": 0,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "offkey",
+   "on": "offkey",
+   "name": "Offkey",
+   "lat": 0,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "checkout",
+   "on": "checkout",
+   "name": "Late Checkout",
+   "lat": 0,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "onfoot",
+   "on": "onfoot",
+   "name": "Earth, on Foot",
+   "lat": 0,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "yours",
+   "on": "yours",
+   "name": "Your Idea Here",
+   "lat": 0,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "vesper",
+   "on": "x90000b",
+   "name": "Lampwharf",
+   "lat": 12,
+   "lon": 34,
+   "open": false
+  },
+  {
+   "id": "tuffet",
+   "on": "x90000c",
+   "name": "Goodbeam",
+   "lat": 31,
+   "lon": -18,
+   "open": false
+  },
+  {
+   "id": "scoria",
+   "on": "x90001b",
+   "name": "Warm Terrace",
+   "lat": 8,
+   "lon": 52,
+   "open": false
+  },
+  {
+   "id": "karst",
+   "on": "x90001b1",
+   "name": "Woodgate",
+   "lat": -14,
+   "lon": 9,
+   "open": false
+  },
+  {
+   "id": "loam",
+   "on": "x90002b",
+   "name": "Clearing",
+   "lat": 22,
+   "lon": 70,
+   "open": false
+  },
+  {
+   "id": "hollin",
+   "on": "x90002c",
+   "name": "Sitting Hill",
+   "lat": 40,
+   "lon": -61,
+   "open": false
+  },
+  {
+   "id": "brack",
+   "on": "x90003b",
+   "name": "Lowcourt",
+   "lat": -9,
+   "lon": 28,
+   "open": false
+  },
+  {
+   "id": "oriel",
+   "on": "x90003b1",
+   "name": "Huff Steps",
+   "lat": 4,
+   "lon": -40,
+   "open": false
+  },
+  {
+   "id": "sump",
+   "on": "x90004b",
+   "name": "Jarhouse",
+   "lat": -26,
+   "lon": 15,
+   "open": false
+  },
+  {
+   "id": "brine",
+   "on": "x90004c",
+   "name": "Damp Stacks",
+   "lat": 51,
+   "lon": 6,
+   "open": false
+  },
+  {
+   "id": "cochlea",
+   "on": "x90004d",
+   "name": "Listening Stair",
+   "lat": -33,
+   "lon": 77,
+   "open": false
+  },
+  {
+   "id": "mere",
+   "on": "x90005b",
+   "name": "Firstdance",
+   "lat": 2,
+   "lon": 60,
+   "open": false
+  },
+  {
+   "id": "nadir",
+   "on": "x90005c",
+   "name": "Lampless Bay",
+   "lat": -48,
+   "lon": -12,
+   "open": false
+  },
+  {
+   "id": "lugsend",
+   "on": "x90006b",
+   "name": "Last House",
+   "lat": 17,
+   "lon": 21,
+   "open": false
+  },
+  {
+   "id": "drape",
+   "on": "x90006c",
+   "name": "Long Line",
+   "lat": -7,
+   "lon": 44,
+   "open": false
+  },
+  {
+   "id": "mull",
+   "on": "x90006d",
+   "name": "Afterward",
+   "lat": 38,
+   "lon": -30,
+   "open": false
+  },
+  {
+   "id": "dovecote",
+   "on": "x90007b",
+   "name": "Nine Sharp",
+   "lat": 29,
+   "lon": 13,
+   "open": false
+  },
+  {
+   "id": "gulletrow",
+   "on": "x90007c",
+   "name": "No Vacancy",
+   "lat": -19,
+   "lon": 88,
+   "open": false
+  },
+  {
+   "id": "heft",
+   "on": "x90007d",
+   "name": "Big Quiet",
+   "lat": 11,
+   "lon": -55,
+   "open": false
+  },
+  {
+   "id": "mandible",
+   "on": "x90008b",
+   "name": "Quay Eleven",
+   "lat": -3,
+   "lon": 36,
+   "open": false
+  },
+  {
+   "id": "tingle",
+   "on": "x90008c",
+   "name": "Quiet Room",
+   "lat": 25,
+   "lon": -72,
+   "open": false
+  },
+  {
+   "id": "antipode",
+   "on": "x90008c1",
+   "name": "Rainwell",
+   "lat": -80,
+   "lon": 0,
+   "open": false
+  },
+  {
+   "id": "tilt",
+   "on": "x90009b",
+   "name": "Leaning Street",
+   "lat": 6,
+   "lon": 19,
+   "open": false
+  },
+  {
+   "id": "orrery",
+   "on": "x90010b",
+   "name": "Front Stone",
+   "lat": 14,
+   "lon": 48,
+   "open": false
+  },
+  {
+   "id": "lee",
+   "on": "x90010c",
+   "name": "Dead Letter Dune",
+   "lat": -11,
+   "lon": -84,
+   "open": false
+  },
+  {
+   "id": "withy",
+   "on": "x90011b",
+   "name": "Underbridge",
+   "lat": 36,
+   "lon": 27,
+   "open": false
+  },
+  {
+   "id": "halt",
+   "on": "x90011c",
+   "name": "Platform Four",
+   "lat": -5,
+   "lon": 63,
+   "open": false
+  },
+  {
+   "id": "mortmain",
+   "on": "x90012b",
+   "name": "Everybody’s Garden",
+   "lat": 44,
+   "lon": 4,
+   "open": false
+  },
+  {
+   "id": "ansel",
+   "on": "x90012c",
+   "name": "After You",
+   "lat": -21,
+   "lon": -35,
+   "open": false
+  },
+  {
+   "id": "linger",
+   "on": "x90013b",
+   "name": "Corridor End",
+   "lat": 9,
+   "lon": 17,
+   "open": false
+  },
+  {
+   "id": "pinch",
+   "on": "x90013c",
+   "name": "Second Entrance",
+   "lat": -16,
+   "lon": 31,
+   "open": false
+  },
+  {
+   "id": "hexham",
+   "on": "x90014b",
+   "name": "Shift Change",
+   "lat": 27,
+   "lon": -9,
+   "open": false
+  },
+  {
+   "id": "tuck",
+   "on": "x90014c",
+   "name": "Seat Nine Hundred",
+   "lat": -12,
+   "lon": 56,
+   "open": false
+  },
+  {
+   "id": "focus",
+   "on": "x90015b",
+   "name": "Jumper Point",
+   "lat": 58,
+   "lon": 40,
+   "open": false
+  },
+  {
+   "id": "tether",
+   "on": "x90015c1",
+   "name": "Letting Go",
+   "lat": 18,
+   "lon": 2,
+   "open": false
+  },
+  {
+   "id": "rookery",
+   "on": "x90016b",
+   "name": "Upper Management",
+   "lat": 33,
+   "lon": -22,
+   "open": false
+  },
+  {
+   "id": "drip",
+   "on": "x90016c",
+   "name": "Stopcock",
+   "lat": -8,
+   "lon": 73,
+   "open": false
+  },
+  {
+   "id": "lint",
+   "on": "x90016d",
+   "name": "Crumb Bank",
+   "lat": 20,
+   "lon": 11,
+   "open": false
+  },
+  {
+   "id": "sidelong",
+   "on": "x90017b",
+   "name": "Ten Till Four",
+   "lat": -29,
+   "lon": -47,
+   "open": false
+  },
+  {
+   "id": "tailback",
+   "on": "x90017c",
+   "name": "Nearly There",
+   "lat": 7,
+   "lon": 29,
+   "open": false
+  },
+  {
+   "id": "ditto",
+   "on": "x90017d",
+   "name": "Halves",
+   "lat": -37,
+   "lon": 8,
+   "open": false
+  },
+  {
+   "id": "matinee",
+   "on": "x90018b",
+   "name": "Row Twelve",
+   "lat": 15,
+   "lon": -66,
+   "open": false
+  },
+  {
+   "id": "rung",
+   "on": "x90018c",
+   "name": "Top Shelf",
+   "lat": -23,
+   "lon": 50,
+   "open": false
+  },
+  {
+   "id": "hoop",
+   "on": "x90018d",
+   "name": "Look Through",
+   "lat": 1,
+   "lon": 1,
+   "open": false
+  },
+  {
+   "id": "basin",
+   "on": "x90019b",
+   "name": "Second Helping",
+   "lat": -2,
+   "lon": 42,
+   "open": false
+  },
+  {
+   "id": "tierce",
+   "on": "x90019c",
+   "name": "Two to One",
+   "lat": 47,
+   "lon": -14,
+   "open": false
+  },
+  {
+   "id": "ledge",
+   "on": "x90019d",
+   "name": "Seven Stones",
+   "lat": -41,
+   "lon": 25,
+   "open": false
+  },
+  {
+   "id": "hum",
+   "on": "x90020b",
+   "name": "Shaft Nought",
+   "lat": 10,
+   "lon": 10,
+   "open": false
+  },
+  {
+   "id": "crate",
+   "on": "x90020c",
+   "name": "This Way Up",
+   "lat": -17,
+   "lon": -28,
+   "open": false
+  },
+  {
+   "id": "outtray",
+   "on": "x90020d",
+   "name": "Overleaf",
+   "lat": 35,
+   "lon": 65,
+   "open": false
+  },
+  {
+   "id": "sill",
+   "on": "x90021b",
+   "name": "South Window",
+   "lat": 28,
+   "lon": -3,
+   "open": false
+  },
+  {
+   "id": "divan",
+   "on": "x90021c",
+   "name": "Seat Taken",
+   "lat": -13,
+   "lon": 39,
+   "open": false
+  },
+  {
+   "id": "drawer",
+   "on": "x90021d",
+   "name": "Night Shift",
+   "lat": 52,
+   "lon": -58,
+   "open": false
+  },
+  {
+   "id": "porthole",
+   "on": "x90021e",
+   "name": "Friday Water",
+   "lat": -31,
+   "lon": 20,
+   "open": false
+  },
+  {
+   "id": "westerly",
+   "on": "x90022b",
+   "name": "String End",
+   "lat": 5,
+   "lon": -91,
+   "open": false
+  },
+  {
+   "id": "incline",
+   "on": "x90022c",
+   "name": "Brake Test",
+   "lat": 24,
+   "lon": 80,
+   "open": false
+  },
+  {
+   "id": "halloway",
+   "on": "x90022d",
+   "name": "Front Door",
+   "lat": 39,
+   "lon": 12,
+   "open": false
+  },
+  {
+   "id": "fallow",
+   "on": "x90023b",
+   "name": "Sitting Line",
+   "lat": 13,
+   "lon": 37,
+   "open": false
+  },
+  {
+   "id": "whereabouts",
+   "on": "x90023c",
+   "name": "Hat Stand",
+   "lat": 0,
+   "lon": 0,
+   "open": false
+  }
+ ],
+ "works": {
+  "places": [
+   "offkey",
+   "checkout",
+   "onfoot",
+   "yours"
+  ],
+  "idea": {
+   "least": 3,
+   "most": 400,
+   "daily": 5
+  }
+ },
+ "modules": [
+  {
+   "id": "dome",
+   "name": "Dome",
+   "cost": 400,
+   "gear": "camp"
+  },
+  {
+   "id": "greenhouse",
+   "name": "Greenhouse",
+   "cost": 300,
+   "gear": "crate"
+  },
+  {
+   "id": "solar",
+   "name": "Solar panel",
+   "cost": 120,
+   "gear": "camp"
+  },
+  {
+   "id": "drill",
+   "name": "Drill",
+   "cost": 250,
+   "gear": "crate"
+  },
+  {
+   "id": "dish",
+   "name": "Dish",
+   "cost": 180,
+   "gear": "crate"
+  },
+  {
+   "id": "pad",
+   "name": "Landing pad",
+   "cost": 150,
+   "gear": "camp"
+  },
+  {
+   "id": "tank",
+   "name": "Water tank",
+   "cost": 90,
+   "gear": "camp"
+  },
+  {
+   "id": "rover",
+   "name": "Rover",
+   "cost": 350,
+   "gear": "crate"
+  },
+  {
+   "id": "lamp",
+   "name": "Lamp",
+   "cost": 30,
+   "gear": "camp"
+  },
+  {
+   "id": "chair",
+   "name": "Deck chair",
+   "cost": 40,
+   "gear": "camp"
+  },
+  {
+   "id": "gnome",
+   "name": "Garden gnome",
+   "cost": 15,
+   "gear": "camp",
+   "quest": "camp"
+  },
+  {
+   "id": "flag",
+   "name": "Flag",
+   "cost": 10,
+   "gear": "camp",
+   "quest": "camp"
+  }
+ ],
+ "sights": {
+  "pillars": "https://esawebb.org/images/weic2216b/",
+  "cliffs": "https://esawebb.org/images/weic2205a/",
+  "ringnebula": "https://esawebb.org/images/weic2320a/",
+  "phantom": "https://esawebb.org/images/potm2208a/",
+  "cartwheel": "https://esawebb.org/images/weic2211a/",
+  "quintet": "https://esawebb.org/images/weic2208a/"
+ },
+ "furniture": [
+  "labgate",
+  "labbench",
+  "labdrawers",
+  "labfinds",
+  "labmachine",
+  "labtubes",
+  "labjar",
+  "labtank",
+  "labscreens",
+  "labkettle",
+  "labboard",
+  "labdesk",
+  "labplant",
+  "labcrates",
+  "firepit",
+  "hammock",
+  "trampoline",
+  "sauna",
+  "outdoorkitchen",
+  "patioheater",
+  "pergola",
+  "hoop",
+  "swingset",
+  "serverrack",
+  "arcade",
+  "jukebox",
+  "projector",
+  "popcorn",
+  "aquarium",
+  "telescope",
+  "fountain",
+  "cannon",
+  "gardenmoon",
+  "statue",
+  "bistro",
+  "longtable",
+  "stool",
+  "gamer",
+  "greenchair",
+  "ottoman",
+  "cabinet",
+  "counter",
+  "partition",
+  "hottub",
+  "bench",
+  "shelves",
+  "builtin",
+  "wallclock",
+  "pantry",
+  "island",
+  "uppers",
+  "uppercorner",
+  "glasscase",
+  "hood",
+  "valance",
+  "nook",
+  "beadwall",
+  "barshelf",
+  "sink",
+  "faucet",
+  "range",
+  "fridge",
+  "dishwasher",
+  "washer",
+  "dryer",
+  "toilet",
+  "vanity",
+  "shower",
+  "television",
+  "tvstand",
+  "nightstand",
+  "coffeemaker",
+  "shutters",
+  "bookcase",
+  "worktable",
+  "toolchest",
+  "toteshelf",
+  "garagedesk",
+  "wallcabs",
+  "fernshelf",
+  "birdshelf",
+  "wallfoot",
+  "wifisign",
+  "bottleopener",
+  "winerack",
+  "plankshelf",
+  "toolrack",
+  "studwall",
+  "shedbase",
+  "shedtop",
+  "wirerack",
+  "wagon",
+  "steelbin",
+  "yardtools",
+  "mower",
+  "plytables",
+  "rubbermat",
+  "fibervault",
+  "locker",
+  "hatch",
+  "shedroof",
+  "blinds",
+  "binrack",
+  "garagecab",
+  "whiteboard",
+  "windowac",
+  "clover",
+  "desktop",
+  "deskmat",
+  "drawers5",
+  "drawers",
+  "foam",
+  "copperwall",
+  "darkwall",
+  "whitecase",
+  "labbins",
+  "labsafe",
+  "suitcase",
+  "stickvac",
+  "watercolor",
+  "heroshelf",
+  "heroshelf2",
+  "greatsword",
+  "padposter",
+  "heroposter",
+  "sofatable",
+  "hextiles",
+  "curtain",
+  "tufted",
+  "knitpillow",
+  "darkdesk",
+  "standdesk",
+  "pcshelf",
+  "monitorarm",
+  "mouse",
+  "redchair",
+  "riser",
+  "laptop",
+  "keyboard",
+  "roundmirror",
+  "wallmirror",
+  "records",
+  "speaker",
+  "bigrug",
+  "patchrug",
+  "coatrack",
+  "keyshelf",
+  "calendar",
+  "sideboard",
+  "hats",
+  "linen",
+  "towelshelf",
+  "bathmat",
+  "showercurtain",
+  "wallpc",
+  "screen",
+  "monitor",
+  "pool",
+  "fireplace",
+  "cattree",
+  "cattower",
+  "cornershelf",
+  "hangplant",
+  "zigcab",
+  "romanshade",
+  "robovac",
+  "robodock",
+  "catsign",
+  "nightposter",
+  "buspicture",
+  "orchid",
+  "bouquet",
+  "tabby",
+  "grill",
+  "car",
+  "perennial",
+  "detour",
+  "fuse",
+  "sunday",
+  "cart",
+  "moto",
+  "sport",
+  "van",
+  "monster",
+  "racks",
+  "ap",
+  "cast",
+  "camera",
+  "doorbell",
+  "thermostat",
+  "sensor",
+  "display",
+  "flap",
+  "opener",
+  "garagedoor",
+  "switch",
+  "bridge",
+  "smartclock",
+  "router",
+  "fiber",
+  "server",
+  "ups",
+  "computer",
+  "light",
+  "chandelier",
+  "loops",
+  "wire",
+  "bowl",
+  "dome",
+  "cans",
+  "tube",
+  "vanitybar",
+  "sconce",
+  "wallswitch",
+  "fan",
+  "sofa",
+  "chair",
+  "bed",
+  "table",
+  "desk",
+  "dresser",
+  "lamp",
+  "tablelamp",
+  "plant",
+  "rug",
+  "tub",
+  "moonart",
+  "worldsart",
+  "fernart",
+  "cityart",
+  "gigart",
+  "shipart",
+  "beetleart",
+  "armchair",
+  "laundrysink",
+  "patiotable",
+  "kidsart",
+  "gallery",
+  "wainscot",
+  "papered",
+  "tiled",
+  "crown",
+  "beam",
+  "colonnade",
+  "lino",
+  "drapes",
+  "cafe",
+  "hallstand",
+  "console",
+  "sidetable",
+  "pouf",
+  "windowseat",
+  "fruitbowl",
+  "vase",
+  "kettle",
+  "jars",
+  "breadboard",
+  "mugs",
+  "plateshelf",
+  "towels",
+  "bookstack",
+  "basket",
+  "toybox",
+  "orrery",
+  "globe",
+  "grandclock",
+  "piano",
+  "bunting",
+  "staircase",
+  "porch",
+  "stoop",
+  "sidings",
+  "windowbox",
+  "awning",
+  "cornerboard",
+  "band",
+  "stack",
+  "housenumber",
+  "postbox",
+  "border",
+  "path",
+  "swing",
+  "deckchair",
+  "tub_plant"
+ ],
+ "carried": [
+  "house:purse",
+  "house:garden",
+  "house:things",
+  "house:places",
+  "house:ship",
+  "house:insides",
+  "house:walker",
+  "house:story"
+ ],
+ "priced": [
+  {
+   "id": "deckchair",
+   "name": "Deck chair",
+   "price": 60,
+   "kinds": [
+    "deckchair"
+   ]
+  },
+  {
+   "id": "hammock",
+   "name": "Hammock",
+   "price": 160,
+   "kinds": [
+    "hammock"
+   ]
+  },
+  {
+   "id": "patioheater",
+   "name": "Patio heater",
+   "price": 190,
+   "kinds": [
+    "patioheater"
+   ]
+  },
+  {
+   "id": "patiotable",
+   "name": "Patio table",
+   "price": 220,
+   "kinds": [
+    "patiotable"
+   ]
+  },
+  {
+   "id": "hoop",
+   "name": "Basketball hoop",
+   "price": 240,
+   "kinds": [
+    "hoop"
+   ]
+  },
+  {
+   "id": "swing",
+   "name": "Porch swing",
+   "price": 280,
+   "kinds": [
+    "swing"
+   ]
+  },
+  {
+   "id": "firepit",
+   "name": "Fire pit",
+   "price": 320,
+   "kinds": [
+    "firepit"
+   ]
+  },
+  {
+   "id": "trampoline",
+   "name": "Trampoline",
+   "price": 380,
+   "kinds": [
+    "trampoline"
+   ]
+  },
+  {
+   "id": "swingset",
+   "name": "Swing set",
+   "price": 420,
+   "kinds": [
+    "swingset"
+   ]
+  },
+  {
+   "id": "grill",
+   "name": "Pellet grill",
+   "price": 900,
+   "kinds": [
+    "grill"
+   ]
+  },
+  {
+   "id": "pergola",
+   "name": "Pergola",
+   "price": 1400,
+   "kinds": [
+    "pergola"
+   ]
+  },
+  {
+   "id": "hottub",
+   "name": "Hot tub",
+   "price": 2400,
+   "kinds": [
+    "hottub"
+   ]
+  },
+  {
+   "id": "outdoorkitchen",
+   "name": "Outdoor kitchen",
+   "price": 2800,
+   "kinds": [
+    "outdoorkitchen"
+   ]
+  },
+  {
+   "id": "sauna",
+   "name": "Sauna barrel",
+   "price": 3200,
+   "kinds": [
+    "sauna"
+   ]
+  },
+  {
+   "id": "foam",
+   "name": "Sound panels",
+   "price": 120,
+   "kinds": [
+    "foam"
+   ]
+  },
+  {
+   "id": "winerack",
+   "name": "Wine rack",
+   "price": 180,
+   "kinds": [
+    "winerack"
+   ]
+  },
+  {
+   "id": "cattower",
+   "name": "Cat castle",
+   "price": 240,
+   "kinds": [
+    "cattower"
+   ]
+  },
+  {
+   "id": "popcorn",
+   "name": "Popcorn cart",
+   "price": 260,
+   "kinds": [
+    "popcorn"
+   ]
+  },
+  {
+   "id": "records",
+   "name": "Record player",
+   "price": 260,
+   "kinds": [
+    "records"
+   ]
+  },
+  {
+   "id": "robodock",
+   "name": "Vacuum dock",
+   "price": 80,
+   "kinds": [
+    "robodock"
+   ]
+  },
+  {
+   "id": "robovac",
+   "name": "Robot vacuum",
+   "price": 300,
+   "kinds": [
+    "robovac"
+   ]
+  },
+  {
+   "id": "glasscase",
+   "name": "Glass cabinet",
+   "price": 340,
+   "kinds": [
+    "glasscase"
+   ]
+  },
+  {
+   "id": "gamer",
+   "name": "Gaming chair",
+   "price": 350,
+   "kinds": [
+    "gamer"
+   ]
+  },
+  {
+   "id": "orrery",
+   "name": "Orrery",
+   "price": 480,
+   "kinds": [
+    "orrery"
+   ]
+  },
+  {
+   "id": "bigtv",
+   "name": "Large TV",
+   "price": 600,
+   "kinds": [
+    "television",
+    "screen"
+   ],
+   "wide": 4.5
+  },
+  {
+   "id": "telescope",
+   "name": "Telescope",
+   "price": 650,
+   "kinds": [
+    "telescope"
+   ]
+  },
+  {
+   "id": "aquarium",
+   "name": "Aquarium",
+   "price": 850,
+   "kinds": [
+    "aquarium"
+   ]
+  },
+  {
+   "id": "grandclock",
+   "name": "Grandfather clock",
+   "price": 900,
+   "kinds": [
+    "grandclock"
+   ]
+  },
+  {
+   "id": "projector",
+   "name": "Projector and screen",
+   "price": 1100,
+   "kinds": [
+    "projector"
+   ]
+  },
+  {
+   "id": "fireplace",
+   "name": "Fireplace",
+   "price": 1200,
+   "kinds": [
+    "fireplace"
+   ]
+  },
+  {
+   "id": "wallpc",
+   "name": "PC on the wall",
+   "price": 1300,
+   "kinds": [
+    "wallpc"
+   ]
+  },
+  {
+   "id": "arcade",
+   "name": "Arcade cabinet",
+   "price": 1500,
+   "kinds": [
+    "arcade"
+   ]
+  },
+  {
+   "id": "racks",
+   "name": "Server rack",
+   "price": 1500,
+   "kinds": [
+    "serverrack",
+    "racks"
+   ]
+  },
+  {
+   "id": "piano",
+   "name": "Piano",
+   "price": 1600,
+   "kinds": [
+    "piano"
+   ]
+  },
+  {
+   "id": "pool",
+   "name": "Pool table",
+   "price": 1800,
+   "kinds": [
+    "pool"
+   ]
+  },
+  {
+   "id": "jukebox",
+   "name": "Jukebox",
+   "price": 1900,
+   "kinds": [
+    "jukebox"
+   ]
+  },
+  {
+   "id": "cannon",
+   "name": "Confetti cannon",
+   "price": 9500,
+   "kinds": [
+    "cannon"
+   ]
+  },
+  {
+   "id": "fountain",
+   "name": "Fountain with a fish on it",
+   "price": 14000,
+   "kinds": [
+    "fountain"
+   ]
+  },
+  {
+   "id": "gardenmoon",
+   "name": "Moon for the garden",
+   "price": 85000,
+   "kinds": [
+    "gardenmoon"
+   ]
+  },
+  {
+   "id": "statue",
+   "name": "Golden statue of you",
+   "price": 250000,
+   "kinds": [
+    "statue"
+   ]
+  }
+ ],
+ "begun": {
+  "deckchair": 2,
+  "patiotable": 1,
+  "swing": 1,
+  "records": 1,
+  "bigtv": 1,
+  "fireplace": 1,
+  "piano": 1
+ },
+ "devices": {
+  "start": {
+   "light": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "bulb": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "chandelier": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "loops": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "wire": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "bowl": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "dome": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "cans": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "tube": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "vanitybar": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "sconce": {
+    "on": false,
+    "level": 100,
+    "color": {
+     "kelvin": 2700
+    }
+   },
+   "cover": {
+    "on": false
+   },
+   "thermostat": {
+    "temperature": 69,
+    "humidity": 38,
+    "target": 70,
+    "mode": "heat"
+   },
+   "grill": {
+    "on": false,
+    "temperature": 58,
+    "target": 225
+   },
+   "sensor": {
+    "temperature": 68,
+    "occupied": false
+   },
+   "flap": {
+    "lock": "open",
+    "battery": 80
+   },
+   "cast": {
+    "on": false,
+    "volume": 40
+   },
+   "display": {
+    "on": true,
+    "volume": 40
+   },
+   "ups": {
+    "battery": 100,
+    "load": 20
+   }
+  },
+  "evening": [
+   "light.living",
+   "light.hall",
+   "light.kitchen",
+   "light.bar",
+   "light.dining",
+   "light.bedrooms",
+   "light.front-door"
+  ]
+ },
+ "lab": {
+  "items": [
+   {
+    "key": "main.labgate.1",
+    "kind": "labgate",
+    "x": 0,
+    "y": 4.9,
+    "z": 37.4,
+    "turn": 180,
+    "w": 11.4,
+    "d": 3.4,
+    "h": 11.6
+   },
+   {
+    "key": "main.labbench.1",
+    "kind": "labbench",
+    "x": 0,
+    "y": 0,
+    "z": 1,
+    "turn": 0,
+    "w": 13,
+    "d": 8.4,
+    "h": 9.8
+   },
+   {
+    "key": "main.labdrawers.1",
+    "kind": "labdrawers",
+    "x": -35.9,
+    "y": 0,
+    "z": 0,
+    "turn": 270,
+    "w": 24,
+    "d": 3,
+    "h": 12.4
+   },
+   {
+    "key": "main.labfinds.1",
+    "kind": "labfinds",
+    "x": 36,
+    "y": 0,
+    "z": 0,
+    "turn": 90,
+    "w": 24,
+    "d": 2.8,
+    "h": 12.4
+   },
+   {
+    "key": "main.labmachine.1",
+    "kind": "labmachine",
+    "x": 0,
+    "y": 0,
+    "z": -42.5,
+    "turn": 0,
+    "w": 31,
+    "d": 14,
+    "h": 23
+   },
+   {
+    "key": "main.labjar.1",
+    "kind": "labjar",
+    "x": -40.62994139673399,
+    "y": 0,
+    "z": 28.44939124301189,
+    "turn": 235,
+    "w": 6,
+    "d": 2.4,
+    "h": 8.4
+   },
+   {
+    "key": "main.labtank.1",
+    "kind": "labtank",
+    "x": -17.5,
+    "y": 0,
+    "z": -19.5,
+    "turn": 318,
+    "w": 6.4,
+    "d": 6.4,
+    "h": 12
+   },
+   {
+    "key": "main.labtubes.1",
+    "kind": "labtubes",
+    "x": 20.385590447406344,
+    "y": 0,
+    "z": -29.550595630386457,
+    "turn": 34.60000000000002,
+    "w": 12,
+    "d": 5.2,
+    "h": 13.6
+   },
+   {
+    "key": "main.labscreens.1",
+    "kind": "labscreens",
+    "x": 22.4,
+    "y": 0,
+    "z": -6.4,
+    "turn": 74,
+    "w": 13,
+    "d": 4.4,
+    "h": 9.6
+   },
+   {
+    "key": "main.rug.1",
+    "kind": "rug",
+    "x": 22,
+    "y": 0,
+    "z": 9.6,
+    "turn": 0,
+    "w": 13,
+    "d": 10,
+    "h": 0.08
+   },
+   {
+    "key": "main.sofa.1",
+    "kind": "sofa",
+    "x": 22,
+    "y": 0,
+    "z": 13.4,
+    "turn": 180,
+    "w": 7.4,
+    "d": 3.2,
+    "h": 2.8
+   },
+   {
+    "key": "main.armchair.1",
+    "kind": "armchair",
+    "x": 27.2,
+    "y": 0,
+    "z": 8.4,
+    "turn": 100,
+    "w": 3.2,
+    "d": 3.2,
+    "h": 2.8
+   },
+   {
+    "key": "main.sidetable.1",
+    "kind": "sidetable",
+    "x": 21.6,
+    "y": 0,
+    "z": 8.8,
+    "turn": 0,
+    "w": 2.6,
+    "d": 2.6,
+    "h": 1.6
+   },
+   {
+    "key": "main.lamp.1",
+    "kind": "lamp",
+    "x": 17,
+    "y": 0,
+    "z": 13.6,
+    "turn": 0,
+    "w": 1.5,
+    "d": 1.5,
+    "h": 5.8
+   },
+   {
+    "key": "main.labkettle.1",
+    "kind": "labkettle",
+    "x": 31.2,
+    "y": 0,
+    "z": -15.2,
+    "turn": 64,
+    "w": 5.4,
+    "d": 2.2,
+    "h": 6.4
+   },
+   {
+    "key": "main.labboard.1",
+    "kind": "labboard",
+    "x": -23.5,
+    "y": 0,
+    "z": 14.5,
+    "turn": 238,
+    "w": 10,
+    "d": 2.4,
+    "h": 8.6
+   },
+   {
+    "key": "main.labdesk.1",
+    "kind": "labdesk",
+    "x": -16.6,
+    "y": 0,
+    "z": 14.4,
+    "turn": 200,
+    "w": 6.6,
+    "d": 3,
+    "h": 5.6
+   },
+   {
+    "key": "main.labplant.1",
+    "kind": "labplant",
+    "x": -32.4,
+    "y": 0,
+    "z": 15.6,
+    "turn": 0,
+    "w": 3,
+    "d": 3,
+    "h": 7.4
+   },
+   {
+    "key": "main.labplant.2",
+    "kind": "labplant",
+    "x": 28,
+    "y": 0,
+    "z": 13,
+    "turn": 40,
+    "w": 3,
+    "d": 3,
+    "h": 7.4
+   },
+   {
+    "key": "main.labplant.3",
+    "kind": "labplant",
+    "x": -20.8,
+    "y": 0,
+    "z": -29.4,
+    "turn": 80,
+    "w": 3,
+    "d": 3,
+    "h": 6.2
+   },
+   {
+    "key": "main.labcrates.1",
+    "kind": "labcrates",
+    "x": -33.2,
+    "y": 0,
+    "z": -16.2,
+    "turn": 295,
+    "w": 5,
+    "d": 4,
+    "h": 5.4
+   }
+  ],
+  "keep": [
+   {
+    "key": "main.labgate.1",
+    "why": "It is the way in. It is also the way out",
+    "reach": [
+     0,
+     4.6
+    ]
+   },
+   {
+    "key": "main.labbench.1",
+    "why": "Everything is made on it",
+    "reach": [
+     0,
+     6.6
+    ]
+   },
+   {
+    "key": "main.labdrawers.1",
+    "why": "All that you own is in it",
+    "reach": [
+     0,
+     4.6
+    ]
+   },
+   {
+    "key": "main.labmachine.1",
+    "why": "You will need it, and it knows that",
+    "reach": [
+     0,
+     9.6
+    ]
+   },
+   {
+    "key": "main.labtubes.1",
+    "why": "The big machine drinks from it",
+    "reach": [
+     0,
+     4.6
+    ]
+   },
+   {
+    "key": "main.labjar.1",
+    "why": "Somebody lives there",
+    "reach": [
+     0,
+     3.8
+    ]
+   }
+  ],
+  "gate": "main.labgate.1",
+  "hang": 20,
+  "hall": {
+   "r": 40,
+   "wall": 23,
+   "dome": 27
+  },
+  "stage": {
+   "x": 0,
+   "z": 33,
+   "r": 9,
+   "y": 4.9,
+   "steps": 7,
+   "tread": 1.15
+  },
+  "gallery": {
+   "y": 16,
+   "r": 34,
+   "from": 58,
+   "to": 154
+  },
+  "stair": {
+   "from": 13,
+   "solid": 40
+  },
+  "niche": {
+   "half": 17,
+   "to": -51
+  },
+  "door": {
+   "half": 3.6,
+   "high": 9.6,
+   "from": 36,
+   "to": 43
+  },
+  "rooms": [
+   {
+    "at": 128,
+    "half": 12,
+    "long": 26
+   },
+   {
+    "at": -128,
+    "half": 9,
+    "long": 18
+   },
+   {
+    "at": -55,
+    "half": 6.5,
+    "long": 12
+   },
+   {
+    "at": 49.5,
+    "half": 7,
+    "long": 44
+   }
+  ],
+  "fixed": [
+   [
+    [
+     17.049999999999997,
+     33
+    ],
+    [
+     16.46903533822861,
+     37.41286471899798
+    ],
+    [
+     14.765733134524677,
+     41.525
+    ],
+    [
+     12.056170619230635,
+     45.056170619230635
+    ],
+    [
+     8.525,
+     47.76573313452467
+    ],
+    [
+     4.4128647189979775,
+     49.46903533822861
+    ],
+    [
+     1.0440113962731185e-15,
+     50.05
+    ],
+    [
+     -4.41286471899798,
+     49.46903533822861
+    ],
+    [
+     -8.524999999999995,
+     47.76573313452468
+    ],
+    [
+     -12.056170619230633,
+     45.056170619230635
+    ],
+    [
+     -14.765733134524677,
+     41.525
+    ],
+    [
+     -16.46903533822861,
+     37.41286471899798
+    ],
+    [
+     -17.049999999999997,
+     33
+    ],
+    [
+     -16.469035338228615,
+     28.587135281002027
+    ],
+    [
+     -14.765733134524675,
+     24.475
+    ],
+    [
+     -12.056170619230636,
+     20.943829380769365
+    ],
+    [
+     -8.525000000000006,
+     18.234266865475327
+    ],
+    [
+     -4.412864718997976,
+     16.53096466177139
+    ],
+    [
+     -3.132034188819355e-15,
+     15.950000000000003
+    ],
+    [
+     4.41286471899797,
+     16.530964661771385
+    ],
+    [
+     8.525,
+     18.234266865475327
+    ],
+    [
+     12.056170619230631,
+     20.943829380769365
+    ],
+    [
+     14.765733134524671,
+     24.474999999999994
+    ],
+    [
+     16.46903533822861,
+     28.587135281002023
+    ]
+   ],
+   [
+    [
+     7.558355425953865,
+     32.738834176783904
+    ],
+    [
+     11.491876815742469,
+     31.573672058406526
+    ],
+    [
+     15.254080791248771,
+     29.937819212729163
+    ],
+    [
+     18.15961998958187,
+     35.640260967534715
+    ],
+    [
+     13.680805733026748,
+     37.58770483143634
+    ],
+    [
+     8.9980421737546,
+     38.97480259140941
+    ]
+   ],
+   [
+    [
+     15.254080791248771,
+     29.937819212729163
+    ],
+    [
+     18.545082706485154,
+     28.018563621456853
+    ],
+    [
+     21.59766368546772,
+     25.739093288797662
+    ],
+    [
+     25.71150438746157,
+     30.64177772475912
+    ],
+    [
+     22.077479412482326,
+     33.35543288268673
+    ],
+    [
+     18.15961998958187,
+     35.640260967534715
+    ]
+   ],
+   [
+    [
+     17.612918318686425,
+     29.082384845457227
+    ],
+    [
+     16.058837290567034,
+     26.51629206497571
+    ],
+    [
+     19.50893212254496,
+     24.0915248051661
+    ],
+    [
+     21.396893295694472,
+     26.42296268953701
+    ]
+   ],
+   [
+    [
+     -7.558355425953865,
+     32.738834176783904
+    ],
+    [
+     -11.491876815742469,
+     31.573672058406526
+    ],
+    [
+     -15.254080791248771,
+     29.937819212729163
+    ],
+    [
+     -18.15961998958187,
+     35.640260967534715
+    ],
+    [
+     -13.680805733026748,
+     37.58770483143634
+    ],
+    [
+     -8.9980421737546,
+     38.97480259140941
+    ]
+   ],
+   [
+    [
+     -15.254080791248771,
+     29.937819212729163
+    ],
+    [
+     -18.545082706485154,
+     28.018563621456853
+    ],
+    [
+     -21.59766368546772,
+     25.739093288797662
+    ],
+    [
+     -25.71150438746157,
+     30.64177772475912
+    ],
+    [
+     -22.077479412482326,
+     33.35543288268673
+    ],
+    [
+     -18.15961998958187,
+     35.640260967534715
+    ]
+   ],
+   [
+    [
+     -17.612918318686425,
+     29.082384845457227
+    ],
+    [
+     -16.058837290567034,
+     26.51629206497571
+    ],
+    [
+     -19.50893212254496,
+     24.0915248051661
+    ],
+    [
+     -21.396893295694472,
+     26.42296268953701
+    ]
+   ],
+   [
+    [
+     23.787973557849455,
+     -23.153667398730924
+    ],
+    [
+     28.220736180194194,
+     -17.479989972762525
+    ],
+    [
+     36.100843716261416,
+     -23.636604726019105
+    ],
+    [
+     31.668081093916676,
+     -29.310282151987504
+    ]
+   ],
+   [
+    [
+     -28.220736180194194,
+     -17.47998997276252
+    ],
+    [
+     -23.787973557849455,
+     -23.15366739873092
+    ],
+    [
+     -31.668081093916676,
+     -29.310282151987508
+    ],
+    [
+     -36.100843716261416,
+     -23.636604726019108
+    ]
+   ],
+   [
+    [
+     -24.96714229067296,
+     21.876969759024888
+    ],
+    [
+     -29.096892632400493,
+     15.979075040144146
+    ],
+    [
+     -37.28841307529041,
+     21.714839403654608
+    ],
+    [
+     -33.15866273356288,
+     27.61273412253535
+    ]
+   ],
+   [
+    [
+     27.431409838789683,
+     18.694324118735942
+    ],
+    [
+     22.75538389081236,
+     24.16924707105617
+    ],
+    [
+     30.359443546812674,
+     30.663727554358005
+    ],
+    [
+     35.03546949478999,
+     25.188804602037777
+    ]
+   ],
+   [
+    [
+     31.335154332055257,
+     10.957559171014244
+    ],
+    [
+     28.23547443503553,
+     17.45617321833324
+    ],
+    [
+     37.26132727853414,
+     21.761284186416194
+    ],
+    [
+     40.361007175553866,
+     15.2626701390972
+    ]
+   ]
+  ]
+ }
+}

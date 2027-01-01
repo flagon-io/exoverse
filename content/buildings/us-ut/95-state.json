@@ -1,0 +1,87 @@
+{
+  "id": "w172543251",
+  "name": "95 State at City Creek",
+  "year": 2021,
+  "say": "An office tower with round corners. The low part at its foot is a meetinghouse of the Latter-day Saints.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "95 State, Salt Lake City", "by": "Beneathtimp", "license": "CC0", "at": "https://commons.wikimedia.org/wiki/File:95_State_-_Salt_Lake_City,_Utah_-_4_May_2024.jpg" }
+  ],
+  "fronts": {
+    "glass": {
+      "wall": "#3f6d8e",
+      "glass": "#5a92b5",
+      "bay": 8,
+      "floor": 15,
+      "pane": [0.92, 0.7],
+      "band": { "high": 1, "out": 0.5, "color": "#a9c6d4" }
+    },
+    "screen": {
+      "wall": "#8fb4c6",
+      "glass": "#a3c5d4",
+      "bay": 8,
+      "floor": 10,
+      "pane": [0.8, 0.9]
+    },
+    "stone": {
+      "wall": "#e6e1d6",
+      "of": "ashlar",
+      "rib": { "wide": 1.6, "out": 1.2, "color": "#f2eee4" },
+      "bay": 8
+    }
+  },
+  "masses": [
+    {
+      "outline": [
+        [-40, -83],
+        [6, -84],
+        [40, -83],
+        [47, -80],
+        [53, -72],
+        [56, -29],
+        [55, 106],
+        [53, 119],
+        [44, 128],
+        [6, 131],
+        [-38, 129],
+        [-47, 125],
+        [-53, 119],
+        [-56, 60],
+        [-54, -59],
+        [-51, -74],
+        [-47, -80]
+      ],
+      "to": 371,
+      "front": "glass"
+    },
+    {
+      "outline": [
+        [-40, -82],
+        [6, -83],
+        [40, -82],
+        [46, -79],
+        [52, -71],
+        [55, -29],
+        [54, 105],
+        [52, 118],
+        [43, 127],
+        [6, 130],
+        [-38, 128],
+        [-46, 124],
+        [-52, 118],
+        [-55, 60],
+        [-53, -59],
+        [-50, -73],
+        [-46, -79]
+      ],
+      "to": 393,
+      "front": "screen",
+      "from": 371
+    },
+    {
+      "at": [-56, -128, 57, -60],
+      "to": 62,
+      "front": "stone"
+    }
+  ]
+}

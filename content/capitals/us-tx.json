@@ -1,0 +1,15 @@
+{
+  "region": "US-TX",
+  "name": "Texas",
+  "city": "Austin",
+  "at": [30.27474, -97.74032],
+  "building": {
+    "name": "Texas State Capitol",
+    "wide": 549,
+    "deep": 295,
+    "turn": 18,
+    "style": "dome",
+    "stone": "#d8a88e",
+    "dome": "#d8a88e"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "region": "US-VA",
+  "name": "Virginia",
+  "city": "Richmond",
+  "at": [37.53878, -77.43359],
+  "building": {
+    "name": "Virginia State Capitol",
+    "wide": 261,
+    "deep": 158,
+    "turn": 37,
+    "style": "plain"
+  }
+}

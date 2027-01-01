@@ -1,0 +1,70 @@
+{
+  "id": "w995054717",
+  "name": "Astra Tower",
+  "year": 2024,
+  "say": "Apartments on 41 floors, and since 2024 the highest building in Utah.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Astra Tower, southwest corner", "by": "Beneathtimp", "license": "CC0", "at": "https://commons.wikimedia.org/wiki/File:Astra_Tower,_southwest_corner_-_Salt_Lake_City,_Utah_-_3_May_2025.jpg" },
+    { "what": "Astra Tower, southeast corner", "by": "Beneathtimp", "license": "CC0", "at": "https://commons.wikimedia.org/wiki/File:Astra_Tower,_southeast_corner_-_Salt_Lake_City,_Utah_-_3_May_2025.jpg" }
+  ],
+  "fronts": {
+    "garage": {
+      "wall": "#eeebe4",
+      "glass": "#4d5b68",
+      "bay": 11,
+      "floor": 11.5,
+      "pane": [0.52, 0.46],
+      "below": 20,
+      "base": { "high": 16, "out": 0.6, "color": "#56616b" }
+    },
+    "glass": {
+      "wall": "#30485f",
+      "glass": "#46718f",
+      "bay": 9,
+      "floor": 11,
+      "pane": [0.9, 0.84],
+      "band": { "every": 1, "high": 0.9, "out": 0.4, "color": "#8fb0c2" }
+    },
+    "white": {
+      "wall": "#efede8",
+      "glass": "#57748a",
+      "bay": 12,
+      "floor": 11,
+      "pane": [0.6, 0.62]
+    },
+    "soffit": { "wall": "#c07a3c" }
+  },
+  "masses": [
+    {
+      "at": [-82, -90, 82, 90],
+      "to": 92,
+      "front": "garage"
+    },
+    {
+      "at": [-80, 18, 14, 88],
+      "to": 100,
+      "front": "soffit",
+      "from": 92
+    },
+    {
+      "at": [-82, 16, 16, 90],
+      "to": 230,
+      "front": { "n": "white", "all": "glass" },
+      "cover": "#b9b4aa",
+      "from": 100
+    },
+    {
+      "at": [15, -90, 82, 90],
+      "to": 430,
+      "front": { "s": "glass", "all": "white" },
+      "from": 92
+    },
+    {
+      "at": [19, -86, 78, 86],
+      "to": 451,
+      "front": "white",
+      "from": 430
+    }
+  ]
+}

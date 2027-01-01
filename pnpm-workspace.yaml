@@ -1,0 +1,11 @@
+# The web workspace: www, the public site, play, the client of the game, and comic, the reader of comics that both of them use. pnpm's settings live here too, not in .npmrc.
+packages:
+  - web/*
+
+# pnpm runs no dependency's install script unless it is allowed here. None needs one.
+allowBuilds:
+  esbuild: false
+  sharp: false
+
+# Hold back any version published less than three days ago, so that a compromised release has time to be caught.
+minimumReleaseAge: 4320

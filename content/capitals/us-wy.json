@@ -1,0 +1,15 @@
+{
+  "region": "US-WY",
+  "name": "Wyoming",
+  "city": "Cheyenne",
+  "at": [41.14028, -104.82024],
+  "building": {
+    "name": "Wyoming State Capitol",
+    "wide": 315,
+    "deep": 115,
+    "turn": -26.5,
+    "style": "dome",
+    "dome": "#d9a93a",
+    "stone": "#d8cfb8"
+  }
+}

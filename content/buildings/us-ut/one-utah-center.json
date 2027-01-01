@@ -1,0 +1,107 @@
+{
+  "id": "w33193517",
+  "name": "One Utah Center",
+  "year": 1991,
+  "say": "A gable on each of its four sides, and black glass in the corners between them.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Slc utah one center", "by": "Ricardo630", "license": "CC BY-SA 3.0", "at": "https://commons.wikimedia.org/wiki/File:Slc_utah_one_center.jpg" }
+  ],
+  "fronts": {
+    "stone": {
+      "wall": "#cf9f83",
+      "of": "ashlar",
+      "glass": "#4f6f80",
+      "bay": 12.5,
+      "floor": 12.5,
+      "pane": [0.78, 0.5],
+      "above": 4
+    },
+    "black": {
+      "wall": "#252c3a",
+      "glass": "#34435a",
+      "bay": 5,
+      "floor": 12.5,
+      "pane": [0.88, 0.84]
+    },
+    "foot": {
+      "wall": "#b9805f",
+      "of": "ashlar",
+      "glass": "#3d4a56",
+      "bay": 16,
+      "floor": 24,
+      "pane": [0.6, 0.7],
+      "cap": { "high": 2.5, "out": 1.2, "color": "#d9b49c" }
+    }
+  },
+  "masses": [
+    {
+      "at": [-61, -93, 50, 18],
+      "to": 301,
+      "front": "black"
+    },
+    {
+      "at": [-37, 18, 50, 30],
+      "to": 275,
+      "front": "black"
+    },
+    {
+      "at": [38, -105, 63, 18],
+      "to": 275,
+      "front": "black"
+    },
+    {
+      "at": [-72, 6, -37, 30],
+      "to": 275,
+      "front": "black"
+    },
+    {
+      "at": [-85, -46, -37, 6],
+      "to": 290,
+      "front": "stone",
+      "top": { "kind": "gable", "rise": 21, "to": "e", "color": "#7d6a63" }
+    },
+    {
+      "at": [38, -68, 64, -16],
+      "to": 290,
+      "front": "stone",
+      "top": { "kind": "gable", "rise": 21, "to": "e", "color": "#7d6a63" }
+    },
+    {
+      "at": [-37, 6, 13, 31],
+      "to": 290,
+      "front": "stone",
+      "top": { "kind": "gable", "rise": 21, "to": "n", "color": "#7d6a63" }
+    },
+    {
+      "at": [-14, -118, 38, -68],
+      "to": 290,
+      "front": "stone",
+      "top": { "kind": "gable", "rise": 21, "to": "n", "color": "#7d6a63" }
+    },
+    {
+      "at": [-37, -68, 38, 6],
+      "to": 301,
+      "front": "black",
+      "top": { "kind": "hip", "rise": 49, "to": "e", "color": "#4a5a60" },
+      "from": 275
+    },
+    {
+      "outline": [
+        [-85, 6],
+        [62, 6],
+        [62, 112],
+        [-13, 110],
+        [-37, 91],
+        [-85, 90]
+      ],
+      "to": 28,
+      "front": "foot"
+    },
+    {
+      "at": [60, -73, 86, -11],
+      "to": 28,
+      "front": "foot"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "region": "US-GA",
+  "name": "Georgia",
+  "city": "Atlanta",
+  "at": [33.74906, -84.38819],
+  "building": {
+    "name": "Georgia State Capitol",
+    "wide": 353,
+    "deep": 278,
+    "turn": -56,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

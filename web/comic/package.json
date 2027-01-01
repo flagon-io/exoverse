@@ -1,0 +1,28 @@
+{
+  "name": "@exoverse/comic",
+  "version": "0.0.1",
+  "private": true,
+  "description": "One format and one reader of comics, for the site and for the game.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./film": "./src/Film.tsx",
+    "./noise": "./src/noise.ts",
+    "./comic.css": "./comic.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "react-dom": "19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

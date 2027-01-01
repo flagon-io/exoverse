@@ -1,0 +1,13 @@
+{
+  "region": "US-NY",
+  "name": "New York",
+  "city": "Albany",
+  "at": [42.6526, -73.7572],
+  "building": {
+    "name": "New York State Capitol",
+    "wide": 400,
+    "deep": 300,
+    "turn": 0,
+    "style": "hall"
+  }
+}

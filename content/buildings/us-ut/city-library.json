@@ -1,0 +1,290 @@
+{
+  "id": "w33194160",
+  "name": "The City Library",
+  "year": 2003,
+  "say": "A wall that one can walk up curls around a triangle of glass, with a garden on its roof. Moshe Safdie designed it.",
+  "added": { "by": "syntaqx", "on": "2026-12-31" },
+  "credit": [
+    { "what": "Salt Lake City Library (1)", "by": "Tamanoeconomico", "license": "CC BY-SA 4.0", "at": "https://commons.wikimedia.org/wiki/File:Salt_Lake_City_Library_(1).jpg" },
+    { "what": "Salt Lake City Library (3)", "by": "Tamanoeconomico", "license": "CC BY-SA 4.0", "at": "https://commons.wikimedia.org/wiki/File:Salt_Lake_City_Library_(3).jpg" },
+    { "what": "Salt Lake City Public Library", "by": "Ben P L", "license": "CC BY-SA 2.0", "at": "https://commons.wikimedia.org/wiki/File:Salt_Lake_City_Public_Library_(43837696972).jpg" },
+    { "what": "Salt Lake City Public Library, IMG 1754", "by": "Daderot", "license": "Public domain", "at": "https://commons.wikimedia.org/wiki/File:Salt_Lake_City_Public_Library_-IMG_1754.JPG" }
+  ],
+  "fronts": {
+    "stone": {
+      "wall": "#cbbba4",
+      "of": "concrete",
+      "glass": "#36475c",
+      "bay": 14.6,
+      "floor": 14.6,
+      "pane": [0.62, 0.7],
+      "below": 1
+    },
+    "end": { "wall": "#cbbba4", "of": "concrete" },
+    "curtain": {
+      "wall": "#6d979d",
+      "glass": "#3d727f",
+      "bay": 10,
+      "floor": 8.8,
+      "pane": [1, 0.9],
+      "band": { "high": 0.5, "out": 0.5, "color": "#dbe9e8" },
+      "rib": { "wide": 0.35, "out": 0.4, "color": "#a9c9ca" },
+      "above": 3,
+      "cap": { "high": 3.4, "out": 1.6, "color": "#e3e7e8" }
+    },
+    "shelves": {
+      "wall": "#bcbab2",
+      "of": "concrete",
+      "glass": "#546b72",
+      "bay": 33,
+      "floor": 16,
+      "pane": [1, 0.74]
+    },
+    "hall": {
+      "wall": "#55666c",
+      "glass": "#5b8089",
+      "bay": 12,
+      "floor": 12,
+      "pane": [0.94, 0.92]
+    },
+    "steel": { "wall": "#bcc3c9", "of": "plates" },
+    "shop": {
+      "wall": "#26262c",
+      "glass": "#46606a",
+      "bay": 19,
+      "floor": 13,
+      "pane": [0.8, 0.7]
+    }
+  },
+  "masses": [
+    {
+      "at": [-153, -80, -114, 127],
+      "to": 89,
+      "front": { "n": "end", "s": "end", "all": "stone" },
+      "cover": "#cdc5b7"
+    },
+    {
+      "outline": [
+        [-114, 124],
+        [-101, 126],
+        [-78, 120],
+        [-56, 112],
+        [-36, 104],
+        [-18, 94],
+        [8, 79],
+        [33, 63],
+        [51, 50],
+        [100, 1],
+        [110, -12],
+        [20, -60],
+        [-77, -97],
+        [-114, -80]
+      ],
+      "to": 66,
+      "front": "curtain",
+      "cover": "#a3aa84",
+      "top": { "kind": "slope", "rise": 15, "way": -12 }
+    },
+    {
+      "outline": [
+        [-110, -112],
+        [-77, -97],
+        [-77, -70],
+        [-110, -70]
+      ],
+      "to": 65,
+      "front": "shelves",
+      "cover": "#b9b6ad"
+    },
+    {
+      "outline": [
+        [-76, -130],
+        [-53, -127],
+        [-22, -118],
+        [12, -106],
+        [45, -91],
+        [74, -73],
+        [95, -53],
+        [122, -22],
+        [126, -8],
+        [106, -6],
+        [20, -58],
+        [-77, -95]
+      ],
+      "to": 62,
+      "front": "hall",
+      "cover": "#7f979c",
+      "top": { "kind": "slope", "rise": 20, "way": -75 }
+    },
+    {
+      "at": [-22, -74, 14, -52],
+      "to": 90,
+      "front": "end",
+      "cover": "#b9b6ad"
+    },
+    {
+      "round": [142, -83, 37],
+      "to": 17,
+      "front": "steel",
+      "cover": "#ccd2d6",
+      "top": { "kind": "saddle", "rise": 9, "way": 45 }
+    },
+    {
+      "outline": [
+        [168, 60],
+        [180, 60],
+        [189, 96],
+        [194, 134],
+        [194, 164],
+        [191, 203],
+        [184, 237],
+        [178, 235],
+        [183, 203],
+        [186, 164],
+        [185, 134],
+        [180, 96]
+      ],
+      "to": 13,
+      "front": "shop",
+      "cover": "#4a4a50"
+    }
+  ],
+  "things": [
+    {
+      "kind": "screen",
+      "path": [
+        [-90, -146, 88],
+        [-53, -141, 87],
+        [-18, -132, 84],
+        [18, -119, 81],
+        [52, -104, 77],
+        [82, -85, 72],
+        [104, -64, 68],
+        [123, -45, 65],
+        [140, -27, 62]
+      ],
+      "wide": 22,
+      "bay": 17,
+      "floor": 15,
+      "pier": 5,
+      "beam": 3.4,
+      "rim": 6,
+      "thick": 3,
+      "lean": 0.13,
+      "glass": "#42535d",
+      "color": "#c9b79d"
+    },
+    {
+      "kind": "screen",
+      "path": [
+        [171, 29.5, 55],
+        [183, 59, 51],
+        [193, 96, 46],
+        [199, 134, 42],
+        [199, 164, 36],
+        [196, 203, 32],
+        [189, 237, 28],
+        [174, 275, 24],
+        [153, 312, 21]
+      ],
+      "wide": 20,
+      "bay": 19,
+      "floor": 15,
+      "pier": 5,
+      "beam": 3.4,
+      "rim": 5,
+      "thick": 3,
+      "lean": 0.13,
+      "color": "#c9b79d"
+    },
+    {
+      "kind": "screen",
+      "path": [
+        [140, -27, 62],
+        [155, -8, 59],
+        [171, 29.5, 55]
+      ],
+      "wide": 20,
+      "bay": 36,
+      "floor": 30,
+      "pier": 5,
+      "beam": 3.4,
+      "rim": 5,
+      "thick": 3,
+      "lean": 0.13,
+      "color": "#c9b79d"
+    },
+    {
+      "kind": "ball",
+      "at": [-96, -40],
+      "y": 80,
+      "wide": 9,
+      "color": "#6f9a4a"
+    },
+    {
+      "kind": "ball",
+      "at": [-94, -18],
+      "y": 79,
+      "wide": 7,
+      "color": "#86a94f"
+    },
+    {
+      "kind": "ball",
+      "at": [-97, 10],
+      "y": 78,
+      "wide": 10,
+      "color": "#6f9a4a"
+    },
+    {
+      "kind": "ball",
+      "at": [-92, 36],
+      "y": 76,
+      "wide": 8,
+      "color": "#86a94f"
+    },
+    {
+      "kind": "ball",
+      "at": [-96, 62],
+      "y": 75,
+      "wide": 9,
+      "color": "#6f9a4a"
+    },
+    {
+      "kind": "ball",
+      "at": [-70, -30],
+      "y": 78,
+      "wide": 8,
+      "color": "#86a94f"
+    },
+    {
+      "kind": "ball",
+      "at": [-62, 20],
+      "y": 75,
+      "wide": 9,
+      "color": "#6f9a4a"
+    },
+    {
+      "kind": "ball",
+      "at": [-66, 58],
+      "y": 73,
+      "wide": 7,
+      "color": "#86a94f"
+    },
+    {
+      "kind": "ball",
+      "at": [-30, -10],
+      "y": 75,
+      "wide": 8,
+      "color": "#6f9a4a"
+    },
+    {
+      "kind": "text",
+      "text": "THE CITY LIBRARY",
+      "side": "n",
+      "at": [-133.5, -80],
+      "y": 20,
+      "high": 1.7,
+      "color": "#6b5d4c"
+    }
+  ]
+}

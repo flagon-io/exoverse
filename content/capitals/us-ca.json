@@ -1,0 +1,13 @@
+{
+  "region": "US-CA",
+  "name": "California",
+  "city": "Sacramento",
+  "at": [38.5767, -121.4934],
+  "building": {
+    "name": "California State Capitol",
+    "wide": 320,
+    "deep": 164,
+    "turn": 0,
+    "style": "dome"
+  }
+}

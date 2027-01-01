@@ -1,0 +1,13 @@
+{
+  "region": "US-MI",
+  "name": "Michigan",
+  "city": "Lansing",
+  "at": [42.73361, -84.55546],
+  "building": {
+    "name": "Michigan State Capitol",
+    "wide": 372,
+    "deep": 207,
+    "turn": 90,
+    "style": "dome"
+  }
+}

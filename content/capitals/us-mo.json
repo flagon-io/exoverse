@@ -1,0 +1,13 @@
+{
+  "region": "US-MO",
+  "name": "Missouri",
+  "city": "Jefferson City",
+  "at": [38.5792, -92.17298],
+  "building": {
+    "name": "Missouri State Capitol",
+    "wide": 440,
+    "deep": 269,
+    "turn": 42,
+    "style": "dome"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "region": "US-PA",
+  "name": "Pennsylvania",
+  "city": "Harrisburg",
+  "at": [40.26445, -76.88365],
+  "building": {
+    "name": "Pennsylvania State Capitol",
+    "wide": 528,
+    "deep": 269,
+    "turn": 62.5,
+    "style": "dome"
+  }
+}

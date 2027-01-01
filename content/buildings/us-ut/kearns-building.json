@@ -1,0 +1,40 @@
+{
+  "id": "w143796147",
+  "name": "Kearns Building",
+  "year": 1911,
+  "say": "Built by a senator who had made his money with silver from Park City.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Kearns Building, SLC (4)", "by": "Tamanoeconomico", "license": "CC BY-SA 4.0", "at": "https://commons.wikimedia.org/wiki/File:Kearns_Building,_SLC_(4).jpg" }
+  ],
+  "fronts": {
+    "front": {
+      "wall": "#e9e2d2",
+      "of": "ashlar",
+      "glass": "#54636d",
+      "bay": 9,
+      "floor": 12.4,
+      "pane": [0.56, 0.66],
+      "below": 16,
+      "above": 12,
+      "rib": { "every": 1, "wide": 2.2, "out": 0.9, "color": "#f3eddf" },
+      "cap": { "high": 6, "out": 5, "color": "#d9cfba" }
+    },
+    "side": {
+      "wall": "#c9ab78",
+      "of": "brick",
+      "glass": "#5a646a",
+      "bay": 13,
+      "floor": 12.4,
+      "pane": [0.3, 0.46],
+      "below": 20,
+      "above": 9
+    }
+  },
+  "masses": [
+    {
+      "to": 142,
+      "front": { "e": "front", "all": "side" }
+    }
+  ]
+}

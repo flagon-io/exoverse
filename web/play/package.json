@@ -1,0 +1,36 @@
+{
+  "name": "@exoverse/play",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "node tools/dev.ts",
+    "build": "next build",
+    "start": "cd ../.. && go run ./cmd/exoverse serve",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "content": "vitest run src/rules/home/starters.test.ts src/rules/base/content.test.ts src/rules/tests/server.test.ts src/rules/play/bowling.test.ts src/rules/lab/labwork.test.ts src/rules/home/priced.test.ts -u",
+    "lore": "vitest run src/rules/lore/lore.files.test.ts src/rules/tests/lore.test.ts -u --reporter=default --silent=false",
+    "seeds": "node tools/seeds.ts",
+    "server": "cd ../.. && go run ./cmd/exoverse"
+  },
+  "dependencies": {
+    "@exoverse/comic": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
+    "mediabunny": "1.66.8",
+    "meshoptimizer": "1.1.1",
+    "typescript": "^5",
+    "vite": "8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}

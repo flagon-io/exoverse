@@ -1,0 +1,14 @@
+{
+  "region": "US-CO",
+  "name": "Colorado",
+  "city": "Denver",
+  "at": [39.73924, -104.98487],
+  "building": {
+    "name": "Colorado State Capitol",
+    "wide": 383,
+    "deep": 315,
+    "turn": 90,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

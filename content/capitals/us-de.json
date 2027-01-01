@@ -1,0 +1,13 @@
+{
+  "region": "US-DE",
+  "name": "Delaware",
+  "city": "Dover",
+  "at": [39.15735, -75.51962],
+  "building": {
+    "name": "Delaware Legislative Hall",
+    "wide": 252,
+    "deep": 149,
+    "turn": 71,
+    "style": "cupola"
+  }
+}

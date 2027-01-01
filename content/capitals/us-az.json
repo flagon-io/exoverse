@@ -1,0 +1,14 @@
+{
+  "region": "US-AZ",
+  "name": "Arizona",
+  "city": "Phoenix",
+  "at": [33.44813, -112.09721],
+  "building": {
+    "name": "Arizona State Capitol",
+    "wide": 214,
+    "deep": 186,
+    "turn": -0.5,
+    "style": "dome",
+    "dome": "#7fa58c"
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light dark">
+<title>{{.Subject}}</title>
+</head>
+<body style="margin:0;padding:0;background:#e6e9f8">
+<div style="display:none;max-height:0;overflow:hidden">{{index .Say 0}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#e6e9f8" style="background:#e6e9f8"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;border:4px solid #12101f">
+<tr><td bgcolor="#1b1933" style="background:#1b1933;font-size:0;line-height:0;border-bottom:4px solid #12101f"><img src="cid:head@exoverse" width="552" alt="Exoverse" style="display:block;width:100%;height:auto;border:0;color:#8dfc5a;font:italic 700 30px/2.6 Arial,sans-serif"></td></tr>
+<tr><td bgcolor="#f7f8ff" style="background:#f7f8ff;padding:32px 30px 30px;color:#1b1933;font:400 17px/1.55 'Hanken Grotesk','Segoe UI',Helvetica,Arial,sans-serif">
+<h1 style="margin:0 0 18px;color:#1b1933;font:italic 700 36px/1.02 'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase">{{.Title}}</h1>
+<p style="margin:0 0 14px">Hello {{.Name}},</p>
+{{range .Say}}<p style="margin:0 0 14px">{{.}}</p>
+{{end}}{{if .Link}}<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0"><tr><td bgcolor="#8dfc5a" style="background:#8dfc5a;border:3px solid #12101f;border-right-width:7px;border-bottom-width:7px"><a href="{{.Link}}" style="display:inline-block;padding:13px 26px;color:#12101f;font:italic 700 21px/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;text-decoration:none">{{.Go}}</a></td></tr></table>
+{{end}}{{range .After}}<p style="margin:0 0 14px">{{.}}</p>
+{{end}}{{if .Link}}<p style="margin:24px 0 0;padding-top:16px;border-top:2px solid #cfd3ee;color:#4c4b6d;font-size:14px;line-height:1.5">If the button doesn’t work, open this:<br><a href="{{.Link}}" style="color:#3f3bb0;word-break:break-all">{{.Link}}</a></p>
+{{end}}</td></tr>
+</table>
+<p style="margin:18px 0 0;color:#4c4b6d;font:400 13px/1.5 'Segoe UI',Helvetica,Arial,sans-serif">Get out of the house. Experiment irresponsibly.</p>
+</td></tr></table>
+</body>
+</html>

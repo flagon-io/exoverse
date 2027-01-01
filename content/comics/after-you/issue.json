@@ -1,0 +1,990 @@
+{
+  "no": 7,
+  "series": "doors",
+  "name": "The Last Portal",
+  "scenes": [
+    {
+      "pages": 18,
+      "get": {"learn": "who/orlind"},
+      "say": "Orlind has this one, on Linger, at the desk with the lamp. One has to have been to the edge first.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "cover": {"title": ["The Last", "Portal"], "issue": "Exoverse No. 7", "price": "Price: one step", "tag": "No more open portals!", "before": "Peace. The war is over. From tonight nobody may have a portal of their own, so that no army ever comes through one again. Only the government keeps a few, with a guard. The others are shut tonight, and somebody has to do it.", "ink": "#ffcf5a"},
+          "sound": "night",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-0", "tint": "#3c2d4f",
+              "size": [1440, 1800],
+              "seen": "The cover. A large golden ring with lamps on it, in a dark wall. Behind it it is snowing. In it stands somebody very tall, with gray skin, glasses, a cream-colored coat and two long ears tied up in a red bow, with a measuring wheel. He holds out his free hand, as one does who lets somebody go first.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 167,
+          "wide": {"a": [4, 4, 140, 4, 140, 54, 4, 54], "c": [4, 56.8, 69.2, 56.8, 69.2, 86, 4, 86], "b": [74.8, 56.8, 140, 56.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 69, 3, 69], "c": [3, 72.5, 97, 72.5, 97, 116.5, 3, 116.5], "b": [3, 120, 97, 120, 97, 164, 3, 164]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-1a", "tint": "#5a4362",
+              "size": [1850, 620],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "A room full of drawers up to the ceiling. In the middle stand two desks, face to face, with one green lamp between them. In the wall behind them is a blue portal. Somebody old with long ears and a green cardigan, Orlind, sits at the desk on the left, on which lies a list. It hangs down in front and runs on across the floor, and out of the picture. The desk on the right has a red book on it, and an empty chair. The clock says six.",
+              "words": [
+                {"text": "This is *Orlind,* who kept the list of every portal there was.", "at": [36.3, 12.1], "tall": [27, 15], "wide": 27.3, "tallWide": 48},
+                {"text": "At the other desk sat a friend: *Lorrimer Fairway,* who sold them.", "at": [66, 12.5], "tall": [72, 87], "wide": 34.3, "tallWide": 50}
+              ]
+            },
+            {
+              "on": "c",
+              "pic": "after-1c", "tint": "#52305f",
+              "size": [900, 800],
+              "focus": [50, 50],
+              "seen": "A window. Outside it rains on an empty street.",
+              "words": [{"text": "He was always late when it rained.", "at": [25.4, 61.5], "tall": [30, 80], "wide": 27.3, "tallWide": 44}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "after-1b", "tint": "#965a43",
+              "size": [1900, 480],
+              "focus": [50, 50],
+              "tallFocus": [55, 50],
+              "seen": "A hand turns the lamp a little toward the empty chair.",
+              "words": [{"text": "He never used one himself. He *walked.*", "at": [84, 20.7], "tall": [74, 17], "wide": 19.3, "tallWide": 46}]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 177,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 33.2, 4, 33.2], "b": [74.8, 4, 140, 4, 140, 33.2, 74.8, 33.2], "c": [4, 36, 140, 36, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 49, 3, 49], "b": [3, 52.5, 97, 52.5, 97, 104.5, 3, 104.5], "c": [3, 108, 97, 108, 97, 174, 3, 174]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-2a", "tint": "#9e775c",
+              "size": [1300, 640],
+              "focus": [50, 50],
+              "seen": "Seven o’clock is not far off. On the floor behind the door lies a slip of paper, in the same neat hand as the list. PEACE. NO MORE OPEN PORTALS FROM MIDNIGHT ON.",
+              "words": [{"text": "Two generals had signed the *peace,* and gone to bed. Orlind had to shut the open portals.", "at": [48.1, 16.2], "tall": [50, 19], "wide": 56.3, "tallWide": 80}],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "b",
+              "pic": "after-2b", "tint": "#e5b88f",
+              "size": [1500, 600],
+              "focus": [50, 50],
+              "tallFocus": [52, 40],
+              "seen": "A hand with a pencil, and a list. 4,017: Tilt, the hill road. 4,018: Vesper, Lampwharf. 4,019: Linger, this room.",
+              "words": [{"text": "Before one shuts a portal one asks who is still *out.*", "at": [27.5, 76.3], "tall": [26, 18], "wide": 34.3, "tallWide": 46}]
+            },
+            {
+              "on": "c",
+              "pic": "after-2c", "tint": "#644160",
+              "size": [1850, 600],
+              "focus": [50, 50],
+              "tallFocus": [36, 50],
+              "seen": "A house, from outside: the Office of Short Distances. Seven o’clock. The list of everybody who is out comes out at the front door, down all the steps, and goes on down the street, farther than one can see. Somebody has stopped to look at it. So has a toad.",
+              "words": [{"text": "A great many were out.", "at": [93.8, 16.3], "tall": [72, 13], "wide": 15.3, "tallWide": 42}]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 222,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 46.5, 4, 46.5], "b": [4, 49.3, 35.6, 49.3, 35.6, 86, 4, 86], "c": [38.4, 49.3, 69.2, 49.3, 69.2, 86, 38.4, 86], "d": [74.8, 4, 140, 4, 140, 54.8, 74.8, 54.8], "e": [74.8, 57.6, 140, 57.6, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 59, 3, 59], "b": [3, 62.5, 48.5, 62.5, 48.5, 115.5, 3, 115.5], "c": [51.5, 62.5, 97, 62.5, 97, 115.5, 51.5, 115.5], "d": [3, 119, 97, 119, 97, 167, 3, 167], "e": [3, 170.5, 97, 170.5, 97, 218.5, 3, 218.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-3a", "tint": "#572d34",
+              "size": [1300, 790],
+              "focus": [50, 50],
+              "seen": "A quarter to eight. Orlind stands at the wall of drawers and has pulled one of them out.",
+              "words": [{"text": "Orlind only wanted a clean sheet. It was the wrong *drawer.*", "at": [64.8, 14.2], "tall": [68, 12], "wide": 27.3, "tallWide": 56}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "after-3b", "tint": "#cca28b",
+              "size": [1000, 1100],
+              "focus": [50, 50],
+              "seen": "A letter. A door has two sides. There were 214 of them. Watch yours. On it a red stamp: FILED.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "after-3c", "tint": "#cda494",
+              "size": [1000, 1130],
+              "focus": [50, 50],
+              "seen": "A page from the log of a signal station. Nine lamps, out. Is somebody looking into it? On it the same red stamp: FILED.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "after-3d", "tint": "#6b3735",
+              "size": [1000, 810],
+              "focus": [50, 50],
+              "seen": "A stamp with a round wooden handle, on a desk.",
+              "words": [{"text": "It was Orlind’s *own* stamp. Orlind had never read one of them.", "at": [51.7, 9.3], "tall": [50, 19], "wide": 43.3, "tallWide": 44}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "after-3e", "tint": "#652f2b",
+              "size": [1650, 600],
+              "focus": [50, 50],
+              "tallFocus": [52, 50],
+              "seen": "The desk opposite, with the empty chair. On it is a dark patch in the wood, as large as a book.",
+              "words": [{"text": "Lorrimer’s book had always lain *there,* wide open. The last column was how many *people* the Muster would get. Nobody had ever *asked.*", "at": [30.5, 68.1], "tall": [50, 81], "wide": 38.3, "tallWide": 84}]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 228,
+          "wide": {"a": [4, 4, 38.1, 4, 38.1, 31.8, 4, 31.8], "b": [40.9, 4, 69.2, 4, 69.2, 31.8, 40.9, 31.8], "c": [4, 34.6, 35.2, 34.6, 35.2, 58.9, 4, 58.9], "d": [38, 34.6, 69.2, 34.6, 69.2, 58.9, 38, 58.9], "e": [4, 61.7, 35.2, 61.7, 35.2, 86, 4, 86], "f": [38, 61.7, 69.2, 61.7, 69.2, 86, 38, 86], "g": [74.8, 4, 101.2, 4, 101.2, 33.2, 74.8, 33.2], "h": [104, 4, 140, 4, 140, 33.2, 104, 33.2], "i": [74.8, 36, 106, 36, 106, 58.9, 74.8, 58.9], "j": [108.8, 36, 140, 36, 140, 58.9, 108.8, 58.9], "k": [74.8, 61.7, 104.4, 61.7, 104.4, 86, 74.8, 86], "l": [107.2, 61.7, 140, 61.7, 140, 86, 107.2, 86]},
+          "tall": {"a": [3, 3, 48.5, 3, 48.5, 37, 3, 37], "b": [51.5, 3, 97, 3, 97, 37, 51.5, 37], "c": [3, 40.5, 48.5, 40.5, 48.5, 74.5, 3, 74.5], "d": [51.5, 40.5, 97, 40.5, 97, 74.5, 51.5, 74.5], "e": [3, 78, 48.5, 78, 48.5, 112, 3, 112], "f": [51.5, 78, 97, 78, 97, 112, 51.5, 112], "g": [3, 115.5, 48.5, 115.5, 48.5, 149.5, 3, 149.5], "h": [51.5, 115.5, 97, 115.5, 97, 149.5, 51.5, 149.5], "i": [3, 153, 48.5, 153, 48.5, 187, 3, 187], "j": [51.5, 153, 97, 153, 97, 187, 51.5, 187], "k": [3, 190.5, 48.5, 190.5, 48.5, 224.5, 3, 224.5], "l": [51.5, 190.5, 97, 190.5, 97, 224.5, 51.5, 224.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-4a", "tint": "#b77d6f",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "A small portal, on a plain at sundown. Orlind stands in front of it and reads from the list.",
+              "words": [{"text": "Four thousand open portals. At each one Orlind read out who was *missing.*", "at": [50, 26.6], "tall": [50, 33], "wide": 27.3, "tallWide": 42}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "after-4b", "tint": "#8db787",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "Another one, among green hills. Orlind reads.",
+              "words": [{"text": "Two of the *Dorrens.*", "at": [66.8, 17], "tall": [32, 21], "wide": 17.3, "tallWide": 26}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "after-4c", "tint": "#a9b4d9",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "A third, in the ice. A small goblin comes out of it, running.",
+              "words": [
+                {"text": "Pim *Ollery.*", "at": [70.5, 14], "tall": [73, 19], "wide": 17, "tallWide": 22},
+                {"who": "Pim", "text": "Here! *Here!*", "at": [29.8, 89.3], "tall": [27, 88], "wide": 21, "tallWide": 24, "to": [57, 68]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "after-4d", "tint": "#3d448c",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "A fourth, in a city at night. Orlind reads. Nobody comes.",
+              "words": [{"text": "A baby, not yet *named.*", "at": [33.3, 19.5], "tall": [32, 21], "wide": 19.3, "tallWide": 26}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "after-4e", "tint": "#e39953",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "A desert. The ring stands there, and there is nothing in it any more.",
+              "loud": [{"text": "WHUMP", "at": [55, 64], "tall": [72, 64], "high": 6.2, "tallHigh": 6.2, "turn": -8, "grow": 0.8, "color": "#ffd23f"}],
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "after-4f", "tint": "#5980a6",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "A harbor. Somebody with wings has just come through, out of breath.",
+              "words": [{"text": "Mott *Arrel.*", "at": [30.6, 14], "tall": [29, 19], "wide": 19, "tallWide": 23}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "g",
+              "pic": "after-4g", "tint": "#b179b3",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "Under pink trees. Orlind reads. Nobody comes.",
+              "words": [{"text": "A piano teacher.", "at": [56, 11.1], "tall": [67, 19], "wide": 24, "tallWide": 27}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "h",
+              "pic": "after-4h", "tint": "#b3a39e",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "At a wall. Orlind stands in front of an empty ring.",
+              "loud": [{"text": "WHUMP", "at": [39, 64], "tall": [33, 64], "high": 6.2, "tallHigh": 6.2, "turn": 6, "grow": 0.8, "color": "#ffd23f"}],
+              "words": [{"text": "The *Muster* fell into four thousand pieces, and those walked *home.*", "at": [49.7, 21.3], "tall": [50, 40], "wide": 34.3, "tallWide": 42}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "i",
+              "pic": "after-4i", "tint": "#6d5c73",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "In front of a small house with one lit window. Orlind reads. Nobody comes.",
+              "words": [{"text": "*Both* of the Quills.", "at": [58.3, 14.8], "tall": [66, 20], "wide": 27, "tallWide": 28}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "j",
+              "pic": "after-4j", "tint": "#7aabb0",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "At a river with a boat on it. Orlind reads. Nobody comes.",
+              "words": [{"text": "Somebody called *Dot.*", "at": [47.9, 14.8], "tall": [33, 20], "wide": 30, "tallWide": 27}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "k",
+              "pic": "after-4k", "tint": "#bc563e",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "A mountain with fire in it. The ring is empty.",
+              "loud": [{"text": "WHUMP", "at": [53, 62], "tall": [73, 62], "high": 6.2, "tallHigh": 6.2, "turn": -5, "grow": 0.8, "color": "#ffd23f"}],
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "l",
+              "pic": "after-4l", "tint": "#463d72",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "seen": "The last ring stands under the stars, and is empty. Orlind is still standing there.",
+              "words": [{"text": "Then one waits a *minute.* Some came. Some *didn’t.*", "at": [34.8, 59.5], "tall": [50, 26], "wide": 21.3, "tallWide": 42}],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 150,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 152, -2, 152]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-6", "tint": "#1c2773",
+              "size": [1920, 1080],
+              "focus": [50, 50],
+              "tallFocus": [52, 50],
+              "seen": "Linger, outside, at night. The town is all towers, and on top of each of them stands a ring. All of them are dark. Only in one low house in the middle, under a clock that says ten to twelve, a window is still blue.",
+              "words": [{"text": "Ten to twelve. There was *one* left, and it was in Orlind’s own room.", "at": [19.7, 7.3], "tall": [30, 8], "wide": 43.3, "tallWide": 54}]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 183,
+          "wide": {"a": [4, 4, 140, 4, 140, 50, 4, 50], "b": [4, 52.8, 69.2, 52.8, 69.2, 86, 4, 86], "c": [74.8, 52.8, 140, 52.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 97, 68.5, 97, 116.5, 3, 116.5], "c": [3, 120, 97, 120, 97, 180, 3, 180]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-7a", "tint": "#57333d",
+              "size": [1900, 580],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "The room with the two desks. Five to twelve. In the ring behind them one doesn’t see blue any more, but snow, and somebody tall who waves. Orlind stands at the desk with the last sheet.",
+              "words": [{"text": "And one name left on the *list.*", "at": [14.5, 7.4], "tall": [26, 15], "wide": 38, "tallWide": 46}]
+            },
+            {
+              "on": "b",
+              "pic": "after-7b", "tint": "#dba87e",
+              "size": [1300, 660],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "The list. Vane, Orrin: ticked. Weck, Ansa: ticked. Fairway, Lorrimer.",
+              "words": [{"who": "Orlind", "text": "Fairway, *Lorrimer.*", "at": [67.2, 88.7], "tall": [72, 87], "wide": 17.3, "tallWide": 42}]
+            },
+            {
+              "on": "c",
+              "pic": "after-7c", "tint": "#563b4c",
+              "size": [1400, 570],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "He stands in the snow on the other side, with his ears tied up in their red bow and his wheel in one hand, and has raised the other one, as one does at school.",
+              "words": [{"who": "Lorrimer", "text": "*Here!*", "at": [14.3, 20.8], "tall": [16, 14], "wide": 11.3, "tallWide": 26, "to": [50, 24]}]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 240,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 37.9, 4, 37.9], "b": [4, 40.7, 69.2, 40.7, 69.2, 86, 4, 86], "c": [74.8, 4, 98, 4, 98, 37.9, 74.8, 37.9], "d": [100.8, 4, 140, 4, 140, 37.9, 100.8, 37.9], "e": [74.8, 40.7, 103.5, 40.7, 103.5, 86, 74.8, 86], "f": [106.3, 40.7, 140, 40.7, 140, 86, 106.3, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 55, 3, 55], "b": [3, 58.5, 97, 58.5, 97, 106.5, 3, 106.5], "c": [3, 110, 48.5, 110, 48.5, 172, 3, 172], "d": [51.5, 110, 97, 110, 97, 172, 51.5, 172], "e": [3, 175.5, 48.5, 175.5, 48.5, 237.5, 3, 237.5], "f": [51.5, 175.5, 97, 175.5, 97, 237.5, 51.5, 237.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-8a", "tint": "#4e3649",
+              "size": [1600, 740],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "Orlind, from behind, in front of the ring. On the other side he shows with one hand how lovely it is out there.",
+              "words": [
+                {"who": "Orlind", "text": "You’re on the *wrong side.*", "at": [17.5, 11.1], "tall": [22, 14], "wide": 24.3, "tallWide": 40, "to": [24, 48]},
+                {"who": "Lorrimer", "text": "I *walked.* It’s a lovely stretch.", "at": [84.8, 14.4], "tall": [78, 24], "wide": 21.3, "tallWide": 44, "to": [62, 40]}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "after-8b", "tint": "#7b4a48",
+              "size": [1150, 720],
+              "focus": [50, 50],
+              "tallFocus": [52, 50],
+              "seen": "Orlind holds out a hand.",
+              "words": [{"who": "Orlind", "text": "Come in. It is *one* step.", "at": [50, 13.2], "tall": [20, 16], "wide": 19.3, "tallWide": 33, "to": [51, 42]}]
+            },
+            {
+              "on": "c",
+              "pic": "after-8c", "tint": "#695a82",
+              "size": [800, 1090],
+              "focus": [50, 50],
+              "seen": "He smiles. He is a little embarrassed.",
+              "words": [{"who": "Lorrimer", "text": "I don’t use those.", "at": [34.1, 89.4], "tall": [50, 89], "wide": 17.3, "tallWide": 36, "to": [58, 48]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "after-8d", "tint": "#574363",
+              "size": [1200, 910],
+              "focus": [50, 50],
+              "tallFocus": [57, 50],
+              "seen": "From the side: the ring is no thicker than a hand. On the left the room, on the right the snow. They stand in front of each other.",
+              "words": [
+                {"who": "Orlind", "text": "You have *never* used one.", "at": [20.2, 14.4], "tall": [29, 11], "wide": 17.3, "tallWide": 36, "to": [34, 50]},
+                {"who": "Lorrimer", "text": "No.", "at": [85.4, 13.8], "tall": [86, 12], "wide": 11, "tallWide": 20, "to": [68, 38]}
+              ]
+            },
+            {
+              "on": "e",
+              "pic": "after-8e", "tint": "#5e3f56",
+              "size": [760, 1110],
+              "focus": [50, 50],
+              "seen": "Orlind looks at him as one looks at a sum that has never come out right.",
+              "words": [{"who": "Orlind", "text": "Why *not?*", "at": [50, 15.6], "tall": [50, 12], "wide": 17, "tallWide": 30, "to": [66, 53]}],
+              "tallFocus": [55, 50]
+            },
+            {
+              "on": "f",
+              "pic": "after-8f", "tint": "#655888",
+              "size": [900, 1120],
+              "focus": [50, 50],
+              "seen": "He has raised one finger. He is glad to be asked.",
+              "words": [{"who": "Lorrimer", "text": "I know who *does.*", "at": [33.6, 89.2], "tall": [52, 88], "wide": 15.3, "tallWide": 40, "to": [52, 60]}],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 310,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 58.8, 4, 58.8], "b": [4, 61.6, 39.8, 61.6, 39.8, 86, 4, 86], "c": [42.6, 61.6, 69.2, 61.6, 69.2, 86, 42.6, 86], "d": [74.8, 4, 140, 4, 140, 32.7, 74.8, 32.7], "e": [74.8, 35.5, 140, 35.5, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 97, 64.5, 97, 144.5, 3, 144.5], "c": [3, 148, 97, 148, 97, 200, 3, 200], "d": [3, 203.5, 97, 203.5, 97, 255.5, 3, 255.5], "e": [3, 259, 97, 259, 97, 307, 3, 307]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-9a", "tint": "#6b536b",
+              "size": [950, 900],
+              "focus": [50, 50],
+              "tallFocus": [50, 45],
+              "seen": "He has laid his hand on the frame. He doesn’t smile now.",
+              "words": [{"who": "Lorrimer", "text": "Leave me this one. *One.* For whoever is late.", "at": [31.8, 81.4], "tall": [74, 84], "wide": 34.3, "tallWide": 40, "to": [60, 40]}]
+            },
+            {
+              "on": "b",
+              "pic": "after-9b", "tint": "#6d546d",
+              "size": [1300, 812],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "He has opened his red book, and looks at it, and not at Orlind.",
+              "words": [
+                {"who": "Orlind", "text": "Who has the other *half?*", "at": [22.1, 20.1], "tall": [22, 12], "wide": 17.3, "tallWide": 42},
+                {"who": "Lorrimer", "text": "They have *paid.*", "at": [80.3, 79.9], "tall": [74, 88], "wide": 11.3, "tallWide": 40, "to": [56, 58]}
+              ]
+            },
+            {
+              "on": "c",
+              "pic": "after-9c", "tint": "#554163",
+              "size": [1000, 870],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "From the side. They have come closer. There is one step between them, and the ring.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "after-9d", "tint": "#4e3343",
+              "size": [1700, 700],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "He has moved aside, and holds it open, with his hand turned up, as he always has.",
+              "words": [{"who": "Lorrimer", "text": "After *you.*", "at": [75.5, 27.8], "tall": [81, 20], "wide": 11.3, "tallWide": 30, "to": [57, 28]}]
+            },
+            {
+              "on": "e",
+              "pic": "after-9e", "tint": "#69444e",
+              "size": [1000, 805],
+              "focus": [50, 50],
+              "seen": "Two brown shoes. One of them is already on the step, right at the edge.",
+              "words": [],
+              "tallFocus": [45, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 240,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 33.1, 4, 33.1], "b": [4, 35.9, 69.2, 35.9, 69.2, 86, 4, 86], "c": [74.8, 4, 105.2, 4, 105.2, 41.4, 74.8, 41.4], "d": [108, 4, 140, 4, 140, 41.4, 108, 41.4], "e": [74.8, 44.2, 140, 44.2, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 45, 3, 45], "b": [3, 48.5, 97, 48.5, 97, 104.5, 3, 104.5], "c": [3, 108, 48.5, 108, 48.5, 172, 3, 172], "d": [51.5, 108, 97, 108, 97, 172, 51.5, 172], "e": [3, 175.5, 97, 175.5, 97, 237.5, 3, 237.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "after-10a", "tint": "#684e5a",
+              "size": [1600, 590],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "Midnight. Two faces from the side, very close, and between them the rim.",
+              "loud": [{"text": "DONG", "at": [21, 30], "tall": [17, 30], "high": 8, "tallHigh": 8, "turn": -6, "grow": 0.8, "color": "#ffd23f"}],
+              "words": []
+            },
+            {
+              "on": "b",
+              "pic": "after-10b", "tint": "#4e3751",
+              "size": [1150, 720],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "Orlind stands in front of the ring. He is looking down, and has begun to smile.",
+              "words": [
+                {"who": "Orlind", "text": "You could still come *in.*", "at": [12.1, 14.2], "tall": [24, 14], "wide": 17.3, "tallWide": 42, "to": [32, 48]},
+                {"who": "Lorrimer", "text": "I’d be *late.*", "at": [91, 16.4], "tall": [78, 24], "wide": 13.3, "tallWide": 34, "to": [62, 34]}
+              ]
+            },
+            {
+              "on": "c",
+              "pic": "after-10c", "tint": "#613f53",
+              "size": [850, 1030],
+              "focus": [50, 50],
+              "seen": "Orlind has raised a hand.",
+              "words": [{"who": "Orlind", "text": "Good night, *Lorrimer.*", "at": [43.1, 90], "tall": [50, 89], "wide": 19.3, "tallWide": 38, "to": [65, 56]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "after-10d", "tint": "#664248",
+              "size": [900, 1035],
+              "focus": [50, 50],
+              "seen": "The ring, and in the middle of it one last spark. Snow has come in, and lies on the carpet.",
+              "loud": [{"text": "WHUMP", "at": [50, 17], "tall": [50, 16], "high": 6.9, "tallHigh": 8.8, "turn": -6, "grow": 0.7, "color": "#ffd23f"}],
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "after-10e", "tint": "#4e2931",
+              "size": [1400, 920],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "The room. The ring is dark. Orlind still stands in front of it, and has not turned around.",
+              "words": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pages": 22,
+      "get": {"learn": "who/merrit"},
+      "say": "Merrit has the rest, on Hollin, next to the beehives. They tell it there once a year, when it snows.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "sound": "night",
+          "high": 213,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 31.3, 4, 31.3], "b": [4, 34.1, 69.2, 34.1, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 55, 3, 55], "b": [3, 58.5, 97, 58.5, 97, 126.5, 3, 126.5], "c": [3, 130, 97, 130, 97, 210, 3, 210]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-1a", "tint": "#697ac8",
+              "size": [1900, 760],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "A white field at night, and it is snowing. Lorrimer stands next to the golden ring with his wheel. One can look right through it, at the same field. A few houses are far off.",
+              "words": [{"text": "So he stood in the snow, next to a ring that led *nowhere.*", "at": [22.1, 30.1], "tall": [30, 17], "wide": 27.3, "tallWide": 54}]
+            },
+            {
+              "on": "b",
+              "pic": "names-1b", "tint": "#7c89c6",
+              "size": [1000, 900],
+              "focus": [50, 30],
+              "seen": "His hand is still on the edge of the ring.",
+              "words": [{"text": "He was still holding it *open.*", "at": [78.8, 67], "tall": [70, 88], "wide": 17.3, "tallWide": 50}],
+              "tallFocus": [50, 45]
+            },
+            {
+              "on": "c",
+              "pic": "names-1c", "tint": "#98acf4",
+              "size": [1000, 900],
+              "focus": [50, 50],
+              "seen": "One thin line runs through the snow, with his shoes next to it. Beside them somebody has come after with much smaller feet, and a lantern.",
+              "words": [{"text": "Somebody had followed the track of his wheel, all her *life.*", "at": [84, 45.9], "tall": [64, 86], "wide": 19.3, "tallWide": 64}],
+              "tallFocus": [45, 0]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 187,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 37.7, 4, 37.7], "b": [4, 40.5, 69.2, 40.5, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 59.6, 74.8, 59.6], "d": [74.8, 62.4, 140, 62.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 50.6, 68.5, 50.6, 134.5, 3, 134.5], "c": [54.1, 68.5, 97, 68.5, 97, 134.5, 54.1, 134.5], "d": [3, 138, 97, 138, 97, 184, 3, 184]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-2a", "tint": "#6f7cc1",
+              "size": [1500, 900],
+              "focus": [50, 45],
+              "seen": "Somebody small with red feathers at both sides of a round head, glasses and an ocher coat has walked up to Lorrimer, and holds something out to him. She is old, and stands very straight. Her lantern is on the snow. He bends down a little, as he does with everybody.",
+              "words": [{"who": "Bette", "text": "You *forgot* this.", "at": [18.8, 7.7], "tall": [20, 14], "wide": 27, "tallWide": 34, "to": [41, 45]}],
+              "tallFocus": [50, 45]
+            },
+            {
+              "on": "b",
+              "pic": "names-2b", "tint": "#8390d4",
+              "size": [1000, 900],
+              "focus": [50, 45],
+              "seen": "On her hand lies a crown cut out of paper. It was yellow once. It has been folded twice.",
+              "words": [{"who": "Bette", "text": "You left it on your *chair.*", "at": [26.9, 10.8], "tall": [50, 13], "wide": 19.3, "tallWide": 44, "to": [4, 62]}],
+              "tallFocus": [50, 45]
+            },
+            {
+              "on": "c",
+              "pic": "names-2c", "tint": "#7684cf",
+              "size": [800, 900],
+              "focus": [50, 43],
+              "seen": "Lorrimer. He is surprised, and pleased.",
+              "words": [{"who": "Lorrimer", "text": "That is from *Middling.*", "at": [74.9, 81.5], "tall": [50, 87], "wide": 21.3, "tallWide": 40, "to": [50, 57]}],
+              "tallFocus": [50, 40]
+            },
+            {
+              "on": "d",
+              "pic": "names-2d", "tint": "#838b85",
+              "size": [1900, 700],
+              "focus": [50, 89],
+              "tallFocus": [32, 55],
+              "seen": "A rainy day in another time. A child with red feathers, in an ocher coat that is too long, walks along a road as fast as she can, and has the crown on, so as not to lose it. Behind her are houses with a light on.",
+              "words": [{"text": "*Seventy* years ago. She was six. He forgot his crown at their table, and she ran after him with it.", "at": [69.1, 59.4], "tall": [50, 24], "wide": 34.3, "tallWide": 72}]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 130,
+          "wide": {"a": [4, 4, 140, 4, 140, 42, 4, 42], "b": [4, 44.8, 140, 44.8, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 63, 3, 63], "b": [3, 66.5, 97, 66.5, 97, 126.5, 3, 126.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-3a", "tint": "#6c7882",
+              "size": [1900, 540],
+              "focus": [50, 72],
+              "tallFocus": [62, 55],
+              "seen": "She has stopped on the road and turned around. Behind the houses, over all of them, stands a blue light. In front of them, in long rows, stand dark figures, all of the same height. It rains.",
+              "words": [{"text": "So she was out on the *road* when the Muster came through.", "at": [81.8, 15.9], "tall": [70, 14], "wide": 30.3, "tallWide": 54}]
+            },
+            {
+              "on": "b",
+              "pic": "names-3b", "tint": "#827d75",
+              "size": [1900, 540],
+              "focus": [50, 50],
+              "tallFocus": [62, 55],
+              "seen": "The same spot, in the rain. The doors of the houses stand open. The ground in front of them is trampled, and nobody is there.",
+              "words": [{"text": "They took *everybody.*", "at": [83.6, 18.7], "tall": [76, 14], "wide": 30, "tallWide": 39}]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 274,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 35.9, 4, 35.9], "b": [4, 38.7, 69.2, 38.7, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 49.4, 74.8, 49.4], "d": [74.8, 52.2, 140, 52.2, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 53, 3, 53], "b": [3, 56.5, 97, 56.5, 97, 132.5, 3, 132.5], "c": [3, 136, 97, 136, 97, 212, 3, 212], "d": [3, 215.5, 97, 215.5, 97, 271.5, 3, 271.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-5a", "tint": "#c9bac8",
+              "size": [1500, 800],
+              "focus": [50, 41],
+              "tallFocus": [60, 45],
+              "seen": "His red book, open. Middling, the Muster, 9, 61. The last column is called SCENERY. His finger points to the number.",
+              "words": [{"who": "Lorrimer", "text": "Sixty-*one.* It is all in here.", "at": [82.5, 11.8], "tall": [30, 74], "wide": 24.3, "tallWide": 44, "to": [97, 45]}]
+            },
+            {
+              "on": "b",
+              "pic": "names-5b", "tint": "#7c82c1",
+              "size": [1000, 900],
+              "focus": [50, 22],
+              "seen": "Bette looks up at him, with one eye half shut.",
+              "words": [{"who": "Bette", "text": "Then it’s *wrong.*", "at": [15.6, 78.1], "tall": [22, 88], "wide": 17.3, "tallWide": 36, "to": [48, 49]}],
+              "tallFocus": [50, 30]
+            },
+            {
+              "on": "c",
+              "pic": "names-5c", "tint": "#7080cf",
+              "size": [1000, 900],
+              "focus": [50, 38],
+              "seen": "Lorrimer smiles, as one does who has heard that before.",
+              "words": [{"who": "Lorrimer", "text": "I have never written down a wrong *number.*", "at": [79.1, 72], "tall": [50, 88], "wide": 24.3, "tallWide": 60, "to": [50, 60]}],
+              "tallFocus": [50, 40]
+            },
+            {
+              "on": "d",
+              "pic": "names-5d", "tint": "#7f8fdc",
+              "size": [1500, 900],
+              "focus": [50, 14],
+              "seen": "Bette in the snow, with her arms close to her. She doesn’t smile.",
+              "words": [{"who": "Bette", "text": "I was *out.*", "at": [84.2, 79.3], "tall": [80, 80], "wide": 19, "tallWide": 28, "to": [46, 47]}],
+              "tallFocus": [45, 30]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 161,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 45.2, 4, 45.2], "b": [74.8, 4, 140, 4, 140, 45.2, 74.8, 45.2], "c": [4, 48, 140, 48, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 57, 3, 57], "b": [3, 60.5, 97, 60.5, 97, 126.5, 3, 126.5], "c": [3, 130, 97, 130, 97, 158, 3, 158]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-6a", "tint": "#bbaac3",
+              "size": [1500, 850],
+              "focus": [100, 50],
+              "tallFocus": [65, 45],
+              "seen": "He is about to cross out the 1. Her hand lies on the page.",
+              "words": [
+                {"who": "Lorrimer", "text": "Sixty, *then.*", "at": [92.5, 47.3], "tall": [85, 56], "wide": 11.3, "tallWide": 30, "to": [95, 24]},
+                {"who": "Bette", "text": "Not *that.*", "at": [7.5, 69.1], "tall": [22, 74], "wide": 11.3, "tallWide": 28, "to": [40, 90]}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "names-6b", "tint": "#6971b7",
+              "size": [1200, 850],
+              "focus": [50, 48],
+              "seen": "They sit next to each other on the step of the ring, with the lantern between them and the book on his knees. She reaches over, and points to it.",
+              "words": [{"who": "Bette", "text": "Write down *who.*", "at": [19.4, 6.3], "tall": [20, 11], "wide": 27, "tallWide": 38, "to": [31, 46]}],
+              "tallFocus": [48, 45]
+            },
+            {
+              "on": "c",
+              "pic": "names-6c", "tint": "#efdcb1",
+              "size": [1900, 560],
+              "focus": [50, 50],
+              "seen": "A clean page, without columns. His hand writes one name under the other: Hob, Ada, Perrin.",
+              "words": [{"text": "She began on the *left,* by the stove.", "at": [84, 29.8], "tall": [79, 32], "wide": 24.3, "tallWide": 36}],
+              "tallFocus": [45, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 216,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 106, 3, 106], "b": [3, 109.5, 97, 109.5, 97, 212.5, 3, 212.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-7a", "tint": "#e6cec4",
+              "size": [1000, 1110],
+              "focus": [50, 50],
+              "seen": "The left page of the book, full of names in his hand. Hob, Ada, Perrin, Old Sill, Nan, Brod, Tilly, Oss, Marrow, June, Gert, Little Hob, Fenn, Lotte, Bram, Una, Pike, Dov, Hanne, Mudge, Rosk, Ivo, Cress, Bertil, Moll, Anders, Tuck, Vee, Greta, Sorrel, Jory, Aunt Pim, Dell, Otto, Minna, Harl.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "names-7b", "tint": "#e7cfc5",
+              "size": [1000, 1110],
+              "focus": [50, 50],
+              "seen": "The right page. Wenna, Ros, Ebba, Tam the baker, Quill, Nessa, Bo, Karl, the other Karl, Ilse, Fitch, Maud, Ragna, Piet, Sunny, Ketil, Dorrit, Arne, Biscuit, Hedda, Mam, Da, Lusk.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 242,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 51.7, 4, 51.7], "b": [4, 54.5, 35.2, 54.5, 35.2, 86, 4, 86], "c": [38, 54.5, 69.2, 54.5, 69.2, 86, 38, 86], "d": [74.8, 4, 102.3, 4, 102.3, 30.6, 74.8, 30.6], "e": [105.1, 4, 140, 4, 140, 30.6, 105.1, 30.6], "f": [74.8, 33.4, 140, 33.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 48.2, 68.5, 48.2, 124.5, 3, 124.5], "c": [51.8, 68.5, 97, 68.5, 97, 124.5, 51.8, 124.5], "d": [3, 128, 44.1, 128, 44.1, 180, 3, 180], "e": [47.6, 128, 97, 128, 97, 180, 47.6, 180], "f": [3, 183.5, 97, 183.5, 97, 239.5, 3, 239.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-8a", "tint": "#7679b5",
+              "size": [1200, 850],
+              "focus": [50, 50],
+              "seen": "The two of them on the step. She counts on her fingers, and has got to the last one.",
+              "words": [{"who": "Bette", "text": "And the one with the *cold.* At the window.", "at": [17.5, 10.3], "tall": [34, 12], "wide": 24.3, "tallWide": 52, "to": [25, 40]}],
+              "tallFocus": [48, 28]
+            },
+            {
+              "on": "b",
+              "pic": "names-8b", "tint": "#847aa3",
+              "size": [900, 850],
+              "focus": [50, 50],
+              "seen": "Bette has both hands over her face.",
+              "words": [{"who": "Bette", "text": "I can’t…", "at": [15.7, 81.6], "tall": [26, 90], "wide": 11.3, "tallWide": 46, "to": [48, 54]}],
+              "tallFocus": [45, 30]
+            },
+            {
+              "on": "c",
+              "pic": "names-8c", "tint": "#7381cd",
+              "size": [900, 850],
+              "focus": [50, 50],
+              "seen": "Lorrimer. He looks at her for the first time as if there were nothing to measure.",
+              "words": [{"who": "Lorrimer", "text": "*Odo.* He waved.", "at": [84.3, 63.8], "tall": [50, 89], "wide": 11.3, "tallWide": 60, "to": [50, 60]}],
+              "tallFocus": [50, 42]
+            },
+            {
+              "on": "d",
+              "pic": "names-8d", "tint": "#a18b8b",
+              "size": [900, 760],
+              "focus": [50, 50],
+              "seen": "A small burrower at a window at night, who waves with one hand.",
+              "words": [],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "e",
+              "pic": "names-8e", "tint": "#efddb8",
+              "size": [1200, 760],
+              "focus": [42, 50],
+              "tallFocus": [16, 50],
+              "seen": "He writes it under the others. Lusk. Odo.",
+              "words": []
+            },
+            {
+              "on": "f",
+              "pic": "names-8f", "tint": "#6e7ac5",
+              "size": [1500, 850],
+              "focus": [47, 50],
+              "seen": "She has turned her back to him.",
+              "words": [
+                {"who": "Bette", "text": "You knew what we were *called.*", "at": [19.8, 7.1], "tall": [22, 12], "wide": 27.3, "tallWide": 38, "to": [32, 40]},
+                {"who": "Lorrimer", "text": "I ate at your *table.*", "at": [92.5, 50], "tall": [86, 66], "wide": 11.3, "tallWide": 26, "to": [65, 29]}
+              ],
+              "tallFocus": [45, 45]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 181,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 39.5, 74.8, 39.5], "c": [74.8, 42.3, 140, 42.3, 140, 63.6, 74.8, 63.6], "d": [74.8, 66.4, 140, 66.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 48.2, 3, 48.2, 75, 3, 75], "b": [51.8, 3, 97, 3, 97, 75, 51.8, 75], "c": [3, 78.5, 97, 78.5, 97, 128.5, 3, 128.5], "d": [3, 132, 97, 132, 97, 178, 3, 178]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-9a", "tint": "#7d85c6",
+              "size": [1000, 850],
+              "focus": [50, 50],
+              "seen": "Bette, annoyed, with a fist.",
+              "words": [{"who": "Bette", "text": "You could have *told* us.", "at": [81, 62], "tall": [70, 86], "wide": 17.3, "tallWide": 44}],
+              "tallFocus": [50, 30]
+            },
+            {
+              "on": "b",
+              "pic": "names-9b", "tint": "#7181d0",
+              "size": [1000, 850],
+              "focus": [50, 41],
+              "seen": "Lorrimer.",
+              "words": [{"who": "Lorrimer", "text": "You would have said *no.*", "at": [19, 86.2], "tall": [50, 88], "wide": 17.3, "tallWide": 40, "to": [51, 60]}],
+              "tallFocus": [50, 42]
+            },
+            {
+              "on": "c",
+              "pic": "names-9c", "tint": "#dadae1",
+              "size": [1900, 760],
+              "focus": [50, 50],
+              "tallFocus": [0, 45],
+              "seen": "Drawn pale, as one draws what never was: her village carries a long table with the plates still on it across a white field. In front walks a child with a paper crown. Bette, who is old, stands next to it and shows him.",
+              "words": [{"who": "Bette", "text": "*Yes.* And then we would have been somewhere *else.* You had nine *days.*", "at": [45, 23.7], "tall": [40, 12], "wide": 38.3, "tallWide": 72, "to": [10, 34]}]
+            },
+            {
+              "on": "d",
+              "pic": "names-9d", "tint": "#6c7fd0",
+              "size": [1900, 600],
+              "focus": [50, 50],
+              "seen": "His wheel has fallen over in the snow. He stands there and hasn’t noticed.",
+              "words": [],
+              "tallFocus": [48, 62]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 276,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 38, 4, 38], "b": [4, 40.8, 69.2, 40.8, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 43.6, 74.8, 43.6], "d": [74.8, 46.4, 140, 46.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 75, 3, 75], "b": [3, 78.5, 97, 78.5, 97, 152.5, 3, 152.5], "c": [3, 156, 97, 156, 97, 212, 3, 212], "d": [3, 215.5, 97, 215.5, 97, 273.5, 3, 273.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-10a", "tint": "#7983c7",
+              "size": [1500, 900],
+              "focus": [50, 0],
+              "seen": "The two of them, close. She has her hands in her lap.",
+              "words": [
+                {"who": "Bette", "text": "Do you ever get *tired?*", "at": [13.7, 17.5], "tall": [20, 12], "wide": 19.3, "tallWide": 34, "to": [22, 40]},
+                {"who": "Lorrimer", "text": "No. My kind only gets *older.*", "at": [91, 40.4], "tall": [70, 86], "wide": 13.3, "tallWide": 50, "to": [67, 32]}
+              ],
+              "tallFocus": [48, 20]
+            },
+            {
+              "on": "b",
+              "pic": "names-10b", "tint": "#7f84c3",
+              "size": [1000, 900],
+              "focus": [50, 27],
+              "seen": "Bette looks up at him for quite a while.",
+              "words": [
+                {"who": "Bette", "text": "*Good.*", "at": [17.7, 74.6], "tall": [17, 70], "wide": 11.3, "tallWide": 24, "to": [43, 53]},
+                {"who": "Bette", "text": "Then you’ve got the *time.*", "at": [76.4, 89.2], "tall": [70, 90], "wide": 19.3, "tallWide": 46, "to": [52, 48]}
+              ],
+              "tallFocus": [46, 30]
+            },
+            {
+              "on": "c",
+              "pic": "names-10c", "tint": "#d0bdc0",
+              "size": [1300, 800],
+              "focus": [50, 0],
+              "tallFocus": [65, 40],
+              "seen": "She has turned the book back to its first page. From: Nethering. To: the Muster. Opens in: 1 day. Scenery: 214. Her finger is on the 214.",
+              "words": [{"who": "Lorrimer", "text": "That was the *first.* I never even met them.", "at": [20.9, 12.4], "tall": [40, 86], "wide": 24.3, "tallWide": 66}]
+            },
+            {
+              "on": "d",
+              "pic": "names-10d", "tint": "#6d78c3",
+              "size": [1300, 800],
+              "focus": [50, 0],
+              "seen": "They look at each other over the book. She holds a hand out to him.",
+              "words": [{"who": "Bette", "text": "They’re keeping *some.* One day they’ll want more. Then somebody has to go and *ask* first. Everybody.", "at": [28.2, 15.6], "tall": [40, 14], "wide": 38.3, "tallWide": 76, "to": [34, 44]}],
+              "tallFocus": [48, 42]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 290,
+          "wide": {"e": [4, 4, 69.2, 4, 69.2, 31.7, 4, 31.7], "a": [4, 34.5, 69.2, 34.5, 69.2, 86, 4, 86], "b": [74.8, 4, 103.8, 4, 103.8, 28.7, 74.8, 28.7], "c": [106.6, 4, 140, 4, 140, 28.7, 106.6, 28.7], "d": [74.8, 31.5, 140, 31.5, 140, 86, 74.8, 86]},
+          "tall": {"e": [3, 3, 97, 3, 97, 39, 3, 39], "a": [3, 42.5, 97, 42.5, 97, 100.5, 3, 100.5], "b": [3, 104, 97, 104, 97, 174, 3, 174], "c": [3, 177.5, 97, 177.5, 97, 221.5, 3, 221.5], "d": [3, 225, 97, 225, 97, 287, 3, 287]},
+          "panels": [
+            {
+              "on": "e",
+              "pic": "names-11e", "tint": "#b6867b",
+              "size": [1900, 640],
+              "focus": [50, 50],
+              "tallFocus": [60, 50],
+              "seen": "Early morning. Lorrimer pushes his wheel past a small house with beehives, and has already got to the far end of it. Bette has stopped in front of the blue door, with her arms folded, and looks after him.",
+              "words": []
+            },
+            {
+              "on": "a",
+              "pic": "names-11a", "tint": "#c49387",
+              "size": [1500, 900],
+              "focus": [48, 50],
+              "seen": "He stands in front of the door, and has his fist up to it.",
+              "words": [{"text": "The first door was *Tobb’s.* It took him a while to knock.", "at": [71.3, 79.7], "tall": [50, 89], "wide": 27.3, "tallWide": 62}],
+              "tallFocus": [48, 50]
+            },
+            {
+              "on": "b",
+              "pic": "names-11b", "tint": "#bf7c64",
+              "size": [1200, 900],
+              "focus": [38, 50],
+              "seen": "An old toad in the open door, with a blanket and a mug. One bee is up already.",
+              "words": [
+                {"who": "Tobb", "text": "Would I want one of those *here?*", "at": [55.5, 15.2], "tall": [68, 14], "wide": 27.3, "tallWide": 50},
+                {"who": "Tobb", "text": "*No.*", "at": [86.5, 80.7], "tall": [80, 66], "wide": 11, "tallWide": 22}
+              ],
+              "tallFocus": [44, 48]
+            },
+            {
+              "on": "c",
+              "pic": "names-11c", "tint": "#dbc4c4",
+              "size": [1200, 700],
+              "focus": [52, 50],
+              "tallFocus": [62, 42],
+              "seen": "The book, on a new page. Under SCENERY, where the number goes, stands a word: No.",
+              "words": [{"who": "Lorrimer", "text": "*Thank* you.", "at": [46.5, 10.5], "tall": [36, 76], "wide": 19, "tallWide": 30, "to": [99, 88]}]
+            },
+            {
+              "on": "d",
+              "pic": "names-11d", "tint": "#b98e8b",
+              "size": [1300, 850],
+              "focus": [52, 50],
+              "seen": "Outside. Lorrimer has his wheel again, and one hand at his face. Bette waves him on, to the next one.",
+              "words": [{"who": "Bette", "text": "That was *one.*", "at": [16, 8.9], "tall": [20, 14], "wide": 24, "tallWide": 32, "to": [27, 53]}],
+              "tallFocus": [52, 45]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 193,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 41.2, 4, 41.2], "b": [74.8, 4, 140, 4, 140, 41.2, 74.8, 41.2], "c": [4, 44, 140, 44, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 63, 3, 63], "b": [3, 66.5, 97, 66.5, 97, 136.5, 3, 136.5], "c": [3, 140, 97, 140, 97, 190, 3, 190]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "names-12a", "tint": "#ce7c3c",
+              "size": [1500, 900],
+              "focus": [50, 50],
+              "seen": "A warm kitchen. Bette sits at the table with Tobb and a small toad, with bread, honey and three plates of soup. On the wall, on a nail, hangs the paper crown.",
+              "words": [{"text": "She only stayed for *breakfast.*", "at": [51.7, 34.7], "tall": [30, 89], "wide": 17.3, "tallWide": 54}],
+              "tallFocus": [52, 50]
+            },
+            {
+              "on": "b",
+              "pic": "names-12b", "tint": "#d8b0b1",
+              "size": [1200, 900],
+              "focus": [50, 49],
+              "tallFocus": [62, 45],
+              "seen": "Lorrimer at the garden gate, with the beehives behind him. He looks back at the house.",
+              "words": [
+                {"who": "Bette", "text": "Aren’t you coming *in?*", "at": [28.4, 10.1], "tall": [24, 12], "wide": 21.3, "tallWide": 38, "to": [1, 30]},
+                {"who": "Lorrimer", "text": "Next time. If I may. I have to *ask* first.", "at": [28.4, 37.7], "tall": [27, 38], "wide": 21.3, "tallWide": 44, "to": [60, 26]}
+              ]
+            },
+            {
+              "on": "c",
+              "pic": "names-12c", "tint": "#fad9cc",
+              "size": [1920, 900],
+              "focus": [50, 58],
+              "tallFocus": [50, 55],
+              "seen": "The hills in the first sun, white, and one thin line that goes over them with footprints beside it. It gets smaller. Halfway up a hill it stops.",
+              "words": [
+                {"text": "There are more centers now, with a guard at both ends. And before they build one, somebody *asks* first.", "at": [26.4, 14.4], "tall": [37, 18], "wide": 48.3, "tallWide": 66},
+                {"text": "The list of who said yes is in *his* handwriting.", "at": [80.2, 73.2], "tall": [66, 87], "wide": 30.3, "tallWide": 60}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,883 @@
+{
+  "no": 4,
+  "series": "doors",
+  "name": "Nine Lamps, Out",
+  "scenes": [
+    {
+      "pages": 10,
+      "get": {"learn": "who/moreth"},
+      "say": "Sill Vane has the log, on Vesper, next to a draughts board. One has to have carried a shell first.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "cover": {"title": ["Nine Lamps,", "Out"], "issue": "Exoverse No. 4", "price": "Price: one move a night", "tag": "Nothing to report!", "before": "Sessaly Pell made the first portal. Then somebody came through one who hadn’t been asked, and took a whole village. They are called the Muster. That was only the first time.", "ink": "#ffcf5a"},
+          "sound": "night",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-0", "tint": "#3a395c",
+              "size": [1440, 1800],
+              "seen": "The cover. Night, and snow. Two moths stand in front of a valley with small lights in it. The tall one, in a blue coat without sleeves, holds up a lamp. The small one looks up at it.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 298,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 37.4, 4, 37.4], "b": [4, 40.2, 69.2, 40.2, 69.2, 66.2, 4, 66.2], "c": [74.8, 4, 116.9, 4, 116.9, 40, 74.8, 40], "d": [119.7, 4, 140, 4, 140, 40, 119.7, 40], "e": [74.8, 42.8, 109.9, 42.8, 109.9, 66.2, 74.8, 66.2], "f": [112.7, 42.8, 140, 42.8, 140, 66.2, 112.7, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 59, 3, 59], "b": [3, 62.5, 97, 62.5, 97, 114.5, 3, 114.5], "c": [3, 118, 97, 118, 97, 172, 3, 172], "d": [3, 175.5, 48.5, 175.5, 48.5, 221.5, 3, 221.5], "f": [51.5, 175.5, 97, 175.5, 97, 221.5, 51.5, 221.5], "e": [3, 225, 97, 225, 97, 281, 3, 281], "z": [3, 284.5, 97, 284.5, 97, 295.5, 3, 295.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-1a", "tint": "#2b3776",
+              "size": [2200, 720],
+              "focus": [50, 50],
+              "seen": "A small house on a rock, in the snow, at night. Nine lamps hang along its gallery. Behind it lies a valley: a hill with a crooked tree at the left end, a hill with an old gate at the right end, and between them nine villages, each with a light.",
+              "words": [
+                {"text": "*309,000 years ago.* Portals are everywhere. The *Muster* still comes through them, and every village that it takes has to march along to the next one.", "at": [69.5, 30.6], "tall": [50, 20], "wide": 38.3, "tallWide": 84},
+                {"text": "In this valley are *nine* villages. Every night each of them lights a lamp. It means: we’re all right.", "at": [19.8, 69.9], "tall": [50, 84], "wide": 24.3, "tallWide": 84}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-1b", "tint": "#6f3c3c",
+              "size": [1350, 800],
+              "focus": [50, 50],
+              "tallFocus": [46, 50],
+              "seen": "Inside. There is a stove, and a large window. In front of the stove somebody in a blue coat warms their hands: a tall moth, Moreth Vane. The coat has only one sleeve. By the window stands a small one in an orange sweater, Lumm.",
+              "words": [{"text": "If the Muster comes, the lamps say so, and everybody has time to *run.* Moreth Vane keeps watch. Lumm is learning to.", "at": [51.9, 23.3], "tall": [50, 17], "wide": 56.3, "tallWide": 84}]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-1c", "tint": "#784a44",
+              "size": [1450, 860],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "Two hands fill a lamp. One pours oil out of a flask, the other one measures it with a spoon. The spoon has the dents of four teeth in its handle.",
+              "words": [
+                {"who": "Lumm", "text": "Is that the spoon from the old *book?*", "at": [21.1, 16.8], "tall": [25, 14], "wide": 19.3, "tallWide": 42},
+                {"who": "Moreth", "text": "Somebody left it on a *fence.* It’s had three new handles since.", "at": [72.9, 20], "tall": [75, 17], "wide": 24.3, "tallWide": 44},
+                {"who": "Lumm", "text": "And the *dents?*", "at": [26.7, 92.8], "tall": [15, 88], "wide": 24, "tallWide": 25},
+                {"who": "Moreth", "text": "Whoever mends it puts them back in.", "at": [81.2, 83.6], "tall": [72, 87], "wide": 17.3, "tallWide": 50}
+              ]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-1d", "tint": "#3e3a56",
+              "size": [760, 860],
+              "focus": [50, 50],
+              "seen": "A hand works a lever, and a flap goes up in front of the lamp. A beam goes out to the left.",
+              "words": [{"text": "*18:00.* Asked if they are all right. Nine times *yes.*", "at": [53.7, 62.7], "tall": [50, 81], "wide": 17.3, "tallWide": 41}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-1e", "tint": "#ac6e4c",
+              "size": [1270, 860],
+              "focus": [50, 50],
+              "seen": "A very old letter hangs on the wall of the station, in a frame: “A door has two sides. There were 214 of them. Watch yours.” Lumm stands in front of it and reads.",
+              "words": [{"text": "It’s an old *letter.* Everybody has read it.", "at": [46.7, 68.5], "tall": [28, 88], "wide": 17.3, "tallWide": 50}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "lamps-1f", "tint": "#644a5d",
+              "size": [900, 860],
+              "focus": [50, 50],
+              "seen": "The coat of the station, from close by. There is a fresh bite in the hem, and somebody is holding on to it.",
+              "words": [
+                {"who": "Moreth", "text": "*Lumm.*", "at": [26, 20.8], "tall": [26, 13], "wide": 11.3, "tallWide": 27},
+                {"who": "Lumm", "text": "It was already like that.", "at": [71.1, 79.7], "tall": [60, 86], "wide": 17.3, "tallWide": 36}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-1s", "tint": "#2d336c",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "A dark valley, all across the foot of the page. On the hill at the left end stands a crooked tree, on the hill at the right end an old gate. Between them are nine villages, and over each of them a light.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 348,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 37.6, 4, 37.6], "b": [4, 40.4, 31.4, 40.4, 31.4, 66.2, 4, 66.2], "c": [34.2, 40.4, 69.2, 40.4, 69.2, 66.2, 34.2, 66.2], "d": [74.8, 4, 140, 4, 140, 34.9, 74.8, 34.9], "e": [74.8, 37.7, 94.2, 37.7, 94.2, 66.2, 74.8, 66.2], "f": [97, 37.7, 113.4, 37.7, 113.4, 66.2, 97, 66.2], "g": [116.2, 37.7, 140, 37.7, 140, 66.2, 116.2, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 51, 3, 51], "b": [3, 54.5, 97, 54.5, 97, 104.5, 3, 104.5], "c": [3, 108, 97, 108, 97, 158, 3, 158], "d": [3, 161.5, 97, 161.5, 97, 219.5, 3, 219.5], "e": [3, 223, 48.5, 223, 48.5, 271, 3, 271], "f": [51.5, 223, 97, 223, 97, 271, 51.5, 271], "g": [3, 274.5, 97, 274.5, 97, 330.5, 3, 330.5], "z": [3, 334, 97, 334, 97, 345, 3, 345]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-2a", "tint": "#482c39",
+              "size": [1300, 860],
+              "focus": [50, 50],
+              "seen": "Lumm and Moreth sit at a table by the window, with a draughts board between them. Behind them, in the dark, are the nine lights.",
+              "words": [
+                {"who": "Lumm", "text": "Who are you *playing* with?", "at": [17.5, 24.1], "tall": [24, 25], "wide": 24.3, "tallWide": 38, "to": [30, 60]},
+                {"who": "Moreth", "text": "The baker at Fourth. One move a *night.*", "at": [87.9, 18], "tall": [72, 13], "wide": 17.3, "tallWide": 46, "to": [69, 52]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-2b", "tint": "#292748",
+              "size": [1100, 800],
+              "focus": [0, 50],
+              "seen": "What one sees through the glass: the second village. Its light blinks.",
+              "words": [{"who": "Lumm", "text": "Second says they’ve had a *baby!*", "at": [32.5, 45.6], "tall": [24, 76], "wide": 19.3, "tallWide": 40, "to": [3, 97]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-2c", "tint": "#282749",
+              "size": [1100, 800],
+              "focus": [50, 50],
+              "seen": "Through the glass: the sixth village and the seventh, as far apart as they can stand. Both lights blink.",
+              "words": [
+                {"who": "Lumm", "text": "Sixth says to tell Seventh *nothing.*", "at": [28.3, 36.7], "tall": [24, 78], "wide": 21.3, "tallWide": 40, "to": [3, 97]},
+                {"who": "Lumm", "text": "Seventh says the same.", "at": [59.3, 86.1], "tall": [77, 87], "wide": 21.3, "tallWide": 36, "to": [97, 99]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-2d", "tint": "#6a3838",
+              "size": [1650, 860],
+              "focus": [50, 50],
+              "tallFocus": [52, 50],
+              "seen": "A guest has stopped at the station for soup: Lorrimer Fairway, very tall, with his ears tied up in a bow, and with his measuring wheel. Lumm is glad that somebody asks. Moreth stands at the door.",
+              "words": [
+                {"who": "Lorrimer", "text": "What a *lovely* valley! And how do you keep *watch?*", "at": [31.6, 19.4], "tall": [60, 13], "wide": 38.3, "tallWide": 62, "to": [67, 26]},
+                {"who": "Lumm", "text": "With the *lamps!*", "at": [9, 50], "tall": [17, 40], "wide": 13.3, "tallWide": 34, "to": [24, 52]},
+                {"text": "*Lorrimer Fairway.* Nine million years, and not a day *older.* The Muster still pays him for every *person* it gets. He wrote it *down.*", "at": [65.6, 75], "tall": [50, 85], "wide": 43.3, "tallWide": 84}
+              ]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-2e", "tint": "#352548",
+              "size": [760, 900],
+              "focus": [50, 50],
+              "seen": "The clock says two. It is dark in the valley, but for the fourth light.",
+              "words": [
+                {"who": "Lumm", "text": "It’s two in the *morning.*", "at": [59.3, 39.1], "tall": [36, 58], "wide": 17.3, "tallWide": 38, "to": [74, 76]},
+                {"who": "Moreth", "text": "Bread.", "at": [25.3, 83.9], "tall": [25, 89], "wide": 11.3, "tallWide": 25}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "lamps-2f", "tint": "#976341",
+              "size": [860, 860],
+              "focus": [50, 50],
+              "seen": "Through the glass, very large: two arms, white with flour up to the elbows, and hands in dough. Next to them burns a candle. That is all that one sees of the baker.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "g",
+              "pic": "lamps-2g", "tint": "#2a2142",
+              "size": [930, 900],
+              "focus": [50, 50],
+              "seen": "Lumm and Moreth in the dark, in front of the nine lights.",
+              "words": [
+                {"who": "Lumm", "text": "Why do they answer, if nothing ever *happens?*", "at": [47.9, 21.2], "tall": [30, 15], "wide": 24.3, "tallWide": 48, "to": [22, 56]},
+                {"who": "Moreth", "text": "That *is* the answer.", "at": [65.1, 75.5], "tall": [79, 14], "wide": 13.3, "tallWide": 32, "to": [74, 46]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-2s", "tint": "#0f1e6b",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The same valley. Only the fourth light is on.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 356,
+          "wide": {"a": [4, 4, 25.5, 4, 25.5, 38.3, 4, 38.3], "b": [28.3, 4, 69.2, 4, 69.2, 38.3, 28.3, 38.3], "c": [4, 41.1, 69.2, 41.1, 69.2, 66.2, 4, 66.2], "d": [74.8, 4, 140, 4, 140, 39.6, 74.8, 39.6], "e": [74.8, 42.4, 105.5, 42.4, 105.5, 66.2, 74.8, 66.2], "f": [108.3, 42.4, 140, 42.4, 140, 66.2, 108.3, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 53, 3, 53], "b": [3, 56.5, 97, 56.5, 97, 126.5, 3, 126.5], "c": [3, 130, 97, 130, 97, 176, 3, 176], "d": [3, 179.5, 97, 179.5, 97, 233.5, 3, 233.5], "e": [3, 237, 97, 237, 97, 287, 3, 287], "f": [3, 290.5, 97, 290.5, 97, 338.5, 3, 338.5], "z": [3, 342, 97, 342, 97, 353, 3, 353]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-3a", "tint": "#603734",
+              "size": [1150, 860],
+              "focus": [50, 50],
+              "tallFocus": [60, 50],
+              "seen": "A knock. In the door, in the snow, stands a lizard who has everything on that they own, one over the other, and ice on all of it.",
+              "words": [{"who": "Messenger", "text": "I’m from a hospital in Scoria. Our *sun* is going out.", "at": [58.6, 79.1], "tall": [27, 17], "wide": 19.3, "tallWide": 46, "to": [63, 46]}]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-3b", "tint": "#512e3e",
+              "size": [1550, 860],
+              "focus": [33, 50],
+              "tallFocus": [40, 50],
+              "seen": "The messenger warms their hands on a cup, next to the stove. Moreth listens.",
+              "words": [
+                {"who": "Messenger", "text": "Four million people are lying down to keep warm. In our hospital alone there are *nineteen thousand.*", "at": [61.1, 31.4], "tall": [63, 15], "wide": 24.3, "tallWide": 68, "to": [23, 46]},
+                {"who": "Messenger", "text": "At night we go around to see that everybody is *asleep.* We have lamp oil for four more nights.", "at": [50, 82.4], "tall": [60, 86], "wide": 38.3, "tallWide": 72}
+              ]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-3c", "tint": "#2d2541",
+              "size": [1400, 860],
+              "focus": [50, 50],
+              "seen": "A green finger points out of the window, at the nine lights.",
+              "words": [
+                {"who": "Lumm", "text": "Can’t they send you *firewood?*", "at": [20.3, 19.5], "tall": [24, 14], "wide": 19.3, "tallWide": 40},
+                {"who": "Messenger", "text": "They want to. It takes a very large *portal.* It would open at the end of your valley.", "at": [64.9, 24.1], "tall": [58, 84], "wide": 34.3, "tallWide": 70}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-3d", "tint": "#5b3639",
+              "size": [1400, 860],
+              "focus": [50, 50],
+              "seen": "Lumm has turned around and looks at the lights. Moreth holds out an open hand.",
+              "words": [
+                {"who": "Moreth", "text": "For how *long?* We see nothing at night without the lamps.", "at": [64.1, 16.6], "tall": [70, 14], "wide": 48.3, "tallWide": 56, "to": [74, 46]},
+                {"who": "Lumm", "text": "Can’t we keep *one?*", "at": [13.7, 77.3], "tall": [18, 40], "wide": 19.3, "tallWide": 30, "to": [34, 60]},
+                {"who": "Moreth", "text": "Which of their rooms should stay *dark?*", "at": [87.5, 64], "tall": [50, 88], "wide": 11.3, "tallWide": 64, "to": [70, 56]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-3e", "tint": "#5a373e",
+              "size": [1300, 860],
+              "focus": [53, 50],
+              "seen": "Moreth has opened a very large book. The pages go over to the left, a great many of them.",
+              "words": [{"who": "Moreth", "text": "When did we last have to *warn* them of something?", "at": [25.7, 55], "tall": [29, 14], "wide": 17.3, "tallWide": 50, "to": [62, 40]}],
+              "tallFocus": [55, 50]
+            },
+            {
+              "on": "f",
+              "pic": "lamps-3f", "tint": "#d49d7a",
+              "size": [1650, 860],
+              "focus": [50, 50],
+              "seen": "A drawing in the old book: a path, a cow, and behind it a lamp on a post, between two markers that touch. In the margins somebody has drawn a crooked tree on the left, and an old gate on the right.",
+              "words": [{"who": "Moreth", "text": "A hundred and forty years ago. It was a *cow.*", "at": [38.7, 25.4], "tall": [48, 90], "wide": 21.3, "tallWide": 72}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-1s", "tint": "#2d336c",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "A dark valley, all across the foot of the page. On the hill at the left end stands a crooked tree, on the hill at the right end an old gate. Between them are nine villages, and over each of them a light.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 277,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 33.6, 4, 33.6], "b": [4, 36.4, 30.7, 36.4, 30.7, 66.2, 4, 66.2], "c": [33.5, 36.4, 69.2, 36.4, 69.2, 66.2, 33.5, 66.2], "d": [74.8, 4, 140, 4, 140, 66.2, 74.8, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 45, 3, 45], "b": [3, 48.5, 97, 48.5, 97, 140.5, 3, 140.5], "c": [3, 144, 97, 144, 97, 202, 3, 202], "d": [3, 205.5, 97, 205.5, 97, 259.5, 3, 259.5], "z": [3, 263, 97, 263, 97, 274, 3, 274]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-4a", "tint": "#44405a",
+              "size": [2200, 800],
+              "focus": [50, 50],
+              "tallFocus": [56, 50],
+              "seen": "The gallery with its nine lamps. Moreth pulls the cord of one of them, and Lumm is nearly asleep. The moon goes from the one side of the sky to the other.",
+              "words": [{"text": "*18:20.* Asked all nine of them. If they give their lamp oil, that hospital has light until *spring.* If they do, nobody can warn anybody.", "at": [44.3, 21], "tall": [50, 79], "wide": 56.3, "tallWide": 86}]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-4b", "tint": "#412d36",
+              "size": [1150, 1200],
+              "focus": [50, 50],
+              "seen": "Nine round windows. In each of them somebody stands with their back to us and reads one small light: somebody with a baby on their shoulder, somebody with a goose, somebody without a goose, a parent and a child. In the fourth one there are only two white hands, on a sill.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-4c", "tint": "#b06e51",
+              "size": [1330, 860],
+              "focus": [50, 50],
+              "tallFocus": [55, 60],
+              "seen": "A list, from First to Ninth. Nine red ticks. The pencil has come to the last line: M. Vane.",
+              "words": [{"text": "*18:31.* Nine times *yes.*", "at": [42.7, 11.4], "tall": [24, 12], "wide": 30, "tallWide": 38}]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-4d", "tint": "#d09473",
+              "size": [1270, 860],
+              "focus": [50, 50],
+              "tallFocus": [56, 50],
+              "seen": "A tenth tick, behind M. Vane. It is as firm as the others.",
+              "words": [{"text": "And Moreth Vane: *yes.*", "at": [85.6, 18.2], "tall": [68, 14], "wide": 17.3, "tallWide": 41}]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-4s", "tint": "#3a3b6c",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The same valley. Nine lights, and all of them are held up as high as they will go.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 282,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 33.7, 4, 33.7], "b": [4, 36.5, 35.5, 36.5, 35.5, 66.2, 4, 66.2], "c": [38.3, 36.5, 69.2, 36.5, 69.2, 66.2, 38.3, 66.2], "d": [74.8, 4, 140, 4, 140, 43.3, 74.8, 43.3], "e": [74.8, 46.1, 140, 46.1, 140, 66.2, 74.8, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 59, 3, 59], "b": [3, 62.5, 97, 62.5, 97, 112.5, 3, 112.5], "c": [3, 116, 97, 116, 97, 166, 3, 166], "d": [3, 169.5, 97, 169.5, 97, 219.5, 3, 219.5], "e": [3, 223, 97, 223, 97, 265, 3, 265], "z": [3, 268.5, 97, 268.5, 97, 279.5, 3, 279.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-5a", "tint": "#613434",
+              "size": [1350, 800],
+              "focus": [50, 50],
+              "seen": "Lumm stands at the glass and reads what the villages say. Moreth listens.",
+              "words": [
+                {"text": "*19:00.* Lit for one more hour.", "at": [17.5, 15.9], "tall": [30, 12], "wide": 21.3, "tallWide": 46},
+                {"who": "Lumm", "text": "Second wants to know if they should send *blankets.*", "at": [67.9, 12.6], "tall": [48, 41], "wide": 43.3, "tallWide": 48, "to": [31, 60]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-2c", "tint": "#282749",
+              "size": [1100, 800],
+              "focus": [50, 50],
+              "seen": "Through the glass: the sixth village and the seventh. Both lights blink.",
+              "words": [
+                {"who": "Lumm", "text": "They’ve both said “of course.” In the same *minute!*", "at": [36.2, 27.8], "tall": [27, 15], "wide": 24.3, "tallWide": 48},
+                {"who": "Moreth", "text": "Don’t *tell* them.", "at": [62.5, 83.7], "tall": [78, 87], "wide": 27, "tallWide": 34}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-5c", "tint": "#292647",
+              "size": [1100, 800],
+              "focus": [50, 50],
+              "seen": "Through the glass: the fourth village. Its light blinks.",
+              "words": [{"who": "Lumm", "text": "He’s made his move. He says you have until *spring* to think of something.", "at": [53.4, 27.8], "tall": [69, 17], "wide": 30.3, "tallWide": 56}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-5d", "tint": "#985840",
+              "size": [1300, 860],
+              "focus": [50, 50],
+              "seen": "Moreth’s hand sets one of the baker’s light pieces down among the dark ones. Two dark ones already lie next to the board.",
+              "words": [{"who": "Moreth", "text": "Oh, that is *good.*", "at": [12.1, 15.3], "tall": [22, 87], "wide": 17.3, "tallWide": 34}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-5e", "tint": "#493d47",
+              "size": [2200, 640],
+              "focus": [50, 50],
+              "tallFocus": [33, 50],
+              "seen": "The gallery. Lumm stands on a box, and has put out the third lamp with two wet fingers. The first three are smoking. The other six are still lit.",
+              "loud": [{"text": "FFT", "at": [9, 52], "tall": [13, 56], "high": 3.6, "tallHigh": 5, "turn": -6, "grow": 0.8, "color": "#ffd23f"}, {"text": "FFT.", "at": [18, 68], "tall": [34, 72], "high": 3.6, "tallHigh": 5, "turn": 4, "grow": 0.8, "color": "#ffd23f"}, {"text": "FFT!", "at": [28, 86], "tall": [24, 90], "high": 4.2, "tallHigh": 5, "turn": -4, "grow": 0.8, "color": "#ffd23f"}],
+              "words": []
+            },
+            {
+              "on": "z",
+              "pic": "lamps-5s", "tint": "#07196b",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The same valley. From the left to the right the lights have gone out. Only the last three still burn. In the fourth village there is one candle in a window.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pages": 14,
+      "get": {"learn": "who/moreth", "many": 2},
+      "say": "Sill Vane has stopped at the candle, and will read on a little later.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "sound": "night",
+          "high": 280,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 39.9, 4, 39.9], "b": [4, 42.7, 69.2, 42.7, 69.2, 66.2, 4, 66.2], "c": [74.8, 4, 94.7, 4, 94.7, 29.6, 74.8, 29.6], "d": [97.5, 4, 117.3, 4, 117.3, 29.6, 97.5, 29.6], "e": [120.1, 4, 140, 4, 140, 29.6, 120.1, 29.6], "f": [74.8, 32.4, 99.6, 32.4, 99.6, 66.2, 74.8, 66.2], "g": [102.4, 32.4, 140, 32.4, 140, 66.2, 102.4, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 51, 3, 51], "b": [3, 54.5, 97, 54.5, 97, 96.5, 3, 96.5], "c": [3, 100, 48.5, 100, 48.5, 150, 3, 150], "d": [51.5, 100, 97, 100, 97, 150, 51.5, 150], "e": [3, 153.5, 48.5, 153.5, 48.5, 203.5, 3, 203.5], "f": [51.5, 153.5, 97, 153.5, 97, 203.5, 51.5, 203.5], "g": [3, 207, 97, 207, 97, 263, 3, 263], "z": [3, 266.5, 97, 266.5, 97, 277.5, 3, 277.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-6a", "tint": "#1e2e7c",
+              "size": [1400, 800],
+              "focus": [50, 50],
+              "seen": "Night. The messenger pulls a cart with three barrels of oil on it. A spoon goes along, tied to the last one with a string.",
+              "words": [{"text": "*20:00.* All the oil handed over. The spoon went with it.", "at": [25.4, 16.9], "tall": [28, 19], "wide": 27.3, "tallWide": 50}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-6b", "tint": "#34273f",
+              "size": [2100, 720],
+              "focus": [50, 50],
+              "tallFocus": [54, 50],
+              "seen": "A hall without an end, with beds on both sides. Somebody goes along it with a lamp, and holds a spoon out over one of the beds.",
+              "words": []
+            },
+            {
+              "on": "c",
+              "pic": "lamps-6c", "tint": "#a58391",
+              "size": [860, 960],
+              "focus": [50, 50],
+              "seen": "A face on a pillow, asleep. The spoon is in front of the mouth. Nothing has happened yet.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-6d", "tint": "#a68592",
+              "size": [860, 960],
+              "focus": [50, 50],
+              "seen": "The same face. The spoon has fogged up.",
+              "words": [{"text": "It *fogs.* Breathing.", "at": [37.4, 18.5], "tall": [50, 87], "wide": 13.3, "tallWide": 37}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-6e", "tint": "#9c8698",
+              "size": [860, 960],
+              "focus": [50, 50],
+              "seen": "The next bed. The spoon has fogged up.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "lamps-6f", "tint": "#99838d",
+              "size": [860, 960],
+              "focus": [50, 50],
+              "seen": "The next one is a child, and has one eye open. The spoon has fogged up.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "g",
+              "pic": "lamps-6g", "tint": "#2a2651",
+              "size": [1330, 900],
+              "focus": [50, 50],
+              "seen": "The station, dark and cold. Moreth and Lumm sit back to back, under one coat.",
+              "words": [
+                {"who": "Lumm", "text": "What do we *write?*", "at": [76.3, 17.6], "tall": [80, 13], "wide": 19.3, "tallWide": 32, "to": [63, 52]},
+                {"who": "Moreth", "text": "That it’s dark.", "at": [13, 33.7], "tall": [19, 16], "wide": 11.3, "tallWide": 30, "to": [40, 46]},
+                {"who": "Lumm", "text": "I can’t see the *page.*", "at": [52.9, 82.4], "tall": [80, 90], "wide": 19.3, "tallWide": 36}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-6s", "tint": "#0a1a6b",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The same valley. It is dark. In the fourth village there is one candle in a window.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 276,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 38.7, 4, 38.7], "b": [4, 41.5, 69.2, 41.5, 69.2, 66.2, 4, 66.2], "c": [74.8, 4, 102.4, 4, 102.4, 30.8, 74.8, 30.8], "d": [105.2, 4, 140, 4, 140, 30.8, 105.2, 30.8], "e": [74.8, 33.6, 140, 33.6, 140, 66.2, 74.8, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 53, 3, 53], "b": [3, 56.5, 97, 56.5, 97, 98.5, 3, 98.5], "c": [3, 102, 97, 102, 97, 152, 3, 152], "d": [3, 155.5, 97, 155.5, 97, 205.5, 3, 205.5], "e": [3, 209, 97, 209, 97, 259, 3, 259], "z": [3, 262.5, 97, 262.5, 97, 273.5, 3, 273.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-7a", "tint": "#473547",
+              "size": [1400, 800],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "Night. On the table a cup walks a bit to the left, all by itself.",
+              "loud": [{"text": "KRRRMMM", "at": [44, 17], "tall": [50, 14], "high": 6.6, "tallHigh": 9, "turn": -3, "grow": 0.8, "color": "#ffd23f"}],
+              "words": [{"text": "*22:00.* The large portal opens. It’s for the *wood.*", "at": [70.1, 82.1], "tall": [62, 87], "wide": 24.3, "tallWide": 60}]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-7b", "tint": "#233175",
+              "size": [2150, 800],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "The gallery at night, from behind Moreth and Lumm. They look out into a great deal of snow. The lamps hang over them, and none of them is lit.",
+              "words": [{"text": "*22:40.* Noise on the path. Feet. It goes on for a *long* time. Nothing seen. Nobody to ask.", "at": [65.6, 41.7], "tall": [50, 16], "wide": 43.3, "tallWide": 84}]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-7c", "tint": "#23275b",
+              "size": [1330, 860],
+              "focus": [52, 50],
+              "seen": "Behind the hills the sky is blue.",
+              "words": [
+                {"who": "Lumm", "text": "Is that the *wood?*", "at": [32.2, 38], "tall": [20, 14], "wide": 19.3, "tallWide": 28, "to": [34, 66]},
+                {"who": "Moreth", "text": "It must *be.*", "at": [69, 9.7], "tall": [78, 14], "wide": 19, "tallWide": 26, "to": [72, 52]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-7d", "tint": "#344ebb",
+              "size": [1270, 860],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "In front of the station stands the messenger with a sled full of wood, and has thrown both arms up.",
+              "words": [
+                {"text": "*In the morning:*", "at": [37.3, 87.3], "tall": [20, 87], "wide": 27, "tallWide": 30},
+                {"who": "Messenger", "text": "Wood! There’s *wood!* They’re *all* going to make it!", "at": [74.4, 31.6], "tall": [75, 18], "wide": 19.3, "tallWide": 44, "to": [37, 36]}
+              ]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-7e", "tint": "#5b4145",
+              "size": [1650, 860],
+              "focus": [50, 50],
+              "seen": "Lumm dances on the gallery. Moreth has begun to smile, with one hand on a cold lamp.",
+              "words": [{"who": "Lumm", "text": "*All* of them!", "at": [9, 60.5], "tall": [20, 88], "wide": 13.3, "tallWide": 34, "to": [31, 66]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-7s", "tint": "#0a1a6b",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The same valley. It is dark.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 332,
+          "wide": {"a": [4, 4, 41.4, 4, 41.4, 32.5, 4, 32.5], "b": [44.2, 4, 69.2, 4, 69.2, 32.5, 44.2, 32.5], "c": [4, 35.3, 35.1, 35.3, 35.1, 66.2, 4, 66.2], "d": [37.9, 35.3, 69.2, 35.3, 69.2, 66.2, 37.9, 66.2], "e": [74.8, 4, 108.5, 4, 108.5, 31.6, 74.8, 31.6], "f": [111.3, 4, 140, 4, 140, 31.6, 111.3, 31.6], "g": [74.8, 34.4, 109.9, 34.4, 109.9, 66.2, 74.8, 66.2], "h": [112.7, 34.4, 140, 34.4, 140, 66.2, 112.7, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 53, 3, 53], "b": [3, 56.5, 48.5, 56.5, 48.5, 104.5, 3, 104.5], "c": [51.5, 56.5, 97, 56.5, 97, 104.5, 51.5, 104.5], "d": [3, 108, 97, 108, 97, 154, 3, 154], "e": [3, 157.5, 97, 157.5, 97, 207.5, 3, 207.5], "f": [3, 211, 97, 211, 97, 259, 3, 259], "g": [3, 262.5, 48.5, 262.5, 48.5, 314.5, 3, 314.5], "h": [51.5, 262.5, 97, 262.5, 97, 314.5, 51.5, 314.5], "z": [3, 318, 97, 318, 97, 329, 3, 329]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-8a", "tint": "#302b49",
+              "size": [1450, 860],
+              "focus": [50, 50],
+              "seen": "The draughts board. Next to it a clock. It says two.",
+              "words": [{"text": "The next night, *02:00.* Fourth ought to be up, for the *bread.*", "at": [42.5, 21.9], "tall": [31, 18], "wide": 30.3, "tallWide": 56}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-1f", "tint": "#644a5d",
+              "size": [900, 860],
+              "focus": [50, 50],
+              "seen": "The coat of the station, from close by. There is a fresh bite in the hem, and somebody is holding on to it.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-8b", "tint": "#271e42",
+              "size": [1050, 860],
+              "focus": [50, 50],
+              "seen": "Moreth, from behind, at the window. The valley is dark.",
+              "words": [{"text": "*02:10.* Frost on the glass, *probably.*", "at": [53.7, 29.5], "tall": [50, 17], "wide": 27.3, "tallWide": 40}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-8c", "tint": "#343968",
+              "size": [1080, 860],
+              "focus": [66, 50],
+              "tallFocus": [60, 50],
+              "seen": "From outside: Moreth wipes the glass with what is left of a sleeve.",
+              "words": [{"text": "*02:15.* Glass cleaned.", "at": [20.4, 39.9], "tall": [24, 24], "wide": 11.3, "tallWide": 34}]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-8d", "tint": "#292b52",
+              "size": [1350, 860],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "The gallery. One lamp out of nine is burning.",
+              "words": [{"text": "*02:20.* One lamp lit, with the last of the oil.", "at": [52.8, 25.3], "tall": [72, 13], "wide": 30.3, "tallWide": 50}]
+            },
+            {
+              "on": "f",
+              "pic": "lamps-8e", "tint": "#37375d",
+              "size": [1130, 860],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "A hand on the lever: long, short, long. Somebody holds out a cup of tea.",
+              "words": [{"text": "*Are you all right?*", "at": [49.5, 87.7], "tall": [28, 86], "wide": 27, "tallWide": 36}]
+            },
+            {
+              "on": "g",
+              "pic": "lamps-8f", "tint": "#b38177",
+              "size": [1200, 860],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "The sky gets light. Moreth’s hand is still on the lever. Lumm has fallen asleep, sitting. The tea stands on the floor.",
+              "words": [{"text": "Nobody *answers.*", "at": [37.3, 17.8], "tall": [36, 87], "wide": 27, "tallWide": 30}]
+            },
+            {
+              "on": "h",
+              "pic": "lamps-1f", "tint": "#644a5d",
+              "size": [900, 860],
+              "focus": [50, 50],
+              "seen": "The coat of the station, from close by. There is still only the one bite in the hem, and somebody is holding on to it.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-7s", "tint": "#0a1a6b",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The same valley. It is dark.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 84,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 86, -2, 86]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-9", "tint": "#cdc6c5",
+              "size": [2000, 1500],
+              "focus": [50, 44],
+              "seen": "Day. The valley from above, in the snow: nine villages, and every door in them is open. There is nobody. One broad track of boots goes from a large blue portal at the far end through all nine, one after the other, and back to it. At the bottom, small, stand Moreth and Lumm.",
+              "words": [{"text": "When it got light they walked *down.*", "at": [17.3, 12.1], "tall": [27, 10], "wide": 27.3, "tallWide": 48}],
+              "tallFocus": [50, 46]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 312,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 27, 4, 27], "b": [4, 29.6, 31, 29.6, 31, 66.2, 4, 66.2], "c": [33.6, 29.6, 69.2, 29.6, 69.2, 66.2, 33.6, 66.2], "d": [74.8, 4, 140, 4, 140, 39, 74.8, 39], "e": [74.8, 41.8, 106, 41.8, 106, 66.2, 74.8, 66.2], "f": [108.8, 41.8, 140, 41.8, 140, 66.2, 108.8, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 49, 3, 49], "b": [3, 52.5, 97, 52.5, 97, 104.5, 3, 104.5], "c": [3, 108, 97, 108, 97, 170, 3, 170], "d": [3, 173.5, 97, 173.5, 97, 239.5, 3, 239.5], "e": [3, 243, 48.5, 243, 48.5, 295, 3, 295], "f": [51.5, 243, 97, 243, 97, 295, 51.5, 295], "z": [3, 298.5, 97, 298.5, 97, 309.5, 3, 309.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-10a", "tint": "#cfcecf",
+              "size": [2150, 800],
+              "focus": [50, 50],
+              "tallFocus": [46, 50],
+              "seen": "The path back, by day. Four beetles come toward Moreth and Lumm, with tree trunks on their shoulders, and they are singing.",
+              "words": []
+            },
+            {
+              "on": "b",
+              "pic": "lamps-10b", "tint": "#c7bab1",
+              "size": [1500, 860],
+              "focus": [50, 50],
+              "tallFocus": [55, 50],
+              "seen": "The one in front, Osk, waves. She wears a medal on a blue ribbon, and has turned it around, so that it doesn’t show.",
+              "words": [{"who": "Osk", "text": "*People!* We haven’t met a soul the whole way!", "at": [25.6, 25.9], "tall": [25, 20], "wide": 15.3, "tallWide": 46, "to": [58, 38]}]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-10c", "tint": "#d7d5d4",
+              "size": [1400, 860],
+              "focus": [50, 50],
+              "tallFocus": [42, 50],
+              "seen": "Osk holds out her free hand.",
+              "words": [{"who": "Osk", "text": "One portal, and wood in. Four million, and nobody has frozen. *Not one!*", "at": [63.8, 74.3], "tall": [50, 86], "wide": 27.3, "tallWide": 84, "to": [48, 42]}]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-10d", "tint": "#aba196",
+              "size": [1700, 860],
+              "focus": [50, 50],
+              "tallFocus": [55, 50],
+              "seen": "Osk raises a finger.",
+              "words": [{"who": "Osk", "text": "And we *asked* first! A gentleman had looked at the valley for us. He said that it would be *quiet.*", "at": [22.1, 21], "tall": [50, 85], "wide": 30.3, "tallWide": 86, "to": [57, 44]}]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-10e", "tint": "#dcd9d8",
+              "size": [1130, 860],
+              "focus": [50, 50],
+              "seen": "Lumm beams.",
+              "words": [{"who": "Lumm", "text": "Oh, *him!* He was so nice.", "at": [68.3, 15.4], "tall": [50, 88], "wide": 21.3, "tallWide": 40, "to": [52, 51]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "lamps-10f", "tint": "#c8cdd9",
+              "size": [1130, 860],
+              "focus": [50, 50],
+              "seen": "Moreth. There is nothing in that face.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-10s", "tint": "#cfc8c5",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The valley, by day. Nine villages with their doors open. In front of them, from one end to the other, runs a broad track of boots. At the end stands the large portal.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 280,
+          "wide": {"a": [4, 4, 39.9, 4, 39.9, 26, 4, 26], "b": [42.7, 4, 69.2, 4, 69.2, 26, 42.7, 26], "c": [4, 28.8, 69.2, 28.8, 69.2, 66.2, 4, 66.2], "d": [74.8, 4, 140, 4, 140, 33.7, 74.8, 33.7], "e": [74.8, 36.5, 140, 36.5, 140, 66.2, 74.8, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 57, 3, 57], "b": [3, 60.5, 97, 60.5, 97, 110.5, 3, 110.5], "c": [3, 114, 97, 114, 97, 164, 3, 164], "d": [3, 167.5, 97, 167.5, 97, 213.5, 3, 213.5], "e": [3, 217, 97, 217, 97, 263, 3, 263], "z": [3, 266.5, 97, 266.5, 97, 277.5, 3, 277.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-11a", "tint": "#bfc4ce",
+              "size": [1450, 860],
+              "focus": [24, 50],
+              "tallFocus": [42, 50],
+              "seen": "Lumm looks up at Moreth. Lumm’s mouth is open.",
+              "words": []
+            },
+            {
+              "on": "b",
+              "pic": "lamps-11b", "tint": "#dbd2cd",
+              "size": [1050, 860],
+              "focus": [50, 50],
+              "seen": "Moreth’s hand, on Lumm’s shoulder.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-11c", "tint": "#cac0b9",
+              "size": [1400, 860],
+              "focus": [50, 31],
+              "tallFocus": [50, 50],
+              "seen": "Osk, with the trunk on her shoulder. She is friendly.",
+              "words": [{"who": "Osk", "text": "Have you come *far?*", "at": [83, 15.7], "tall": [79, 17], "wide": 19.3, "tallWide": 36, "to": [60, 43]}]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-11d", "tint": "#d1d6e1",
+              "size": [2150, 860],
+              "focus": [50, 50],
+              "tallFocus": [36, 50],
+              "seen": "Moreth’s face, and behind it a great deal of snow.",
+              "words": [{"who": "Moreth", "text": "No.", "at": [63.7, 46.2], "tall": [74, 48], "wide": 11, "tallWide": 15, "to": [34, 56]}]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-11e", "tint": "#d5d4d5",
+              "size": [2150, 860],
+              "focus": [50, 50],
+              "tallFocus": [52, 50],
+              "seen": "The beetles go on, to the left. Osk waves once more. Moreth and Lumm stand there and look after them, from behind.",
+              "words": [
+                {"who": "Moreth", "text": "Is it *warm* in there now?", "at": [72.2, 12.6], "tall": [74, 14], "wide": 24.3, "tallWide": 40, "to": [75, 42]},
+                {"who": "Osk", "text": "You should *hear* them! They’re *singing!*", "at": [25.2, 27.9], "tall": [34, 90], "wide": 34.3, "tallWide": 56}
+              ]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-10s", "tint": "#cfc8c5",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The valley, by day. Nine villages with their doors open. In front of them, from one end to the other, runs a broad track of boots. At the end stands the large portal.",
+              "words": [],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 289,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 37.1, 4, 37.1], "b": [4, 39.9, 35.4, 39.9, 35.4, 66.2, 4, 66.2], "c": [38.2, 39.9, 69.2, 39.9, 69.2, 66.2, 38.2, 66.2], "d": [74.8, 4, 140, 4, 140, 29.6, 74.8, 29.6], "e": [74.8, 32.4, 140, 32.4, 140, 66.2, 74.8, 66.2], "z": [4, 69, 140, 69, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 43, 3, 43], "b": [3, 46.5, 97, 46.5, 97, 98.5, 3, 98.5], "c": [3, 102, 97, 102, 97, 152, 3, 152], "d": [3, 155.5, 97, 155.5, 97, 197.5, 3, 197.5], "e": [3, 201, 97, 201, 97, 257, 3, 257], "z": [3, 275.5, 97, 275.5, 97, 286.5, 3, 286.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lamps-12a", "tint": "#3b2a40",
+              "size": [2150, 800],
+              "focus": [50, 50],
+              "tallFocus": [46, 50],
+              "seen": "The gallery at dusk. Nine empty hooks. Lumm carries six lamps, on a pole, and Moreth three.",
+              "words": [{"text": "*18:00.* All nine of the station lit. Somebody may still be *out* there.", "at": [44.8, 40.4], "tall": [50, 84], "wide": 43.3, "tallWide": 90}]
+            },
+            {
+              "on": "b",
+              "pic": "lamps-12b", "tint": "#794239",
+              "size": [1150, 800],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "A barrel has come back, and there is a cake on it. Moreth unties the spoon.",
+              "words": [{"text": "The oil came back, what they hadn’t needed. With a *cake.*", "at": [58.9, 28.1], "tall": [29, 83], "wide": 24.3, "tallWide": 50}]
+            },
+            {
+              "on": "c",
+              "pic": "lamps-12c", "tint": "#94533a",
+              "size": [1300, 800],
+              "focus": [50, 50],
+              "seen": "A cloth goes around the pieces on the draughts board, and doesn’t move one of them.",
+              "words": [{"text": "Game with the baker at Fourth: moved. *His turn.*", "at": [58.4, 23], "tall": [26, 82], "wide": 24.3, "tallWide": 46}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lamps-12d", "tint": "#4860d6",
+              "size": [2150, 860],
+              "focus": [50, 50],
+              "tallFocus": [62, 50],
+              "seen": "Night. The path, from high up. Moreth and Lumm walk along it, very small. Every lamp that they have come to is burning: at an inn that is full, at a bridge, at a gate, and at places where there is nothing at all.",
+              "words": [{"text": "*Fairway* had told the Muster when the portal would open, and that the lamps would be *out.* It paid him for *nine* villages.", "at": [72.5, 64.6], "tall": [50, 79], "wide": 34.3, "tallWide": 84}]
+            },
+            {
+              "on": "e",
+              "pic": "lamps-12e", "tint": "#203384",
+              "size": [1300, 860],
+              "focus": [50, 50],
+              "seen": "In the snow stands a lamp on a post, with no house near it. Moreth measures the oil with the spoon. Lumm looks around.",
+              "words": [
+                {"who": "Lumm", "text": "Who *lives* here?", "at": [25, 7.7], "tall": [27, 14], "wide": 27, "tallWide": 34, "to": [28, 48]},
+                {"who": "Moreth", "text": "Nobody. It’s for whoever comes *by.*", "at": [68.1, 11.1], "tall": [72, 16], "wide": 30.3, "tallWide": 44, "to": [78, 46]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "z",
+              "pic": "lamps-11s", "tint": "#091a6b",
+              "size": [2700, 300],
+              "focus": [50, 50],
+              "seen": "The same valley, for the last time. It is dark. On both sides of it, all the way to the edges of the page, there are lights.",
+              "words": [
+                {"text": "Four million people were alive because of a *portal.*", "at": [24.4, 42.6], "tall": [23, 19], "wide": 34.3, "tallWide": 40},
+                {"text": "Nine villages were gone because of the *same* one. That winter the *war* began.", "at": [70.9, 36.6], "tall": [71, 19], "wide": 38.3, "tallWide": 52}
+              ],
+              "tallFocus": [50, 50]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "region": "US-CT",
+  "name": "Connecticut",
+  "city": "Hartford",
+  "at": [41.76412, -72.6823],
+  "building": {
+    "name": "Connecticut State Capitol",
+    "wide": 296,
+    "deep": 192,
+    "turn": 21,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

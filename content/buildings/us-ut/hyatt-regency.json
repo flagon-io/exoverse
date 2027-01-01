@@ -1,0 +1,81 @@
+{
+  "id": "w1150797303",
+  "name": "Hyatt Regency",
+  "year": 2022,
+  "say": "A hotel next to the convention center, with its round end to the south.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Hyatt Regency Salt Lake City", "by": "Beneathtimp", "license": "CC0", "at": "https://commons.wikimedia.org/wiki/File:Hyatt_Regency_Salt_Lake_City_-_21_April_2024.jpg" }
+  ],
+  "fronts": {
+    "round": {
+      "wall": "#85b0c8",
+      "glass": "#5b97bb",
+      "bay": 9,
+      "floor": 11.4,
+      "pane": [1, 0.7],
+      "band": { "high": 0.9, "out": 0.5, "color": "#c3dbe6" }
+    },
+    "slab": {
+      "wall": "#dfe3e4",
+      "glass": "#5f93b3",
+      "bay": 13,
+      "floor": 11.4,
+      "pane": [0.7, 0.66]
+    },
+    "foot": {
+      "wall": "#50728a",
+      "glass": "#76a5bf",
+      "bay": 11,
+      "floor": 16,
+      "pane": [0.9, 0.84],
+      "cap": { "high": 3, "out": 1.5, "color": "#dfe3e4" }
+    }
+  },
+  "masses": [
+    {
+      "outline": [
+        [34, 74],
+        [100, 74],
+        [100, 150],
+        [94, 165],
+        [83, 175],
+        [69, 179],
+        [56, 176],
+        [46, 170],
+        [38, 160],
+        [34, 141]
+      ],
+      "to": 316,
+      "front": "round",
+      "top": { "kind": "slope", "rise": 11, "to": "s" }
+    },
+    {
+      "outline": [
+        [34, -102],
+        [40, -120],
+        [52, -130],
+        [66, -133],
+        [81, -130],
+        [95, -120],
+        [100, -105],
+        [100, 74],
+        [34, 74]
+      ],
+      "to": 308,
+      "front": "slab"
+    },
+    {
+      "outline": [
+        [-112, -135],
+        [99, -135],
+        [99, 123],
+        [-70, 123],
+        [-70, 88],
+        [-112, 88]
+      ],
+      "to": 65,
+      "front": "foot"
+    }
+  ]
+}

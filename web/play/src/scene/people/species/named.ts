@@ -1,0 +1,53 @@
+import type { Feeling } from '@/rules/people/faces'
+
+/** Those with a name or a job: what they wear on their head and have in their hand, which is also what they do all day, and the face that goes with what they say. Whoever isn't in here dresses by themselves. */
+type Kit = { /** What they look like with nothing going on. */ face: Feeling; /** Which one of its people, where there is only one of them. */ kind?: string; /** The name they were first drawn under, where they have a better one now: it is what their looks go by, and the comics have them. */ once?: string; hat?: string; thing?: string; colors?: [string, string] }
+export const NAMED: Record<string, Kit> = {
+  'The mechanic': { face: 'annoyed', thing: 'wrench' },
+  'Somebody at the pot': { face: 'happy', kind: 'elder', thing: 'ladle' },
+  'The cook': { face: 'happy', hat: 'chef', thing: 'ladle' },
+  Dolores: { face: 'bored', thing: 'coffee', hat: 'ribbon', colors: ['#e8384f', '#fff'] },
+  'Marrow, who pours': { face: 'smug', thing: 'bottle', hat: 'bowler', colors: ['#2f2a3c', '#d5402f'] },
+  'The band': { face: 'tired', hat: 'bowler', thing: 'horn', colors: ['#2f2a3c', '#ffd84a'] },
+  'The last accountant': { face: 'tired', hat: 'visor', thing: 'book', colors: ['#4fae6a', '#7a4a34'] },
+  'Somebody’s grandmother': { face: 'suspicious', hat: 'ribbon', thing: 'knitting', colors: ['#ff8aa0', '#d5402f'] },
+  'Somebody early': { face: 'worried', hat: 'nightcap', thing: 'watch', colors: ['#7ac8ff', '#ffd84a'] },
+  'Whoever sells it': { face: 'smug', hat: 'straw', thing: 'paper', colors: ['#d5402f', '#fffdf4'] },
+  Fan: { face: 'happy', thing: 'foam', colors: ['#d5402f', '#ffd84a'] },
+  'Bigger fan': { face: 'happy', hat: 'party', thing: 'foam', colors: ['#35b8ae', '#ff5fa2'] },
+  Critic: { face: 'suspicious', hat: 'beret', thing: 'book', colors: ['#2f2a3c', '#c0432f'] },
+  'Somebody’s aunt': { face: 'happy', hat: 'straw', thing: 'camera', colors: ['#ff8aa0', '#fff'] },
+  'Mayor Fudge': { face: 'smug', hat: 'top', thing: 'cane', colors: ['#5e3727', '#fff'] },
+  'Old Humbug': { face: 'annoyed', hat: 'nightcap', thing: 'cane', colors: ['#7a5aa0', '#fff'] },
+  'Sir Toffee': { face: 'smug', hat: 'crown', thing: 'cane' },
+  'Old Bern': { face: 'tired', hat: 'straw', thing: 'cane', colors: ['#c0432f', '#fff'] },
+  'Miss Ora': { face: 'suspicious', hat: 'straw', thing: 'umbrella', colors: ['#b8577f', '#b8577f'] },
+  'A family on holiday': { face: 'annoyed', hat: 'party', thing: 'camera' },
+  'Somebody in a hurry': { face: 'worried', hat: 'bowler', thing: 'watch', colors: ['#2f2a3c', '#ffd84a'] },
+  'A trucker': { face: 'bored', hat: 'trucker', thing: 'mug', colors: ['#d5402f', '#35b8ae'] },
+  'A clerk on vacation': { face: 'neutral', thing: 'camera' },
+  'A man with a flag': { face: 'happy', hat: 'trucker', thing: 'flag', colors: ['#ffd84a', '#ffd84a'] },
+  'Somebody’s imaginary friend': { face: 'worried', hat: 'pirate' },
+  'A lady at the lake': { face: 'neutral', hat: 'straw', thing: 'sock', colors: ['#d5402f', '#ff8aa0'] },
+  'A captain': { face: 'smug', hat: 'captain', thing: 'paper' },
+  'Wick, who does nights': { face: 'tired', thing: 'mug', colors: ['#fff', '#fffdf4'] },
+  'The night watchman': { face: 'suspicious', thing: 'lamp' },
+  'A child with a kite': { face: 'happy', thing: 'kite', colors: ['#fff', '#d5402f'] },
+  'Old Tallow': { face: 'bored', thing: 'cane' },
+  'Dame Audley': { face: 'neutral', kind: 'log' },
+  Marigold: { face: 'happy', thing: 'bag', colors: ['#fff', '#ffd84a'] },
+  'Goodwife Ember': { face: 'neutral', thing: 'bag', colors: ['#fff', '#c0432f'] },
+  'Fennel, with the lute': { face: 'smug' },
+  // those who came for one evening
+  'Obadiah, who gives it away': { face: 'happy', hat: 'pot', thing: 'bag', colors: ['#a9b0bd', '#ffd84a'] },
+  'Nan Tuppence': { face: 'happy', hat: 'ribbon', thing: 'paper', colors: ['#d5402f', '#fff'] },
+  Wendeline: { face: 'worried' },
+  'Perpetua, in the chair': { face: 'smug' },
+  'Ibbet, who worked it out': { face: 'tired', hat: 'cone', thing: 'book', colors: ['#3f5f8f', '#fff'] },
+  'Somebody with a ticket': { face: 'curious', hat: 'party', thing: 'paper', colors: ['#7d4f94', '#ffd84a'] },
+  // his kind brings its own tea
+  'Harold, line 41': { face: 'happy', hat: 'captain', colors: ['#3f6f9a', '#fff'] },
+  'The last band': { face: 'tired', hat: 'bowler', thing: 'horn', colors: ['#d5402f', '#ffd84a'] },
+  // whoever stands guard has their hands full, and a machine at work has no hobbies
+  Clatterbox: { face: 'curious', once: 'A small robot' }, 'The keeper': { face: 'bored' },
+}

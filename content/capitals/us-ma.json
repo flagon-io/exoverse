@@ -1,0 +1,15 @@
+{
+  "region": "US-MA",
+  "name": "Massachusetts",
+  "city": "Boston",
+  "at": [42.35865, -71.06381],
+  "building": {
+    "name": "Massachusetts State House",
+    "wide": 460,
+    "deep": 505,
+    "turn": -11.2,
+    "style": "dome",
+    "dome": "#d9a93a",
+    "drawn": "statehouse"
+  }
+}

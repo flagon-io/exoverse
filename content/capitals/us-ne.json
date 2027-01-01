@@ -1,0 +1,13 @@
+{
+  "region": "US-NE",
+  "name": "Nebraska",
+  "city": "Lincoln",
+  "at": [40.8081, -96.6997],
+  "building": {
+    "name": "Nebraska State Capitol",
+    "wide": 437,
+    "deep": 437,
+    "turn": 0,
+    "style": "tower"
+  }
+}

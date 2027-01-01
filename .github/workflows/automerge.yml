@@ -1,0 +1,40 @@
+# Merges the small updates of dependabot.yml, once every check of CI has passed. Nobody has to be there for it.
+#
+# It runs after CI and from main, so nothing in a pull request can change it, and it never checks out what it merges. It only takes a pull request
+# that Dependabot opened in this repository, whose last commit is Dependabot's too, and is the very one that was tested.
+name: Automerge
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions: {}
+jobs:
+  merge:
+    name: Merge small updates
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.triggering_actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/') &&
+      contains(github.event.workflow_run.head_branch, '/small-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # to have main tested afterwards
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      TESTED: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Merge
+        run: |
+          number=$(gh pr list --head "$BRANCH" --base main --state open --author "app/dependabot" --json number,headRefOid --jq ".[] | select(.headRefOid == \"$TESTED\") | .number")
+          if [ -z "$number" ]; then echo "Nothing open that is what was tested"; exit 0; fi
+          gh pr merge "$number" --squash --delete-branch --match-head-commit "$TESTED"
+          # what a workflow pushes starts no other one, so main has to be asked for
+          gh workflow run ci.yml --ref main

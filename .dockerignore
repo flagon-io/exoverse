@@ -1,0 +1,13 @@
+.git
+.github
+.private
+data
+**/node_modules
+**/.next
+**/out
+**/.env*
+**/*.tsbuildinfo
+**/*.exe
+bin
+docs/*
+!docs/guide

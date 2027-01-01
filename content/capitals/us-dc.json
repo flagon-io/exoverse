@@ -1,0 +1,13 @@
+{
+  "region": "US-DC",
+  "name": "the United States",
+  "city": "Washington",
+  "at": [38.88981, -77.00895],
+  "building": {
+    "name": "United States Capitol",
+    "wide": 751,
+    "deep": 354,
+    "turn": 90,
+    "style": "dome"
+  }
+}

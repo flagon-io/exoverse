@@ -1,0 +1,14 @@
+{
+  "region": "US-KS",
+  "name": "Kansas",
+  "city": "Topeka",
+  "at": [39.04812, -95.67802],
+  "building": {
+    "name": "Kansas State Capitol",
+    "wide": 376,
+    "deep": 302,
+    "turn": 55,
+    "style": "dome",
+    "dome": "#7fa58c"
+  }
+}

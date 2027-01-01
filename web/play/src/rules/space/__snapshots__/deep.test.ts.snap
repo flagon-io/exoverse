@@ -1,0 +1,104 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the stars that nobody counted > never changes one 1`] = `
+[
+  [
+    "x4szvjk1-37 Hesdobo Reach 220327",
+    "x4szvjk1-37b Woqua 8390",
+    "x4szvjk1-37c Tamluth 2825",
+    "x4szvjk1-37d Vekodun 6564",
+    "x4szvjk1-37e Verigu 8260",
+    "x4szvjk1-37e1 Loka 2418",
+    "x4szvjk1-37f Sarra 8378",
+    "x4szvjk1-37f1 Jorvask 1764",
+    "x4szvjk1-37g Uvth 61325",
+    "x4szvjk1-37g1 Isvavon 3445",
+    "x4szvjk1-37h Zusk 29917",
+    "x4szvjk1-37h1 Rumar 2813",
+  ],
+  [
+    "x4ujcghz-1 Isgu Prime 674367",
+    "x4ujcghz-1b Kax 7171",
+    "x4ujcghz-1c Issopel 5615",
+    "x4ujcghz-1d Jorpilis 7945",
+    "x4ujcghz-1d1 Rudovon 1752",
+    "x4ujcghz-1e Kagapel 4118",
+    "x4ujcghz-1f Quariria 69710",
+    "x4ujcghz-1f1 Kapirei 3576",
+    "x4ujcghz-1g Aerabo 8228",
+    "x4ujcghz-1h Thopidun 5869",
+  ],
+  [
+    "x4trmmgp-4403 Tamzeth Drift 347141",
+    "x4trmmgp-4403b Rularei 7617",
+    "x4trmmgp-4403b1 Verei 1787",
+  ],
+  [
+    "xbuhemhz00flogl7h-130 Lonevon 837103",
+    "xbuhemhz00flogl7h-130b Lovon 5316",
+    "xbuhemhz00flogl7h-130b1 Belnetis 1685",
+    "xbuhemhz00flogl7h-130c Belpitis 2272",
+    "xbuhemhz00flogl7h-130d Nypika 6217",
+    "xbuhemhz00flogl7h-130d1 Erizebo 1377",
+    "xbuhemhz00flogl7h-130e Belzedun 6326",
+    "xbuhemhz00flogl7h-130e1 Nyzedun 1978",
+  ],
+  [
+    "x12 Erinetis Deep 23837035",
+    "x12b Jorrei 3573",
+    "x12c Glyzequa 5002",
+    "x12c1 Belx 1300",
+  ],
+  [
+    "x41000 Tamvon 894599",
+    "x41000b Aegavon 4639",
+    "x41000b1 Beldonox 1205",
+    "x41000c Aelalis 3558",
+    "x41000d Cydun 7330",
+    "x41000e Quaqua 6438",
+    "x41000f Orpin 3170",
+    "x41000f1 Zuthibo 992",
+  ],
+]
+`;
+
+exports[`the stars that nobody counted > never changes one 2`] = `
+[
+  [
+    "buhepdc00",
+    "spiral",
+    119910,
+    "Quaka Carousel",
+  ],
+  [
+    "buhemhz02",
+    "ring",
+    30792,
+    "Vedun Hoop",
+  ],
+  [
+    "bupn89z00",
+    "barred",
+    65436,
+    "Glyson Paddle",
+  ],
+  [
+    "buhemhz00",
+    "egg",
+    61793,
+    "Nyneka Pearl",
+  ],
+  [
+    "cxx9kh802",
+    "spiral",
+    138199,
+    "Misonox Eddy",
+  ],
+  [
+    "bwjremn0k",
+    "ragged",
+    10095,
+    "Vezevon Crumb",
+  ],
+]
+`;

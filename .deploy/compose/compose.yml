@@ -1,0 +1,35 @@
+# The whole game on one computer: docker compose -f .deploy/compose/compose.yml up -d --build, then docker logs exoverse for the first link.
+# docs/guide/hosting.md goes through it step by step. The settings can stand in a file: --env-file my.env.
+# DATA is where everything is remembered, /mnt/user/appdata/exoverse on Unraid, where 99:100 owns it. Behind a reverse proxy, PUBLIC_URL is
+# the address in links and QR codes. Every other setting is in docs/guide/settings.md.
+name: exoverse
+services:
+  exoverse:
+    image: exoverse
+    build: { context: ../.., dockerfile: .docker/play.Dockerfile }
+    container_name: exoverse
+    ports: ["${PORT:-3000}:3000"]
+    volumes: ["${DATA:-exoverse}:/data"]
+    environment:
+      # what it calls itself to whoever looks for a server, and how many can play at once (0: as many as come)
+      EXOVERSE_NAME: ${EXOVERSE_NAME:-}
+      EXOVERSE_MAX_PLAYERS: ${EXOVERSE_MAX_PLAYERS:-0}
+      EXOVERSE_CROWD: ${EXOVERSE_CROWD:-60}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      # an address of their own for the AIs that players connect, or none
+      MCP_URL: ${MCP_URL:-}
+      # where a proxy in front says who asks, like X-Real-IP
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-}
+      # where the logo leads; none for nowhere
+      SITE_URL: ${SITE_URL:-}
+      OPEN: ${OPEN:-false}
+      HOMES_IN: ${HOMES_IN:-us}
+      # who runs it, and how letters get out
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+    # the database gets the time to put everything away
+    stop_grace_period: 45s
+    restart: unless-stopped
+volumes:
+  exoverse:

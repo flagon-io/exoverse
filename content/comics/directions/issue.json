@@ -1,0 +1,846 @@
+{
+  "no": 3,
+  "series": "elsewhere",
+  "name": "Directions",
+  "scenes": [
+    {
+      "pages": 12,
+      "get": {"learn": "who/number-one"},
+      "say": "Number One knows the way. It sits on Fallow, and one has to have opened a door first.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "cover": {"title": ["Directions"], "issue": "Exoverse: More from out there", "price": "Price: bring back the spoon", "tag": "You can’t miss it!", "ink": "#8fd0c4"},
+          "sound": "water",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-0", "tint": "#96ada2",
+              "size": [1440, 1800],
+              "seen": "The cover. A rusty machine as large as a barn sits in the grass, as round as a stove, with a pot lid on its head, leeks on one shoulder and a cat asleep on the other. On its open hand stands somebody small and old with white hair in a bun, and tells it something with a ladle.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 304,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 35, 4, 35], "b": [4, 37.8, 69.2, 37.8, 69.2, 86, 4, 86], "c": [74.8, 4, 106, 4, 106, 40.3, 74.8, 40.3], "d": [108.8, 4, 140, 4, 140, 40.3, 108.8, 40.3], "e": [74.8, 43.1, 110.4, 43.1, 110.4, 86, 74.8, 86], "f": [113.2, 43.1, 140, 43.1, 140, 86, 113.2, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 97, 68.5, 97, 130.5, 3, 130.5], "c": [3, 134, 48.5, 134, 48.5, 178, 3, 178], "d": [51.5, 134, 97, 134, 97, 178, 51.5, 178], "e": [3, 181.5, 97, 181.5, 97, 237.5, 3, 237.5], "f": [3, 241, 97, 241, 97, 301, 3, 301]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-1a", "tint": "#c7d7b7",
+              "size": [1750, 800],
+              "focus": [50, 50],
+              "seen": "A hill in the fog. On it stands a portal, a ring of stone, and it has been dead for so long that moss hangs from it. A bird has built a nest on top.",
+              "words": [{"text": "130,000 years ago. Nobody had visited anybody for a very *long* time.", "at": [77.9, 23.8], "tall": [50, 88], "wide": 27.3, "tallWide": 86}],
+              "tallFocus": [40, 50]
+            },
+            {
+              "on": "b",
+              "pic": "brackle-1b", "tint": "#8b8a70",
+              "size": [1150, 900],
+              "focus": [50, 61],
+              "tallFocus": [50, 60],
+              "seen": "A house with a red door. An iron finger as thick as a tree trunk has knocked at the garden gate, very carefully. The gate falls over.",
+              "loud": [{"text": "TOK", "at": [20, 16], "tall": [20, 14], "high": 5.5, "tallHigh": 8, "turn": -5, "grow": 0.8, "color": "#ffd23f"}, {"text": "WHUMP", "at": [30, 86], "tall": [30, 88], "high": 5.2, "tallHigh": 7.5, "turn": 3, "grow": 0.8, "color": "#ffd23f"}],
+              "words": []
+            },
+            {
+              "on": "c",
+              "pic": "brackle-1c", "tint": "#665851",
+              "size": [1000, 1000],
+              "focus": [50, 50],
+              "seen": "Somebody small and old stands in the door with a ladle: Ennet. In front of her stand two legs. One doesn’t see the rest.",
+              "words": [],
+              "tallFocus": [48, 50]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-1d", "tint": "#8e8372",
+              "size": [1000, 1000],
+              "focus": [50, 50],
+              "seen": "Seen from below: a machine as large as a barn, as round as a stove, with a pot lid on its head, leeks on one shoulder, and a 1 on its oven door. It has one large yellow eye and one small one.",
+              "words": [{"who": "The machine", "text": "Way to *Brackle.*", "voice": "square", "at": [50, 90.5], "tall": [50, 87], "wide": 15.3, "tallWide": 38, "to": [50, 33]}],
+              "tallFocus": [50, 30]
+            },
+            {
+              "on": "e",
+              "pic": "brackle-1e", "tint": "#d3d1b8",
+              "size": [950, 950],
+              "focus": [50, 50],
+              "seen": "Her face, from the front, and nothing else. Her mouth goes from the forehead down to the chin. It has two lips, a left one and a right one, and both of them are talking.",
+              "words": [
+                {"text": "Her people talk with *two* voices. One asks, and the other one answers.", "at": [40.4, 82.8], "tall": [50, 88], "wide": 27.3, "tallWide": 80},
+                {"who": "Ennet", "text": "‹He’s *loud.*›", "voice": "left", "at": [69.4, 6.1], "tall": [21, 14], "wide": 19, "tallWide": 36, "to": [43, 58]},
+                {"who": "Ennet", "text": "‹He’s *large.*›", "voice": "right", "at": [83.4, 24.2], "tall": [79, 24], "wide": 13.3, "tallWide": 38, "to": [57, 62]}
+              ],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-1f", "tint": "#7e7c6e",
+              "size": [820, 1000],
+              "focus": [48, 50],
+              "tallFocus": [45, 55],
+              "seen": "A slate has come off the roof. She has caught it with the ladle, without looking.",
+              "loud": [{"text": "KLONK", "at": [60, 14], "tall": [70, 12], "high": 4.2, "tallHigh": 7, "turn": 5, "grow": 0.8, "color": "#ffd23f"}],
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 334,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 48.4, 4, 48.4], "b": [4, 51.2, 33.9, 51.2, 33.9, 86, 4, 86], "c": [36.7, 51.2, 69.2, 51.2, 69.2, 86, 36.7, 86], "d": [74.8, 4, 140, 4, 140, 57.5, 74.8, 57.5], "e": [74.8, 60.3, 99.2, 60.3, 99.2, 86, 74.8, 86], "f": [102, 60.3, 140, 60.3, 140, 86, 102, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 48.5, 64.5, 48.5, 140.5, 3, 140.5], "c": [51.5, 64.5, 97, 64.5, 97, 140.5, 51.5, 140.5], "d": [3, 144, 97, 144, 97, 206, 3, 206], "e": [3, 209.5, 97, 209.5, 97, 265.5, 3, 265.5], "f": [3, 269, 97, 269, 97, 331, 3, 331]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-2a", "tint": "#a7ab92",
+              "size": [1500, 900],
+              "focus": [50, 50],
+              "tallFocus": [48, 55],
+              "seen": "The machine stands next to the house and bends down. It is three times as high. Ennet points along the slope with her ladle.",
+              "words": [{"who": "Ennet", "text": "‹First you go past *Ode.*›", "at": [15.2, 52.4], "tall": [20, 45], "wide": 21.3, "tallWide": 38, "to": [32, 85]}]
+            },
+            {
+              "on": "b",
+              "pic": "brackle-2b", "tint": "#a38165",
+              "size": [900, 900],
+              "focus": [52, 50],
+              "seen": "The head of the machine from the front, and its back below it. It has turned its head all the way around.",
+              "words": [{"who": "The machine", "text": "Where is *Ode.*", "voice": "square", "at": [50, 6.7], "tall": [50, 12], "wide": 24, "tallWide": 40, "to": [50, 58]}],
+              "tallFocus": [52, 50]
+            },
+            {
+              "on": "c",
+              "pic": "brackle-2c", "tint": "#d9d5c1",
+              "size": [950, 950],
+              "focus": [50, 50],
+              "seen": "Ennet. Both halves of her mouth talk at once.",
+              "words": [
+                {"who": "Ennet", "text": "‹He doesn’t *know* Ode.›", "voice": "left", "at": [33.8, 10.8], "tall": [36, 11], "wide": 19.3, "tallWide": 34, "to": [47, 62]},
+                {"who": "Ennet", "text": "‹How does he want to get *past* her, then?›", "voice": "right", "at": [60.3, 85.9], "tall": [52, 88], "wide": 27.3, "tallWide": 43, "to": [54, 62]}
+              ],
+              "tallFocus": [50, 45]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-2d", "tint": "#8f8b75",
+              "size": [1150, 900],
+              "focus": [50, 50],
+              "tallFocus": [60, 50],
+              "seen": "The machine has gone down on its knees, and still looks down at her. Ennet holds a finger to her cheek and thinks.",
+              "words": [{"who": "The machine", "text": "*Left* or *right.*", "voice": "square", "at": [24.1, 20.9], "tall": [24, 16], "wide": 24, "tallWide": 38, "to": [66, 16]}]
+            },
+            {
+              "on": "e",
+              "pic": "brackle-2e", "tint": "#b8c0a9",
+              "size": [900, 900],
+              "focus": [50, 50],
+              "tallFocus": [50, 60],
+              "seen": "Ennet holds up four fingers.",
+              "words": [
+                {"who": "The machine", "text": "How *far.*", "voice": "square", "at": [20.1, 13.5], "tall": [20, 10], "wide": 11.3, "tallWide": 30},
+                {"who": "Ennet", "text": "‹Four *people.*›", "at": [75.8, 14.6], "tall": [75, 14], "wide": 13.3, "tallWide": 36, "to": [62, 42]}
+              ]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-2f", "tint": "#666f76",
+              "size": [1500, 900],
+              "focus": [45, 50],
+              "tallFocus": [45, 60],
+              "seen": "It has begun to rain. The gate lies in the grass, the machine stands there, and Ennet looks up at it.",
+              "words": [{"who": "Ennet", "text": "‹You’d better sit *down.* This is going to take a while.›", "at": [26.1, 28], "tall": [27, 36], "wide": 21.3, "tallWide": 50, "to": [37, 87]}]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 372,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 62.7, 4, 62.7], "b": [4, 65.5, 22.5, 65.5, 22.5, 86, 4, 86], "c": [25.3, 65.5, 47.9, 65.5, 47.9, 86, 25.3, 86], "d": [50.7, 65.5, 69.2, 65.5, 69.2, 86, 50.7, 86], "e": [74.8, 4, 107.7, 4, 107.7, 36.3, 74.8, 36.3], "f": [110.5, 4, 140, 4, 140, 36.3, 110.5, 36.3], "g": [74.8, 39.1, 140, 39.1, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 59, 3, 59], "b": [3, 62.5, 48.5, 62.5, 48.5, 112.5, 3, 112.5], "c": [51.5, 62.5, 97, 62.5, 97, 112.5, 51.5, 112.5], "d": [3, 116, 97, 116, 97, 166, 3, 166], "e": [3, 169.5, 97, 169.5, 97, 223.5, 3, 223.5], "f": [3, 227, 97, 227, 97, 277, 3, 277], "g": [3, 280.5, 97, 280.5, 97, 368.5, 3, 368.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-3a", "tint": "#6d817f",
+              "size": [1500, 900],
+              "focus": [50, 50],
+              "tallFocus": [52, 60],
+              "seen": "Rain. The machine sits next to the house, with its legs out in front of it. It has turned a piece of paper over and holds a pencil in its hand, like a splinter. Ennet tells it something from the door.",
+              "words": [{"who": "Ennet", "text": "‹Ode sold *eggs.*›", "at": [12.1, 32.9], "tall": [17, 32], "wide": 17.3, "tallWide": 34, "to": [34, 72]}]
+            },
+            {
+              "on": "b",
+              "pic": "brackle-3b", "tint": "#f3cb83",
+              "size": [950, 950],
+              "focus": [50, 50],
+              "seen": "The back of the paper. The machine has drawn a square, with an egg in it.",
+              "words": [{"who": "The machine", "text": "Ode sold *eggs.*", "voice": "square", "at": [50, 16.9], "tall": [50, 12], "wide": 15.3, "tallWide": 42}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "brackle-3c", "tint": "#685d61",
+              "size": [1100, 850],
+              "focus": [57, 50],
+              "tallFocus": [52, 60],
+              "seen": "Two slates fall off the roof. Ennet holds a finger to her lips. It takes one finger for each half.",
+              "loud": [{"text": "KRAK", "at": [68, 13], "tall": [66, 14], "high": 4, "tallHigh": 7, "turn": 6, "grow": 0.8, "color": "#ffd23f"}],
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "brackle-3d", "tint": "#745e56",
+              "size": [850, 850],
+              "focus": [50, 50],
+              "seen": "The face of the machine, with its lids half down.",
+              "words": [{"who": "The machine", "text": "ode sold eggs.", "voice": "square", "at": [62.7, 16.2], "tall": [50, 87], "wide": 15.3, "tallWide": 38, "to": [50, 72]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "brackle-3e", "tint": "#9ba7b2",
+              "size": [1000, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "Ennet tells it with one hand.",
+              "words": [{"who": "Ennet", "text": "‹She counted wrong. *Always.* And always so that you had one too *many.*›", "at": [56.2, 19.2], "tall": [70, 18], "wide": 30.3, "tallWide": 52, "to": [54, 56]}]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-3f", "tint": "#f1ca83",
+              "size": [950, 850],
+              "focus": [41, 50],
+              "seen": "The paper. In the square there are twelve eggs now, and next to it a thirteenth.",
+              "words": [
+                {"who": "The machine", "text": "How does that *help.*", "voice": "square", "at": [54, 10.7], "tall": [34, 10], "wide": 19.3, "tallWide": 50},
+                {"who": "Ennet", "text": "‹That’s how you know it’s *her.*›", "at": [53.8, 88.4], "tall": [50, 90], "wide": 24.3, "tallWide": 70}
+              ],
+              "tallFocus": [45, 50]
+            },
+            {
+              "on": "g",
+              "pic": "brackle-3g", "tint": "#738c83",
+              "size": [1350, 850],
+              "focus": [52, 50],
+              "tallFocus": [36, 50],
+              "seen": "Ennet, in front of her lit window.",
+              "words": [
+                {"who": "Ennet", "text": "‹Did you ever *meet* her?›", "voice": "left", "at": [78.2, 22], "tall": [24, 12], "wide": 21.3, "tallWide": 40, "to": [31, 57]},
+                {"who": "Ennet", "text": "‹Ode? Nobody’s *grandmother* ever met Ode. Mine taught me, and hers taught her. First Ode, then the wall, then the dog. That’s how one learns to *talk.*›", "voice": "right", "at": [77.9, 59.8], "tall": [50, 83], "wide": 30.3, "tallWide": 90, "to": [34, 60]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 206,
+          "wide": {"a": [4, 4, 42.6, 4, 42.6, 27.2, 4, 27.2], "b": [45.4, 4, 69.2, 4, 69.2, 27.2, 45.4, 27.2], "c": [4, 30, 42.6, 30, 42.6, 53.2, 4, 53.2], "d": [45.4, 30, 69.2, 30, 69.2, 53.2, 45.4, 53.2], "e": [74.8, 4, 116.2, 4, 116.2, 28, 74.8, 28], "f": [119, 4, 140, 4, 140, 28, 119, 28], "g": [74.8, 30.8, 115.4, 30.8, 115.4, 53.2, 74.8, 53.2], "h": [118.2, 30.8, 140, 30.8, 140, 53.2, 118.2, 53.2], "i": [4, 56, 140, 56, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 64, 3, 64, 39, 3, 39], "b": [66, 3, 97, 3, 97, 39, 66, 39], "c": [3, 42, 64, 42, 64, 78, 3, 78], "d": [66, 42, 97, 42, 97, 78, 66, 78], "e": [3, 81, 64, 81, 64, 117, 3, 117], "f": [66, 81, 97, 81, 97, 117, 66, 117], "g": [3, 120, 64, 120, 64, 156, 3, 156], "h": [66, 120, 97, 120, 97, 156, 66, 156], "i": [3, 159, 97, 159, 97, 203, 3, 203]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-4a", "tint": "#cfcc81",
+              "size": [1300, 750],
+              "focus": [50, 50],
+              "seen": "Long ago, in summer. Under a plank over a stream stands a very wet child. Four people laugh, and two of them have brought towels.",
+              "words": [{"who": "Ennet", "text": "‹Over the water, where *Hask’s boy* fell in.›", "at": [47.5, 16.2], "tall": [50, 19], "wide": 34.3, "tallWide": 56}],
+              "tallFocus": [50, 70]
+            },
+            {
+              "on": "b",
+              "pic": "brackle-4aa", "tint": "#f9d185",
+              "size": [800, 750],
+              "focus": [50, 50],
+              "seen": "Drawn by the machine: a line, water, and a circle with its feet up.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "brackle-4b", "tint": "#e9d37b",
+              "size": [1300, 750],
+              "focus": [50, 50],
+              "tallFocus": [45, 70],
+              "seen": "A wall that is half finished. Somebody leans against it, asleep.",
+              "words": [{"who": "Ennet", "text": "‹Along the wall that *Tarn* is going to finish.›", "at": [47.7, 16.2], "tall": [46, 12], "wide": 38.3, "tallWide": 56}]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-4ba", "tint": "#f7cf85",
+              "size": [800, 750],
+              "focus": [50, 50],
+              "seen": "Drawn by the machine: half a wall.",
+              "words": [{"who": "The machine", "text": "*When.*", "voice": "square", "at": [69.6, 20], "tall": [70, 13], "wide": 11.3, "tallWide": 24}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "brackle-4c", "tint": "#d7b76d",
+              "size": [1300, 750],
+              "focus": [50, 50],
+              "seen": "Two women who look exactly alike stand on two doorsteps, with their hands on their hips, and look at each other.",
+              "words": [{"who": "Ennet", "text": "‹Between Bree and *Bree.* Say good morning to *both,* or you’ll hear about it.›", "at": [41.9, 30.6], "tall": [50, 17], "wide": 27.3, "tallWide": 58}],
+              "tallFocus": [50, 70]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-4ca", "tint": "#f8d085",
+              "size": [800, 750],
+              "focus": [50, 50],
+              "seen": "Drawn by the machine: two squares, exactly alike.",
+              "words": [{"who": "The machine", "text": "Good morning. *Twice.*", "voice": "square", "at": [44.3, 19.2], "tall": [50, 14], "wide": 15.3, "tallWide": 32}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "g",
+              "pic": "brackle-4d", "tint": "#d2b671",
+              "size": [1300, 750],
+              "focus": [50, 95],
+              "seen": "A dog sits in front of the last house.",
+              "words": [{"who": "Ennet", "text": "‹The *dog* will come along to the end. Not one step farther.›", "at": [40.4, 21.8], "tall": [46, 14], "wide": 34.3, "tallWide": 54}],
+              "tallFocus": [50, 70]
+            },
+            {
+              "on": "h",
+              "pic": "brackle-4da", "tint": "#f9d186",
+              "size": [800, 750],
+              "focus": [50, 50],
+              "seen": "Drawn by the machine: a dog. It is surprisingly good.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "i",
+              "pic": "brackle-4e", "tint": "#6b9380",
+              "size": [1950, 700],
+              "focus": [50, 31],
+              "tallFocus": [52, 40],
+              "seen": "Nothing is drawn. There is only the slope, in the rain, with grass on it, a bit of an old wall, and one house at the top.",
+              "words": [
+                {"who": "Ennet", "text": "‹They’ve all moved down to the *valley.* There’s more going on there.›", "at": [29.9, 35.1], "tall": [27, 20], "wide": 30.3, "tallWide": 50, "to": [53, 24]},
+                {"who": "Ennet", "text": "‹I said I’d *follow.*›", "at": [76.5, 50], "tall": [78, 46], "wide": 17.3, "tallWide": 36, "to": [55, 26]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 284,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 29, 4, 29], "b": [4, 31.8, 35.2, 31.8, 35.2, 58, 4, 58], "c": [38, 31.8, 69.2, 31.8, 69.2, 58, 38, 58], "d": [4, 60.8, 27.7, 60.8, 27.7, 86, 4, 86], "e": [30.5, 60.8, 69.2, 60.8, 69.2, 86, 30.5, 86], "f": [74.8, 4, 140, 4, 140, 40.1, 74.8, 40.1], "g": [74.8, 42.9, 140, 42.9, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 48.5, 64.5, 48.5, 114.5, 3, 114.5], "c": [51.5, 64.5, 97, 64.5, 97, 114.5, 51.5, 114.5], "d": [3, 118, 48.5, 118, 48.5, 168, 3, 168], "e": [51.5, 118, 97, 118, 97, 168, 51.5, 168], "f": [3, 171.5, 97, 171.5, 97, 227.5, 3, 227.5], "g": [3, 231, 97, 231, 97, 281, 3, 281]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-5a", "tint": "#7f5d61",
+              "size": [1500, 850],
+              "focus": [50, 50],
+              "tallFocus": [48, 60],
+              "seen": "Evening. The hand of the machine reaches for a bowl of soup. Ennet has pulled the bowl back.",
+              "words": [{"who": "Ennet", "text": "‹What do you *say?*›", "at": [91, 37], "tall": [60, 12], "wide": 13.3, "tallWide": 44, "to": [28, 48]}]
+            },
+            {
+              "on": "b",
+              "pic": "brackle-5b", "tint": "#8e5353",
+              "size": [850, 850],
+              "focus": [50, 50],
+              "seen": "The machine.",
+              "words": [{"who": "The machine", "text": "*Soup.*", "voice": "square", "at": [43.1, 25.3], "tall": [26, 11], "wide": 11.1, "tallWide": 26, "to": [40, 68]}],
+              "tallFocus": [45, 50]
+            },
+            {
+              "on": "c",
+              "pic": "brackle-5c", "tint": "#e69a73",
+              "size": [850, 850],
+              "focus": [50, 50],
+              "seen": "Ennet, with the bowl. She shakes her head.",
+              "words": [
+                {"who": "The machine", "text": "Give *soup.*", "voice": "square", "at": [26.4, 8.8], "tall": [34, 10], "wide": 19, "tallWide": 32},
+                {"who": "Ennet", "text": "‹*No.*›", "at": [85, 17.9], "tall": [82, 26], "wide": 11, "tallWide": 20, "to": [58, 50]}
+              ],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-5d", "tint": "#8b5d6a",
+              "size": [850, 850],
+              "focus": [50, 50],
+              "seen": "The machine thinks. Smoke comes out of its ears.",
+              "words": [{"who": "The machine", "text": "Give soup *now.*", "voice": "square", "at": [48.2, 90.8], "tall": [50, 89], "wide": 27, "tallWide": 40, "to": [52, 72]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "brackle-5e", "tint": "#594b5d",
+              "size": [1200, 850],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "It is night. Ennet still stands in the door with the bowl.",
+              "words": [
+                {"who": "Ennet", "text": "‹He really hasn’t *got* one.›", "voice": "left", "at": [33.3, 14.9], "tall": [27, 14], "wide": 27.3, "tallWide": 30, "to": [46, 46]},
+                {"who": "Ennet", "text": "‹Who *builds* something like that?›", "voice": "right", "at": [74.4, 80.6], "tall": [55, 88], "wide": 21.3, "tallWide": 42, "to": [52, 50]}
+              ]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-5f", "tint": "#1c2562",
+              "size": [1500, 850],
+              "focus": [50, 50],
+              "tallFocus": [58, 60],
+              "seen": "Stars. It is very late. The machine sits next to the house. Its eyes are nearly shut, and it has bent down as far as it can.",
+              "words": [{"who": "The machine", "text": "‹if it suits you›", "voice": "square", "at": [34.7, 18.6], "tall": [24, 18], "wide": 27, "tallWide": 30, "to": [63, 38]}]
+            },
+            {
+              "on": "g",
+              "pic": "brackle-5g", "tint": "#1c1b4a",
+              "size": [1200, 850],
+              "focus": [50, 50],
+              "tallFocus": [46, 42],
+              "seen": "The machine holds a spoon between two fingers, like a hair. It is an old one of tin, with the dents of four teeth in its handle.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 112,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 114, -2, 114]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-6", "tint": "#3d4893",
+              "size": [1950, 1100],
+              "focus": [50, 50],
+              "tallFocus": [52, 55],
+              "seen": "Winter. The little house stands in the snow, and next to it, twice as high, sits the machine, so that the house is out of the wind. It has a quilt around its shoulders. The quilt covers one shoulder. In the window there is light, and in the light stand two bowls.",
+              "words": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pages": 14,
+      "get": {"learn": "who/number-one", "many": 2},
+      "say": "Number One goes on, once somebody has been all the way down.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "sound": "water",
+          "high": 382,
+          "wide": {"a": [4, 4, 35.5, 4, 35.5, 35.4, 4, 35.4], "b": [38.3, 4, 69.2, 4, 69.2, 35.4, 38.3, 35.4], "c": [4, 38.2, 69.2, 38.2, 69.2, 86, 4, 86], "d": [74.8, 4, 105.4, 4, 105.4, 31.2, 74.8, 31.2], "e": [108.2, 4, 140, 4, 140, 31.2, 108.2, 31.2], "f": [74.8, 34, 140, 34, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 79, 3, 79], "b": [3, 82.5, 97, 82.5, 97, 148.5, 3, 148.5], "c": [3, 152, 97, 152, 97, 206, 3, 206], "d": [3, 209.5, 97, 209.5, 97, 265.5, 3, 265.5], "e": [3, 269, 97, 269, 97, 331, 3, 331], "f": [3, 334.5, 97, 334.5, 97, 378.5, 3, 378.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-7a", "tint": "#9eabbb",
+              "size": [1150, 1000],
+              "focus": [50, 50],
+              "tallFocus": [50, 40],
+              "seen": "A blue morning, and snow. The machine stands at the gate. The gate has been mended, with a green plate that is missing from its knee. The paper is folded up.",
+              "words": [{"who": "The machine", "text": "‹Past *Ode,* who counts wrong.›", "voice": "square", "at": [25.1, 18.3], "tall": [24, 16], "wide": 17.3, "tallWide": 36, "to": [68, 22]}]
+            },
+            {
+              "on": "b",
+              "pic": "brackle-7b", "tint": "#bec5cf",
+              "size": [1150, 1000],
+              "focus": [50, 50],
+              "tallFocus": [55, 60],
+              "seen": "The machine goes up the slope. Ennet, in a red coat and a yellow scarf, walks behind it in its footprints. There are shallow squares in the snow.",
+              "words": [{"who": "The machine", "text": "‹Good *morning,* Ode.›", "voice": "square", "at": [25.6, 14.7], "tall": [26, 12], "wide": 17.3, "tallWide": 40, "to": [58, 32]}]
+            },
+            {
+              "on": "c",
+              "pic": "brackle-7c", "tint": "#bcc4d0",
+              "size": [1500, 850],
+              "focus": [45, 50],
+              "tallFocus": [55, 55],
+              "seen": "The machine takes a very long step, over nothing. She takes the same one.",
+              "words": [{"who": "The machine", "text": "‹Where Hask’s boy fell *in.*›", "voice": "square", "at": [29.3, 18.6], "tall": [27, 17], "wide": 17.3, "tallWide": 42, "to": [70, 16]}]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-7d", "tint": "#cdd3db",
+              "size": [1150, 850],
+              "focus": [53, 50],
+              "tallFocus": [55, 60],
+              "seen": "It walks with one hand on something low that has snow on it: half a wall.",
+              "words": [{"who": "The machine", "text": "‹He is *going* to finish it.›", "voice": "square", "at": [32.4, 12.7], "tall": [27, 17], "wide": 21.3, "tallWide": 44}]
+            },
+            {
+              "on": "e",
+              "pic": "brackle-7e", "tint": "#b1b6c2",
+              "size": [1150, 850],
+              "focus": [50, 50],
+              "tallFocus": [46, 40],
+              "seen": "The machine greets somebody on the one side, and then somebody on the other. There is nobody there, only two squares in the snow.",
+              "words": [
+                {"who": "The machine", "text": "‹Good morning, *Bree.*›", "voice": "square", "at": [21.7, 50], "tall": [21, 64], "wide": 15.3, "tallWide": 36, "to": [42, 20]},
+                {"who": "The machine", "text": "‹Good morning, *Bree.*›", "voice": "square", "at": [78.3, 16.9], "tall": [81, 12], "wide": 15.3, "tallWide": 36}
+              ]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-7f", "tint": "#e1e4eb",
+              "size": [1450, 900],
+              "focus": [51, 50],
+              "tallFocus": [60, 50],
+              "seen": "From above. In the snow there are shallow squares with round corners, in two rows, as large as houses. The footprints go in curves over an empty slope, and around every one of them.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 260,
+          "wide": {"a": [4, 4, 36, 4, 36, 37.5, 4, 37.5], "b": [38.8, 4, 69.2, 4, 69.2, 37.5, 38.8, 37.5], "c": [4, 40.3, 69.2, 40.3, 69.2, 86, 4, 86], "d": [74.8, 4, 140, 4, 140, 57, 74.8, 57], "e": [74.8, 59.8, 140, 59.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 48.5, 3, 48.5, 55, 3, 55], "b": [51.5, 3, 97, 3, 97, 55, 51.5, 55], "c": [3, 58.5, 97, 58.5, 97, 116.5, 3, 116.5], "d": [3, 120, 97, 120, 97, 192, 3, 192], "e": [3, 195.5, 97, 195.5, 97, 257.5, 3, 257.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-8a", "tint": "#939698",
+              "size": [950, 900],
+              "focus": [50, 50],
+              "seen": "The machine has stopped.",
+              "words": [{"who": "The machine", "text": "‹And at the end the *dog* stays behind.›", "voice": "square", "at": [45, 10.3], "tall": [50, 14], "wide": 30.3, "tallWide": 43, "to": [50, 70]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "brackle-8b", "tint": "#9f623d",
+              "size": [900, 900],
+              "focus": [50, 50],
+              "seen": "Its eyes, large. It looks at what is in front of it.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "c",
+              "pic": "brackle-8c", "tint": "#d5e6f3",
+              "size": [1500, 900],
+              "focus": [48, 50],
+              "tallFocus": [42, 55],
+              "seen": "Between its legs one sees the back of a house, with a chimney, and a garden fence. It is her house. They have gone in a ring.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "brackle-8d", "tint": "#bdc2cf",
+              "size": [1000, 1000],
+              "focus": [50, 63],
+              "tallFocus": [45, 60],
+              "seen": "Ennet has caught up. She is out of breath, and holds on to one of its fingers.",
+              "loud": [{"text": "HFF", "at": [17, 30], "tall": [17, 28], "high": 3.4, "tallHigh": 5, "turn": -6, "grow": 0.8, "color": "#ffd23f"}, {"text": "HFF.", "at": [15, 46], "tall": [16, 40], "high": 2.8, "tallHigh": 4, "turn": 4, "grow": 0.8, "color": "#ffd23f"}],
+              "words": []
+            },
+            {
+              "on": "e",
+              "pic": "brackle-8e", "tint": "#a3b2c1",
+              "size": [1900, 780],
+              "focus": [50, 69],
+              "tallFocus": [50, 60],
+              "seen": "She carries two logs to the house. The machine stands there and looks at it.",
+              "words": [{"who": "Ennet", "text": "‹Come *in.* It’s cold.›", "at": [19, 46], "tall": [22, 44], "wide": 17.3, "tallWide": 34, "to": [42, 80]}]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 171,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 38.9, 4, 38.9], "b": [4, 41.7, 69.2, 41.7, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 48.6, 74.8, 48.6], "d": [74.8, 51.4, 107.9, 51.4, 107.9, 86, 74.8, 86], "e": [110.7, 51.4, 140, 51.4, 140, 86, 110.7, 86]},
+          "tall": {"a": [3, 3, 48.5, 3, 48.5, 61, 3, 61], "b": [51.5, 3, 97, 3, 97, 61, 51.5, 61], "c": [3, 64.5, 97, 64.5, 97, 114.5, 3, 114.5], "d": [3, 118, 48.5, 118, 48.5, 168, 3, 168], "e": [51.5, 118, 97, 118, 97, 168, 51.5, 168]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-9a", "tint": "#aba8aa",
+              "size": [1200, 850],
+              "focus": [50, 50],
+              "tallFocus": [42, 40],
+              "seen": "The machine has sat down in the snow and unfolds its paper. The back of it is full: thirteen eggs, a wet child, half a wall, two squares, the dog.",
+              "words": []
+            },
+            {
+              "on": "b",
+              "pic": "brackle-9b", "tint": "#a5adb7",
+              "size": [850, 850],
+              "focus": [50, 44],
+              "tallFocus": [50, 40],
+              "seen": "It turns the paper over.",
+              "words": []
+            },
+            {
+              "on": "c",
+              "pic": "brackle-9c", "tint": "#e8ce9b",
+              "size": [1950, 860],
+              "focus": [50, 50],
+              "seen": "The front of the paper, over the whole page. BRACKLE, it says. Below that somebody who drew very well has drawn a village of twenty houses, a stream with a plank, half a wall and a dog. It is crossed out from corner to corner, twice, with a thick pencil. FLATTEN BY NOON, and next to it a small box for a tick. The box is empty.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-9d", "tint": "#c4c2cb",
+              "size": [1000, 850],
+              "focus": [50, 50],
+              "tallFocus": [45, 60],
+              "seen": "Her shoes in the snow, next to its hand.",
+              "words": []
+            },
+            {
+              "on": "e",
+              "pic": "brackle-9e", "tint": "#cad0cf",
+              "size": [850, 850],
+              "focus": [50, 50],
+              "seen": "Ennet. She has read it. Both halves of her mouth are closed.",
+              "words": [],
+              "tallFocus": [50, 68]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 146,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 43.5, 4, 43.5], "b": [4, 46.3, 69.2, 46.3, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 48.5, 64.5, 48.5, 142.5, 3, 142.5], "c": [51.5, 64.5, 97, 64.5, 97, 142.5, 51.5, 142.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-9f", "tint": "#aecfed",
+              "size": [1250, 850],
+              "focus": [50, 50],
+              "tallFocus": [52, 50],
+              "seen": "Ennet, from behind, looks up at the slope. There is her house. The sun stands high, and well past the chimney.",
+              "words": []
+            },
+            {
+              "on": "b",
+              "pic": "brackle-9g", "tint": "#cad6d0",
+              "size": [1200, 900],
+              "focus": [50, 50],
+              "tallFocus": [27, 50],
+              "seen": "The left half of her face.",
+              "words": [{"who": "Ennet", "text": "‹You’re *late.*›", "voice": "left", "at": [44.9, 9.4], "tall": [50, 10], "wide": 11.3, "tallWide": 38, "to": [57, 60]}]
+            },
+            {
+              "on": "c",
+              "pic": "brackle-9g", "tint": "#cad6d0",
+              "size": [1200, 900],
+              "focus": [100, 50],
+              "tallFocus": [100, 50],
+              "seen": "The right half of her face.",
+              "words": [{"who": "Ennet", "text": "‹Come in. Sit *down.*›", "voice": "right", "at": [63.7, 91.4], "tall": [50, 91], "wide": 13.3, "tallWide": 40, "to": [60, 64]}]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 246,
+          "wide": {"a": [4, 4, 39.9, 4, 39.9, 36.9, 4, 36.9], "b": [42.7, 4, 69.2, 4, 69.2, 36.9, 42.7, 36.9], "c": [4, 39.7, 69.2, 39.7, 69.2, 86, 4, 86], "d": [74.8, 4, 107.2, 4, 107.2, 41.3, 74.8, 41.3], "e": [110, 4, 140, 4, 140, 41.3, 110, 41.3], "f": [74.8, 44.1, 140, 44.1, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 48.5, 3, 48.5, 59, 3, 59], "b": [51.5, 3, 97, 3, 97, 59, 51.5, 59], "c": [3, 62.5, 97, 62.5, 97, 132.5, 3, 132.5], "d": [3, 136, 48.5, 136, 48.5, 192, 3, 192], "e": [51.5, 136, 97, 136, 97, 192, 51.5, 192], "f": [3, 195.5, 97, 195.5, 97, 243.5, 3, 243.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-10a", "tint": "#90ad83",
+              "size": [1150, 1000],
+              "focus": [50, 50],
+              "tallFocus": [62, 50],
+              "seen": "Spring. The machine gets up, and that takes some time. A cat lies on its warm side, and has to be asked.",
+              "words": []
+            },
+            {
+              "on": "b",
+              "pic": "brackle-10b", "tint": "#ad7036",
+              "size": [850, 1000],
+              "focus": [0, 50],
+              "tallFocus": [25, 60],
+              "seen": "Under the table in the kitchen. One of its legs stands on a piece of paper that has been folded many times.",
+              "words": []
+            },
+            {
+              "on": "c",
+              "pic": "brackle-10c", "tint": "#94b289",
+              "size": [1400, 950],
+              "focus": [50, 50],
+              "tallFocus": [48, 55],
+              "seen": "At the gate. The machine kneels in front of Ennet. The spoon hangs on a nail next to her.",
+              "words": [
+                {"who": "The machine", "text": "‹What does one *say,* when one goes?›", "voice": "square", "at": [28.7, 16.9], "tall": [25, 14], "wide": 30.3, "tallWide": 42, "to": [76, 26]},
+                {"who": "Ennet", "text": "‹What *for?* One comes *back.*›", "at": [70, 94.4], "tall": [60, 91], "wide": 43, "tallWide": 56, "to": [35, 78]}
+              ]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-10e", "tint": "#a18d66",
+              "size": [1050, 900],
+              "focus": [55, 50],
+              "tallFocus": [55, 50],
+              "seen": "Ennet has taken the spoon off its nail, and holds it out.",
+              "words": [{"who": "Ennet", "text": "‹Bring back the *spoon.*›", "at": [35.6, 30.1], "tall": [34, 12], "wide": 15.3, "tallWide": 38, "to": [37, 58]}]
+            },
+            {
+              "on": "e",
+              "pic": "brackle-10f", "tint": "#929989",
+              "size": [900, 900],
+              "focus": [50, 50],
+              "seen": "The machine.",
+              "words": [
+                {"who": "The machine", "text": "That is not a word for *goodbye.*", "voice": "square", "at": [50, 12.4], "tall": [50, 11], "wide": 19.3, "tallWide": 42, "to": [55, 72]},
+                {"who": "Ennet", "text": "‹It’s the only one we’ve *got.*›", "at": [38, 90], "tall": [50, 90], "wide": 24.3, "tallWide": 42}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-10g", "tint": "#9ad68c",
+              "size": [1950, 800],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "It goes up the slope, with the cat. Ennet stands at the gate, small, and looks after it over the empty grass.",
+              "words": [
+                {"text": "Nobody had said it to *her* for forty years. So she did that as well.", "at": [24.4, 14.5], "tall": [34, 81], "wide": 30.3, "tallWide": 58},
+                {"who": "Ennet", "text": "‹Good morning, *Ode.*›", "voice": "left", "at": [23, 37.1], "tall": [17, 42], "wide": 34, "tallWide": 32, "to": [32, 82]},
+                {"who": "Ennet", "text": "‹Good morning, *Ennet.*›", "voice": "right", "at": [68.9, 88.3], "tall": [70, 64], "wide": 15.3, "tallWide": 34, "to": [34, 82]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 294,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 55.4, 4, 55.4], "b": [4, 58.2, 41.5, 58.2, 41.5, 86, 4, 86], "c": [44.3, 58.2, 69.2, 58.2, 69.2, 86, 44.3, 86], "d": [74.8, 4, 102.7, 4, 102.7, 41.7, 74.8, 41.7], "e": [105.5, 4, 140, 4, 140, 41.7, 105.5, 41.7], "f": [74.8, 44.5, 140, 44.5, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 59, 3, 59], "b": [3, 62.5, 97, 62.5, 97, 116.5, 3, 116.5], "c": [3, 120, 48.5, 120, 48.5, 172, 3, 172], "d": [51.5, 120, 97, 120, 97, 172, 51.5, 172], "e": [3, 175.5, 97, 175.5, 97, 235.5, 3, 235.5], "f": [3, 239, 97, 239, 97, 291, 3, 291]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-11a", "tint": "#a6ab8e",
+              "size": [1500, 900],
+              "focus": [50, 50],
+              "tallFocus": [50, 60],
+              "seen": "A crossroads in the fog, and a signpost without arms. Next to it sits the machine, and points. In front of it stands a family of three with a handcart, who took a wrong turn some time ago.",
+              "words": [{"who": "The machine", "text": "‹First you go past *Ode.*›", "voice": "square", "at": [38.4, 24], "tall": [36, 14], "wide": 21.3, "tallWide": 46, "to": [70, 34]}]
+            },
+            {
+              "on": "b",
+              "pic": "brackle-11b", "tint": "#c58f55",
+              "size": [1300, 850],
+              "focus": [50, 50],
+              "tallFocus": [55, 60],
+              "seen": "Ennet’s kitchen. She stands at the stove, with her back to the open door.",
+              "words": [{"who": "Ennet", "text": "‹Good morning, *Ode.*›", "voice": "left", "at": [81.6, 17.6], "tall": [72, 15], "wide": 15.3, "tallWide": 36, "to": [68, 52]}]
+            },
+            {
+              "on": "c",
+              "pic": "brackle-11c", "tint": "#cc9462",
+              "size": [850, 850],
+              "focus": [50, 50],
+              "seen": "The right half of her mouth has opened, to answer.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-11d", "tint": "#9d7856",
+              "size": [850, 1000],
+              "focus": [0, 50],
+              "tallFocus": [52, 50],
+              "seen": "Ennet, from behind. The ladle has stopped in the air.",
+              "words": [{"who": "Somebody outside", "text": "‹Good … *morning …* Ennet?›", "at": [45.7, 13.4], "tall": [46, 12], "wide": 17.3, "tallWide": 38, "to": [4, 96]}]
+            },
+            {
+              "on": "e",
+              "pic": "brackle-11e", "tint": "#97996c",
+              "size": [1100, 1000],
+              "focus": [50, 50],
+              "tallFocus": [50, 60],
+              "seen": "In the garden, in front of the door, stands the family, wet up to the knee. The child is wet up to the ears, and beams.",
+              "words": [{"who": "The child", "text": "‹I fell *in.*›", "at": [43.4, 44.3], "tall": [24, 17], "wide": 13.3, "tallWide": 30, "to": [50, 75]}]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-11f", "tint": "#9dd797",
+              "size": [1950, 850],
+              "focus": [50, 50],
+              "tallFocus": [52, 60],
+              "seen": "Summer. All sorts of people come up the slope, in ones and twos. All of them walk in curves over the empty grass, and look to the left and to the right, where there is nobody. The last one carries a cupboard, and somebody is sitting in it.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 356,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 48.5, 4, 48.5], "b": [4, 51.3, 36.1, 51.3, 36.1, 86, 4, 86], "c": [38.9, 51.3, 69.2, 51.3, 69.2, 86, 38.9, 86], "d": [74.8, 4, 140, 4, 140, 58.1, 74.8, 58.1], "e": [74.8, 60.9, 98.5, 60.9, 98.5, 86, 74.8, 86], "f": [101.3, 60.9, 140, 60.9, 140, 86, 101.3, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 53, 3, 53], "b": [3, 56.5, 97, 56.5, 97, 110.5, 3, 110.5], "c": [3, 114, 97, 114, 97, 170, 3, 170], "d": [3, 173.5, 97, 173.5, 97, 229.5, 3, 229.5], "e": [3, 233, 97, 233, 97, 287, 3, 287], "f": [3, 290.5, 97, 290.5, 97, 352.5, 3, 352.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "brackle-12a", "tint": "#bb95c1",
+              "size": [1950, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 60],
+              "seen": "Evening, and the first snow. On the slope stand seven houses, where the squares were. There is light in all of them, and smoke comes out of all the chimneys.",
+              "words": []
+            },
+            {
+              "on": "b",
+              "pic": "brackle-12b", "tint": "#8e6e9b",
+              "size": [1000, 900],
+              "focus": [50, 50],
+              "tallFocus": [40, 60],
+              "seen": "The iron finger knocks at the garden gate, very carefully. The gate holds.",
+              "loud": [{"text": "TOK", "at": [20, 20], "tall": [18, 18], "high": 5.5, "tallHigh": 8, "turn": -4, "grow": 0.8, "color": "#ffd23f"}],
+              "words": []
+            },
+            {
+              "on": "c",
+              "pic": "brackle-12c", "tint": "#e59b4f",
+              "size": [1000, 900],
+              "focus": [50, 50],
+              "tallFocus": [50, 60],
+              "seen": "Ennet, in the kitchen, with the ladle.",
+              "words": [
+                {"who": "Ennet", "text": "‹It’s *him.*›", "voice": "left", "at": [31.2, 10.8], "tall": [25, 11], "wide": 11.3, "tallWide": 26, "to": [52, 53]},
+                {"who": "Ennet", "text": "‹Of course it’s *him.*›", "voice": "right", "at": [70.6, 76.1], "tall": [68, 89], "wide": 19.3, "tallWide": 34, "to": [55, 56]}
+              ]
+            },
+            {
+              "on": "d",
+              "pic": "brackle-12d", "tint": "#9c7ea7",
+              "size": [1200, 900],
+              "focus": [58, 50],
+              "tallFocus": [62, 55],
+              "seen": "A very large hand in front of the open door, and in it, very small, a spoon with a hook, and dents in its handle.",
+              "words": []
+            },
+            {
+              "on": "e",
+              "pic": "brackle-12e", "tint": "#88586b",
+              "size": [900, 900],
+              "focus": [50, 50],
+              "seen": "The machine, with snow on its head.",
+              "words": [{"who": "The machine", "text": "‹I have brought it *back.*›", "voice": "square", "at": [66.7, 18.4], "tall": [50, 86], "wide": 17.3, "tallWide": 50, "to": [45, 66]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "brackle-12f", "tint": "#7575b6",
+              "size": [1500, 900],
+              "focus": [50, 50],
+              "tallFocus": [50, 55],
+              "seen": "From outside, at night. There is light in the window, and in it stand two bowls. The spoon hangs on the nail by the gate, where whoever goes out next can reach it.",
+              "words": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

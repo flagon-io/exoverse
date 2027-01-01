@@ -1,0 +1,33 @@
+# From the top folder: fly deploy --config .deploy/fly/www/fly.toml. See docs/server.md.
+# app is yours to choose. iad is the cheapest region; sjc is closer to the west of the US and costs a fifth more.
+app = "exoverse-www"
+primary_region = "iad"
+
+[build]
+  dockerfile = "../../../.docker/www.Dockerfile"
+
+[env]
+  SITE_URL = "https://exoverse.io"
+  PLAY_URL = "https://play.exoverse.io"
+  # The same as for the game: while it is false the pages say that it isn't open yet, and only "Sign in" leads there.
+  OPEN = "false"
+  # Where letters about the rules, takedowns and security go. Without one the pages point to GitHub.
+  CONTACT_EMAIL = "hello@flagon.io"
+  # Donations need STRIPE_KEY and DONATE_MANAGE, as secrets and never in here: docs/server.md#donations
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    path = "/livez"
+    interval = "30s"
+    timeout = "3s"
+    grace_period = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

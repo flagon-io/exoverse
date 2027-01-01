@@ -1,0 +1,713 @@
+{
+  "no": 2,
+  "series": "doors",
+  "name": "Hello, Next Door",
+  "scenes": [
+    {
+      "pages": 26,
+      "public": true,
+      "from": "2026-12-29",
+      "leaves": [
+        {
+          "cover": {"title": ["Hello,", "next door"], "issue": "Exoverse No. 2", "price": "Price: one postcard home", "tag": "Walk in, get soup!", "ink": "#ff7a2f"},
+          "sound": "crowd",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-0", "tint": "#825e83",
+              "size": [1440, 1800],
+              "seen": "The cover. Somebody small, round and pink, in a yellow cap that is too big and with a bag that is much too big, walks along a bridge in all the colors there are, and waves. It goes up behind them through the open sky, from one world to the next, and there is a lamp on every one.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 249,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 55.4, 4, 55.4], "b": [4, 58.2, 43.1, 58.2, 45.5, 86, 4, 86], "c": [45.9, 58.2, 69.2, 58.2, 69.2, 86, 48.3, 86], "d": [74.8, 4, 140, 4, 140, 50.3, 74.8, 50.3], "e": [74.8, 53.1, 140, 53.1, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 78, 3, 78], "b": [3, 81, 97, 81, 97, 128, 3, 128], "c": [3, 131, 40.5, 131, 37.5, 181, 3, 181], "d": [43.5, 131, 97, 131, 97, 181, 40.5, 181], "e": [3, 184, 97, 184, 97, 246, 3, 246]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-1a", "tint": "#ab5d31",
+              "size": [1500, 1200],
+              "seen": "A post office. A wall of pigeonholes goes up to the ceiling, some for giants and some for mice. Behind the counter sits a very old and very large toad. In front of it, down on the floor, stands somebody small in a cap that is too big.",
+              "words": [
+                {"text": "*9 million* years ago. A *bridge* went from world to world, in every color there is, and people *walked* over it.", "at": [63.4, 22.8], "tall": [50, 12], "wide": 24.3, "tallWide": 88},
+                {"who": "The postmaster", "text": "You’re new. Good. New ones have good *knees.*", "at": [80.2, 56.4], "tall": [75, 44], "wide": 27.3, "tallWide": 42, "to": [36, 43]}
+              ],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-1b", "tint": "#b07b46",
+              "size": [1300, 800],
+              "seen": "The counter, over the postmaster’s shoulder. Two huge green hands lie on it, and between them one tiny box in brown paper with a blue string. Posy can only just look over the edge.",
+              "words": [{"who": "The postmaster", "text": "One parcel.", "at": [17.3, 12.9], "tall": [21, 17], "wide": 11.3, "tallWide": 38}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "hello-1c", "tint": "#dea94b",
+              "size": [900, 1100],
+              "seen": "Posy, close up, beaming, with the box in both hands.",
+              "focus": [50, 100],
+              "words": [{"who": "Posy", "text": "Is it *far?*", "at": [21, 13.5], "tall": [74, 11], "wide": 11.3, "tallWide": 24, "to": [70, 28]}],
+              "tallFocus": [50, 70]
+            },
+            {
+              "on": "d",
+              "pic": "hello-1d", "tint": "#a69e56",
+              "size": [1300, 1000],
+              "seen": "The map has rolled off the counter, out of the door and down the steps, and it isn’t finished. Posy holds on to their cap.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-1e", "tint": "#c4c869",
+              "size": [1600, 800],
+              "seen": "Posy waves goodbye to the post office. At the end of the path are round stone steps, and there the bridge begins and goes up over the green hills, in all its colors.",
+              "focus": [50, 50],
+              "tallFocus": [45, 100],
+              "words": [{"text": "Dear Mom. I got the job! I have to go to the *other end of everything.* Back by spring. Which one, they didn’t say.", "voice": "card", "at": [43.5, 23], "tall": [50, 20], "wide": 38.3, "tallWide": 84}]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 199,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91], "b": [3.6, 4, 33.3, 4, 31.5, 37, 3.6, 38]},
+          "tall": {"a": [3, 3, 97, 3, 97, 86, 3, 88], "b": [3, 118, 97, 116, 97, 196, 3, 196]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-2", "tint": "#9c4e9b",
+              "size": [1920, 1080],
+              "seen": "The bridge between the worlds: a broad band in every color there is, through the open sky. It comes down on a purple world with a ring, rises again to a green one, and to a red one, and to a blue one very far away. Posy is on it, and waves.",
+              "tallFocus": [0, 50],
+              "words": [{"text": "Dear Mom. It goes from *world* to *world!* One step on it is as far as a *month* at home. I took *eleven thousand* today. On the map I haven’t left yet.", "voice": "card", "at": [78.7, 83.1], "tall": [50, 87], "wide": 43.3, "tallWide": 88}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-2b", "tint": "#b07d7f",
+              "size": [900, 900],
+              "seen": "Posy on the bridge, with the left foot on yellow and the right foot on green. There is nothing below but sky.",
+              "words": [{"who": "Posy", "text": "It *tickles.*", "at": [80.1, 11], "tall": [20, 11], "wide": 13.3, "tallWide": 32, "to": [42, 26]}],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 295,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 105.5, 4, 103.1, 37.5, 74.8, 37.5], "c": [108.3, 4, 140, 4, 140, 37.5, 105.9, 37.5], "d": [74.8, 40.3, 140, 40.3, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 93, 3, 93], "b": [3, 96, 97, 96, 97, 156, 3, 156], "c": [3, 159, 97, 159, 97, 219, 3, 219], "d": [3, 246, 97, 246, 97, 292, 3, 292]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-3a", "tint": "#a06a7f",
+              "size": [1300, 1300],
+              "seen": "Evening. An inn, and in front of it a lamp on a post, next to a marker: a stone with a small world on top, purple, with a ring. It says HUM. Somebody in a blue coat stands on a ladder and fills the lamp. Behind them the bridge comes down.",
+              "focus": [9, 50],
+              "tallFocus": [20, 50],
+              "words": [{"who": "Posy", "text": "Evening! What’s the *lamp* for?", "at": [59.9, 70], "tall": [20, 52], "wide": 19.3, "tallWide": 34, "to": [27, 71]}]
+            },
+            {
+              "on": "b",
+              "pic": "hello-3b", "tint": "#73539c",
+              "size": [1100, 900],
+              "seen": "The lamp from close by. One brown hand holds on to it, the other pours oil out of a small can. Far below stands Posy.",
+              "words": [{"who": "The one on the ladder", "text": "So you can find the *inn.* It means: you’re *safe* here.", "at": [46.9, 15.1], "tall": [20, 16], "wide": 30.3, "tallWide": 36}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "hello-3c", "tint": "#956590",
+              "size": [1100, 900],
+              "seen": "Posy looks up. In the evening sky hangs the next world, and the bridge goes there. On top of it stands a small inn, and its lamp is on.",
+              "words": [
+                {"who": "Posy", "text": "And if it’s *out?*", "at": [36.9, 27.5], "tall": [23, 20], "wide": 13.3, "tallWide": 38, "to": [24, 58]},
+                {"who": "The one on the ladder", "text": "Then somebody’s in trouble, and we go and *look.*", "at": [73.9, 65.9], "tall": [74, 84], "wide": 19.3, "tallWide": 42}
+              ],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-3d", "tint": "#5b4d91",
+              "size": [1920, 860],
+              "seen": "Night. The bridge shines by itself, all the way up through the sky, over one world and the next and the one after that. On each of them stands an inn, with one lamp. Posy walks along it, very small.",
+              "focus": [50, 50],
+              "words": [{"text": "Dear Mom. Every world keeps one *inn* with a *lamp,* for whoever is out on the bridge. On means: come in, you’re *safe.* Out means: come and *help.* And somebody always comes.", "voice": "card", "at": [30.5, 54.8], "tall": [50, 19], "wide": 38.3, "tallWide": 88}],
+              "tallFocus": [50, 80]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 253,
+          "wide": {"a": [4, 4, 26.2, 4, 23.8, 35.8, 4, 35.8], "b": [29, 4, 69.2, 4, 69.2, 35.8, 26.6, 35.8], "c": [4, 38.6, 69.2, 38.6, 69.2, 86, 4, 86], "d": [74.8, 4, 101.2, 4, 98.8, 41.6, 74.8, 41.6], "e": [104, 4, 140, 4, 140, 41.6, 101.6, 41.6], "f": [74.8, 44.4, 140, 44.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 45.5, 3, 42.5, 53, 3, 53], "b": [48.5, 3, 97, 3, 97, 53, 45.5, 53], "c": [3, 56, 97, 56, 97, 106, 3, 106], "d": [3, 109, 48.5, 109, 45.5, 165, 3, 165], "e": [51.5, 109, 97, 109, 97, 165, 48.5, 165], "f": [3, 188, 97, 188, 97, 250, 3, 250]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-4a", "tint": "#7c614e",
+              "size": [800, 1200],
+              "seen": "A door as high as a tower, and in it one foot and a very long leg. Posy looks up.",
+              "focus": [50, 100],
+              "words": [{"who": "From above", "text": "Straight *on!*", "at": [26.6, 25.7], "tall": [40, 14], "wide": 13.3, "tallWide": 30}],
+              "tallFocus": [50, 100]
+            },
+            {
+              "on": "b",
+              "pic": "hello-4b", "tint": "#dc8b70",
+              "size": [1200, 900],
+              "seen": "A door like a mouse hole. Posy is down on hands and knees in front of it, and somebody the size of a thumb stands on the mat.",
+              "focus": [50, 100],
+              "words": [{"who": "Somebody very small", "text": "STRAIGHT *ON!*", "at": [77.2, 29.1], "tall": [70, 16], "wide": 21, "tallWide": 34, "to": [76, 54]}],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "c",
+              "pic": "hello-4c", "tint": "#6ea5ae",
+              "size": [1100, 900],
+              "seen": "Under water. Posy holds their breath, with round cheeks. From a round door look two yellow eyes, and an arm points the way.",
+              "focus": [50, 99],
+              "tallFocus": [50, 75],
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "hello-4d", "tint": "#e67e2b",
+              "size": [800, 1200],
+              "seen": "A door in the ceiling, and somebody hangs from it upside down.",
+              "words": [
+                {"who": "Upside down", "text": "Back *that* way!", "at": [41.6, 75.8], "tall": [44, 43], "wide": 24, "tallWide": 36, "to": [50, 36]},
+                {"who": "Upside down", "text": "…No. My mistake.", "at": [73.9, 55.8], "tall": [58, 65], "wide": 15.3, "tallWide": 36}
+              ],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-4e", "tint": "#b899ad",
+              "size": [900, 900],
+              "seen": "A door, and in it nobody: a red hat, a pair of glasses and a cup of tea, all of them in the air.",
+              "words": [{"who": "Nobody", "text": "Straight *on.*", "at": [26.9, 21.4], "tall": [36, 13], "wide": 13.3, "tallWide": 30, "to": [63, 36]}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "hello-4f", "tint": "#78bc7b",
+              "size": [1500, 1000],
+              "seen": "All five of them wave, each in their own way, and Posy waves back with both arms.",
+              "words": [{"text": "Dear Mom. World *forty-one.* Everybody looks *completely* different, and says exactly the same thing.", "voice": "card", "at": [69.5, 18.6], "tall": [50, 11], "wide": 38.3, "tallWide": 88}],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 260,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 30.2, 4, 30.2], "b": [4, 33, 69.2, 33, 69.2, 59.3, 4, 59.3], "c": [4, 62.1, 69.2, 62.1, 69.2, 86, 4, 86], "d": [74.8, 4, 106.9, 4, 104.5, 38.1, 74.8, 38.1], "e": [109.7, 4, 140, 4, 140, 38.1, 107.3, 38.1], "f": [74.8, 40.9, 140, 40.9, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 49, 3, 49], "b": [3, 52, 97, 52, 97, 100, 3, 100], "c": [3, 103, 97, 103, 97, 145, 3, 145], "d": [3, 148, 47.5, 148, 50.5, 202, 3, 202], "e": [50.5, 148, 97, 148, 97, 202, 53.5, 202], "f": [3, 205, 97, 205, 97, 257, 3, 257]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-5a", "tint": "#849c64",
+              "size": [1500, 850],
+              "seen": "An inn next to the steps of the bridge. It has been built onto by many people who never asked each other. Every window is lit, and none is like the other.",
+              "focus": [50, 50],
+              "words": [{"text": "Dear Mom. The *Pells* run the inns. Whoever walks in gets *soup,* and nobody asks who you are.", "voice": "card", "at": [27.5, 28.8], "tall": [50, 24], "wide": 34.3, "tallWide": 88}],
+              "tallFocus": [30, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-5b", "tint": "#c36f32",
+              "size": [1500, 850],
+              "seen": "Inside: the longest table that anybody has ever seen, and everybody sits at it, large and small, wet and made of stone, on stacks of books. Posy stands in the door.",
+              "focus": [50, 50],
+              "words": [],
+              "tallFocus": [80, 50]
+            },
+            {
+              "on": "c",
+              "pic": "hello-5c", "tint": "#c37735",
+              "size": [1600, 800],
+              "seen": "Everybody pushes along by one. At the far end somebody falls off, laughing.",
+              "loud": [{"text": "MOVE UP!", "at": [50, 15], "tall": [50, 17], "high": 8, "tallHigh": 11.5, "turn": -3, "color": "#ffd23f"}],
+              "focus": [50, 50],
+              "words": [],
+              "tallFocus": [100, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-5d", "tint": "#ea975d",
+              "size": [1000, 1000],
+              "seen": "A bowl as large as a drum. One hand puts it down, the other holds a ladle. Of the cook one only sees the apron.",
+              "focus": [37, 50],
+              "words": [{"who": "The cook", "text": "Put that away, dear. One of mine is out there too, and somebody’s feeding *him.*", "at": [53.3, 21.1], "tall": [52, 17], "wide": 27.3, "tallWide": 41}],
+              "tallFocus": [45, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-5e", "tint": "#ca7835",
+              "size": [1100, 900],
+              "seen": "Posy behind the bowl. The whole table has gone quiet.",
+              "focus": [43, 50],
+              "words": [
+                {"who": "Posy", "text": "What *is* it?", "at": [82, 11], "tall": [70, 12], "wide": 13.3, "tallWide": 30, "to": [53, 43]},
+                {"who": "Posy", "text": "…Is there *more?*", "at": [50, 92.4], "tall": [54, 88], "wide": 27, "tallWide": 36, "to": [50, 72]}
+              ],
+              "tallFocus": [40, 50]
+            },
+            {
+              "on": "f",
+              "pic": "hello-5f", "tint": "#c07236",
+              "size": [1600, 1000],
+              "seen": "The whole table throws its arms and its spoons into the air.",
+              "loud": [{"text": "YES!", "at": [50, 17], "tall": [50, 18], "high": 14, "tallHigh": 18, "turn": -4, "color": "#ff5a3c"}],
+              "words": [],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 322,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 48.7, 4, 48.7], "b": [4, 51.5, 31.6, 51.5, 34, 86, 4, 86], "c": [34.4, 51.5, 69.2, 51.5, 69.2, 86, 36.8, 86], "d": [74.8, 4, 103, 4, 100.6, 40.6, 74.8, 40.6], "e": [105.8, 4, 140, 4, 140, 40.6, 103.4, 40.6], "f": [74.8, 43.4, 140, 43.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 53, 3, 53], "b": [3, 56, 97, 56, 97, 134, 3, 134], "c": [3, 137, 97, 137, 97, 207, 3, 207], "d": [3, 210, 46.5, 210, 49.5, 268, 3, 268], "e": [49.5, 210, 97, 210, 97, 268, 52.5, 268], "f": [3, 271, 97, 271, 97, 319, 3, 319]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-6a", "tint": "#e59eb7",
+              "size": [1600, 900],
+              "seen": "A morning full of pink trees. A very tall gentleman comes the other way, in a long pale coat, with his long ears tied up in a red bow. He carries a small white box as if it was asleep.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-6b", "tint": "#e19dad",
+              "size": [1100, 1100],
+              "seen": "Posy points at the box.",
+              "words": [
+                {"who": "Posy", "text": "Is that *mail?*", "at": [23, 17.4], "tall": [21, 12], "wide": 15.3, "tallWide": 38, "to": [25, 64]},
+                {"who": "The gentleman", "text": "It’s a *cake!*", "at": [29.7, 40.2], "tall": [42, 36], "wide": 19.3, "tallWide": 28, "to": [66, 25]}
+              ],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "hello-6c", "tint": "#e89fb2",
+              "size": [1200, 1100],
+              "seen": "The two of them walk side by side for a bit.",
+              "tallFocus": [50, 100],
+              "words": [
+                {"who": "The gentleman", "text": "Three summers I’ve been walking. *One* more to go.", "at": [22.7, 24.1], "tall": [29, 20], "wide": 17.3, "tallWide": 50, "to": [62, 30]},
+                {"who": "Posy", "text": "With a *cake?*", "at": [71.1, 85.9], "tall": [22, 56], "wide": 24, "tallWide": 38, "to": [24, 71]}
+              ],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-6d", "tint": "#e89ab3",
+              "size": [900, 1100],
+              "seen": "The gentleman, close up. He is thinking of somebody, and it suits him.",
+              "words": [{"who": "The gentleman", "text": "She’ll be at the gate. She *always* is.", "at": [31.6, 59.1], "tall": [46, 17], "wide": 19.3, "tallWide": 40, "to": [56, 24]}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-6e", "tint": "#e49eaf",
+              "size": [1100, 1000],
+              "seen": "He holds a gate open for Posy, and bows.",
+              "tallFocus": [90, 50],
+              "words": [{"who": "The gentleman", "text": "After *you!*", "at": [28.6, 7.1], "tall": [36, 13], "wide": 19, "tallWide": 26, "to": [73, 24]}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "hello-6f", "tint": "#ea9ab2",
+              "size": [1700, 900],
+              "seen": "They walk on, one to the left and one to the right, and both of them turn around and wave.",
+              "focus": [40, 50],
+              "tallFocus": [0, 50],
+              "words": [{"text": "Dear Mom. I met the *nicest* man.", "voice": "card", "at": [54.9, 11.1], "tall": [54, 15], "wide": 27.3, "tallWide": 50}]
+            }
+          ]
+        },
+        {
+          "sound": "space",
+          "high": 150,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 152, -2, 152]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-14", "tint": "#3f2c5b",
+              "size": [1920, 1200],
+              "tallFocus": [78, 50],
+              "seen": "Far out. The whole galaxy that Posy comes from lies behind them in the dark, as large as a cartwheel. The bridge comes out of the middle of it, and Posy has stopped on it and looks back.",
+              "words": [
+                {"text": "Dear Mom. See that swirl? That’s *home.* All of it: our sun, and every star we ever looked at. It took me the whole winter to walk out of it. I’m not even *halfway.*", "at": [22.8, 85.8], "tall": [50, 9], "wide": 43.3, "tallWide": 88},
+                {"who": "Posy", "text": "It was so *big* when I lived there.", "at": [93.2, 58.3], "tall": [34, 62], "wide": 17.3, "tallWide": 46, "to": [80, 68]}
+              ],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 279,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 38.1, 4, 38.1], "b": [4, 40.9, 69.2, 40.9, 69.2, 86, 4, 86], "c": [74.8, 4, 100.3, 4, 97.9, 44.6, 74.8, 44.6], "d": [103.1, 4, 140, 4, 140, 44.6, 100.7, 44.6], "e": [74.8, 47.4, 140, 47.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 52, 3, 52], "b": [3, 66, 58.5, 66, 61.5, 128, 3, 128], "c": [61.5, 66, 97, 66, 97, 128, 64.5, 128], "d": [3, 131, 97, 131, 97, 205, 3, 205], "e": [3, 232, 97, 232, 97, 276, 3, 276]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-7a", "tint": "#a04546",
+              "size": [1700, 900],
+              "seen": "Dusk. A dull red sun hangs over old dark hills. A long line of people carries furniture along the path: a wardrobe, a stove, a bathtub, a bed.",
+              "words": [
+                {"who": "Posy", "text": "What *happened?*", "at": [15.6, 37], "tall": [18, 28], "wide": 17.3, "tallWide": 36, "to": [13, 66]},
+                {"who": "Somebody with a wardrobe", "text": "Sun’s going out. We’re moving next *door.*", "at": [71.5, 11], "tall": [56, 109], "wide": 34.3, "tallWide": 80, "to": [39, 74]}
+              ],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-7b", "tint": "#993b3d",
+              "size": [1200, 900],
+              "seen": "From the other side comes just as long a line, with empty hands.",
+              "tallFocus": [90, 50],
+              "words": [{"who": "Next door", "text": "Let me *take* that! You get our whole *attic.*", "at": [86.3, 16.3], "tall": [52, 14], "wide": 19.3, "tallWide": 52, "to": [62, 28]}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "hello-7c", "tint": "#9d4a44",
+              "size": [800, 1200],
+              "seen": "Posy, too, has a chair over their head, and on the chair lies a cat.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-7d", "tint": "#96443f",
+              "size": [1100, 1000],
+              "seen": "The empty house. Somebody puts a lamp in its window.",
+              "words": [
+                {"who": "Posy", "text": "But nobody’s *in* there.", "at": [25.2, 20.1], "tall": [25, 13], "wide": 21.3, "tallWide": 36, "to": [25, 64]},
+                {"who": "Somebody", "text": "So nobody gets *lost* on the way out.", "at": [63.8, 77.1], "tall": [70, 86], "wide": 21.3, "tallWide": 52}
+              ],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-7e", "tint": "#a04741",
+              "size": [1920, 860],
+              "seen": "They carry the furniture along the path, up the steps, and over the bridge. At its other end hangs a world where it is morning. Behind them the lamp is on in the window.",
+              "words": [{"text": "Dear Mom. When their sun goes out, the neighbors come and *carry the beds.* Leave a light on for me? Everybody does, here.", "voice": "card", "at": [34.4, 19.1], "tall": [50, 20], "wide": 43.3, "tallWide": 88}],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 314,
+          "wide": {"c": [-1, -1, 145, -1, 145, 91, -1, 91], "a": [3.6, 4, 42.3, 4, 40.5, 34, 3.6, 34], "b": [3.6, 53, 32.4, 53, 30.6, 86, 3.6, 86], "d": [113.4, 4, 140.4, 4, 140.4, 37, 111.6, 37], "e": [102.6, 54, 140.4, 54, 140.4, 86, 100.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 79, 97, 79, 97, 163, 3, 163], "c": [3, 166, 97, 166, 97, 256, 3, 256], "d": [3, 259, 45.5, 259, 48.5, 311, 3, 311], "e": [48.5, 259, 97, 259, 97, 311, 51.5, 311]},
+          "panels": [
+            {
+              "on": "c",
+              "pic": "hello-8c", "tint": "#a66b65",
+              "size": [1920, 1080],
+              "seen": "Evening on Mars, with a sea. Two sit on a bench on the porch of an inn, next to where the bridge comes down. In the sky is a small blue star. The telescope beside them shows it large and round: a blue and green planet with white clouds.",
+              "focus": [50, 50],
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "a",
+              "pic": "hello-8a", "tint": "#b76247",
+              "size": [1300, 900],
+              "seen": "Posy on the bench with a bowl of soup, and next to them somebody very old, made of stone, with a bird on their head.",
+              "words": [{"who": "Posy", "text": "Who lives *there?*", "at": [20.4, 12.5], "tall": [20, 14], "wide": 17.3, "tallWide": 36, "to": [35, 58]}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-8b", "tint": "#b16d4a",
+              "size": [900, 1000],
+              "seen": "The one made of stone, close up.",
+              "tallFocus": [50, 70],
+              "words": [{"who": "The one made of stone", "text": "Nobody. Fish. Some furry ones in the *trees.*", "at": [55.2, 14.8], "tall": [50, -4], "wide": 27.3, "tallWide": 76, "to": [46, 42]}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-8d", "tint": "#ba6643",
+              "size": [900, 1000],
+              "seen": "Posy waves at the planet with both arms.",
+              "words": [{"who": "Posy", "text": "*Hello,* next door!", "at": [83, 14.8], "tall": [50, 13], "wide": 11.3, "tallWide": 38, "to": [50, 42]}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-8e", "tint": "#b46548",
+              "size": [1200, 900],
+              "seen": "The two on the bench. The stone looks at Posy.",
+              "words": [
+                {"who": "The one made of stone", "text": "They can’t *hear* you.", "at": [28, 11.7], "tall": [42, 13], "wide": 19.3, "tallWide": 38, "to": [60, 46]},
+                {"who": "Posy", "text": "Not *yet.*", "at": [72, 22.1], "tall": [22, 42], "wide": 15, "tallWide": 26, "to": [26, 56]}
+              ],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 220,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 55.5, 4, 55.5], "b": [4, 58.3, 37.8, 58.3, 40.2, 86, 4, 86], "c": [40.6, 58.3, 69.2, 58.3, 69.2, 86, 43, 86], "d": [74.8, 4, 101.7, 4, 99.3, 29.1, 74.8, 29.1], "e": [104.5, 4, 140, 4, 140, 29.1, 102.1, 29.1], "f": [74.8, 31.9, 140, 31.9, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 45.5, 3, 42.5, 45, 3, 45], "b": [48.5, 3, 97, 3, 97, 45, 45.5, 45], "c": [3, 48, 47, 48, 50, 91, 3, 91], "d": [50, 48, 97, 48, 97, 91, 53, 91], "e": [3, 94, 97, 94, 97, 146, 3, 146], "f": [3, 149, 97, 149, 97, 217, 3, 217]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-9a", "tint": "#a596bb",
+              "size": [1000, 1000],
+              "seen": "Posy walks up a purple hill with the map in both hands. The map is upside down.",
+              "words": [{"text": "Dear Mom. I don’t even look *up* anymore. I’ve got the *map.*", "voice": "card", "at": [48.3, 9.2], "tall": [50, 30], "wide": 43.3, "tallWide": 40}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-9b", "tint": "#b5b06e",
+              "size": [1300, 1000],
+              "seen": "A carnival. Everybody at it is a drum, and Posy walks through the middle, looking at the map.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "hello-9c", "tint": "#c2d1af",
+              "size": [1000, 1000],
+              "seen": "A bathtub full of foam. Posy sits in it with cap, bag and map, across from somebody who was there first.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-9d", "tint": "#aac9a5",
+              "size": [1100, 1000],
+              "seen": "Posy leaves the bathroom in a towel, politely.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-9e", "tint": "#d58ba5",
+              "size": [1500, 900],
+              "seen": "Posy walks across somebody’s dinner table with very small steps. A hand holds up the salt so that it doesn’t fall over.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "hello-9f", "tint": "#a169a2",
+              "size": [1300, 1000],
+              "seen": "The purple hill, right where Posy had left it. A little further up is the next inn, and its lamp is on.",
+              "focus": [50, 50],
+              "tallFocus": [50, 80],
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 273,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 29.4, 4, 29.4], "b": [4, 32.2, 31, 32.2, 33.4, 56, 4, 56], "c": [33.8, 32.2, 69.2, 32.2, 69.2, 56, 36.2, 56], "d": [4, 58.8, 69.2, 58.8, 69.2, 86, 4, 86], "e": [74.8, 4, 140, 4, 140, 51.8, 74.8, 51.8], "f": [74.8, 54.6, 140, 54.6, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 47, 3, 47], "b": [3, 50, 43.5, 50, 46.5, 92, 3, 92], "c": [46.5, 50, 97, 50, 97, 92, 49.5, 92], "d": [3, 95, 97, 95, 97, 144, 3, 144], "e": [3, 147, 97, 147, 97, 205, 3, 205], "f": [3, 222, 97, 222, 97, 270, 3, 270]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-10a", "tint": "#3faa7e",
+              "size": [1700, 900],
+              "seen": "It pours. Posy sits under a very large leaf without the cap. The cap is on the box.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-10b", "tint": "#3d9169",
+              "size": [1100, 1000],
+              "seen": "Five others have come in out of the rain, and nobody knows anybody.",
+              "focus": [50, 50],
+              "words": [],
+              "tallFocus": [30, 50]
+            },
+            {
+              "on": "c",
+              "pic": "hello-10c", "tint": "#42906b",
+              "size": [1200, 900],
+              "seen": "Somebody hums. Five notes hang in the air.",
+              "focus": [50, 50],
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-10d", "tint": "#459476",
+              "size": [1700, 1000],
+              "seen": "All of them hum, and stamp, and bang on pots.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-10e", "tint": "#82c798",
+              "size": [1100, 1000],
+              "seen": "The rain stopped a while ago, and there is a rainbow. Nobody has noticed.",
+              "focus": [50, 50],
+              "tallFocus": [50, 85],
+              "words": []
+            },
+            {
+              "on": "f",
+              "pic": "hello-10f", "tint": "#94d387",
+              "size": [1700, 900],
+              "seen": "Eleven new friends wave after Posy.",
+              "words": [{"text": "Dear Mom. I think this is the *third* spring. I’m a bit behind: I made *eleven* friends. The parcel is *warm* at night. Is that normal?", "voice": "card", "at": [34.4, 24.6], "tall": [50, 19], "wide": 43.3, "tallWide": 88}],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 311,
+          "wide": {"a": [4, 4, 30.1, 4, 27.7, 36.4, 4, 36.4], "b": [32.9, 4, 69.2, 4, 69.2, 36.4, 30.5, 36.4], "c": [4, 39.2, 69.2, 39.2, 69.2, 86, 4, 86], "d": [74.8, 4, 109.9, 4, 107.5, 33.8, 74.8, 33.8], "e": [112.7, 4, 140, 4, 140, 33.8, 110.3, 33.8], "f": [74.8, 36.6, 140, 36.6, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 40.5, 3, 37.5, 47, 3, 47], "b": [43.5, 3, 97, 3, 97, 47, 40.5, 47], "c": [3, 50, 97, 50, 97, 107, 3, 107], "d": [3, 110, 97, 110, 97, 182, 3, 182], "e": [3, 185, 97, 185, 97, 247, 3, 247], "f": [3, 250, 97, 250, 97, 308, 3, 308]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-11a", "tint": "#accd7e",
+              "size": [900, 1100],
+              "seen": "A marker with a small green world on top. It says NETHERING. A good way off stands a birch.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "hello-11b", "tint": "#b4bd77",
+              "size": [1300, 1000],
+              "seen": "The last house, and its fence. A dog looks at Posy, gets up and comes along.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "hello-11c", "tint": "#96b77f",
+              "size": [1500, 960],
+              "seen": "A very small bridge with a very large sign: OUR BRIDGE. People have come to look at Posy looking at it, and swell with pride.",
+              "words": [{"who": "Posy", "text": "It’s *wonderful!*", "at": [13.7, 31.3], "tall": [21, 46], "wide": 19.3, "tallWide": 38, "to": [24, 58]}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-11d", "tint": "#aaaa73",
+              "size": [1300, 1000],
+              "seen": "A village, and in the middle of it a bell as large as a barn. Obb hangs on the rope.",
+              "loud": [{"text": "BONG", "at": [50, 24], "tall": [50, 24], "high": 8, "tallHigh": 13, "turn": -5, "color": "#ff5a3c"}],
+              "focus": [50, 50],
+              "words": [
+                {"who": "Everybody", "text": "Morning, Obb.", "at": [29.2, 53.8], "tall": [18, 49], "wide": 24, "tallWide": 32},
+                {"who": "Obb", "text": "*Morning!*", "at": [53.1, 91.3], "tall": [70, 89], "wide": 17.3, "tallWide": 36, "to": [56, 76]}
+              ],
+              "tallFocus": [50, 100]
+            },
+            {
+              "on": "e",
+              "pic": "hello-11e", "tint": "#8dba63",
+              "size": [1200, 1000],
+              "seen": "An orchard. An apple drops towards Posy’s bag, and Posy hasn’t noticed.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "hello-11f", "tint": "#a8d37e",
+              "size": [1500, 1000],
+              "seen": "The next marker, with a small orange world on top. It says LOWER TURNING. The dog has sat down, and Posy waves.",
+              "words": [{"text": "Dear Mom. This is the *best* bit so far. I’d like to live here. I say that everywhere, I know.", "voice": "card", "at": [62.2, 34.5], "tall": [62, 20], "wide": 43.3, "tallWide": 64}],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 326,
+          "wide": {"a": [4, 4, 38.8, 4, 36.4, 27.7, 4, 27.7], "b": [41.6, 4, 69.2, 4, 69.2, 27.7, 39.2, 27.7], "c": [4, 30.5, 69.2, 30.5, 69.2, 86, 4, 86], "d": [74.8, 4, 104.3, 4, 101.9, 33.7, 74.8, 33.7], "e": [107.1, 4, 140, 4, 140, 33.7, 104.7, 33.7], "f": [74.8, 36.5, 140, 36.5, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 54, 3, 54], "b": [3, 57, 47, 57, 50, 103, 3, 103], "c": [50, 57, 97, 57, 97, 103, 53, 103], "d": [3, 106, 97, 106, 97, 178, 3, 178], "e": [3, 181, 97, 181, 97, 245, 3, 245], "f": [3, 248, 97, 248, 97, 302, 3, 302]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "hello-12a", "tint": "#d3b367",
+              "size": [1500, 950],
+              "seen": "A yellow house with a light in the window, although it is day. A blue door with a bad hinge. Posy is about to knock.",
+              "focus": [0, 50],
+              "tallFocus": [20, 50],
+              "words": [{"who": "Posy", "text": "*Mail!*", "at": [27.1, 30.5], "tall": [15, 40], "wide": 11.3, "tallWide": 24, "to": [24, 60]}]
+            },
+            {
+              "on": "b",
+              "pic": "hello-12b", "tint": "#c9a165",
+              "size": [1300, 1000],
+              "seen": "A kitchen. Posy stands on a barrel and holds out the box. Two brown hands in green sleeves are ready to take it.",
+              "focus": [0, 50],
+              "tallFocus": [0, 50],
+              "words": [{"who": "Sessaly", "text": "All that way? For *this?*", "at": [26.3, 20.6], "tall": [44, 17], "wide": 17.3, "tallWide": 38}]
+            },
+            {
+              "on": "c",
+              "pic": "hello-12c", "tint": "#cdb48c",
+              "size": [1300, 1000],
+              "seen": "The paper is open. The blue glass in it has just broken in two. In each of the two hands lies one half, and both of them glow. Posy throws up their arms.",
+              "loud": [{"text": "KLIK", "at": [79, 44], "high": 4, "tallHigh": 4.6, "turn": 6, "color": "#4aa8ff", "tall": [79, 44]}],
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "hello-12d", "tint": "#d4ba81",
+              "size": [1100, 1000],
+              "seen": "She has put the two halves on the windowsill. Posy looks at them.",
+              "words": [
+                {"who": "Posy", "text": "What’s it *for?*", "at": [23.4, 12.6], "tall": [19, 11], "wide": 15.3, "tallWide": 36, "to": [28, 48]},
+                {"who": "Sessaly", "text": "No idea. Isn’t it *pretty?*", "at": [76.6, 23.9], "tall": [69, 13], "wide": 15.3, "tallWide": 46}
+              ],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "hello-12e", "tint": "#c98044",
+              "size": [1300, 1000],
+              "seen": "Evening. Posy has fallen asleep at the table, with their boots off, next to a bowl of soup and an apple. Her hand puts a blanket around them. The two halves glow on the sill.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "hello-12f", "tint": "#3a368b",
+              "size": [1920, 1080],
+              "seen": "The view from her window at night. The two halves of blue glass glow on the sill. Outside, at the end of the garden, the bridge rises from its steps and goes from one world to the next, all the way back. On each of them an inn has its lamp on.",
+              "words": [{"text": "Dear Mom. *Delivered!* Three springs, nine pairs of boots, and more worlds than I can count. I’d do it again tomorrow. Love, Posy.", "voice": "card", "at": [58.5, 72.5], "tall": [50, 88], "wide": 30.3, "tallWide": 88}],
+              "focus": [50, 50]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

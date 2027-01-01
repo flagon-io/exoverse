@@ -1,0 +1,13 @@
+{
+  "region": "US-ME",
+  "name": "Maine",
+  "city": "Augusta",
+  "at": [44.3072, -69.78178],
+  "building": {
+    "name": "Maine State House",
+    "wide": 301,
+    "deep": 164,
+    "turn": -75.5,
+    "style": "dome"
+  }
+}

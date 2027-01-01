@@ -1,0 +1,67 @@
+{
+  "engine/input/pad.ts": [
+    "state/game.ts"
+  ],
+  "engine/input/thumbs.ts": [
+    "state/game.ts"
+  ],
+  "engine/sound/sound.ts": [
+    "game/places/launch/sound.ts"
+  ],
+  "game/places/site.ts": [
+    "ui/ideas.tsx"
+  ],
+  "game/places/towns.ts": [
+    "universes/checkout/inside.ts",
+    "universes/draft/inside.ts",
+    "universes/exo/inside.ts",
+    "universes/offkey/inside.ts",
+    "universes/onfoot/inside.ts",
+    "universes/plaza/inside.ts",
+    "universes/sugarfall/inside.ts",
+    "universes/yours/inside.ts"
+  ],
+  "game/voyage.ts": [
+    "universes/universes.ts"
+  ],
+  "game/work/camp.ts": [
+    "ui/flags.tsx"
+  ],
+  "scene/earth/landmarks.ts": [
+    "game/places/assembly/site.ts",
+    "game/places/launch/site.ts"
+  ],
+  "scene/earth/neighborhood.ts": [
+    "game/portal.ts"
+  ],
+  "scene/earth/pins.ts": [
+    "ui/glyphs.tsx"
+  ],
+  "scene/earth/sky.ts": [
+    "game/portal.ts"
+  ],
+  "scene/homes/mockup.ts": [
+    "game/build/workbench.ts"
+  ],
+  "scene/things/articles.ts": [
+    "game/hands/eating.ts"
+  ],
+  "scene/things/decor.ts": [
+    "game/hands/perks.ts"
+  ],
+  "scene/things/door.ts": [
+    "game/places/towns.ts"
+  ],
+  "scene/things/guns/gun.ts": [
+    "game/dial.ts"
+  ],
+  "scene/things/modules.ts": [
+    "ui/flags.tsx"
+  ],
+  "scene/things/yardware.ts": [
+    "game/hands/raking.ts"
+  ],
+  "state/speech.ts": [
+    "game/visiting.ts"
+  ]
+}

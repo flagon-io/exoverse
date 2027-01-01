@@ -1,0 +1,53 @@
+{
+  "id": "w1281061869",
+  "name": "Key Bank Tower",
+  "say": "A white grid of 26 floors over a hall of glass.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Slc key bank tower", "by": "Ricardo630", "license": "CC BY-SA 3.0", "at": "https://commons.wikimedia.org/wiki/File:Slc_key_bank_tower.jpg" }
+  ],
+  "fronts": {
+    "grid": {
+      "wall": "#e6dcc8",
+      "of": "concrete",
+      "glass": "#647b8b",
+      "bay": 11,
+      "floor": 12.4,
+      "pane": [0.7, 0.62],
+      "above": 24
+    },
+    "hall": {
+      "wall": "#b9b3a4",
+      "glass": "#6f98ad",
+      "bay": 16,
+      "floor": 18,
+      "pane": [0.86, 0.86],
+      "rib": { "wide": 2.4, "out": 1.6, "color": "#e6dcc8" }
+    }
+  },
+  "masses": [
+    {
+      "at": [-94, -58, 94, 38],
+      "cut": 3,
+      "to": 343,
+      "front": "grid",
+      "from": 55
+    },
+    {
+      "at": [-90, -54, 90, 34],
+      "to": 55,
+      "front": "hall"
+    },
+    {
+      "at": [-110, -30, 110, 55],
+      "to": 38,
+      "front": "hall"
+    },
+    {
+      "at": [-40, -30, 40, 14],
+      "to": 351,
+      "front": "grid",
+      "from": 343
+    }
+  ]
+}

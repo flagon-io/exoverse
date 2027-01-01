@@ -1,0 +1,11 @@
+{
+  "added": { "by": "syntaqx", "on": "2026-12-28" },
+  "credit": {
+    "what": "Statue Of Liberty Bronze Model",
+    "by": "jerryfisher",
+    "at": "https://sketchfab.com/3d-models/statue-of-liberty-bronze-model-5b9aa58d51624f01b9009b52379bf18a",
+    "license": "CC BY 4.0",
+    "changed": "Cut down to 6,000 flat faces, in our colors, on a pedestal of our own"
+  },
+  "cut": { "faces": 6000, "without": ["Object_4"], "middle": [4.95, 1.1], "feet": [154, 305.7], "color": "#77c0a4", "draw": { "planes": 240, "iron": 6, "ink": [58, 16], "fold": ["#5fab92", 0.2] }, "above": [297.5, "#f7b733"] }
+}

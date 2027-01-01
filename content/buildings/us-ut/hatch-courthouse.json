@@ -1,0 +1,63 @@
+{
+  "id": "w226319125",
+  "name": "Orrin G. Hatch United States Courthouse",
+  "year": 2014,
+  "say": "Blinds of aluminum hang in front of its glass, all the way around.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    {
+      "what": "Orrin G. Hatch United States Courthouse, north side",
+      "by": "Xnatedawgx",
+      "license": "CC BY-SA 4.0",
+      "at": "https://commons.wikimedia.org/wiki/File:Orrin_G._Hatch_United_States_Courthouse,_SLC,_UT,_north_side_2024-09-01.jpg"
+    }
+  ],
+  "fronts": {
+    "blinds": {
+      "wall": "#a9bdc9",
+      "glass": "#8aa7b8",
+      "bay": 6,
+      "floor": 15,
+      "pane": [1, 0.92],
+      "rib": { "wide": 0.8, "out": 1.1, "color": "#dfe6e8" },
+      "above": 12
+    },
+    "slot": { "wall": "#29313b" }
+  },
+  "masses": [
+    {
+      "at": [-93, -90, 93, 91],
+      "to": 200,
+      "front": "blinds"
+    },
+    {
+      "at": [-20, -92, -15, 92.6],
+      "to": 199,
+      "front": "slot",
+      "from": 150
+    },
+    {
+      "at": [8, -92, 13, 92.6],
+      "to": 199,
+      "front": "slot",
+      "from": 150
+    },
+    {
+      "at": [-95, -20, 95, -15],
+      "to": 199,
+      "front": "slot",
+      "from": 150
+    },
+    {
+      "at": [-95, 30, 95, 35],
+      "to": 199,
+      "front": "slot",
+      "from": 150
+    },
+    {
+      "at": [-14, -96, 14, -90],
+      "to": 34,
+      "front": "slot"
+    }
+  ]
+}

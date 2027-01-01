@@ -1,0 +1,13 @@
+{
+  "region": "US-NV",
+  "name": "Nevada",
+  "city": "Carson City",
+  "at": [39.1639, -119.76615],
+  "building": {
+    "name": "Nevada State Capitol",
+    "wide": 236,
+    "deep": 93,
+    "turn": 90,
+    "style": "cupola"
+  }
+}

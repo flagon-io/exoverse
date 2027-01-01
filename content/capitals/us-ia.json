@@ -1,0 +1,14 @@
+{
+  "region": "US-IA",
+  "name": "Iowa",
+  "city": "Des Moines",
+  "at": [41.5912, -93.60382],
+  "building": {
+    "name": "Iowa State Capitol",
+    "wide": 370,
+    "deep": 252,
+    "turn": 75,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

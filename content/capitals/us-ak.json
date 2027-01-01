@@ -1,0 +1,13 @@
+{
+  "region": "US-AK",
+  "name": "Alaska",
+  "city": "Juneau",
+  "at": [58.3021, -134.41043],
+  "building": {
+    "name": "Alaska State Capitol",
+    "wide": 188,
+    "deep": 134,
+    "turn": -41.5,
+    "style": "plain"
+  }
+}

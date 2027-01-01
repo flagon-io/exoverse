@@ -1,0 +1,487 @@
+{
+  "no": 2,
+  "series": "elsewhere",
+  "name": "Table Four",
+  "scenes": [
+    {
+      "pages": 16,
+      "get": {"learn": "who/dolores"},
+      "say": "Dolores has this one, at the Last Stop. She tells it late in the story.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "cover": {"title": ["Table", "four"], "issue": "Exoverse: More from out there", "price": "Price: a spoon. Bring it back", "tag": "Breakfast is at eight!", "ink": "#e8384f"},
+          "sound": "diner",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "table-0", "tint": "#865874",
+              "size": [1440, 1800],
+              "seen": "The cover. Dolores, a goldfish in a bowl on two legs, stands with a pot of coffee in front of a table that is laid for four. A black hole is reflected in the glass. On the table is a napkin folded into a ship. One of the spoons is missing.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 168,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91], "b": [93.6, 26, 140.4, 21, 137.7, 82, 90, 86]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 104, -2, 104], "b": [8, 97, 95, 92, 97, 161, 5, 164]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "dolores-0", "tint": "#5c394a",
+              "size": [1280, 1000],
+              "focus": [50, 22],
+              "tallFocus": [22, 50],
+              "seen": "A diner with a neon sign stands chained to the rock at the edge of a black hole.",
+              "words": [{"text": "This is the Last Stop, hon. Next to us is a *black hole,* and next to that there is nothing. We do pancakes.", "at": [11.2, 39.3], "tall": [50, 11], "wide": 27.3, "tallWide": 86}]
+            },
+            {
+              "on": "b",
+              "pic": "dolores-1", "tint": "#d3a981",
+              "size": [1280, 860],
+              "focus": [68, 50],
+              "tallFocus": [66, 50],
+              "seen": "A booking book lies open on the counter. It says: breakfast, 400, with a view, Captain Quorl.",
+              "words": [
+                {"text": "I have *one* large booking. Breakfast, for *four hundred.*", "at": [60.5, 58.5], "tall": [49, 9], "wide": 38.3, "tallWide": 78},
+                {"text": "A captain made it. He was off to look for the edge of the universe.", "at": [55.6, 86.1], "tall": [49, 90], "wide": 43.3, "tallWide": 78}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 170,
+          "wide": {"a": [4, 4, 140, 4, 140, 46, 4, 46], "b": [4, 48.8, 140, 48.8, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 80, 3, 86], "b": [3, 90, 97, 84, 97, 167, 3, 167]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "dolores-2", "tint": "#99574e",
+              "size": [1280, 860],
+              "focus": [50, 45],
+              "seen": "Dolores, a goldfish in a bowl on two legs, stands beside a table that is laid for four. Behind the window chairs and cups drift past.",
+              "words": [
+                {"text": "I took it down 317 years ago. Yes, I’m a *goldfish.* My memory is fine.", "at": [10.6, 17.6], "tall": [27, 15], "wide": 27.3, "tallWide": 46},
+                {"text": "Time goes *slowly* this close to the hole. By my clock it was three weeks ago, on a Tuesday.", "at": [80.4, 82.4], "tall": [69, 72], "wide": 34.3, "tallWide": 54}
+              ],
+              "tallFocus": [50, 45]
+            },
+            {
+              "on": "b",
+              "pic": "dolores-3", "tint": "#995e54",
+              "size": [1600, 720],
+              "focus": [50, 92],
+              "tallFocus": [32, 88],
+              "seen": "A long row of tables along the window, all of them laid. A small robot counts.",
+              "words": [
+                {"text": "So I lay all the tables every morning, and clear them every night. *Clatterbox* is a robot. He counts the spoons. *Out loud.*", "at": [13.3, 72.6], "tall": [29, 16], "wide": 30.3, "tallWide": 50},
+                {"who": "Clatterbox", "text": "Four hundred and eleven spoons! One is *MISSING!*", "at": [66.2, 80.7], "tall": [76, 22], "wide": 27.3, "tallWide": 40, "to": [35, 78]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 262,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 37, 4, 37], "b": [4, 39.8, 69.2, 39.8, 69.2, 86, 4, 86], "c": [74.8, 4, 98.1, 4, 98.1, 27.1, 74.8, 27.1], "d": [100.9, 4, 140, 4, 140, 27.1, 100.9, 27.1], "e": [74.8, 29.9, 140, 29.9, 140, 64.8, 74.8, 64.8], "f": [74.8, 67.6, 111.2, 67.6, 111.2, 86, 74.8, 86], "g": [114, 67.6, 140, 67.6, 140, 86, 114, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 56, 3, 56], "b": [3, 59, 57, 59, 57, 103, 3, 103], "c": [60, 59, 97, 59, 97, 103, 60, 103], "d": [3, 106, 97, 106, 97, 163, 3, 163], "e": [3, 166, 97, 166, 97, 212, 3, 212], "f": [3, 215, 58, 215, 58, 259, 3, 259], "g": [61, 215, 97, 215, 97, 259, 61, 259]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "table-3a", "tint": "#9f7564",
+              "size": [1920, 900],
+              "focus": [50, 50],
+              "tallFocus": [62, 60],
+              "seen": "Three weeks earlier. Paper streamers hang over the counter of the diner, and outside lies a very large white ship with all her lights on. Captain Quorl, a tall bird in a white uniform, bends a very long neck over the booking book. Dolores watches.",
+              "words": [
+                {"text": "That *Tuesday.*", "at": [28.2, 79.2], "tall": [22, 12], "wide": 13.3, "tallWide": 27},
+                {"who": "The captain", "text": "Four hundred. With a *view.*", "at": [75.7, 11.4], "tall": [27, 31], "wide": 24.3, "tallWide": 44, "to": [48, 57]},
+                {"who": "Dolores", "text": "For *when?*", "at": [86.9, 92.1], "tall": [82, 27], "wide": 19, "tallWide": 26, "to": [75, 62]}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "table-3b", "tint": "#83697d",
+              "size": [1100, 860],
+              "focus": [50, 42],
+              "tallFocus": [40, 50],
+              "seen": "The captain, very close, looks to the side.",
+              "words": [{"who": "The captain", "text": "For the way *back.*", "at": [65.4, 75.5], "tall": [50, 88], "wide": 15.3, "tallWide": 44, "to": [41, 54]}]
+            },
+            {
+              "on": "c",
+              "pic": "table-3c", "tint": "#ac7d68",
+              "size": [900, 900],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "Dolores looks at the captain. She says nothing.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "table-3d", "tint": "#f7e8ba",
+              "size": [1500, 940],
+              "focus": [50, 50],
+              "tallFocus": [50, 45],
+              "seen": "The counter from above. She has put down a spoon, and the water runs off it. Its handle is bent into a hook, and it has four small toothmarks. A paper tag hangs from it: 412.",
+              "words": [{"who": "The captain", "text": "It’s *bent.*", "at": [69.5, 88.7], "tall": [82, 86], "wide": 17, "tallWide": 28}]
+            },
+            {
+              "on": "e",
+              "pic": "table-3e", "tint": "#99826a",
+              "size": [1300, 940],
+              "focus": [50, 47],
+              "tallFocus": [50, 50],
+              "seen": "The captain holds the spoon by its handle and looks at it. Dolores looks at the captain.",
+              "words": [
+                {"who": "The captain", "text": "And what do I *do* with it?", "at": [32.8, 14], "tall": [30, 12], "wide": 17.3, "tallWide": 44, "to": [68, 52]},
+                {"who": "Dolores", "text": "You bring it *back.*", "at": [53.4, 82.7], "tall": [30, 90], "wide": 17.3, "tallWide": 42, "to": [31, 64]}
+              ]
+            },
+            {
+              "on": "f",
+              "pic": "table-3f", "tint": "#916b78",
+              "size": [1600, 720],
+              "focus": [100, 50],
+              "tallFocus": [80, 50],
+              "seen": "The ship in the window, with streamers in front of it. The captain has turned around with an open beak.",
+              "loud": [{"text": "Hoooonk", "at": [52, 14], "high": 4.1, "color": "#ffd33a", "tall": [50, 20], "tallHigh": 5.4, "turn": -5, "grow": 1.5}],
+              "words": []
+            },
+            {
+              "on": "g",
+              "pic": "table-3g", "tint": "#f3e1b0",
+              "size": [1100, 720],
+              "focus": [0, 50],
+              "tallFocus": [38, 45],
+              "seen": "The counter again. The book, some confetti, and a wet ring. The spoon isn’t there.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 285,
+          "wide": {"a": [4, 4, 35.2, 4, 35.2, 28.9, 4, 28.9], "b": [38, 4, 69.2, 4, 69.2, 28.9, 38, 28.9], "c": [4, 31.7, 35.2, 31.7, 35.2, 56.7, 4, 56.7], "d": [38, 31.7, 69.2, 31.7, 69.2, 56.7, 38, 56.7], "e": [4, 59.5, 37.5, 59.5, 37.5, 86, 4, 86], "f": [40.3, 59.5, 69.2, 59.5, 69.2, 86, 40.3, 86], "g": [74.8, 4, 106, 4, 106, 28.9, 74.8, 28.9], "h": [108.8, 4, 140, 4, 140, 28.9, 108.8, 28.9], "i": [74.8, 31.7, 106, 31.7, 106, 56.6, 74.8, 56.6], "j": [108.8, 31.7, 140, 31.7, 140, 56.6, 108.8, 56.6], "k": [74.8, 59.4, 102.6, 59.4, 102.6, 86, 74.8, 86], "l": [105.4, 59.4, 140, 59.4, 140, 86, 105.4, 86]},
+          "tall": {"a": [3, 3, 48, 3, 48, 47, 3, 47], "b": [52, 3, 97, 3, 97, 47, 52, 47], "c": [3, 50, 48, 50, 48, 94, 3, 94], "d": [52, 50, 97, 50, 97, 94, 52, 94], "e": [3, 97, 48, 97, 48, 141, 3, 141], "f": [52, 97, 97, 97, 97, 141, 52, 141], "g": [3, 144, 48, 144, 48, 188, 3, 188], "h": [52, 144, 97, 144, 97, 188, 52, 188], "i": [3, 191, 48, 191, 48, 235, 3, 235], "j": [52, 191, 97, 191, 97, 235, 52, 235], "k": [3, 238, 48, 238, 48, 282, 3, 282], "l": [52, 238, 97, 238, 97, 282, 52, 282]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "table-4a", "tint": "#734662",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "A man with a very large pink nose, in a yellow hat, sits at the counter. Behind him a comet goes by outside.",
+              "words": [
+                {"who": "A regular", "text": "They aren’t coming, Dolores.", "at": [18.9, 23.7], "wide": 13.3, "tallWide": 42, "to": [50, 42], "tall": [50, 16]},
+                {"who": "Dolores", "text": "Eggs?", "at": [84.3, 63.4], "wide": 11.3, "tallWide": 42, "tall": [62, 90]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "table-4b", "tint": "#6d4361",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "The same man on the same stool. His hair has gone gray. Behind him a piano goes by.",
+              "words": [{"who": "A regular", "text": "Eggs.", "at": [70.6, 9.9], "wide": 11.3, "tallWide": 42, "to": [50, 42], "tall": [50, 16]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "table-4c", "tint": "#7e455e",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "A young woman with the same nose and the same hat. Behind her goes half a moon.",
+              "words": [
+                {"who": "His daughter", "text": "My father said to sit *here.*", "at": [25.3, 71.7], "wide": 17.3, "tallWide": 42, "to": [50, 42], "tall": [50, 16]},
+                {"who": "Dolores", "text": "Eggs?", "at": [84.3, 63.4], "wide": 11.3, "tallWide": 42, "tall": [62, 90]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "table-4d", "tint": "#7f455f",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "The same woman, now with glasses. A bathtub goes by.",
+              "words": [{"who": "His daughter", "text": "Eggs.", "at": [77.4, 9.8], "wide": 11.3, "tallWide": 42, "to": [50, 42], "tall": [50, 16]}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "table-4e", "tint": "#734258",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "A boy with the nose. The hat comes down over his ears. A rubber duck goes by.",
+              "words": [
+                {"who": "Her grandson", "text": "Grandma says I’m to say they aren’t *coming.*", "at": [55.7, 73.6], "wide": 27.3, "tallWide": 42, "to": [50, 42], "tall": [50, 16]},
+                {"who": "Dolores", "text": "Eggs?", "at": [85.4, 25.6], "wide": 11.3, "tallWide": 42, "tall": [62, 90]}
+              ],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "table-4f", "tint": "#73425a",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "The nose, the hat, and a mustache. Eggs. An umbrella goes by.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "g",
+              "pic": "table-4g", "tint": "#734563",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "The nose, the hat, and a baby, which has the nose. Eggs. A teapot goes by.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "h",
+              "pic": "table-4h", "tint": "#7d4d68",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "The nose, a helmet, and the hat on top of it. Eggs. A door goes by.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "i",
+              "pic": "table-4i", "tint": "#7d4267",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "The nose, the hat, and very red cheeks. The eggs have gone cold. A sofa goes by.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "j",
+              "pic": "table-4j", "tint": "#71415e",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "The nose, the hat, and a watch. Eggs. A grandfather clock goes by.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "k",
+              "pic": "table-4k", "tint": "#77465d",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "The hat from behind. Whoever wears it is reading a very old book with a red cover, and has forgotten the eggs. An anchor goes by.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "l",
+              "pic": "table-4l", "tint": "#724662",
+              "size": [600, 600],
+              "focus": [50, 50],
+              "seen": "A man with the nose and the hat, in the coat of the very first one. A comet goes by, the other way.",
+              "words": [
+                {"who": "Dolores", "text": "Good to see you *again.*", "at": [25.7, 69.9], "tall": [50, 7], "wide": 19.3, "tallWide": 46},
+                {"who": "A man in a hat", "text": "We haven’t met.", "at": [67.4, 9.2], "tall": [50, 35], "wide": 24, "tallWide": 46, "to": [50, 42]},
+                {"who": "Dolores", "text": "No. Eggs?", "at": [85.8, 70.3], "wide": 11.3, "tallWide": 46, "tall": [62, 90]}
+              ],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 112,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 114, -2, 114]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "table-5", "tint": "#352534",
+              "size": [1920, 1080],
+              "focus": [50, 50],
+              "tallFocus": [53, 50],
+              "seen": "Closing time. The diner is dark, and the chairs are up on all of the tables. Only the lamp over table four is on. Dolores sits there, where a guest would sit. In front of her are a cup, a fork, and a napkin that has been folded into a ship. Where the spoon goes there is a gap. Outside there is nothing.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 300,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 28.8, 4, 28.8], "b": [4, 31.6, 39.1, 31.6, 39.1, 60, 4, 60], "c": [41.9, 31.6, 69.2, 31.6, 69.2, 60, 41.9, 60], "d": [4, 62.8, 32.2, 62.8, 32.2, 86, 4, 86], "e": [35, 62.8, 69.2, 62.8, 69.2, 86, 35, 86], "f": [74.8, 4, 140, 4, 140, 48.2, 74.8, 48.2], "g": [74.8, 51, 140, 51, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 52, 3, 52], "b": [3, 55, 47, 55, 47, 103, 3, 103], "c": [50, 55, 97, 55, 97, 103, 50, 103], "d": [3, 106, 97, 106, 97, 200, 3, 200], "e": [58, 178, 99, 178, 99, 206, 58, 206], "f": [3, 209, 97, 209, 97, 251, 3, 251], "g": [3, 254, 97, 254, 97, 297, 3, 297]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "table-6a", "tint": "#d8965d",
+              "size": [1600, 800],
+              "focus": [50, 41],
+              "tallFocus": [50, 45],
+              "seen": "A ballroom on board. Paper garlands with holes in the corners. The captain stands on a chair with a glass, in front of guests who have heard it before.",
+              "loud": [{"text": "Hurrah", "at": [79, 15], "high": 5, "color": "#d8402f", "tall": [82, 18], "tallHigh": 5, "turn": 4}],
+              "words": [{"who": "The captain", "text": "Ladies and gentlemen! The *edge* will be reached in the *morning!*", "at": [24.3, 54.1], "tall": [30, 20], "wide": 24.3, "tallWide": 52, "to": [54, 28]}]
+            },
+            {
+              "on": "b",
+              "pic": "table-6b", "tint": "#d8ae86",
+              "size": [900, 840],
+              "focus": [50, 37],
+              "tallFocus": [45, 42],
+              "seen": "An old lady in the front row moves her lips along with it.",
+              "words": []
+            },
+            {
+              "on": "c",
+              "pic": "table-6c", "tint": "#2c2961",
+              "size": [900, 1100],
+              "focus": [50, 50],
+              "tallFocus": [50, 18],
+              "seen": "The bridge at night. The captain stands there alone, from behind. On the wall are two clocks. On board: 9 years. At home: 317 years.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "table-6d", "tint": "#524865",
+              "size": [1200, 1200],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "A round table from above, and on it a chart of the stars. A line of small crosses goes all the way around, and ends where it began.",
+              "words": []
+            },
+            {
+              "on": "e",
+              "pic": "table-6e", "tint": "#4e5674",
+              "size": [900, 640],
+              "focus": [50, 50],
+              "tallFocus": [45, 45],
+              "seen": "The captain’s hand puts today’s cross on top of the first one.",
+              "words": []
+            },
+            {
+              "on": "f",
+              "pic": "table-6f", "tint": "#775785",
+              "size": [1100, 900],
+              "focus": [50, 0],
+              "tallFocus": [46, 40],
+              "seen": "The last window of the ship. In front of it hangs a lamp that is on. It hangs from the hook of a bent spoon, and on the spoon is a paper tag: 412.",
+              "words": []
+            },
+            {
+              "on": "g",
+              "pic": "table-6g", "tint": "#6d5386",
+              "size": [1100, 700],
+              "focus": [50, 71],
+              "tallFocus": [50, 50],
+              "seen": "A sailor and the captain, on either side of the lamp.",
+              "words": [
+                {"who": "A sailor", "text": "We’ve got proper hooks for that, captain.", "at": [15.2, 16.8], "tall": [24, 18], "wide": 21.3, "tallWide": 44, "to": [21, 70]},
+                {"who": "The captain", "text": "Leave it. It isn’t *ours.*", "at": [58.6, 86], "tall": [68, 90], "wide": 15.3, "tallWide": 48, "to": [79, 34]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 313,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 40, 4, 40], "b": [4, 42.8, 69.2, 42.8, 69.2, 86, 4, 86], "c": [74.8, 4, 103.9, 4, 103.9, 28.4, 74.8, 28.4], "d": [106.7, 4, 140, 4, 140, 28.4, 106.7, 28.4], "e": [74.8, 31.2, 140, 31.2, 140, 59.3, 74.8, 59.3], "f": [74.8, 62.1, 140, 62.1, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 70, 3, 70], "b": [3, 73, 49, 73, 49, 120, 3, 120], "c": [52, 73, 97, 73, 97, 120, 52, 120], "d": [3, 123, 97, 123, 97, 175, 3, 175], "e": [3, 178, 97, 178, 97, 234, 3, 234], "f": [-2, 237, 102, 237, 102, 315, -2, 315]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "table-7a", "tint": "#946858",
+              "size": [1280, 860],
+              "focus": [50, 31],
+              "tallFocus": [58, 45],
+              "seen": "Clatterbox, a small robot, stands on a crate at the counter and holds up a form. It has two boxes: lost, and stolen.",
+              "words": [{"who": "Clatterbox", "text": "Four hundred and eleven! And number four hundred and *twelve,* bent. It isn’t ours. But I had *counted* it!", "at": [28.7, 76.4], "tall": [34, 20], "wide": 30.3, "tallWide": 66, "to": [61, 44]}]
+            },
+            {
+              "on": "b",
+              "pic": "table-7b", "tint": "#ebdbb8",
+              "size": [960, 860],
+              "focus": [50, 42],
+              "tallFocus": [45, 35],
+              "seen": "The form, close. Cutlery, missing: one spoon, bent, no. 412. Lost? Stolen? Neither box is ticked.",
+              "words": [{"who": "Clatterbox", "text": "I have been meaning to ask for *three weeks.*", "at": [51.7, 91.3], "tall": [50, 93], "wide": 34.3, "tallWide": 46}]
+            },
+            {
+              "on": "c",
+              "pic": "table-7c", "tint": "#ebdcb7",
+              "size": [960, 860],
+              "focus": [50, 64],
+              "tallFocus": [30, 55],
+              "seen": "Dolores’s hand draws a third box under the other two. It isn’t quite square.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "table-7d", "tint": "#7c576f",
+              "size": [1100, 860],
+              "focus": [50, 100],
+              "tallFocus": [45, 55],
+              "seen": "The form has three boxes now. Next to the last one it says, by hand: Out. Clatterbox reads it.",
+              "words": [{"who": "Clatterbox", "text": "*Out.*", "at": [53.3, 10.7], "tall": [84, 28], "wide": 11, "tallWide": 24, "to": [71, 62]}]
+            },
+            {
+              "on": "e",
+              "pic": "table-7e", "tint": "#945149",
+              "size": [1500, 860],
+              "focus": [50, 84],
+              "tallFocus": [35, 60],
+              "seen": "Dolores lays a table. Next to her stands a tower of cups. Clatterbox watches from behind.",
+              "words": [
+                {"who": "Clatterbox", "text": "And when is it *due?*", "at": [17.4, 82.6], "tall": [24, 12], "wide": 15.3, "tallWide": 40, "to": [38, 84]},
+                {"who": "Dolores", "text": "*Breakfast.*", "at": [77.6, 74.4], "tall": [66, 30], "wide": 17.3, "tallWide": 36, "to": [39, 40]}
+              ]
+            },
+            {
+              "on": "f",
+              "pic": "table-7f", "tint": "#9a6252",
+              "size": [1920, 800],
+              "focus": [50, 50],
+              "tallFocus": [49, 40],
+              "seen": "The diner from outside, at night. Behind the window, small, the two of them lay the tables from both ends toward the middle. In the black sky above it, no larger than a crumb, is a yellow light.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 168,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 78, 3, 84], "b": [3, 88, 97, 82, 97, 165, 3, 165]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "dolores-4", "tint": "#ac7c67",
+              "size": [1280, 860],
+              "focus": [59, 50],
+              "tallFocus": [58, 50],
+              "seen": "Dolores behind the counter, listening to somebody who sits in front of it.",
+              "words": [
+                {"who": "A regular", "text": "They aren’t *coming,* Dolores.", "at": [63.4, 4.6], "tall": [30, 11], "wide": 27.3, "to": [1, 45], "tallWide": 56},
+                {"who": "Dolores", "text": "They said breakfast. It is ten past *eight.*", "at": [58.6, 91.4], "tall": [66, 87], "wide": 24.3, "tallWide": 52, "to": [64, 54]}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "dolores-5", "tint": "#aa7e67",
+              "size": [1280, 860],
+              "moves": true,
+              "focus": [42, 50],
+              "tallFocus": [42, 50],
+              "seen": "Dolores looks straight at you over the counter, and nearly smiles.",
+              "words": [{"who": "Dolores", "text": "Just you? Sit down, *hon.* I have three hundred and ninety-nine free.", "at": [58.3, 89.8], "tall": [62, 88], "wide": 21.3, "tallWide": 60, "to": [45, 63]}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "w1281061870",
+  "name": "World Trade Center at City Creek",
+  "say": "Brown granite in narrow ribs, and terraces that step down towards State Street.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "World Trade Center at City Creek", "by": "Beneathtimp", "license": "CC0", "at": "https://commons.wikimedia.org/wiki/File:World_Trade_Center_at_City_Creek_-_Salt_Lake_City,_Utah_-_14_July_2024.jpg" },
+    { "what": "Slc world trade center", "by": "Ricardo630", "license": "CC BY-SA 3.0", "at": "https://commons.wikimedia.org/wiki/File:Slc_world_trade_center.jpg" }
+  ],
+  "fronts": {
+    "ribs": {
+      "wall": "#3b3640",
+      "glass": "#4c4a58",
+      "bay": 5.6,
+      "floor": 12.5,
+      "pane": [1, 0.66],
+      "rib": { "wide": 2.1, "out": 1.6, "color": "#a87460" },
+      "cap": { "high": 9, "out": 1.8, "color": "#a87460" },
+      "above": 9
+    },
+    "spine": {
+      "wall": "#a87460",
+      "of": "ashlar",
+      "glass": "#3f3c48",
+      "bay": 13,
+      "floor": 12.5,
+      "pane": [0.72, 0.7]
+    },
+    "terrace": {
+      "wall": "#b07d68",
+      "of": "ashlar",
+      "glass": "#443f49",
+      "bay": 17,
+      "floor": 16,
+      "pane": [0.76, 0.5],
+      "cap": { "high": 3, "out": 1.4, "color": "#c4927c" }
+    }
+  },
+  "masses": [
+    {
+      "at": [-27, -68, 13, 62],
+      "to": 278,
+      "front": "ribs",
+      "cut": 3
+    },
+    {
+      "at": [-111, -66, -67, 62],
+      "to": 278,
+      "front": "ribs",
+      "cut": 3
+    },
+    {
+      "at": [-67, -79, -27, 86],
+      "to": 300,
+      "front": "spine",
+      "top": { "kind": "gable", "rise": 21, "to": "n", "color": "#6d5a58" }
+    },
+    {
+      "at": [13, -33, 77, 59],
+      "to": 66,
+      "front": "terrace"
+    },
+    {
+      "at": [13, -50, 44, -28],
+      "to": 55,
+      "front": "terrace"
+    },
+    {
+      "at": [44, -33, 77, -17],
+      "to": 55,
+      "front": "terrace"
+    },
+    {
+      "at": [77, -19, 108, 59],
+      "to": 55,
+      "front": "terrace"
+    },
+    {
+      "at": [44, -50, 77, -33],
+      "to": 44,
+      "front": "terrace"
+    },
+    {
+      "at": [77, -34, 110, -17],
+      "to": 44,
+      "front": "terrace"
+    },
+    {
+      "at": [108, -19, 140, 59],
+      "to": 44,
+      "front": "terrace"
+    },
+    {
+      "at": [-27, -79, 46, -42],
+      "to": 44,
+      "front": "terrace"
+    }
+  ]
+}

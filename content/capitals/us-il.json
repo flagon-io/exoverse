@@ -1,0 +1,13 @@
+{
+  "region": "US-IL",
+  "name": "Illinois",
+  "city": "Springfield",
+  "at": [39.79846, -89.65492],
+  "building": {
+    "name": "Illinois State Capitol",
+    "wide": 366,
+    "deep": 289,
+    "turn": -89,
+    "style": "dome"
+  }
+}

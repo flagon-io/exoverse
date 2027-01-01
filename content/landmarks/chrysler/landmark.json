@@ -1,0 +1,17 @@
+{
+  "added": { "by": "syntaqx", "on": "2026-12-28" },
+  "credit": {
+    "what": "Chrysler Building",
+    "by": "NanoRay",
+    "at": "https://sketchfab.com/3d-models/chrysler-building-26be9287b12d4234af009e4162135897",
+    "license": "CC BY 4.0",
+    "changed": "A fifth wider, in our colors and with our ink"
+  },
+  "ink": 35,
+  "cut": {
+    "faces": 19000,
+    "feet": [0, 1046],
+    "wide": 1.2,
+    "colors": { "color_10988977": "#aebbc4", "color_11499872": "#c98f6e", "color_12568524": "#dfe8ec", "color_16448250": "#e4e0d6", "color_2829873": "#5f6673" }
+  }
+}

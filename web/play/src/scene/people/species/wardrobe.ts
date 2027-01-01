@@ -1,0 +1,89 @@
+/** Hats and things to carry, for anybody. A hat is drawn for a head that is 1 wide, on y 0; a thing hangs down from a hand of 0.3, at the origin. */
+import * as T from 'three'
+import { ball, block, type Build, deep, egg, hem, INK, loft, type Lump, type Motion, paint, plate, slab, stroke, WHITE, worm } from './kit'
+
+type Draw = (c: Lump, color: T.Color) => unknown
+const ROUND = { soft: 2, sides: 20 }
+const [STEEL, WOOD, BROWN, STRAW, GOLD, RED] = ['#b9c0c8', '#8a5a3c', '#4a2c22', '#f0d48a', '#ffd84a', '#d5402f'].map(paint)
+const cup = (c: Lump, x: number, y: number, z: number, r: number, h: number, color: T.Color, fill?: T.Color) => { c.add(loft([[y, r * 0.86, r * 0.86, z, x], [y + h, r, r, z, x]], ROUND), color); if (fill) c.add(loft([[y + h - 0.02, r * 0.84, r * 0.84, z, x], [y + h + 0.02, r * 0.84, r * 0.84, z, x]], ROUND), fill) }
+
+/** high: how much taller one is with it. */
+export const HATS: Record<string, { high: number; draw: Draw }> = {
+  bowler: { high: 1, draw: (c, color) => c.add(loft([[-0.1, 1.2, 1.2], [-0.04, 1.42, 1.42], [0.06, 1.44, 1.44]], ROUND), color).add(loft([[0, 1.0, 1.0], [0.5, 1.0, 1.0], [0.9, 0.7, 0.7], [1.02, 0.2, 0.2]], ROUND), color).add(loft([[0.03, 1.04, 1.04], [0.26, 1.04, 1.04]], ROUND), deep(color, 0.55)).ink(hem([0.06, 1.44, 1.44], ROUND)) },
+  party: { high: 1.7, draw: (c, color) => c.add(loft([[-0.12, 0.72, 0.72], [1.5, 0.03, 0.03]], ROUND), color).add(ball(0.4, 0.4, 0.4, [0, 1.55, 0], 9), WHITE).add(loft([[0.3, 0.6, 0.6], [0.48, 0.52, 0.52]], ROUND), WHITE) },
+  cone: { high: 1.7, draw: (c) => c.add(block(1.9, 0.14, 1.9, [0, -0.02, 0], { soft: 6 }), paint('#ff7a2a')).add(loft([[0, 0.72, 0.72], [1.7, 0.14, 0.14]], ROUND), paint('#ff7a2a')).add(loft([[0.55, 0.56, 0.56], [0.95, 0.42, 0.42]], ROUND), WHITE) },
+  beret: { high: 0.7, draw: (c, color) => c.put({ x: 0.2, turn: [0, 0, -0.2] }, () => c.add(egg({ w: 1.25, h: 0.36, d: 1.2, y: 0.2, soft: 2, up: 2.4 }).solid(20, 10), color).add(worm([[0, 0.5, 0], [0.04, 0.8, 0]], [0.07, 0.05], { sides: 6 }), deep(color, 0.55))) },
+  straw: { high: 0.7, draw: (c, color) => c.add(loft([[-0.12, 1.5, 1.5], [-0.05, 2.0, 2.0], [0.02, 2.02, 2.02], [0.1, 1.0, 1.0]], { soft: 2, sides: 26 }), STRAW).add(loft([[0, 0.98, 0.98], [0.55, 0.86, 0.86], [0.72, 0.5, 0.5]], ROUND), STRAW).add(loft([[0.06, 1.02, 1.02], [0.28, 0.98, 0.98]], ROUND), color).ink(hem([0.02, 2.02, 2.02], { soft: 2, sides: 26 })) },
+  pan: { high: 0.7, draw: (c) => c.add(loft([[-0.1, 1.08, 1.08], [0.6, 0.96, 0.96], [0.66, 0.8, 0.8]], ROUND), STEEL).add(worm([[0, 0.1, 0.9], [0.2, 0.14, 2.2]], [0.11, 0.13], { sides: 7 }), INK).ink(hem([-0.02, 1.09, 1.09], ROUND)) },
+  crown: { high: 0.8, draw: (c) => { c.add(loft([[-0.12, 0.92, 0.92], [0.34, 0.98, 0.98]], { ...ROUND, open: true, thick: 0.1 }), GOLD); for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.283; c.add(loft([[0.3, 0.24, 0.07], [0.78, 0.02, 0.02]], { soft: 3, sides: 6 }).map((g) => g.rotateY(-a).translate(Math.sin(a) * 0.93, 0, -Math.cos(a) * 0.93)), GOLD) } } },
+  pot: { high: 1.6, draw: (c) => { c.add(loft([[-0.1, 0.5, 0.5], [0.5, 0.68, 0.68], [0.7, 0.74, 0.74]], ROUND), paint('#c8693a')); for (const [x, t] of [[-0.3, -0.7], [0, 0.1], [0.3, 0.8], [0.1, -0.3]]) c.add(worm([[x * 0.4, 0.6, 0], [x + t * 0.3, 1.2, 0.1], [x + t, 1.5, 0]], [0.1, 0.24, 0.03], { sides: 6, flat: 0.4 }), paint('#5fae5a')) } },
+  fish: { high: 0.8, draw: (c) => c.put({ y: 0.32, turn: [0, 0.5, 0] }, () => c.add(egg({ w: 1.3, h: 0.42, d: 0.38, soft: 2.1, up: 2.1 }).solid(18, 10), paint('#7fb0c8')).add(loft([[-0.5, 0.06, 0.06], [0, 0.2, 0.08], [0.5, 0.06, 0.06]], { sides: 8 }).map((g) => g.translate(1.4, 0, 0)), paint('#5a8aa8')).add(plate(0.24, 0.24, [-0.85, 0.1, -0.36], { soft: 2 }), WHITE).add(plate(0.11, 0.11, [-0.85, 0.1, -0.375], { soft: 2 }), INK)) },
+  // from here on they come with a job
+  top: { high: 1.9, draw: (c, color) => c.add(loft([[-0.1, 1.2, 1.2], [-0.04, 1.42, 1.42], [0.06, 1.44, 1.44]], ROUND), color).add(loft([[0, 0.92, 0.92], [1.2, 0.9, 0.9], [1.85, 1.06, 1.06], [1.9, 0.98, 0.98]], ROUND), color).add(loft([[0.05, 0.95, 0.95], [0.4, 0.94, 0.94]], ROUND), RED).ink(hem([0.06, 1.44, 1.44], ROUND), hem([1.86, 1.06, 1.06], ROUND)) },
+  chef: { high: 1.8, draw: (c) => { c.add(loft([[-0.14, 0.98, 0.98], [0.62, 0.92, 0.92]], ROUND), WHITE).ink(hem([0.62, 0.94, 0.94], ROUND)); for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.283; c.add(ball(1.2, 1.05, 1.2, [Math.sin(a) * 0.62, 1.15 + (i % 2) * 0.12, Math.cos(a) * 0.62], 11), WHITE) } } },
+  captain: { high: 0.8, draw: (c) => c.add(loft([[-0.12, 1.02, 1.02], [0.26, 1.02, 1.02]], ROUND), paint('#22304a')).add(loft([[0.24, 1.0, 1.0], [0.5, 1.4, 1.36], [0.66, 1.36, 1.3], [0.78, 0.9, 0.86]], ROUND), WHITE).ink(hem([0.5, 1.41, 1.37], ROUND)).add(slab([[-0.75, -0.1], [0.75, -0.1], [0.6, -0.24], [-0.6, -0.24]], -1.42, 0.55), INK).add(ball(0.36, 0.36, 0.12, [0, 0.16, -1.02], 9), GOLD) },
+  trucker: { high: 0.8, draw: (c, color) => c.add(egg({ w: 1.06, h: 0.8, d: 1.06, y: 0, soft: 2.2, up: 2.2 }).shell({ low: () => -0.06, off: 0.01, sides: 24, rows: 7 }), color).add(slab([[-0.62, -0.02], [0.62, -0.02], [0.56, -0.14], [-0.56, -0.14]], -1.85, 0.95), deep(color, 0.7)).add(plate(0.7, 0.44, [0, 0.36, -1.0], { soft: 4 }), WHITE).add(ball(0.2, 0.14, 0.2, [0, 0.8, 0], 8), deep(color, 0.7)) },
+  pirate: { high: 1.1, draw: (c) => c.add(slab([[-1.7, 0.1], [-1.2, -0.12], [1.2, -0.12], [1.7, 0.1], [1.1, 0.8], [0, 1.12], [-1.1, 0.8]], -0.72, 0.16), INK).add(slab([[-1.7, 0.1], [-1.2, -0.12], [1.2, -0.12], [1.7, 0.1], [1.1, 0.7], [-1.1, 0.7]], 0.56, 0.16), INK).add(loft([[-0.1, 0.95, 0.7], [0.7, 0.7, 0.5]], ROUND), INK).add(ball(0.42, 0.42, 0.1, [0, 0.55, -0.76], 10), WHITE).add(stroke([[-0.4, 0.1], [0, 0.22], [0.4, 0.1]], 0.1, -0.78, 0.08), WHITE) },
+  nightcap: { high: 1, draw: (c, color) => c.add(loft([[-0.14, 1.04, 1.04], [0.14, 1.04, 1.04]], ROUND), WHITE).add(worm([[0, 0, 0], [0.1, 0.8, 0.1], [0.8, 0.9, 0.2], [1.3, 0.1, 0.3]], [0.95, 0.66, 0.32, 0.1], { sides: 12 }), color).add(ball(0.42, 0.42, 0.42, [1.35, -0.12, 0.3], 9), WHITE) },
+  visor: { high: 0.3, draw: (c) => c.add(loft([[-0.1, 1.06, 1.06], [0.16, 1.06, 1.06]], { ...ROUND, open: true, thick: 0.08 }), INK).add(slab([[-0.85, 0.0], [0.85, 0.0], [0.7, -0.14], [-0.7, -0.14]], -1.8, 0.85), paint('#4fae6a')) },
+  goggles: { high: 0.2, draw: (c) => { c.add(loft([[-0.14, 1.07, 1.07], [0.14, 1.07, 1.07]], ROUND), BROWN); for (const k of [-1, 1]) c.add(loft([[0, 0.4, 0.4], [0.22, 0.36, 0.36]], ROUND).map((g) => g.rotateX(-Math.PI / 2).translate(k * 0.44, 0.06, -1.0)), STEEL).add(plate(0.5, 0.5, [k * 0.44, 0.06, -1.24], { soft: 2 }), paint('#7bff4a')) } },
+  ribbon: { high: 0.4, draw: (c, color) => { for (const k of [-1, 1]) c.add(egg({ w: 0.46, h: 0.3, d: 0.16, soft: 2.4 }).solid(12, 8).map((g) => g.rotateZ(k * 0.4).translate(k * 0.46, 0.2, 0)), color); c.add(ball(0.3, 0.3, 0.3, [0, 0.12, 0], 9), deep(color, 0.7)) } },
+}
+
+const grip = (c: Lump, h: number) => c.add(worm([[0, -h, -0.22], [0, 0.02, -0.1], [0, 0.02, 0.1], [0, -h, 0.22]], [0.035, 0.035], { sides: 6 }), INK)
+const swing = (o: T.Object3D, m: Motion) => void o.rotation.set(Math.sin(m.phase) * 0.3 * m.going + Math.sin(m.time * 1.3) * 0.04, 0, Math.sin(m.time * 0.9) * 0.05)
+/** live: what one does with it while nothing else happens. */
+export const THINGS: Record<string, { draw: Draw; live?: (o: T.Object3D, m: Motion) => void }> = {
+  bag: { live: swing, draw: (c, color) => grip(c, 0.42).add(loft([[-1.35, 0.24, 0.42], [-0.4, 0.3, 0.5]], { soft: 6 }), color).add(loft([[-0.42, 0.12, 0.12, -0.18], [0.05, 0.1, 0.1, -0.3]], ROUND), paint('#e8c07a')).add(ball(0.34, 0.34, 0.34, [0.02, -0.36, 0.16], 9), paint('#5fae5a')).add(plate(0.3, 0.3, [0, -0.9, -0.52], { soft: 2 }), WHITE) },
+  case: { live: swing, draw: (c) => grip(c, 0.24).add(block(0.3, 0.8, 1.2, [0, -0.62, 0], { soft: 7, bevel: 0.07 }), paint('#7a4a34')).add(block(0.33, 0.1, 1.22, [0, -0.45, 0], { soft: 7 }), BROWN) },
+  mug: { live: (o, m) => { const k = Math.max(0, Math.sin(m.time * 0.6) * 5 - 4) * (1 - m.say); o.position.y += k * 0.5; o.rotation.x = k * 0.3 }, draw: (c, color) => cup(c, 0, -0.2, -0.2, 0.23, 0.44, color, BROWN) },
+  umbrella: { live: swing, draw: (c, color) => c.add(worm([[0, 0.3, 0], [0, -1.3, 0]], [0.04, 0.04], { sides: 6 }), INK).add(loft([[-1.2, 0.05, 0.05], [-0.95, 0.1, 0.1], [-0.05, 0.19, 0.19], [0, 0.08, 0.08]], { soft: 2, sides: 8 }), color) },
+  balloon: { live: (o, m) => void o.rotation.set(m.going * 0.35 + Math.sin(m.time * 0.9) * 0.05, 0, Math.sin(m.time * 0.7) * 0.09), draw: (c, color) => c.add(worm([[0, 0, 0], [0.12, 1.6, 0.05], [0.05, 3.4, 0]], [0.018, 0.018], { sides: 4 }), INK).add(egg({ w: 0.62, h: 0.74, d: 0.62, y: 4.1, soft: 2, up: 2, jaw: (s) => 1 - 0.25 * Math.max(0, -s) }).solid(18, 12), color).add(ball(0.18, 0.26, 0.06, [-0.22, 4.4, -0.54], 8), WHITE) },
+  paper: { live: (o, m) => void o.rotation.set(0, 0, m.say * Math.sin(m.time * 9) * 0.3), draw: (c) => c.put({ turn: [0.5, 0, 0.3] }, () => c.add(loft([[-0.55, 0.13, 0.13], [0.55, 0.13, 0.13]], ROUND), WHITE).ink(hem([0.1, 0.13, 0.13], ROUND), hem([0.22, 0.13, 0.13], ROUND))) },
+  herring: { live: (o, m) => { swing(o, m); o.rotation.z += Math.max(0, Math.sin(m.time * 0.8) * 6 - 5) * Math.sin(m.time * 24) * 0.4 }, draw: (c) => c.add(worm([[0, 0.1, 0], [0, -0.4, 0]], [0.02, 0.02], { sides: 4 }), INK).add(egg({ w: 0.12, h: 0.56, d: 0.26, y: -0.9, soft: 2, up: 2 }).solid(12, 10), paint('#7fb0c8')).add(loft([[-1.7, 0.03, 0.26], [-1.4, 0.05, 0.06]], { sides: 8 }), paint('#5a8aa8')) },
+  lamp: { live: swing, draw: (c) => grip(c, 0.2).add(loft([[-0.86, 0.26, 0.26], [-0.78, 0.26, 0.26]], { soft: 4 }), INK).add(loft([[-0.8, 0.18, 0.18], [-0.35, 0.18, 0.18]], { soft: 4 }), paint('#ffe08a')).add(loft([[-0.36, 0.3, 0.3], [-0.16, 0.08, 0.08]], { soft: 4 }), INK) },
+  // and these belong to somebody
+  wrench: { live: (o, m) => { const k = (m.time * 0.45) % 1; const up = k < 0.35 ? Math.sin((k / 0.35) * Math.PI) : 0; o.position.y += up * 1.5; o.rotation.set(k < 0.35 ? (k / 0.35) * 12.566 : 0, 0, 0) }, draw: (c) => c.add(block(0.14, 1.5, 0.24, [0, 0, 0], { soft: 5, bevel: 0.05 }), STEEL).add(slab([[-0.36, 0.7], [-0.1, 0.62], [0.1, 0.62], [0.36, 0.7], [0.4, 1.14], [0.18, 1.2], [0.14, 0.94], [-0.14, 0.94], [-0.18, 1.2], [-0.4, 1.14]], -0.09, 0.18).rotateY(Math.PI / 2), STEEL).add(ball(0.2, 0.44, 0.46, [0, -0.78, 0], 9), STEEL) },
+  ladle: { live: (o, m) => void o.rotation.set(-0.5 + Math.sin(m.time * 2.2) * 0.16, 0, Math.cos(m.time * 2.2) * 0.16), draw: (c) => c.add(worm([[0, 0.3, 0], [0, -1.3, 0]], [0.05, 0.05], { sides: 6 }), STEEL).add(loft([[-1.62, 0.14, 0.14, -0.2], [-1.5, 0.28, 0.28, -0.2], [-1.3, 0.32, 0.32, -0.2]], ROUND), STEEL).add(loft([[-1.32, 0.27, 0.27, -0.2], [-1.28, 0.27, 0.27, -0.2]], ROUND), paint('#8fd66a')) },
+  coffee: { live: (o, m) => { o.rotation.x = 0.1 + Math.max(0, Math.min(1, Math.sin(m.time * 0.7) * 4 - 2)) * 0.6 }, draw: (c) => c.add(worm([[0, 0.05, 0.1], [0, 0.02, -0.12], [0, -0.35, -0.16], [0, -0.55, -0.3]], [0.06, 0.07, 0.06, 0.06], { sides: 7 }), INK).add(loft([[-0.95, 0.4, 0.4, -0.62], [-0.55, 0.44, 0.44, -0.62], [-0.2, 0.26, 0.26, -0.62], [-0.02, 0.3, 0.3, -0.62]], ROUND), paint('#d8e8f0')).add(loft([[-0.96, 0.41, 0.41, -0.62], [-0.52, 0.45, 0.45, -0.62]], ROUND), BROWN).add(loft([[-0.04, 0.31, 0.31, -0.62], [0.06, 0.2, 0.2, -0.62]], ROUND), INK) },
+  bottle: { live: (o, m) => void (o.rotation.x = Math.sin(m.time * 1.4) * 0.12), draw: (c, color) => c.add(loft([[-0.6, 0.22, 0.22], [0.15, 0.22, 0.22], [0.4, 0.09, 0.09], [0.72, 0.08, 0.08]], ROUND), paint('#4a8f6a')).add(loft([[-0.42, 0.235, 0.235], [0.0, 0.235, 0.235]], ROUND), WHITE).add(ball(0.18, 0.16, 0.18, [0, 0.74, 0], 7), color) },
+  rag: { live: (o, m) => { o.position.x += Math.sin(m.time * 5) * 0.18 * (1 - m.going); o.position.z += Math.cos(m.time * 5) * 0.12 * (1 - m.going) }, draw: (c) => c.add(ball(0.5, 0.4, 0.44, [0, -0.1, 0], 7), WHITE).add(worm([[0, -0.1, 0], [0.1, -0.5, 0], [0.04, -0.9, 0.05]], [0.2, 0.24, 0.05], { sides: 7, flat: 0.4 }), WHITE) },
+  flag: { live: (o, m) => void o.rotation.set(m.going * 0.2, Math.sin(m.time * 1.1) * 0.35, Math.sin(m.time * 1.7) * 0.12), draw: (c) => c.add(worm([[0, -1.0, 0], [0, 3.8, 0]], [0.05, 0.05], { sides: 6 }), WOOD).add(slab([[0.04, 2.7], [1.7, 2.95], [1.35, 3.25], [1.7, 3.62], [0.04, 3.7]], -0.03, 0.06), GOLD).ink([[0.04, 2.7, -0.04], [1.7, 2.95, -0.04], [1.35, 3.25, -0.04], [1.7, 3.62, -0.04], [0.04, 3.7, -0.04]]) },
+  camera: { live: (o, m) => { o.position.y += Math.max(0, Math.min(1, Math.sin(m.time * 0.8) * 4 - 2.4)) * 0.9 }, draw: (c) => c.add(block(0.8, 0.5, 0.34, [0, 0, -0.2], { soft: 6, bevel: 0.06 }), INK).add(loft([[0, 0.2, 0.2], [0.26, 0.2, 0.2]], ROUND).map((g) => g.rotateX(-Math.PI / 2).translate(0, -0.02, -0.36)), STEEL).add(block(0.22, 0.14, 0.2, [0.22, 0.3, -0.2]), STEEL) },
+  sock: { live: swing, draw: (c, color) => c.add(worm([[0, 0.1, 0], [0, -0.7, 0], [0, -1.05, -0.06], [0, -1.12, -0.5]], [0.17, 0.17, 0.2, 0.16], { sides: 9, flat: 0.6 }), color).add(loft([[-0.02, 0.2, 0.14], [0.14, 0.2, 0.14]], ROUND), WHITE).add(ball(0.3, 0.32, 0.3, [0, -1.12, -0.54], 8), WHITE) },
+  kite: { live: (o, m) => void o.rotation.set(0.3 + Math.sin(m.time * 0.9) * 0.06, 0, Math.sin(m.time * 0.7) * 0.16), draw: (c, color) => c.add(worm([[0, 0, 0], [0.2, 2, 0.1], [0, 5, 0]], [0.02, 0.02], { sides: 4, steps: 8 }), INK).add(slab([[0, 4.4], [0.9, 5.5], [0, 6.2]], -0.04, 0.08), color).add(slab([[0, 4.4], [0, 6.2], [-0.9, 5.5]], -0.04, 0.08), GOLD).ink([[0, 4.4, -0.05], [0.9, 5.5, -0.05], [0, 6.2, -0.05], [-0.9, 5.5, -0.05], [0, 4.4, -0.05]]).add(worm([[0, 4.4, 0], [0.2, 3.9, 0], [-0.1, 3.5, 0]], [0.05, 0.05], { sides: 5 }), RED) },
+  cane: { live: (o, m) => void (o.rotation.x = Math.sin(m.phase) * 0.35 * m.going), draw: (c) => c.add(worm([[0, 0.1, 0.24], [0, 0.26, 0.1], [0, 0.1, -0.04], [0, -1.9, -0.04]], [0.06, 0.07, 0.06, 0.05], { sides: 7 }), WOOD).add(ball(0.16, 0.16, 0.16, [0, -1.9, -0.04], 7), GOLD) },
+  knitting: { live: (o, m) => void o.rotation.set(Math.sin(m.time * 11) * 0.09, 0, Math.cos(m.time * 11) * 0.09), draw: (c, color) => c.add(worm([[-0.5, 0.4, -0.2], [0.3, -0.1, -0.2]], [0.035, 0.035], { sides: 5 }), STEEL).add(worm([[0.5, 0.4, -0.2], [-0.3, -0.1, -0.2]], [0.035, 0.035], { sides: 5 }), STEEL).add(worm([[0, 0, -0.2], [0.05, -0.8, -0.24], [-0.05, -1.7, -0.1]], [0.36, 0.36, 0.36], { sides: 8, flat: 0.2 }), color).ink([[-0.3, -0.5, -0.3], [0.3, -0.5, -0.3]], [[-0.3, -1, -0.3], [0.3, -1, -0.3]]) },
+  book: { live: (o, m) => void o.rotation.set(0.1 + Math.max(0, Math.sin(m.time * 0.9) * 5 - 4) * 0.4, 0, 0), draw: (c, color) => c.put({ z: -0.3, turn: [0.9, 0, 0] }, () => { for (const k of [-1, 1]) c.put({ turn: [0, 0, k * 0.16] }, () => c.add(block(0.72, 0.08, 1.0, [k * 0.38, 0, 0], { soft: 7, bevel: 0.02 }), color).add(block(0.64, 0.12, 0.9, [k * 0.36, 0.07, 0], { soft: 7, bevel: 0.02 }), WHITE)) }) },
+  watch: { live: (o, m) => { o.position.y += Math.max(0, Math.min(1, Math.sin(m.time * 1.6) * 5 - 3)) * 1.1 }, draw: (c) => c.add(worm([[0, 0.1, 0], [0.05, -0.25, 0]], [0.03, 0.03], { sides: 5 }), GOLD).add(plate(0.62, 0.62, [0.05, -0.55, -0.02], { soft: 2, deep: 0.16 }), GOLD).add(plate(0.48, 0.48, [0.05, -0.55, -0.06], { soft: 2 }), WHITE).ink([[0.05, -0.38, -0.07], [0.05, -0.55, -0.07], [0.18, -0.6, -0.07]]) },
+  foam: { live: (o, m) => { o.position.y += 0.5 + Math.abs(Math.sin(m.time * 3.4)) * 0.6; o.rotation.z = Math.sin(m.time * 3.4) * 0.3 }, draw: (c, color) => c.add(block(0.95, 1.0, 0.36, [0, 0.4, 0], { soft: 4, bevel: 0.1 }), color).add(block(0.32, 1.1, 0.34, [-0.16, 1.2, 0], { soft: 4, bevel: 0.1 }), color).add(block(0.3, 0.46, 0.3, [0.56, 0.5, 0], { soft: 4, bevel: 0.1 }), color).ink([[-0.3, 0.45, -0.19], [0.36, 0.45, -0.19]], [[-0.3, 0.2, -0.19], [0.36, 0.2, -0.19]]) },
+  horn: { live: (o, m) => void o.rotation.set(-0.2 + Math.sin(m.time * 4.2) * 0.16, 0, 0), draw: (c) => c.add(worm([[0, 0.3, 0.3], [0, 0, 0], [0, 0.1, -0.6]], [0.06, 0.08, 0.1], { sides: 8 }), GOLD).add(loft([[0, 0.12, 0.12], [0.4, 0.2, 0.2], [0.66, 0.48, 0.48]], { ...ROUND, open: true, thick: 0.05 }).map((g) => g.rotateX(-Math.PI / 2).translate(0, 0.1, -0.5)), GOLD) },
+  spear: { draw: (c) => c.add(worm([[0, -1.5, 0], [0, 2, 0]], [0.05, 0.05], { sides: 6 }), WOOD) },
+}
+
+/** Puts on what is said, and gives back how much taller that makes somebody and how the thing is moved. given: they have it by name, so it finds a place on anybody. */
+export function wear(b: Build, hat: string | null, thing: string | null, [hatColor, thingColor]: [string, string], tilt = 0, given = false) {
+  let high = 0
+  const { hat: head, hand } = given ? { ...b.spots.given, ...b.spots } : b.spots
+  if (hat && head) {
+    const { on, at, wide } = head
+    b.part(at, (c) => c.put({ size: wide }, () => HATS[hat].draw(c, paint(hatColor))), on).rotation.z = tilt
+    high = HATS[hat].high * wide
+  }
+  if (!thing || !hand) return { high }
+  const { on, at, wide } = hand
+  const { draw, live } = THINGS[thing]
+  const o = b.part(at, (c) => c.put({ size: Math.max(0.35, Math.min(1.5, wide / 0.3)) }, () => draw(c, paint(thingColor))), on)
+  let held: [number, number, number] | null = null
+  /** A long thing in a low hand: a bit smaller, and held further down, so that it doesn't go through the floor. Worked out once they stand the way they stand. */
+  const fit = (): [number, number, number] => {
+    o.updateWorldMatrix(true, true)
+    const size = b.ground.getWorldScale(new T.Vector3()).y
+    const from = o.getWorldPosition(new T.Vector3()).y / size
+    const drop = from - new T.Box3().setFromObject(o, true).min.y / size
+    const small = Math.max(0.7, Math.min(1, (from - 0.15) / Math.max(0.01, drop)))
+    o.scale.multiplyScalar(small)
+    return [at[0], at[1] + Math.max(0, drop * small + 0.15 - from), at[2]]
+  }
+  return { high, move: (m: Motion) => { held ??= fit(); o.position.set(...held); live?.(o, m) } }
+}
