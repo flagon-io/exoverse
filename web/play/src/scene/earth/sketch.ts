@@ -66,9 +66,23 @@ function facingUp(corners: number[], lattice: Point) {
   const { only, index } = shared(points.length / 3, [list])
   return { points: only(list), index, squares }
 }
+/** What a building hides: its outline as x, z, x, z, and how high up it is nothing but wall, from the spot it stands on. */
+export type Hull = { id: number; outline: number[]; high: number; foot: Point }
+/** Higher up a tower may step back, and nothing is hidden by more than this. */
+const HIDES = 60
 /** Which part of a block is one house: the first and last of its numbers. */
 export type Share = { block: number; faces: [number, number]; lines: [number, number] }
-export type Drawn = { flat: Record<Paint, { points: Float32Array; index: Uint16Array | Uint32Array; /** Stretches of the index that lie close together. */ squares: Square[] }>; blocks: Mesh[]; /** By the number of the building. */ shares: Map<number, Share>; /** The doors of those one can walk into, which are there while no room is. */ shut: Map<number, Share>; /** What the map has where homes stand, each home's in a block of its own. */ before: { id: string; block: number }[]; solids: Bare[]; cars: Car[]; fun: Fun; bridges: Bridge[]; decks: Deck[]; crossings: Halting[]; /** What its streets do to the land. */ grade: Grade | null }
+export type Drawn = { flat: Record<Paint, { points: Float32Array; index: Uint16Array | Uint32Array; /** Stretches of the index that lie close together. */ squares: Square[] }>; blocks: Mesh[]; /** By the number of the building. */ shares: Map<number, Share>; /** The doors of those one can walk into, which are there while no room is. */ shut: Map<number, Share>; /** What the map has where homes stand, each home's in a block of its own. */ before: { id: string; block: number }[]; solids: Bare[]; cars: Car[]; fun: Fun; bridges: Bridge[]; decks: Deck[]; crossings: Halting[]; /** What its streets do to the land. */ grade: Grade | null; hulls: Hull[] }
+
+/** The walls of a building that go around it without a gap. Those one can walk into have a way through, and what is a model or a ruin may have anything. */
+function hullsOf(b: Building, r: Rough): Hull[] {
+  if (b.kind === 'roof' || b.is === 'ruin' || b.made || b.parts || storeOf(r)) return []
+  const door = r.shop ?? r.garage ?? r.door // where `sketch` puts its foot
+  const foot: Point = door ? [door.x, door.z] : middle(b.outline)
+  // the roof of a church begins lower than the map's height for it, see `shape`
+  if (r.town) return [{ id: b.id, outline: r.town.outline.flat(), high: Math.min(HIDES, r.town.eave * 0.7), foot }]
+  return r.wings.map((w) => ({ id: b.id, outline: [[-1, -1], [1, -1], [1, 1], [-1, 1]].flatMap(([u, v]) => turned(w.x, w.z, w.turn, [(u * w.w) / 2, (v * w.d) / 2])), high: w.eave - (w.roof === 'flat' ? 1 : 0), foot }))
+}
 
 const area = (out: number[], q: Point[]) => {
   for (const t of T.ShapeUtils.triangulateShape(q.map(([x, z]) => new T.Vector2(x, z)), [])) for (const i of t) out.push(q[i][0], 0, q[i][1])
@@ -1226,10 +1240,12 @@ export function drawTile({ e, s, map, theme, yard: corner, mine, lattice, land: 
     return s
   }
   const [shares, shut] = [new Map<number, Share>(), new Map<number, Share>()]
+  const hulls: Hull[] = []
   map.buildings.forEach((b, i) => {
     const s = at(...middle(b.outline))
     const [f, l] = s.ends
     sketch(s, b, built[i], paintsOn([map.east, map.south], b.outline, b.look), stands.get(b.id), [map.east, map.south])
+    hulls.push(...hullsOf(b, built[i]))
     const block = [...blocks.values()].indexOf(s)
     shares.set(b.id, { block, faces: [f, s.ends[0]], lines: [l, s.ends[1]] })
     const door = entries.get(b.id)
@@ -1290,5 +1306,6 @@ export function drawTile({ e, s, map, theme, yard: corner, mine, lattice, land: 
     decks,
     crossings: halts,
     grade: done,
+    hulls,
   }
 }

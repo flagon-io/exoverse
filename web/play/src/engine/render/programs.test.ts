@@ -50,7 +50,7 @@ function pretend() {
   const all = programsOf(renderer)
   const known = new Map<string, unknown>()
   const make = (is = { ready: true }) => { const p = { cacheKey: `${known.size}`, usedTimes: 1, gone: false, seen: 0, is, isReady: () => is.ready, getUniforms(this: unknown) { if (this !== p) throw new Error('called without itself'); p.seen++; return p }, destroy() { p.gone = true } }; programs.push(p); known.set(p.cacheKey, p); return p }
-  const draw = (p: unknown) => all.draw(() => renderer.renderBufferDirect(null as never, {} as never, undefined as never, { program: p } as never, null as never, null as never))
+  const draw = (p: unknown) => all.draw(() => renderer.renderBufferDirect(null as never, {} as never, undefined as never, { program: p } as never, { userData: {} } as never, null as never))
   return { all, programs, known, make, draw }
 }
 it('leaves out what is not ready, and asks a program as three.js does', () => {

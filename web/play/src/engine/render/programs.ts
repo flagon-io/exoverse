@@ -187,6 +187,8 @@ function start(renderer: T.WebGLRenderer) {
   const piece = new T.Mesh()
   const pieceAt = Object.assign(piece, { boundingSphere: new T.Sphere() }).boundingSphere
   renderer.renderBufferDirect = (camera, scene, geometry, material, object, group) => {
+    // something stands in front of all of it. Its shadow may still be seen, and only shadows are drawn without a scene
+    if (scene && object.userData.hidden) return
     const squares = geometry?.userData.squares as Square[] | undefined
     if (squares && !group) {
       view.setFromProjectionMatrix(sight.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth)
