@@ -8,7 +8,7 @@ import { BOOKS } from '@/rules/home/books'
 import { parts } from '@/rules/home/furniture'
 import { flow, RUNS, screenOf, seat, LOCKED, SERVED, SNACKS, TELLS, type Use, useOf } from '@/rules/home/uses'
 import { blocksWith, LIFT, PACE, riders, rises } from '@/rules/home/desks'
-import { air, furnishWalk, type Open } from '@/rules/play/walk'
+import { air, furnishWalk, type Open, walled } from '@/rules/play/walk'
 import { startDesk } from '@/game/work/desk'
 import type { startEffects } from '@/game/work/effects'
 import type { Neighborhood } from '@/scene/earth/neighborhood'
@@ -437,6 +437,8 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
         // not through a wall
         let clear = true
         for (let k = 0.8; k < from - 0.9 && clear; k += 0.4) clear = air(eyes.x + way[0] * k, eyes.y + way[1] * k, eyes.z + way[2] * k, open)
+        // what it stands in or against may be that close, such as a worktop, but no wall is in between
+        for (let k = Math.max(0.1, from - 0.9); k < from - 0.1 && clear; k += 0.1) clear = !walled(eyes.x + way[0] * k, eyes.y + way[1] * k, eyes.z + way[2] * k)
         if (clear) [best, aim] = [from, { t, use: how, at: [ox + dx * (how === 'spa' ? 0 : from + 0.2), oz + dz * (how === 'spa' ? 0 : from + 0.2)] }]
       }
       // ---------- what runs ----------

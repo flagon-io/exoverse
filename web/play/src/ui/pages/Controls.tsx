@@ -94,7 +94,6 @@ export function Controls({ id, onClose }: { id: string; onClose: () => void }) {
           ))}
         </div>
       )}
-      {(whole.kind === 'camera' || whole.kind === 'doorbell') && <p>It looks at the yard. Nobody is there.</p>}
       <dl>
         {whole.note && <Fact name="What" value={whole.note} />}
         {s?.humidity !== undefined && <Fact name="Humidity" value={`${s.humidity}%`} />}

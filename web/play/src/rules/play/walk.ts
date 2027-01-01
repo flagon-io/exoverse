@@ -194,6 +194,9 @@ export function air(x: number, y: number, z: number, open: Open = () => false, b
   return !ground || y >= 0.3
 }
 
+/** Whether a spot is inside a wall of a house, and not only close to one. */
+export const walled = (x: number, y: number, z: number) => here(x, z).some(({ l, p }) => { for (const s of l.around(...p)) if (s.kind === 'wall' && y > s.low && y < s.high && over(s, ...p)) return true; return false })
+
 /** Whether a spot is inside of something that somebody of that height would bump into. Whoever is caught between things on all sides is pushed nowhere, so push alone doesn't tell. */
 export function taken(x: number, y: number, z: number, tall = TALL) {
   const by = (s: Solid, u: number, v: number) => s.high > y + STEP && s.low < y + tall && over(s, u, v)
