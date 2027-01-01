@@ -35,6 +35,8 @@ const (
 type lies struct {
 	// Public: strangers meet there. Off the earth is such a place.
 	Public bool `json:"public,omitzero"`
+	// Place is the name of the landmark that is there, if it is one.
+	Place string `json:"place,omitzero"`
 	// Home is whose home it is the ground of, if they may know it, and Lives whether they live there.
 	Home  string `json:"home,omitzero"`
 	Lives bool   `json:"lives,omitzero"`
@@ -121,7 +123,8 @@ func (s *Service) lay(p *player) bool {
 }
 func (s *Service) liesAt(p *player, at spot) lies {
 	t, q := at.tile(), geo.Point{at.X, at.Z}
-	l := lies{Public: s.meeting(t).Public(q)}
+	l := lies{}
+	l.Place, l.Public = s.meeting(t).Public(q)
 	for i := range p.yards {
 		if y := &p.yards[i]; y.Holds(t, q) {
 			// whatever is public around it: this is where somebody lives

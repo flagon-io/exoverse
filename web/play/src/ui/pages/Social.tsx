@@ -9,7 +9,7 @@ import { call, useServer } from '@/state/live'
 import { useMe } from '@/state/me'
 import { openPlayers } from '@/ui/players'
 import { useFreshParty, useParty, withParty } from '@/state/party'
-import { among, room, standing } from '@/rules/play/party'
+import { among, placeOf, room, standing } from '@/rules/play/party'
 import type { Plan } from '@/rules/home/plan'
 import { Credit } from '@/ui/Credit'
 import { Code, type Codes, Part, useWork } from '@/ui/door/Parts'
@@ -38,18 +38,21 @@ export function Social({ again, part, onPart }: { again?: Again; part?: string |
   )
 }
 
-/** Where a friend is, by the name of the town. */
+/** Where somebody is: what they are at, or the town for whoever may know that. */
 function Whereabouts({ at }: { at: NonNullable<Somebody['at']> }) {
   const [town, setTown] = useState<string | null>(null)
-  const { e, s, out, apart } = at
+  const { spot, out, apart } = at
+  const [e, s] = [spot?.e, spot?.s]
+  const place = placeOf(at)
   useEffect(() => {
-    if (out) return
+    if (e === undefined || s === undefined) return
     let on = true
     call<Called>('GET', `/api/world/names?e=${e}&s=${s}`).then((c) => on && setTown(c.of ?? c.name), () => {})
     return () => void (on = false)
-  }, [e, s, out])
+  }, [e, s])
   if (out) return <>Playing, by {body(out as BodyId)?.name.replace('The', 'the') ?? 'somewhere far off'}</>
   if (apart) return <>Close by, in another copy of the place. Get into one party to meet</>
+  if (place) return <>{place}</>
   return <>Playing{town ? `, in ${town}` : ' right now'}</>
 }
 
@@ -138,7 +141,7 @@ function Friends({ again, all }: { again?: Again; all: Somebody[] | null }) {
         <>
           {asks.map((p) => (
             <div key={p.id} className="asks">
-              <p><b>{p.name}</b> would like to be your friend. Friends see where you are, and where you live.{p.asked && <small>Asked {days(now - p.asked.at)} ago. Runs out in {left(p.asked.until - now)}</small>}</p>
+              <p><b>{p.name}</b> would like to be your friend. Friends see when you play, and whether you are at home or at a landmark. They don’t see where you live, unless you give them a key.{p.asked && <small>Asked {days(now - p.asked.at)} ago. Runs out in {left(p.asked.until - now)}</small>}</p>
               <div className="row"><button className="primary" disabled={busy} onClick={() => act(() => call('PUT', `/api/friends/${p.id}`), `You and ${p.name} are friends`)}>Yes</button><button disabled={busy} onClick={() => act(() => call('DELETE', `/api/friends/${p.id}`))}>No</button><button disabled={busy} onClick={() => act(() => call('PUT', `/api/blocks/${p.id}`))}>Block</button></div>
             </div>
           ))}

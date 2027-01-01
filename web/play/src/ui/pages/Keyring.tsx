@@ -23,7 +23,7 @@ export function KeyRing() {
         {drives.map((r) => <li key={r}><CarKey /><div><b>{RIDES[r].name}</b><p>{RIDES[r].say}</p></div></li>)}
       </ul>
       <h3>From friends</h3>
-      {!data?.mine.length ? <p>None yet. A friend can give you a key to their home, and then you can walk in.</p> : (
+      {!data?.mine.length ? <p>None yet. A friend can give you a key to their home. Then you know where it is, and can walk in.</p> : (
         <ul>
           {data.mine.map((k) => <li key={k.id}><Key /><div><b>{k.name}’s home</b><p>Opens it as long as you are friends.</p></div><button disabled={busy} onClick={() => drop(`/api/keyring/${k.id}`)}>Give it back</button></li>)}
         </ul>
@@ -31,7 +31,8 @@ export function KeyRing() {
       {!!data?.given.length && (
         <>
           <h3>Keys to your home</h3>
-          <ul>{data.given.map((k) => <li key={k.id}><Key /><div><b>{k.name}</b><p>Can walk in, and sees the inside.</p></div><button disabled={busy} onClick={() => drop(`/api/keys/${k.id}`)}>Take it back</button></li>)}</ul>
+          <p>One that you take back stops working at once. What they have seen by then they have seen.</p>
+          <ul>{data.given.map((k) => <li key={k.id}><Key /><div><b>{k.name}</b><p>Sees where you live and where you are, and can walk in.</p></div><button disabled={busy} onClick={() => drop(`/api/keys/${k.id}`)}>Take it back</button></li>)}</ul>
         </>
       )}
       {said}

@@ -137,7 +137,7 @@ Up to eight players can live in one home. It belongs to one of them, and the oth
 - **Follow-ups and webhooks** stay with the host of the server, and with the host's own home.
 
 One function says whose home somebody lives in, `LivesWith` in [`household.go`](../internal/world/household.go), and everything that belongs to a home asks it.
-**A key is something else:** it lets a friend in who only visits. Whoever the home belongs to gives it out in *Social*, 30 at most, and takes it back there. It goes along when the home moves, and is gone when the two are no longer friends ([`keys.go`](../internal/world/keys.go)). A home that is open to everybody needs none, and neither does an admin: they can walk into every home that somebody lives in, but not look into drafts. Of one that isn't, whoever has no key sees what the map says.
+**A key is something else:** it tells a friend where the home is, lets them in, and shows them where its owner is while they play. Without one a friend knows none of that. The button says so before it is given. Whoever the home belongs to gives it out in *Social*, 30 at most, and takes it back there. That works at once, and can't undo what somebody has seen. It goes along when the home moves, and is gone when the two are no longer friends ([`keys.go`](../internal/world/keys.go)). A home that is open to everybody needs none, and neither does an admin: they can walk into every home that somebody lives in, but not look into drafts. Of one that isn't, whoever has no key sees what the map says.
 
 ## Planned
 

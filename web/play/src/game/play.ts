@@ -1911,8 +1911,8 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     me: () => ({ x: w.x, z: w.z, yaw: driving ? driving.car.yaw : yaw, driving: !!driving }),
     spots: () => {
       const seen = company.spots()
-      // whoever of the party is too far off to be seen is where the server said last
-      const far = party().people.flatMap((p) => { if (p.id === myself()?.id || !p.at || p.at.out || seen.some((s) => s.who === p.id)) return []; const [x, z] = hood.scene(p.at); return [{ x, z, kind: 'mate' as const, who: p.id }] })
+      // whoever of the party is too far off to be seen is where the server said last, if it may say that
+      const far = party().people.flatMap((p) => { if (p.id === myself()?.id || !p.at?.spot || seen.some((s) => s.who === p.id)) return []; const [x, z] = hood.scene(p.at.spot); return [{ x, z, kind: 'mate' as const, who: p.id }] })
       return [
       ...traffic.spots().map((s) => ({ x: s.x, z: s.z, kind: s.person ? ('person' as const) : ('car' as const) })),
       ...mine.filter((c) => c !== driving?.car).map((c) => ({ x: c.x, z: c.z, kind: 'mine' as const })),

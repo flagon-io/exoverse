@@ -1,4 +1,4 @@
-/** The hatches of friends and housemates, where each of them has put theirs. Shut: a lab is for whoever it belongs to. */
+/** The hatches of housemates and of whoever gave one a key, where each of them has put theirs. Shut: a lab is for whoever it belongs to. */
 import * as T from 'three'
 import { turned } from '@/rules/home/house'
 import type { Item } from '@/rules/home/layout'

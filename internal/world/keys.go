@@ -11,8 +11,8 @@ import (
 	"github.com/flagon-io/exoverse/internal/web"
 )
 
-// Keys to somebody's home, for friends who visit. Without one a friend knows where it stands and sees the outside; with one they see it as
-// it is and can walk in. A key is to a home and not to a house: it goes along when they move, and it is gone when they are friends no more.
+// Keys to somebody's home, for friends who visit. Without one a friend isn't told where it stands; with one they know that, see it as it is and
+// can walk in. A key is to a home and not to a house: it goes along when they move, and it is gone when they are friends no more.
 
 // mostKeys is how many keys to one home there are.
 const mostKeys = 30
@@ -52,7 +52,8 @@ func (s *Service) opens(ctx context.Context, who string, among []string) ([]stri
 	return out, err
 }
 
-// knows are those who somebody may know the home of: themselves, whoever lives with them, and their friends.
+// knows are those whose home somebody may know: their own, that of whoever lives with them, and of whoever gave them a key. Being friends is
+// not enough.
 func (s *Service) knows(ctx context.Context, who string) (map[string]bool, error) {
 	if who == "" { // the console asks, and it is nobody here
 		return nil, nil
@@ -65,13 +66,16 @@ func (s *Service) knows(ctx context.Context, who string) (map[string]bool, error
 	if err != nil {
 		return nil, err
 	}
-	friends, err := s.who.Friends(ctx, who)
+	keys, err := s.asked(ctx, "SELECT owner AS id FROM world.keys k WHERE account = $1 AND NOT EXISTS (SELECT 1 FROM world.housemates h WHERE h.account = k.owner)", who)
 	if err != nil {
 		return nil, err
 	}
 	all := map[string]bool{who: true, owner: true}
-	for _, id := range slices.Concat(mates, friends) {
+	for _, id := range mates {
 		all[id] = true
+	}
+	for _, k := range keys {
+		all[k.ID] = true
 	}
 	return all, nil
 }

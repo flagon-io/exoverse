@@ -42,7 +42,8 @@ type Held struct {
 	Name string `json:"name"`
 	// Home: whoever asks lives on it, whether it is theirs or that of whoever they live with.
 	Home bool `json:"home,omitzero"`
-	// Since is when it was claimed, in seconds. Nothing for a house that stood there before there were claims.
+	// Since is when it was claimed, in seconds, for whoever may know whose it is: it is as good as a name next to the day somebody came. Nothing
+	// for a house that stood there before there were claims.
 	Since int64 `json:"since,omitzero"`
 	// Made is whose work the home is that stands there, if it is one from the Editor.
 	Made *homes.Made `json:"made,omitzero"`
@@ -282,6 +283,8 @@ func (s *Service) holders(ctx context.Context, plots []land.Plot, lots []Lot, cl
 	}
 	held := []Held{}
 	names := map[string]string{}
+	// nor does the order say who came first
+	slices.Sort(order)
 	for _, plot := range order {
 		var made *homes.Made
 		l, built := stands[plot]
@@ -289,7 +292,7 @@ func (s *Service) holders(ctx context.Context, plots []land.Plot, lots []Lot, cl
 			if built {
 				made = &homes.Made{Credit: l.credit.Outside()}
 			}
-			held = append(held, Held{Plot: plot, Since: since[plot], Made: made})
+			held = append(held, Held{Plot: plot, Made: made})
 			continue
 		}
 		if built {

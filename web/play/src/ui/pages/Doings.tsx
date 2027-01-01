@@ -39,7 +39,7 @@ export function Doings({ p, again, from }: { p: Somebody; again?: Again; from?: 
       <div className="row"><button className="danger" disabled={busy}>{go}</button><button type="button" onClick={() => setAsk('')}>Never mind</button></div>
     </form>
   )
-  const [friend, close] = [p.tie === 'friend', p.tie === 'friend' || near(p)]
+  const friend = p.tie === 'friend'
   const game = again && playing()
   return (
     <div className="doings">
@@ -48,15 +48,16 @@ export function Doings({ p, again, from }: { p: Somebody; again?: Again; from?: 
         {!from && p.tie === 'asked' && button('Cancel the request', () => call('DELETE', `/api/friends/${p.id}`))}
         {p.tie !== 'blocked' && !party.people.some((m) => m.id === p.id) && !party.asked.some((m) => m.id === p.id) && room(party) && button('Invite to your party', () => withParty('PUT', `/people/${p.id}`), `${p.name} has ten minutes to say yes`)}
         {again && p.tie !== 'blocked' && <button onClick={() => write(`/whisper ${p.name} `)}>Whisper</button>}
-        {close && !near(p) && p.home && game && <button disabled={busy} onClick={() => void run(async () => { const no = visit(p, again); if (no) throw new Error(no) })}>Visit</button>}
-        {(close || p.party) && p.at && !p.at.out && game && <button onClick={() => (game.setPin(p.at), setHud({ over: 'map' }))}>Show on the map</button>}
+        {!near(p) && p.home && game && <button disabled={busy} onClick={() => void run(async () => { const no = visit(p, again); if (no) throw new Error(no) })}>Visit</button>}
+        {p.at?.spot && game && <button onClick={() => (game.setPin(p.at!.spot!), setHud({ over: 'map' }))}>Show on the map</button>}
         {friend && me?.home && me.household?.mine !== false && !near(p) && (keys?.given.some((k) => k.id === p.id)
-          ? button('Take back the key', () => call('DELETE', `/api/keys/${p.id}`))
-          : sure('Give a key', 'Really? They can walk in, and see the inside', () => call('PUT', `/api/keys/${p.id}`), `${p.name} has a key to your home`))}
+          ? button('Take back the key', () => call('DELETE', `/api/keys/${p.id}`), `The key is gone. ${p.name} no longer sees where you live or where you are, but what they have seen they have seen`)
+          : sure('Give a key', `Yes, show ${p.name} where I live`, () => call('PUT', `/api/keys/${p.id}`), `${p.name} has a key to your home`))}
         {friend && sure('Unfriend', 'Really?', () => call('DELETE', `/api/friends/${p.id}`))}
         {p.tie === 'blocked' ? button('Unblock', () => call('DELETE', `/api/blocks/${p.id}`)) : !near(p) && sure('Block', 'Really? Neither of you sees the other', () => call('PUT', `/api/blocks/${p.id}`))}
         <button disabled={busy} aria-pressed={ask === 'report'} onClick={() => setAsk(ask === 'report' ? '' : 'report')}>Report</button>
       </div>
+      {ask === 'Give a key' && <p role="status">{p.name} will see where you live. They will also see where you are while you play, and can walk in. You can take the key back, but not what they have seen by then.</p>}
       {reason('report', 'Report', () => call('POST', '/api/reports', { whom: p.id, why }), 'The admins will read it', true, <p>The admins get this, and the last lines you heard from {p.name}.</p>)}
       {me?.admin && !p.host && (
         <div className="row">

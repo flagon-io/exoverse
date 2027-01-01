@@ -13,7 +13,6 @@ import { HOME, turned } from '@/rules/home/house'
 import { sights } from '@/rules/base/known'
 import { PUBLIC } from '@/rules/earth/places'
 import type { Point } from '@/rules/home/plan'
-import { body, type BodyId } from '@/rules/space/planets'
 import { askOf, open, stepOf } from '@/rules/story/story'
 import { goTo } from '@/rules/people/voices'
 import { OffEarth, useOut } from './Beyond'
@@ -301,7 +300,9 @@ export function Atlas({ again, onLeave }: Ways) {
       // where somebody of the party is the server says anew every few seconds, and whoever is close by one sees
       const seen = about.find((o) => o.who === p.id)
       const at = fellows.find((f) => f.id === p.id)?.at ?? p.at
-      if (at) add({ id: `mate ${p.id}`, kind: 'mate', name: p.name, say: at.out ? `Off the earth, by ${body(at.out as BodyId).name.replace('The', 'the')}` : at.apart ? 'Close by, in another copy of this place' : fellows.some((f) => f.id === p.id) ? 'In your party' : 'Playing right now', at: seen ? game.hood.where(seen.x, seen.z) : { e: at.e, s: at.s, x: at.x, z: at.z } })
+      // and whoever is somewhere that isn't theirs to know is on no map
+      const spot = seen ? game.hood.where(seen.x, seen.z) : at?.spot
+      if (at && spot) add({ id: `mate ${p.id}`, kind: 'mate', name: p.name, say: at.apart ? 'Close by, in another copy of this place' : fellows.some((f) => f.id === p.id) ? 'In your party' : 'Playing right now', at: spot })
       // one house is one place, however many live there
       if (p.home && !p.with && p.id !== myself?.household?.owner) add({ id: `friend ${p.id}`, kind: 'friend', name: `${p.name}’s place`, say: 'They live here', at: p.home.at, yaw: p.home.yaw })
     }
@@ -691,7 +692,7 @@ function Land({ lot, at, busy, deal, onMove }: { lot: Owned; at: Where; busy: bo
       </div>
     )
   }
-  if (lot.of !== null) return lot.of ? by : <><p>It belongs to somebody. Only their friends know who.</p>{by}</>
+  if (lot.of !== null) return lot.of ? by : <><p>It belongs to somebody. Only whoever has their key knows who.</p>{by}</>
   if (lot.why) return <p>{PUBLIC[lot.why]} belongs to everybody. Nobody can claim it.</p>
   if (wrong) return <p>{wrong}</p>
   if (!about) return <Waiting say="Looking at the lot…" rows={1} />

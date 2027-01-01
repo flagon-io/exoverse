@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"fmt"
 	"net/http"
@@ -501,7 +502,8 @@ func TestWhereStrangersCanMeet(t *testing.T) {
 		if !m.Known {
 			t.Error("nobody knows what is there")
 		}
-		return m.Public(tile.Frame(0).ToPlan(where))
+		_, is := m.Public(tile.Frame(0).ToPlan(where))
+		return is
 	}
 	if at(along(4)) {
 		t.Error("her house is public")
@@ -513,13 +515,176 @@ func TestWhereStrangersCanMeet(t *testing.T) {
 		t.Error("the street is public")
 	}
 	for _, id := range []string{"eiffel", "harbour", "christ"} {
-		i := slices.IndexFunc(content.Earth().Landmarks, func(l content.Landmark) bool { return l.ID == id })
-		l := content.Earth().Landmarks[i]
-		if !at(geo.LatLon{Lat: l.Lat, Lon: l.Lon}) {
-			t.Errorf("nobody meets at %s", l.Name)
+		l := landmark(t, id)
+		if !at(l.at) {
+			t.Errorf("nobody meets at %s", l.name)
 		}
-		if at(geo.LatLon{Lat: l.Lat + 0.02, Lon: l.Lon}) {
-			t.Errorf("a mile off %s", l.Name)
+		if at(geo.LatLon{Lat: l.at.Lat + 0.02, Lon: l.at.Lon}) {
+			t.Errorf("a mile off %s", l.name)
 		}
 	}
+}
+
+// told is what they get to know of somebody from every list there is, as the server wrote it.
+func (p *page) told(who *page) map[string]jsontext.Value {
+	p.t.Helper()
+	out := map[string]jsontext.Value{}
+	pick := func(from string, all []jsontext.Value) {
+		for _, raw := range all {
+			var one struct {
+				ID string `json:"id"`
+			}
+			if json.Unmarshal(raw, &one) == nil && one.ID == who.somebody.id {
+				out[from] = raw
+			}
+		}
+	}
+	var all []jsontext.Value
+	p.ask(http.StatusOK, "GET", "/api/people", nil, &all)
+	pick("people", all)
+	want := http.StatusOK
+	if p.nameOf() == "Blocked" {
+		want = http.StatusNotFound
+	}
+	var one jsontext.Value
+	raw := p.ask(want, "GET", "/api/people?name="+who.nameOf(), nil, nil)
+	if want == http.StatusOK {
+		one = jsontext.Value(raw)
+		pick("name", []jsontext.Value{one})
+	}
+	var party struct {
+		People []jsontext.Value `json:"people"`
+	}
+	p.ask(http.StatusOK, "GET", "/api/party", nil, &party)
+	pick("party", party.People)
+	return out
+}
+
+func TestWhatTheListsSayOfSomebody(t *testing.T) {
+	aside(t)
+	c := casting(t)
+	tower := landmark(t, "harbour")
+	knows := []string{"Keyed", "Mate"}
+	hears := []string{"Friend", "Fellow"}
+	type at struct {
+		Spot  *homes.Where
+		Out   string
+		Place string
+		Home  bool
+	}
+	for _, is := range []struct {
+		what string
+		at   geo.LatLon
+		how  map[string]any
+		// mark: it has been looked who is at home since
+		mark bool
+		want at // without a spot, for a friend and the party
+		spot bool
+	}{
+		{"she has just come home", along(0), nil, false, at{}, false},
+		{"she is at home", along(0), nil, true, at{Home: true}, false},
+		{"she has just left", road, nil, false, at{Home: true}, false},
+		{"she walks down the street", road, nil, true, at{}, false},
+		{"she visits somebody", along(2), nil, true, at{}, false},
+		{"she is at a landmark", tower.at, nil, true, at{Place: tower.name}, true},
+		{"she is at a Visitors' Bureau", public, nil, true, at{Place: "visitors"}, false},
+		{"she flies over the houses", on(200, 300), c.ann.ship(on(200, 300), true), true, at{}, false},
+		{"she is off the earth", along(0), onTheMoon, true, at{Out: "moon"}, false},
+	} {
+		c.ann.says(is.at, is.how)
+		still()
+		if is.at == tower.at { // what is there is asked of the map first
+			c.ann.says(is.at, is.how)
+			still()
+		}
+		if is.mark {
+			c.app.play.Mark()
+		}
+		for _, p := range c.others() {
+			name := p.nameOf()
+			all := p.told(c.ann)
+			for from, raw := range all {
+				var s struct {
+					At   *at
+					Home jsontext.Value
+					With string
+					Heir string
+				}
+				if err := json.Unmarshal(raw, &s, json.MatchCaseInsensitiveNames(true)); err != nil {
+					t.Fatal(err)
+				}
+				where := fmt.Sprintf("%s, %s in %s: %s", is.what, name, from, raw)
+				known := slices.Contains(knows, name)
+				if home := len(s.Home) > 0 && s.Home.Kind() == '{'; from != "party" && home != known {
+					t.Errorf("her home: %s", where)
+				}
+				if s.Heir != "" || s.With != "" {
+					t.Errorf("who lives with whom: %s", where)
+				}
+				switch {
+				case known:
+					if s.At == nil || (s.At.Spot != nil) != (is.how["out"] == nil) {
+						t.Errorf("they may know where she is: %s", where)
+					}
+				case slices.Contains(hears, name):
+					if s.At == nil {
+						t.Errorf("they aren't told that she plays: %s", where)
+						continue
+					}
+					if (s.At.Spot != nil) != is.spot {
+						t.Errorf("a spot: %s", where)
+					}
+					s.At.Spot = nil
+					if *s.At != is.want {
+						t.Errorf("want %+v: %s", is.want, where)
+					}
+				case s.At != nil:
+					t.Errorf("a stranger: %s", where)
+				}
+			}
+			if _, in := all["party"]; in != (name == "Fellow") {
+				t.Errorf("%s has her in a party: %v", name, in)
+			}
+			if _, in := all["people"]; in != (name != "Stranger") && name != "Blocked" {
+				t.Errorf("%s has her in the list: %v", name, in)
+			}
+		}
+	}
+	// the street itself: whose the lot is, and since when
+	for _, p := range c.others() {
+		name := p.nameOf()
+		for _, e := range []int{-1, 0, 1} {
+			raw := p.ask(http.StatusOK, "GET", fmt.Sprintf("/api/world/%d/0", e), nil, nil)
+			if strings.Contains(raw, c.ann.somebody.id) && !slices.Contains(knows, name) {
+				t.Errorf("%s is told by the street that she lives there", name)
+			}
+			var on tile
+			if err := json.Unmarshal([]byte(raw), &on, json.MatchCaseInsensitiveNames(true)); err != nil {
+				t.Fatal(err)
+			}
+			for _, h := range on.Held {
+				if h.Name == "" && h.Since != 0 {
+					t.Errorf("%s is told since when a lot is somebody's: %+v", name, h)
+				}
+			}
+		}
+	}
+	// nor does her own page say when she came, but for the month
+	var who struct{ Since int64 }
+	c.stranger.ask(http.StatusOK, "GET", "/api/players/Ann", nil, &who)
+	if came := time.UnixMilli(who.Since).UTC(); came.Day() != 1 || came.Hour()+came.Minute()+came.Second() > 0 {
+		t.Errorf("she came at %v", came)
+	}
+}
+
+type famous struct {
+	name string
+	at   geo.LatLon
+}
+
+func landmark(t *testing.T, id string) famous {
+	t.Helper()
+	all := content.Earth().Landmarks
+	l := all[slices.IndexFunc(all, func(l content.Landmark) bool { return l.ID == id })]
+	return famous{l.Name, geo.LatLon{Lat: l.Lat, Lon: l.Lon}}
 }

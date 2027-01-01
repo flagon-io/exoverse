@@ -1,5 +1,5 @@
 /** A party, as one sees it: a few who play together and always see each other. Who is in it the server knows. */
-import type { At, Bid, Party } from '../base/answers'
+import type { At, Bid, Party, Where } from '../base/answers'
 import type { Point } from '../home/plan'
 import type { OutAt } from '../base/here'
 import { body, type BodyId, onGlobe, type V3 } from '../space/planets'
@@ -29,17 +29,23 @@ export function gapOut(a: OutAt, b: OutAt): number | null {
   return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])
 }
 
+/** What somebody is at, in words, or null if all that is known is that they play somewhere. */
+export const placeOf = ({ place, home }: At): string | null => (place === 'visitors' ? 'At a Visitors’ Bureau' : place ? `At ${place}` : home ? 'At home' : null)
+
 /** Oneself, to tell from: on the earth, or by what one is off it. */
 export type From = { at: Point } | { out: string }
 /** Where somebody of the party is. live: where they were seen just now, if they are close enough to be seen. off: the same off the earth, in feet, or that they are in one's own ship. */
-export function whereabouts(they: { at?: At | null; live?: Point | null; off?: number | 'aboard' }, me: From | null, scene: (at: At) => Point, say: { body: (id: string) => string; away: (feet: number) => string }): string {
+export function whereabouts(they: { at?: At | null; live?: Point | null; off?: number | 'aboard' }, me: From | null, scene: (at: Where) => Point, say: { body: (id: string) => string; away: (feet: number) => string }): string {
   const { at, live, off } = they
   if (off === 'aboard') return 'With you'
   if (off !== undefined) return say.away(off)
   if (!at && !live) return 'Not playing'
-  if (!me) return at?.out ? `By ${say.body(at.out)}` : 'Playing'
-  if ('out' in me) return at?.out ? `By ${say.body(at.out)}` : 'On the earth'
-  if (at?.out && !live) return `By ${say.body(at.out)}`
-  const to = live ?? scene(at!)
+  if (at?.out && !(live && me && 'at' in me)) return `By ${say.body(at.out)}`
+  const named = at && placeOf(at)
+  if (!me) return named ?? 'Playing'
+  if ('out' in me) return named ?? 'On the earth'
+  const to = live ?? (at!.spot && scene(at!.spot))
+  // without a key there is no spot, and no distance either
+  if (!to) return named ?? 'Playing'
   return say.away(Math.hypot(to[0] - me.at[0], to[1] - me.at[1]))
 }

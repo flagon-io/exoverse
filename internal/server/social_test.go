@@ -182,12 +182,12 @@ func TestWhoSeesWhereSomebodyIs(t *testing.T) {
 	cleo.settle(6, 0)
 	at := ann.play()
 	at.stand(t, 0)
-	soon(t, "Ann is there", func() bool { return ann.sees(ann).At != nil })
+	soon(t, "Ann is there", func() bool { s := ann.sees(ann); return s.At != nil && s.At.Spot != nil })
 
 	knows := func(who *somebody, want bool) {
 		t.Helper()
 		s := who.sees(ann)
-		if (s.At != nil) != want || (s.Home != nil) != want {
+		if (s.At != nil && s.At.Spot != nil) != want || (s.Home != nil) != want {
 			t.Errorf("they see her at %v and her home at %v, want %v", s.At, s.Home, want)
 		}
 		var on tile
@@ -213,25 +213,45 @@ func TestWhoSeesWhereSomebodyIs(t *testing.T) {
 	if ben.sees(ann).Tie != social.Asked || ann.sees(ben).Tie != social.Asks || ann.sees(ben).Home != nil {
 		t.Error("the list doesn't say who asked whom")
 	}
+	// and nor is being friends: he is told that she plays, and no more
 	ann.ask(http.StatusOK, "PUT", "/api/friends/"+ben.id, nil, nil)
+	knows(ben, false)
+	if s := ben.sees(ann); s.Tie != social.Friend || s.At == nil {
+		t.Errorf("they are friends, and he sees %+v", s)
+	}
+	// it takes a key, which says nothing of where he lives himself
+	ann.ask(http.StatusNoContent, "PUT", "/api/keys/"+ben.id, nil, nil)
 	knows(ben, true)
 	knows(cleo, false)
-	if ben.sees(ann).Tie != social.Friend {
-		t.Error("they are friends and nobody says so")
+	if ann.sees(ben).Home != nil {
+		t.Error("she gave him a key, and is told where he lives")
 	}
-	// somebody who lives with Ann is no friend of Ben: he sees where Cleo is only once they are, and where Ann lives all along
+	// somebody who lives with Ann is no friend of Ben: a key to the home doesn't tell him who else lives there
 	ann.takeIn(cleo)
 	if cleo.sees(ann).At == nil || ann.sees(cleo).Home == nil {
 		t.Error("those who live together don't know where the other one is")
 	}
-	if ben.sees(cleo).Home != nil {
-		t.Error("a friend of a friend is shown")
+	if s := ben.finds("Cleo"); s.Home != nil || s.With != "" {
+		t.Errorf("a friend of a friend is shown: %+v", s)
+	}
+	// once they are friends it does
+	ben.befriend(cleo)
+	if s := ben.sees(cleo); s.Home == nil || s.With != ann.id {
+		t.Errorf("whoever has a key doesn't see that a friend lives there too: %+v", s)
 	}
 	// and a friend who lives with somebody else doesn't give that home away
 	host.befriend(cleo)
-	if s := host.sees(cleo); s.Home != nil || s.Tie != social.Friend {
+	if s := host.sees(cleo); s.Home != nil || s.With != "" || s.Tie != social.Friend {
 		t.Errorf("the home of Ann is given away by who lives there: %+v", s)
 	}
+	ann.ask(http.StatusNoContent, "DELETE", "/api/keys/"+ben.id, nil, nil)
+	knows(ben, false)
+	if s := ben.sees(cleo); s.Home != nil || s.With != "" {
+		t.Errorf("without a key he still knows where his other friend lives: %+v", s)
+	}
+	ann.ask(http.StatusNoContent, "PUT", "/api/keys/"+ben.id, nil, nil)
+	knows(ben, true)
+	// friends no more, and the key is gone as well
 	ben.ask(http.StatusNoContent, "DELETE", "/api/friends/"+ann.id, nil, nil)
 	knows(ben, false)
 	ben.ask(http.StatusNotFound, "DELETE", "/api/friends/"+ann.id, nil, nil)
@@ -747,7 +767,7 @@ func TestAKeyOpensAHome(t *testing.T) {
 	sees(ben, false)
 	ann.ask(http.StatusForbidden, "PUT", "/api/keys/"+ben.id, nil, nil)
 	ann.befriend(ben)
-	sees(ben, false) // a friend knows where, and not what is inside
+	sees(ben, false) // a friend isn't told what is inside, nor whose it is
 	ann.ask(http.StatusNoContent, "PUT", "/api/keys/"+ben.id, nil, nil)
 	sees(ben, true)
 	sees(host, true) // whoever runs this world needs none

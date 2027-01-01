@@ -227,7 +227,7 @@ func (a *App) together() {
 		Changed: func(ctx context.Context, who ...string) { a.live.ChangedFor(ctx, who, news.People, news.World) },
 		Joined:  func(ctx context.Context, who ...string) { a.live.ChangedFor(ctx, who, news.People) },
 		Where: func(ctx context.Context, who string, of []string) (map[string]any, error) {
-			here, err := a.whereabouts(ctx, who)
+			here, _, err := a.whereabouts(ctx, who)
 			out := map[string]any{}
 			for _, id := range of {
 				if at, ok := here[id]; ok {
@@ -377,13 +377,17 @@ func (a *App) frame(ctx context.Context, who string) (*play.Frame, error) {
 	return &play.Frame{Tile: l.On, Turn: l.Turn, High: l.High}, nil
 }
 
-// whereabouts is where everybody is who plays, as somebody tells places, or nothing if they have no place of their own to tell them from.
-func (a *App) whereabouts(ctx context.Context, who string) (map[string]play.At, error) {
+// whereabouts is where everybody is who plays, as somebody may know it, and whose home that is.
+func (a *App) whereabouts(ctx context.Context, who string) (here map[string]play.Whereabouts, knows []string, err error) {
 	f, err := a.frame(ctx, who)
-	if err != nil || f == nil {
-		return nil, err
+	if err != nil {
+		return nil, nil, err
 	}
-	return a.play.Present(*f, who), nil
+	s, err := a.homes.Shared(ctx, who)
+	if err != nil {
+		return nil, nil, err
+	}
+	return a.play.Present(f, who, s.Sees), s.Sees, nil
 }
 
 func (a *App) DataDir() string             { return a.cfg.DataDir }

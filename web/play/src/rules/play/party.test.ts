@@ -1,14 +1,14 @@
 import { expect, it } from 'vitest'
-import type { At, Bid, Party } from '../base/answers'
+import type { At, Bid, Party, Where } from '../base/answers'
 import type { Point } from '../home/plan'
 import type { OutAt } from '../base/here'
 import { body, type BodyId } from '../space/planets'
 import { among, gapOut, room, STANDS, standing, whereabouts } from './party'
 
 const bid = (more: Partial<Bid> = {}): Bid => ({ party: 'p', by: { id: 'a', name: 'Ann' }, with: [], at: 1000, ...more })
-const scene = (at: At): Point => [at.e * 1000 + at.x, at.s * 1000 + at.z]
+const scene = (at: Where): Point => [at.e * 1000 + at.x, at.s * 1000 + at.z]
 const say = { body: (id: string) => `the ${id}`, away: (feet: number) => `${Math.round(feet)} ft` }
-const at = (more: Partial<At> = {}): At => ({ e: 0, s: 0, x: 0, z: 0, ...more })
+const at = (more: Partial<Where> = {}): At => ({ spot: { e: 0, s: 0, x: 0, z: 0, ...more } })
 
 it('offers what can still be answered', () => {
   expect(standing([bid()], 1000 + STANDS - 1)).toHaveLength(1)
@@ -32,14 +32,24 @@ it('says where they are', () => {
   expect(whereabouts({ at: at({ x: 30, z: 40 }) }, here, scene, say)).toBe('50 ft')
   // what one sees is newer than what the server said last
   expect(whereabouts({ at: at({ x: 30, z: 40 }), live: [0, 7] }, here, scene, say)).toBe('7 ft')
-  expect(whereabouts({ at: at({ out: 'moon' }) }, here, scene, say)).toBe('By the moon')
-  expect(whereabouts({ at: at({ out: 'moon' }) }, { out: 'moon' }, scene, say)).toBe('By the moon')
+  expect(whereabouts({ at: { out: 'moon' } }, here, scene, say)).toBe('By the moon')
+  expect(whereabouts({ at: { out: 'moon' } }, { out: 'moon' }, scene, say)).toBe('By the moon')
   expect(whereabouts({ at: at() }, { out: 'moon' }, scene, say)).toBe('On the earth')
   expect(whereabouts({ at: at() }, null, scene, say)).toBe('Playing')
 })
+it('gives no distance to whoever may not know where they are', () => {
+  for (const me of [{ at: [0, 0] as Point }, { out: 'moon' }, null]) {
+    expect(whereabouts({ at: { home: true } }, me, scene, say)).toBe('At home')
+    expect(whereabouts({ at: { place: 'visitors' } }, me, scene, say)).toBe('At a Visitors’ Bureau')
+  }
+  expect(whereabouts({ at: { place: 'Big Ben' } }, { at: [0, 0] }, scene, say)).toBe('At Big Ben')
+  expect(whereabouts({ at: {} }, { at: [0, 0] }, scene, say)).toBe('Playing')
+  // at a landmark everybody may know where they stand
+  expect(whereabouts({ at: { ...at({ x: 30, z: 40 }), place: 'Big Ben' } }, { at: [0, 0] }, scene, say)).toBe('50 ft')
+})
 it('says how far off they are out there, or what they are close to', () => {
   expect(whereabouts({ off: 1200 }, { out: 'moon' }, scene, say)).toBe('1200 ft')
-  expect(whereabouts({ at: at({ out: 'moon' }), off: 'aboard' }, { out: 'moon' }, scene, say)).toBe('With you')
+  expect(whereabouts({ at: { out: 'moon' }, off: 'aboard' }, { out: 'moon' }, scene, say)).toBe('With you')
   const out = (on: BodyId, spot: [number, number, number], site?: { id: string; lat: number; at: [number, number, number] }): OutAt => ({ on, at: spot, turn: [0, 0, 0, 1], pace: [0, 0, 0], power: 0, ...(site && { site: { lon: 0, yaw: 0, aboard: false, craft: null, ...site } }) })
   expect(gapOut(out('moon', [0, 0, 0]), out('moon', [3, 4, 0]))).toBe(5)
   expect(gapOut(out('moon', [0, 0, 0]), out('mars', [3, 4, 0]))).toBeNull()

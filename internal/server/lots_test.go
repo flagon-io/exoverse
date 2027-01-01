@@ -273,7 +273,7 @@ func TestAHomeSaysWhoBuiltIt(t *testing.T) {
 	if got := by(ada, starter.ID); got != "Ada" {
 		t.Errorf("its walls are other ones, and it is built by %q", got)
 	}
-	// it goes along when they move, and whoever lives there is told, and friends who look at the lot
+	// it goes along when they move, and whoever lives there is told, and whoever has a key and looks at the lot
 	ada.moves(3)
 	ada.takeIn(ben)
 	if got := by(ada, brought); got != "Ada" || ben.me().Household.Made.By != "Ada" {
@@ -299,8 +299,12 @@ func TestAHomeSaysWhoBuiltIt(t *testing.T) {
 		t.Errorf("a stranger hears %q", got)
 	}
 	host.befriend(ada)
+	if got := about(host).Made.By; got != "" {
+		t.Errorf("a friend without a key hears %q", got)
+	}
+	ada.ask(http.StatusNoContent, "PUT", "/api/keys/"+host.id, nil, nil)
 	if got := about(host).Made.By; got != "Ada" {
-		t.Errorf("a friend hears %q", got)
+		t.Errorf("a friend with a key hears %q", got)
 	}
 	// once they are gone for good it is nobody's work any more, whoever has it now
 	host.ask(http.StatusNoContent, "DELETE", "/api/people/"+ada.id, nil, nil)

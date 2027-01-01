@@ -832,7 +832,9 @@ func TestLandBelongsToWhoeverClaimsItFirst(t *testing.T) {
 	held := map[string]bool{}
 	for _, h := range on.Held {
 		held[h.Plot] = true
-		if ago := time.Since(time.Unix(h.Since, 0)); ago < -time.Minute || ago > time.Hour {
+		if h.Name == "" && h.Since != 0 {
+			t.Error("a stranger is told when a lot was claimed")
+		} else if ago := time.Since(time.Unix(h.Since, 0)); h.Name != "" && (ago < -time.Minute || ago > time.Hour) {
 			t.Errorf("a lot claimed just now says it was %v ago", ago)
 		}
 	}

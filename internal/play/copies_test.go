@@ -441,7 +441,7 @@ func TestOnlyThoseInTheSameCopyHearWhatIsSaid(t *testing.T) {
 			if got, err := s.Near(context.Background(), n); err != nil || !slices.Equal(got, want) {
 				t.Errorf("%s is heard by %v, want %v", n, got, want)
 			}
-			for o, at := range s.Present(Frame{}, n) {
+			for o, at := range s.Present(&Frame{}, n, nil) {
 				if at.Apart != (w.all[o].copy != p.copy) {
 					t.Errorf("%s and %s: apart is %v", n, o, at.Apart)
 				}

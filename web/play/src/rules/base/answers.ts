@@ -37,8 +37,8 @@ export type Version = { n: number; note: string; off: Off[]; at: number }
 export type Change = { lot?: Point[]; /** Empty if it goes on another lot than the one they live on now. */ was: Point[]; will: Point[]; /** The garages and sheds that stand by themselves, now and then. */ had?: Point[][]; more?: Point[][]; /** It would stand on a street. */ road?: boolean; why?: string; yard?: boolean; /** What of its fences and plants has no room there and is left out. */ left?: string[]; /** All of it without that. */ plan?: Plan }
 /** A blueprint on a tile, and where on that tile it stands. */
 export type Lot = { id: string; spot: Spot; who: string | null; /** How often it was changed where it stands. */ built?: number; /** Another one after every change of it, for whoever keeps its plan. */ mark?: string; /** Only seen from outside: the plan has nothing of its rooms, and its doors stay shut. */ shut?: boolean; /** Whose work it is, if nobody lives in it: an admin put it on a free lot. */ made?: Made }
-/** Of a claim, what the other players get to know. Whose it is only friends and housemates are told: who and name are empty for everybody else. */
-export type Held = { plot: string; who: string; name: string; /** One lives on it, also if it belongs to somebody one lives with. */ home?: boolean; /** When it was claimed, in seconds. */ since?: number; /** Whose work the home is that stands there, if it is one from the Editor. */ made?: Made }
+/** Of a claim, what the other players get to know. Whose it is only housemates are told, and whoever has a key: who and name are empty for everybody else. */
+export type Held = { plot: string; who: string; name: string; /** One lives on it, also if it belongs to somebody one lives with. */ home?: boolean; /** When it was claimed, in seconds, for those who are told whose it is. */ since?: number; /** Whose work the home is that stands there, if it is one from the Editor. */ made?: Made }
 /** What a page gets for one tile. east and south: how far it is to the next ones. */
 export type WorldTile = MapTile & { east: Point; south: Point; lots: (Lot & { outline: Point[]; /** What the map has there, which stands in until the home is built. */ before?: MapTile['buildings'] })[]
   /** Where cars get to those homes, and to those just over the edge. */
@@ -80,8 +80,12 @@ export type Asker = { id: string; name: string }
 export type Household = Lives & { people: Asker[]; asked: Asker[]; links: number }
 /** What one has to do with somebody: asked is by oneself, and asks by them. */
 export type Tie = 'friend' | 'asked' | 'asks' | 'blocked'
-/** Where somebody is while they play. out: what they are close to, off the earth. apart: one would see them, but the place is full, and they are in another copy of it. */
-export type At = Where & { out?: string; apart?: boolean }
+/**
+ * Where somebody is while they play, as far as one may know. Nothing in it: that they play, and no more. spot: for whoever may know where they live,
+ * and at a landmark. out: what they are close to, off the earth. place: the name of a landmark, or "visitors" for a Visitors' Bureau. apart: one would
+ * see them, but the place is full, and they are in another copy of it.
+ */
+export type At = { spot?: Where; out?: string; place?: string; home?: boolean; apart?: boolean }
 export type Member = { id: string; name: string; at?: At }
 /** An invitation into a party. with: who else is in it. */
 export type Bid = { party: string; by: Member; with: string[]; at: number }
@@ -89,12 +93,12 @@ export type Bid = { party: string; by: Member; with: string[]; at: number }
 export type Party = { id?: string; lead?: string; people: Member[]; asked: Member[]; bids: Bid[]; most: number }
 /** What one sees of somebody by standing next to them. */
 export type Face = { id: string; name: string; looks: Looks | null; host?: boolean; admin?: boolean }
-/** Somebody one has something to do with, or whose username one typed. at: where they are, while they play; out: what they are close to, off the earth. home and at are told of friends and housemates only. */
+/** Somebody one has something to do with, or whose username one typed. home: only for housemates, and for whoever has a key to it. at: where they are, while they play, for those, friends and the party, each as far as they may know. */
 export type Somebody = { id: string; name: string; host: boolean; admin?: boolean; /** Shut out right now. Only admins are told. */ banned?: boolean; tie?: Tie; /** Since when one of the two waits for an answer, and until when that stands. */ asked?: { at: number; until: number }; looks: Looks | null; lots: number; /** Whose home they live in, if not their own. */ with?: string; /** Who gets their home if they are shown out. */ heir?: string; home: { at: Where; yaw: number | null; /** The house this world is laid out from. */ first?: boolean; /** Their way down, on the plan of that home. */ hatch?: Placed } | null; /** In the same party. */ party?: boolean; at: At | null }
 /** What lets somebody's AI in. */
 /** key: one that was made by hand, before apps could sign in. host: where an app is, and may: what the player ticked. */
 export type Agent = { id: string; name: string; key: boolean; host: string; may: string[]; created_at: number; seen_at: number | null }
-/** A player's page. Nothing in it says where they live, where they are, or how much money they have. won: when they reached each step of an achievement, in seconds. */
+/** A player's page. Nothing in it says where they live, where they are, or how much money they have. won: the day they reached each step of an achievement, in seconds. since: the month they came. */
 export type Profile = { id: string; name: string; looks: Looks | null; host?: boolean; admin?: boolean; since: number; won: Record<string, number[]>; title: string; /** n: how much. place: whether that is the most, and of: among how many players who have any. */ numbers: Record<string, { n: number; place: number; of: number }> }
 /** Somebody on the list of the best at something. */
 export type Best = { name: string; n: number; place: number }

@@ -370,7 +370,7 @@ func TestHousematesComeAlongOrStayWithoutTheOwner(t *testing.T) {
 	ada.ask(http.StatusCreated, "POST", "/api/layouts", map[string]any{"name": "Ours", "data": none}, &l)
 	ada.ask(http.StatusNoContent, "PUT", "/api/house", map[string]string{"layout": l.ID}, nil)
 	ben.ask(http.StatusCreated, "POST", "/api/layouts", map[string]any{"name": "Next", "data": none}, nil)
-	if a, c := host.finds(ada.me().Name), host.finds(cleo.me().Name); a.Heir != ben.id || c.With != ada.id {
+	if a, c := host.finds(ada.me().Name), host.finds(cleo.me().Name); a.Heir != ben.id || c.With != "" {
 		t.Errorf("found are %+v and %+v", a, c)
 	}
 	// where somebody lives is for those who live there, whoever runs the server

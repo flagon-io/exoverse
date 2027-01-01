@@ -15,19 +15,29 @@ type Meeting struct {
 	// Known: everything that is needed was there. As long as it isn't, nothing here is anybody's to meet at.
 	Known bool `json:"known"`
 	// Rounds are circles, by their middle and how far they reach, and Areas are outlines.
+	// Names are those of the landmarks that the rounds belong to, one each.
 	Rounds [][3]float64  `json:"rounds,omitempty"`
+	Names  []string      `json:"names,omitempty"`
 	Areas  [][]geo.Point `json:"areas,omitempty"`
 	// Lots are what somebody lives on, or could. They count for more than anything public around them.
 	Lots [][]geo.Point `json:"lots,omitempty"`
 }
 
-// Public says whether a spot is one where strangers meet. Without an answer it is not.
-func (g *Meeting) Public(p geo.Point) bool {
+// Public says whether a spot is one where strangers meet. Without an answer it is not. name is that of the landmark, and empty for a Visitors'
+// Bureau: there is one for every town, so which one it is would say too much.
+func (g *Meeting) Public(p geo.Point) (name string, is bool) {
 	if g == nil || !g.Known {
-		return false
+		return "", false
 	}
 	on := func(q []geo.Point) bool { return geo.Inside(q, p) }
-	return (slices.ContainsFunc(g.Rounds, func(r [3]float64) bool { return geo.Dist(geo.Point{r[0], r[1]}, p) < r[2] }) || slices.ContainsFunc(g.Areas, on)) && !slices.ContainsFunc(g.Lots, on)
+	i := slices.IndexFunc(g.Rounds, func(r [3]float64) bool { return geo.Dist(geo.Point{r[0], r[1]}, p) < r[2] })
+	if i < 0 && !slices.ContainsFunc(g.Areas, on) || slices.ContainsFunc(g.Lots, on) {
+		return "", false
+	}
+	if i >= 0 && i < len(g.Names) {
+		name = g.Names[i]
+	}
+	return name, true
 }
 
 // Yard is the ground of a home: its lot, and its house if that reaches further.

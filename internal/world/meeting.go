@@ -33,7 +33,7 @@ func (s *Service) Meeting(ctx context.Context, t Tile) (*homes.Meeting, error) {
 		for _, c := range rounds {
 			p, r := geo.Turned(at[0], at[1], l.Turn, Point{c[0], c[1]}), c[2]+inFront
 			if p[0] > -r && p[1] > -r && p[0] < east[0]+r && p[1] < south[1]+r {
-				g.Rounds = append(g.Rounds, [3]float64{p[0], p[1], r})
+				g.Rounds, g.Names = append(g.Rounds, [3]float64{p[0], p[1], r}), append(g.Names, l.Name)
 			}
 		}
 	}

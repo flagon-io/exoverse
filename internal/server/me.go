@@ -45,7 +45,8 @@ type Me struct {
 	HomesIn string `json:"homesIn,omitzero"`
 }
 
-// Somebody is anyone who lives in this world. Home and At, where they are while they play, are for friends and housemates.
+// Somebody is anyone who lives in this world. Home is for those who live there or have a key to it. At, where they are while they play, is for
+// them, for friends and for the party, and says as much as each of these may know.
 type Somebody struct {
 	ID    string         `json:"id"`
 	Name  string         `json:"name"`
@@ -59,13 +60,14 @@ type Somebody struct {
 	Tie social.Tie `json:"tie,omitzero"`
 	// Asked is since when one of the two has been waiting for an answer, and until when that stands.
 	Asked *social.Pending `json:"asked,omitzero"`
-	// Party: they are in the same one. As long as that is so each of them knows where the others are, and no more than that.
+	// Party: they are in the same one.
 	Party bool `json:"party,omitzero"`
-	// With is whose home they live in, if it isn't their own. Heir is who gets theirs if they are shown out: somebody who lives there.
-	With string   `json:"with,omitzero"`
-	Heir string   `json:"heir,omitzero"`
-	Home *address `json:"home"`
-	At   *play.At `json:"at"`
+	// With is whose home they live in, if it isn't their own, for whoever may know both. Heir is who gets theirs if they are shown out, somebody
+	// who lives there, and it is for whoever could do that.
+	With string            `json:"with,omitzero"`
+	Heir string            `json:"heir,omitzero"`
+	Home *address          `json:"home"`
+	At   *play.Whereabouts `json:"at"`
 }
 type address struct {
 	At  homes.Where `json:"at"`
@@ -277,7 +279,6 @@ func (a *App) around(ctx context.Context, me *accounts.Player, only *accounts.Ac
 			heir[m.Owner] = m.Account
 		}
 	}
-	// where somebody is, and where they live, is for whoever they live with and for friends
 	homeOf := func(id string) string { return cmp.Or(with[id], id) }
 	mine := homeOf(me.ID)
 	ties, err := a.social.Ties(ctx, me.ID)
@@ -306,7 +307,7 @@ func (a *App) around(ctx context.Context, me *accounts.Player, only *accounts.Ac
 			return nil, err
 		}
 	}
-	here, err := a.whereabouts(ctx, me.ID)
+	here, knows, err := a.whereabouts(ctx, me.ID)
 	if err != nil {
 		return nil, err
 	}
@@ -319,22 +320,23 @@ func (a *App) around(ctx context.Context, me *accounts.Player, only *accounts.Ac
 	out := make([]Somebody, len(all))
 	for i := range all {
 		p := &all[i]
-		out[i] = Somebody{ID: p.ID, Name: p.Name, Host: p.Host, Looks: p.Looks, Admin: p.Runs(), Banned: slices.Contains(banned, p.ID), Tie: ties[p.ID], With: with[p.ID], Heir: heir[p.ID], Party: slices.Contains(fellows, p.ID)}
+		out[i] = Somebody{ID: p.ID, Name: p.Name, Host: p.Host, Looks: p.Looks, Admin: p.Runs(), Banned: slices.Contains(banned, p.ID), Tie: ties[p.ID], Party: slices.Contains(fellows, p.ID)}
 		if w, ok := waiting[p.ID]; ok && (out[i].Tie == social.Asked || out[i].Tie == social.Asks) {
 			out[i].Asked = &w
 		}
 		if out[i].Lots, err = a.homes.LotsOf(ctx, p.ID); err != nil {
 			return nil, err
 		}
-		near := homeOf(p.ID) == mine || ties[p.ID] == social.Friend
-		if at, ok := here[p.ID]; ok && (near || out[i].Party) {
+		known := slices.Contains(knows, p.ID)
+		if at, ok := here[p.ID]; ok && (known || ties[p.ID] == social.Friend || out[i].Party) {
 			out[i].At = &at
 		}
-		if !near {
-			continue
+		if me.Runs() {
+			out[i].Heir = heir[p.ID]
 		}
-		// a friend can live with somebody who is none: then it isn't theirs to show
-		if owner := homeOf(p.ID); owner == mine || ties[owner] == social.Friend {
+		// a friend can live with somebody who shows their home to nobody: then it isn't theirs to show, and nor is who that is
+		if known && slices.Contains(knows, homeOf(p.ID)) {
+			out[i].With = with[p.ID]
 			home, err := a.homes.HomeOf(ctx, p)
 			if err != nil {
 				return nil, err

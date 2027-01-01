@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"regexp"
 	"slices"
+	"time"
 
 	"github.com/flagon-io/exoverse/internal/accounts"
 	"github.com/flagon-io/exoverse/internal/clients/story"
@@ -13,7 +14,7 @@ import (
 )
 
 // Profile is a player's page: what everybody who plays here may know of them. Where they live, where they are and how much money they have
-// is not part of it.
+// is not part of it. Since is the month they came in, and Won the days: to the minute they could be held next to what happens on a street.
 type Profile struct {
 	ID    string         `json:"id"`
 	Name  string         `json:"name"`
@@ -58,6 +59,15 @@ func (a *App) playersRoutes(mux *http.ServeMux) {
 		}
 		if out.Card, err = a.told.Card(ctx, p.ID); err != nil {
 			return err
+		}
+		came := time.UnixMilli(out.Since).UTC()
+		out.Since = time.Date(came.Year(), came.Month(), 1, 0, 0, 0, 0, time.UTC).UnixMilli()
+		if p.ID != me.ID {
+			for _, steps := range out.Won {
+				for i := range steps {
+					steps[i] -= steps[i] % (24 * 60 * 60)
+				}
+			}
 		}
 		w.Header().Set("Cache-Control", "private, no-store")
 		return web.Answer(w, http.StatusOK, out)

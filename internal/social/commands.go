@@ -93,7 +93,7 @@ func (s *Service) table() []Command {
 		{Name: "unfriend", Also: []string{"remove"}, Args: "username", Say: "Be friends no more, or say no", Whom: true, do: to(func(ctx context.Context, me, a *accounts.Account, _ string) (Answer, error) {
 			return told(s.Unfriend(ctx, me, a.ID), "Done. "+a.Name+" isn’t told")
 		})},
-		{Name: "visit", Args: "username", Say: "Go to the home of a friend", Whom: true, do: to(func(ctx context.Context, me, a *accounts.Account, _ string) (Answer, error) {
+		{Name: "visit", Args: "username", Say: "Go to the home of a friend who gave you a key", Whom: true, do: to(func(ctx context.Context, me, a *accounts.Account, _ string) (Answer, error) {
 			circle, err := s.circle(ctx, me.ID)
 			if err != nil {
 				return Answer{}, err

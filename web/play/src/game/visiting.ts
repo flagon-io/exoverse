@@ -1,4 +1,4 @@
-/** Going to the home of a friend. Where it is the server only tells friends and housemates. */
+/** Going to the home of somebody. Where it is the server only tells housemates, and whoever has a key to it. */
 import type { Somebody } from '@/rules/base/answers'
 import { playing, setHud, voyaging } from '@/state/game'
 import { travel } from './portal'
@@ -10,7 +10,7 @@ export type Again = () => void
 export function visit(who: Somebody | undefined, again: Again): string | void {
   const home = who?.home
   if (!who) return 'They aren’t here any more'
-  if (!home) return who.with ? `${who.name} lives with somebody you don’t know` : `${who.name} has no home yet`
+  if (!home) return `You need a key from ${who.name} to know where they live`
   if (voyaging()) return 'Come back to the earth first'
   const old = playing()
   setHud({ over: null })

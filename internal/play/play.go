@@ -247,6 +247,9 @@ type Service struct {
 	turns, passes int
 	round, more   bool
 	here          map[string]presence
+	// home is who was at home at the last mark, by account, and marked is when that was.
+	home   map[string]bool
+	marked time.Time
 	// news: pages are about to be told that somebody came or went.
 	news bool
 	// sorts: the crowds are about to be looked at.
@@ -255,7 +258,7 @@ type Service struct {
 }
 
 func NewService(b bus.Bus, who *accounts.Client, l *live.Teller, from func(ctx context.Context, who string) (*Frame, error), log *slog.Logger) *Service {
-	return &Service{bus: b, who: who, live: l, from: from, log: log, mine: map[string]*player{}, known: map[link]map[string]*player{}, all: map[string]*somebody{}, heardBy: map[string]map[string]*player{}, listens: map[cell]func(){}, ground: map[geo.Tile]*patch{}, asking: make(chan struct{}, asks), here: map[string]presence{}}
+	return &Service{bus: b, who: who, live: l, from: from, log: log, mine: map[string]*player{}, known: map[link]map[string]*player{}, all: map[string]*somebody{}, heardBy: map[string]map[string]*player{}, listens: map[cell]func(){}, ground: map[geo.Tile]*patch{}, asking: make(chan struct{}, asks), here: map[string]presence{}, marked: time.Now().Truncate(marks)}
 }
 
 // Start listens for who is here, and says again now and then where those are that hang on this server.
@@ -305,16 +308,65 @@ func (s *Service) Start(ctx context.Context) error {
 	return nil
 }
 
-// Present is where everybody is who plays right now, by account, as somebody tells places. Whoever has two pages open is where the last word came from.
-func (s *Service) Present(f Frame, who string) map[string]At {
+// Whereabouts is where somebody is, as somebody else may know it. With nothing in it all that is known is that they play.
+type Whereabouts struct {
+	// Spot is for whoever may know where they live, and at a landmark for everybody who gets to know anything.
+	Spot *homes.Where `json:"spot,omitzero"`
+	// Out is what they are close to, off the earth.
+	Out string `json:"out,omitzero"`
+	// Place is the landmark they are at, or `visitors` for a Visitors' Bureau.
+	Place string `json:"place,omitzero"`
+	// Home: they are at home, or were at the last mark.
+	Home bool `json:"home,omitzero"`
+	// Apart: so close that one would see them, but in another copy of the place.
+	Apart bool `json:"apart,omitzero"`
+}
+
+// visitors is the place that every Visitors' Bureau is, since which one it is would say what town somebody lives in.
+const visitors = "visitors"
+
+// Present is where everybody is who plays right now, by account, as somebody may know it who knows the home of these. Whoever has two pages open is
+// where the last word came from. Nobody has a spot for whoever has no place of their own to tell it from.
+func (s *Service) Present(f *Frame, who string, knows []string) map[string]Whereabouts {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	last, out := s.last(), map[string]At{}
+	last, out := s.last(), map[string]Whereabouts{}
 	me, here := last[who]
 	for id, p := range last {
-		out[id] = At{f.fromMap(p.At.spot), p.At.Out, here && !same(me, p) && me.At.ground().beside(p.At.ground())}
+		w := Whereabouts{Out: p.At.Out, Apart: here && !same(me, p) && me.At.ground().beside(p.At.ground())}
+		if w.Out == "" {
+			known := slices.Contains(knows, id)
+			if w.Place = p.On.Place; w.Place == "" && p.On.Public {
+				w.Place = visitors
+			}
+			w.Home = w.Place == "" && (known && p.On.Lives || !known && s.home[id])
+			if f != nil && (known || p.On.Place != "") {
+				at := homes.Where(f.fromMap(p.At.spot))
+				w.Spot = &at
+			}
+		}
+		out[id] = w
 	}
 	return out
+}
+
+// marks is how often it is looked who is at home, for whoever may not know where that is. Would they hear of it at once, then the time it takes
+// somebody from a landmark to their door said how far off it is.
+const marks = 10 * time.Minute
+
+// Mark looks who is at home.
+func (s *Service) Mark() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.mark()
+}
+func (s *Service) mark() {
+	s.home = map[string]bool{}
+	for id, p := range s.last() {
+		if p.On.Lives {
+			s.home[id] = true
+		}
+	}
 }
 
 // last is where everybody is, by account.
@@ -835,6 +887,10 @@ func (s *Service) sweep() {
 		if time.Since(p.heard) > gone {
 			delete(s.here, id)
 		}
+	}
+	if now := time.Now().Truncate(marks); now != s.marked {
+		s.marked = now
+		s.mark()
 	}
 	s.tidy()
 	s.sort()

@@ -397,6 +397,21 @@ A username that shows up in front of a house says who lives there. So the server
 - **It is over at once.** Whoever steps away from a landmark is gone for those who have no key, and the last they heard is from in front of it. So is whoever takes a key back.
 - **A ship that stands somewhere** is left out for those who may not know of that spot, and so is one that comes flying when it is called.
 - **Off the earth** nobody is told where somebody was on it.
+
+**The lists say as much as the game does** (`around` in `internal/server/me.go`, `Present` in `internal/play/play.go`). `GET /api/people` gives a home and a spot to whoever lives there or has a key, and to nobody else:
+
+| Where they are | What a friend without a key reads |
+| --- | --- |
+| At a landmark or capitol | Its name, and where on it they stand |
+| At a Visitors' Bureau | That it is one. Not which one, since each town has its own |
+| On the ground of their own home | *At home* |
+| Anywhere else on the earth, somebody else's home included | *Playing* |
+| Off the earth | What they are close to |
+
+- ***At home* only changes every ten minutes,** for everybody at the same moments (`marks`). At once it would be a stopwatch: a landmark, a walk of four minutes, and a house.
+- **Strangers read nothing of it,** not even that somebody plays. That somebody lives with somebody else is told to whoever may know both homes.
+- **A lot says whose it is, and since when, to the same people.** For everybody else it is taken, and that is all. A player's page gives the month they came and the days of their achievements, as a minute could be held next to what happened on a street.
+- **A key shows a housemate too,** if they are a friend of whoever has it. Otherwise nobody learns from it who else lives there.
 - **A seat is given by the server too.** One gets in next to a ship whose pilot one hears of. When it comes down where one may not know of the pilot, one is on one's own.
 - **What is said near by** is heard by those who see each other. Nobody listens in unseen.
 - **If nobody can say who belongs to whom,** because a part of the server is away, they belong to nobody until it is back.
