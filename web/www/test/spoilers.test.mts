@@ -105,6 +105,11 @@ describe('in a browser', { skip: !CHROME && 'there is no Chrome here' }, () => {
     for (let i = 0; i < 60; i++) { await sleep(100); if (await js(`return document.readyState === 'complete' && Object.keys(document.querySelector('header button') ?? {}).some((k) => k.startsWith('__react'))`)) return }
     throw new Error(`${path} never listens`)
   }
+  /** Waits until something is so. A page listens a moment before it shows what this browser was told already, and a slow computer takes its time. */
+  const till = async (what: string, is: string) => {
+    for (let i = 0; i < 100; i++) { if (await js(`return !!(${is})`).catch(() => false)) return; await sleep(100) }
+    throw new Error(`It never comes to it that ${what}`)
+  }
   before(async () => {
     chrome = spawn(CHROME!, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${kept}`, '--no-first-run', '--mute-audio', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' })
     const file = join(kept, 'DevToolsActivePort')
@@ -147,15 +152,17 @@ describe('in a browser', { skip: !CHROME && 'there is no Chrome here' }, () => {
     }
     await open('/story')
     await js(`document.querySelector('[data-spoil="act-4"]').click()`)
-    await send('Page.reload'); await sleep(1200)
-    assert.match(await js('return document.body.innerText'), /Downstairs/i)
+    await js(`window.before = true`)
+    await send('Page.reload')
+    await till('it is told again', `!window.before && /Downstairs/i.test(document.body.innerText)`)
     await js(`document.querySelector('header button').click()`)
-    assert.doesNotMatch(await js('return document.body.innerText'), /Downstairs/i)
+    await till('it is taken back', `!/Downstairs/i.test(document.body.innerText)`)
   })
   test('every spot of a file’s tab opens that file, whichever is in front', async () => {
     for (const [w, h] of [[1440, 900], [390, 844]]) {
       await size(w!, h!)
       await open('/cast', true)
+      await till('the files are in the drawer', `document.querySelectorAll('.drawer .tab').length === 4`)
       const missed = await js(`
         const tabs = [...document.querySelectorAll('.drawer .tab')], out = []
         for (const front of tabs) {

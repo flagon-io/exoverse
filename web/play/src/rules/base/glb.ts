@@ -134,7 +134,8 @@ export function writeGlb(parts: Pick<Part, 'color' | 'corners' | 'triangles' | '
     const n = p.corners.length / 3
     const places = new Int16Array(n * 4) // four at a time, since the file wants them on whole words
     for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) places[i * 4 + k] = Math.round((p.corners[i * 3 + k] / most) * 32767)
-    const ends = [0, 1, 2].map((k) => { let [a, b] = [1, -1]; for (let i = 0; i < n; i++) { const v = places[i * 4 + k] / 32767; a = Math.min(a, v); b = Math.max(b, v) } return [a, b] })
+    // as they are in the file, before anybody scales them: other programs take the size of a model from this
+    const ends = [0, 1, 2].map((k) => { let [a, b] = [32767, -32767]; for (let i = 0; i < n; i++) { const v = places[i * 4 + k]; a = Math.min(a, v); b = Math.max(b, v) } return [a, b] })
     accessors.push({ bufferView: add(places, { byteStride: 8, target: 34962 }), componentType: 5122, normalized: true, count: n, type: 'VEC3', min: ends.map((e) => e[0]), max: ends.map((e) => e[1]) })
     const attributes: { POSITION: number; NORMAL?: number } = { POSITION: accessors.length - 1 }
     if (p.normals) {

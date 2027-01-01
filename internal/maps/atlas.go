@@ -445,6 +445,11 @@ func (m *Maps) order(t Tile, wanted bool) *job {
 		return nil
 	}
 	j := &job{block: b, tile: t, wanted: wanted, done: make(chan struct{})}
+	// it can have come since somebody looked, and is not asked for twice
+	if wanted && m.there(m.tileFile(t)) {
+		close(j.done)
+		return j
+	}
 	a.jobs[b] = j
 	a.line = append(a.line, j)
 	if !a.busy {
