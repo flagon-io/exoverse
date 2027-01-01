@@ -222,7 +222,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 
 - [ ] **One engine, one of each thing** ([what is still wrong with it](docs/engine.md#what-is-still-wrong-with-it)): renderer, cameras and light out of React; one stage for the nine small windows; one loop with one order; the three giant files in pieces; the 19 files that reach up a layer
 - [ ] **Universes that load by themselves,** from a list in which each says its ground, rules, sky and games. The town in the margin and the blocks wait for it
-- [ ] **60 pictures a second on a laptop without a graphics card.** Now it is about 43 in the middle of a city ([what was measured](docs/engine.md#what-it-may-cost)). Next: fewer calls, which now take the processor as long as the picture takes the chip, and the ground far away with fewer corners
+- [ ] **60 pictures a second on a laptop without a graphics card.** Now it is 43 to 50 in the middle of a city ([what was measured](docs/engine.md#what-it-may-cost)). Next: fewer calls, which now take the processor as long as the picture takes the chip, and the ground far away with fewer corners
 - [ ] **Thin lines that fall apart.** The edges of paths are less than a dot wide from some 60 feet on, and turn into dashes on the plainer steps of the ladder
 - [ ] **A floor: the weakest computer it has to run on.** The UHD 770 we measure on is a desktop chip, and many laptops are slower and get hot. So a real one, used, with something like a UHD 620 and 8 GB of memory, and a steady 30 pictures a second on it after 20 minutes of play. Then a phone
   - The lowest step of [the ladder](docs/engine.md#what-it-may-cost) has to be enough there. If not, fewer dots first (now 0.6 of the screen), with everything made of HTML as sharp as ever

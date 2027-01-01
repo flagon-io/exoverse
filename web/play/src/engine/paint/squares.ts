@@ -1,12 +1,12 @@
 /** A stretch of a list of triangles that lies close together. at and far: its middle and how far it reaches, on the ground. */
-export type Square = { from: number; count: number; at: [x: number, z: number]; far: number }
+export type Square = { from: number; count: number; at: [x: number, z: number]; far: number; /** Too far away for anybody to see what is in it. */ off?: boolean }
 
 const EACH = 2500 // triangles: fewer are not worth a call of their own
 const MOST = 4 // squares to a side
 
 /**
  * Sorts level triangles, nine numbers each, into squares, so that whoever draws them can leave out what is out of sight. Those of one
- * square stay in the order they were in. from and count are corners.
+ * square stay in the order they were in, and the squares go back and forth over it, so that one is next to the one before. from and count are corners.
  */
 export function squared(points: Float32Array): { points: Float32Array; squares: Square[] } {
   const all = points.length / 9
@@ -22,7 +22,8 @@ export function squared(points: Float32Array): { points: Float32Array; squares: 
   const where = new Uint8Array(all)
   const next = new Uint32Array(side * side + 1)
   for (let t = 0, i = 0; t < all; t++, i += 9) {
-    where[t] = cell((points[i] + points[i + 3] + points[i + 6]) / 3, x0, x1) + side * cell((points[i + 2] + points[i + 5] + points[i + 8]) / 3, z0, z1)
+    const [column, row] = [cell((points[i] + points[i + 3] + points[i + 6]) / 3, x0, x1), cell((points[i + 2] + points[i + 5] + points[i + 8]) / 3, z0, z1)]
+    where[t] = row * side + (row % 2 ? side - 1 - column : column)
     next[where[t] + 1]++
   }
   for (let k = 1; k < next.length; k++) next[k] += next[k - 1]
@@ -43,4 +44,15 @@ export function squared(points: Float32Array): { points: Float32Array; squares: 
     squares.push({ from: from / 3, count: (to - from) / 3, at: [(a + b) / 2, (c + d) / 2], far: Math.hypot(b - a, d - c) / 2 })
   }
   return { points: sorted, squares }
+}
+/** What to draw of them: those one sees, and as one stretch where they follow each other. */
+export function stretches(squares: Square[], seen: (s: Square) => boolean) {
+  const all: { start: number; count: number }[] = []
+  for (const s of squares) {
+    if (s.off || !seen(s)) continue
+    const last = all[all.length - 1]
+    if (last && last.start + last.count === s.from) last.count += s.count
+    else all.push({ start: s.from, count: s.count })
+  }
+  return all
 }

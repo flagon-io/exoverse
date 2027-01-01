@@ -7,10 +7,12 @@
  *
  * And it is where a piece of a town gets simpler with the distance. Its corners go to the graphics card once; each family begins with what is only drawn from far
  * away (a crown in place of its leaves) and ends with what is only drawn close by (bars, frames, the leaves). So either picture is one stretch of the same list,
- * and going from one to the other costs nothing. `mesh.userData.far` says which.
+ * and going from one to the other costs nothing. `mesh.userData.far` says which. In the same way only those squares of the ground are drawn that are in sight
+ * (`geometry.userData.squares`): a mesh for each would have to be looked after, and that takes longer than it saves.
  */
 import * as T from 'three'
 import { familyOf } from '@/engine/paint/finishes'
+import { type Square, stretches } from '@/engine/paint/squares'
 
 /** programs: what one place may ask for, or it takes noticeably longer to get there. kept: of all the places one has been to; past that, what nothing is made of any more goes. letters: the length of one. `?perf` shows them, and in development the console says when it is too much. */
 export const MOST = { programs: 110, kept: 160, letters: 72_000 }
@@ -21,6 +23,8 @@ type Kin = { /** The corners, one family after the other. Nothing: there is only
 const stretch = (r: Kin['runs'][number], far: boolean) => (far ? { start: r.start, count: r.count - (r.near ?? 0) } : { start: r.start + (r.far ?? 0), count: r.count - (r.far ?? 0) })
 /** How long the first look at programs that have just become ready may take from a picture, in milliseconds. */
 const AT_ONCE = 6
+/** Feet that a square of the ground may be higher or lower than its middle. */
+const HILLY = 90
 const NOT_YET = new Error('not ready yet')
 
 /** A piece of a town: one RANK (solid.ts) for each triangle, and which corners it has. */
@@ -178,7 +182,20 @@ function start(renderer: T.WebGLRenderer) {
       if (!scene) shade = true // only shadows are drawn without one
     }
   }
+  const [view, sight] = [new T.Frustum(), new T.Matrix4()]
+  /** Stands in for one square, for whoever knows how high the land is there (land.ts). */
+  const piece = new T.Mesh()
+  const pieceAt = Object.assign(piece, { boundingSphere: new T.Sphere() }).boundingSphere
   renderer.renderBufferDirect = (camera, scene, geometry, material, object, group) => {
+    const squares = geometry?.userData.squares as Square[] | undefined
+    if (squares && !group) {
+      view.setFromProjectionMatrix(sight.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth)
+      piece.matrixWorld = object.matrixWorld
+      piece.material = material
+      const seen = ({ at, far }: Square) => { pieceAt.center.set(at[0], 0, at[1]); pieceAt.radius = far + HILLY; return view.intersectsObject(piece) }
+      for (const s of stretches(squares, seen)) one(camera, scene, geometry, material, object, { ...s, materialIndex: 0 } as never)
+      return
+    }
     const kin = finished(geometry, material)
     if (!kin) {
       // a shadow has no finish, but it is no larger than what throws it

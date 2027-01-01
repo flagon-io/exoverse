@@ -84,15 +84,15 @@ export const landFrom = () => start
 /** What homes stand on where the ground next to them is lower (footing.ts). The nearest of them, as the graphics card has room for only so many. */
 const PROPS = 24
 let props: Propped[] = []
-export const LAND = { land: { value: map }, landStart: { value: start }, risen: { value: risen }, propAt: { value: Array.from({ length: PROPS }, () => new T.Vector4()) }, propBy: { value: Array.from({ length: PROPS }, () => new T.Vector3()) }, props: { value: 0 } }
+export const LAND = { land: { value: map }, landStart: { value: start }, risen: { value: risen }, propAt: { value: new Float32Array(PROPS * 4) }, propBy: { value: new Float32Array(PROPS * 3) }, props: { value: 0 } }
 /** Has whatever is on these stand as high as they do, whatever the land does there. */
 export function prop(all: Propped[]) {
   props = all.slice(0, PROPS)
   LAND.props.value = props.length
   props.forEach((p, i) => {
     const a = (p.turn * Math.PI) / 180
-    LAND.propAt.value[i].set(p.x, p.z, p.half, p.deep)
-    LAND.propBy.value[i].set(Math.cos(a), Math.sin(a), p.high)
+    LAND.propAt.value.set([p.x, p.z, p.half, p.deep], i * 4)
+    LAND.propBy.value.set([Math.cos(a), Math.sin(a), p.high], i * 3)
   })
 }
 /** Where the home is, by which whatever is painted on the ground stays where it is when the scene moves. */
@@ -502,7 +502,7 @@ function lamps(shader: Shader) {
 /** Rooms with their own lamps on after dark, shops and bars: whatever is in one is lit like its walls (see roomPaint in solid.ts), whoever made it and whatever of. As many at once as there are places here. */
 export type LitRoom = { /** The middle of its front, in the scene, and how high its floor is there. */ x: number; y: number; z: number; /** Degrees. It goes from its front to -z. */ turn: number; half: number; deep: number; high: number }
 const MANY = 5
-const ROOMS = { roomAt: { value: Array.from({ length: MANY }, () => new T.Vector4()) }, roomSize: { value: Array.from({ length: MANY }, () => new T.Vector4()) } }
+const ROOMS = { roomAt: { value: new Float32Array(MANY * 4) }, roomSize: { value: new Float32Array(MANY * 4) } }
 const litRooms = new Map<string, LitRoom>()
 export function litRoom(id: string, room: LitRoom | null) {
   if (room) litRooms.set(id, room)
@@ -510,10 +510,10 @@ export function litRoom(id: string, room: LitRoom | null) {
   const all = [...litRooms.values()]
   for (let i = 0; i < MANY; i++) {
     const r = all[i]
-    if (!r) { ROOMS.roomSize.value[i].set(0, 0, 0, 0); continue }
+    if (!r) { ROOMS.roomSize.value.fill(0, i * 4, i * 4 + 4); continue }
     const a = (r.turn * Math.PI) / 180
-    ROOMS.roomAt.value[i].set(r.x, r.z, Math.cos(a), Math.sin(a))
-    ROOMS.roomSize.value[i].set(r.half, r.deep, r.y, r.y + r.high)
+    ROOMS.roomAt.value.set([r.x, r.z, Math.cos(a), Math.sin(a)], i * 4)
+    ROOMS.roomSize.value.set([r.half, r.deep, r.y, r.y + r.high], i * 4)
   }
 }
 /** What lies flat on the ground: it stays under the floor of a lit room, also where the land rises a little in there. */

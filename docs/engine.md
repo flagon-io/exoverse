@@ -66,7 +66,7 @@ On January 1, 2027, in Central Park, where this chip draws three million triangl
 
 | | Before | Now |
 |---|---|---|
-| Pictures a second | 33, at 0.72 of the sharpness | 43, at 0.85 |
+| Pictures a second | 33, at 0.72 of the sharpness | 43 to 50, at 0.85 |
 | Walls and things | 8.6 ms | 4.4 ms |
 | Houses far away | 3.2 ms | 1.0 ms |
 
@@ -74,9 +74,10 @@ What held it up there was corners and not dots: drawn four dots wide, a picture 
 
 - **Which corner says what is flat over a triangle** (`engine/render/lead.ts`). WebGL takes the last one and Direct3D the first, and on Windows a browser makes up for that with one more program for every triangle. Asked for the first one, it has nothing to make up for. Every renderer that draws something `flat` has to be told.
 - **A far house has 10 corners instead of 42** (`raise` in `square.ts`). Each of its walls has a shade of its own, and that is now said by one corner for the whole triangle, so that two walls and the roof can share the rest.
-- **What lies on the ground comes in squares** (`engine/paint/squares.ts`), and those behind one's back stay there. It saves a tenth of that pass, and costs about a hundred calls.
+- **What lies on the ground comes in squares** (`engine/paint/squares.ts`), and those out of sight are not drawn. They are stretches of one list, which `programs.ts` picks from in every picture. With a mesh for each there were 900 calls instead of 600, and the processor lost what the chip had won: 43 pictures a second instead of 50.
 
-Now the processor has as much to do as the chip: a thousand calls for a picture are about half of its time.
+Now the processor has as much to do as the chip. Two thirds of its time go into the picture, most of that into handing over one thing after the other, so what helps next is fewer of them. The game itself (doors, people, weather, walking) takes a tenth. A list of numbers for a shader
+that hardly ever changes is best kept in a `Float32Array`: one of vectors is packed anew for every material.
 
 **The homes of others** (`expect` in `neighborhood.ts`) are built two at a time, the closest first, and their furniture comes in once all of them stand. Before, all began at once, each waited for one worker that joins walls, and was shown when the last lamp hung. Until one is there the house of the map stands in for it and is the bar that fills, dark and then green (`scene/homes/pending.ts`): a ring over the roof was lost from high up. Three neighbors, in seconds after the page was opened, in development, 2026-12-31:
 

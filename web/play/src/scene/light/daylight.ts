@@ -68,7 +68,13 @@ const stale = () => Date.now() - ticked > 1000
 /** The moment it is there, in milliseconds. */
 export const momentHere = () => (stale() ? serverNow() : stood)
 /** What a clock on the wall says there. */
-export const timeHere = () => new Date(momentHere() + ahead * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })
+export const timeHere = () => {
+  const minute = Math.floor((momentHere() / 1000 + ahead) / 60)
+  // it is asked in every picture, and a browser takes its time over this
+  if (minute !== said.minute) said = { minute, as: new Date(minute * 60_000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }) }
+  return said.as
+}
+let said = { minute: NaN, as: '' }
 
 /** The same as a number, from 0 to 24. */
 export const hourHere = () => (((momentHere() / 1000 + ahead) / 3600) % 24 + 24) % 24
