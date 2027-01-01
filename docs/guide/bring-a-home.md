@@ -12,14 +12,14 @@ Open the home in the Editor there and press *Export*. You get one file, `somethi
 
 Anything you made or found as a **GLB**: a house, a castle, a boat on dry land. Blender, SketchUp and most others export it, and most sites with models offer it. Save it **without compression** (no Draco, no Meshopt).
 
-1. Drop the `.glb` on *Bring a home*. Up to 120 MB is fine, since your browser makes it smaller by itself.
+1. Drop the `.glb` on *Bring a home*. Up to 120 MB is fine, since your browser makes it smaller by itself. If something came along that isn't the house, untick it under *parts*.
 2. Set how high it is, turn its front to the street, and cut off the plate it stands on, if it has one.
 3. The game finds the rooms that fit inside: one floor or two, with stairs, doors and windows where the model has them. Look at every floor before you go on.
 4. Say whose work it is.
 
 It comes with a kitchen, a TV and a sofa, a bed, a bath, the laundry and a computer, so you can live there right away. Move or replace any of it under *Furnish*. Inner walls, more doors and other windows are under *Build*.
 
-- The model becomes flat colors, like everything else in the game. Pictures on it turn into the color they have on average.
+- The model becomes flat colors, like everything else in the game. Of a picture on it the larger areas stay, each in one color.
 - It can be 120 feet high and 200 feet wide at most, and has to fit your lot.
 - You see it at once. On a server with other players, an admin looks at your first one before the street sees it. Until then they see the house inside of it.
 

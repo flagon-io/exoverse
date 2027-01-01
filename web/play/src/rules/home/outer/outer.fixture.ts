@@ -32,12 +32,15 @@ const named = (parts: Part[]) => {
   return out
 }
 /** In meters: 12 wide, 9 deep, 6 to the eaves and 9 to the ridge, with two rows of windows and a door to the street. */
-export const cottage = () => named([
+const house = () => [
   part('plaster', '#e2c9a0', [...box(-6, 6, 0, 6, -4.5, 4.5).slice(0, 4), [[-6, 6, -4.5], [-6, 6, 4.5], [-6, 9, 0]], [[6, 6, -4.5], [6, 6, 4.5], [6, 9, 0]]]),
   part('roof tiles', '#a8452f', [[[-6.4, 5.8, -4.9], [6.4, 5.8, -4.9], [6.4, 9.05, 0], [-6.4, 9.05, 0]], [[-6.4, 5.8, 4.9], [6.4, 5.8, 4.9], [6.4, 9.05, 0], [-6.4, 9.05, 0]]]),
   part('window glass', '#7fb2c9', [-4, 0, 4].flatMap((x) => [...(x ? box(x - 0.6, x + 0.6, 1, 2.2, 4.48, 4.55) : []), ...box(x - 0.6, x + 0.6, 4, 5.2, 4.48, 4.55), ...box(x - 0.6, x + 0.6, 4, 5.2, -4.55, -4.48)])),
   part('front door', '#3f6b52', box(-0.55, 0.55, 0.2, 2.3, 4.47, 4.56)),
-])
+]
+export const cottage = () => named(house())
+/** The same in front of a wall, as somebody left it who took a picture of it. */
+export const studio = () => named([...house(), part('backdrop', '#101014', [[[-30, 0, -40], [30, 0, -20], [30, 40, -20], [-30, 40, -40]]])])
 /** In meters as well: walls 16 by 12, four round towers, all on a plate that is far wider. */
 export const castle = () => {
   const towers = [[-8, -6], [8, -6], [-8, 6], [8, 6]].map(([x, z]) => tube(x, z, 2.5, 1, 12, 17))

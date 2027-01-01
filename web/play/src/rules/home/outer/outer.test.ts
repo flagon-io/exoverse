@@ -5,10 +5,10 @@ import { readGlb } from '../../base/glb'
 import { broken, FORM, type Form } from '../form'
 import { form as compile } from '../forming'
 import { inside, raise } from '../house'
-import { filed, gather, guessed, MOST, plate, stood } from './bring'
+import { filed, gather, guessed, MOST, plate, restood, stood } from './bring'
 import { carved, placed, room } from './carve'
 import { measured } from './measure'
-import { castle, cottage } from './outer.fixture'
+import { castle, cottage, studio } from './outer.fixture'
 
 const stand = async (bytes: Uint8Array, storeys?: 1 | 2) => {
   const g = await gather(bytes, [])
@@ -43,6 +43,19 @@ describe('somebody’s own model', () => {
     expect(new Set(house.ZONES.map((r) => r.layer))).toEqual(new Set(['main', 'up']))
     expect(house.DOORS.some((d) => d.name === 'Front door')).toBe(true)
   })
+  test('a wall behind it for a picture is left out, and any part can be', async () => {
+    const g = await gather(studio(), [])
+    expect(g.parts.map((p) => p.name)).toEqual(['plaster', 'roof tiles', 'window glass', 'front door', 'backdrop'])
+    expect(g.out).toEqual([4])
+    expect(g.size[1]).toBeCloseTo(9.05)
+    const all = await gather(studio(), [], undefined, MOST, [])
+    expect(all.size[1]).toBeCloseTo(40)
+    // it stays as large as it was
+    const at = { high: 131.2, turn: 90, tip: 0 as const, off: 0 }
+    expect(restood(at, all, g)).toMatchObject({ turn: 90, high: expect.closeTo(29.7, 1) as number })
+    expect((await gather(cottage(), [])).out).toEqual([])
+    await expect(gather(cottage(), [], undefined, MOST, [0, 1, 2, 3])).rejects.toThrow('nothing in it')
+  })
   test('a castle loses the plate it stands on, and its rooms stay inside', async () => {
     const { s, off, made } = await stand(castle())
     expect(off).toBeGreaterThan(1)
@@ -57,7 +70,7 @@ describe('somebody’s own model', () => {
   })
   test('there is a hole for every door and window, and nothing of it in a room', async () => {
     const { g, s, made } = await stand(cottage())
-    const file = filed(s, g.colors)
+    const file = filed(s, g)
     expect(file.length).toBeLessThan(40_000)
     const parts = readGlb(file)
     const house = raise(fine(made.form))
@@ -107,7 +120,7 @@ describe('somebody’s own model', () => {
     const all = []
     for (const [model, where] of [[cottage(), { at: [1, 0, -2], turn: 90 }], [castle(), {}]] as const) {
       const { g, s: standing, made } = await stand(model)
-      const glb = filed(standing, g.colors)
+      const glb = filed(standing, g)
       const f = { ...made.form, name: all.length ? 'Castle' : 'Cottage', model: { id: createHash('sha256').update(glb).digest('hex'), ...where } } as Form
       all.push({ form: f, ...compile(f), glb: Buffer.from(glb).toString('base64') })
     }

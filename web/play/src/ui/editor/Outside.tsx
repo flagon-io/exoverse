@@ -12,10 +12,10 @@ import { outfit } from '@/rules/home/fill'
 import { EMPTY, type Item } from '@/rules/home/layout'
 import { compile as built, STARTERS } from '@/rules/home/craft'
 import { open as formOf } from '@/rules/home/opening'
-import { filed, type Gathered, guessed, MOST, plate, type Stance, stood } from '@/rules/home/outer/bring'
+import { filed, type Gathered, guessed, listed, MOST, plate, restood, type Stance, stood } from '@/rules/home/outer/bring'
 import { type Measured, measured } from '@/rules/home/outer/measure'
 import { type Floor, NAMES } from '@/rules/home/plan'
-import { asText, openModel } from '@/scene/homes/bringing'
+import { asText, type Opened, openModel } from '@/scene/homes/bringing'
 import { forget, lay } from '@/scene/homes/outer'
 import { Length } from '@/ui/Fields'
 import { Icon } from '@/ui/icons'
@@ -37,7 +37,7 @@ type Tried = { form: Form; /** What it is furnished with. */ items: Item[]; glb:
 function tried(g: Gathered, at: Stance, name: string, storeys?: 1 | 2): Tried {
   const id = fresh().replaceAll('-', '').padEnd(64, '0')
   const s = stood(g, at)
-  const glb = filed(s, g.colors)
+  const glb = filed(s, g)
   const size = [s.wide, s.deep, s.high] as Tried['size']
   const wrong = Math.max(s.wide, s.deep) > MOST.wide ? `It is ${Math.round(Math.max(s.wide, s.deep))} feet wide, and ${MOST.wide} is the most. Make it smaller.` : glb.length > MOST.bytes ? 'It is too fine for a home, even with fewer faces. Save it with fewer parts.' : ''
   try {
@@ -50,7 +50,7 @@ function tried(g: Gathered, at: Stance, name: string, storeys?: 1 | 2): Tried {
 }
 
 export function Outside({ file, stage, onDone, onLeave }: { file: File; stage: Drafting; /** The home, with the model in it. */ onDone: (f: Form) => void; onLeave: () => void }) {
-  const [g, setG] = useState<Gathered | null>(null)
+  const [g, setG] = useState<Opened | null>(null)
   const [wrong, setWrong] = useState('')
   const [name, setName] = useState(() => titled(file.name))
   const [at, setAt] = useState<Stance | null>(null)
@@ -97,6 +97,16 @@ export function Outside({ file, stage, onDone, onLeave }: { file: File; stage: D
   useEffect(() => { stage.show({ floor }) }, [stage, floor])
 
   const change = (to: Partial<Stance>) => setAt((o) => o && { ...o, ...to })
+  const [sorting, setSorting] = useState(false)
+  const keep = async (n: number, kept: boolean) => {
+    if (!g || !at) return
+    setSorting(true)
+    try {
+      const o = await g.again(kept ? g.out.filter((i) => i !== n) : [...g.out, n])
+      setG(o); setAt(restood(at, g, o))
+    } catch (e) { setWrong(`${file.name}: ${(e as Error).message}.`) }
+    setSorting(false)
+  }
   const there = useMemo<Floor[]>(() => (now?.found ? (now.found.rooms.length > 1 ? ['up', 'main'] : ['main']) : []), [now])
   const seen = floor && there.includes(floor) ? floor : null
   useEffect(() => { if (seen !== floor) setFloor(seen) }, [seen, floor]) // eslint-disable-line react-hooks/set-state-in-effect -- the floor it showed is gone
@@ -137,6 +147,10 @@ export function Outside({ file, stage, onDone, onLeave }: { file: File; stage: D
           </div>
           <label>Into the ground<input type="range" min={0} max={Math.min(12, at.high - 8)} step={0.1} value={at.off} aria-valuetext={`${at.off.toFixed(1)} feet`} onChange={(e) => { const off = +e.target.value; change({ off }) }} /></label>
           <p className="hint">{at.off > 0 ? `The lowest ${at.off.toFixed(1)} feet are cut off, such as a plate it stood on.` : 'It stands on its foot.'}</p>
+          {g.parts.length > 1 && <details>
+            <summary>{g.parts.length} parts{g.out.length > 0 && `, ${g.out.length} left out`}</summary>
+            {listed(g).map((p) => <label key={p.n} className="check"><input type="checkbox" checked={p.kept} disabled={sorting || (p.kept && g.out.length === g.parts.length - 1)} onChange={(e) => void keep(p.n, e.target.checked)} />{p.name}, {many(p.faces, 'face').toLowerCase()}</label>)}
+          </details>}
           <h2>What is inside</h2>
           <div className="choice" role="group" aria-label="How many floors">
             {([[undefined, 'By itself'], [1, 'One floor'], [2, 'Two']] as const).map(([k, say]) => <button key={say} aria-pressed={storeys === k} onClick={() => setStoreys(k)}>{say}</button>)}

@@ -2,8 +2,8 @@
 /** A model of ours on its way into the world: a file, how it stands, where, and whose work it is. Without a file only the rest of it changes. */
 import { type FormEvent, useCallback, useEffect, useState } from 'react'
 import { type Credit, FREE, lacks, OWN, PERMITTED, programs } from '@/rules/home/credit'
-import { filed, type Gathered, guessed, plate, type Stance, stood, WORKS } from '@/rules/home/outer/bring'
-import { asText, openModel } from '@/scene/homes/bringing'
+import { filed, type Gathered, guessed, listed, plate, restood, type Stance, stood, WORKS } from '@/rules/home/outer/bring'
+import { asText, type Opened, openModel } from '@/scene/homes/bringing'
 import { call, type Work } from '~/lib/api'
 import { facing, faces, measures, spotIn, weight } from '~/lib/say'
 import { readBrought, shapeOf } from '~/lib/works'
@@ -28,7 +28,7 @@ export default function Bring({ of, onDone, onLeave }: { /** What it is about. N
   const [own, setOwn] = useState(!!was.by && !was.what)
   const [c, setC] = useState({ what: was.what ?? '', by: was.by ?? '', at: was.at ?? '', license: was.license ?? '', changed: was.changed ?? '', with: was.with?.join(', ') ?? '' })
   const set = (k: keyof typeof c) => (e: { target: { value: string } }) => setC({ ...c, [k]: e.target.value })
-  const [g, setG] = useState<Gathered | null>(null)
+  const [g, setG] = useState<Opened | null>(null)
   const [at, setAt] = useState<Stance | null>(null)
   const [made, setMade] = useState<Made | null>(null)
   const [reading, setReading] = useState(false)
@@ -43,12 +43,21 @@ export default function Bring({ of, onDone, onLeave }: { /** What it is about. N
     } catch (e) { setError(`${file.name}: ${(e as Error).message}.`) }
     setReading(false)
   }
+  const keep = async (n: number, kept: boolean) => {
+    if (!g || !at) return
+    setReading(true), setError('')
+    try {
+      const o = await g.again(kept ? g.out.filter((i) => i !== n) : [...g.out, n])
+      setAt(restood(at, g, o, WORKS)), setG(o)
+    } catch (e) { setError((e as Error).message) }
+    setReading(false)
+  }
   // a slider that is pulled asks again and again: only where it rests counts
   useEffect(() => {
     if (!g || !at) return
     const wait = setTimeout(() => {
       const s = stood(g, at)
-      setMade({ glb: filed(s, g.colors), size: [s.wide, s.high, s.deep], faces: s.paint.length })
+      setMade({ glb: filed(s, g), size: [s.wide, s.high, s.deep], faces: s.paint.length })
     }, 140)
     return () => clearTimeout(wait)
   }, [g, at])
@@ -93,6 +102,10 @@ export default function Bring({ of, onDone, onLeave }: { /** What it is about. N
               <button type="button" onClick={() => change({ tip: ((at.tip + 1) % 4) as Stance['tip'], off: 0 })}>Tip it over</button>
             </div>
             {made && <p className="hint">{measures(made.size)}. {faces(made.faces)}{g.faces > made.faces ? `, made from ${g.faces.toLocaleString('en-US')}` : ''}. {weight(made.glb.length)}.</p>}
+            {g.parts.length > 1 && <details>
+              <summary>{g.parts.length} parts{g.out.length > 0 && `, ${g.out.length} left out`}</summary>
+              {listed(g).map((p) => <label key={p.n} className="check"><input type="checkbox" checked={p.kept} disabled={reading || busy || (p.kept && g.out.length === g.parts.length - 1)} onChange={(e) => void keep(p.n, e.target.checked)} />{p.name}, {faces(p.faces)}</label>)}
+            </details>}
           </>}
         </fieldset>
         {added ? (

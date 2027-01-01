@@ -24,13 +24,16 @@ async function look({ kind, bytes }: { kind: string; bytes: Uint8Array }): Promi
   }
 }
 
+/** A model that was read, and a way to read it again without some of its parts. */
+export type Opened = Gathered & { again: (without: readonly number[]) => Promise<Opened> }
 /** Reads a file. It says in words what is wrong with one. most: what it may be in the end. */
-export async function openModel(file: File, most = MOST): Promise<Gathered> {
+export async function openModel(file: File, most = MOST): Promise<Opened> {
   if (file.size > BROUGHT.bytes) throw new Error(`it has ${Math.round(file.size / 1e6)} MB. ${BROUGHT.bytes / 1e6} is the most`)
   const bytes = new Uint8Array(await file.arrayBuffer())
   const pictures: (Picture | null)[] = []
   for (const p of picturesOf(bytes)) { pictures.push(p && (await look(p))); await rest() }
-  return gather(bytes, pictures, rest, most)
+  const again = async (without?: readonly number[]): Promise<Opened> => ({ ...(await gather(bytes, pictures, rest, most, without)), again })
+  return again()
 }
 
 const PIECE = 0x8000

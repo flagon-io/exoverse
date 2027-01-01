@@ -112,6 +112,10 @@ td .mark { display: inline-block; font-weight: 700; }
 .bring .board { position: sticky; top: 16px; margin: 0; }
 .bring fieldset { display: grid; gap: 12px; margin: 0 0 20px; padding: 0; border: 0; }
 .bring legend { padding: 0; margin-bottom: 8px; font: 700 20px/1.1 var(--display); text-transform: uppercase; }
+.bring details { margin: 0; }
+.bring details[open] { max-height: 300px; overflow: auto; }
+.bring .check { display: flex; align-items: center; gap: 10px; min-height: 32px; color: var(--ink); }
+.bring .check input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--goo); }
 .bring .hint.last { min-height: 1.45em; margin-top: 10px; }
 .bring .hint { margin: 0; font-size: 14px; color: var(--dim); }
 input[type='range'] { min-height: 30px; padding: 0; accent-color: var(--edge); background: none; border: 0; }

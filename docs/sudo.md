@@ -38,7 +38,7 @@ Every place has an address of its own, so that a letter can link to it.
 
 What stands in the world for everybody comes with the release, and `/works` changes it without one ([`internal/world/works.go`](../internal/world/works.go)). Only what differs from the release is written down (`world.works`), and a deploy keeps what an admin brought.
 
-- **Add:** a `.glb`, a name, a spot (latitude and longitude, as every map has it to copy), and whose work it is. The browser makes it into one of ours, as the Editor does with homes, up to 20,000 triangles, 1.4 MB and 2,800 feet. The server refuses a spot where somebody lives, where a bureau is, or where something else of ours stands.
+- **Add:** a `.glb`, a name, a spot (latitude and longitude, as every map has it to copy), and whose work it is. The browser makes it into one of ours, as the Editor does with homes, up to 20,000 triangles, 1.4 MB and 2,800 feet. What it consists of is listed, to leave out a lawn or a wall. The server refuses a spot where somebody lives, where a bureau is, or where something else of ours stands.
 - **Replace:** the same for a landmark or a capitol. It stays the same place with the same name, so quests still find it. *Back to ours* undoes it.
 - **Put away:** nothing of ours stands there, and the map's own building comes back. What was added is deleted for good, and so is a model that nothing uses any more.
 - **What stays:** the landmarks the story goes inside of, and bridges that carry a road (`stays` in `rules/earth/landmarks.ts`).

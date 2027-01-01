@@ -572,7 +572,7 @@ button.shot:hover:not(:disabled) { background: #cfe3a4; }
 .homecard .acts button { font-size: 16px; padding: 6px 11px; }
 .homecard.small { padding: 0; }
 .homecard.small .shot { aspect-ratio: auto; display: flex; flex-direction: column; align-items: stretch; justify-content: start; gap: 0; height: 100%; padding: 0 0 12px; text-align: left; background: none; }
-.homecard.small img, .homecard.small .nothing { position: static; display: grid; width: 100%; height: auto; aspect-ratio: 600 / 380; margin-bottom: 9px; }
+.homecard.small img, .homecard.small .nothing { position: static; display: grid; width: 100%; height: auto; min-height: 0; padding: 0; flex: none; aspect-ratio: 600 / 380; margin-bottom: 9px; }
 .homecard.small b, .homecard.small small { display: block; margin: 0 12px; }
 .homecard .picker.bring { flex: 1; min-height: 240px; margin: 14px 14px 0; }
 .homecard .picker.bring + a { margin-block: 10px 12px; font-size: 15px; font-weight: 700; }
@@ -631,6 +631,8 @@ button.shot:hover:not(:disabled) { background: #cfe3a4; }
 .workshop aside .hint { margin-top: 12px; font-size: 15px; }
 .workshop h2 .info { margin-left: 2px; }
 .outside > input[type="range"] { display: block; width: 100%; }
+.outside summary { cursor: pointer; color: var(--dim); text-decoration: underline; text-underline-offset: 4px; }
+.outside .check { display: flex; align-items: center; gap: 12px; min-height: 40px; }
 .outside > .hint, .workshop .outside .hint { margin: 0 0 12px; }
 .outside .choice + p, .outside p + .choice { margin-top: 12px; }
 .versions { list-style: none; margin: 10px 0 0; padding: 0; }

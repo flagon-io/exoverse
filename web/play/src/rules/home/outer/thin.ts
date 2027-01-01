@@ -198,3 +198,62 @@ export function coarse(mesh: Mesh, most: number, long: number): Mesh {
   for (let cells = 900; out.faces.length / 3 > most && cells > 60; cells *= 0.7) out = welded(mesh, long / cells)
   return out
 }
+
+/**
+ * Specks of another color go into what surrounds them, for a picture on a model has shadows and dirt in it that nobody would paint.
+ * least: the area from which on a patch stays one. keeps: the colors that are never touched.
+ */
+export function calmed({ corners, faces, paint }: Mesh, least: number, keeps: (color: number) => boolean): Mesh {
+  const [count, n] = [paint.length, corners.length / 3]
+  // who is next to whom, by the three sides of each face
+  const beside = new Int32Array(count * 3).fill(-1)
+  const open = new Map<number, number>()
+  const sides = new Float64Array(count * 3)
+  const areas = new Float64Array(count)
+  const apart = (a: number, b: number) => Math.hypot(corners[a * 3] - corners[b * 3], corners[a * 3 + 1] - corners[b * 3 + 1], corners[a * 3 + 2] - corners[b * 3 + 2])
+  for (let f = 0; f < count; f++) {
+    for (let k = 0; k < 3; k++) {
+      const [u, v] = [faces[f * 3 + k], faces[f * 3 + ((k + 1) % 3)]]
+      const key = Math.min(u, v) * n + Math.max(u, v)
+      const other = open.get(key)
+      sides[f * 3 + k] = apart(u, v)
+      if (other === undefined) open.set(key, f * 3 + k)
+      else { beside[f * 3 + k] = Math.floor(other / 3); beside[other] = f; open.delete(key) }
+    }
+    const [a, b, c] = [sides[f * 3], sides[f * 3 + 1], sides[f * 3 + 2]]
+    const s = (a + b + c) / 2
+    areas[f] = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)))
+  }
+  const now = paint.slice()
+  const stack: number[] = []
+  // what two specks become together may be one again
+  for (let pass = 0; pass < 6; pass++) {
+    const seen = new Uint8Array(count)
+    let moved = false
+    for (let from = 0; from < count; from++) {
+      if (seen[from]) continue
+      const color = now[from]
+      const patch = [from]
+      const border = new Map<number, number>()
+      let area = 0
+      seen[from] = 1
+      stack.push(from)
+      while (stack.length) {
+        const f = stack.pop()!
+        area += areas[f]
+        for (let k = 0; k < 3; k++) {
+          const g = beside[f * 3 + k]
+          if (g < 0) continue
+          if (now[g] !== color) { if (!keeps(now[g])) border.set(now[g], (border.get(now[g]) ?? 0) + sides[f * 3 + k]) }
+          else if (!seen[g]) { seen[g] = 1; patch.push(g); stack.push(g) }
+        }
+      }
+      if (area >= least || keeps(color) || !border.size) continue
+      const [to] = [...border].reduce((a, b) => (b[1] > a[1] ? b : a))
+      for (const f of patch) now[f] = to
+      moved = true
+    }
+    if (!moved) break
+  }
+  return { corners, faces, paint: now }
+}

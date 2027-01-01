@@ -3,7 +3,8 @@
  * street and its foot on the ground. What was a picture on it becomes the color it has there on average.
  */
 import { curve, type Part, readWorn, straight, writeGlb, type Worn } from '../../base/glb'
-import { coarse, type Mesh, thinned, welded } from './thin'
+import { detailed, SPOTS } from './detail'
+import { calmed, coarse, type Mesh, thinned, welded } from './thin'
 
 /** What a home's model may be. The server asks the same: internal/hull. */
 export const MOST = { faces: 14_000, bytes: 1_000_000, colors: 16, high: 120, wide: 200 }
@@ -20,8 +21,10 @@ const kindOf = ({ name, mesh }: Part) => {
   const said = `${name} ${mesh}`
   return /glass|window|glazing|vitre|fenster|ventana|glas\b/i.test(said) && !/frame|sill|shutter|trim/i.test(said) ? GLASS : /door|t[uü]r\b|porte|puerta/i.test(said) && !/frame|trim|outdoor|indoor|doorstep/i.test(said) ? DOOR : OTHER
 }
-/** Before it stands anywhere: as large as it came, with its colors. kinds: what each color stands for. */
-export type Gathered = { mesh: Mesh; colors: string[]; kinds: number[]; size: [number, number, number]; faces: number; /** How far it has to turn for its walls to run along the plan. */ askew: number }
+/** One part of a file, as whoever made it called it. */
+export type Piece = { name: string; faces: number }
+/** Before it stands anywhere: as large as it came, with its colors. kinds: what each color stands for. out: which of its parts were left out. worn: its colors come from pictures, where they change for no reason one could see. */
+export type Gathered = { parts: Piece[]; out: number[]; worn: boolean; mesh: Mesh; colors: string[]; kinds: number[]; size: [number, number, number]; faces: number; /** How far it has to turn for its walls to run along the plan. */ askew: number }
 
 const hexOf = (c: ArrayLike<number>) => `#${[0, 1, 2].map((k) => Math.round(Math.min(255, Math.max(0, c[k]))).toString(16).padStart(2, '0')).join('')}`
 const numbersOf = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
@@ -49,12 +52,44 @@ function fewer(all: { color: number[]; kind: number; area: number }[], most: num
   return groups.toSorted((p, q) => q.area - p.area)
 }
 
-/** Reads a file. pictures: how to look at those in it, one for each, or null for one that can't be opened. */
-export async function gather(bytes: Uint8Array, pictures: (Picture | null)[], rest: () => Promise<unknown> = async () => {}, most = MOST): Promise<Gathered> {
-  const parts: Worn[] = readWorn(bytes).filter((p) => p.triangles.length)
+const spanOf = (all: readonly Part[]) => {
+  const ends = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]
+  for (const { corners } of all) for (let i = 0; i < corners.length; i++) { const k = i % 3; ends[k] = Math.min(ends[k], corners[i]); ends[k + 3] = Math.max(ends[k + 3], corners[i]) }
+  return [0, 1, 2].map((k) => ends[k + 3] - ends[k])
+}
+/** Whether all of it lies in one plane, whichever way that is turned. */
+function level({ corners: c, triangles: t }: Part): boolean {
+  let [best, way, at] = [0, [0, 0, 0], 0]
+  for (let i = 0; i < t.length; i += 3) {
+    const [a, b, d] = [t[i] * 3, t[i + 1] * 3, t[i + 2] * 3]
+    const [ux, uy, uz, vx, vy, vz] = [c[b] - c[a], c[b + 1] - c[a + 1], c[b + 2] - c[a + 2], c[d] - c[a], c[d + 1] - c[a + 1], c[d + 2] - c[a + 2]]
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]
+    const long = Math.hypot(...n)
+    if (long > best) [best, way, at] = [long, n.map((v) => v / long), a]
+  }
+  const off = best ** 0.5 / 50
+  return best > 0 && t.every((v) => Math.abs([0, 1, 2].reduce((s, k) => s + (c[v * 3 + k] - c[at + k]) * way[k], 0)) < off)
+}
+/** What was only put around it for a picture of it: a sheet, such as a wall behind it or water below, that is far larger than all the rest. */
+function scenery(parts: readonly Part[]): number[] {
+  const spans = parts.map((p) => spanOf([p]))
+  const sheet = parts.map((p) => p.triangles.length <= 36 && level(p))
+  const rest = parts.filter((_, i) => !sheet[i])
+  const long = Math.max(...spanOf(rest))
+  return rest.length ? parts.flatMap((_, i) => (sheet[i] && Math.max(...spans[i]) > long * 1.5 ? [i] : [])) : []
+}
+
+/** Reads a file. without: which of its parts to leave out. By itself it leaves out scenery. pictures: how to look at those in it, one for each, or null for one that can't be opened. */
+export async function gather(bytes: Uint8Array, pictures: (Picture | null)[], rest: () => Promise<unknown> = async () => {}, most = MOST, without?: readonly number[]): Promise<Gathered> {
+  const whole: Worn[] = readWorn(bytes).filter((p) => p.triangles.length)
+  const out = [...(without ?? scenery(whole))]
+  const kept = whole.filter((_, i) => !out.includes(i))
+  const came = kept.reduce((n, p) => n + p.triangles.length / 3, 0)
+  if (!came) throw new Error('there is nothing in it to see')
+  if (came > BROUGHT.faces) throw new Error(`it has ${Math.round(came / 1e6)} million faces. ${BROUGHT.faces / 1e6} million is the most`)
+  const parts = detailed(kept, pictures, Math.max(...spanOf(kept)) / 350, 220_000)
   const faces = parts.reduce((n, p) => n + p.triangles.length / 3, 0)
-  if (!faces) throw new Error('there is nothing in it to see')
-  if (faces > BROUGHT.faces) throw new Error(`it has ${Math.round(faces / 1e6)} million faces. ${BROUGHT.faces / 1e6} million is the most`)
+  await rest()
   const total = parts.reduce((n, p) => n + p.corners.length, 0)
   const mesh: Mesh = { corners: new Float64Array(total), faces: new Uint32Array(faces * 3), paint: new Uint8Array(faces) }
   // first in steps of 12 out of 255: that is close enough to tell what there is
@@ -74,12 +109,10 @@ export async function gather(bytes: Uint8Array, pictures: (Picture | null)[], re
       if (p.shades) color = color.map((v, k) => 255 * curve(straight(v / 255) * ((p.shades![t[0] * 3 + k] + p.shades![t[1] * 3 + k] + p.shades![t[2] * 3 + k]) / 3)))
       if (look && p.on) {
         const sum = [0, 0, 0]
-        // a few spots all over it: a large face shows more of the picture than its middle does
-        const spots = [[1, 1, 1], [4, 1, 1], [1, 4, 1], [1, 1, 4], [3, 3, 1], [3, 1, 3], [1, 3, 3]]
-        for (const w of spots) {
+        for (const w of SPOTS) {
           const s = w[0] + w[1] + w[2]
           const [u, v] = [0, 1].map((k) => (p.on![t[0] * 2 + k] * w[0] + p.on![t[1] * 2 + k] * w[1] + p.on![t[2] * 2 + k] * w[2]) / s)
-          look(u, v).forEach((n, k) => { sum[k] += n / spots.length })
+          look(u, v).forEach((n, k) => { sum[k] += n / SPOTS.length })
         }
         color = color.map((v, k) => 255 * curve(straight(v / 255) * straight(sum[k] / 255)))
       }
@@ -119,10 +152,12 @@ export async function gather(bytes: Uint8Array, pictures: (Picture | null)[], re
   if (!(long > 0) || !Number.isFinite(long)) throw new Error('it has no size')
   for (let i = 0; i < mesh.corners.length; i++) mesh.corners[i] -= i % 3 === 1 ? ends[1] : (ends[i % 3] + ends[(i % 3) + 3]) / 2
   await rest()
-  const one = coarse(welded(mesh, long / 6000), 260_000, long)
+  const worn = parts.some((p) => p.shades || (p.picture !== undefined && pictures[p.picture]))
+  const near = coarse(welded(mesh, long / 6000), 260_000, long)
+  const one = worn ? calmed(near, (long / 70) ** 2, (c) => groups[c].kind !== OTHER) : near
   await rest()
   const few = await thinned(one, most.faces, long / 2500, rest)
-  return { mesh: few, colors: groups.map((g) => hexOf(g.color)), kinds: groups.map((g) => g.kind), size, faces, askew: askewOf(few) }
+  return { parts: whole.map((p) => ({ name: p.name || p.mesh, faces: p.triangles.length / 3 })), out, worn, mesh: few, colors: groups.map((g) => hexOf(g.color)), kinds: groups.map((g) => g.kind), size, faces: came, askew: askewOf(few) }
 }
 
 /** Which way most of its walls run, in degrees from -45 to 45 off the plan. */
@@ -204,8 +239,20 @@ export function plate(s: Standing): number {
   return foot
 }
 
-/** Where its faces meet at an angle, end, or change color: that is where our ink goes. */
-export function inked({ corners, faces, paint }: Pick<Standing, 'corners' | 'faces' | 'paint'>, degrees = 34): Uint32Array[] {
+/** The same stance for the same file with other parts of it: as large as before, and without a plate. */
+export function restood(at: Stance, from: Gathered, to: Gathered, most = MOST): Stance {
+  const up = at.tip % 2 ? 2 : 1
+  const next = { ...at, off: 0, high: Math.min(most.high, Math.max(8, (at.high * to.size[up]) / (from.size[up] || 1))) }
+  return { ...next, off: plate(stood(to, next)) }
+}
+
+/** Its parts for a list to choose from, the largest first. n: which one in the file. */
+export const listed = ({ parts, out }: Gathered) => parts.map((p, n) => ({ n, name: p.name || `Part ${n + 1}`, faces: p.faces, kept: !out.includes(n) })).toSorted((a, b) => Number(a.kept) - Number(b.kept) || b.faces - a.faces).slice(0, 40)
+
+/** What is bent everywhere, such as rock, is rough: there only what bends a lot gets ink. A building mostly bends by a right angle. */
+const SHARP = Math.cos((34 * Math.PI) / 180), ROUGH = Math.cos((62 * Math.PI) / 180)
+/** Where its faces meet at an angle, end, or change color: that is where our ink goes. plain: which colors get no ink just for ending at another one of them. */
+export function inked({ corners, faces, paint }: Pick<Standing, 'corners' | 'faces' | 'paint'>, plain: (color: number) => boolean = () => false): Uint32Array[] {
   const n = corners.length / 3
   const way = (f: number) => {
     const [a, b, c] = [0, 1, 2].map((k) => faces[f * 3 + k] * 3)
@@ -214,7 +261,6 @@ export function inked({ corners, faces, paint }: Pick<Standing, 'corners' | 'fac
     const long = Math.hypot(...m) || 1
     return m.map((v) => v / long)
   }
-  const flat = Math.cos((degrees * Math.PI) / 180)
   const at = new Map<number, number[]>()
   for (let f = 0; f < paint.length; f++) for (let k = 0; k < 3; k++) {
     const [u, v] = [faces[f * 3 + k], faces[f * 3 + ((k + 1) % 3)]]
@@ -223,25 +269,27 @@ export function inked({ corners, faces, paint }: Pick<Standing, 'corners' | 'fac
     if (all) all.push(f)
     else at.set(key, [f])
   }
+  const ways = Array.from(paint, (_, f) => way(f))
+  // which side is which differs from file to file
+  const bend = (f: number, g: number) => Math.abs(ways[f][0] * ways[g][0] + ways[f][1] * ways[g][1] + ways[f][2] * ways[g][2])
+  let [some, much] = [0, 0]
+  for (const [, [f, g]] of at) if (g !== undefined) { const b = bend(f, g); if (b < ROUGH) much++; else if (b < SHARP) some++ }
+  const flat = some > much ? ROUGH : SHARP
   const out: number[][] = []
   for (const [key, all] of at) {
     const [u, v] = [Math.floor(key / n), key % n]
     // a hair of a line is only dirt
     if (Math.hypot(corners[u * 3] - corners[v * 3], corners[u * 3 + 1] - corners[v * 3 + 1], corners[u * 3 + 2] - corners[v * 3 + 2]) < 0.3) continue
     const [f, g] = all
-    if (all.length === 2 && paint[f] === paint[g]) {
-      const [a, b] = [way(f), way(g)]
-      // which side is which differs from file to file
-      if (Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) > flat) continue
-    }
+    if (all.length === 2 && (paint[f] === paint[g] || (plain(paint[f]) && plain(paint[g]))) && bend(f, g) > flat) continue
     ;(out[paint[f]] ??= []).push(u, v)
   }
   return Array.from(out, (l) => Uint32Array.from(l ?? []))
 }
 
 /** It as a file of ours, the same as everything else that is a model here. */
-export function filed(s: Standing, colors: string[]): Uint8Array {
-  const lines = inked(s)
+export function filed(s: Standing, { colors, kinds, worn }: Pick<Gathered, 'colors' | 'kinds' | 'worn'>): Uint8Array {
+  const lines = inked(s, (c) => worn && kinds[c] === OTHER)
   const parts = colors.flatMap((color, n) => {
     const back = new Map<number, number>()
     const spots: number[] = []
