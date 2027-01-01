@@ -1,21 +1,41 @@
 'use client'
+import type { CSSProperties } from 'react'
 import { Edition } from './Edition'
 import { Early } from './Early'
 import dynamic from 'next/dynamic'
+import { usePathname } from 'next/navigation'
 import { bringHome, Unfetched } from '@/state/home'
 import { Logo } from './Logo'
 import { HomeLoading } from './HomeLoading'
 import { Postcard, usePostcard } from './Postcard'
 import { Harbor } from './Vista'
 import { SHARED } from './menu'
+import { panelOf } from './panels'
+
+const bones = (n: number) => Array.from({ length: n }, (_, i) => <span key={i} className="bone" />)
+/** Explore before anything of the game is there (ui/pages/Explore.tsx). */
+const Exploring = ({ card }: { card: string | null | undefined }) => (
+  <div className="explore">
+    <div className="coming" role="status" data-on><div aria-hidden>{card ? <Postcard of={card} /> : <div className="dawn" />}</div><p>Reading the map…<i style={{ '--k': 0 } as CSSProperties} /></p></div>
+    <aside className="side" aria-label="Explore">
+      <header><h1>Explore</h1></header>
+      <div className="where">{bones(4)}</div>
+      <span className="bone search" />
+      <h2>Worth a look</h2>
+      <div className="places">{bones(12)}</div>
+    </aside>
+  </div>
+)
 
 /** The title before anything of the game is there. It is in the page itself, and looks like the one that takes its place. */
 function Opening() {
   const card = usePostcard()
+  const exploring = panelOf(usePathname()).panel === 'explore'
   return (
     <main className="full opening">
       {/* whoever loads the page again in the middle of a game goes right on with it, behind a curtain */}
       <Early run={"try{var m=sessionStorage.getItem('house:mode');if(m&&m!='\"look\"')document.documentElement.dataset.within='';var i=localStorage.getItem('house:me');if(i?!JSON.parse(i).home:sessionStorage.getItem('house:new'))document.documentElement.dataset.homeless=''}catch(e){}"} />
+      {exploring ? <Exploring card={card} /> : <>
       {/* somebody with a home sees the sky over it, and somebody without one New York: a script says which before anything is drawn */}
       <Harbor />
       <div className="dawn">{card ? <Postcard of={card} /> : <HomeLoading />}</div>
@@ -29,6 +49,7 @@ function Opening() {
         <div className="pair"><span className="bone" /><span className="bone" /></div>
         <Edition />
       </div>
+      </>}
     </main>
   )
 }

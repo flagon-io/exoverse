@@ -4,7 +4,7 @@
  */
 import { Color, DoubleSide, Fog, Group, Mesh, MeshBasicMaterial, Raycaster, SphereGeometry, Spherical, Vector2, Vector3 } from 'three'
 import type { Where } from '@/rules/base/answers'
-import { inside } from '@/rules/home/house'
+import { HOME, inside } from '@/rules/home/house'
 import type { Point } from '@/rules/home/plan'
 import { brandOf, signOf } from '@/rules/earth/brands'
 import { middle } from '@/rules/earth/tile'
@@ -18,6 +18,7 @@ import { buildAir } from '@/scene/earth/air'
 import { startMonuments } from '@/scene/earth/monuments'
 import { startWalks } from '@/scene/homes/walks'
 import { cut, lift, offEarth, rise, still, tickLand } from '@/scene/earth/land'
+import { nest } from '@/state/me'
 import type { Neighborhood, Owned } from '@/scene/earth/neighborhood'
 import { theQuilt } from '@/scene/earth/quilt'
 import { buildSky } from '@/scene/earth/sky'
@@ -67,6 +68,7 @@ const PATIENCE = 14_000 // milliseconds
 const WALL = 9 // feet that one keeps away from a wall
 const TALLEST = 12_000 // from here up nobody runs into a house any more
 const AMONG = 6500 // feet around what one looks at, in which tiles stand among the map: less than comes around to the same place in its table (land.ts)
+const STREET = 620 // feet from which one sees a house and its street
 const CLOSE = 9000 // from here on one doesn't glide there any more, but is there
 export type Exploring = {
   /** Goes to a spot. far: how far off to look at it from. */
@@ -88,7 +90,7 @@ export type Exploring = {
   stop: () => void
 }
 
-export function startExploring(v: View, hood: Neighborhood, model: Model, tell: { shown: (s: Shown | null) => void; /** How much of the streets one is coming down to stands there, from 0 to 1. */ drawing: (share: number) => void; coming: (share: number, say: string) => void; /** What was on the screen until now, to wait in front of. */ left: (picture: HTMLCanvasElement) => void; /** Where north is on the screen, in radians clockwise from the top. */ north: (at: number) => void }): Exploring {
+export function startExploring(v: View, hood: Neighborhood, model: Model, tell: { shown: (s: Shown | null) => void; /** How much of the streets one is coming down to stands there, from 0 to 1. */ drawing: (share: number) => void; coming: (share: number, say: string) => void; /** What was on the screen until now, to wait in front of. */ left: (picture: HTMLCanvasElement) => void; /** Where north is on the screen, in radians clockwise from the top. */ north: (at: number) => void }, /** Whoever comes straight here begins over their own street. Everybody else goes on from what they looked at. */ fresh = false): Exploring {
   const { camera, controls: c, scene } = v
   const el = v.renderer.domElement
   const quiet = matchMedia('(prefers-reduced-motion: reduce)')
@@ -105,6 +107,13 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     tell.left(all)
   }
   const coming = (share: number, say: string) => { covered &&= share < 1; tell.coming(share, say) }
+  /** On the ground from the south, leaning over: a map has north at the top until somebody turns it. */
+  const stand = (x: number, y: number, z: number, far: number) => {
+    const a = -hood.north()
+    c.target.set(x, y, z)
+    camera.position.copy(c.target).addScaledVector(new Vector3(Math.sin(a) * 1.12, 0.82, Math.cos(a) * 1.12).normalize(), far)
+  }
+  if (fresh) { const own = nest(); const [x, z] = own ? hood.dwelling(own.at) : middle(HOME.plan.site.house); stand(x, 6, z, STREET) }
   cover(() => void v.pen.draw(scene, camera, daylight().dark, 260))
   /** What one looks at is in the middle of what the panel leaves free, and lower than that: what stands there goes up. */
   let sized = ''
@@ -570,7 +579,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
       })()
       laying = now
     },
-    go(to, far = 620, open = false) {
+    go(to, far = STREET, open = false) {
       tell.shown(null)
       asks = open ? to : null
       calls = null
@@ -586,14 +595,10 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
       coming(0, 'Reading the map')
       hood.jump(to.e, to.s, true)
       const [u, w] = hood.scene(to)
-      c.target.set(u, 6, w)
       names.clear()
       grip.still()
       above = false
-      // a map has north at the top until somebody turns it
-      const a = -hood.north()
-      const from = new Vector3(Math.sin(a) * 1.12, 0.82, Math.cos(a) * 1.12).normalize()
-      camera.position.copy(c.target).addScaledVector(from, far)
+      stand(u, 6, w, far)
       c.update()
       hood.at(u, w)
     },

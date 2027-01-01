@@ -16,6 +16,7 @@ import type { Stage } from '@/ui/Stack'
 import { Icon } from '@/ui/icons'
 import { Cap } from '@/ui/hud/Said'
 import { Credit } from '@/ui/Credit'
+import { Postcard, usePostcard } from '@/ui/Postcard'
 import type { Blueprint } from '@/rules/base/answers'
 import { Help } from '@/ui/pages/Help'
 import { recent, Unclaimed } from '@/ui/pages/Unclaimed'
@@ -40,8 +41,11 @@ const SAYS: Record<Shown['as'], [title: string, text: string]> = {
 const dayOf = (at: number) => new Date(at * 1000).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 const clock = (h: number) => `${((Math.floor(h) + 11) % 12) + 1}:${String(Math.round((h % 1) * 60)).padStart(2, '0')} ${h < 12 || h >= 24 ? 'AM' : 'PM'}`
 
-export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () => void; /** Starts a move to a lot. */ onMove?: (at: { lat: number; lon: number }) => void }) {
+export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as the street isn't built, which it is once: what one presses by then happens when it is. */ stage: Stage | null; onClose: () => void; /** Starts a move to a lot. */ onMove?: (at: { lat: number; lon: number }) => void }) {
   const at = useRef<Exploring | null>(null)
+  const early = useRef<{ move?: (e: Exploring) => void; hour?: number; lots?: boolean }>({})
+  const [late] = useState(!stage) // whoever comes straight here has seen nothing yet that could be waited in front of
+  const card = usePostcard()
   const [shown, setShown] = useState<Shown | null>(null)
   const [coming, setComing] = useState({ share: 0, say: 'Reading the map' })
   const [drawing, setDrawing] = useState(1)
@@ -63,18 +67,26 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
   const rows = useRef<HTMLDivElement>(null)
   // the tour takes the list along
   useEffect(() => { void rows.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'center' }) }, [here])
+  useEffect(() => void call<Sight[]>('GET', '/api/world/sights').then(setSights, () => setWrong('The list of places can’t be read right now.')), [])
   useEffect(() => {
+    if (!stage) return
+    let first = late
     const e = (at.current = startExploring(stage.v, stage.hood, stage.model, {
       shown: setShown,
       drawing: (share) => setDrawing((was) => (Math.abs(was - share) < 0.02 && share < 1 ? was : share)),
-      left: (picture) => behind.current?.replaceChildren(picture),
+      left: (picture) => { if (!first) behind.current?.replaceChildren(picture); first = false },
       north: (a) => needle.current?.style.setProperty('rotate', `${a}rad`),
       coming: (share, say) => { const now = `${share.toFixed(2)}${say}`; if (now !== last.current) (last.current = now), setComing({ share, say }) },
-    }))
+    }, late))
     if (process.env.NODE_ENV !== 'production') Object.assign((window as unknown as { explore_: object }).explore_, { place: (id: string) => e.leave(lookAtPlace(id)) })
-    call<Sight[]>('GET', '/api/world/sights').then(setSights, () => setWrong('The list of places can’t be read right now.'))
+    const { move, hour, lots } = early.current
+    early.current = {}
+    if (hour !== undefined) e.hour(hour)
+    if (lots) e.lots(true)
+    move?.(e)
     return () => { at.current = null; e.stop() }
-  }, [stage])
+  }, [stage, late])
+  const move = (to: (e: Exploring) => void) => { if (at.current) to(at.current); else early.current.move = to }
   const close = useRef(onClose)
   useEffect(() => { close.current = onClose })
   useEffect(() => {
@@ -87,7 +99,7 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
   }, [shown])
-  const go = (name: string | null, to: Where, far?: number, open?: boolean) => { setHere(name); setOff(null); setRegion(null); setFound(null); at.current?.go(to, far, open); (document.activeElement as HTMLElement | null)?.blur() }
+  const go = (name: string | null, to: Where, far?: number, open?: boolean) => { setHere(name); setOff(null); setRegion(null); setFound(null); move((e) => e.go(to, far, open)); (document.activeElement as HTMLElement | null)?.blur() }
   const list = (sights ?? []).flatMap((s) => {
     if (s.gone) return []
     const far = s.size ? Math.max(260, s.size * 2.6) : FAR[s.id]
@@ -98,7 +110,7 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
   const { open, shut } = region ? outlooks(region, s, !!me?.admin) : { open: [], shut: 0 }
   const leave = (l: Look) => {
     setHere(null); setOff(l); setFound(null); setWrong('')
-    at.current?.leave(l.how === 'place' ? lookAtPlace(l.id) : l.how === 'globe' ? lookAtGlobe(l.id as BodyId) : lookAtUniverses(unseen(s, !!me?.admin)))
+    move((e) => e.leave(l.how === 'place' ? lookAtPlace(l.id) : l.how === 'globe' ? lookAtGlobe(l.id as BodyId) : lookAtUniverses(unseen(s, !!me?.admin))))
     ;(document.activeElement as HTMLElement | null)?.blur()
   }
   const step = (by: number) => {
@@ -125,7 +137,7 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
     try {
       const to = await call<Where>('POST', '/api/world', f.at)
       go(f.name, to)
-      if (f.exact) at.current?.call(to)
+      if (f.exact) move((e) => { e.go(to); e.call(to) })
     } catch (e) { setWrong((e as Error).message) }
   }
   /** One's homes that say which lot they are meant for. */
@@ -146,7 +158,7 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
   const named = off?.name ?? list.find((l) => l.id === here)?.name
   return (
     <div className="explore" data-off={!!off || undefined}>
-      <div className="coming" role="status" data-on={coming.share < 1 || undefined}><div ref={behind} aria-hidden />{coming.share < 1 && <p>{coming.say}…<i style={{ '--k': coming.share } as CSSProperties} /></p>}</div>
+      <div className="coming" role="status" data-on={coming.share < 1 || undefined}><div ref={behind} aria-hidden>{late && (card ? <Postcard of={card} /> : <div className="dawn" />)}</div>{coming.share < 1 && <p>{coming.say}…<i style={{ '--k': coming.share } as CSSProperties} /></p>}</div>
       <aside className="side" aria-label="Explore">
         <header><h1>Explore</h1><button className="back" aria-label="Back to the menu" onClick={onClose}><Cap of="Escape" button={EAST} /></button></header>
         <div className="where" role="group" aria-label="Where">
@@ -181,8 +193,8 @@ export function Explore({ stage, onClose, onMove }: { stage: Stage; onClose: () 
         <button aria-label="The next place" disabled={!list.length && !region} onClick={() => step(1)}>›</button>
       </div>
       {!off && <div className="set">
-        <label><span>{clock(hour)}</span><input type="range" min={0} max={23.75} step={0.25} value={hour} aria-label="Time of day" onChange={(e) => { const h = +e.target.value; setHour(h); at.current?.hour(h) }} /></label>
-        <button aria-pressed={lots} onClick={() => { setLots(!lots); at.current?.lots(!lots) }}>Lots</button>
+        <label><span>{clock(hour)}</span><input type="range" min={0} max={23.75} step={0.25} value={hour} aria-label="Time of day" onChange={(e) => { const h = +e.target.value; setHour(h); if (at.current) at.current.hour(h); else early.current.hour = h }} /></label>
+        <button aria-pressed={lots} onClick={() => { setLots(!lots); if (at.current) at.current.lots(!lots); else early.current.lots = !lots }}>Lots</button>
       </div>}
       {off && coming.share >= 1 && <section className="about" aria-live="polite"><h2>{off.name}</h2><p>{off.say}.</p></section>}
       {shown && !off && (

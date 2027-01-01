@@ -10,7 +10,7 @@ export type Coming = { share: number; say: string }
 /** What is there while one's own street is made ready: a picture of it from the last time, or else the sky over it, so that the houses come up out of that. leaving: they stand. */
 export function Dawn({ coming, leaving }: { coming: { current: Coming }; leaving: boolean }) {
   const [now, setNow] = useState({ share: 0, line: '' })
-  const [over, setOver] = useState(false)
+  const [over, setOver] = useState(leaving) // whoever comes back from Explore has had it
   const card = usePostcard()
   const [sky] = useState(() => { const { mid, low } = daylight().hue; return { '--mid': `#${mid.getHexString()}`, '--low': `#${low.getHexString()}` } as CSSProperties })
   useEffect(() => {

@@ -504,6 +504,10 @@ dialog.told { width: min(620px, calc(100vw - 24px)); max-width: none; max-height
 .rising > i > i { display: block; height: 100%; background: var(--goo); transform-origin: left; transition: scale 0.4s; }
 @media (prefers-reduced-motion: reduce) { .rising .plan { animation: none; } }
 @media (max-width: 900px) { .rising { left: auto; right: 16px; top: auto; bottom: 16px; translate: none; width: min(230px, 100vw - 32px); gap: 6px; } .rising b { font-size: 22px; } .rising span { display: none; } }
+.opening .explore .bone { height: 40px; }
+.opening .explore .search { height: 46px; }
+.opening .explore .places { display: grid; gap: 4px; align-content: start; overflow: hidden; }
+.opening .explore .places .bone { height: 52px; }
 /* on a phone the menu is all there is to see */
 @media (max-width: 700px) { .rising { display: none; } }
 :root[data-homeless] .opening .dawn, :root:not([data-homeless]) .opening .harbor { display: none; }
@@ -2047,7 +2051,7 @@ canvas[data-held] { cursor: grabbing; }
 .explore .coming { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 320px; background: rgb(10 8 24 / 0.58); opacity: 0; pointer-events: none; transition: opacity 0.45s; }
 .explore .coming[data-on] { opacity: 1; transition: none; }
 .explore .coming > div { position: absolute; inset: 0; overflow: hidden; }
-.explore .coming canvas { display: block; width: 100%; height: 100%; filter: blur(5px) brightness(0.42) saturate(0.8); scale: 1.03; }
+.explore .coming :is(canvas, .postcard, .dawn) { display: block; width: 100%; height: 100%; filter: blur(5px) brightness(0.42) saturate(0.8); scale: 1.03; }
 .explore .coming p { position: relative; color: #fff; display: grid; gap: 12px; width: 260px; margin: 0; text-align: center; font: 700 22px/1.2 var(--display); }
 .explore .coming i { height: 4px; background: linear-gradient(var(--goo), var(--goo)) 0 0 / calc(var(--k) * 100%) 100% no-repeat var(--rule); }
 /* over the tour: the streets below are still on their way */

@@ -131,10 +131,10 @@ export function App() {
         <Suspense>
           <Stack {...{ mode, items, trip }} veiled={veiled || (mode === 'look' && (moving || !!editing))} coming={coming} onThere={() => setThere(true)} onPick={setPicked} onStop={() => (picked ? setPicked(null) : setHud({ over: 'menu' }))} onTrip={() => setTrip((n) => n + 1)} onFail={() => setFailed(true)} exploring={exploring} onStage={setStage} />
         </Suspense>
-        {mode === 'look' && me?.home && <Dawn coming={coming} leaving={!veiled} />}
+        {mode === 'look' && me?.home && !exploring && <Dawn coming={coming} leaving={!veiled} />}
         {mode === 'look' && moving && <Moving onClose={() => setMoving(false)} />}
         {mode === 'look' && editing && !dressing && <Suspense><Editor first={first} onClose={() => (setFirst(undefined), shut())} /></Suspense>}
-        {exploring && stage && <Explore stage={stage} onClose={shut} onMove={me?.household?.mine === false ? undefined : (at) => (shut(), (going.to = at), setMoving(true))} />}
+        {mode === 'look' && exploring && <Explore stage={stage} onClose={shut} onMove={me?.household?.mine === false ? undefined : (at) => (shut(), (going.to = at), setMoving(true))} />}
         {mode === 'look' && !moving && !editing && !exploring && (
           <div className="title">
             <Logo href="/site" />
