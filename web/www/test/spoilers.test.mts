@@ -111,9 +111,13 @@ describe('in a browser', { skip: !CHROME && 'there is no Chrome here' }, () => {
     throw new Error(`It never comes to it that ${what}`)
   }
   before(async () => {
-    chrome = spawn(CHROME!, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${kept}`, '--no-first-run', '--mute-audio', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' })
     const file = join(kept, 'DevToolsActivePort')
-    for (let i = 0; i < 300 && !existsSync(file); i++) await sleep(100) // a busy computer takes its time
+    // now and then one never gets going, on a computer that has its hands full: then another gets a try
+    for (let tries = 0; tries < 3 && !existsSync(file); tries++) {
+      chrome?.kill('SIGKILL')
+      chrome = spawn(CHROME!, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${kept}`, '--no-first-run', '--mute-audio', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: 'ignore' })
+      for (let i = 0; i < 300 && !existsSync(file); i++) await sleep(100) // a busy computer takes its time
+    }
     await sleep(200)
     const port = readFileSync(file, 'utf8').split('\n')[0]
     const tabs = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()) as { type: string; webSocketDebuggerUrl: string }[]
