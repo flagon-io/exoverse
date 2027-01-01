@@ -1,6 +1,6 @@
 # The console
 
-`sudo.exoverse.io` is where the online world is run from. It is built ([`internal/sudo`](../internal/sudo/sudo.go), [`web/sudo`](../web/sudo)) and not online yet: [what is left to set up](#putting-it-online). The game keeps its commands (`/kick`, `/ban`, `/reports`), for whoever stands next to the trouble. What needs a list, a picture or a second look is in the console.
+`sudo.exoverse.io` is where the online world is run from. It is built ([`internal/sudo`](../internal/sudo/sudo.go), [`web/sudo`](../web/sudo)) and runs next to the game ([how it is set up](#putting-it-online)). The game keeps its commands (`/kick`, `/ban`, `/reports`), for whoever stands next to the trouble. What needs a list, a picture or a second look is in the console.
 
 `make dev-sudo` shows it at <http://localhost:3101>, over your own database.
 
@@ -8,7 +8,7 @@
 
 Two doors, and one alone opens nothing:
 
-1. **Cloudflare Access.** The address is behind it, and asks for WARP on a device of the team, and for the sign-in of Flagon. It goes through a tunnel (`cloudflared`) to a port that the server opens to nobody else, so there is no address to find behind it.
+1. **Cloudflare Access.** The address is behind it, and lets in one person by name, signed in, on a device of the team with WARP on. It goes through a tunnel (`cloudflared`) to a port that the server opens to nobody else, so there is no address to find behind it.
 2. **The server itself.** It checks the token that Access puts on every request (`Cf-Access-Jwt-Assertion`: its signature, who it is for, until when), and finds an admin with that confirmed address. A request without one gets nothing, also if the tunnel is set up wrong.
 
 - **A role of its own:** `EXOVERSE_ROLES=sudo`, off unless it is named, on a port of its own. The public game doesn't have its routes at all.
@@ -35,8 +35,12 @@ Every place has an address of its own, so that a letter can link to it.
 
 ## Putting it online
 
-1. **In Cloudflare:** an Access application for `sudo.exoverse.io` that asks for WARP and the sign-in of Flagon, and a tunnel whose `cloudflared` runs on Fly's private network and leads to `http://exoverse.internal:3100`.
-2. **On Fly:** `EXOVERSE_ROLES=all,sudo`, `SUDO_ACCESS_TEAM` (`https://<team>.cloudflareaccess.com`) and `SUDO_ACCESS_AUDIENCE` (the *AUD* tag of the application). Port 3100 is in no `[http_service]`, so the internet can't reach it.
+The game's server opens port 3100 to Fly's private network alone. A small app of its own, `exoverse-sudo`, runs `cloudflared` there. It calls Cloudflare, and nothing calls it: it has no address and no open port.
+
+1. **In Cloudflare Zero Trust,** in the account that holds the domain: a posture check of the kind *Gateway*, and a self-hosted application for `sudo.exoverse.io` with one policy, which allows the emails that may come in and requires that check. Its *AUD* tag is for the next step.
+2. **On the game:** `fly secrets set --stage -a exoverse EXOVERSE_ROLES=all,sudo SUDO_ACCESS_TEAM=https://<team>.cloudflareaccess.com SUDO_ACCESS_AUDIENCE=<AUD>`, then deploy it. Port 3100 is in no `[http_service]`, so the internet can't reach it.
+3. **The tunnel:** `cloudflared tunnel login`, `cloudflared tunnel create exoverse-sudo`, and its token (`cloudflared tunnel token exoverse-sudo`) into the app: `fly apps create exoverse-sudo`, `fly secrets set --stage -a exoverse-sudo TUNNEL_TOKEN=...`, `fly deploy --ha=false --config .deploy/fly/sudo/fly.toml`.
+4. **The name, last of all,** when the application from step 1 stands in front of it: `cloudflared tunnel route dns exoverse-sudo sudo.exoverse.io`. Then delete `cert.pem` and the credentials that `cloudflared` left on your computer.
 
 Whoever comes in needs an account in the game that is host or admin, with that email address confirmed.
 

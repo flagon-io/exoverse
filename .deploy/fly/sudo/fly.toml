@@ -1,0 +1,22 @@
+# The way to the console, and nothing else: cloudflared, which calls Cloudflare and brings in whoever got through Access. It has no address of
+# its own, and no port that anybody could knock at. From the top folder: fly deploy --ha=false --config .deploy/fly/sudo/fly.toml. See docs/sudo.md.
+app = "exoverse-sudo"
+primary_region = "iad"
+
+[build]
+  image = "cloudflare/cloudflared:2026.12.2"
+
+[env]
+  # the server on Fly's private network. Another name for its app changes it here too
+  TUNNEL_URL = "http://exoverse.internal:3100"
+  # Secret, without which nothing starts: TUNNEL_TOKEN
+
+[processes]
+  app = "tunnel --no-autoupdate run"
+
+[[restart]]
+  policy = "always"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -36,7 +36,7 @@ EXOVERSE_CLUSTER_SECRET=...                      # at least 24 characters, the s
 
 Whatever stands in front sends `/api/play` and `/api/stream` to a gateway, and the rest to an api. Or everything goes to the api, which passes the lines on if `GATEWAY_URL` says where. Two that both do `all` work as well ([two behind one address](#two-behind-one-address)). By domain it can be split further ([taking it apart](#taking-it-apart)).
 
-**Fly.io.** Two apps: the game on one machine or several, none of which keeps anything, and the site on a small one that sleeps while nobody looks. Ours are `exoverse` (`play.exoverse.io`, `mcp.exoverse.io`) and `exoverse-www` (`exoverse.io`), and their addresses stand in the two `fly.toml`: a server of somebody else's changes them there. From the top folder:
+**Fly.io.** Two apps: the game on one machine or several, none of which keeps anything, and the site on a small one that sleeps while nobody looks. We have a third, for [the console](sudo.md#putting-it-online), which nobody else needs. Ours are `exoverse` (`play.exoverse.io`, `mcp.exoverse.io`) and `exoverse-www` (`exoverse.io`), and their addresses stand in the two `fly.toml`: a server of somebody else's changes them there. From the top folder:
 
 ```sh
 fly apps create exoverse && fly apps create exoverse-www        # names are taken worldwide: change app in both fly.toml if need be
@@ -80,9 +80,10 @@ A new account at Cloudflare may only send so much a day, and it doesn't say how 
 | Postgres with PgBouncer, a replica and backups | Basic: $38 | $38 |
 | What is in it, $0.28 per GB | $0.28 | 5 GB: $1.40 |
 | Site | $2.19 | $2.19 |
+| The way to the console | $2.02 | $2.02 |
 | Our own copy of the map | | $10.60 |
 | Traffic, $0.02 per GB | 50 GB: $1 | 300 GB: $6 |
-| **Together** | **about $49** | **about $90** |
+| **Together** | **about $51** | **about $92** |
 
 **Is it well?** `/healthz` says that it runs, `/readyz` that it reaches its database, and `exoverse healthcheck` asks the latter. While nobody was here since the last time, `/readyz` repeats its last yes and leaves the database alone.
 
