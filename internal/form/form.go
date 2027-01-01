@@ -48,10 +48,12 @@ type Leaf struct {
 	Swing string   `json:"swing"`
 	Open  *float64 `json:"open,omitzero"`
 	Shut  *bool    `json:"shut,omitzero"`
-	Inset *float64 `json:"inset,omitzero"`
-	Off   float64  `json:"off,omitzero"`
-	Width *float64 `json:"width,omitzero"`
-	Up    *float64 `json:"up,omitzero"`
+	// It looks like any other, and doesn't open.
+	Jammed bool     `json:"jammed,omitzero"`
+	Inset  *float64 `json:"inset,omitzero"`
+	Off    float64  `json:"off,omitzero"`
+	Width  *float64 `json:"width,omitzero"`
+	Up     *float64 `json:"up,omitzero"`
 }
 type Shape struct {
 	Thick  float64   `json:"thick"`

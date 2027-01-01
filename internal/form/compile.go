@@ -730,7 +730,11 @@ func (m *maker) wall(l *storey, w *Wall, r run, here []*Opening) {
 			if len(o.Doors) > 1 {
 				wide /= 2
 			}
-			put(to, "doors", []any{leaf.Name, round(hinge[0] - dz*leaf.Off), round(hinge[1] + dx*leaf.Off), round(or(leaf.Width, wide)), closed, round(closed + hand*side*or(leaf.Open, 90)), y, leaf.Shut == nil || *leaf.Shut})
+			door := []any{leaf.Name, round(hinge[0] - dz*leaf.Off), round(hinge[1] + dx*leaf.Off), round(or(leaf.Width, wide)), closed, round(closed + hand*side*or(leaf.Open, 90)), y, leaf.Shut == nil || *leaf.Shut}
+			if leaf.Jammed {
+				door = append(door, true)
+			}
+			put(to, "doors", door)
 		}
 	}
 	for _, all := range [][][]float64{gaps, windows} {

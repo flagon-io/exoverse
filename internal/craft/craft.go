@@ -35,6 +35,7 @@ type Door struct {
 	Open   float64 `json:"open"`
 	Y      float64 `json:"y"`
 	Shut   bool    `json:"shut"`
+	Jammed bool    `json:"jammed,omitzero"`
 }
 type Opening struct {
 	Floor string  `json:"floor"`
@@ -526,7 +527,11 @@ func (c *Craft) Compile() ([]byte, error) {
 		}
 		for _, o := range c.Openings {
 			if d := o.Door; d != nil && o.Floor == f {
-				doors = append(doors, []any{d.Name, d.X, d.Z, d.Width, d.Closed, d.Open, d.Y, d.Shut})
+				door := []any{d.Name, d.X, d.Z, d.Width, d.Closed, d.Open, d.Y, d.Shut}
+				if d.Jammed {
+					door = append(door, true)
+				}
+				doors = append(doors, door)
 			}
 		}
 		for _, t := range c.Things {

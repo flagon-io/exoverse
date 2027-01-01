@@ -173,6 +173,8 @@ it('writes down what comes out, for the server to do the same', async () => {
   turned.buildings[0].openings.push({ id: 'wide', wall: 'around', at: 23, width: 8, kind: 'window' })
   const two = structuredClone(cabin())
   two.buildings.push({ ...structuredClone(two.buildings[0]), id: 'garage', at: [40, 3], turn: 25, levels: [{ id: 'garage', floor: 0.3, height: 8 }], openings: [], walls: two.buildings[0].walls.map((w) => ({ ...w, level: 'garage' })), rooms: [{ id: 'r', level: 'garage', at: [3, 3], paint: '#aabbcc', foot: null }], roofs: [{ id: 'q', level: 'garage', name: 'garage', kind: 'hip', corners: ['a', 'b', 'c', 'd'], pitch: 7, eave: [1, 0, 1, 2] }] })
+  const stuck = cabin()
+  for (const o of stuck.buildings[0].openings) for (const d of o.doors ?? []) d.jammed = true
   const walked = apply(read('narrow'), { of: 'house', do: 'set_walk', walk: 'walk 1', to: { made: 'flagstone', edge: 'stone', round: 0, color: '#aa9988' } })
   const ring = cabin({ corners: { a: [0, 0], b: [24, 0], c: [24, 16], d: [0, 16], e: [6, 5], f: [12, 5], g: [12, 11], h: [6, 11] } })
   ring.buildings[0].walls.push({ id: 'core', level: 'main', path: ['e', 'f', 'g', 'h', 'e'], thick: 0.4 })
@@ -200,7 +202,7 @@ it('writes down what comes out, for the server to do the same', async () => {
     ]
     return steps.reduce((f, op) => apply(f, op), houseOver([[0, 0], [36, 0], [36, 26], [0, 26]], [{ corners: undefined }]))
   })
-  const forms = [...readdirSync('../../content/homes/starters').map((n) => read(n.replace('.json', ''))), open(CROOKED).form, ...crafts, cabin(), walked, turned, two, ring, ...roofs, ...storeyed, ...manyPorches(), ...skinned(), ...copied(), fencedIn(), ...cornered()]
+  const forms = [...readdirSync('../../content/homes/starters').map((n) => read(n.replace('.json', ''))), open(CROOKED).form, ...crafts, cabin(), stuck, walked, turned, two, ring, ...roofs, ...storeyed, ...manyPorches(), ...skinned(), ...copied(), fencedIn(), ...cornered()]
   mkdirSync('../../internal/form/testdata', { recursive: true })
   await expect(`${JSON.stringify(forms.map((f) => ({ form: f, ...form(f) })))}\n`).toMatchFileSnapshot('../../../../../internal/form/testdata/forms.json')
 })
