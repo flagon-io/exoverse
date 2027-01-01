@@ -1,4 +1,4 @@
-# The whole game in one container: the server, the client it hands out, and a Postgres of its own for whoever names no other.
+# The whole game in one container: the server, the client it hands out, the console, and a Postgres of its own for whoever names no other.
 # EXOVERSE_ROLES makes the same image one part of several. See docs/server.md.
 FROM node:26-slim AS client
 WORKDIR /src
@@ -6,13 +6,16 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY web/play/package.json web/play/
 COPY web/comic/package.json web/comic/
-RUN npm install -g pnpm@12.27.0 && pnpm install --frozen-lockfile --filter @exoverse/play...
+COPY web/sudo/package.json web/sudo/
+RUN npm install -g pnpm@12.27.0 && pnpm install --frozen-lockfile --filter @exoverse/play... --filter @exoverse/sudo
 COPY content content
 COPY web/comic web/comic
 COPY web/play web/play
 # the film studio is type-checked along with the game, and draws the site's logo
 COPY web/www/art web/www/art
 RUN pnpm --filter @exoverse/play build
+COPY web/sudo web/sudo
+RUN pnpm --filter @exoverse/sudo build
 
 FROM golang:1.27.5-bookworm AS server
 WORKDIR /src
@@ -28,7 +31,8 @@ RUN echo "exoverse:x:99:100:exoverse:/data:/usr/sbin/nologin" >> /etc/passwd && 
 COPY --from=server /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=server /out/ /usr/local/bin/
 COPY --from=client /src/web/play/out /srv/game
-ENV DATA_DIR=/data EXOVERSE_CLIENT=/srv/game EXOVERSE_POSTGRES_BIN=/usr/lib/postgresql/18 EXOVERSE_POSTGRES_SUPERVISOR=/usr/local/bin/embedded-postgres \
+COPY --from=client /src/web/sudo/out /srv/sudo
+ENV DATA_DIR=/data EXOVERSE_CLIENT=/srv/game SUDO_CLIENT=/srv/sudo EXOVERSE_POSTGRES_BIN=/usr/lib/postgresql/18 EXOVERSE_POSTGRES_SUPERVISOR=/usr/local/bin/embedded-postgres \
     EXOVERSE_ADDR=:3000
 USER 99:100
 VOLUME /data

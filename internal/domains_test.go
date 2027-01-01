@@ -17,7 +17,7 @@ const module = "github.com/flagon-io/exoverse/internal/"
 
 // domains says which packages would move out together.
 var domains = map[string][]string{
-	"accounts": {"accounts", "social"},
+	"accounts": {"accounts", "social", "sudo"},
 	"apps":     {"agent"},
 	"homes":    {"world", "house", "form", "craft", "sketch", "hull"},
 	"story":    {"story", "comics"},

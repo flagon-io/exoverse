@@ -40,6 +40,7 @@ import (
 	"github.com/flagon-io/exoverse/internal/space"
 	"github.com/flagon-io/exoverse/internal/store"
 	"github.com/flagon-io/exoverse/internal/story"
+	"github.com/flagon-io/exoverse/internal/sudo"
 	"github.com/flagon-io/exoverse/internal/telemetry"
 	"github.com/flagon-io/exoverse/internal/web"
 	"github.com/flagon-io/exoverse/internal/world"
@@ -69,8 +70,8 @@ type App struct {
 	awake  awake
 	// blind ends what is reported of this one while it runs (package telemetry).
 	blind []func()
-	// line is where players come in, if a test has opened it already.
-	line net.Listener
+	// line is where players come in, if a test has opened it already, and quiet where whoever runs this world does.
+	line, quiet net.Listener
 
 	// how everybody asks for what is another domain, in here or elsewhere. Those above are nil if they are elsewhere.
 	ways    map[string]calls.Way
@@ -405,8 +406,8 @@ func (a *App) Handler() (http.Handler, error) {
 	if a.cfg.Serves("accounts") {
 		a.who.Routes(mux)
 		a.meRoutes(mux)
-		a.social.Routes(mux)
 		a.playersRoutes(mux)
+		a.social.Routes(mux)
 	}
 	if a.cfg.Serves("story") {
 		a.story.Routes(mux, a.players)
@@ -426,7 +427,7 @@ func (a *App) Handler() (http.Handler, error) {
 	if a.cfg.Has("api") || a.cfg.Serves("apps") {
 		var err error
 		if pages, err = client(a.cfg.Client, a.log); err != nil {
-			return nil, err
+			return nil, fmt.Errorf("EXOVERSE_CLIENT: %w", err)
 		}
 		pages.apps = a.cfg.MCPURL
 	}
@@ -479,6 +480,20 @@ func (a *App) Inside(public http.Handler) http.Handler {
 	return calls.Entry(a.log, a.cfg.ClusterSecret, a.cfg.IPHeader, asked, public)
 }
 
+// Console is what whoever runs this world sees, behind Cloudflare Access. Nothing of it is in Handler.
+func (a *App) Console() (http.Handler, error) {
+	pages, err := client(a.cfg.Sudo.Client, a.log)
+	if err != nil {
+		return nil, fmt.Errorf("SUDO_CLIENT: %w", err)
+	}
+	pack, err := smaller()
+	if err != nil {
+		return nil, err
+	}
+	s := sudo.NewService(sudo.Config{Team: a.cfg.Sudo.Team, Audience: a.cfg.Sudo.Audience}, a.who, a.social, a.homes, a.log)
+	return noted(a.log, safe(pack(s.Handler(pages)))), nil
+}
+
 // Serve works until the context is over, and then lets everybody finish.
 func (a *App) Serve(ctx context.Context) error {
 	if a.cfg.Serves("accounts") {
@@ -521,7 +536,7 @@ func (a *App) Serve(ctx context.Context) error {
 		// what stays open for as long as somebody plays ends with this
 		BaseContext: func(net.Listener) context.Context { return work },
 	}
-	over := make(chan error, 2)
+	over := make(chan error, 3)
 	go func() { over <- srv.Serve(line) }()
 	if a.cfg.InternalAddr != "" {
 		inside, err := lc.Listen(ctx, "tcp", a.cfg.InternalAddr)
@@ -532,6 +547,22 @@ func (a *App) Serve(ctx context.Context) error {
 		asked := &http.Server{Handler: a.Inside(h), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 2 * time.Minute, ErrorLog: srv.ErrorLog}
 		go func() { over <- asked.Serve(inside) }()
 		defer func() { _ = asked.Close() }()
+	}
+	if a.cfg.Console() {
+		h, err := a.Console()
+		if err != nil {
+			return errors.Join(err, srv.Close())
+		}
+		quiet := a.quiet
+		if quiet == nil {
+			if quiet, err = lc.Listen(ctx, "tcp", a.cfg.Sudo.Addr); err != nil {
+				return errors.Join(fmt.Errorf("listen for the console: %w", err), srv.Close())
+			}
+		}
+		console := &http.Server{Handler: h, ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 2 * time.Minute, MaxHeaderBytes: 64 << 10, ErrorLog: srv.ErrorLog}
+		go func() { over <- console.Serve(quiet) }()
+		defer func() { _ = console.Close() }()
+		a.log.Info("the console is up", "at", quiet.Addr().String())
 	}
 	a.log.Info("exoverse is up", "at", line.Addr().String(), "roles", a.cfg.Roles)
 	if a.cfg.Serves("accounts") && a.cfg.DevAccount == "" {

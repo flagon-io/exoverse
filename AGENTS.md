@@ -11,6 +11,7 @@ Start with [ROADMAP.md](ROADMAP.md): what it is meant to be, what we are working
 | `cmd/exoverse/`, `internal/` | The server, in Go: a modular monolith. One binary runs all of it, or a part (`EXOVERSE_ROLES`) |
 | `web/play/` | The game in the browser: Next.js built into plain files, with three.js. The server hands it out |
 | `web/www/` | The public site: Next.js, deployed by itself. Nothing of the game goes in there |
+| `web/sudo/` | [The console](docs/sudo.md) for whoever runs the online world: Next.js, handed out by `internal/sudo` on a port of its own |
 | `web/comic/` | One format and one reader of comics, for the site and for the game. It knows nothing of either |
 | `content/` | What needs no code: homes and capitals ([how to add one](content/README.md)) |
 | `docs/` | How it is made, and where it is going |

@@ -232,7 +232,65 @@ type Stood struct {
 	Left []string `json:"left_out,omitempty"`
 }
 
+// Which are the lots or models that are asked for: those of one player, the one with that id, or all of them, a page at a time.
+type Which struct {
+	Who  string `json:"who,omitzero"`
+	ID   string `json:"id,omitzero"`
+	Skip int    `json:"skip,omitzero"`
+	Most int    `json:"most"`
+}
+
+// Taken is a spot that isn't free, for the console: somebody claimed the lot, or a home stands there. Only whoever runs this world gets to
+// see one.
+type Taken struct {
+	// ID is that of the lot, or of the home if nobody claimed the lot.
+	ID string `json:"id"`
+	// Who is nobody where Exoverse put a home.
+	Who     string     `json:"who,omitzero"`
+	Name    string     `json:"name,omitzero"`
+	Since   int64      `json:"since"`
+	At      geo.LatLon `json:"at"`
+	Address string     `json:"address,omitzero"` // as far as the map knows it
+	Town    string     `json:"town,omitzero"`
+	// Lot and House are in feet from At, with north up. Where nobody claimed one there is only the house.
+	Lot  []geo.Point `json:"lot,omitempty"`
+	Feet int         `json:"square_feet,omitzero"`
+	Home *OnLot      `json:"home,omitzero"`
+}
+
+// OnLot is the home that stands on one.
+type OnLot struct {
+	ID      string      `json:"id"`
+	Name    string      `json:"name"`
+	Made    Made        `json:"made"`
+	Outline []geo.Point `json:"outline"`
+	// Model is the 3D model around it, if it has one, and State whether the street sees it.
+	Model string `json:"model,omitzero"`
+	State string `json:"state,omitzero"`
+}
+
+// Model is a 3D model that somebody brought. State is waiting, in or out.
+type Model struct {
+	ID    string     `json:"id"`
+	State string     `json:"state"`
+	Who   string     `json:"who,omitzero"`
+	By    string     `json:"by,omitzero"`
+	Came  int64      `json:"came"`
+	Faces int        `json:"faces"`
+	Bytes int        `json:"bytes"`
+	Size  [3]float64 `json:"size"` // in feet: wide, high and deep
+	// Home is what it stands around, unless nothing has it any more, and Lot where that is, unless it is still a draft.
+	Home   string `json:"home,omitzero"`
+	Lot    string `json:"lot,omitzero"`
+	Credit Credit `json:"credit"`
+}
+
 type (
+	deciding struct {
+		By string `json:"by"`
+		ID string `json:"id"`
+		In bool   `json:"in"`
+	}
 	owning struct {
 		What string `json:"what"`
 		Who  string `json:"who"`
@@ -303,6 +361,11 @@ var (
 	streets   = calls.Reading[standing, *Sketch]("homes.sketch_street").Within(60 * time.Second)
 	putOn     = calls.Once[standing, *Stood]("homes.put_on_lot").Within(60 * time.Second)
 	takeOff   = calls.Once[seeking, calls.None]("homes.take_off_lot")
+	taken     = calls.Reading[Which, []Taken]("homes.taken").Within(20 * time.Second)
+	drawing   = calls.Reading[string, []byte]("homes.drawing").Within(30 * time.Second)
+	models    = calls.Reading[Which, []Model]("homes.models")
+	modelFile = calls.Reading[string, []byte]("homes.model").Within(30 * time.Second)
+	decide    = calls.Once[deciding, calls.None]("homes.decide")
 	// how many to own, so that asking twice buys once
 	buy = calls.Again[buying, calls.None]("homes.buy")
 )
@@ -336,6 +399,11 @@ type Answers interface {
 	SketchStreet(ctx context.Context, who *accounts.Account, q Looking, v View) (*Sketch, error)
 	PutOnLot(ctx context.Context, who *accounts.Account, q Looking) (*Stood, error)
 	TakeOffLot(ctx context.Context, who *accounts.Account, id string) error
+	Taken(ctx context.Context, q Which) ([]Taken, error)
+	Drawing(ctx context.Context, home string) ([]byte, error)
+	Models(ctx context.Context, q Which) ([]Model, error)
+	ModelFile(ctx context.Context, id string) ([]byte, error)
+	Decide(ctx context.Context, by, id string, in bool) error
 }
 
 // Answer has the domain answer. now: what every device in somebody's home does, which another package of the domain knows.
@@ -377,6 +445,13 @@ func Answer(d *calls.Desk, s Answers, now func(ctx context.Context, who string) 
 	calls.Answer(d, putOn, func(ctx context.Context, in standing) (*Stood, error) { return s.PutOnLot(ctx, in.Who, in.On) })
 	calls.Answer(d, takeOff, func(ctx context.Context, in seeking) (calls.None, error) {
 		return done(s.TakeOffLot(ctx, in.Who, in.What))
+	})
+	calls.Answer(d, taken, s.Taken)
+	calls.Answer(d, drawing, s.Drawing)
+	calls.Answer(d, models, s.Models)
+	calls.Answer(d, modelFile, s.ModelFile)
+	calls.Answer(d, decide, func(ctx context.Context, in deciding) (calls.None, error) {
+		return done(s.Decide(ctx, in.By, in.ID, in.In))
 	})
 	calls.Answer(d, whole, func(ctx context.Context, in owning) (jsontext.Value, error) {
 		return s.WholeHouse(ctx, in.Who, in.What)
@@ -501,6 +576,25 @@ func (c *Client) PutOnLot(ctx context.Context, who *accounts.Account, on Looking
 }
 func (c *Client) TakeOffLot(ctx context.Context, who *accounts.Account, id string) error {
 	return calls.Do(ctx, c.to, takeOff, seeking{who, id})
+}
+
+// Taken, Drawing, Models, ModelFile and Decide are for the console: the lots that aren't free, the newest first; a picture of a home, as
+// PNG; the 3D models that somebody brought, those first that nobody has looked at; one of them, as GLB; and whether the street sees it.
+// One that isn't let in is taken out of every home that has it, for good.
+func (c *Client) Taken(ctx context.Context, q Which) ([]Taken, error) {
+	return calls.Ask(ctx, c.to, taken, q)
+}
+func (c *Client) Drawing(ctx context.Context, home string) ([]byte, error) {
+	return calls.Ask(ctx, c.to, drawing, home)
+}
+func (c *Client) Models(ctx context.Context, q Which) ([]Model, error) {
+	return calls.Ask(ctx, c.to, models, q)
+}
+func (c *Client) ModelFile(ctx context.Context, id string) ([]byte, error) {
+	return calls.Ask(ctx, c.to, modelFile, id)
+}
+func (c *Client) Decide(ctx context.Context, by, id string, in bool) error {
+	return calls.Do(ctx, c.to, decide, deciding{by, id, in})
 }
 
 // WholeHouse is everything there is about one of them, for whoever it belongs to: its file, what it was before, and its furniture.

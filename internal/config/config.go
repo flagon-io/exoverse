@@ -19,7 +19,7 @@ import (
 type Config struct {
 	Addr string `env:"EXOVERSE_ADDR" envDefault:":3000"`
 	// Roles is what this process does: all, or some of api, gateway and worker. In the place of api, which has the ways in to all domains,
-	// it can name some of the Domains.
+	// it can name some of the Domains. sudo is the console, which has to be named: all has it not.
 	Roles string `env:"EXOVERSE_ROLES" envDefault:"all"`
 	// Name is what this server calls itself to whoever looks for one to join, and MaxPlayers how many can be around at once: 0 is as many as come.
 	Name       string `env:"EXOVERSE_NAME" envDefault:"Exoverse"`
@@ -96,6 +96,16 @@ type Config struct {
 		// Gateway is no domain: it has the lines that stay open. The api passes them on to it.
 		Gateway string `env:"GATEWAY_URL"`
 	}
+	// Sudo is the console for whoever runs this world (docs/sudo.md). It only is there if EXOVERSE_ROLES names sudo, on an address of its own.
+	Sudo struct {
+		Addr string `env:"SUDO_ADDR" envDefault:":3100"`
+		// Team is the address of the Cloudflare Access in front of it, like https://somebody.cloudflareaccess.com, and Audience what Access
+		// calls this application. Who comes in has a token that says both.
+		Team     string `env:"SUDO_ACCESS_TEAM"`
+		Audience string `env:"SUDO_ACCESS_AUDIENCE"`
+		// Client is the folder that its pages were built into, or the address of their development server.
+		Client string `env:"SUDO_CLIENT" envDefault:"web/sudo/out"`
+	}
 	// InternalAddr is where the other processes ask the domains in here. Nobody outside is to reach it. Without one nobody can ask.
 	InternalAddr string `env:"EXOVERSE_INTERNAL_ADDR"`
 
@@ -156,6 +166,7 @@ func Load() (Config, error) {
 	if err != nil {
 		return Config{}, fmt.Errorf("config: %w", err)
 	}
+	c.Sudo.Team = strings.TrimSuffix(c.Sudo.Team, "/")
 	c.PublicURL, c.MCPURL = strings.TrimSuffix(c.PublicURL, "/"), strings.ToLower(strings.TrimSuffix(c.MCPURL, "/"))
 	c.Name = strings.TrimSpace(c.Name)
 	if c.MailFrom == "" {
@@ -247,8 +258,19 @@ func (c Config) Validate() error {
 		errs = append(errs, errors.New("DATABASE_URL: servers that share the work need one database for all of them"))
 	}
 	for _, r := range c.roles() {
-		if r != "all" && r != "api" && r != "gateway" && r != "worker" && !slices.Contains(Domains, r) {
-			errs = append(errs, fmt.Errorf("EXOVERSE_ROLES: %q, want all, or some of api, gateway, worker, %s", r, strings.Join(Domains, ", ")))
+		if r != "all" && r != "api" && r != "gateway" && r != "worker" && r != "sudo" && !slices.Contains(Domains, r) {
+			errs = append(errs, fmt.Errorf("EXOVERSE_ROLES: %q, want all, or some of api, gateway, worker, sudo, %s", r, strings.Join(Domains, ", ")))
+		}
+	}
+	if c.Console() {
+		if u, err := url.Parse(c.Sudo.Team); err != nil || u.Host == "" || u.Path != "" || u.Scheme != "https" && (u.Scheme != "http" || !c.Dev || u.Hostname() != "127.0.0.1" && u.Hostname() != "localhost") {
+			errs = append(errs, errors.New("SUDO_ACCESS_TEAM: the console needs the address of the Cloudflare Access in front of it, like https://somebody.cloudflareaccess.com"))
+		}
+		if c.Sudo.Audience == "" {
+			errs = append(errs, errors.New("SUDO_ACCESS_AUDIENCE: the console needs the audience that Cloudflare Access has for it"))
+		}
+		if c.Where("accounts") != "" {
+			errs = append(errs, errors.New("EXOVERSE_ROLES: sudo needs the accounts in the same process, so without ACCOUNTS_URL"))
 		}
 	}
 	if c.LogFormat != "text" && c.LogFormat != "json" {
@@ -256,6 +278,9 @@ func (c Config) Validate() error {
 	}
 	return errors.Join(errs...)
 }
+
+// Console says whether the console for whoever runs this world is in here. all doesn't bring it: it is named, or it isn't there.
+func (c Config) Console() bool { return slices.Contains(c.roles(), "sudo") }
 
 func (c Config) roles() []string {
 	all := strings.Split(c.Roles, ",")

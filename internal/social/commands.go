@@ -140,42 +140,32 @@ func (s *Service) table() []Command {
 			return told(nil, a.Name+" is no longer an admin")
 		})},
 		{Name: "kick", Args: "username [why]", Say: "Sign somebody out. They can come back", Whom: true, Admin: true, do: to(func(ctx context.Context, me, a *accounts.Account, rest string) (Answer, error) {
-			if err := s.who.Kick(ctx, me, a.ID, rest); err != nil {
-				return Answer{}, err
-			}
-			s.do.Out(ctx, a.ID)
-			return told(nil, a.Name+" was signed out")
+			return told(s.Kick(ctx, me, a.ID, rest), a.Name+" was signed out")
 		})},
 		{Name: "ban", Args: "username 30m|2h|7d|forever [why]", Say: "Shut somebody out", Whom: true, Admin: true, do: to(func(ctx context.Context, me, a *accounts.Account, rest string) (Answer, error) {
 			first, why, _ := strings.Cut(rest, " ")
-			long, ok := span(first)
+			long, ok := Span(first)
 			if !ok {
 				return Answer{}, web.Refuse(http.StatusBadRequest, "For how long? 30m, 2h, 7d or forever, after the username")
 			}
-			if err := s.who.Ban(ctx, me, a.ID, why, long); err != nil {
+			if err := s.Ban(ctx, me, a.ID, why, long); err != nil {
 				return Answer{}, err
 			}
-			s.do.Out(ctx, a.ID)
-			s.do.Changed(ctx, me.ID)
 			if long == 0 {
 				return told(nil, a.Name+" is banned. /unban lets them in again")
 			}
 			return told(nil, a.Name+" is banned for "+first)
 		})},
 		{Name: "unban", Args: "username", Say: "Let somebody in again", Whom: true, Admin: true, do: to(func(ctx context.Context, me, a *accounts.Account, _ string) (Answer, error) {
-			if err := s.who.Unban(ctx, me, a); err != nil {
-				return Answer{}, err
-			}
-			s.do.Changed(ctx, me.ID)
-			return told(nil, a.Name+" may come in again")
+			return told(s.Unban(ctx, me, a), a.Name+" may come in again")
 		})},
 		{Name: "reports", Say: "What players reported", Admin: true, do: s.listReports},
 		{Name: "log", Say: "What admins did", Admin: true, do: s.listLog},
 	}
 }
 
-// span reads how long somebody is shut out. Nothing means for good.
-func span(word string) (time.Duration, bool) {
+// Span reads how long somebody is shut out: 30m, 2h, 7d, or forever, which is 0.
+func Span(word string) (time.Duration, bool) {
 	word = strings.ToLower(word)
 	if word == "forever" {
 		return 0, true

@@ -1,6 +1,8 @@
-# The console: the plan
+# The console
 
-Not built yet. Decided on December 31, 2026. `sudo.exoverse.io` is where the online world is run from: look into reports, take things out, ban somebody. The game keeps its commands (`/kick`, `/ban`, `/reports`), for whoever stands next to the trouble. What needs a list, a picture or a second look is in the console.
+`sudo.exoverse.io` is where the online world is run from. It is built ([`internal/sudo`](../internal/sudo/sudo.go), [`web/sudo`](../web/sudo)) and not online yet: [what is left to set up](#putting-it-online). The game keeps its commands (`/kick`, `/ban`, `/reports`), for whoever stands next to the trouble. What needs a list, a picture or a second look is in the console.
+
+`make dev-sudo` shows it at <http://localhost:3101>, over your own database.
 
 ## Who gets in
 
@@ -15,25 +17,34 @@ Two doors, and one alone opens nothing:
 
 ## What is in it
 
+Every place has an address of its own, so that a letter can link to it.
+
 | Page | What |
 | --- | --- |
-| Reports | Everything that was reported, oldest first: people, homes, models |
-| To look at | Models of buildings, and the outsides of homes, with picture, place, author and license ([buildings](bring-a-building.md#letting-it-in)). Letters link here |
-| Take it down | What people wrote by way of [exoverse.io/takedown](https://exoverse.io/takedown), whether they play or not: what for, about which home or model, by when ([below](#take-it-down)) |
-| Players | Found by name or address. Since when, what they brought, what was reported. Kick, ban with a time and a reason, end every sign-in, send the letter for a new password |
-| Homes and models | Take one out, put it back. By author and license too, for when somebody writes that a work is theirs |
-| The log | What admins did, and why. Copying the home or a draft of a player (`copy`) and putting a home on their land (`rebuild`) are in it as well ([homes for other people](bring-your-home.md#homes-for-other-people)) |
+| `/reports` | What players reported and nobody has looked into, the oldest first, with the last that was said |
+| `/models`, `/models/{id}` | The 3D models that players put around their homes: first the queue of those that wait, then the others. One turns it around, reads who made it, under which license and who brought it, and lets it in or takes it out |
+| `/lots`, `/lots/{id}` | Every lot that is taken, and every home that Exoverse put somewhere: whose, the address, the plan from above, a drawing of the house, and its model |
+| `/players`, `/players/{id}` | Found by a part of their name or a whole email address. Their email, lots, models and reports. Sign out, ban for some time, let in again, send the letter for a new password |
 
-- **Every action asks why,** and is in `accounts.log`, which nobody can change.
-- **What is taken out is put aside, not deleted,** so that a mistake can be undone.
-- **Where somebody lives is hidden** until one asks for it, and asking is in the log. The same goes for the email address.
+- **Nothing asks why, and nothing is hidden.** It is for the few who run this, and they see it all. A ban can have a reason, since the player gets to read it. What the game writes down by itself (`/log`) goes on.
+- **The address of a lot is the one on the map** (`AddressIn` in `internal/maps/numbers.go`). The one that somebody wrote into the file of their home is theirs, and isn't shown.
+- **No link leads to a map of somebody else:** that would tell them where a player lives.
+- **Taking a model out is for good,** for now ([below](#take-it-down)), so it asks once more.
 - **It can't be somebody else.** No signing in as a player, no reading of passwords or private chat, beyond what was reported.
+- **Models of buildings** come into the same queue once they can be sent in ([buildings](bring-a-building.md#letting-it-in)).
+
+## Putting it online
+
+1. **In Cloudflare:** an Access application for `sudo.exoverse.io` that asks for WARP and the sign-in of Flagon, and a tunnel whose `cloudflared` runs on Fly's private network and leads to `http://exoverse.internal:3100`.
+2. **On Fly:** `EXOVERSE_ROLES=all,sudo`, `SUDO_ACCESS_TEAM` (`https://<team>.cloudflareaccess.com`) and `SUDO_ACCESS_AUDIENCE` (the *AUD* tag of the application). Port 3100 is in no `[http_service]`, so the internet can't reach it.
+
+Whoever comes in needs an account in the game that is host or admin, with that email address confirmed.
 
 ## Take it down
 
-Anybody may ask that a home or a model goes: because it is offensive, because whoever brought it had no right to, or because it gives away where somebody lives. It is promised at [exoverse.io/takedown](https://exoverse.io/takedown). Until the console is there the letters come to `CONTACT_EMAIL`, and an admin takes a model out on *Social*.
+Anybody may ask that a home or a model goes: because it is offensive, because whoever brought it had no right to, or because it gives away where somebody lives. It is promised at [exoverse.io/takedown](https://exoverse.io/takedown). For now the letters come to `CONTACT_EMAIL`, and an admin takes a model out in the console or on *Social*.
 
-What the console has to do for it:
+What the console still has to do for it:
 
 1. **A letter becomes a case:** what kind (rights, offensive, private, against the law), who wrote, about what, and since when. The kind decides what comes first, and what is dangerous comes before everything.
 2. **Find it.** By the name of the home, by player, by place, by author, by license, and by dropping the file of the author on the page. The same file is found by its fingerprint, in every home that has it.
@@ -46,10 +57,7 @@ What the console has to do for it:
 
 Before sign-ups open, Flagon, Inc. has to name an agent for these letters at the U.S. Copyright Office ([dmca.copyright.gov](https://dmca.copyright.gov/osp/)). Without one the law doesn't protect a host from what its players bring. The name and address then go on the page too. A lawyer should read that page once.
 
-## In which order
+## What comes next
 
-1. The role, both doors, reports, players and the log: all of it exists as commands.
-2. Homes and models: taking out and putting back, with [the cases](#take-it-down).
-3. *To look at*, together with the first model that can be sent in.
-
-Before sign-ups open: the first two.
+1. Setting a model aside instead of deleting it, and [the cases](#take-it-down). Before sign-ups open.
+2. Models of buildings, together with the first one that can be sent in.

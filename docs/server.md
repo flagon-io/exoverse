@@ -137,6 +137,7 @@ Everything is an environment variable, read once and checked when it starts (`in
 | `DEV_ACCOUNT` | `name:email:password`, with commas in between: accounts that are always there. The first is the host. Only with `EXOVERSE_DEV`, and refused with `PUBLIC_URL` |
 | `EXOVERSE_DEV` | `true` lets everybody use `/god`, and shows every quest with its steps on the page of quests. Only for working on the game |
 | `EXOVERSE_ROLES`, `EXOVERSE_CLUSTER_*` | See above. `EXOVERSE_CLUSTER_HOST` is the address the servers talk to each other on; `127.0.0.1` keeps it to one computer |
+| `SUDO_ADDR`, `SUDO_ACCESS_TEAM`, `SUDO_ACCESS_AUDIENCE`, `SUDO_CLIENT` | For the role `sudo`, which `all` doesn't bring: [the console](sudo.md). Where it listens (`:3100`), the address of the team at Cloudflare Access, what Access calls the application, and the folder of its pages (`web/sudo/out`) |
 | `ACCOUNTS_URL`, `APPS_URL`, `HOMES_URL`, `IDEAS_URL`, `SPACE_URL`, `STORY_URL` | Where a domain is that runs in another program ([taking it apart](#taking-it-apart)). Without one it is in this one |
 | `GATEWAY_URL` | Where the lines that stay open are, if this one is an `api` without them |
 | `EXOVERSE_INTERNAL_ADDR` | Where the other programs ask the domains in this one, like `:3001`. Keep it off the internet. Nothing listens there unless it is set |

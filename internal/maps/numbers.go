@@ -1,8 +1,11 @@
 package maps
 
 import (
+	"math"
 	"strings"
 	"sync"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/land"
@@ -76,6 +79,71 @@ func (s sign) on(street string) bool {
 	return ok
 }
 
+// AddressIn is the number and the street of the house on a lot, as the map has it, or nothing. It asks for nothing that isn't here but the
+// block of the spare map.
+func (m *Maps) AddressIn(at LatLon, lot func(LatLon) bool) string {
+	all, _, _ := m.Kept(geo.TileOf(at), false)
+	for i := range all {
+		number, street := all[i].Tags["addr:housenumber"], all[i].Tags["addr:street"]
+		if number == "" || street == "" {
+			continue
+		}
+		spot, ok := all[i].At()
+		if q := outer(&all[i]); !ok && len(q) > 2 {
+			frame := geo.TileOf(at).Frame(0)
+			line := make([]point, len(q))
+			for k, p := range q {
+				line[k] = frame.ToPlan(p)
+			}
+			spot, ok = frame.ToEarth(geo.Middle(line)), true
+		}
+		if ok && lot(spot) {
+			return number + " " + street
+		}
+	}
+	if !m.Spare() {
+		return ""
+	}
+	signs, err := m.signsOn(blockOf(geo.TileOf(at)))
+	if err != nil {
+		return ""
+	}
+	for _, s := range signs {
+		if !lot(s.at) {
+			continue
+		}
+		street, far := "", math.Inf(1)
+		for name, d := range s.far {
+			if d < far {
+				street, far = name, d
+			}
+		}
+		// its name was made small to be found by
+		words := strings.Fields(street)
+		for i, w := range words {
+			first, long := utf8.DecodeRuneInString(w)
+			words[i] = string(unicode.ToUpper(first)) + w[long:]
+		}
+		return strings.Join(append([]string{s.number}, words...), " ")
+	}
+	return ""
+}
+
+// signsOn are the numbers on a block of tiles.
+func (m *Maps) signsOn(b Tile) ([]sign, error) {
+	all, err := m.signs.get(b.String(), func() ([]sign, error) {
+		f, err := m.featuresOn(b)
+		if err != nil {
+			return nil, err
+		}
+		return signsOf(f, earthOf(b)), nil
+	})
+	if err != nil {
+		m.log.Warn("no house numbers on the spare map", "error", web.Kind(err))
+	}
+	return all, err
+}
+
 // numbersBeside are the houses of a street within about a mile of a spot, tagged as on the map itself.
 func (m *Maps) numbersBeside(street string, around LatLon) []land.Element {
 	var (
@@ -87,15 +155,8 @@ func (m *Maps) numbersBeside(street string, around LatLon) []land.Element {
 	for i := range 9 {
 		b := Tile{t[0] + (i%3-1)*block, t[1] + (i/3-1)*block}
 		wait.Go(func() {
-			all, err := m.signs.get(b.String(), func() ([]sign, error) {
-				f, err := m.featuresOn(b)
-				if err != nil {
-					return nil, err
-				}
-				return signsOf(f, earthOf(b)), nil
-			})
+			all, err := m.signsOn(b)
 			if err != nil {
-				m.log.Warn("no house numbers on the spare map", "error", web.Kind(err))
 				return
 			}
 			mu.Lock()

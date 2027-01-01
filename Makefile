@@ -2,7 +2,7 @@
 .DEFAULT_GOAL := help
 SHELL := bash
 
-.PHONY: help setup up down dev dev-steady seeds dev-www content lore test test-go test-web test-shapes bench lint fmt build build-go build-web images places
+.PHONY: help setup up down dev dev-steady seeds dev-www dev-sudo content lore test test-go test-web test-shapes bench lint fmt build build-go build-web images places
 
 ## help: list the targets
 help:
@@ -37,6 +37,10 @@ dev-www: export PLAY_URL ?= http://localhost:3000
 dev-www: export OPEN ?= true
 dev-www:
 	cd web/www && pnpm dev
+
+## dev-sudo: the console on :3101, signed in as the first DEV_ACCOUNT of .env.local, over the database there
+dev-sudo:
+	cd web/sudo && pnpm dev
 
 ## content: write down the rules of the story, goods and fluids for the server, after changing them in web/play/src/rules
 content:

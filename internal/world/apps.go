@@ -335,34 +335,42 @@ func (s *Service) PlotOf(ctx context.Context, who, id string) (*homes.Plot, erro
 	return p, nil
 }
 
+// toDraw is everything of a home that one sees, how high each of its floors is, and what they are called, from the ground up.
+func toDraw(file *homes.File) (all []form.Seen, floors map[string]float64, names []string, err error) {
+	f, err := unpacked(file.Home)
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	drawn, err := form.Read(f.drawing)
+	if err != nil {
+		return nil, nil, nil, bad(err)
+	}
+	plan, _, err := drawn.Compile()
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	if all, err = drawn.Seen(plan); err != nil {
+		return nil, nil, nil, err
+	}
+	floors = map[string]float64{}
+	for _, b := range drawn.Buildings {
+		for _, l := range b.Levels {
+			floors[l.ID] = l.Floor
+			names = append(names, l.ID)
+		}
+	}
+	return all, floors, names, nil
+}
+
 // SketchOf draws a home, for whoever can look at a picture and has no game to look at.
 func (s *Service) SketchOf(ctx context.Context, who, id string, v homes.View) (*homes.Sketch, error) {
 	file, err := s.HouseOf(ctx, who, id)
 	if err != nil {
 		return nil, err
 	}
-	f, err := unpacked(file.Home)
+	all, floors, names, err := toDraw(file)
 	if err != nil {
 		return nil, err
-	}
-	drawn, err := form.Read(f.drawing)
-	if err != nil {
-		return nil, bad(err)
-	}
-	plan, _, err := drawn.Compile()
-	if err != nil {
-		return nil, err
-	}
-	all, err := drawn.Seen(plan)
-	if err != nil {
-		return nil, err
-	}
-	floors, names := map[string]float64{}, []string{}
-	for _, b := range drawn.Buildings {
-		for _, l := range b.Levels {
-			floors[l.ID] = l.Floor
-			names = append(names, l.ID)
-		}
 	}
 	if _, ok := floors[v.Level]; v.Level != "" && !ok {
 		return nil, web.Refuse(http.StatusBadRequest, "level: one of %s", strings.Join(names, ", "))

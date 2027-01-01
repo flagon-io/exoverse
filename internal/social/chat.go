@@ -268,6 +268,8 @@ type Report struct {
 	Why  string  `json:"why"`
 	Said []Quote `json:"said"`
 	At   int64   `json:"at"`
+	// Closed is when somebody was done with it, if anybody was.
+	Closed int64 `json:"closed,omitzero"`
 }
 
 func (s *Service) Report(ctx context.Context, me *accounts.Account, id, why string) error {
@@ -314,13 +316,22 @@ func (s *Service) Report(ctx context.Context, me *accounts.Account, id, why stri
 
 // Reports are those that nobody has looked into yet, the oldest first.
 func (s *Service) Reports(ctx context.Context) ([]Report, error) {
+	return s.reports(ctx, "closed_at IS NULL ORDER BY id LIMIT 100")
+}
+
+// ReportsAbout is everything that was reported about somebody, the newest first, whether anybody has looked into it or not.
+func (s *Service) ReportsAbout(ctx context.Context, whom string) ([]Report, error) {
+	return s.reports(ctx, "whom = $1 ORDER BY id DESC LIMIT 100", whom)
+}
+
+func (s *Service) reports(ctx context.Context, which string, by ...any) ([]Report, error) {
 	type row struct {
 		ID              string
 		Account         *string
 		Whom, Why, Said string
-		At              int64
+		At, Closed      int64
 	}
-	all, err := database.All[row](ctx, s.db.Q(ctx), "SELECT id, account, whom, why, said::text, (extract(epoch FROM created_at) * 1000)::bigint FROM social.reports WHERE closed_at IS NULL ORDER BY id LIMIT 100")
+	all, err := database.All[row](ctx, s.db.Q(ctx), "SELECT id, account, whom, why, said::text, (extract(epoch FROM created_at) * 1000)::bigint, coalesce((extract(epoch FROM closed_at) * 1000)::bigint, 0) FROM social.reports WHERE "+which, by...)
 	if err != nil {
 		return nil, err
 	}
@@ -328,7 +339,7 @@ func (s *Service) Reports(ctx context.Context) ([]Report, error) {
 	names := s.names(ctx, gone)
 	out := make([]Report, len(all))
 	for i, r := range all {
-		out[i] = Report{ID: r.ID, Of: r.Whom, Why: r.Why, At: r.At}
+		out[i] = Report{ID: r.ID, Of: r.Whom, Why: r.Why, At: r.At, Closed: r.Closed}
 		if err := json.Unmarshal([]byte(r.Said), &out[i].Said); err != nil {
 			return nil, err
 		}
@@ -369,4 +380,31 @@ func (s *Service) Settle(ctx context.Context, me *accounts.Account, id string) e
 		}
 		return s.who.Note(ctx, me, "settle", whom, "a report")
 	})
+}
+
+// ---------- shutting out ----------
+
+// Kick signs somebody out of every browser, and closes the lines of those that are open. Ban keeps them out as well, and Unban lets them
+// in again.
+func (s *Service) Kick(ctx context.Context, by *accounts.Account, id, why string) error {
+	if err := s.who.Kick(ctx, by, id, why); err != nil {
+		return err
+	}
+	s.do.Out(ctx, id)
+	return nil
+}
+func (s *Service) Ban(ctx context.Context, by *accounts.Account, id, why string, long time.Duration) error {
+	if err := s.who.Ban(ctx, by, id, why, long); err != nil {
+		return err
+	}
+	s.do.Out(ctx, id)
+	s.do.Changed(ctx, by.ID)
+	return nil
+}
+func (s *Service) Unban(ctx context.Context, by, whom *accounts.Account) error {
+	if err := s.who.Unban(ctx, by, whom); err != nil {
+		return err
+	}
+	s.do.Changed(ctx, by.ID)
+	return nil
 }
