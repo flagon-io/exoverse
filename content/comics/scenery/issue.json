@@ -1,0 +1,706 @@
+{
+  "no": 5,
+  "series": "doors",
+  "name": "Scenery",
+  "scenes": [
+    {
+      "pages": 10,
+      "get": {"learn": "who/fourth-car"},
+      "say": "An elevator has this one. It stands around on Hum, and has time.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "cover": {"title": ["Scenery"], "issue": "Exoverse No. 5", "price": "Price: half of today’s bread", "tag": "Both ends for sale!", "ink": "#ff8a2a", "before": "Half of everybody wanted all portals shut. The other half couldn’t live without them. They fought over it for nine thousand years, and through all of it the same man went on selling them. He doesn’t get old."},
+          "sound": "night",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-0", "tint": "#765384",
+              "size": [1440, 1800],
+              "seen": "The cover. Two hands hold out the two halves of a lump of blue glass. In the one half one sees a small village with a light in every window, and in the other half rows and rows of dark figures. Behind them an elevator hangs in the air over an empty road.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 236,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 48.6, 74.8, 48.6], "c": [74.8, 51.4, 140, 51.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 110, 3, 110], "b": [3, 113.5, 97, 113.5, 97, 168, 3, 168], "c": [3, 171.5, 97, 171.5, 97, 233, 3, 233]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-1a", "tint": "#633b4a",
+              "size": [1000, 1500],
+              "focus": [50, 50],
+              "tallFocus": [55, 40],
+              "seen": "The shaft of an elevator. On the third floor stands a portal, in a ring of lamps. Next to it hangs an old green car with brass corners and a round dial over its doors. The dial says 3.",
+              "words": [
+                {"text": "This is *Fourth Car.* It is an elevator.", "at": [24.3, 10.2], "tall": [28, 8], "wide": 21.3, "tallWide": 44},
+                {"text": "For a hundred years it had brought people *up* to each other.", "at": [24.4, 92.6], "tall": [50, 92], "wide": 30.3, "tallWide": 78}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-1b", "tint": "#c1a15b",
+              "size": [1500, 900],
+              "focus": [50, 50],
+              "seen": "A door at the foot of some stairs. The green car comes out of it, a hand above the ground, and has to tilt to get through.",
+              "words": [{"text": "One morning it *woke up.*", "at": [16, 69.7], "tall": [28, 20], "wide": 19.3, "tallWide": 44}],
+              "tallFocus": [60, 30]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-1c", "tint": "#d7b057",
+              "size": [1500, 700],
+              "focus": [50, 50],
+              "seen": "The car from behind, on a very wide road through orange trees. It goes neither up nor down. On a signpost stands a single word: ON.",
+              "words": [{"text": "It went out to see where everybody was *going.*", "at": [19.8, 17.5], "tall": [34, 15], "wide": 24.3, "tallWide": 56}],
+              "tallFocus": [50, 55]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 215,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 40, 4, 40], "b": [4, 42.8, 69.2, 42.8, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 44.7, 74.8, 44.7], "d": [74.8, 47.5, 140, 47.5, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 57, 3, 57], "b": [3, 60.5, 97, 60.5, 97, 113, 3, 113], "c": [3, 116.5, 97, 116.5, 97, 163, 3, 163], "d": [3, 166.5, 97, 166.5, 97, 212, 3, 212]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-2a", "tint": "#d9b26b",
+              "size": [1500, 850],
+              "focus": [50, 76],
+              "tallFocus": [80, 60],
+              "seen": "A gate. Somebody very tall, with gray skin, glasses, a cream-colored coat and two long ears tied up in a red bow, holds it open. In his other hand he has a wheel on a stick, with a cake box on it.",
+              "words": [{"who": "Lorrimer", "text": "After *you!*", "at": [44.9, 22.6], "tall": [30, 20], "wide": 11.3, "tallWide": 30, "to": [70, 37]}]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-2b", "tint": "#c6a255",
+              "size": [1200, 850],
+              "focus": [50, 45],
+              "seen": "The green car. It has opened its doors.",
+              "words": [{"who": "Fourth Car", "text": "After *you.*", "at": [21.1, 13.8], "tall": [20, 16], "wide": 11.3, "tallWide": 28, "to": [45, 20]}],
+              "tallFocus": [50, 40]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-2c", "tint": "#d3b86f",
+              "size": [1500, 760],
+              "focus": [50, 50],
+              "seen": "They stand face to face, each with a kind gesture, and neither of them moves. A snail goes through between them.",
+              "words": [{"text": "Eleven *minutes.*", "at": [51.7, 22.6], "tall": [50, 16], "wide": 13.3, "tallWide": 30}],
+              "tallFocus": [50, 80]
+            },
+            {
+              "on": "d",
+              "pic": "scenery-2d", "tint": "#e0c279",
+              "size": [1500, 720],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "Later, on the road behind the gate. They go side by side.",
+              "words": [
+                {"who": "Lorrimer", "text": "I never use portals, I’m afraid. One *misses* so much.", "at": [86.3, 18.7], "tall": [78, 19], "wide": 19.3, "tallWide": 40, "to": [51, 37]},
+                {"who": "Fourth Car", "text": "I am going your way.", "at": [83, 90.7], "tall": [62, 90], "wide": 19.3, "tallWide": 36, "to": [32, 60]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 110,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 112, -2, 112]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-3", "tint": "#d17b4a",
+              "size": [1920, 1080],
+              "tallFocus": [47, 50],
+              "seen": "Evening. The road goes on through the trees, and the two of them go along it side by side, away from us: a very tall one with a wheel, and an elevator. Their shadows are equally long.",
+              "words": [],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 216,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 44.2, 4, 44.2], "e": [4, 47, 23.9, 47, 23.9, 86, 4, 86], "f": [26.7, 47, 46.5, 47, 46.5, 86, 26.7, 86], "g": [49.3, 47, 69.2, 47, 69.2, 86, 49.3, 86], "h": [74.8, 4, 92.2, 4, 92.2, 38, 74.8, 38], "c": [95, 4, 140, 4, 140, 38, 95, 38], "d": [74.8, 40.8, 140, 40.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 56, 3, 56], "e": [3, 59.5, 25, 59.5, 25, 104, 3, 104], "f": [27, 59.5, 49, 59.5, 49, 104, 27, 104], "g": [51, 59.5, 73, 59.5, 73, 104, 51, 104], "h": [75, 59.5, 97, 59.5, 97, 104, 75, 104], "c": [3, 107.5, 97, 107.5, 97, 158, 3, 158], "d": [3, 161.5, 97, 161.5, 97, 213, 3, 213]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-4a", "tint": "#6a537f",
+              "size": [1400, 850],
+              "focus": [50, 50],
+              "tallFocus": [55, 60],
+              "seen": "Night, and a fire. He sits on a tree stump with the wheel in front of him. The box hangs from its handle. The elevator stands on the other side.",
+              "words": [
+                {"who": "Fourth Car", "text": "What is in the box?", "at": [58.6, 11.8], "tall": [53, 14], "wide": 15.3, "tallWide": 30, "to": [38, 30]},
+                {"who": "Lorrimer", "text": "Cake.", "at": [58.5, 39], "tall": [60, 36], "wide": 11, "tallWide": 18, "to": [76, 37]},
+                {"who": "Fourth Car", "text": "Is it good?", "at": [51.7, 58.2], "tall": [50, 60], "wide": 11.3, "tallWide": 22, "to": [36, 55]},
+                {"who": "Lorrimer", "text": "It *was.*", "at": [92.5, 58.1], "tall": [90, 62], "wide": 11.3, "tallWide": 19, "to": [79, 37]}
+              ]
+            },
+            {
+              "on": "e",
+              "pic": "scenery-4b1", "tint": "#a3af4c",
+              "size": [420, 860],
+              "focus": [50, 50],
+              "tallFocus": [45, 60],
+              "seen": "The first summer. He walks through green meadows in brown shoes. The box hangs from the wheel.",
+              "words": [{"text": "He once walked to a *friend.*", "at": [57.8, 15.5], "tall": [43, 25], "wide": 15.3, "tallWide": 22}]
+            },
+            {
+              "on": "f",
+              "pic": "scenery-4b2", "tint": "#d19f45",
+              "size": [420, 860],
+              "focus": [50, 50],
+              "tallFocus": [45, 60],
+              "seen": "The second summer. Blue shoes, golden grass, the same box.",
+              "words": [{"text": "It took *four* summers.", "at": [62.6, 15.5], "tall": [38, 20], "wide": 13.3, "tallWide": 24}]
+            },
+            {
+              "on": "g",
+              "pic": "scenery-4b3", "tint": "#b3917e",
+              "size": [420, 860],
+              "focus": [50, 50],
+              "tallFocus": [45, 60],
+              "seen": "The third summer. Red shoes, gray stones, the same box.",
+              "words": [{"text": "She waited at the gate every *day.*", "at": [47.2, 15.5], "tall": [48, 25], "wide": 17.3, "tallWide": 20}]
+            },
+            {
+              "on": "h",
+              "pic": "scenery-4b4", "tint": "#d5c29b",
+              "size": [420, 860],
+              "focus": [50, 50],
+              "tallFocus": [45, 60],
+              "seen": "The fourth summer. Pale shoes, white ground, the same box.",
+              "words": [{"text": "He was one spring too *late.*", "at": [48.3, 17.8], "tall": [43, 20], "wide": 15.3, "tallWide": 22}]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-4c", "tint": "#cb8650",
+              "size": [1300, 800],
+              "focus": [50, 50],
+              "tallFocus": [65, 60],
+              "seen": "A garden gate in the last of the sun. Next to it stands an empty chair, turned to the road. On it lies a folded blanket.",
+              "words": [{"text": "So he swore that nobody would ever be *late* again. That is why he sells portals.", "at": [44.2, 17.8], "tall": [36, 18], "wide": 38.3, "tallWide": 62}]
+            },
+            {
+              "on": "d",
+              "pic": "scenery-4d", "tint": "#45437b",
+              "size": [1350, 800],
+              "focus": [50, 50],
+              "tallFocus": [40, 65],
+              "seen": "A hand holds out one half of a small loaf to the open doors of the elevator.",
+              "words": [{"text": "It is a *good* reason.", "at": [90.2, 23.2], "tall": [80, 16], "wide": 11.3, "tallWide": 34}]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 194,
+          "wide": {"a": [4, 4, 140, 4, 140, 50, 4, 50], "b": [4, 52.8, 35.2, 52.8, 35.2, 86, 4, 86], "c": [38, 52.8, 69.2, 52.8, 69.2, 86, 38, 86], "d": [74.8, 52.8, 140, 52.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 48.5, 64.5, 48.5, 121, 3, 121], "c": [52, 64.5, 97, 64.5, 97, 121, 52, 121], "d": [3, 124.5, 97, 124.5, 97, 191, 3, 191]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-5a", "tint": "#d28d78",
+              "size": [1900, 600],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "A hall with a red banner: NOBODY IS EVER LATE AGAIN. Between two counters stands a blue portal, no larger than a door. People of all kinds stand in front of it with flowers. He holds it open for somebody who is just coming out. The elevator waits at the back.",
+              "words": [{"text": "He had a shop in every town. One *step,* and you were with whoever you had missed for years.", "at": [90.5, 21.8], "tall": [50, 83], "wide": 24.3, "tallWide": 84}]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-5b", "tint": "#a29aa0",
+              "size": [950, 850],
+              "focus": [50, 50],
+              "seen": "In front of the portal an old one and a young one have found each other. They stand so close that their foreheads touch.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-5c", "tint": "#aa8e96",
+              "size": [950, 850],
+              "focus": [50, 50],
+              "tallFocus": [68, 55],
+              "seen": "He holds the portal open for them with one hand. Tears run down his face.",
+              "words": [{"text": "It was his *ten thousandth.*", "at": [63.5, 14.8], "tall": [48, 86], "wide": 21.3, "tallWide": 40}]
+            },
+            {
+              "on": "d",
+              "pic": "scenery-5d", "tint": "#ed9c5c",
+              "size": [1300, 760],
+              "focus": [50, 41],
+              "tallFocus": [50, 50],
+              "seen": "The elevator, at the back, behind everybody’s heads. The dial over its doors has gone very bright.",
+              "words": [{"text": "Fourth Car thought: I would have brought them *all* here.", "at": [76.9, 36.1], "tall": [76, 46], "wide": 24.3, "tallWide": 42}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pages": 8,
+      "get": {"learn": "who/fourth-car", "many": 2},
+      "say": "Fourth Car knows how it goes on. It has to be asked again, later.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "sound": "portal",
+          "high": 312,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 40.5, 4, 40.5], "b": [4, 43.3, 69.2, 43.3, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 45.9, 74.8, 45.9], "d": [74.8, 48.7, 106.3, 48.7, 106.3, 86, 74.8, 86], "e": [109.1, 48.7, 140, 48.7, 140, 86, 109.1, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 57, 3, 57], "b": [3, 60.5, 97, 60.5, 97, 121, 3, 121], "c": [3, 124.5, 97, 124.5, 97, 194, 3, 194], "d": [3, 197.5, 97, 197.5, 97, 251, 3, 251], "e": [3, 254.5, 97, 254.5, 97, 309, 3, 309]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-6a", "tint": "#7b5666",
+              "size": [1300, 800],
+              "focus": [50, 65],
+              "tallFocus": [60, 60],
+              "seen": "Behind the counter. He stands next to a cabinet as high as he is, and is happy that somebody asks. On every shelf lies blue glass in rough lumps, always two and two.",
+              "words": [
+                {"who": "Fourth Car", "text": "Where does it *go?*", "at": [43.2, 56.1], "tall": [30, 13], "wide": 13.3, "tallWide": 34, "to": [24, 28]},
+                {"who": "Lorrimer", "text": "Oh, come and *see!*", "at": [56.8, 7.1], "tall": [74, 13], "wide": 27, "tallWide": 32, "to": [54, 32]}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-6b", "tint": "#725174",
+              "size": [1050, 800],
+              "focus": [50, 43],
+              "seen": "His two hands, and in each of them one half of a lump of blue glass. One can see that they belong together: they broke in the same places.",
+              "words": [{"who": "Lorrimer", "text": "Every portal is one lump of glass, broken in *two.* What goes into one half comes out of the other. I sell *both.*", "at": [51.6, 16.9], "tall": [50, 15], "wide": 56.3, "tallWide": 92}],
+              "tallFocus": [50, 45]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-6c", "tint": "#563e52",
+              "size": [1100, 850],
+              "focus": [50, 50],
+              "seen": "Three shelves of blue glass. On the first one it says BAKERS, and there are two pieces on it. On the second one it says HOSPITALS, and there are three. On the third one it says THE MUSTER, and there is no room left.",
+              "words": [
+                {"who": "Fourth Car", "text": "Who has the *other* one?", "at": [25.1, 8.9], "tall": [24, 9], "wide": 21.3, "tallWide": 38},
+                {"who": "Lorrimer", "text": "Whoever *pays* for it!", "at": [73.9, 11.7], "tall": [77, 10], "wide": 13.3, "tallWide": 40}
+              ],
+              "tallFocus": [50, 100]
+            },
+            {
+              "on": "d",
+              "pic": "scenery-6d", "tint": "#907081",
+              "size": [950, 850],
+              "focus": [50, 50],
+              "seen": "Two halves that belong together, on the counter, each with a tag. In the one half stand small houses, and on its tag it says AN ORCHARD. In the other one stand rows of dark figures, and on its tag it says THE MUSTER.",
+              "words": [{"text": "The Muster is an *army.* It comes through a portal, takes *everybody,* and makes them march.", "at": [45.7, 27.4], "tall": [50, 16], "wide": 27.3, "tallWide": 88}],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "e",
+              "pic": "scenery-6e", "tint": "#905f74",
+              "size": [950, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 60],
+              "seen": "He looks at the elevator, and for once has nothing to say to that. He is still smiling.",
+              "words": [
+                {"who": "Fourth Car", "text": "What does an army want with an *orchard?*", "at": [41.7, 13.1], "tall": [18, 24], "wide": 27.3, "tallWide": 31},
+                {"who": "Lorrimer", "text": "Nobody has ever *asked* me that.", "at": [41.7, 78.5], "tall": [18, 80], "wide": 27.3, "tallWide": 31, "to": [44, 57]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 171,
+          "wide": {"a": [-1, -1, 145, -1, 145, 49, -1, 49], "b": [4, 51.8, 140, 51.8, 140, 86, 4, 86]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 104, -2, 104], "b": [3, 108, 97, 108, 97, 168, 3, 168]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-7", "tint": "#caae4e",
+              "size": [1920, 1080],
+              "focus": [50, 34],
+              "tallFocus": [50, 50],
+              "seen": "A street under apple trees, with little flags. The whole village sits at one long table, badgers, toads, goblins, somebody made of fur and a child with red feathers at both sides of her head, fifty-eight of them. In the middle he sits with a paper crown on, and is a head taller than everybody. Behind him stands a tall wooden frame with a lump of blue glass in it, and it is still empty. In front of the table children stand around his wheel and turn it.",
+              "loud": [{"text": "TOCK", "at": [67, 86], "tall": [27, 79], "high": 4.4, "tallHigh": 7, "turn": -7, "color": "#d8352f"}, {"text": "TOCK", "at": [76, 91], "tall": [74, 80], "high": 3.2, "tallHigh": 5, "turn": 6, "color": "#d8352f"}],
+              "words": [{"text": "A village called *Middling.* On Friday, at noon, it would get a *portal.* There was a party, and they had laid a place for each of them.", "at": [19.6, 21.8], "tall": [50, 15], "wide": 38.3, "tallWide": 92}]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-7b", "tint": "#daa759",
+              "size": [1900, 350],
+              "focus": [50, 50],
+              "tallFocus": [49, 50],
+              "seen": "The child with the red feathers stands next to the wheel. He sits on the bench with his paper crown on, an open book on his knees and a red pencil in his hand, and has turned to her.",
+              "words": [
+                {"who": "Bette", "text": "What are you *writing?*", "at": [12.1, 30.5], "tall": [24, 9], "wide": 21.3, "tallWide": 44, "to": [37, 72]},
+                {"who": "Lorrimer", "text": "How *many* you are, Bette.", "at": [86.7, 24], "tall": [45, 28], "wide": 24.3, "tallWide": 44, "to": [60, 28]},
+                {"who": "Bette", "text": "How many *are* we?", "at": [9.8, 85.9], "tall": [19, 49], "wide": 30, "tallWide": 34, "to": [36, 78]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 248,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 41.5, 4, 41.5], "b": [4, 44.3, 69.2, 44.3, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 35.1, 74.8, 35.1], "d": [74.8, 37.9, 140, 37.9, 140, 58.9, 74.8, 58.9], "e": [74.8, 61.7, 104.4, 61.7, 104.4, 86, 74.8, 86], "f": [107.2, 61.7, 140, 61.7, 140, 86, 107.2, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 97, 64.5, 97, 113, 3, 113], "c": [3, 116.5, 97, 116.5, 97, 158, 3, 158], "d": [3, 161.5, 97, 161.5, 97, 203, 3, 203], "e": [3, 206.5, 45, 206.5, 45, 245, 3, 245], "f": [48.5, 206.5, 97, 206.5, 97, 245, 48.5, 245]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-8a", "tint": "#394e78",
+              "size": [1200, 780],
+              "focus": [50, 50],
+              "seen": "Night. He lies in the grass on his back with one hand on his chest, and has taken the bow off his ears. The wheel lies beside him. On his other side lies an open book.",
+              "words": [{"text": "He slept like somebody with nothing to *hide.* The book lay open.", "at": [58.5, 16.1], "tall": [36, 14], "wide": 30.3, "tallWide": 62}],
+              "tallFocus": [55, 60]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-8b", "tint": "#d5af9e",
+              "size": [1100, 780],
+              "focus": [50, 0],
+              "tallFocus": [55, 20],
+              "seen": "The page. From: Middling. To: the Muster. Opens in: 9 days. The last column is called Scenery, and there is nothing in it yet.",
+              "words": []
+            },
+            {
+              "on": "c",
+              "pic": "scenery-8c", "tint": "#c4a59b",
+              "size": [1500, 700],
+              "focus": [81, 50],
+              "tallFocus": [55, 40],
+              "seen": "The page before. From Sump to the Muster, opens in 12 days, Scenery: 41. From Loam to the Muster, opens in 7 days, Scenery: 870. Then: Umbra. They said no. And in the last column: Ask again.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "scenery-8d", "tint": "#40478a",
+              "size": [1700, 560],
+              "focus": [50, 0],
+              "tallFocus": [45, 45],
+              "seen": "The street in Middling, asleep. The table still stands there. The elevator floats past the houses very slowly. Only two windows are still lit. The number above its doors says 58.",
+              "words": [{"text": "Fourth Car counted as well. Fifty-eight at the table. Three in bed, with a *cold.*", "at": [77.9, 35.2], "tall": [72, 48], "wide": 27.3, "tallWide": 46}]
+            },
+            {
+              "on": "e",
+              "pic": "scenery-8e", "tint": "#a18b8a",
+              "size": [900, 760],
+              "focus": [50, 100],
+              "seen": "The last window. A small badger waves at it.",
+              "words": [{"text": "Sixty-*one.*", "at": [50, 23], "tall": [34, 17], "wide": 17, "tallWide": 22}],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "f",
+              "pic": "scenery-8f", "tint": "#e3d496",
+              "size": [1000, 760],
+              "focus": [50, 0],
+              "seen": "Morning. A hand with a red pencil. In the last column, behind Middling, stands a number now: 61.",
+              "words": [{"text": "In the morning he wrote down the *same.*", "at": [40.9, 58.4], "tall": [46, 83], "wide": 21.3, "tallWide": 42}],
+              "tallFocus": [60, 10]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 222,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 41, 4, 41], "b": [4, 43.8, 69.2, 43.8, 69.2, 86, 4, 86], "c": [74.8, 4, 99.1, 4, 99.1, 31.5, 74.8, 31.5], "d": [101.9, 4, 140, 4, 140, 31.5, 101.9, 31.5], "e": [74.8, 34.3, 140, 34.3, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 57, 3, 57], "b": [3, 60.5, 97, 60.5, 97, 113, 3, 113], "c": [3, 116.5, 40, 116.5, 40, 170, 3, 170], "d": [43.5, 116.5, 97, 116.5, 97, 170, 43.5, 170], "e": [3, 173.5, 97, 173.5, 97, 219, 3, 219]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-9a", "tint": "#82827e",
+              "size": [1400, 760],
+              "focus": [49, 50],
+              "tallFocus": [45, 60],
+              "seen": "Rain. He stands in front of the elevator with his wheel. Its doors are open.",
+              "words": [
+                {"who": "Fourth Car", "text": "You’ll get your *ears* wet.", "at": [65.4, 10.1], "tall": [56, 15], "wide": 24.3, "tallWide": 36, "to": [38, 28]},
+                {"who": "Lorrimer", "text": "Well. As it’s *you.*", "at": [89.4, 34.7], "tall": [86, 40], "wide": 15.3, "tallWide": 24, "to": [69, 37]}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-9b", "tint": "#7c8478",
+              "size": [1200, 760],
+              "focus": [50, 50],
+              "seen": "The doors close. Between them one sees him with his wheel. He is smiling.",
+              "words": [{"text": "He never rode. For Fourth Car he *did.*", "at": [14.4, 71.7], "tall": [18, 83], "wide": 17.3, "tallWide": 30}],
+              "tallFocus": [50, 45]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-9c", "tint": "#737976",
+              "size": [750, 850],
+              "focus": [50, 50],
+              "seen": "It goes up, in the rain, as an elevator does.",
+              "words": [],
+              "tallFocus": [45, 50]
+            },
+            {
+              "on": "d",
+              "pic": "scenery-9d", "tint": "#7c848f",
+              "size": [1300, 900],
+              "focus": [59, 50],
+              "tallFocus": [62, 45],
+              "seen": "It hangs in the air over the road, higher than the trees, and doesn’t move. The number above its doors says one and a half.",
+              "loud": [{"text": "KTANG", "at": [28, 34], "tall": [36, 62], "high": 5, "tallHigh": 8.5, "turn": -9, "grow": 0.85, "color": "#ffd23f"}],
+              "words": [{"text": "It stopped between two *floors.*", "at": [47.2, 70], "tall": [50, 88], "wide": 17.3, "tallWide": 50}]
+            },
+            {
+              "on": "e",
+              "pic": "scenery-9e", "tint": "#a66836",
+              "size": [900, 850],
+              "focus": [50, 57],
+              "tallFocus": [50, 50],
+              "seen": "Inside. He looks up at the numbers, as everybody does. Next to him on a small shelf stands a lamp.",
+              "words": [{"who": "Fourth Car", "text": "What does *scenery* mean?", "at": [86.3, 9.5], "tall": [79, 16], "wide": 19.3, "tallWide": 38}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pages": 8,
+      "get": {"learn": "who/fourth-car", "many": 3},
+      "say": "Fourth Car hasn’t told the end yet.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "sound": "water",
+          "high": 286,
+          "wide": {"a": [4, 4, 33.8, 4, 33.8, 32.7, 4, 32.7], "b": [36.6, 4, 69.2, 4, 69.2, 32.7, 36.6, 32.7], "c": [4, 35.5, 69.2, 35.5, 69.2, 86, 4, 86], "d": [74.8, 4, 140, 4, 140, 55.3, 74.8, 55.3], "e": [74.8, 58.1, 105.4, 58.1, 105.4, 86, 74.8, 86], "f": [108.2, 58.1, 140, 58.1, 140, 86, 108.2, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 48, 3, 48], "b": [3, 51, 97, 51, 97, 98, 3, 98], "c": [3, 101, 97, 101, 97, 150, 3, 150], "d": [3, 153, 97, 153, 97, 204, 3, 204], "e": [3, 207, 97, 207, 97, 238, 3, 238], "f": [3, 241, 97, 241, 97, 283, 3, 283]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-10a", "tint": "#a26030",
+              "size": [1000, 820],
+              "focus": [50, 50],
+              "tallFocus": [45, 40],
+              "seen": "He stands in the elevator with his wheel, and is as friendly as ever.",
+              "words": [{"who": "Lorrimer", "text": "*People.* The Muster pays by the *head.*", "at": [19.8, 29.5], "tall": [79, 25], "wide": 13.3, "tallWide": 37, "to": [52, 38]}]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-10b", "tint": "#a16030",
+              "size": [1000, 820],
+              "focus": [49, 50],
+              "tallFocus": [45, 40],
+              "seen": "He opens his hand, as somebody does who has nothing in it.",
+              "words": [
+                {"who": "Fourth Car", "text": "Do they *know?*", "at": [15, 24.4], "tall": [17, 15], "wide": 11.3, "tallWide": 30},
+                {"who": "Lorrimer", "text": "I ate at *every* table. Nobody has asked.", "at": [85, 33], "tall": [81, 22], "wide": 11.3, "tallWide": 33, "to": [52, 38]}
+              ]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-10c", "tint": "#a16030",
+              "size": [1000, 820],
+              "focus": [50, 50],
+              "tallFocus": [45, 40],
+              "seen": "He raises one finger, and is explaining something that he likes.",
+              "words": [
+                {"who": "Fourth Car", "text": "What happens on *Friday?*", "at": [17.5, 11.7], "tall": [18, 18], "wide": 24.3, "tallWide": 32},
+                {"who": "Lorrimer", "text": "At noon it *opens.* And they come through.", "at": [83, 16.4], "tall": [81, 24], "wide": 19.3, "tallWide": 33, "to": [52, 38]}
+              ]
+            },
+            {
+              "on": "d",
+              "pic": "scenery-10d", "tint": "#a26030",
+              "size": [1000, 820],
+              "focus": [50, 50],
+              "tallFocus": [45, 40],
+              "seen": "He has laid a hand on his chest.",
+              "words": [
+                {"who": "Fourth Car", "text": "And *Bette?*", "at": [10.9, 11.6], "tall": [17, 15], "wide": 11.3, "tallWide": 28},
+                {"who": "Lorrimer", "text": "Everybody marches. She’ll see the *world.*", "at": [83, 16], "tall": [81, 24], "wide": 19.3, "tallWide": 33, "to": [52, 38]}
+              ]
+            },
+            {
+              "on": "e",
+              "pic": "scenery-10e", "tint": "#a96431",
+              "size": [1000, 820],
+              "focus": [50, 50],
+              "tallFocus": [45, 40],
+              "seen": "He looks to the side, at the small lamp on its shelf.",
+              "words": []
+            },
+            {
+              "on": "f",
+              "pic": "scenery-10f", "tint": "#a26130",
+              "size": [1000, 820],
+              "focus": [50, 50],
+              "tallFocus": [45, 40],
+              "seen": "He looks at the floor.",
+              "words": [
+                {"who": "Fourth Car", "text": "You didn’t *tell* them.", "at": [15.4, 21.6], "tall": [18, 18], "wide": 11.3, "tallWide": 32},
+                {"who": "Lorrimer", "text": "No. They were so *nice.*", "at": [84.6, 25.8], "tall": [82, 24], "wide": 11.3, "tallWide": 28, "to": [52, 40]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 232,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 48.4, 4, 48.4], "b": [4, 51.2, 69.2, 51.2, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 50, 74.8, 50], "d": [74.8, 52.8, 106, 52.8, 106, 86, 74.8, 86], "e": [108.8, 52.8, 140, 52.8, 140, 86, 108.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 68, 3, 68], "b": [3, 71.5, 97, 71.5, 97, 122, 3, 122], "c": [3, 125.5, 97, 125.5, 97, 170, 3, 170], "d": [3, 173.5, 48.5, 173.5, 48.5, 229, 3, 229], "e": [52, 173.5, 97, 173.5, 97, 229, 52, 229]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-11a", "tint": "#4e282a",
+              "size": [1000, 800],
+              "focus": [50, 50],
+              "seen": "Hours later. The light has been turned down. He sits on the floor of the elevator with his legs stretched out, and holds a pocket watch. The book lies next to him.",
+              "words": [{"text": "It didn’t let him *out.* It had worked with people before: one waits, and they talk, and then they are *sorry.*", "at": [61.8, 14], "tall": [50, 14], "wide": 48.3, "tallWide": 84}],
+              "tallFocus": [45, 45]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-11b", "tint": "#d6a792",
+              "size": [1400, 800],
+              "focus": [50, 0],
+              "tallFocus": [55, 35],
+              "seen": "The book has been turned back to its first page. One leaf is just falling over. The first line says: Nethering, the Muster, opens in 1 day, Scenery 214.",
+              "words": [{"text": "It turned his book back to the *first* page.", "at": [34.6, 76.1], "tall": [28, 87], "wide": 21.3, "tallWide": 50}]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-11c", "tint": "#d7a58f",
+              "size": [1500, 700],
+              "focus": [50, 50],
+              "tallFocus": [50, 30],
+              "seen": "The first page. From Nethering to the Muster, opens in 1 day, Scenery 214. From Hollin to the Muster, 4 days, 96. From Oriel to the Muster, 6 days, 187. From Upper Turning to the Muster, 2 days, 340.",
+              "words": [{"text": "He had been doing this for nine *million* years.", "at": [29.9, 86.8], "tall": [50, 85], "wide": 24.3, "tallWide": 84}]
+            },
+            {
+              "on": "d",
+              "pic": "scenery-11d", "tint": "#cd9c8f",
+              "size": [950, 850],
+              "focus": [62, 50],
+              "seen": "His hand lies on the page, next to the 214. It doesn’t cover it.",
+              "words": [],
+              "tallFocus": [60, 60]
+            },
+            {
+              "on": "e",
+              "pic": "scenery-11e", "tint": "#673a34",
+              "size": [950, 850],
+              "focus": [50, 50],
+              "seen": "He looks past us, and is very tired.",
+              "words": [{"who": "Lorrimer", "text": "I only wanted nobody to be *late.*", "at": [36.5, 85.3], "tall": [45, 84], "wide": 24.3, "tallWide": 40, "to": [50, 60]}],
+              "tallFocus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 232,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 32.5, 74.8, 32.5], "c": [74.8, 35.3, 107.9, 35.3, 107.9, 60.4, 74.8, 60.4], "d": [110.7, 35.3, 140, 35.3, 140, 60.4, 110.7, 60.4], "e": [74.8, 63.2, 107.5, 63.2, 107.5, 86, 74.8, 86], "f": [110.3, 63.2, 140, 63.2, 140, 86, 110.3, 86]},
+          "tall": {"a": [3, 3, 40, 3, 40, 58, 3, 58], "b": [43.5, 3, 97, 3, 97, 58, 43.5, 58], "c": [3, 61.5, 97, 61.5, 97, 120, 3, 120], "d": [3, 123.5, 48.5, 123.5, 48.5, 176, 3, 176], "e": [52, 123.5, 97, 123.5, 97, 176, 52, 176], "f": [3, 179.5, 97, 179.5, 97, 229, 3, 229]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-12a", "tint": "#b8774d",
+              "size": [800, 800],
+              "focus": [49, 50],
+              "tallFocus": [42, 45],
+              "seen": "The watch, in his hand. It is noon.",
+              "words": [{"text": "*Friday.*", "at": [13.2, 87.8], "tall": [34, 88], "wide": 11.3, "tallWide": 22}]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-12b", "tint": "#a1a39c",
+              "size": [1500, 760],
+              "focus": [50, 61],
+              "tallFocus": [72, 55],
+              "seen": "Out through the two windows in the doors: rain, hills, trees. Very far away, and in the direction that they came from, a small blue light has gone on.",
+              "loud": [{"text": "vwomm", "at": [75, 69], "tall": [62, 72], "high": 3.2, "tallHigh": 3.6, "turn": -4, "color": "#ff5a40"}],
+              "words": [{"text": "In Middling the portal went *on.*", "at": [14.4, 21.2], "tall": [50, 12], "wide": 17.3, "tallWide": 50}]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-12c", "tint": "#a96936",
+              "size": [1000, 800],
+              "focus": [50, 50],
+              "tallFocus": [50, 45],
+              "seen": "He has turned his head to it, and his mouth is open.",
+              "words": [{"who": "Lorrimer", "text": "They have started *without* me.", "at": [20.8, 28.6], "tall": [81, 14], "wide": 15.3, "tallWide": 34, "to": [52, 44]}]
+            },
+            {
+              "on": "d",
+              "pic": "scenery-12d", "tint": "#7a7d6d",
+              "size": [900, 800],
+              "focus": [50, 50],
+              "seen": "The elevator has come down onto the road, all the way. Its dial is dark. The doors are open, and he stands in them.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "e",
+              "pic": "scenery-12e", "tint": "#82866a",
+              "size": [1100, 800],
+              "focus": [50, 50],
+              "seen": "He looks at the watch in his palm as if it were somebody else’s.",
+              "words": [{"who": "Lorrimer", "text": "I’m *late.*", "at": [15, 16.4], "tall": [24, 12], "wide": 11.3, "tallWide": 18, "to": [49, 44]}],
+              "tallFocus": [52, 40]
+            },
+            {
+              "on": "f",
+              "pic": "scenery-12f", "tint": "#807e6c",
+              "size": [1000, 800],
+              "focus": [50, 50],
+              "tallFocus": [55, 45],
+              "seen": "He goes, with his wheel, and has turned around once more. He raises a hand to the elevator, and means it.",
+              "words": [{"who": "Lorrimer", "text": "Thank you for the *lift!*", "at": [33.3, 83.6], "tall": [24, 87], "wide": 21.3, "tallWide": 32, "to": [71, 42]}]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 170,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 38.2, 4, 38.2], "b": [74.8, 4, 140, 4, 140, 38.2, 74.8, 38.2], "c": [-1, 41, 145, 41, 145, 91, -1, 91]},
+          "tall": {"a": [3, 3, 97, 3, 97, 48, 3, 48], "b": [3, 51.5, 97, 51.5, 97, 101, 3, 101], "c": [-2, 104.5, 102, 104.5, 102, 172, -2, 172]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "scenery-13a", "tint": "#b7905f",
+              "size": [1400, 700],
+              "focus": [50, 50],
+              "seen": "The elevator stands at the side of the road, alone, with its doors open. Its dial is dark.",
+              "words": [{"text": "It had kept him for three hours. Middling was *one* hour away.", "at": [19.8, 21.6], "tall": [34, 17], "wide": 24.3, "tallWide": 58}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "scenery-13b", "tint": "#a16a72",
+              "size": [1920, 1080],
+              "tallFocus": [52, 60],
+              "seen": "The road, evening. It has stopped raining. In the wet ground is the track of a single wheel. It comes as far as here, and turns, and goes back down the hill, to some small houses. All of their windows are dark, and between them something blue is on.",
+              "words": [{"text": "Fourth Car had been so busy with him that it never thought of *them.*", "at": [26.5, 21.6], "tall": [40, 14], "wide": 24.3, "tallWide": 72}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "scenery-13c", "tint": "#b6c7e3",
+              "size": [2000, 900],
+              "focus": [50, 47],
+              "tallFocus": [28, 48],
+              "seen": "The street in Middling, in the snow, from the same spot as on the day of the party. The long table is still laid, and there is snow on the plates. All the doors stand open. In the frame behind the table glows a blue portal. Nobody is there but the elevator.",
+              "words": [{"text": "It went back in the winter. The *Muster* had been there.", "at": [79.6, 83.9], "tall": [61, 87], "wide": 27.3, "tallWide": 74}]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

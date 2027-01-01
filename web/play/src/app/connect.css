@@ -1,0 +1,98 @@
+/* Connecting an app: the question at the door, the page at /mcp, and the steps in the settings. */
+.copy { display: flex; align-items: stretch; border: 1px solid var(--rule); background: var(--deep); }
+.prefs li > button { flex: none; }
+.copy code { flex: 1; align-self: center; padding: 10px 14px; font-size: 15px; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; min-width: 0; }
+p.or { margin: 18px 0 8px; }
+.copy button { flex: none; width: 96px; border-width: 0 0 0 1px; background: var(--field); }
+.howto { margin: 14px 0; border: 1px solid var(--rule); }
+.howto details + details { border-top: 1px solid var(--rule); }
+.howto summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; font-weight: 700; cursor: pointer; list-style: none; }
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary::after { content: ''; flex: none; width: 16px; height: 16px; background: var(--tick); }
+.howto summary:hover { background: var(--field); }
+.howto [open] summary { background: var(--field); }
+.howto [open] summary::after { rotate: 180deg; }
+.howto ol { margin: 0; padding: 14px 14px 14px 38px; display: grid; gap: 10px; }
+.howto li, .howto li + li { display: list-item; min-height: 0; padding: 0; border: 0; }
+.howto ol .copy { margin-top: 8px; }
+.howto details > p { margin: 0; padding: 0 14px 14px; font-size: 15px; }
+
+/* the question whether it may come in. It has a lot to say, so what is above it makes room */
+.title.door:has(.asking) { padding-top: 24px; }
+.title.door:has(.asking) .logo { width: 260px; margin: 0 0 10px -8px; }
+.title.door:has(.asking) .line { display: none; }
+.asking { display: grid; gap: 12px; }
+.title.door .question input[type='checkbox'] { min-height: 0; background-color: var(--deep); background-image: linear-gradient(var(--dim), var(--dim)); background-position: 3px 50%; background-size: 16px 16px; background-repeat: no-repeat; }
+.title.door .question input[type='checkbox']:checked { background-color: var(--goo); background-image: linear-gradient(var(--night), var(--night)); background-position: 25px 50%; }
+.question { display: grid; gap: 14px; }
+.question h1 { font-size: 28px; overflow-wrap: anywhere; }
+.question p { margin: 0; max-width: none; }
+.question p b, .question fieldset b { color: var(--ink); }
+.question .link, .question .link:hover:not(:disabled) { display: inline; min-height: 0; min-width: 0; padding: 4px 0; border: 0; background: none; font: 600 15px/1.2 var(--font); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; }
+.question fieldset { margin: 0; padding: 0; border: 1px solid var(--rule); background: var(--solid); }
+.question legend { float: left; width: 100%; padding: 10px 14px 2px; }
+.question legend, .question .never h2 { margin: 0; font: 700 17px/1.2 var(--display); letter-spacing: 0.035em; text-transform: uppercase; color: var(--dim); }
+.question fieldset label { clear: both; display: flex; justify-content: space-between; gap: 14px; padding: 8px 14px; }
+.question fieldset label + label { border-top: 1px solid var(--rule); }
+.question fieldset label:first-of-type { cursor: default; }
+.question fieldset small { display: block; font-size: 14px; line-height: 1.35; font-weight: 500; color: var(--dim); }
+.question em { flex: none; font: 600 14px/1 var(--font); color: var(--dim); }
+.question .never ul { margin: 4px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--dim); }
+.question .never li { padding: 2px 0 2px 20px; background: linear-gradient(var(--bad), var(--bad)) 2px 12px / 10px 3px no-repeat; }
+.question .goes { padding: 8px 12px; border-left: 4px solid var(--edge); background: var(--solid); font-size: 15px; min-height: 3lh; box-sizing: content-box; }
+.question .answers { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: stretch; }
+/* always in reach, however long the rest is */
+.question footer { display: grid; gap: 12px; }
+.asking .question footer { position: sticky; bottom: 0; margin: 0 -20px -20px; padding: 12px 20px 20px; border-top: 1px solid var(--rule); background: var(--solid); }
+.title.door .question .answers .primary { margin: 0; }
+.question .answers .button { cursor: default; }
+.question button.primary:disabled { opacity: 0.45; }
+
+/* the page for people */
+.connect { max-width: 960px; height: auto; margin: 0 auto; padding: 32px 24px 80px; border: 0; overflow: visible; }
+.connect header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.connect header .logo { height: 64px; margin-bottom: 26px; }
+.connect header h2 { display: block; margin: 0 0 10px; font-size: clamp(38px, 6vw, 58px); font-style: italic; line-height: 0.95; }
+.connect header p { font-size: 18px; max-width: 42ch; }
+.connect section { padding: 28px 0; border-top: 1px solid var(--rule); }
+.connect section h2 { margin: 0 0 10px; font-size: 30px; }
+.connect section > .copy code { font-size: 18px; }
+.connect .halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 28px 44px; align-items: start; }
+.connect dl div { display: block; padding: 10px 0; }
+.connect dt { font-weight: 700; color: var(--ink); }
+.connect dd { text-align: left; font-weight: 500; color: var(--dim); }
+.connect dl + p { margin-top: 14px; }
+.connect section ul:not(.never ul) { margin: 0; padding: 0; list-style: none; color: var(--dim); }
+.connect section > div > ul > li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.connect .say { display: grid; gap: 8px; }
+.connect .say code { font: 600 17px/1.4 var(--font); }
+.connect .tools { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
+.connect .tools code { padding: 2px 7px; border: 1px solid var(--rule); background: var(--field); font-size: 13px; }
+.connect figure { margin: 0; }
+.connect figure .question { background: var(--veil); font-size: 14px; }
+.raising { width: 100%; height: auto; }
+.raising path { stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.raising .ground { fill: #8fcf6a; }
+.raising .floor { fill: #d8a56b; }
+.raising .back { fill: #c9b8e8; }
+.raising .two { fill: #b7a4dc; }
+.raising .left { fill: #f4e6c8; }
+.raising .right { fill: #dcc69c; }
+.raising .gable { fill: #cdb489; }
+.raising .glass { fill: #7cc8ff; }
+.raising .door { fill: #e2603a; }
+.raising .roof { fill: #5b57a6; }
+.raising .chimney { fill: #b8543a; }
+@media (prefers-reduced-motion: no-preference) {
+  .raising path:not(.ground) { animation: raise 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+  @keyframes raise { from { opacity: 0; transform: translateY(-26px); } }
+}
+@media (max-width: 760px) {
+  .copy { flex-direction: column; }
+  .copy code { align-self: stretch; }
+  .copy button { width: auto; min-height: 44px; border-width: 1px 0 0; }
+  .connect { padding: 20px 16px 60px; }
+  .connect header { grid-template-columns: minmax(0, 1fr); }
+  .connect header .logo { height: 48px; margin-bottom: 18px; }
+  .connect .raising { max-width: 340px; }
+}

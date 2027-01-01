@@ -1,0 +1,38 @@
+{
+  "id": "w33192016",
+  "name": "Zions Bank Building",
+  "year": 1962,
+  "say": "Its first coat was of copper. In 2006 it got a new one, of stone and glass.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Slc gateway tower east", "by": "Ricardo630", "license": "CC BY-SA 3.0", "at": "https://commons.wikimedia.org/wiki/File:Slc_gateway_tower_east.jpg" },
+    { "what": "Zions Bank Tower", "by": "Jordan W.", "license": "CC BY-SA 3.0", "at": "https://commons.wikimedia.org/wiki/File:Zions_Bank_Tower_-_panoramio.jpg" }
+  ],
+  "fronts": {
+    "frame": {
+      "wall": "#c9c9c6",
+      "of": "ashlar",
+      "glass": "#5f86a0",
+      "bay": 14,
+      "floor": 13,
+      "pane": [0.8, 0.72],
+      "below": 24,
+      "above": 8,
+      "cap": { "high": 3, "out": 1.2, "color": "#dcdcd8" }
+    },
+    "plain": { "wall": "#aeb3b5" }
+  },
+  "masses": [
+    {
+      "at": [-107, -44, 108, 44],
+      "to": 242,
+      "front": "frame"
+    },
+    {
+      "at": [-92, -34, 80, 34],
+      "to": 254.6,
+      "front": "plain",
+      "from": 242
+    }
+  ]
+}

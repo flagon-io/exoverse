@@ -1,0 +1,13 @@
+{
+  "region": "US-ID",
+  "name": "Idaho",
+  "city": "Boise",
+  "at": [43.6178, -116.19966],
+  "building": {
+    "name": "Idaho State Capitol",
+    "wide": 331,
+    "deep": 183,
+    "turn": 35,
+    "style": "dome"
+  }
+}

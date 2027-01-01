@@ -1,0 +1,75 @@
+/**
+ * The story so far, told to somebody who has just sat down: one plain sentence or two for each thing that matters, once it has happened, and
+ * what one is after right now. It says nothing that the player hasn't seen, and explains what the quests only show.
+ */
+import { past, type Story } from './story'
+
+export type Beat = { after: string; say: string }
+export const BEATS: Beat[] = [
+  { after: 'dryer', say: 'Your dryer gave back one sock more than you put in. It has three heels.' },
+  { after: 'yard', say: 'Tilda, who lives nearby, stepped out of the air next to your house. She used to work for a secret office of the government, the Office of Short Distances. She has the only portal gun there is, and nobody is to know.' },
+  { after: 'bench', say: 'The Office searches her place, so she gave you her lab. You get there through a hatch that you can put anywhere. In the back stands something under a tarpaulin that says NOT YET.' },
+  { after: 'bureau', say: 'The Office lends out its own portals at the Visitors’ Bureau. They are blue, and bolted to the floor. The clerk there never takes the sunglasses off.' },
+  { after: 'lost', say: 'You drew a door with chalk, and followed your sock to where lost things go. It is one of a pair now. Two that belong together find each other through any wall.' },
+  { after: 'gun', say: 'So do two halves of blue glass. Tilda broke hers in two, and built you a portal gun of your own. It goes to every gate that has stamped your hand.' },
+  { after: 'fed', say: 'You found three thin spots near your home, and hooked the machine under the tarpaulin up to them. Nobody has turned it on yet.' },
+  { after: 'capital', say: 'There are signs on the blue glass in Tilda’s gun that nobody can read. She asked you to find out what they say.' },
+  { after: 'hall', say: 'The same signs are on the back of the Declaration of Independence. It turned out to be a copy of something older. There are nine copies.' },
+  { after: 'row', say: 'You are following the copies back in time, from one place to the next. Each was sure that it had the first one: a law, a prayer, a ticket.' },
+  { after: 'hands', say: 'The oldest is on the wall of a cave, and fifty thousand years old. Somebody who wasn’t from here had been a guest there.' },
+  { after: 'concern', say: 'Put together, the nine are a map of the moon, and it says PLEASE CALL FOR IT HERE. Nine places that don’t trust each other put up a table in Antarctica to read it. Gus, who brings your mail, says that somebody out there has been listening for a long time.' },
+  { after: 'launch', say: 'You rode along on somebody else’s rocket. At the pin on the map there was nothing to pick up, only an old ship.' },
+  { after: 'ship', say: 'Tilda pulled the ship home through her portal, and the two of you fixed it with things from around the house. It flies on sunlight.' },
+  { after: 'stones', say: 'Blue portals run on blue stones, in two halves: what goes into one comes out of the other. You found two halves on the moon, and they woke up the gate between it and your house. You also found a whole one, and that one goes wherever it is pointed.' },
+  { after: 'mother', say: 'You keep a jar called Mother. She is alive, she eats leaves, and what comes out of her is yellow. It isn’t a door. Tilda thinks it is what a door is missing.' },
+  { after: 'far', say: 'You followed prints of street shoes across the moon. Whoever wears them listens to the sky up there, and used to own your ship. What nobody picks up, they said, goes to a counter.' },
+  { after: 'layover', say: 'The counter is at the Layover, a rest stop behind the moon, and nobody in it is from earth. They have had blue portals for nine million years, and fought a war over who may open one. Since then only their government may. They watch us, because people do war as well. The clerk is one of them.' },
+  { after: 'claim', say: 'The nine copies are half of a claim ticket, and the signs mean NOT PICKED UP. Fifty thousand years ago a child from out there left a sock to dry. You have it in your pocket now. The child is still out somewhere, with one shoe on.' },
+  { after: 'gone', say: 'Tilda is gone. Somebody took her in the night. Her hat was on your fence, and under it her notebook, for you.' },
+  { after: 'ring', say: 'You took off the tarpaulin, and turned on the machine. Behind it was a gate that she never dared to finish. You finished it, with the third blue stone. It goes to the moon.' },
+  { after: 'dust', say: 'You went out to ask around, for Tilda and for the child. On Mars you found an old inn with its lamp lit and the soup on, and nobody in.' },
+  { after: 'downstairs', say: 'You put something that you loved into blue, and it turned red. Red goes down, to a very polite hell. So blue isn’t the only color. Nobody out there knows that.' },
+  { after: 'blend', say: 'Colors can be mixed. Red and yellow make orange, red and blue make purple, and a little of the old makes it true. All three make a mess.' },
+  { after: 'watch', say: 'A guard on the sun writes down all that goes by. The child walked on, outward. And a ship with three guards took somebody in a hat of kitchen foil the same way. So wherever Tilda is now, it isn’t with the Office. The ones who watch us have her.' },
+  { after: 'census', say: 'There are small prints in the snow on Pluto, going out: a shoe, a bare foot.' },
+  { after: 'hello', say: 'Somebody from the Layover asked you, politely, to stop looking. Tilda is well, they said, and has soup. You went on, and found a line in the dust on Voyager: next stop Proxima, and the soup is bad.' },
+  { after: 'fold', say: 'You folded space, and got to another star. A bridge used to go from world to world, in six colors, and people walked on it. What hangs over the inns is all that is left.' },
+  { after: 'sisters', say: 'Wherever the bridge came down there was an inn. A lamp in the window means that somebody is home, and you can come in. The soup is free. Then everybody wanted a door of their own, every door took a bit of the bridge’s blue, and it fell.' },
+  { after: 'door', say: 'Blue, yellow and a spoonful of Mother are green. Every other door needs a second end. A green one goes wherever you point it, and nobody has ever had one but you.' },
+  { after: 'slow', say: 'At the diner by the black hole they had seen the child: half an hour ago there, a few months ago for everybody else. The child took the long way. Tilda and her guards had been in for coffee.' },
+  { after: 'edge', say: 'There is a fence around everything, and whoever flies at it is turned around. The ship with the three guards got through, and so did one small bare foot. They are both on the other side. It would take another color.' },
+  { after: 'chair', say: 'On Fallow, where the war stopped, you put your table next to theirs, and sat down on the empty chair. Next time they meet, it is about earth. They have put out a chair for Tilda.' },
+]
+
+/** What one is after, until something is behind one. The first that still holds counts. */
+export const AIMS: { until: string; say: string }[] = [
+  { until: 'trash', say: 'It is an ordinary day. Get the house done.' },
+  { until: 'hum', say: 'Something is odd in this house. Find out what.' },
+  { until: 'blower', say: 'The yard is waiting, and the leaf blower is broken.' },
+  { until: 'bench', say: 'Tilda wants to show you something. It would be rude not to look.' },
+  { until: 'bureau', say: 'See how the Office does it, with permission.' },
+  { until: 'lost', say: 'There is still that sock with the three heels. Find out where it is from.' },
+  { until: 'gun', say: 'Tilda is waiting at your workbench. Bring both socks.' },
+  { until: 'shot', say: 'You have a portal gun. Shoot something. Not the kettle.' },
+  { until: 'fed', say: 'Feed the machine under the tarpaulin: a line out, water, and power.' },
+  { until: 'hall', say: 'Find out what the signs on Tilda’s blue glass say. The oldest paper that has them is the best place to ask.' },
+  { until: 'orange', say: 'Find all nine copies, back to the first one, and read what they say.' },
+  { until: 'concern', say: 'Get the nine originals onto one table.' },
+  { until: 'launch', say: 'Something is waiting to be picked up, on the moon. Get up there.' },
+  { until: 'ship', say: 'Get the old ship home, and make it fly.' },
+  { until: 'far', say: 'Whatever was left on the moon has been put away. Find out who else was up here.' },
+  { until: 'claim', say: 'Find the counter, and pick up what was left there fifty thousand years ago.' },
+  { until: 'gone', say: 'Nobody at the counter has seen the child. And there is a cruise ship at gate 3 that nobody ever got off.' },
+  { until: 'ring', say: 'Tilda is gone. Her notebook says: finish the machine.' },
+  { until: 'watch', say: 'Find Tilda. Find the child whose sock you have, too: whoever has seen the one may have seen the other.' },
+  { until: 'hello', say: 'Both of them went outward. Follow them, past Jupiter, as far as the ship goes.' },
+  { until: 'fold', say: 'Next stop Proxima, she wrote. That is another star. Get the ship there.' },
+  { until: 'awake', say: 'Ask wherever a lamp is lit. And Tilda’s notebook says that blue won’t get you to her.' },
+  { until: 'slow', say: 'The ship with the guards went on, and so did the child. Stay behind them.' },
+  { until: 'edge', say: 'Take the long way, to the end of everything.' },
+  { until: 'chair', say: 'Tilda is behind the fence, and no color you have goes there. Hear what the ones out there have to say about it.' },
+]
+export const soFar = (s: Pick<Story, 'done'>) => BEATS.filter((b) => past(s, b.after)).map((b) => b.say)
+/** Once there is nothing left to be after: what is still to come. */
+export const LAST = 'Tilda is past the edge, and one color is missing. That part is still being written.'
+export const aim = (s: Pick<Story, 'done'>) => AIMS.find((a) => !past(s, a.until))?.say ?? LAST

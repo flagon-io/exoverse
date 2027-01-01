@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Film</title>
+<style>
+  /* letters */
+  body { margin: 0; background: #12101f; color: #f1f2ff; font-family: 'Game 0', 'Game 1', sans-serif; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px; }
+  nav a { color: #8dfc5a; }
+  #sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 4px; }
+  #sheet canvas { width: 100%; }
+</style>
+<nav id="shots"></nav>
+<p id="said">Ready</p>
+<div id="sheet"></div>
+<!-- no home is brought here: see src/rules/base/early.ts -->
+<script>globalThis.exoverse_ = { whose: "nobody" }</script>
+<script type="module" src="./main.ts"></script>

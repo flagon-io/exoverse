@@ -1,0 +1,13 @@
+{
+  "region": "US-NM",
+  "name": "New Mexico",
+  "city": "Santa Fe",
+  "at": [35.6824, -105.9396],
+  "building": {
+    "name": "New Mexico State Capitol",
+    "wide": 232,
+    "deep": 232,
+    "turn": 0,
+    "style": "round"
+  }
+}

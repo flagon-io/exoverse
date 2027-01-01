@@ -1,0 +1,1013 @@
+{
+  "no": 1,
+  "series": "elsewhere",
+  "name": "Still Lit",
+  "scenes": [
+    {
+      "pages": 20,
+      "get": {"quest": "watch"},
+      "say": "Someone keeps a log, on the sun. Help them out at the lever for an evening.",
+      "from": "2026-12-28",
+      "leaves": [
+        {
+          "cover": {"title": ["Still", "Lit"], "issue": "Exoverse: More from out there", "price": "Price: one line a day", "tag": "Nobody has asked!", "ink": "#ffcf5a"},
+          "sound": "night",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-0", "tint": "#c47f43",
+              "size": [1440, 1800],
+              "seen": "The cover. A knight in a green coat, with a quill where others have a plume, stands at a large window with her back to us. Outside hangs a small blue world, with one light on it.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 278,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 35.8, 4, 35.8], "b": [4, 38.6, 69.2, 38.6, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 40.5, 74.8, 40.5], "d": [74.8, 43.3, 140, 43.3, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 97, 64.5, 97, 134.5, 3, 134.5], "c": [3, 138, 97, 138, 97, 204, 3, 204], "d": [3, 207.5, 97, 207.5, 97, 275.5, 3, 275.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-1a", "tint": "#a56030",
+              "size": [1700, 850],
+              "focus": [50, 50],
+              "tallFocus": [52, 50],
+              "seen": "A large window in a stone wall, with its wooden shutters open. Dame Audley, a knight with a quill on her helmet, stands at it with her back to us. Behind her lies a large book on a stand. Outside the sky is on fire, and in it hangs a small blue world with one light on it.",
+              "words": [{"text": "Umbra, on the *sun.* The first night of the log.", "at": [26.2, 23.2], "tall": [25, 15], "wide": 19.3, "tallWide": 44}]
+            },
+            {
+              "on": "b",
+              "pic": "lit-1b", "tint": "#316093",
+              "size": [1000, 850],
+              "focus": [50, 50],
+              "seen": "The small blue world, from closer by. There is one light on it.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "lit-1c", "tint": "#424a87",
+              "size": [1500, 850],
+              "focus": [50, 100],
+              "tallFocus": [42, 52],
+              "seen": "A hill at night, in the rain. Next to a tent, under a small roof, a fire burns. Everybody else is in. One person sits up with it.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "lit-1d", "tint": "#f0c380",
+              "size": [1200, 850],
+              "focus": [50, 47],
+              "tallFocus": [45, 45],
+              "seen": "The book. A steel glove with ink on it writes with a quill: Small wet world. A fire on a hill. And, after a while: Still lit.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 184,
+          "wide": {"a": [4, 4, 140, 4, 140, 54, 4, 54], "b": [4, 56.8, 35.2, 56.8, 35.2, 86, 4, 86], "c": [38, 56.8, 69.2, 56.8, 69.2, 86, 38, 86], "d": [74.8, 56.8, 140, 56.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 48.5, 68.5, 48.5, 111.5, 3, 111.5], "c": [51.5, 68.5, 97, 68.5, 97, 111.5, 51.5, 111.5], "d": [3, 115, 97, 115, 97, 181, 3, 181]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-2a", "tint": "#99572f",
+              "size": [2400, 720],
+              "focus": [67, 50],
+              "tallFocus": [71, 50],
+              "seen": "A huge gate, shut, with a lock on it. In front of it stand six knights in a row, with lances. On the wall hangs a sheet of paper: HOLD THE GATE.",
+              "words": [
+                {"who": "A knight", "text": "Which *side* are we on?", "at": [74.1, 20.9], "tall": [27, 13], "wide": 19.3, "tallWide": 42, "to": [57, 46]},
+                {"who": "Another knight", "text": "*This* one. By the gate.", "at": [93.5, 25.4], "tall": [76, 15], "wide": 19.3, "tallWide": 36, "to": [82, 48]}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "lit-2b", "tint": "#cc9967",
+              "size": [1000, 850],
+              "focus": [50, 50],
+              "seen": "Two steel gloves hold the sheet. HOLD THE GATE, by order.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "lit-2c", "tint": "#d19d68",
+              "size": [1000, 850],
+              "focus": [50, 50],
+              "seen": "The other side of it. There is nothing on it.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lit-2d", "tint": "#ab682f",
+              "size": [1900, 850],
+              "focus": [0, 50],
+              "tallFocus": [52, 62],
+              "seen": "Four knights lean out of the window. One of them is Dame Audley, and her visor is up.",
+              "words": [
+                {"who": "Dame Audley", "text": "Does it say for how *long?*", "at": [27.8, 12.8], "tall": [27, 11], "wide": 24.3, "tallWide": 44, "to": [43, 53]},
+                {"who": "A knight", "text": "No.", "at": [77.4, 16], "tall": [88, 24], "wide": 11, "tallWide": 16, "to": [73, 58]},
+                {"who": "Dame Audley", "text": "It says nothing about *looking,* either.", "at": [41.7, 87.2], "tall": [42, 90], "wide": 34.3, "tallWide": 80, "to": [43, 57]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 189,
+          "wide": {"g01": [4, 4, 14.8, 4, 14.8, 20.5, 4, 20.5], "g02": [17.6, 4, 28.4, 4, 28.4, 20.5, 17.6, 20.5], "g03": [31.2, 4, 42, 4, 42, 20.5, 31.2, 20.5], "g04": [44.8, 4, 55.6, 4, 55.6, 20.5, 44.8, 20.5], "g05": [58.4, 4, 69.2, 4, 69.2, 20.5, 58.4, 20.5], "g06": [4, 23.3, 14.8, 23.3, 14.8, 39.9, 4, 39.9], "g07": [17.6, 23.3, 28.4, 23.3, 28.4, 39.9, 17.6, 39.9], "g08": [31.2, 23.3, 42, 23.3, 42, 39.9, 31.2, 39.9], "g09": [44.8, 23.3, 55.6, 23.3, 55.6, 39.9, 44.8, 39.9], "g10": [58.4, 23.3, 69.2, 23.3, 69.2, 39.9, 58.4, 39.9], "g11": [4, 42.7, 14.8, 42.7, 14.8, 59.2, 4, 59.2], "g12": [17.6, 42.7, 28.4, 42.7, 28.4, 59.2, 17.6, 59.2], "g13": [31.2, 42.7, 42, 42.7, 42, 59.2, 31.2, 59.2], "g14": [44.8, 42.7, 55.6, 42.7, 55.6, 59.2, 44.8, 59.2], "g15": [58.4, 42.7, 69.2, 42.7, 69.2, 59.2, 58.4, 59.2], "g16": [74.8, 4, 85.6, 4, 85.6, 20.5, 74.8, 20.5], "g17": [88.4, 4, 99.2, 4, 99.2, 20.5, 88.4, 20.5], "g18": [102, 4, 112.8, 4, 112.8, 20.5, 102, 20.5], "g19": [115.6, 4, 126.4, 4, 126.4, 20.5, 115.6, 20.5], "g20": [129.2, 4, 140, 4, 140, 20.5, 129.2, 20.5], "g21": [74.8, 23.3, 85.6, 23.3, 85.6, 39.9, 74.8, 39.9], "g22": [88.4, 23.3, 99.2, 23.3, 99.2, 39.9, 88.4, 39.9], "g23": [102, 23.3, 112.8, 23.3, 112.8, 39.9, 102, 39.9], "g24": [115.6, 23.3, 126.4, 23.3, 126.4, 39.9, 115.6, 39.9], "g25": [129.2, 23.3, 140, 23.3, 140, 39.9, 129.2, 39.9], "g26": [74.8, 42.7, 85.6, 42.7, 85.6, 59.2, 74.8, 59.2], "g27": [88.4, 42.7, 99.2, 42.7, 99.2, 59.2, 88.4, 59.2], "g28": [102, 42.7, 112.8, 42.7, 112.8, 59.2, 102, 59.2], "g29": [115.6, 42.7, 126.4, 42.7, 126.4, 59.2, 115.6, 59.2], "g30": [129.2, 42.7, 140, 42.7, 140, 59.2, 129.2, 59.2], "z": [4, 62, 140, 62, 140, 86, 4, 86]},
+          "tall": {"g01": [3, 3, 21, 3, 21, 25, 3, 25], "g02": [22, 3, 40, 3, 40, 25, 22, 25], "g03": [41, 3, 59, 3, 59, 25, 41, 25], "g04": [60, 3, 78, 3, 78, 25, 60, 25], "g05": [79, 3, 97, 3, 97, 25, 79, 25], "g06": [3, 26.2, 21, 26.2, 21, 48.2, 3, 48.2], "g07": [22, 26.2, 40, 26.2, 40, 48.2, 22, 48.2], "g08": [41, 26.2, 59, 26.2, 59, 48.2, 41, 48.2], "g09": [60, 26.2, 78, 26.2, 78, 48.2, 60, 48.2], "g10": [79, 26.2, 97, 26.2, 97, 48.2, 79, 48.2], "g11": [3, 49.4, 21, 49.4, 21, 71.4, 3, 71.4], "g12": [22, 49.4, 40, 49.4, 40, 71.4, 22, 71.4], "g13": [41, 49.4, 59, 49.4, 59, 71.4, 41, 71.4], "g14": [60, 49.4, 78, 49.4, 78, 71.4, 60, 71.4], "g15": [79, 49.4, 97, 49.4, 97, 71.4, 79, 71.4], "g16": [3, 72.6, 21, 72.6, 21, 94.6, 3, 94.6], "g17": [22, 72.6, 40, 72.6, 40, 94.6, 22, 94.6], "g18": [41, 72.6, 59, 72.6, 59, 94.6, 41, 94.6], "g19": [60, 72.6, 78, 72.6, 78, 94.6, 60, 94.6], "g20": [79, 72.6, 97, 72.6, 97, 94.6, 79, 94.6], "g21": [3, 95.8, 21, 95.8, 21, 117.8, 3, 117.8], "g22": [22, 95.8, 40, 95.8, 40, 117.8, 22, 117.8], "g23": [41, 95.8, 59, 95.8, 59, 117.8, 41, 117.8], "g24": [60, 95.8, 78, 95.8, 78, 117.8, 60, 117.8], "g25": [79, 95.8, 97, 95.8, 97, 117.8, 79, 117.8], "g26": [3, 119, 21, 119, 21, 141, 3, 141], "g27": [22, 119, 40, 119, 40, 141, 22, 141], "g28": [41, 119, 59, 119, 59, 141, 41, 141], "g29": [60, 119, 78, 119, 78, 141, 60, 141], "g30": [79, 119, 97, 119, 97, 141, 79, 141], "z": [3, 144, 97, 144, 97, 186, 3, 186]},
+          "panels": [
+            {
+              "on": "g01",
+              "pic": "lit-3b01", "tint": "#a78953",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 1. A girl sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g02",
+              "pic": "lit-3b02", "tint": "#a78953",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 2. A girl sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g03",
+              "pic": "lit-3b03", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 3. A girl sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g04",
+              "pic": "lit-3b04", "tint": "#987a5c",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 4. A girl sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g05",
+              "pic": "lit-3b05", "tint": "#a38451",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 5. A girl sits by a fire at a river, early in the morning. Somebody has just come, and waves.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g06",
+              "pic": "lit-3b06", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 6. A woman sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g07",
+              "pic": "lit-3b07", "tint": "#d3a9a0",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 7. A woman sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g08",
+              "pic": "lit-3b08", "tint": "#a68752",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 8. A woman sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g09",
+              "pic": "lit-3b09", "tint": "#97795c",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 9. A woman sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g10",
+              "pic": "lit-3b10", "tint": "#a68752",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 10. A woman sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g11",
+              "pic": "lit-3b11", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 11. A woman sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g12",
+              "pic": "lit-3b12", "tint": "#a68753",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 12. A woman sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g13",
+              "pic": "lit-3b13", "tint": "#a28351",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 13. A woman sits by a fire at a river, early in the morning. Somebody has just come, and waves.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g14",
+              "pic": "lit-3b14", "tint": "#97795c",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 14. The same woman, with gray in her hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g15",
+              "pic": "lit-3b15", "tint": "#d1a79d",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 15. The same woman, with gray in her hair, sits by a fire at a river, early in the morning. A child sits next to her.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g16",
+              "pic": "lit-3b16", "tint": "#a68652",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 16. The same woman, with gray in her hair, sits by a fire at a river, early in the morning. A child sits next to her.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g17",
+              "pic": "lit-3b17", "tint": "#a58552",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 17. The same woman, with gray in her hair, sits by a fire at a river, early in the morning. A child sits next to her.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g18",
+              "pic": "lit-3b18", "tint": "#a58551",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 18. The same woman, with gray in her hair, sits by a fire at a river, early in the morning. A child sits next to her.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g19",
+              "pic": "lit-3b19", "tint": "#96775b",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 19. The same woman, with gray in her hair, sits by a fire at a river, early in the morning. A child sits next to her.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g20",
+              "pic": "lit-3b20", "tint": "#a58551",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 20. The same woman, with gray in her hair, sits by a fire at a river, early in the morning. A child sits next to her.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g21",
+              "pic": "lit-3b21", "tint": "#a68552",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 21. The same woman, with white hair, sits by a fire at a river, early in the morning. A child sits next to her.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g22",
+              "pic": "lit-3b22", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 22. The same woman, with white hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g23",
+              "pic": "lit-3b23", "tint": "#cda49a",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 23. The same woman, with white hair, sits by a fire at a river, early in the morning. Somebody has just come, and waves.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g24",
+              "pic": "lit-3b24", "tint": "#98795d",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 24. The same woman, with white hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g25",
+              "pic": "lit-3b25", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 25. The same woman, with white hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g26",
+              "pic": "lit-3b26", "tint": "#a88854",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 26. The same woman, with white hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g27",
+              "pic": "lit-3b27", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 27. The same woman, with white hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g28",
+              "pic": "lit-3b28", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 28. The same woman, with white hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g29",
+              "pic": "lit-3b29", "tint": "#987a5d",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 29. The same woman, with white hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g30",
+              "pic": "lit-3b30", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Year 30. The same woman, with white hair, sits by a fire at a river, early in the morning.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "z",
+              "pic": "lit-3a", "tint": "#f4ac3d",
+              "size": [2200, 440],
+              "focus": [50, 50],
+              "tallFocus": [42, 55],
+              "seen": "Dame Audley leans on the sill, by herself, with the book next to her.",
+              "words": [{"text": "Thirty *years.* There is one by a *river.* I look at it first, every morning.", "at": [59, 37], "tall": [66, 22], "wide": 21.3, "tallWide": 54}]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 168,
+          "wide": {"g01": [4, 4, 14.8, 4, 14.8, 20.5, 4, 20.5], "g02": [17.6, 4, 28.4, 4, 28.4, 20.5, 17.6, 20.5], "g03": [31.2, 4, 42, 4, 42, 20.5, 31.2, 20.5], "g04": [44.8, 4, 55.6, 4, 55.6, 20.5, 44.8, 20.5], "g05": [58.4, 4, 69.2, 4, 69.2, 20.5, 58.4, 20.5], "g06": [4, 23.3, 14.8, 23.3, 14.8, 39.9, 4, 39.9], "g07": [17.6, 23.3, 28.4, 23.3, 28.4, 39.9, 17.6, 39.9], "g08": [31.2, 23.3, 42, 23.3, 42, 39.9, 31.2, 39.9], "g09": [44.8, 23.3, 55.6, 23.3, 55.6, 39.9, 44.8, 39.9], "g10": [58.4, 23.3, 69.2, 23.3, 69.2, 39.9, 58.4, 39.9], "g11": [4, 42.7, 14.8, 42.7, 14.8, 59.2, 4, 59.2], "g12": [17.6, 42.7, 28.4, 42.7, 28.4, 59.2, 17.6, 59.2], "g13": [31.2, 42.7, 42, 42.7, 42, 59.2, 31.2, 59.2], "g14": [44.8, 42.7, 55.6, 42.7, 55.6, 59.2, 44.8, 59.2], "g15": [58.4, 42.7, 69.2, 42.7, 69.2, 59.2, 58.4, 59.2], "g16": [74.8, 4, 85.6, 4, 85.6, 20.5, 74.8, 20.5], "g17": [88.4, 4, 99.2, 4, 99.2, 20.5, 88.4, 20.5], "g18": [102, 4, 112.8, 4, 112.8, 20.5, 102, 20.5], "g19": [115.6, 4, 126.4, 4, 126.4, 20.5, 115.6, 20.5], "g20": [129.2, 4, 140, 4, 140, 20.5, 129.2, 20.5], "g21": [74.8, 23.3, 85.6, 23.3, 85.6, 39.9, 74.8, 39.9], "g22": [88.4, 23.3, 99.2, 23.3, 99.2, 39.9, 88.4, 39.9], "g23": [102, 23.3, 112.8, 23.3, 112.8, 39.9, 102, 39.9], "g24": [115.6, 23.3, 126.4, 23.3, 126.4, 39.9, 115.6, 39.9], "g25": [129.2, 23.3, 140, 23.3, 140, 39.9, 129.2, 39.9], "g26": [74.8, 42.7, 85.6, 42.7, 85.6, 59.2, 74.8, 59.2], "g27": [88.4, 42.7, 99.2, 42.7, 99.2, 59.2, 88.4, 59.2], "g28": [102, 42.7, 112.8, 42.7, 112.8, 59.2, 102, 59.2], "g29": [115.6, 42.7, 126.4, 42.7, 126.4, 59.2, 115.6, 59.2], "g30": [129.2, 42.7, 140, 42.7, 140, 59.2, 129.2, 59.2], "z": [4, 62, 140, 62, 140, 86, 4, 86]},
+          "tall": {"g01": [3, 3, 21, 3, 21, 25, 3, 25], "g02": [22, 3, 40, 3, 40, 25, 22, 25], "g03": [41, 3, 59, 3, 59, 25, 41, 25], "g04": [60, 3, 78, 3, 78, 25, 60, 25], "g05": [79, 3, 97, 3, 97, 25, 79, 25], "g06": [3, 26.2, 21, 26.2, 21, 48.2, 3, 48.2], "g07": [22, 26.2, 40, 26.2, 40, 48.2, 22, 48.2], "g08": [41, 26.2, 59, 26.2, 59, 48.2, 41, 48.2], "g09": [60, 26.2, 78, 26.2, 78, 48.2, 60, 48.2], "g10": [79, 26.2, 97, 26.2, 97, 48.2, 79, 48.2], "g11": [3, 49.4, 21, 49.4, 21, 71.4, 3, 71.4], "g12": [22, 49.4, 40, 49.4, 40, 71.4, 22, 71.4], "g13": [41, 49.4, 59, 49.4, 59, 71.4, 41, 71.4], "g14": [60, 49.4, 78, 49.4, 78, 71.4, 60, 71.4], "g15": [79, 49.4, 97, 49.4, 97, 71.4, 79, 71.4], "g16": [3, 72.6, 21, 72.6, 21, 94.6, 3, 94.6], "g17": [22, 72.6, 40, 72.6, 40, 94.6, 22, 94.6], "g18": [41, 72.6, 59, 72.6, 59, 94.6, 41, 94.6], "g19": [60, 72.6, 78, 72.6, 78, 94.6, 60, 94.6], "g20": [79, 72.6, 97, 72.6, 97, 94.6, 79, 94.6], "g21": [3, 95.8, 21, 95.8, 21, 117.8, 3, 117.8], "g22": [22, 95.8, 40, 95.8, 40, 117.8, 22, 117.8], "g23": [41, 95.8, 59, 95.8, 59, 117.8, 41, 117.8], "g24": [60, 95.8, 78, 95.8, 78, 117.8, 60, 117.8], "g25": [79, 95.8, 97, 95.8, 97, 117.8, 79, 117.8], "g26": [3, 119, 21, 119, 21, 141, 3, 141], "g27": [22, 119, 40, 119, 40, 141, 22, 141], "g28": [41, 119, 59, 119, 59, 141, 41, 141], "g29": [60, 119, 78, 119, 78, 141, 60, 141], "g30": [79, 119, 97, 119, 97, 141, 79, 141], "z": [3, 144, 97, 144, 97, 165, 3, 165]},
+          "panels": [
+            {
+              "on": "g01",
+              "pic": "lit-3e01", "tint": "#a88854",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 1. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g02",
+              "pic": "lit-3e02", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 2. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g03",
+              "pic": "lit-3e03", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 3. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g04",
+              "pic": "lit-3e04", "tint": "#987a5d",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 4. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g05",
+              "pic": "lit-3e05", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 5. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g06",
+              "pic": "lit-3e06", "tint": "#a88854",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 6. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g07",
+              "pic": "lit-3e07", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 7. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g08",
+              "pic": "lit-3e08", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 8. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g09",
+              "pic": "lit-3e09", "tint": "#987a5d",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 9. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g10",
+              "pic": "lit-3e10", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 10. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g11",
+              "pic": "lit-3e11", "tint": "#a88854",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 11. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g12",
+              "pic": "lit-3e12", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 12. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g13",
+              "pic": "lit-3e13", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 13. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g14",
+              "pic": "lit-3e14", "tint": "#987a5d",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 14. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g15",
+              "pic": "lit-3e15", "tint": "#a78853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 15. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g16",
+              "pic": "lit-3e16", "tint": "#a68854",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 16. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g17",
+              "pic": "lit-3e17", "tint": "#a68853",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 17. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g18",
+              "pic": "lit-3e18", "tint": "#a58753",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 18. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g19",
+              "pic": "lit-3e19", "tint": "#95795d",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 19. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g20",
+              "pic": "lit-3e20", "tint": "#a38754",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 20. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g21",
+              "pic": "lit-3e21", "tint": "#a38755",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 21. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g22",
+              "pic": "lit-3e22", "tint": "#a28755",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 22. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g23",
+              "pic": "lit-3e23", "tint": "#a18654",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 23. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g24",
+              "pic": "lit-3e24", "tint": "#91785e",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 24. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g25",
+              "pic": "lit-3e25", "tint": "#a08654",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 25. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g26",
+              "pic": "lit-3e26", "tint": "#9f8655",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 26. The fire at the river, and the woman with white hair.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g27",
+              "pic": "lit-3e27", "tint": "#4d5955",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 27. The same place. It is dark, and nobody is there.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g28",
+              "pic": "lit-3e28", "tint": "#4d5955",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 28. The same place. It is dark, and nobody is there.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g29",
+              "pic": "lit-3e29", "tint": "#4d5955",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 29. The same place. It is dark, and nobody is there.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "g30",
+              "pic": "lit-3e30", "tint": "#4d5955",
+              "size": [420, 500],
+              "focus": [50, 50],
+              "seen": "Day 30. The same place. It is dark, and nobody is there.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "z",
+              "pic": "lit-4a", "tint": "#ffd38a",
+              "size": [2200, 440],
+              "focus": [50, 43],
+              "tallFocus": [50, 45],
+              "seen": "The book. Still lit, it says. Still lit. Dark. And in the margin the glove draws a small hill, with a fire on it.",
+              "words": [{"text": "The last *thirty* days.", "at": [8.7, 45], "tall": [33, 31], "wide": 13.3, "tallWide": 41}]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 264,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 49.4, 4, 49.4], "b": [4, 52.2, 35.2, 52.2, 35.2, 86, 4, 86], "c": [38, 52.2, 69.2, 52.2, 69.2, 86, 38, 86], "d": [74.8, 4, 140, 4, 140, 35.7, 74.8, 35.7], "e": [74.8, 38.5, 140, 38.5, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 67, 3, 67], "b": [3, 70.5, 48.5, 70.5, 48.5, 126.5, 3, 126.5], "c": [51.5, 70.5, 97, 70.5, 97, 126.5, 51.5, 126.5], "d": [3, 130, 97, 130, 97, 192, 3, 192], "e": [3, 195.5, 97, 195.5, 97, 261.5, 3, 261.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-5a", "tint": "#c59469",
+              "size": [1200, 850],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "A card. The glove has written on it: Good day. We can see you.",
+              "words": [{"text": "Asked whether we might *send* them something.", "at": [34.4, 69.8], "tall": [40, 89], "wide": 34.3, "tallWide": 70}]
+            },
+            {
+              "on": "b",
+              "pic": "lit-5b", "tint": "#884a29",
+              "size": [800, 850],
+              "focus": [47, 50],
+              "seen": "A long stair up a tower. A knight climbs it.",
+              "words": [],
+              "tallFocus": [45, 55]
+            },
+            {
+              "on": "c",
+              "pic": "lit-5c", "tint": "#361a23",
+              "size": [800, 850],
+              "focus": [50, 50],
+              "seen": "A door with cobwebs on it. ANSWERS, it says.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lit-5d", "tint": "#573542",
+              "size": [1800, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 55],
+              "seen": "A dusty desk behind that door. ANSWERS ARE GIVEN IN THE ORDER RECEIVED. Two cards lie in a tray already, and a glove puts down a third. Nobody sits there but a very old spider, with glasses on.",
+              "words": [{"text": "Three *times.*", "at": [13.2, 21.9], "tall": [16, 11], "wide": 11.3, "tallWide": 25}]
+            },
+            {
+              "on": "e",
+              "pic": "lit-5e", "tint": "#bc7d47",
+              "size": [1100, 850],
+              "focus": [50, 50],
+              "tallFocus": [52, 45],
+              "seen": "At the window. There are three lights on the small blue world now. A knight stands beside Dame Audley.",
+              "words": [
+                {"who": "Dame Audley", "text": "Any *answer?*", "at": [22.7, 14.9], "tall": [25, 12], "wide": 24, "tallWide": 36, "to": [36, 60]},
+                {"who": "A knight", "text": "It has been passed *up.*", "at": [86.3, 92.1], "tall": [66, 90], "wide": 19.3, "tallWide": 50, "to": [66, 60]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 199,
+          "wide": {"a": [4, 4, 35.2, 4, 35.2, 37.2, 4, 37.2], "b": [38, 4, 69.2, 4, 69.2, 37.2, 38, 37.2], "c": [74.8, 4, 140, 4, 140, 37.2, 74.8, 37.2], "d": [4, 40, 140, 40, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 48.5, 3, 48.5, 53, 3, 53], "b": [51.5, 3, 97, 3, 97, 53, 51.5, 53], "c": [3, 56.5, 97, 56.5, 97, 118.5, 3, 118.5], "d": [3, 122, 97, 122, 97, 196, 3, 196]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-6a", "tint": "#356e97",
+              "size": [800, 850],
+              "focus": [50, 50],
+              "seen": "The small blue world, with two lights on it.",
+              "words": [{"text": "*Two.*", "at": [17.8, 10.2], "tall": [24, 13], "wide": 11, "tallWide": 15}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "lit-6b", "tint": "#376f98",
+              "size": [800, 850],
+              "focus": [50, 50],
+              "seen": "The same world. There are too many of them to count at a glance.",
+              "words": [{"text": "Two *hundred.* Counted twice.", "at": [36.5, 85.8], "tall": [50, 87], "wide": 21.3, "tallWide": 42}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "lit-6c", "tint": "#d2a96a",
+              "size": [1600, 850],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "A huge round theater in the sun, full to the last seat. In the middle of it sits a small dog.",
+              "loud": [{"text": "RAAAAAH!", "at": [50, 14], "tall": [50, 13], "high": 6.4, "tallHigh": 8, "turn": -2, "grow": 1, "color": "#ffd23f"}],
+              "words": [{"text": "A ring, with fifty *thousand* in it. The matter is a *dog.*", "at": [51.6, 53.5], "tall": [50, 89], "wide": 27.3, "tallWide": 84}]
+            },
+            {
+              "on": "d",
+              "pic": "lit-6d", "tint": "#af6e32",
+              "size": [2200, 950],
+              "focus": [50, 66],
+              "tallFocus": [50, 60],
+              "seen": "The window from outside. Eleven knights stand in it with both arms up. One of them has a quill on her helmet.",
+              "loud": [{"text": "clank", "at": [50, 14], "tall": [76, 94], "high": 2, "tallHigh": 3, "turn": 3, "grow": 1, "color": "#fff3d6"}],
+              "words": [
+                {"who": "A knight", "text": "We aren’t allowed to *cheer.*", "at": [9, 25.4], "tall": [24, 10], "wide": 17.3, "tallWide": 42, "to": [24, 64]},
+                {"text": "*Cheered.* Without a sound.", "at": [89.7, 27.9], "tall": [72, 26], "wide": 13.3, "tallWide": 42}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 326,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 51.5, 4, 51.5], "b": [4, 54.3, 35.2, 54.3, 35.2, 86, 4, 86], "c": [38, 54.3, 69.2, 54.3, 69.2, 86, 38, 86], "d": [74.8, 4, 140, 4, 140, 58.1, 74.8, 58.1], "e": [74.8, 60.9, 140, 60.9, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 97, 68.5, 97, 134.5, 3, 134.5], "c": [3, 138, 97, 138, 97, 194, 3, 194], "d": [3, 197.5, 97, 197.5, 97, 263.5, 3, 263.5], "e": [3, 267, 97, 267, 97, 323, 3, 323]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-7a", "tint": "#d0cc89",
+              "size": [1300, 850],
+              "focus": [50, 50],
+              "tallFocus": [42, 60],
+              "seen": "A terrace on a bright day. A man with a beard has a wooden tube on a stand. The sun falls through it onto a board, and he looks at it.",
+              "words": [{"text": "*1612.* One of them has put two bits of glass in a *tube.*", "at": [22.1, 22.3], "tall": [30, 14], "wide": 27.3, "tallWide": 52}]
+            },
+            {
+              "on": "b",
+              "pic": "lit-7b", "tint": "#ca8035",
+              "size": [900, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 55],
+              "seen": "Dame Audley and another knight at the window.",
+              "words": [
+                {"who": "Dame Audley", "text": "He’s looking *back.*", "at": [25.8, 15.4], "tall": [30, 10], "wide": 13.3, "tallWide": 40, "to": [33, 56]},
+                {"who": "A knight", "text": "At *what?*", "at": [75.4, 15.2], "tall": [79, 20], "wide": 17, "tallWide": 26, "to": [73, 50]},
+                {"who": "Dame Audley", "text": "At *us.*", "at": [17.1, 91.8], "tall": [16, 90], "wide": 13, "tallWide": 24, "to": [31, 61]}
+              ]
+            },
+            {
+              "on": "c",
+              "pic": "lit-7c", "tint": "#a85e33",
+              "size": [900, 850],
+              "focus": [50, 50],
+              "tallFocus": [45, 58],
+              "seen": "A chest full of feathers. GOOD PLUMES. Three knights run for it.",
+              "loud": [{"text": "clank clank", "at": [50, 13], "tall": [50, 12], "high": 2.9, "tallHigh": 5.4, "turn": -3, "grow": 1, "color": "#fff3d6"}],
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "lit-7d", "tint": "#cf8546",
+              "size": [800, 850],
+              "focus": [50, 50],
+              "seen": "Dame Audley has lifted her glove, with the ink on it. Behind it is the small blue world.",
+              "words": [],
+              "tallFocus": [50, 45]
+            },
+            {
+              "on": "e",
+              "pic": "lit-7e", "tint": "#a47341",
+              "size": [2200, 850],
+              "focus": [50, 83],
+              "tallFocus": [50, 58],
+              "seen": "Everybody has come. The whole guard stands at the window, from behind, with their good plumes on and both arms in the air.",
+              "words": [{"text": "Waved, in *shifts.* Thirty-six days.", "at": [19.8, 18.8], "tall": [25, 12], "wide": 24.3, "tallWide": 44}]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 358,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 49.4, 4, 49.4], "b": [4, 52.2, 69.2, 52.2, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 27.6, 74.8, 27.6], "d": [74.8, 30.4, 106, 30.4, 106, 50.8, 74.8, 50.8], "e": [108.8, 30.4, 140, 30.4, 140, 50.8, 108.8, 50.8], "f": [74.8, 53.6, 140, 53.6, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 69, 3, 69], "b": [3, 72.5, 97, 72.5, 97, 132.5, 3, 132.5], "c": [3, 136, 97, 136, 97, 194, 3, 194], "d": [3, 197.5, 97, 197.5, 97, 247.5, 3, 247.5], "e": [3, 251, 97, 251, 97, 301, 3, 301], "f": [3, 304.5, 97, 304.5, 97, 354.5, 3, 354.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-8a", "tint": "#d9ac72",
+              "size": [1200, 850],
+              "focus": [50, 50],
+              "tallFocus": [48, 50],
+              "seen": "His drawing: a large circle, and in it one very good dark spot. His hand is still at it.",
+              "words": [{"text": "It is a very good *spot.* No arms.", "at": [78.8, 86.7], "tall": [62, 90], "wide": 17.3, "tallWide": 60}]
+            },
+            {
+              "on": "b",
+              "pic": "lit-8b", "tint": "#423b77",
+              "size": [1700, 850],
+              "focus": [50, 50],
+              "tallFocus": [70, 55],
+              "seen": "A house in the evening, behind a fence. In one window there is a lamp. The road in front of it is empty.",
+              "words": [{"text": "Now they don’t let him *out.* It was about the looking.", "at": [30.5, 14], "tall": [34, 12], "wide": 38.3, "tallWide": 60}]
+            },
+            {
+              "on": "c",
+              "pic": "lit-8c", "tint": "#8a421d",
+              "size": [1500, 850],
+              "focus": [50, 50],
+              "seen": "Two steel gloves pull the shutters to. Between them is a last strip of blue.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "lit-8d", "tint": "#411e17",
+              "size": [900, 700],
+              "focus": [50, 50],
+              "tallFocus": [58, 50],
+              "seen": "The shutters are closed. Dame Audley stands in front of them, in the dark.",
+              "words": [{"text": "Shutters *closed.*", "at": [27.9, 76.8], "tall": [50, 13], "wide": 11.3, "tallWide": 32}]
+            },
+            {
+              "on": "e",
+              "pic": "lit-8e", "tint": "#411e18",
+              "size": [900, 700],
+              "focus": [50, 50],
+              "tallFocus": [58, 50],
+              "seen": "The shutters are closed. She has turned around. The book is shut.",
+              "words": [{"text": "Shutters *closed.*", "at": [64.7, 76.8], "tall": [50, 12], "wide": 11.3, "tallWide": 44}]
+            },
+            {
+              "on": "f",
+              "pic": "lit-8f", "tint": "#421d15",
+              "size": [900, 700],
+              "focus": [50, 50],
+              "tallFocus": [58, 50],
+              "seen": "The shutters are closed. Nobody is there, but for a cobweb.",
+              "words": [{"text": "Shutters *closed.*", "at": [53.3, 85.4], "tall": [50, 12], "wide": 11.3, "tallWide": 44}]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 274,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 47.8, 4, 47.8], "b": [4, 50.6, 69.2, 50.6, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 54.5, 74.8, 54.5], "d": [74.8, 57.3, 140, 57.3, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 97, 68.5, 97, 134.5, 3, 134.5], "c": [3, 138, 97, 138, 97, 210, 3, 210], "d": [3, 213.5, 97, 213.5, 97, 271.5, 3, 271.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-9a", "tint": "#8f421b",
+              "size": [1300, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 60],
+              "seen": "The shutters from outside, open by a crack. One yellow eye looks out.",
+              "words": [{"text": "After *seventy* years.", "at": [31.5, 13.8], "tall": [24, 12], "wide": 13.3, "tallWide": 39}]
+            },
+            {
+              "on": "b",
+              "pic": "lit-9b", "tint": "#393759",
+              "size": [1700, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 55],
+              "seen": "A gray town in a strange half darkness. Everybody stands on the street with their backs to us, and looks up. The sun over the roofs is black, with a bright edge.",
+              "words": [{"text": "A whole *town* is out, and looks up, on purpose.", "at": [26.5, 17.1], "tall": [50, 10], "wide": 24.3, "tallWide": 84}]
+            },
+            {
+              "on": "c",
+              "pic": "lit-9c", "tint": "#a96534",
+              "size": [1000, 850],
+              "focus": [50, 50],
+              "tallFocus": [68, 50],
+              "seen": "The glove pushes one of the shutters open.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "lit-9d", "tint": "#a36234",
+              "size": [2000, 850],
+              "focus": [50, 50],
+              "tallFocus": [52, 50],
+              "seen": "Both of them are open. Five knights stand at the window. The small blue world is there, and full of lights.",
+              "words": [{"text": "It would have been rude not *to.*", "at": [19.8, 16.5], "tall": [25, 12], "wide": 24.3, "tallWide": 44}]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 270,
+          "wide": {"a": [4, 4, 40.1, 4, 40.1, 33.2, 4, 33.2], "b": [42.9, 4, 69.2, 4, 69.2, 33.2, 42.9, 33.2], "c": [74.8, 4, 140, 4, 140, 33.2, 74.8, 33.2], "d": [4, 36, 140, 36, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 69, 3, 69], "b": [3, 72.5, 97, 72.5, 97, 138.5, 3, 138.5], "c": [3, 142, 97, 142, 97, 204, 3, 204], "d": [3, 207.5, 97, 207.5, 97, 267.5, 3, 267.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "lit-10a", "tint": "#bd7946",
+              "size": [1300, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "Somebody small, in a white suit with a round helmet, stands on two old books next to Dame Audley and looks out of the window with her.",
+              "words": [{"who": "Somebody small", "text": "What are you looking *at?*", "at": [19.1, 20.7], "tall": [74, 11], "wide": 15.3, "tallWide": 44, "to": [66, 46]}]
+            },
+            {
+              "on": "b",
+              "pic": "lit-10b", "tint": "#c8823a",
+              "size": [900, 850],
+              "focus": [50, 50],
+              "seen": "Dame Audley, from the front. Her visor goes up. One sees her face.",
+              "words": [],
+              "tallFocus": [50, 55]
+            },
+            {
+              "on": "c",
+              "pic": "lit-10c", "tint": "#e2ba7c",
+              "size": [1300, 850],
+              "focus": [50, 50],
+              "tallFocus": [58, 50],
+              "seen": "The book. Small wet world, it says, for the last time: she has crossed it out. The paper has got wet in one place. The glove begins to write a name.",
+              "words": []
+            },
+            {
+              "on": "d",
+              "pic": "lit-10d", "tint": "#ae6e3e",
+              "size": [2200, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "The large window from the beginning. The two of them stand at it, the tall one and the small one. The small blue world has more lights on it than anybody can count.",
+              "words": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

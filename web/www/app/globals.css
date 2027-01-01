@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+@import '@exoverse/comic/comic.css';
+
+/* The look of the game's menus, on a page: slanted capitals, printed dots, ink around things, and green for what goes on. */
+@theme {
+  --color-night: #12101f;
+  --color-deep: #1c1838;
+  --color-ink: #0d0a1c;
+  --color-pale: #f1f2ff;
+  --color-dim: #c3bcd6;
+  --color-goo: #8dfc5a;
+  --color-edge: #8d96f0;
+  --color-gold: #ffc02e;
+  --font-sans: var(--font-text), system-ui, sans-serif;
+  --font-loud: var(--font-display), 'Arial Narrow', sans-serif;
+  --font-hand: var(--font-lettered), 'Comic Sans MS', sans-serif;
+  --shadow-block: 5px 5px 0 var(--color-ink);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@layer base {
+  /* sizes grow with the window, but not forever */
+  :root { --vw: min(1vw, 16.8px); }
+  html { color-scheme: dark; scroll-padding-top: 80px; }
+  body { background: var(--color-night); color: var(--color-pale); font: 500 18px/1.5 var(--font-sans); overflow-x: clip; }
+  main { overflow-x: clip; }
+  @media (width >= 64rem) { body { font-size: clamp(17px, 1.18 * var(--vw), 26px); } }
+  h1, h2, h3 { font-family: var(--font-loud); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.88; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-goo); outline-offset: 3px; }
+}
+
+/* nothing gets wider than this, however wide the window is: only what lies behind goes on to its edges */
+@utility pad { padding-inline: max(20px, 5 * var(--vw), 50% - 800px); }
+@utility loud { font-family: var(--font-loud); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.95; }
+@utility h-huge { font-size: clamp(54px, 9.2 * var(--vw), 190px); }
+@utility h-big { font-size: clamp(44px, 6 * var(--vw), 124px); }
+@utility h-mid { font-size: clamp(30px, 2.9 * var(--vw), 58px); }
+/* legible on any film, and inked like everything else */
+@utility inked { paint-order: stroke fill; -webkit-text-stroke: 0.09em var(--color-ink); text-shadow: 0.045em 0.05em 0 var(--color-ink); }
+/* a panel cut at a slant, as in a comic */
+@utility leant { clip-path: polygon(var(--lean, 28px) 0, 100% 0, calc(100% - var(--lean, 28px)) 100%, 0 100%); }
+
+@layer components {
+  .press { background: linear-gradient(118deg, #d2ffb8 0 16px, transparent 16.5px), var(--color-goo); }
+  .press:hover { background: linear-gradient(118deg, #fff 0 26px, transparent 26.5px), #a9ff7d; }
+  .dots { background-image: radial-gradient(circle, var(--dot, rgb(141 150 240 / 0.22)) 2.4px, transparent 3px); background-size: 17px 17px; }
+  /* the cut of a scene, in the climb: the next one comes in from the right, along a slant */
+  .cut { clip-path: polygon(118% 0, 118% 0, 100% 100%, 100% 100%); transition: clip-path 700ms var(--ease-snap); }
+  .cut[data-in='true'] { clip-path: polygon(0 0, 118% 0, 100% 100%, -18% 100%); }
+  .enter { animation: enter 420ms var(--ease-snap) both; }
+  [data-fresh] .enter { animation: none; }
+  .fills { animation: fills linear both; }
+  .slosh { animation: slosh 2.6s linear infinite; }
+  .slosh.back { animation-direction: reverse; animation-duration: 3.4s; }
+  .burp { animation: burp 1.5s 350ms cubic-bezier(0.3, 0, 0.7, 1) both; }
+}
+@keyframes enter { from { opacity: 0; transform: translateX(36px); } }
+@keyframes burp { 0% { transform: scale(0); } 12% { transform: scale(0.5, 0.3); } 45% { transform: translate(60%, -190%) rotate(200deg); } 78% { transform: translate(150%, 235%) rotate(395deg); } 88% { transform: translate(165%, 205%) rotate(410deg); } 100% { transform: translate(180%, 235%) rotate(414deg); } }
+@keyframes slosh { to { transform: translateX(60px); } }
+@keyframes fills { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .cut { transition: none; }
+  .enter, .slosh { animation: none; }
+  .burp { animation: none; transform: translate(180%, 235%) rotate(54deg); }
+}
+/* The comics come from web/comic, and get the colors and letters of this site. */
+:root {
+  --comic-ink: var(--color-ink); --comic-key: var(--color-pale); --comic-on: var(--color-goo); --comic-dim: var(--color-dim); --comic-line: var(--color-deep);
+  --comic-hand: var(--font-hand); --comic-loud: var(--font-loud);
+}
+/* The ages on /lore: a row of numbers, a picture, and what it was. */
+@layer components {
+  .ages { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 22px; }
+  .ages button { width: 100%; height: 44px; border: 3px solid var(--color-ink); background: var(--color-pale); color: var(--color-ink); font: italic 800 22px/1 var(--font-loud); cursor: pointer; }
+  .ages button:hover, .ages button[aria-current] { background: var(--color-goo); }
+  .ages-page.comic-issue { cursor: auto; }
+  /* the buttons are above the words, so that they stay where they are, and there is room for the longest of them, so that nothing below jumps */
+  .ages-say { min-height: 21em; max-width: 46em; margin-top: 28px; font-size: 1.12em; }
+  .ages-say h3 { font-size: clamp(34px, 3.4 * var(--vw), 64px); }
+  .ages-when { margin: 6px 0 14px; color: var(--color-goo); font-weight: 600; }
+  .ages-name { display: none; }
+  @media (width >= 48rem) {
+    .ages { grid-template-columns: repeat(13, 1fr); }
+    .ages-say { min-height: 12.5em; }
+    .ages-name { display: inline; }
+    .comic-keys button:has(.ages-name) { display: flex; align-items: center; gap: 12px; }
+  }
+}
+
+/* ---------- doors out of a color that isn't a true one, at /guide/doors. --n: which one of them ---------- */
+.loose .one { position: absolute; inset: 0; }
+.loose-purple .one { transform: translateY(-14%) scale(0.3); }
+.loose-amber .one { transform: translateY(-34%) scale(0.72); }
+.loose-vermilion .one { transform: translateY(calc(28% - var(--n) * 56%)) scale(0.58); }
+.loose-magenta .one { transform: translateX(calc(-34% + var(--n) * 68%)) scale(0.5); }
+.loose-yellow .one { transform: scaleX(0.23); }
+.loose-teal .one { transform: translateX(calc((var(--n) - 1) * 48%)) scale(0.42); }
+.loose-indigo .one { transform: translate(calc(-52% + var(--n) * 52%), calc(12% - var(--n) * 14%)) scale(calc(0.82 - var(--n) * 0.27)); }
+@media (prefers-reduced-motion: no-preference) {
+  .loose-green .one { animation: flies 7s linear both; }
+  .loose-fake .one { animation: holds 4.6s ease-in both; }
+  .pop g { animation: pop 420ms cubic-bezier(0.1, 0.8, 0.4, 1) both; }
+  .loose-yellow .one { animation: ajar 2.6s ease-in-out infinite alternate; }
+  .loose-orange .one { animation: hops 0.62s cubic-bezier(0.2, 0.7, 0.4, 1) infinite alternate; transform-origin: 50% 100%; }
+  .loose-purple .one { animation: leaves 5.6s cubic-bezier(0.1, 0.8, 0.3, 1) both; }
+  .loose-amber .one { animation: hangs 3.2s ease-in-out infinite alternate; }
+  .loose-lime .one { animation: jig 0.42s ease-in-out infinite alternate; }
+  .loose-vermilion .one { animation: climbs 2.4s ease-in-out calc(var(--n) * -1.2s) infinite; }
+  .loose-teal .one { animation: tours 4.5s linear calc(var(--n) * -1.5s) infinite; }
+  .loose-indigo .one { animation: bob 1.8s ease-in-out calc(var(--n) * -0.4s) infinite alternate; }
+  .loose-magenta .one { animation: circles 5s linear calc(var(--n) * -2.5s) infinite; }
+}
+@keyframes flies {
+  0% { transform: scale(0); } 6% { transform: scale(0.96); } 24% { transform: scale(0.9) rotate(-3deg); }
+  34% { transform: translate(-22%, -10%) scale(0.8) rotate(-16deg); } 46% { transform: translate(24%, -34%) scale(0.62) rotate(18deg); } 58% { transform: translate(-6%, -64%) scale(0.42) rotate(-20deg); }
+  70% { transform: translate(64%, -78%) scale(0.24) rotate(30deg); } 80%, 100% { transform: translate(104%, -86%) scale(0.16) rotate(8deg); }
+}
+@keyframes holds { 0% { transform: scale(0.8); } 55% { transform: scale(0.88, 0.9); } 78% { transform: scale(0.97, 0.94) rotate(-1.5deg); } 82% { transform: scale(0.97, 0.95) rotate(2deg); } 86% { transform: scale(1, 0.96) rotate(-3deg); } 90% { transform: scale(1.02, 0.98) rotate(3deg); } 95% { transform: scale(1.04, 1) rotate(-4deg); } 100% { transform: scale(1.12, 1.08) rotate(3deg); } }
+@keyframes pop { from { scale: 0.45; opacity: 1; } 70% { opacity: 1; } to { scale: 1.15; opacity: 0; } }
+@keyframes ajar { from { transform: scaleX(0.2) } to { transform: scaleX(0.27) } }
+@keyframes hops { 0% { transform: scale(0.94, 0.72); } 22% { transform: scale(0.78, 0.96); } 100% { transform: translateY(-34%) scale(0.84); } }
+@keyframes leaves { 0% { transform: scale(0); } 8% { transform: scale(0.95); } 100% { transform: translateY(-14%) scale(0.16); } }
+@keyframes hangs { from { transform: translateY(-34%) scale(0.72) rotate(-5deg); } to { transform: translateY(-40%) scale(0.72) rotate(5deg); } }
+@keyframes jig { from { transform: translateX(-5%) scale(0.86) rotate(-13deg); } to { transform: translate(5%, -7%) scale(0.86) rotate(13deg); } }
+@keyframes climbs { 0%, 100% { transform: translateY(28%) scale(0.58); z-index: 1; } 45% { transform: translateY(-28%) scale(0.58) rotate(-8deg); z-index: 1; } 50% { transform: translateY(-30%) scale(0.58); z-index: 0; } 55% { transform: translateY(-26%) scale(0.56) rotate(6deg); z-index: 0; } }
+@keyframes tours { 0% { transform: translateX(-82%) scale(0); } 10% { transform: translateX(-66%) scale(0.42); } 90% { transform: translateX(58%) scale(0.42); } 100% { transform: translateX(72%) scale(0); } }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 -4%; } }
+@keyframes circles { 0%, 100% { transform: translateX(-38%) scale(0.5); z-index: 1; } 25% { transform: translateY(14%) scale(0.6); z-index: 1; } 50% { transform: translateX(38%) scale(0.5); z-index: 0; } 75% { transform: translateY(-14%) scale(0.38); z-index: 0; } }
+
+/* what is drawn live comes in over the still one that was there before it: ui/still.tsx */
+.live { opacity: 0; transition: opacity 360ms; }
+.live[data-live] { opacity: 1; }
+:has(+ .live[data-live]) > .still { opacity: 0; transition: opacity 240ms 300ms; }
+
+/* ---------- the drawer of the Registry, at /cast: ui/Drawer.tsx ---------- */
+.drawer { --tab: 46px; --lift: 11px; --face: 66px; position: relative; padding-top: calc(var(--lift) * 3); }
+/* whatever has sunk in is gone below the front of the drawer */
+.drawer > ol { display: grid; perspective: 1700px; clip-path: inset(-400px -60px 0 -60px); }
+.drawer > ol > li { grid-area: 1 / 1; min-width: 0; position: relative; display: flex; flex-direction: column; transform-origin: 50% 0; transition: transform 460ms cubic-bezier(0.3, 0.9, 0.35, 1);
+  /* a file is as wide as the drawer, and next to its own tab there is nothing to see: there the click belongs to the tab of the file behind it */
+  pointer-events: none; }
+.drawer > ol > li > :is(.tab, .sheet) { pointer-events: auto; }
+.drawer .tab { position: relative; z-index: 1; flex: none; width: 17%; height: var(--tab); margin: 0 0 -4px calc(2% + var(--i) * 18%); border: 4px solid var(--color-ink); border-bottom: 0; border-radius: 9px 9px 0 0; background: #cdb680; color: var(--color-ink); font-size: clamp(15px, 1.35 * var(--vw), 24px); line-height: 1; white-space: nowrap; cursor: pointer; transition: background 160ms; }
+/* It can be hit a little beside it as well, and all the way down to the file that lies in front. --off: how many files that are. It never moves under the pointer. */
+.drawer .tab::after { content: ''; position: absolute; inset: -6px -2px calc(-6px - var(--off) * var(--lift)); }
+.drawer .tab:hover { background: #fff6b8; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.drawer .tab:focus-visible { outline: 3px solid #3f3bb0; outline-offset: -8px; }
+.drawer .tab[aria-expanded='true'] { background: #f7efd9; text-decoration: none; }
+.drawer .sheet { flex: 1; border: 4px solid var(--color-ink); background: #f7efd9; padding-bottom: var(--face); }
+.drawer > ol > li:not([data-open]) .sheet { filter: brightness(0.86); }
+.drawer .face { position: absolute; z-index: 9; inset: auto -14px 0; height: var(--face); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 clamp(12px, 2 * var(--vw), 32px); border: 4px solid var(--color-ink); background: linear-gradient(#7480a8 0 7px, #525d86 7px calc(100% - 9px), #3f486c calc(100% - 9px)); box-shadow: 0 12px 0 rgb(0 0 0 / 0.35); }
+.drawer .face button { display: grid; place-items: center; width: clamp(54px, 6 * var(--vw), 92px); height: 42px; border: 4px solid var(--color-ink); background: var(--color-goo); color: var(--color-ink); cursor: pointer; }
+.drawer .face button:hover { background: var(--color-pale); }
+.drawer .face svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 4.5; }
+.drawer .plate { border: 4px solid var(--color-ink); outline: 4px solid #b9c1dc; outline-offset: -1px; background: #f7efd9; color: var(--color-ink); padding: 5px 20px 3px; text-align: center; font-size: clamp(17px, 1.7 * var(--vw), 28px); line-height: 1; }
+@media (width < 40rem) { .drawer { --tab: 46px; --lift: 9px; } .drawer .tab { width: 22.5%; margin-left: calc(2% + var(--i) * 24.3%); } .drawer .face { position: sticky; inset: auto; bottom: 0; margin: calc(var(--face) * -1) -8px 0; } }
+@media (prefers-reduced-motion: reduce) { .drawer > ol > li, .drawer .tab { transition: none; } }
+
+/* ---------- the counter under the bridge, at /guide/doors ---------- */
+:root { --jars: clamp(98px, 16.5svh, 180px); }
+.counter { --l: 2%; --w: 96%; --plank: 12px; --gutter: 44px; --tall: clamp(64px, 17.2 * var(--vw), 96px); }
+@media (width >= 64rem) { .counter { --l: 8.5%; --w: 71%; --plank: 15px; --gutter: clamp(46px, 7.2svh, 62px); --tall: var(--jars); } }
+/* the bridge gets no wider than that, but what everything stands on goes on to the edges of the window */
+.counter::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: linear-gradient(100deg, transparent 20%, rgb(236 238 246 / 0.05) 34%, transparent 46%, rgb(236 238 246 / 0.04) 70%, transparent 82%), #1c2338; }
+.counter > :is(.plank, .gutter) { margin-inline: calc(50% - 50vw); }
+.counter .plank { height: var(--plank); border: solid var(--color-ink); border-width: 4px 0 3px; background: linear-gradient(#e0a566 0 34%, #b5743c 34%); }
+.counter .gutter { height: var(--gutter); border-bottom: 4px solid var(--color-ink); background: linear-gradient(#0a0c1a 0 4px, #141a30 4px); }
+.counter .row { position: relative; width: var(--w); margin: calc(-1 * (var(--plank) + var(--gutter) + var(--tall) * 0.787)) 0 0 var(--l); padding-bottom: calc(var(--gutter) + 6px); display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.counter .row button { display: grid; justify-items: center; cursor: pointer; color: #e6e8f4; }
+.jar { height: var(--tall); }
+.jar .fill { transition: transform 1.5s cubic-bezier(0.3, 0, 0.4, 1); }
+.jar .turn { transform-origin: 40px 90px; transition: transform 240ms var(--ease-snap); }
+.jar .cork { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 280ms cubic-bezier(0.2, 1.7, 0.4, 1); }
+.jar[data-on] .cork { transform: translate(5px, -9px) rotate(14deg); }
+button:hover > .jar:not([data-on]) .cork { transform: translateY(-3px) rotate(-5deg); }
+.jar .stub { transform-box: fill-box; transform-origin: 80% 100%; transition: transform 280ms cubic-bezier(0.2, 1.7, 0.4, 1); }
+.jar[data-on] .stub { transform: translateY(-10px) rotate(48deg); }
+button:hover > .jar:not([data-on]) .stub { transform: rotate(7deg); }
+/* out of the tap, along its pipe to the left, and up into the bridge: Pipes.tsx */
+.tube { position: absolute; --pitch: calc((var(--gutter) - 8px) / 6); top: calc(var(--plank) + 4px + var(--pitch) * (5.2 - var(--i))); left: calc(0.7% + 0.46% * var(--i)); right: calc(100% - var(--l) - var(--w) * (var(--i) + 2.5) / 8); height: calc(var(--pitch) * 0.6); outline: 1.5px solid var(--color-ink); }
+.pipes .wet { stroke: var(--of); stroke-dasharray: 1 1.2; stroke-dashoffset: 1.05; transition: stroke-dashoffset 200ms linear; }
+.pipes [data-on] .wet { stroke-dashoffset: 0; transition: stroke-dashoffset 420ms 60ms cubic-bezier(0.3, 0, 0.7, 0.7); }
+.pipes .flow { stroke: var(--pale); stroke-dasharray: 26 14 7 43; stroke-linecap: round; opacity: 0; }
+.pipes [data-on] .flow { opacity: 1; transition: opacity 120ms 460ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .pipes [data-on] .flow { animation: flow 0.9s linear infinite; }
+  .jar[data-on] .bubbles { animation: bubbles 0.9s linear infinite; }
+}
+@keyframes flow { to { stroke-dashoffset: -90; } }
+@keyframes bubbles { from { transform: translateY(16px); } to { transform: translateY(-10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .jar :is(.fill, .cork, .turn, .stub), .pipes :is(.wet, .flow) { transition: none; } }
+
+/* ---------- what isn't told until somebody asks: ui/spoil.tsx ---------- */
+/* both texts have their room from the start, the one that isn't there in letters without any meaning */
+.room { display: grid; }
+.room::before, .room::after { grid-area: 1 / 1; visibility: hidden; content: attr(data-room) / ''; }
+.room::after { content: attr(data-was) / ''; }
+.room > * { grid-area: 1 / 1; min-width: 0; }
+.swaps { animation: swaps 240ms var(--ease-snap); }
+@keyframes swaps { from { opacity: 0; transform: translateX(14px); } }
+@media (prefers-reduced-motion: reduce) { .swaps { animation: none; } }
+
+/* ---------- how far the ship goes, at /guide/fuels ---------- */
+
+/* what goes by, one name at a time */
+.reach .stop { position: absolute; z-index: 3; right: max(5 * var(--vw), 50% - 800px); bottom: 9%; width: max-content; max-width: min(17em, 70 * var(--vw)); text-wrap: pretty; border: 3px solid var(--color-ink); background: #ffe066; color: var(--color-ink); padding: 5px 14px; rotate: -1.5deg; font: 700 clamp(17px, 1.55 * var(--vw), 30px)/1.12 var(--font-hand); animation: slips 260ms var(--ease-snap); }
+.reach .stop[data-end] { background: var(--color-pale); }
+@keyframes slips { from { opacity: 0; transform: translateX(40px); } }
+@media (prefers-reduced-motion: reduce) { .reach .stop { animation: none; } }

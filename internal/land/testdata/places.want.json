@@ -1,0 +1,215 @@
+{
+  "castle": {
+    "says": "A castle in parts around its courtyard, never one solid block; the walls outside are walls, and the ground has woods, grass and a vineyard.",
+    "counts": {
+      "bench": 7,
+      "building": 3,
+      "courtyard": 1,
+      "gate": 2,
+      "ground lawn": 100,
+      "ground scrub": 14,
+      "ground vineyard": 6,
+      "ground wood": 8,
+      "in parts": 1,
+      "shed": 1,
+      "theater": 1,
+      "tree": 36,
+      "unknown": 1,
+      "way lane": 2,
+      "way walk": 15,
+      "~wall": 3
+    }
+  },
+  "cemetery": {
+    "says": "Trees by the hundred, benches and two statues. The chapel is a church, and the long wall holds back the slope.",
+    "counts": {
+      "bench": 12,
+      "building": 3,
+      "church": 1,
+      "ground lawn": 4,
+      "service": 1,
+      "statue": 2,
+      "tree": 340,
+      "unknown": 1,
+      "way lane": 22,
+      "way walk": 25,
+      "~retaining": 1
+    }
+  },
+  "farm": {
+    "says": "Houses the map says nothing about stay plain buildings: nobody makes up a church. Fields around them.",
+    "counts": {
+      "bench": 3,
+      "building": 120,
+      "courtyard": 2,
+      "ground field": 6,
+      "ground parking": 2,
+      "school": 1,
+      "shed": 13,
+      "statue": 1,
+      "unknown": 106,
+      "way lane": 14,
+      "way street": 16,
+      "way walk": 8
+    }
+  },
+  "forum": {
+    "says": "Long walls of ruins are walls and no houses. The small stones stay small, and the roofs over the digs stand on posts.",
+    "counts": {
+      "building": 105,
+      "canopy": 3,
+      "gate": 1,
+      "ground lawn": 59,
+      "in parts": 1,
+      "shed": 97,
+      "unknown": 5,
+      "way lane": 1,
+      "way walk": 12,
+      "~fence": 1,
+      "~retaining": 6,
+      "~wall": 27
+    }
+  },
+  "harbor": {
+    "says": "Rows of houses along the water, and no shed is taken for a wall.",
+    "counts": {
+      "bench": 3,
+      "building": 112,
+      "factory": 1,
+      "ground lawn": 15,
+      "ground parking": 1,
+      "ground water": 4,
+      "house": 89,
+      "shed": 20,
+      "shop": 1,
+      "tree": 17,
+      "unknown": 1,
+      "way street": 9,
+      "way walk": 10,
+      "~fence": 1,
+      "~wall": 1
+    }
+  },
+  "kenya": {
+    "says": "Hundreds of small homes nobody has named: plain, and all of them there.",
+    "counts": {
+      "building": 43,
+      "shed": 14,
+      "unknown": 29
+    }
+  },
+  "manhattan": {
+    "says": "A library in parts, a park with hundreds of trees and paved ground, and its walls as walls.",
+    "counts": {
+      "building": 5,
+      "canopy": 1,
+      "civic": 1,
+      "ground lawn": 22,
+      "ground plaza": 190,
+      "in parts": 1,
+      "service": 1,
+      "toilets": 1,
+      "tree": 280,
+      "unknown": 1,
+      "way walk": 37,
+      "~wall": 14
+    }
+  },
+  "mine": {
+    "says": "Halls of a factory, stations, a roof on posts, and woods growing in between.",
+    "counts": {
+      "bench": 15,
+      "building": 36,
+      "canopy": 1,
+      "civic": 1,
+      "factory": 16,
+      "ground lawn": 27,
+      "ground plaza": 3,
+      "ground sand": 1,
+      "ground scrub": 7,
+      "ground wood": 12,
+      "lamp": 3,
+      "rails": 22,
+      "shed": 3,
+      "station": 2,
+      "unknown": 13,
+      "way lane": 4,
+      "way street": 1,
+      "way walk": 67,
+      "~fence": 1,
+      "~wall": 1
+    }
+  },
+  "polder": {
+    "says": "Water, marsh and grass, a gate, and hardly a house.",
+    "counts": {
+      "building": 6,
+      "gate": 1,
+      "ground lawn": 73,
+      "ground marsh": 16,
+      "ground water": 11,
+      "shed": 5,
+      "unknown": 1,
+      "way walk": 12
+    }
+  },
+  "suburb": {
+    "says": "Shops, an office, roofs on posts and the lots in front of them.",
+    "counts": {
+      "building": 9,
+      "canopy": 2,
+      "ground parking": 2,
+      "ground scrub": 8,
+      "office": 1,
+      "shop": 6,
+      "way lane": 32,
+      "way main": 12,
+      "way street": 1,
+      "~fence": 1
+    }
+  },
+  "tokyo": {
+    "says": "Close houses, and graves between them.",
+    "counts": {
+      "apartments": 1,
+      "building": 87,
+      "courtyard": 1,
+      "ground graves": 13,
+      "ground lawn": 1,
+      "ground wood": 3,
+      "house": 1,
+      "shed": 26,
+      "unknown": 59,
+      "way lane": 7,
+      "way street": 1,
+      "way walk": 4
+    }
+  },
+  "york": {
+    "says": "The city wall is a wall with gates in it. Churches, shops and offices are what they are.",
+    "counts": {
+      "apartments": 3,
+      "building": 18,
+      "church": 2,
+      "gate": 8,
+      "ground gravel": 5,
+      "ground graves": 4,
+      "ground lawn": 26,
+      "ground parking": 1,
+      "office": 5,
+      "shed": 1,
+      "shop": 4,
+      "terrace": 1,
+      "tree": 15,
+      "unknown": 2,
+      "way lane": 4,
+      "way main": 4,
+      "way street": 5,
+      "way walk": 20,
+      "~city_wall": 3,
+      "~fence": 1,
+      "~hedge": 2,
+      "~wall": 3
+    }
+  }
+}

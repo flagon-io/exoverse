@@ -1,0 +1,14 @@
+{
+  "region": "US-SC",
+  "name": "South Carolina",
+  "city": "Columbia",
+  "at": [34.00032, -81.03313],
+  "building": {
+    "name": "South Carolina State House",
+    "wide": 270,
+    "deep": 168,
+    "turn": -20.5,
+    "style": "dome",
+    "dome": "#7fa58c"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "w32333201",
+  "name": "Church Office Building",
+  "year": 1972,
+  "say": "For 26 years nothing in Utah was higher. Its two low wings carry a map of the earth, one half on each.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Church Office Building", "by": "Ben P L", "license": "CC BY-SA 2.0", "at": "https://commons.wikimedia.org/wiki/File:Church_Office_Building_(36017206183).jpg" }
+  ],
+  "fronts": {
+    "fins": { "wall": "#4d5560", "rib": { "wide": 2.6, "out": 2.2, "color": "#efe9dd" }, "bay": 5.2, "cap": { "high": 7, "out": 2.4, "color": "#efe9dd" }, "glass": "#5f7183", "floor": 12.5, "pane": [1, 0.62], "above": 7 },
+    "end": { "wall": "#ece5d8", "of": "concrete", "glass": "#5f7183", "bay": 24, "floor": 12.5, "pane": [0.34, 0.4], "above": 14, "beside": 8 },
+    "blind": { "wall": "#ece5d8", "of": "concrete" },
+    "arcade": { "wall": "#3f4956", "glass": "#5b7286", "bay": 18, "floor": 27, "pane": [1, 0.86], "rib": { "wide": 4.2, "out": 5, "color": "#ece5d8" }, "cap": { "high": 9, "out": 6, "color": "#ece5d8" } }
+  },
+  "masses": [
+    { "at": [-237, -100, -128, 115], "to": 62, "front": { "s": "blind", "all": "arcade" }, "cover": "#c9c4b8" },
+    { "at": [-128, -100, 128, 85], "to": 62, "front": "arcade", "cover": "#c9c4b8" },
+    { "at": [128, -100, 237, 115], "to": 62, "front": { "s": "blind", "all": "arcade" }, "cover": "#c9c4b8" },
+    { "at": [-88, -76, -38, 60], "from": 62, "to": 361, "front": { "n": "fins", "s": "fins", "all": "end" } },
+    { "at": [36, -76, 88, 60], "from": 62, "to": 361, "front": { "n": "fins", "s": "fins", "all": "end" } },
+    { "at": [-38, -81, 36, 64], "from": 62, "to": 420, "front": { "n": "fins", "s": "fins", "all": "blind" } }
+  ],
+  "things": [
+    { "kind": "mast", "at": [0, 180], "from": 0, "to": 70, "wide": 0.8, "color": "#e8e8e8" }
+  ]
+}

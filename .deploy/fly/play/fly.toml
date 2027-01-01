@@ -1,0 +1,67 @@
+# From the top folder: fly deploy --config .deploy/fly/play/fly.toml. See docs/server.md.
+# app is yours to choose. iad is the cheapest region; sjc is closer to the west of the US and costs a fifth more.
+app = "exoverse"
+primary_region = "iad"
+# Fly gives a machine 5 seconds to stop. The server takes up to 15 to let everybody finish, and then its Postgres has to close.
+kill_signal = "SIGTERM"
+kill_timeout = "30s"
+
+[build]
+  dockerfile = "../../../.docker/play.Dockerfile"
+
+# Before the machine is replaced. If the tables can't be brought up, nothing is deployed and the old one goes on.
+# --afresh THROWS AWAY EVERYBODY AND EVERYTHING WITH EVERY DEPLOY, but for the host and the admins, who find all of theirs again. That is
+# meant for as long as sign-ups are closed and the tables still
+# change in place. It refuses once OPEN is true: on the day of the release this becomes "migrate".
+[deploy]
+  release_command = "migrate --afresh"
+
+[env]
+  EXOVERSE_LOG_FORMAT = "json"
+  # Go tidies up before it reaches this. With a Postgres on the same machine make it 600MiB.
+  GOMEMLIMIT = "800MiB"
+  # For all machines together. One too many is told so, and let in once somebody leaves. A guess, until a load test says what a machine holds.
+  EXOVERSE_MAX_PLAYERS = "50"
+  PUBLIC_URL = "https://play.exoverse.io"
+  # The same machine under a second name, for AIs: fly certs add mcp.exoverse.io
+  MCP_URL = "https://mcp.exoverse.io"
+  SITE_URL = "https://exoverse.io"
+  CLIENT_IP_HEADER = "Fly-Client-IP"
+  # Nobody makes an account here yet, but for the one address in ADMIN_EMAIL: /signup sends it a letter. Both of these are secrets, and
+  # wait for the next deploy: docs/server.md, "Mail"
+  OPEN = "false"
+  # The domain that Cloudflare sends for is exoverse.io, and not play.exoverse.io
+  MAIL_FROM = "Exoverse <noreply@exoverse.io>"
+  # Secrets, without which nothing starts (docs/server.md, "Fly.io"): DATABASE_URL and DATABASE_DIRECT_URL, Fly's Managed Postgres 18 by
+  # way of its PgBouncer, and straight for migrations; EXOVERSE_CLUSTER_SECRET; and the five that "fly storage create" sets, for the map,
+  # photos and videos. So nothing that counts is on a machine: there can be one or several, and each can go at any time.
+  # The machines find each other by this name, on Fly's private network, which is IPv6. Another name for the app changes it here too.
+  EXOVERSE_CLUSTER_HOST = "::"
+  EXOVERSE_CLUSTER_PORT = "6222"
+  EXOVERSE_CLUSTER_ROUTES = "exoverse.internal:6222"
+  # The database lets 50 through. This is for four machines, and one connection for migrations
+  EXOVERSE_DATABASE_MAX_CONNS = "12"
+  # Copies of the map, on a disk that is empty after every deploy
+  MAP_DISK_GB = "3"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # who plays hangs on a line that has to stay
+  auto_stop_machines = "off"
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 800
+    hard_limit = 1000
+
+  [[http_service.checks]]
+    path = "/readyz"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "60s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

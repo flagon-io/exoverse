@@ -1,0 +1,530 @@
+[
+ {
+  "name": "cottage",
+  "layout": null,
+  "count": {}
+ },
+ {
+  "name": "cottage",
+  "layout": {
+   "moved": {},
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.2",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 10,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.3",
+     "kind": "screen",
+     "layer": "main",
+     "x": 15,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.5,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.4",
+     "kind": "screen",
+     "layer": "main",
+     "x": 20,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.4,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.5",
+     "kind": "chair",
+     "layer": "main",
+     "x": 25,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.6",
+     "kind": "statue",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    }
+   ]
+  },
+  "count": {
+   "hottub": 2,
+   "bigtv": 1,
+   "statue": 1
+  }
+ },
+ {
+  "name": "starters/family",
+  "layout": null,
+  "count": {
+   "bigtv": 1,
+   "piano": 1,
+   "swing": 1,
+   "deckchair": 2,
+   "patiotable": 1,
+   "records": 1
+  }
+ },
+ {
+  "name": "starters/family",
+  "layout": {
+   "moved": {
+    "main.television.1": {
+     "layer": "main",
+     "x": -18.85,
+     "y": 2.7,
+     "z": 4.8,
+     "turn": 270
+    }
+   },
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.2",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 10,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.3",
+     "kind": "screen",
+     "layer": "main",
+     "x": 15,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.5,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.4",
+     "kind": "screen",
+     "layer": "main",
+     "x": 20,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.4,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.5",
+     "kind": "chair",
+     "layer": "main",
+     "x": 25,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.6",
+     "kind": "statue",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    }
+   ]
+  },
+  "count": {
+   "bigtv": 2,
+   "piano": 1,
+   "swing": 1,
+   "deckchair": 2,
+   "patiotable": 1,
+   "records": 1,
+   "hottub": 2,
+   "statue": 1
+  }
+ },
+ {
+  "name": "starters/narrow",
+  "layout": null,
+  "count": {
+   "bigtv": 1,
+   "orrery": 2,
+   "grandclock": 1,
+   "deckchair": 1
+  }
+ },
+ {
+  "name": "starters/narrow",
+  "layout": {
+   "moved": {
+    "main.television.1": {
+     "layer": "main",
+     "x": -9.86,
+     "y": 2.7,
+     "z": 8,
+     "turn": 270
+    }
+   },
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.2",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 10,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.3",
+     "kind": "screen",
+     "layer": "main",
+     "x": 15,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.5,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.4",
+     "kind": "screen",
+     "layer": "main",
+     "x": 20,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.4,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.5",
+     "kind": "chair",
+     "layer": "main",
+     "x": 25,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.6",
+     "kind": "statue",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    }
+   ]
+  },
+  "count": {
+   "bigtv": 2,
+   "orrery": 2,
+   "grandclock": 1,
+   "deckchair": 1,
+   "hottub": 2,
+   "statue": 1
+  }
+ },
+ {
+  "name": "starters/bungalow",
+  "layout": null,
+  "count": {
+   "bigtv": 1,
+   "grandclock": 1,
+   "swing": 1,
+   "deckchair": 2,
+   "patiotable": 1
+  }
+ },
+ {
+  "name": "starters/bungalow",
+  "layout": {
+   "moved": {
+    "main.television.1": {
+     "layer": "main",
+     "x": -20.86,
+     "y": 2.7,
+     "z": 4.4,
+     "turn": 270
+    }
+   },
+   "removed": [],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.2",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 10,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.3",
+     "kind": "screen",
+     "layer": "main",
+     "x": 15,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.5,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.4",
+     "kind": "screen",
+     "layer": "main",
+     "x": 20,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.4,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.5",
+     "kind": "chair",
+     "layer": "main",
+     "x": 25,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.6",
+     "kind": "statue",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    }
+   ]
+  },
+  "count": {
+   "bigtv": 2,
+   "grandclock": 1,
+   "swing": 1,
+   "deckchair": 2,
+   "patiotable": 1,
+   "hottub": 2,
+   "statue": 1
+  }
+ },
+ {
+  "name": "starters/town",
+  "layout": null,
+  "count": {
+   "piano": 1,
+   "bigtv": 1,
+   "records": 1,
+   "patiotable": 1,
+   "deckchair": 1
+  }
+ },
+ {
+  "name": "starters/town",
+  "layout": {
+   "moved": {
+    "main.television.1": {
+     "layer": "main",
+     "x": -10.86,
+     "y": 2.7,
+     "z": 10,
+     "turn": 270
+    }
+   },
+   "removed": [
+    "main.piano.1"
+   ],
+   "added": [
+    {
+     "key": "new.1",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.2",
+     "kind": "hottub",
+     "layer": "main",
+     "x": 10,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 6,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.3",
+     "kind": "screen",
+     "layer": "main",
+     "x": 15,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.5,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.4",
+     "kind": "screen",
+     "layer": "main",
+     "x": 20,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 4.4,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.5",
+     "kind": "chair",
+     "layer": "main",
+     "x": 25,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    },
+    {
+     "key": "new.6",
+     "kind": "statue",
+     "layer": "main",
+     "x": 30,
+     "y": 0,
+     "z": 0,
+     "turn": 0,
+     "w": 3,
+     "d": 2,
+     "h": 3
+    }
+   ]
+  },
+  "count": {
+   "bigtv": 2,
+   "records": 1,
+   "patiotable": 1,
+   "deckchair": 1,
+   "hottub": 2,
+   "statue": 1
+  }
+ }
+]

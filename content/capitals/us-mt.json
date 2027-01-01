@@ -1,0 +1,14 @@
+{
+  "region": "US-MT",
+  "name": "Montana",
+  "city": "Helena",
+  "at": [46.58572, -112.01843],
+  "building": {
+    "name": "Montana State Capitol Building",
+    "wide": 420,
+    "deep": 146,
+    "turn": -0.5,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

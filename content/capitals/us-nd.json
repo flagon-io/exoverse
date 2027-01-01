@@ -1,0 +1,13 @@
+{
+  "region": "US-ND",
+  "name": "North Dakota",
+  "city": "Bismarck",
+  "at": [46.82108, -100.78245],
+  "building": {
+    "name": "North Dakota Capitol Building",
+    "wide": 588,
+    "deep": 358,
+    "turn": 0,
+    "style": "tower"
+  }
+}

@@ -1,0 +1,98 @@
+# Every pull request and every push to main: the same make targets you run locally.
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # automerge.yml asks for it
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      # the tests of the whole server make their databases in it
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["127.0.0.1:15499:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
+      # in front of it, as strict as the one on Fly can be
+      pgbouncer:
+        image: edoburu/pgbouncer:v1.26.2-p0
+        env:
+          DB_HOST: postgres
+          DB_USER: postgres
+          DB_PASSWORD: test
+          DB_NAME: "*"
+          AUTH_TYPE: scram-sha-256
+          POOL_MODE: transaction
+          MAX_PREPARED_STATEMENTS: "0"
+          MAX_CLIENT_CONN: "1000"
+          DEFAULT_POOL_SIZE: "20"
+        ports: ["127.0.0.1:15498:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1 -p 5432" --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:15499/postgres?sslmode=disable
+      TEST_DATABASE_POOLER: 127.0.0.1:15498
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: make setup
+      - run: make lint
+      - run: make test
+      - run: make build
+  # the server again, with every domain in a program of its own, and with two of it behind one address
+  shapes:
+    name: Shapes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["127.0.0.1:15499:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
+      # in front of it, as strict as the one on Fly can be
+      pgbouncer:
+        image: edoburu/pgbouncer:v1.26.2-p0
+        env:
+          DB_HOST: postgres
+          DB_USER: postgres
+          DB_PASSWORD: test
+          DB_NAME: "*"
+          AUTH_TYPE: scram-sha-256
+          POOL_MODE: transaction
+          MAX_PREPARED_STATEMENTS: "0"
+          MAX_CLIENT_CONN: "1000"
+          DEFAULT_POOL_SIZE: "20"
+        ports: ["127.0.0.1:15498:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1 -p 5432" --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:15499/postgres?sslmode=disable
+      TEST_DATABASE_POOLER: 127.0.0.1:15498
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: make test-shapes

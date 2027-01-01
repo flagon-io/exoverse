@@ -1,0 +1,14 @@
+{
+  "region": "US-WV",
+  "name": "West Virginia",
+  "city": "Charleston",
+  "at": [38.33631, -81.61228],
+  "building": {
+    "name": "West Virginia State Capitol",
+    "wide": 559,
+    "deep": 192,
+    "turn": 20,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "region": "US-OK",
+  "name": "Oklahoma",
+  "city": "Oklahoma City",
+  "at": [35.49221, -97.50333],
+  "building": {
+    "name": "Oklahoma State Capitol",
+    "wide": 427,
+    "deep": 306,
+    "turn": 0,
+    "style": "dome"
+  }
+}

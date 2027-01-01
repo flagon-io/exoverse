@@ -1,0 +1,54 @@
+{
+  "id": "w172543265",
+  "name": "Hotel Monaco",
+  "year": 1924,
+  "say": "It was built for a bank, and has been a hotel since 1999.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Continental Bank Building (4)", "by": "Tamanoeconomico", "license": "CC BY-SA 4.0", "at": "https://commons.wikimedia.org/wiki/File:Continental_Bank_Building_(4).jpg" }
+  ],
+  "fronts": {
+    "wall": {
+      "wall": "#b8ab99",
+      "of": "ashlar",
+      "glass": "#3f464e",
+      "bay": 11,
+      "floor": 12.2,
+      "pane": [0.38, 0.5],
+      "above": 5,
+      "cap": { "high": 3.4, "out": 1.8, "color": "#cbbfae" }
+    },
+    "foot": {
+      "wall": "#c6baa8",
+      "of": "ashlar",
+      "glass": "#4a4a4c",
+      "bay": 17,
+      "floor": 42,
+      "pane": [0.52, 0.66],
+      "arch": true,
+      "cap": { "high": 2.6, "out": 1.3, "color": "#d6cbba" }
+    }
+  },
+  "masses": [
+    {
+      "outline": [
+        [-35, -37],
+        [131, -36],
+        [130, 11],
+        [14, 11],
+        [14, 35],
+        [-35, 35]
+      ],
+      "to": 194,
+      "front": "wall",
+      "from": 46
+    },
+    { "to": 46, "front": "foot" },
+    {
+      "at": [22, -12, 91, 11],
+      "to": 211,
+      "front": "wall",
+      "from": 194
+    }
+  ]
+}

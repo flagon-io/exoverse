@@ -1,0 +1,14 @@
+{
+  "region": "US-HI",
+  "name": "Hawaii",
+  "city": "Honolulu",
+  "at": [21.3073, -157.8573],
+  "building": {
+    "name": "Hawaii State Capitol",
+    "wide": 268,
+    "deep": 360,
+    "turn": 40,
+    "style": "open",
+    "dome": "#7fa58c"
+  }
+}

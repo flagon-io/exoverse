@@ -1,0 +1,13 @@
+{
+  "region": "US-FL",
+  "name": "Florida",
+  "city": "Tallahassee",
+  "at": [30.43812, -84.28217],
+  "building": {
+    "name": "Florida State Capitol",
+    "wide": 165,
+    "deep": 83,
+    "turn": 0,
+    "style": "tower"
+  }
+}

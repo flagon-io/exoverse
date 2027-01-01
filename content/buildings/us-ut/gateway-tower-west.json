@@ -1,0 +1,80 @@
+{
+  "id": "w33192009",
+  "name": "Gateway Tower West",
+  "year": 1998,
+  "say": "Twenty floors of pale stone under a metal roof, with dark glass where its corners are cut off.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Slc gateway tower west", "by": "Ricardo630", "license": "CC BY-SA 3.0", "at": "https://commons.wikimedia.org/wiki/File:Slc_gateway_tower_west.jpg" }
+  ],
+  "fronts": {
+    "stone": {
+      "wall": "#cfcac2",
+      "of": "ashlar",
+      "glass": "#46596a",
+      "bay": 11,
+      "floor": 14,
+      "pane": [0.56, 0.56],
+      "below": 26,
+      "above": 8,
+      "rib": { "every": 1, "wide": 2, "out": 0.9, "color": "#ddd9d2" },
+      "cap": { "high": 3.5, "out": 1.6, "color": "#b9b5ae" }
+    },
+    "glass": {
+      "wall": "#34414e",
+      "glass": "#4b6577",
+      "bay": 7,
+      "floor": 14,
+      "pane": [0.92, 0.82]
+    },
+    "top": {
+      "wall": "#b4b6b6",
+      "glass": "#46596a",
+      "bay": 9,
+      "floor": 13,
+      "pane": [0.6, 0.6],
+      "cap": { "high": 2, "out": 2.4, "color": "#8f979c" }
+    }
+  },
+  "masses": [
+    {
+      "at": [-68, -51, 72, 50],
+      "to": 276,
+      "front": "stone"
+    },
+    {
+      "at": [-89, -30, 93, 29],
+      "to": 276,
+      "front": "stone"
+    },
+    {
+      "at": [-88.5, -50.5, 92.5, 49.5],
+      "cut": 20,
+      "to": 280,
+      "front": "glass"
+    },
+    {
+      "at": [-87, -49, 91, 48],
+      "cut": 20,
+      "to": 302,
+      "front": "top",
+      "from": 276
+    },
+    {
+      "outline": [
+        [-48, -35],
+        [56, -35],
+        [80, -14],
+        [80, 11],
+        [58, 35],
+        [-48, 35],
+        [-70, 13],
+        [-70, -12]
+      ],
+      "to": 315,
+      "front": "top",
+      "top": { "kind": "hip", "rise": 20, "color": "#7d8b94" },
+      "from": 302
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# The same game with every domain in a program of its own, to see that it can be: docs/server.md, "Taking it apart". It does nothing that
+# compose.yml doesn't, takes eight programs instead of one, and is for trying out.
+#   EXOVERSE_CLUSTER_SECRET=$(openssl rand -hex 24) docker compose -f .deploy/compose/compose.split.yml up -d --build
+#   docker logs exoverse-split-accounts-1      # the first link in
+# Only the front can be reached from outside. It hands out the client, and passes on what belongs to the others.
+name: exoverse-split
+
+x-part: &part
+  image: exoverse
+  restart: unless-stopped
+  stop_grace_period: 30s
+  depends_on: { db: { condition: service_healthy } }
+
+# everybody knows where everybody is; whoever has a domain leaves out its own address
+x-settings: &settings
+  DATABASE_URL: postgres://exoverse:${DATABASE_PASSWORD:-exoverse}@db:5432/exoverse?sslmode=disable
+  EXOVERSE_DATABASE_MAX_CONNS: "8"
+  EXOVERSE_NAME: ${EXOVERSE_NAME:-}
+  EXOVERSE_MAX_PLAYERS: ${EXOVERSE_MAX_PLAYERS:-0}
+  EXOVERSE_CROWD: ${EXOVERSE_CROWD:-60}
+  PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+  MCP_URL: ${MCP_URL:-}
+  OPEN: ${OPEN:-false}
+  HOMES_IN: ${HOMES_IN:-us}
+  ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+  SMTP_URL: ${SMTP_URL:-}
+  MAIL_FROM: ${MAIL_FROM:-}
+  EXOVERSE_CLUSTER_SECRET: ${EXOVERSE_CLUSTER_SECRET:?make one up, for example with openssl rand -hex 24}
+  EXOVERSE_CLUSTER_PORT: "6222"
+  EXOVERSE_CLUSTER_ROUTES: front:6222,gateway:6222,accounts:6222,apps:6222,homes:6222,ideas:6222,space:6222,story:6222
+  EXOVERSE_INTERNAL_ADDR: ":3001"
+  GATEWAY_URL: http://gateway:3001
+  ACCOUNTS_URL: http://accounts:3001
+  APPS_URL: http://apps:3001
+  HOMES_URL: http://homes:3001
+  IDEAS_URL: http://ideas:3001
+  SPACE_URL: http://space:3001
+  STORY_URL: http://story:3001
+
+services:
+  front:
+    <<: *part
+    build: { context: ../.., dockerfile: .docker/play.Dockerfile }
+    ports: ["127.0.0.1:${PORT:-3000}:3000"]
+    environment: { <<: *settings, EXOVERSE_ROLES: api, EXOVERSE_INTERNAL_ADDR: "" }
+  gateway:
+    <<: *part
+    environment: { <<: *settings, EXOVERSE_ROLES: gateway, GATEWAY_URL: "" }
+  accounts:
+    <<: *part
+    environment: { <<: *settings, EXOVERSE_ROLES: "accounts,worker", ACCOUNTS_URL: "" }
+  apps:
+    <<: *part
+    environment: { <<: *settings, EXOVERSE_ROLES: "apps,worker", APPS_URL: "" }
+  homes:
+    <<: *part
+    environment: { <<: *settings, EXOVERSE_ROLES: "homes,worker", HOMES_URL: "" }
+    volumes: ["homes:/data"] # the map, and what was sent from phones
+  ideas:
+    <<: *part
+    environment: { <<: *settings, EXOVERSE_ROLES: "ideas,worker", IDEAS_URL: "" }
+  space:
+    <<: *part
+    environment: { <<: *settings, EXOVERSE_ROLES: "space,worker", SPACE_URL: "" }
+  story:
+    <<: *part
+    environment: { <<: *settings, EXOVERSE_ROLES: "story,worker", STORY_URL: "" }
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: exoverse
+      POSTGRES_DB: exoverse
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-exoverse} # nobody but the parts can reach it
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "exoverse"]
+      interval: 2s
+      retries: 30
+    restart: unless-stopped
+volumes:
+  db:
+  homes:

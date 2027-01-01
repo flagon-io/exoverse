@@ -1,0 +1,13 @@
+{
+  "region": "US-SD",
+  "name": "South Dakota",
+  "city": "Pierre",
+  "at": [44.36716, -100.34624],
+  "building": {
+    "name": "South Dakota State Capitol",
+    "wide": 286,
+    "deep": 191,
+    "turn": 39,
+    "style": "dome"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "w172543253",
+  "name": "Clift Building",
+  "year": 1919,
+  "say": "Virtue Clift built it in honor of her late husband. Its front is of terra cotta.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Clift Building (2)", "by": "Tamanoeconomico", "license": "CC BY-SA 4.0", "at": "https://commons.wikimedia.org/wiki/File:Clift_Building_(2).jpg" }
+  ],
+  "fronts": {
+    "front": {
+      "wall": "#ddd5c4",
+      "of": "ashlar",
+      "glass": "#4c5862",
+      "bay": 9.4,
+      "floor": 12.6,
+      "pane": [0.54, 0.6],
+      "below": 18,
+      "above": 6,
+      "band": { "every": 7, "high": 1.8, "out": 1.4, "color": "#ece5d6" },
+      "cap": { "high": 5, "out": 4, "color": "#e6decd" }
+    },
+    "side": {
+      "wall": "#8d5b4a",
+      "of": "brick",
+      "glass": "#4c5862",
+      "bay": 14,
+      "floor": 12.6,
+      "pane": [0.3, 0.46],
+      "below": 18,
+      "above": 6
+    }
+  },
+  "masses": [
+    {
+      "to": 112,
+      "front": { "e": "front", "s": "front", "all": "side" }
+    }
+  ]
+}

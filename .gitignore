@@ -1,0 +1,25 @@
+# Homes that are not ours to show, and whatever else stays here
+.private/
+# What a server remembers: photos, the map, where the home is
+/data/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+bin/
+*.exe
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+.claude/worktrees/

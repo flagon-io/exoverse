@@ -1,0 +1,13 @@
+{
+  "region": "US-MS",
+  "name": "Mississippi",
+  "city": "Jackson",
+  "at": [32.3038, -90.18208],
+  "building": {
+    "name": "Mississippi State Capitol",
+    "wide": 392,
+    "deep": 152,
+    "turn": 10,
+    "style": "dome"
+  }
+}

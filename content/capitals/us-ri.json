@@ -1,0 +1,13 @@
+{
+  "region": "US-RI",
+  "name": "Rhode Island",
+  "city": "Providence",
+  "at": [41.8309, -71.41496],
+  "building": {
+    "name": "Rhode Island State Capitol Building",
+    "wide": 336,
+    "deep": 183,
+    "turn": 5,
+    "style": "dome"
+  }
+}

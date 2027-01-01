@@ -1,0 +1,13 @@
+{
+  "region": "US-WA",
+  "name": "Washington",
+  "city": "Olympia",
+  "at": [47.03576, -122.90485],
+  "building": {
+    "name": "Washington State Capitol",
+    "wide": 345,
+    "deep": 223,
+    "turn": 0,
+    "style": "dome"
+  }
+}

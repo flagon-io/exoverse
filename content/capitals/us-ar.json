@@ -1,0 +1,13 @@
+{
+  "region": "US-AR",
+  "name": "Arkansas",
+  "city": "Little Rock",
+  "at": [34.74661, -92.28919],
+  "building": {
+    "name": "Arkansas State Capitol",
+    "wide": 483,
+    "deep": 219,
+    "turn": -88,
+    "style": "dome"
+  }
+}

@@ -1,0 +1,136 @@
+/*
+ * A comic. An issue lies on the page as a thing of paper. On a large screen it is a book: closed it is as wide as its cover, open it is two pages
+ * with a spine in the middle, and a sheet goes over from the right to the left. --u is its own measure: 144 of them across both pages, 100 on a phone. Whatever lies on it knows both of its places (--w… and --t…), see src/Page.tsx.
+ *
+ * It brings no colors or letters of its own to a host that has some: those below are what it looks like where nobody says anything.
+ */
+:where(:root) {
+  --comic-ink: #0d0a1c; --comic-key: #f1f2ff; --comic-on: #8dfc5a; --comic-dim: #c3bcd6; --comic-line: #1c1838;
+  --comic-hand: 'Comic Sans MS', sans-serif; --comic-loud: 'Arial Narrow', sans-serif;
+  /* how much of the screen's height isn't for the page */
+  --comic-room: 206px;
+}
+@layer components {
+  .comic { width: 100%; margin-inline: auto; }
+  .comic :where(p, figure) { margin: 0; }
+  .comic-film { overflow: hidden; }
+  .comic-film > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .comic-film > video { opacity: 0; transition: opacity 500ms; }
+  .comic-panel { background: #4b4670; margin: 0; }
+  .comic-sheet { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .comic-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .comic-keys { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; margin-top: 36px; }
+  .comic-keys button, .comic-keys p { font: italic 800 24px/0.95 var(--comic-loud); text-transform: uppercase; white-space: nowrap; }
+  .comic-keys button { flex: none; display: grid; place-items: center; height: 52px; min-width: 52px; padding: 0 16px; border: 3px solid var(--comic-ink); border-radius: 0; background: var(--comic-key); color: var(--comic-ink); cursor: pointer; }
+  .comic-keys button:last-child { margin-left: auto; }
+  .comic-keys button:enabled:hover, .comic-keys button[aria-current] { background: var(--comic-on); }
+  .comic-keys button[data-go] { background: linear-gradient(118deg, #d2ffb8 0 16px, transparent 16.5px), var(--comic-on); }
+  .comic-keys button[data-go]:hover { background: linear-gradient(118deg, #fff 0 26px, transparent 26.5px), #a9ff7d; }
+  .comic-keys button:disabled { opacity: 0.35; cursor: default; }
+  .comic-keys p { margin: 0 0 0 4px; font-size: 22px; color: var(--comic-dim); }
+  .comic-text > summary { width: fit-content; cursor: pointer; list-style: none; font: italic 800 24px/0.95 var(--comic-loud); text-transform: uppercase; text-decoration: underline 3px; text-underline-offset: 6px; }
+  .comic-text > summary::-webkit-details-marker { display: none; }
+  .comic-text > summary:hover { color: var(--comic-on); }
+  .comic-text[open] > summary > :first-child, .comic-text:not([open]) > summary > :last-child { display: none; }
+  .comic-text > ol { display: grid; gap: 32px; max-width: 44em; margin: 28px 0 0; padding: 0; list-style: none; }
+  .comic-text li { display: grid; gap: 12px; padding-left: 20px; border-left: 4px solid var(--comic-line); }
+  .comic-text li > div { display: grid; gap: 4px; }
+  .comic-text h3 { font-size: 22px; }
+  .comic-text h3, .comic-text i { color: var(--comic-dim); }
+  .comic-text p { margin: 0; }
+  .comic-issue { cursor: pointer; user-select: none; touch-action: pan-y pinch-zoom; container-type: inline-size; }
+  .comic-book { display: grid; perspective: 2600px; perspective-origin: 50% 40%; }
+  .comic-number { display: none; }
+  .comic-spine { display: none; }
+  .comic-turns { grid-area: 1 / 1; transform-origin: 0 50%; backface-visibility: hidden; }
+  .comic-page { --u: 1cqw; position: relative; overflow: hidden; height: calc(var(--u) * var(--tall)); font: 600 clamp(14px, 4.05cqw, 23px)/1.22 var(--comic-hand); color: var(--comic-ink);
+    background: radial-gradient(circle, rgb(150 106 60 / 0.16) 0.9px, transparent 1.3px) 0 0 / 7px 7px, var(--comic-paper, #f6ebcf); border-radius: 4px;
+    box-shadow: 0 0 0 2px var(--comic-ink), 3px 3px 0 #d8c79f, 4.5px 4.5px 0 var(--comic-ink), 8px 8px 0 #e6d8b4, 9.5px 9.5px 0 var(--comic-ink), 20px 24px 0 rgb(4 3 12 / 0.55); }
+  .comic-page.comic-cover, .comic-page.comic-back { box-shadow: 0 0 0 2px var(--comic-ink), 3px 3px 0 #d8c79f, 4.5px 4.5px 0 var(--comic-ink), 7px 7px 0 #e6d8b4, 8.5px 8.5px 0 var(--comic-ink), 12px 12px 0 #d8c79f, 13.5px 13.5px 0 var(--comic-ink), 26px 30px 0 rgb(4 3 12 / 0.55); }
+  .comic-page.comic-back { background: radial-gradient(circle, rgb(18 13 32 / 0.2) 2.2px, transparent 2.8px) 0 0 / 14px 14px, #ff6a3d; font-size: clamp(16px, 1.7cqw, 26px); }
+  .comic-back > div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 20px; padding: 32px; text-align: center; }
+  .comic-page.comic-blank { background: radial-gradient(circle, rgb(150 106 60 / 0.16) 0.9px, transparent 1.3px) 0 0 / 7px 7px, #fbf3dd; font-size: clamp(18px, 2cqw, 30px); }
+  .comic-blank > div { position: absolute; inset: calc(var(--u) * 5); display: grid; place-content: center; justify-items: center; gap: 0.5em; padding: 1em; text-align: center; border: 3px dashed #cbbf9f; }
+  .comic-blank b { font: italic 800 2.4em/0.95 var(--comic-loud); text-transform: uppercase; }
+  .comic-blank p { max-width: 24em; text-wrap: balance; }
+  .comic-stands { container-type: inline-size; }
+  .comic-stands > .comic-page.comic-cover { --tall: 125; }
+  .comic-page.comic-unknown { display: grid; place-content: center; background: radial-gradient(circle, rgb(141 150 240 / 0.24) 2.2px, transparent 2.8px) 0 0 / 14px 14px, #2b2650; }
+  .comic-page.comic-unknown { justify-items: center; }
+  .comic-unknown span { font: italic 800 calc(var(--u) * 13)/0.95 var(--comic-loud); text-transform: uppercase; color: var(--comic-key); text-align: center; }
+  .comic-unknown b { font: italic 800 calc(var(--u) * 52)/1 var(--comic-loud); color: #4a4386; }
+  .comic-lies { position: absolute; left: calc(var(--u) * var(--tx)); top: calc(var(--u) * var(--ty)); width: calc(var(--u) * var(--tw)); height: calc(var(--u) * var(--th)); max-width: none; clip-path: var(--tc, none); }
+  .comic-lies > .comic-lies { clip-path: none; }
+  .comic-told, .comic-said { position: absolute; left: calc(var(--u) * var(--tx)); top: calc(var(--u) * var(--ty)); width: max-content; max-width: calc(var(--u) * var(--tm)); transform: translate(-50%, -50%); }
+  .comic-told { padding: 0.42em 0.75em 0.5em; }
+  .comic-told { text-wrap: wrap; }
+  .comic-said { text-wrap: balance; padding: 0.62em 1.15em 0.66em; text-align: center; text-transform: uppercase; font-size: 0.94em; line-height: 1.12; letter-spacing: 0.01em; }
+  .comic-told b, .comic-said b { font-weight: 800; font-size: 1.13em; }
+  .comic-said b { font-style: italic; }
+  .comic-said.comic-square { font-weight: 800; letter-spacing: 0.05em; padding: 0.5em 0.9em; }
+  .comic-said.comic-left { color: #a02c5a; font-style: italic; }
+  .comic-said.comic-right { color: #14617a; font-weight: 700; }
+  .comic-told > svg:not(.comic-tail), .comic-said > svg:not(.comic-tail) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke: var(--comic-ink); stroke-width: 0.15em; stroke-linejoin: round; }
+  .comic-told > svg path, .comic-said > svg:not(.comic-tail) path { vector-effect: non-scaling-stroke; }
+  .comic-told > svg { fill: var(--comic-box, #ffe089); filter: drop-shadow(0.18em 0.2em 0 var(--comic-ink)); }
+  .comic-told.comic-card { color: #23408a; font-style: italic; }
+  .comic-told.comic-card > svg { fill: #fffdf4; }
+  .comic-stamp { float: right; width: 1.5em; height: 1.8em; margin: 0.05em -0.25em 0.1em 0.5em; stroke: var(--comic-ink); stroke-width: 1.3; stroke-linejoin: round; transform: rotate(4deg); }
+  .comic-said > svg:not(.comic-tail) { fill: #fff; }
+  .comic-tail { position: absolute; left: 50%; top: 50%; width: var(--u); height: var(--u); overflow: visible; }
+  .comic-told > span, .comic-said > span { position: relative; }
+  .comic-only-w { display: none; }
+  .comic-block { position: absolute; left: calc(var(--u) * 5); top: calc(var(--u) * 4.5); display: grid; border: 0.14em solid var(--comic-ink); background: #fff6dc; font-size: calc(var(--u) * 3); line-height: 1.1; transform: rotate(-2deg); }
+  .comic-block b { background: var(--comic-ink); color: #fff6dc; padding: 0.2em 0.6em; font-weight: 800; }
+  .comic-block span { padding: 0.25em 0.6em 0.3em; }
+  .comic-tag { position: absolute; right: calc(var(--u) * 5); bottom: calc(var(--u) * 5); max-width: calc(var(--u) * 46); padding: 0.4em 0.8em 0.5em; font-size: calc(var(--u) * 4.6); line-height: 1.05; font-weight: 800; text-align: center; background: #ffe089; border: 0.12em solid var(--comic-ink); box-shadow: 0.16em 0.18em 0 var(--comic-ink); transform: rotate(-3deg); }
+  .comic-before { position: absolute; inset: auto calc(var(--u) * 5) calc(var(--u) * 5); padding: 0.55em 0.8em 0.65em; font-size: calc(var(--u) * 3.5); line-height: 1.25; background: #fffdf4; border: 0.14em solid var(--comic-ink); box-shadow: 0.18em 0.2em 0 var(--comic-ink); }
+  .comic-before b { display: block; font-weight: 800; }
+  .comic-stands .comic-before { display: none; }
+  .comic-page:not(.comic-stands *) > .comic-tag:has(+ .comic-before) { display: none; }
+  @media (width >= 48rem) {
+    .comic { max-width: calc((100svh - var(--comic-room)) * var(--comic-shape, 1.6)); }
+    .comic-page { --u: calc(100cqw / 144); height: calc(var(--u) * 90); font-size: calc(var(--u) * 2.176); }
+    .comic-page.comic-poster { --u: calc(100cqw / 160); }
+    .comic-page.comic-cover { --u: 0.5cqw; height: calc(var(--u) * 125); }
+    .comic-page.comic-back { height: calc(var(--u) * 90); }
+    .comic-lying .comic-page { box-shadow: var(--paper); }
+    .comic-lying[data-side='right'] { margin-left: 50%; }
+    .comic-lying[data-side='left'] { margin-right: 50%; }
+    /* closed it lies in the middle, and it moves over while it opens */
+    .comic-book { transition: translate 760ms cubic-bezier(0.45, 0.05, 0.3, 1); }
+    .comic-issue[data-lies='right'] > .comic-book { translate: -25%; }
+    .comic-issue[data-lies='left'] > .comic-book { translate: 25%; }
+    .comic-number { display: block; position: absolute; bottom: calc(var(--u) * 0.9); left: calc(var(--u) * 4); font: 700 calc(var(--u) * 1.7)/1 var(--comic-hand); color: #8a7a55; }
+    .comic-number + .comic-number { left: auto; right: calc(var(--u) * 4); }
+    /* where the two pages go down into the spine */
+    .comic-spine { display: block; position: absolute; inset: 0 calc(50% - var(--u) * 5); pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgb(40 22 40 / 0.1) 40%, rgb(30 14 34 / 0.42) 49.2%, #1a1026 49.8% 50.2%, rgb(255 246 224 / 0.3) 50.8%, rgb(40 22 40 / 0.12) 60%, transparent); }
+    [data-half] { clip-path: inset(-60px 50% -60px -60px); }
+    [data-half='right'] { clip-path: inset(-60px -60px -60px 50%); }
+    .comic-turns.comic-flap { display: grid; z-index: 2; transform-style: preserve-3d; transform-origin: 50% 50%; backface-visibility: visible; animation: comic-turn 760ms cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+    .comic-issue[data-turn='back'] .comic-flap { animation-direction: reverse; }
+    .comic-flap > div { grid-area: 1 / 1; backface-visibility: hidden; }
+    .comic-flap > div:last-child { transform: rotateY(180deg); }
+    .comic-stands > .comic-page.comic-cover { --u: 1cqw; }
+    .comic-lies { left: calc(var(--u) * var(--wx)); top: calc(var(--u) * var(--wy)); width: calc(var(--u) * var(--ww)); height: calc(var(--u) * var(--wh)); clip-path: var(--wc, none); }
+    .comic-told, .comic-said { left: calc(var(--u) * var(--wx)); top: calc(var(--u) * var(--wy)); max-width: calc(var(--u) * var(--wm)); }
+    .comic-only-w { display: block; }
+    .comic-only-t { display: none; }
+  }
+  @media (width < 40rem) {
+    .comic-keys { gap: 8px; }
+    .comic-keys button { font-size: 20px; padding: 0 12px; }
+    .comic-keys p { font-size: 20px; white-space: normal; }
+    .comic-wide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  /* on a phone the page before lies on top and goes over; on the way back it is this one that comes back */
+  @media (width < 48rem) {
+  .comic-issue[data-turn='next'] [data-is='was'], .comic-issue[data-turn='back'] [data-is='now'] { z-index: 1; animation: comic-over 600ms cubic-bezier(0.45, 0.05, 0.4, 1) both; }
+  .comic-issue[data-turn='back'] [data-is='now'] { animation-direction: reverse; }
+  }
+  .comic-issue[data-turn] .comic-turns::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+}
+@keyframes comic-over { from { transform: rotateY(0); } 30% { transform: rotateY(-24deg) skewY(-1.2deg); } to { transform: rotateY(-90deg); } }
+@keyframes comic-turn { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@media (prefers-reduced-motion: reduce) { .comic-issue :is([data-is='was'], [data-half], .comic-flap) { display: none; } .comic-issue[data-turn] .comic-turns { animation: none; } .comic-book { transition: none; } }

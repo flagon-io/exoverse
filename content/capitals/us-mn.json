@@ -1,0 +1,13 @@
+{
+  "region": "US-MN",
+  "name": "Minnesota",
+  "city": "Saint Paul",
+  "at": [44.9553, -93.10222],
+  "building": {
+    "name": "Minnesota State Capitol",
+    "wide": 432,
+    "deep": 228,
+    "turn": 0,
+    "style": "dome"
+  }
+}

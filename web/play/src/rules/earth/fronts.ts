@@ -1,0 +1,21 @@
+/**
+ * What a shop shows to the street: what hangs over its windows, what lies in them, and what it has put out on the pavement. One line for
+ * every trade, and a trade without a line has a plain front. How each of these is drawn is in scene/earth/shopfront.ts.
+ */
+import type { Trade } from './brands'
+
+export type Goods = 'loaves' | 'bottles' | 'books' | 'dolls' | 'boxes' | 'jars' | 'plates' | 'shoes' | 'screens' | 'gems' | 'flowers' | 'lamps' | 'poster' | 'plants' | 'fruit' | 'drums' | 'pins' | 'frames' | 'nothing'
+export type Out = 'tables' | 'crates' | 'pots' | 'rail' | 'board' | 'bikes' | 'papers' | 'cards' | 'chairs' | 'cans' | 'urns'
+export type Front = { /** What is behind the glass. */ show: Goods; /** What stands outside, the first of it closest to the door. */ out?: Out[]; /** What keeps the rain off. cloth: straight stripes. scallops: with a wavy edge. curtain: short cloths over the door. */ roof?: 'cloth' | 'scallops' | 'curtain' | 'ledge' }
+export const FRONTS: Partial<Record<Trade, Front>> = {
+  food: { show: 'plates', out: ['board', 'tables'], roof: 'cloth' }, trattoria: { show: 'bottles', out: ['board', 'tables'], roof: 'cloth' }, bistro: { show: 'plates', out: ['tables', 'board'], roof: 'scallops' },
+  burgers: { show: 'poster', out: ['tables'], roof: 'ledge' }, pizza: { show: 'poster', out: ['board', 'tables'], roof: 'cloth' }, tacos: { show: 'plants', out: ['tables'], roof: 'scallops' }, noodles: { show: 'lamps', out: ['board'], roof: 'curtain' }, sushi: { show: 'plates', out: ['board'], roof: 'curtain' },
+  curry: { show: 'lamps', out: ['board'], roof: 'scallops' }, steak: { show: 'bottles', out: ['urns'], roof: 'ledge' }, seafood: { show: 'plates', out: ['board', 'tables'], roof: 'cloth' }, chicken: { show: 'poster', roof: 'ledge' }, kebab: { show: 'lamps', out: ['tables'], roof: 'ledge' }, sandwiches: { show: 'loaves', out: ['tables'], roof: 'cloth' },
+  coffee: { show: 'jars', out: ['tables', 'board'], roof: 'cloth' }, tea: { show: 'jars', out: ['tables'], roof: 'scallops' }, ice: { show: 'poster', out: ['chairs'], roof: 'scallops' }, donuts: { show: 'loaves', roof: 'scallops' },
+  bakery: { show: 'loaves', out: ['board'], roof: 'cloth' }, sweets: { show: 'jars', roof: 'scallops' }, butcher: { show: 'lamps', out: ['board'], roof: 'cloth' }, greens: { show: 'fruit', out: ['crates', 'crates'], roof: 'cloth' }, groceries: { show: 'boxes', out: ['crates'], roof: 'ledge' }, corner: { show: 'boxes', out: ['crates', 'papers'], roof: 'ledge' }, wine: { show: 'bottles', out: ['cans'], roof: 'cloth' },
+  florist: { show: 'flowers', out: ['pots', 'pots'], roof: 'scallops' }, books: { show: 'books', out: ['papers'], roof: 'cloth' }, optician: { show: 'gems', roof: 'ledge' }, laundry: { show: 'drums', roof: 'ledge' }, salon: { show: 'poster', out: ['board'] }, beauty: { show: 'jars', out: ['urns'] }, pharmacy: { show: 'jars', roof: 'ledge' }, bank: { show: 'nothing', out: ['urns'] },
+  clothes: { show: 'dolls', out: ['rail'] }, shoes: { show: 'shoes' }, jewelry: { show: 'gems', out: ['urns'], roof: 'cloth' }, sports: { show: 'dolls', out: ['rail'] }, souvenirs: { show: 'boxes', out: ['cards', 'rail'], roof: 'cloth' }, furniture: { show: 'lamps', out: ['chairs'] }, phones: { show: 'screens', roof: 'ledge' }, toys: { show: 'boxes', out: ['board'], roof: 'scallops' },
+  bikes: { show: 'poster', out: ['bikes', 'bikes'] }, antiques: { show: 'lamps', out: ['chairs', 'urns'] }, kiosk: { show: 'books', out: ['papers', 'cards'], roof: 'cloth' }, hardware: { show: 'boxes', out: ['cans'], roof: 'ledge' }, stuff: { show: 'boxes', out: ['cards'], roof: 'cloth' }, garage: { show: 'poster', out: ['cans'] }, pets: { show: 'boxes', out: ['cans'], roof: 'ledge' },
+  hotel: { show: 'plants', out: ['urns'], roof: 'ledge' }, office: { show: 'plants' }, post: { show: 'poster', roof: 'ledge' }, gym: { show: 'poster' }, cinema: { show: 'poster', roof: 'ledge' }, theater: { show: 'poster', roof: 'ledge' }, fuel: { show: 'boxes', out: ['crates'], roof: 'ledge' }, wash: { show: 'poster' },
+  bowling: { show: 'pins', roof: 'ledge' }, pool: { show: 'lamps', roof: 'ledge' }, arcade: { show: 'screens', out: ['board'], roof: 'ledge' }, lasertag: { show: 'poster', roof: 'ledge' }, rink: { show: 'shoes', roof: 'ledge' }, escape: { show: 'boxes', out: ['board'] }, art: { show: 'frames' },
+}

@@ -1,0 +1,13 @@
+{
+  "region": "US-OR",
+  "name": "Oregon",
+  "city": "Salem",
+  "at": [44.9385, -123.0302],
+  "building": {
+    "name": "Oregon State Capitol",
+    "wide": 400,
+    "deep": 164,
+    "turn": 0,
+    "style": "drum"
+  }
+}

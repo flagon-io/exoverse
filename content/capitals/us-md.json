@@ -1,0 +1,13 @@
+{
+  "region": "US-MD",
+  "name": "Maryland",
+  "city": "Annapolis",
+  "at": [38.97885, -76.491],
+  "building": {
+    "name": "Maryland State House",
+    "wide": 214,
+    "deep": 201,
+    "turn": 41,
+    "style": "dome"
+  }
+}

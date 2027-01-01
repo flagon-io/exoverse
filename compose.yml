@@ -1,0 +1,90 @@
+# A Postgres with a PgBouncer in front, an object storage and a mailbox for whoever works on the game: make up, and .env.example as .env.local. Without one
+# the server downloads and runs its own, which needs no Docker. Only this computer can reach it.
+name: exoverse-dev
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: exoverse-dev-db
+    ports: ["127.0.0.1:${EXOVERSE_DEV_DATABASE_PORT:-15435}:5432"]
+    environment:
+      POSTGRES_USER: exoverse
+      POSTGRES_DB: exoverse
+      # for this computer alone; a server has one of its own
+      POSTGRES_PASSWORD: ${EXOVERSE_DEV_DATABASE_PASSWORD:-exoverse}
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "exoverse"]
+      interval: 2s
+      retries: 30
+    restart: unless-stopped
+  # In front of the database, as on Fly, so that what would fail there fails here first: a statement with a name, a SET or a lock that is
+  # to outlive its transaction. As strict as Fly's can be. The server goes through it (DATABASE_URL), and only migrations go straight to
+  # the database (DATABASE_DIRECT_URL).
+  pgbouncer:
+    image: &pgbouncer edoburu/pgbouncer:v1.26.2-p0
+    container_name: exoverse-dev-pgbouncer
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["127.0.0.1:${EXOVERSE_DEV_POOLER_PORT:-15436}:5432"]
+    environment:
+      DB_HOST: db
+      DB_USER: exoverse
+      DB_PASSWORD: ${EXOVERSE_DEV_DATABASE_PASSWORD:-exoverse}
+      <<: &strict { DB_NAME: "*", AUTH_TYPE: scram-sha-256, POOL_MODE: transaction, MAX_PREPARED_STATEMENTS: "0", MAX_CLIENT_CONN: "1000", DEFAULT_POOL_SIZE: "20" }
+    healthcheck: &answers
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "5432"]
+      interval: 2s
+      retries: 30
+    restart: unless-stopped
+  # The same two for the tests, which keep nothing: docker compose --profile test up -d --wait (docs/server.md, "Tests")
+  test-db:
+    image: postgres:18-alpine
+    profiles: [test]
+    ports: ["127.0.0.1:15499:5432"]
+    environment: { POSTGRES_PASSWORD: test }
+    tmpfs: [/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+  test-pgbouncer:
+    image: *pgbouncer
+    profiles: [test]
+    depends_on: { test-db: { condition: service_healthy } }
+    ports: ["127.0.0.1:15498:5432"]
+    environment: { DB_HOST: test-db, DB_USER: postgres, DB_PASSWORD: test, <<: *strict }
+    healthcheck: *answers
+  # An object storage for the map, photos and videos, as on Fly. The server uses it with the five lines for it from .env.example, and makes
+  # the bucket. Without them all of it is in a folder, which is enough for one server.
+  files:
+    image: rustfs/rustfs:1.0.0
+    container_name: exoverse-dev-files
+    ports: ["127.0.0.1:${EXOVERSE_DEV_FILES_PORT:-19000}:9000"]
+    environment:
+      RUSTFS_ACCESS_KEY: exoverse
+      # for this computer alone
+      RUSTFS_SECRET_KEY: ${EXOVERSE_DEV_FILES_SECRET:-exoverse-files}
+    volumes: ["files:/data"]
+    restart: unless-stopped
+  # every letter the server sends while one works on it ends up here: http://localhost:18025
+  mail:
+    image: axllent/mailpit:v1.34
+    container_name: exoverse-dev-mail
+    ports: ["127.0.0.1:${EXOVERSE_DEV_SMTP_PORT:-11025}:1025", "127.0.0.1:${EXOVERSE_DEV_MAIL_PORT:-18025}:8025"]
+    restart: unless-stopped
+  # how the server is doing, only if one asks for it: docker compose --profile observe up -d observe, then http://localhost:13300
+  # (docs/server.md). It is some 970 MB to download, keeps nothing, and lets anybody on this computer look.
+  observe:
+    image: grafana/otel-lgtm:0.44.0
+    container_name: exoverse-dev-observe
+    profiles: [observe]
+    ports: ["127.0.0.1:${EXOVERSE_DEV_GRAFANA_PORT:-13300}:3000", "127.0.0.1:${EXOVERSE_DEV_OTLP_PORT:-14318}:4318"]
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+    volumes:
+      - ./.deploy/observe/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/exoverse.yaml:ro
+      - ./.deploy/observe/dashboards:/exoverse:ro
+volumes:
+  db:
+  files:

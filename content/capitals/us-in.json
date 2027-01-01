@@ -1,0 +1,13 @@
+{
+  "region": "US-IN",
+  "name": "Indiana",
+  "city": "Indianapolis",
+  "at": [39.76865, -86.16262],
+  "building": {
+    "name": "Indiana State Capitol Building",
+    "wide": 480,
+    "deep": 285,
+    "turn": -88.5,
+    "style": "dome"
+  }
+}

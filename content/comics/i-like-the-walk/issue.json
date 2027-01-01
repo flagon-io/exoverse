@@ -1,0 +1,546 @@
+{
+  "no": 9,
+  "series": "doors",
+  "name": "I Like the Walk",
+  "scenes": [
+    {
+      "pages": 20,
+      "get": {"evening": "told"},
+      "say": "Somebody has drawn it on the backs of receipts.",
+      "from": "2026-12-29",
+      "leaves": [
+        {
+          "cover": {"title": ["I Like", "the Walk"], "issue": "Exoverse No. 9", "price": "Price: the rest of the cheese", "tag": "It was always six!", "before": "Sessaly Pell made the first portal. An army of strangers came through another one, and took the whole village next door. She never told her brother. This is what he knew.", "ink": "#ffcf5a"},
+          "sound": "water",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-0", "tint": "#9eca86",
+              "size": [1440, 1800],
+              "seen": "The cover. Somebody in a blue coat and a blue cap sits on a stone next to a lamp, with his back to us, and looks along a path to a round of steps. From there the bridge goes up through the sky, in all colors, to the next world. There is nobody on it yet.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 302,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 37.2, 4, 37.2], "b": [74.8, 4, 106.7, 4, 106.7, 37.2, 74.8, 37.2], "c": [109.5, 4, 140, 4, 140, 37.2, 109.5, 37.2], "d": [4, 40, 140, 40, 140, 86, 4, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 97, 68.5, 97, 134.5, 3, 134.5], "c": [3, 138, 97, 138, 97, 230, 3, 230], "d": [3, 233.5, 97, 233.5, 97, 299.5, 3, 299.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-1a", "tint": "#acd975",
+              "size": [1300, 1000],
+              "focus": [50, 55],
+              "tallFocus": [50, 55],
+              "seen": "A stone next to a lamp. There are two dents in it, from sitting. Nobody is there.",
+              "words": [{"text": "This is *Tamm’s* side of it. He looks after a lamp, and sits on this stone. While it’s *on,* everybody knows he’s all right.", "at": [40.3, 22.8], "tall": [50, 14], "wide": 38.3, "tallWide": 80}]
+            },
+            {
+              "on": "b",
+              "pic": "walk-1b", "tint": "#9ac57c",
+              "size": [1100, 1000],
+              "focus": [52, 50],
+              "tallFocus": [50, 50],
+              "seen": "Tamm Pell from behind, in a blue coat and a blue cap. He sits on the stone and has lifted his spoon, as one lifts a hat.",
+              "loud": [{"text": "bong", "at": [22, 16], "tall": [18, 16], "high": 2.6, "tallHigh": 4, "turn": -6, "grow": 1, "color": "#c9c4d8"}],
+              "words": [{"text": "On her way, in *Nethering,* a bell rings at noon.", "at": [40.4, 81.8], "tall": [50, 87], "wide": 24.3, "tallWide": 44}]
+            },
+            {
+              "on": "c",
+              "pic": "walk-1c", "tint": "#6f716b",
+              "size": [900, 1000],
+              "focus": [50, 50],
+              "tallFocus": [60, 45],
+              "seen": "The post of his lamp. Somebody cuts notches into it, in rows: six, and six, and six.",
+              "words": [{"text": "His sister brings him soup. It takes her six days on *foot.* He cuts one for each.", "at": [47.2, 77.8], "tall": [50, 88], "wide": 27.3, "tallWide": 46}]
+            },
+            {
+              "on": "d",
+              "pic": "walk-1d", "tint": "#916f8a",
+              "size": [1700, 800],
+              "focus": [50, 70],
+              "tallFocus": [48, 60],
+              "seen": "Evening. The two of them sit on the stone under the lamp, with their backs to us, and look toward the bridge that she has come over. Halfway, many windows are lit.",
+              "words": [
+                {"who": "Tamm", "text": "It’s *cold.*", "at": [72.8, 43], "tall": [80, 44], "wide": 19, "tallWide": 28, "to": [57, 60]},
+                {"who": "Sessaly", "text": "It *walked.*", "at": [21.5, 75.7], "tall": [22, 86], "wide": 21, "tallWide": 30, "to": [43, 58]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 270,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 38.6, 4, 38.6], "b": [4, 41.4, 69.2, 41.4, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 48.8, 74.8, 48.8], "d": [74.8, 51.6, 140, 51.6, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 59, 3, 59], "b": [3, 62.5, 97, 62.5, 97, 132.5, 3, 132.5], "c": [3, 136, 97, 136, 97, 198, 3, 198], "d": [3, 201.5, 97, 201.5, 97, 267.5, 3, 267.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-2a", "tint": "#3c48a5",
+              "size": [1500, 850],
+              "focus": [50, 60],
+              "tallFocus": [45, 55],
+              "seen": "Night. The lamp is out. A ladder lies on the ground. Tamm sits on his stone with one leg in plaster, stretched out in front of him.",
+              "words": [{"text": "One night he fell off the ladder, and the lamp went *out.*", "at": [25.4, 17.5], "tall": [32, 12], "wide": 27.3, "tallWide": 58}]
+            },
+            {
+              "on": "b",
+              "pic": "walk-2b", "tint": "#a1c072",
+              "size": [1200, 950],
+              "focus": [50, 64],
+              "tallFocus": [50, 60],
+              "seen": "By day. Tamm plays draughts against the soup pot. The pot is winning.",
+              "words": [
+                {"text": "Nobody came by for *eleven* days.", "at": [23.1, 15.5], "tall": [27, 12], "wide": 24.3, "tallWide": 46},
+                {"who": "Tamm", "text": "Your *move.*", "at": [51.7, 28], "tall": [58, 38], "wide": 11.3, "tallWide": 28}
+              ]
+            },
+            {
+              "on": "c",
+              "pic": "walk-2c", "tint": "#83aa9a",
+              "size": [1000, 950],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "Tamm looks the other way. Behind him, in the door of his shed, a blue light has gone on.",
+              "loud": [{"text": "whumm", "at": [30, 14], "tall": [32, 12], "high": 3.2, "tallHigh": 5, "turn": -4, "grow": 0.9, "color": "#5a9bff"}],
+              "words": [{"text": "He had half a lump of glass in his pocket. Then *fingers* came out of it.", "at": [51.7, 80.6], "tall": [60, 86], "wide": 21.3, "tallWide": 46}]
+            },
+            {
+              "on": "d",
+              "pic": "walk-2d", "tint": "#87b993",
+              "size": [1500, 950],
+              "focus": [50, 0],
+              "tallFocus": [50, 50],
+              "seen": "The door is full of blue light. In front of it stands Sessaly, with her hat down over her face. She holds a pot that is tied up in a cloth, and her hands shake.",
+              "words": [
+                {"who": "Tamm", "text": "I fell off the *ladder.*", "at": [75.7, 14.2], "tall": [74, 10], "wide": 15.3, "tallWide": 46, "to": [78, 38]},
+                {"who": "Tamm", "text": "It’s been very *boring.*", "at": [91, 76], "tall": [56, 91], "wide": 13.3, "tallWide": 52, "to": [72, 50]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 312,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 51.2, 4, 51.2], "b": [4, 54, 34.5, 54, 34.5, 86, 4, 86], "c": [37.3, 54, 69.2, 54, 69.2, 86, 37.3, 86], "d": [74.8, 4, 106, 4, 106, 35.3, 74.8, 35.3], "e": [108.8, 4, 140, 4, 140, 35.3, 108.8, 35.3], "f": [74.8, 38.1, 140, 38.1, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 48.5, 64.5, 48.5, 116.5, 3, 116.5], "c": [51.5, 64.5, 97, 64.5, 97, 116.5, 51.5, 116.5], "d": [3, 120, 97, 120, 97, 186, 3, 186], "e": [3, 189.5, 97, 189.5, 97, 249.5, 3, 249.5], "f": [3, 253, 97, 253, 97, 309, 3, 309]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-3a", "tint": "#987974",
+              "size": [1600, 850],
+              "focus": [50, 50],
+              "tallFocus": [45, 55],
+              "seen": "Her house. Tamm sits in the room next to the kitchen, in the dark, with his leg on a chair. In the kitchen she stands at the table, next to a door full of blue light. His coat hangs on its hook, with his boots under it.",
+              "words": [{"text": "From then on he came to *her* house for lunch, through the portal. It was one step.", "at": [16, 24.1], "tall": [38, 15], "wide": 19.3, "tallWide": 68}]
+            },
+            {
+              "on": "b",
+              "pic": "walk-3b", "tint": "#f7be6d",
+              "size": [900, 850],
+              "focus": [50, 50],
+              "seen": "The clock. It is half past twelve.",
+              "words": [{"text": "Half past *twelve.* No bell.", "at": [50, 85.2], "tall": [50, 87], "wide": 24.3, "tallWide": 42}],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "walk-3c", "tint": "#37234e",
+              "size": [1000, 900],
+              "focus": [57, 50],
+              "tallFocus": [52, 50],
+              "seen": "Tamm has lifted his spoon, as one lifts a hat, and waits.",
+              "words": [{"text": "He had been waiting for it as *well.*", "at": [54.9, 14.8], "tall": [50, 13], "wide": 27.3, "tallWide": 42}]
+            },
+            {
+              "on": "d",
+              "pic": "walk-3d", "tint": "#b58252",
+              "size": [1000, 900],
+              "focus": [50, 50],
+              "tallFocus": [40, 50],
+              "seen": "Through the door he sees her. She has her back to him and a hand on the clock.",
+              "words": []
+            },
+            {
+              "on": "e",
+              "pic": "walk-3e", "tint": "#322254",
+              "size": [1000, 900],
+              "focus": [47, 50],
+              "tallFocus": [45, 60],
+              "seen": "Tamm, from behind, with his head to one side.",
+              "words": [
+                {"who": "Tamm", "text": "What *is* it?", "at": [35.2, 8.3], "tall": [32, 14], "wide": 19, "tallWide": 36, "to": [42, 34]},
+                {"who": "Sessaly", "text": "*Nothing.*", "at": [77.9, 29.2], "tall": [78, 30], "wide": 15.3, "tallWide": 30, "to": [108, 44]}
+              ]
+            },
+            {
+              "on": "f",
+              "pic": "walk-3f", "tint": "#624476",
+              "size": [1300, 800],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "He puts the spoon down on a cloth, so that it doesn’t make a sound.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 374,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 52.6, 4, 52.6], "b": [4, 55.4, 38, 55.4, 38, 86, 4, 86], "c": [40.8, 55.4, 69.2, 55.4, 69.2, 86, 40.8, 86], "d": [74.8, 4, 140, 4, 140, 31, 74.8, 31], "e": [74.8, 33.8, 140, 33.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 61, 3, 61], "b": [3, 64.5, 97, 64.5, 97, 128.5, 3, 128.5], "c": [3, 132, 97, 132, 97, 220, 3, 220], "d": [3, 223.5, 97, 223.5, 97, 299.5, 3, 299.5], "e": [3, 303, 97, 303, 97, 371, 3, 371]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-4a", "tint": "#a1c780",
+              "size": [1400, 900],
+              "focus": [50, 50],
+              "tallFocus": [45, 55],
+              "seen": "Tamm is back at his stone. A little way off, in the door of his shed, the portal is on. He has turned his back on it.",
+              "words": [{"text": "She went to look. She never said what she *found.*", "at": [55.1, 15.2], "tall": [50, 11], "wide": 21.3, "tallWide": 74}]
+            },
+            {
+              "on": "b",
+              "pic": "walk-4b", "tint": "#9cdb62",
+              "size": [1100, 900],
+              "focus": [59, 50],
+              "tallFocus": [60, 50],
+              "seen": "He sees her come, far away and on foot, with a stick.",
+              "words": [{"text": "But after that she always *walked.*", "at": [62.1, 84.6], "tall": [50, 90], "wide": 24.3, "tallWide": 50}]
+            },
+            {
+              "on": "c",
+              "pic": "walk-4c", "tint": "#c9b785",
+              "size": [900, 900],
+              "focus": [60, 50],
+              "tallFocus": [55, 60],
+              "seen": "Her boots, from close by. There is mud on them up to the ankles, and on the path around them.",
+              "words": [{"text": "He could see it in her *shoes.*", "at": [40.1, 15.4], "tall": [50, 9], "wide": 21.3, "tallWide": 42}]
+            },
+            {
+              "on": "d",
+              "pic": "walk-4d", "tint": "#91b290",
+              "size": [1900, 760],
+              "focus": [25, 50],
+              "tallFocus": [37, 50],
+              "seen": "Sessaly comes up on foot, with a stick. She goes past the portal in the door of the shed, and doesn’t look at it. Tamm sits on his stone.",
+              "words": [{"text": "Six days. And the portal was five steps from his *stone.*", "at": [17.5, 27.3], "tall": [31, 10], "wide": 21.3, "tallWide": 56}]
+            },
+            {
+              "on": "e",
+              "pic": "walk-4e", "tint": "#a1cb7d",
+              "size": [1100, 950],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "He counts on his fingers.",
+              "words": [{"who": "Tamm", "text": "Six days *here.* And six days *back.*", "at": [51.7, 18.2], "tall": [50, 10], "wide": 24.3, "tallWide": 60}]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 278,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 31.5, 4, 31.5], "b": [4, 34.3, 69.2, 34.3, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 43.2, 74.8, 43.2], "d": [74.8, 46, 140, 46, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 97, 68.5, 97, 128.5, 3, 128.5], "c": [3, 132, 97, 132, 97, 196, 3, 196], "d": [3, 199.5, 97, 199.5, 97, 275.5, 3, 275.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-5a", "tint": "#a3c283",
+              "size": [1900, 720],
+              "focus": [50, 50],
+              "tallFocus": [51, 52],
+              "seen": "The two are on the stone again. Tamm’s leg is in plaster. One hand is on the stone, and holds on to it. Behind him the portal is on.",
+              "words": [{"who": "Tamm", "text": "You’ve got mud up to your *knees.*", "at": [19.8, 37.9], "tall": [27, 20], "wide": 27.3, "tallWide": 46, "to": [50, 20]}]
+            },
+            {
+              "on": "b",
+              "pic": "walk-5b", "tint": "#acac94",
+              "size": [1100, 900],
+              "focus": [50, 0],
+              "tallFocus": [55, 55],
+              "seen": "His hand, on the stone. It holds on.",
+              "words": [{"who": "Tamm", "text": "There’s a *door,* you know.", "at": [29.3, 18], "tall": [32, 15], "wide": 17.3, "tallWide": 52, "to": [74, 4]}]
+            },
+            {
+              "on": "c",
+              "pic": "walk-5c", "tint": "#b9d4be",
+              "size": [1100, 900],
+              "focus": [50, 51],
+              "tallFocus": [50, 60],
+              "seen": "Her hands, in her lap. They have twisted her apron into a knot.",
+              "words": [{"who": "Sessaly", "text": "I like the *walk.*", "at": [51.7, 6.6], "tall": [50, 13], "wide": 27, "tallWide": 46}]
+            },
+            {
+              "on": "d",
+              "pic": "walk-5d", "tint": "#a1ba88",
+              "size": [1200, 1000],
+              "focus": [50, 50],
+              "tallFocus": [45, 50],
+              "seen": "The two of them from behind, with the soup between them.",
+              "words": [
+                {"who": "Tamm", "text": "Did the dog *walk* you?", "at": [86.3, 9.4], "tall": [74, 10], "wide": 19.3, "tallWide": 50, "to": [57, 34]},
+                {"who": "Sessaly", "text": "To the last *house.*", "at": [46.7, 93.5], "tall": [32, 91], "wide": 30, "tallWide": 50, "to": [37, 44]}
+              ]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 112,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-2, -2, 102, -2, 102, 114, -2, 114]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-6", "tint": "#665c81",
+              "size": [1920, 1080],
+              "focus": [50, 50],
+              "tallFocus": [47, 55],
+              "seen": "Night, and the same stone under the same lamp. She has fallen asleep against his shoulder. He is awake, and looks along the path. Halfway, where the windows of Nethering were, it is dark.",
+              "words": [{"text": "He never asked again. She never *said.*", "at": [21.3, 11.2], "tall": [34, 8], "wide": 21.3, "tallWide": 56}]
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 334,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 38.9, 4, 38.9], "b": [4, 41.7, 69.2, 41.7, 69.2, 86, 4, 86], "c": [74.8, 4, 104.8, 4, 104.8, 33.2, 74.8, 33.2], "d": [107.6, 4, 140, 4, 140, 33.2, 107.6, 33.2], "e": [74.8, 36, 140, 36, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 65, 3, 65], "b": [3, 68.5, 97, 68.5, 97, 130.5, 3, 130.5], "c": [3, 134, 97, 134, 97, 204, 3, 204], "d": [3, 207.5, 97, 207.5, 97, 267.5, 3, 267.5], "e": [3, 271, 97, 271, 97, 331, 3, 331]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-7a", "tint": "#d1a45f",
+              "size": [1600, 850],
+              "focus": [50, 50],
+              "tallFocus": [35, 55],
+              "seen": "Years later, in her kitchen. The two of them sit at the table. The door that used to be a portal is only a door again.",
+              "words": [
+                {"text": "They got *old.*", "at": [11.3, 31.8], "tall": [18, 11], "wide": 13.3, "tallWide": 27},
+                {"who": "Tamm", "text": "You never bring any of that *cheese* now.", "at": [71.3, 23.8], "tall": [56, 24], "wide": 30.3, "tallWide": 60, "to": [33, 46]}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "walk-7b", "tint": "#e1a56a",
+              "size": [1200, 850],
+              "focus": [50, 50],
+              "seen": "Her hands, which are gray by now. The knife stops in the bread.",
+              "words": [],
+              "tallFocus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "walk-7c", "tint": "#dea756",
+              "size": [1000, 850],
+              "focus": [49, 50],
+              "tallFocus": [45, 50],
+              "seen": "Sessaly from behind. She doesn’t turn around.",
+              "words": [{"who": "Sessaly", "text": "They were *out.*", "at": [65.8, 12.8], "tall": [72, 18], "wide": 17.3, "tallWide": 40, "to": [42, 42]}]
+            },
+            {
+              "on": "d",
+              "pic": "walk-7d", "tint": "#eeac5d",
+              "size": [1100, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "His hand, with a spoon. He goes on eating.",
+              "words": [{"who": "Tamm", "text": "*Shame.*", "at": [74.7, 68.7], "tall": [76, 86], "wide": 13.3, "tallWide": 28, "to": [104, 50]}]
+            },
+            {
+              "on": "e",
+              "pic": "walk-7e", "tint": "#dea564",
+              "size": [1500, 850],
+              "focus": [50, 50],
+              "tallFocus": [50, 50],
+              "seen": "Two bowls, two gray hands, and one spoon. He holds it out to her.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "diner",
+          "high": 360,
+          "wide": {"a": [4, 4, 34.4, 4, 34.4, 36.7, 4, 36.7], "b": [37.2, 4, 69.2, 4, 69.2, 36.7, 37.2, 36.7], "c": [4, 39.5, 69.2, 39.5, 69.2, 86, 4, 86], "d": [74.8, 4, 140, 4, 140, 55.9, 74.8, 55.9], "e": [74.8, 58.7, 140, 58.7, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 79, 3, 79], "b": [3, 82.5, 97, 82.5, 97, 158.5, 3, 158.5], "c": [3, 162, 97, 162, 97, 218, 3, 218], "d": [3, 221.5, 97, 221.5, 97, 283.5, 3, 283.5], "e": [3, 287, 97, 287, 97, 357, 3, 357]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-8a", "tint": "#d3a165",
+              "size": [1000, 1050],
+              "focus": [50, 50],
+              "tallFocus": [60, 55],
+              "seen": "An apron on a hook, and nobody in it. A piece of paper looks out of its pocket.",
+              "words": [{"text": "One winter only her *apron* was left. The letter was in it.", "at": [52.6, 81.5], "tall": [36, 88], "wide": 27.3, "tallWide": 44}]
+            },
+            {
+              "on": "b",
+              "pic": "walk-8b", "tint": "#dddea6",
+              "size": [1050, 1050],
+              "focus": [50, 50],
+              "tallFocus": [50, 20],
+              "seen": "His hands hold the letter. A door has two sides. There were 214 of them. Watch yours.",
+              "words": [{"text": "She had written to everybody *else.*", "at": [45, 79.1], "tall": [50, 90], "wide": 27.3, "tallWide": 44}]
+            },
+            {
+              "on": "c",
+              "pic": "walk-8c", "tint": "#eeb775",
+              "size": [1100, 850],
+              "focus": [50, 50],
+              "seen": "He has folded it, the way it was.",
+              "words": [],
+              "tallFocus": [55, 50]
+            },
+            {
+              "on": "d",
+              "pic": "walk-8d", "tint": "#c2955c",
+              "size": [1000, 850],
+              "focus": [50, 50],
+              "tallFocus": [40, 60],
+              "seen": "A pair of good shoes by the front door, and a stick.",
+              "words": []
+            },
+            {
+              "on": "e",
+              "pic": "walk-8e", "tint": "#ba9047",
+              "size": [1900, 750],
+              "focus": [50, 50],
+              "tallFocus": [48, 60],
+              "seen": "Tamm from behind, in the door. His hair is white. A path goes on in front of him, to the steps of the bridge. It is pale by now, without its blue, and a piece of it is missing.",
+              "words": [{"text": "It was the first time that anybody had *told* him.", "at": [17.5, 27], "tall": [31, 12], "wide": 21.3, "tallWide": 56}]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 306,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 39, 4, 39], "b": [4, 41.8, 37.2, 41.8, 37.2, 62.9, 4, 62.9], "c": [40, 41.8, 69.2, 41.8, 69.2, 62.9, 40, 62.9], "d": [4, 65.7, 34.5, 65.7, 34.5, 86, 4, 86], "e": [37.3, 65.7, 69.2, 65.7, 69.2, 86, 37.3, 86], "f": [74.8, 4, 140, 4, 140, 32.2, 74.8, 32.2], "g": [74.8, 35, 140, 35, 140, 63.2, 74.8, 63.2], "h": [74.8, 66, 108.3, 66, 108.3, 86, 74.8, 86], "i": [111.1, 66, 140, 66, 140, 86, 111.1, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 59, 3, 59], "b": [3, 62.5, 48.5, 62.5, 48.5, 100.5, 3, 100.5], "c": [51.5, 62.5, 97, 62.5, 97, 100.5, 51.5, 100.5], "d": [3, 104, 97, 104, 97, 160, 3, 160], "e": [3, 163.5, 48.5, 163.5, 48.5, 201.5, 3, 201.5], "f": [51.5, 163.5, 97, 163.5, 97, 201.5, 51.5, 201.5], "g": [3, 205, 48.5, 205, 48.5, 243, 3, 243], "h": [51.5, 205, 97, 205, 97, 243, 51.5, 243], "i": [3, 246.5, 97, 246.5, 97, 302.5, 3, 302.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-9a", "tint": "#8f8470",
+              "size": [1200, 720],
+              "focus": [50, 59],
+              "tallFocus": [45, 60],
+              "seen": "Evening. A portal stands next to the path, full of blue light. In front of it, on a stool, sits an old man in a blue coat, with his back to us.",
+              "words": [{"text": "He went to the next village that had a portal, and sat down next to it for the *night.*", "at": [19.8, 50], "tall": [50, 16], "wide": 24.3, "tallWide": 74}]
+            },
+            {
+              "on": "b",
+              "pic": "walk-9b", "tint": "#98826a",
+              "size": [1200, 720],
+              "focus": [50, 50],
+              "seen": "The next year. The same portal, and the same stool. He is still sitting there.",
+              "words": [{"text": "If the Muster came, somebody would be *awake.*", "at": [38.9, 28.7], "tall": [50, 23], "wide": 24.3, "tallWide": 42}],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "c",
+              "pic": "walk-9c", "tint": "#937f6f",
+              "size": [1200, 720],
+              "focus": [18, 50],
+              "tallFocus": [75, 60],
+              "seen": "The next year. Somebody small has come and sits down on the other side: a toad. The old man has taken his cap off.",
+              "words": [
+                {"who": "Tamm", "text": "Evening, *Obb.*", "at": [20.2, 17.8], "tall": [70, 16], "wide": 13.3, "tallWide": 30, "to": [62, 34]},
+                {"who": "The toad", "text": "Who’s *Obb?*", "at": [71.1, 55.4], "tall": [26, 44], "wide": 19, "tallWide": 26, "to": [15, 60]}
+              ]
+            },
+            {
+              "on": "d",
+              "pic": "walk-9d", "tint": "#91876e",
+              "size": [1200, 720],
+              "focus": [50, 50],
+              "tallFocus": [40, 60],
+              "seen": "The next year. The toad has come back.",
+              "words": [{"who": "Tamm", "text": "He used to ring the *bell.*", "at": [25.9, 24.1], "tall": [76, 20], "wide": 17.3, "tallWide": 44, "to": [62, 34]}]
+            },
+            {
+              "on": "e",
+              "pic": "walk-9e", "tint": "#998468",
+              "size": [1200, 720],
+              "focus": [50, 50],
+              "seen": "The next year. There is somebody with a long neck as well.",
+              "words": [{"text": "The next year there were *three* of them.", "at": [45.1, 23.3], "tall": [50, 17], "wide": 27.3, "tallWide": 42}],
+              "tallFocus": [45, 60]
+            },
+            {
+              "on": "f",
+              "pic": "walk-9f", "tint": "#8f7969",
+              "size": [1200, 720],
+              "focus": [50, 54],
+              "seen": "The next year. There are four of them.",
+              "words": [{"text": "Each of them had come home to an empty village *once.*", "at": [31.9, 29.6], "tall": [50, 23], "wide": 27.3, "tallWide": 42}],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "g",
+              "pic": "walk-9g", "tint": "#8d7969",
+              "size": [1200, 720],
+              "focus": [50, 54],
+              "seen": "The next year. There are five.",
+              "words": [{"text": "They sang a little, to stay *awake.*", "at": [26.2, 29.6], "tall": [50, 17], "wide": 19.3, "tallWide": 42}],
+              "tallFocus": [45, 60]
+            },
+            {
+              "on": "h",
+              "pic": "walk-9h", "tint": "#967561",
+              "size": [1200, 720],
+              "focus": [50, 100],
+              "seen": "The next year. There are six. The toad has moved over to him.",
+              "words": [
+                {"who": "The toad", "text": "Go to bed, *Tamm.*", "at": [23.6, 18.7], "tall": [27, 46], "wide": 17.3, "tallWide": 28, "to": [46, 62]},
+                {"who": "Tamm", "text": "In a *minute.*", "at": [69.7, 87], "tall": [72, 14], "wide": 24, "tallWide": 28, "to": [62, 34]}
+              ],
+              "tallFocus": [50, 60]
+            },
+            {
+              "on": "i",
+              "pic": "walk-9i", "tint": "#957263",
+              "size": [1200, 720],
+              "focus": [50, 50],
+              "tallFocus": [45, 60],
+              "seen": "The next year. The others have come. On the stool lies a blue cap.",
+              "words": [{"who": "The toad", "text": "Good night, *Tamm.*", "at": [38.5, 18.7], "tall": [24, 18], "wide": 19.3, "tallWide": 40, "to": [46, 62]}]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 208,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 122, 3, 122], "b": [3, 125.5, 97, 125.5, 97, 204.5, 3, 204.5]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "walk-10a", "tint": "#21407f",
+              "size": [1500, 1250],
+              "focus": [49, 50],
+              "tallFocus": [45, 60],
+              "seen": "A dark hall. In it stands a door full of blue light, much larger than anybody. Just inside of it, from behind, stands somebody small in a blue coat and a blue cap, with a lamp.",
+              "words": [
+                {"text": "They went on without him. For *millions* of years there were too many portals, and too few of them.", "at": [34.4, 20.7], "tall": [50, 11], "wide": 43.3, "tallWide": 84},
+                {"text": "Then there were no more *open* ones. Only a few were kept, and at each of those there is *somebody,* just inside. Nobody comes through *unseen.*", "at": [75.6, 46], "tall": [50, 30], "wide": 30.3, "tallWide": 84},
+                {"text": "You’ve heard them. It’s the *humming.*", "at": [51.6, 94.2], "tall": [50, 93], "wide": 27.3, "tallWide": 66}
+              ]
+            },
+            {
+              "on": "b",
+              "pic": "walk-10b", "tint": "#e4a55a",
+              "size": [1000, 1250],
+              "focus": [100, 50],
+              "tallFocus": [60, 60],
+              "seen": "A kitchen. A ladle hangs on its hook. On the table lies a piece of paper, and a hand with a pencil draws on it: two hands that tie a cloth around a pot.",
+              "words": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

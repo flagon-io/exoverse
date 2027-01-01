@@ -1,0 +1,13 @@
+{
+  "region": "US-AL",
+  "name": "Alabama",
+  "city": "Montgomery",
+  "at": [32.37775, -86.30028],
+  "building": {
+    "name": "Alabama State Capitol",
+    "wide": 370,
+    "deep": 265,
+    "turn": 86.5,
+    "style": "dome"
+  }
+}

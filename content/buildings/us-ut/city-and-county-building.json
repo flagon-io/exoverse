@@ -1,0 +1,335 @@
+{
+  "id": "w33155164",
+  "name": "Salt Lake City and County Building",
+  "year": 1894,
+  "say": "Utah's constitution was written in it. On top of the clock tower, 256 feet up, stands Columbia.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "City & County Building (3)", "by": "Tamanoeconomico", "license": "CC BY-SA 4.0", "at": "https://commons.wikimedia.org/wiki/File:City_%26_County_Building_(3).jpg" }
+  ],
+  "fronts": {
+    "wall": {
+      "wall": "#b4aea4",
+      "of": "ashlar",
+      "glass": "#414a55",
+      "bay": 10,
+      "floor": 19,
+      "pane": [0.5, 0.62],
+      "below": 6,
+      "above": 6,
+      "arch": true,
+      "cap": { "high": 3, "out": 1.8, "color": "#c5bfb4" }
+    },
+    "arches": {
+      "wall": "#b4aea4",
+      "of": "ashlar",
+      "glass": "#3a4048",
+      "bay": 10,
+      "floor": 32,
+      "pane": [0.62, 0.8],
+      "above": 4,
+      "arch": true,
+      "cap": { "high": 3, "out": 1.8, "color": "#c5bfb4" }
+    },
+    "tower": {
+      "wall": "#bbb5aa",
+      "of": "ashlar",
+      "glass": "#414a55",
+      "bay": 8,
+      "floor": 18,
+      "pane": [0.42, 0.56],
+      "below": 8,
+      "above": 5,
+      "cap": { "high": 4, "out": 2, "color": "#cac4b9" }
+    },
+    "turret": {
+      "wall": "#bbb5aa",
+      "of": "ashlar",
+      "glass": "#414a55",
+      "bay": 5,
+      "floor": 19,
+      "pane": [0.5, 0.6],
+      "below": 6,
+      "above": 5,
+      "cap": { "high": 2.4, "out": 1.2, "color": "#cac4b9" }
+    },
+    "belfry": {
+      "wall": "#aea89e",
+      "of": "ashlar",
+      "cap": { "high": 4, "out": 2.4, "color": "#cac4b9" }
+    },
+    "lead": {
+      "wall": "#aea89e",
+      "of": "ashlar",
+      "glass": "#3a4048",
+      "bay": 7,
+      "floor": 22,
+      "pane": [0.5, 0.7],
+      "arch": true
+    }
+  },
+  "masses": [
+    {
+      "to": 82,
+      "front": "wall",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" },
+      "at": [-55, -131, 55, 131]
+    },
+    {
+      "at": [-70, -24, 70, 24],
+      "to": 100,
+      "front": "arches",
+      "top": { "kind": "gable", "rise": 20, "color": "#8296a6", "to": "e" }
+    },
+    {
+      "at": [-66, -137, -38, -95],
+      "to": 96,
+      "front": "wall",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" }
+    },
+    {
+      "at": [-74, -44, -50, -22],
+      "to": 113,
+      "front": "tower",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" }
+    },
+    {
+      "round": [-55, -69, 9],
+      "to": 88,
+      "front": "turret"
+    },
+    {
+      "at": [-66, 95, -38, 137],
+      "to": 96,
+      "front": "wall",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" }
+    },
+    {
+      "at": [-74, 22, -50, 44],
+      "to": 113,
+      "front": "tower",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" }
+    },
+    {
+      "round": [-55, 69, 9],
+      "to": 88,
+      "front": "turret"
+    },
+    {
+      "at": [38, -137, 66, -95],
+      "to": 96,
+      "front": "wall",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" }
+    },
+    {
+      "at": [50, -44, 74, -22],
+      "to": 113,
+      "front": "tower",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" }
+    },
+    {
+      "round": [55, -69, 9],
+      "to": 88,
+      "front": "turret"
+    },
+    {
+      "at": [38, 95, 66, 137],
+      "to": 96,
+      "front": "wall",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" }
+    },
+    {
+      "at": [50, 22, 74, 44],
+      "to": 113,
+      "front": "tower",
+      "top": { "kind": "hip", "rise": 20, "color": "#8296a6" }
+    },
+    {
+      "round": [55, 69, 9],
+      "to": 88,
+      "front": "turret"
+    },
+    {
+      "at": [-21, -21, 21, 21],
+      "to": 150,
+      "front": "tower",
+      "from": 80
+    },
+    {
+      "at": [-18, -18, 18, 18],
+      "to": 204,
+      "front": "belfry",
+      "cover": "#8296a6",
+      "from": 150
+    },
+    {
+      "round": [0, 0, 14],
+      "to": 228,
+      "front": "lead",
+      "top": { "kind": "dome", "rise": 8, "color": "#8296a6" },
+      "from": 204
+    }
+  ],
+  "things": [
+    {
+      "kind": "spire",
+      "at": [-55, -69],
+      "to": 110,
+      "wide": 21,
+      "sides": 12,
+      "color": "#8296a6",
+      "from": 88
+    },
+    {
+      "kind": "mast",
+      "at": [-62, -33],
+      "to": 143,
+      "wide": 0.8,
+      "color": "#5d564e",
+      "from": 131
+    },
+    {
+      "kind": "spire",
+      "at": [-16, -16],
+      "to": 224,
+      "wide": 8,
+      "sides": 8,
+      "color": "#8296a6",
+      "from": 204
+    },
+    {
+      "kind": "spire",
+      "at": [-55, 69],
+      "to": 110,
+      "wide": 21,
+      "sides": 12,
+      "color": "#8296a6",
+      "from": 88
+    },
+    {
+      "kind": "mast",
+      "at": [-62, 33],
+      "to": 143,
+      "wide": 0.8,
+      "color": "#5d564e",
+      "from": 131
+    },
+    {
+      "kind": "spire",
+      "at": [-16, 16],
+      "to": 224,
+      "wide": 8,
+      "sides": 8,
+      "color": "#8296a6",
+      "from": 204
+    },
+    {
+      "kind": "spire",
+      "at": [55, -69],
+      "to": 110,
+      "wide": 21,
+      "sides": 12,
+      "color": "#8296a6",
+      "from": 88
+    },
+    {
+      "kind": "mast",
+      "at": [62, -33],
+      "to": 143,
+      "wide": 0.8,
+      "color": "#5d564e",
+      "from": 131
+    },
+    {
+      "kind": "spire",
+      "at": [16, -16],
+      "to": 224,
+      "wide": 8,
+      "sides": 8,
+      "color": "#8296a6",
+      "from": 204
+    },
+    {
+      "kind": "spire",
+      "at": [55, 69],
+      "to": 110,
+      "wide": 21,
+      "sides": 12,
+      "color": "#8296a6",
+      "from": 88
+    },
+    {
+      "kind": "mast",
+      "at": [62, 33],
+      "to": 143,
+      "wide": 0.8,
+      "color": "#5d564e",
+      "from": 131
+    },
+    {
+      "kind": "spire",
+      "at": [16, 16],
+      "to": 224,
+      "wide": 8,
+      "sides": 8,
+      "color": "#8296a6",
+      "from": 204
+    },
+    {
+      "kind": "clock",
+      "side": "n",
+      "at": [0, -18],
+      "y": 182,
+      "wide": 20,
+      "color": "#f4efe2"
+    },
+    {
+      "kind": "clock",
+      "side": "s",
+      "at": [0, 18],
+      "y": 182,
+      "wide": 20,
+      "color": "#f4efe2"
+    },
+    {
+      "kind": "clock",
+      "side": "e",
+      "at": [18, 0],
+      "y": 182,
+      "wide": 20,
+      "color": "#f4efe2"
+    },
+    {
+      "kind": "clock",
+      "side": "w",
+      "at": [-18, 0],
+      "y": 182,
+      "wide": 20,
+      "color": "#f4efe2"
+    },
+    {
+      "kind": "spire",
+      "at": [0, 0],
+      "to": 246,
+      "wide": 12,
+      "sides": 8,
+      "color": "#8296a6",
+      "from": 232
+    },
+    {
+      "kind": "mast",
+      "at": [0, 0],
+      "to": 253,
+      "wide": 2.6,
+      "color": "#6f6a5e",
+      "from": 243
+    },
+    {
+      "kind": "ball",
+      "at": [0, 0],
+      "y": 254.4,
+      "wide": 3,
+      "color": "#6f6a5e"
+    }
+  ]
+}

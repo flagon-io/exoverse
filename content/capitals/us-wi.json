@@ -1,0 +1,13 @@
+{
+  "region": "US-WI",
+  "name": "Wisconsin",
+  "city": "Madison",
+  "at": [43.0747, -89.38417],
+  "building": {
+    "name": "Wisconsin State Capitol",
+    "wide": 380,
+    "deep": 377,
+    "turn": -44,
+    "style": "dome"
+  }
+}

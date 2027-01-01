@@ -1,0 +1,14 @@
+{
+  "region": "US-UT",
+  "name": "Utah",
+  "city": "Salt Lake City",
+  "at": [40.77743, -111.88822],
+  "building": {
+    "name": "Utah State Capitol Building",
+    "wide": 409,
+    "deep": 222,
+    "turn": 0,
+    "style": "dome",
+    "drawn": "capitol"
+  }
+}

@@ -1,0 +1,169 @@
+# The engine
+
+What draws and runs the game in the browser: three.js for the graphics card, and everything else our own. This says what goes where, who owns what, and what a picture may cost.
+
+## Layers
+
+`web/play/src` is six folders, and each may only use those above it. `tests/layers.test.ts` checks that.
+
+| Folder | What is in it | Knows about |
+|---|---|---|
+| `rules/` | What is so: homes, the earth, space, the story, prices, how one walks. Runs without a screen, and most of it exists on the server as well | nothing else |
+| `engine/` | How anything gets on the screen, into the speakers and out of the keys: `render`, `paint`, `sound`, `input`, `base` | rules |
+| `state/` | What this browser knows right now: who is playing, the story so far, the line to the server | rules, engine |
+| `scene/` | What things look like and how they move: `people`, `homes`, `things`, `earth`, `space`, `vehicles`, `light`, `kit` | rules, engine, state |
+| `game/`, `universes/` | What happens: walking, flying, building, quests, the places one goes to. A universe is a folder with its ground (`inside.ts`) and its shape from afar (`outside.ts`) | all of the above |
+| `ui/`, `app/` | Everything made of HTML, and the only place for `.tsx`. `app/` has the pages | all of it |
+
+- A file that draws ends in `.ts` when it draws in 3D and in `.tsx` when it draws in HTML, and the two never share a folder.
+- A test lies next to what it tests. One about several folders lies in `tests/`.
+- 19 files still reach up a layer. They are listed in `tests/layers.owed.json`, which may only get shorter.
+- **It is `rules` and not `world`,** as there are many worlds. What is true in all universes is in `rules/`; what is only true in one belongs in the folder of that universe.
+
+## Who owns what
+
+There is one of each of these, and whoever needs it asks for it.
+
+| What | Where | Note |
+|---|---|---|
+| The renderer, two cameras (from outside, and through the eyes) | `ui/Stack.tsx` | Should move to `engine/render`: it isn't about HTML |
+| Light: the sun and its shadow, three sides, the sky, the torch | `ui/Stack.tsx`; its color and hour from `scene/light/daylight.ts` | The hour comes from the server. No thing brings a light of its own: lamps are paint that shines, and `lamplight.ts` |
+| Ink, dots and the last pass | `engine/render/pen.ts` | |
+| How much of a picture there is | `engine/render/quality.ts`, moved by `pace.ts` | Everybody reads it, nobody else writes it |
+| Shaders, and when they are ready | `engine/render/programs.ts` | |
+| Sound | `engine/sound` | One `AudioContext` |
+| Keys, controller, touch | `engine/input` | All three end up as the same keys |
+
+## One picture
+
+1. **Time.** How long since the last one, at most a tenth of a second.
+2. **Input,** then **the player** and whatever they ride.
+3. **The world around them:** what has to be loaded or let go of, doors, people, cars, weather.
+4. **The camera,** which comes after everybody has moved, or things would tremble.
+5. **Light,** and the shadow where something moved.
+6. **The picture:** `pen.ts` draws the scene, notes which way every surface faces, finds the lines, prints the page, and smooths it.
+
+## What it may cost
+
+The game has to run well on a laptop without a graphics card of its own. We measure on Intel's UHD 770, which is about what is in one, at 1424 by 805:
+
+| | Before | Now |
+|---|---|---|
+| In front of the house | 16 pictures a second | 35 |
+| In a park in the middle of a city | 13 | 42 |
+| Walking there | 14 | 40 |
+
+These are what it does by itself, after a few seconds. What helped, in order of how much (2026-12-29):
+
+| What | Saved, of 76 ms |
+|---|---|
+| Neighbors' furniture is no longer drawn from where nobody can see through a window | 18 ms |
+| Four looks at each dot given up, as the last pass smooths edges as well (only on slow machines) | 13 ms |
+| Which way a surface faces is written down once instead of worked out 15 times for each dot, and the ink is three small programs instead of a large one, which this chip runs at half the speed | 6 ms |
+| Towns are plainer far away; corners that are the same are sent once; strips on the ground go where they are thinner than a dot | 1 to 5 ms, by the place |
+
+**The homes of others** (`expect` in `neighborhood.ts`) are built two at a time, the closest first, and their furniture comes in once all of them stand. Before, all began at once, each waited for one worker that joins walls, and was shown when the last lamp hung. Until one is there the house of the map stands in for it and is the bar that fills, dark and then green (`scene/homes/pending.ts`): a ring over the roof was lost from high up. Three neighbors, in seconds after the page was opened, in development, 2026-12-31:
+
+| | Before | Now |
+|---|---|---|
+| The first stands | 13.4 | 6.7 |
+| The last stands | 17.3 | 8.8 |
+| The last is furnished | 18.9 | 10.7 |
+
+A house itself takes 1 to 2.5 seconds. What took longer was that it only began once its street was drawn, so now it begins as soon as the map of the street is there (`begin`). The street one is going to is drawn before its neighbors, even if its map comes last. In front of a door the curtain goes up once 300 feet around it stand, and the hills come in behind. An address in another town, in seconds after the click, built for release, 2026-12-31:
+
+| | Before | Now |
+|---|---|---|
+| Its house stands | 5.4 | 3.0 |
+| The curtain goes up | more than 9 | 5.2 |
+
+**Drawing a tile of a town** (`drawTile` in `sketch.ts`, in a worker) takes 0.2 to 3.4 seconds on a fast computer. It asked of every building, plot and street where it only needed those close by (`rules/base/spots.ts`). Now it asks these, and what it draws is the same to the last bit. Nine tiles each, one after the other, 2026-12-30:
+
+| City | Before | Now | Saved |
+|---|---|---|---|
+| New York | 5.6 s | 5.2 s | 7% |
+| Paris | 9.2 s | 8.3 s | 10% |
+| San Francisco | 10.7 s | 9.5 s | 11% |
+| Tokyo | 14.4 s | 11.2 s | 22% |
+
+Most of it came from the plots around shops. The same for the street that each guessed house looks at (`rough`) was tried and saved nothing.
+
+**The ladder.** `LADDER` in `quality.ts` has six steps. A machine that is slow goes down one or two at a time until it is quick enough, remembers where that was, and tries the next one up now and then. Where nothing on it
+helps, the picture is not what is slow, and it goes back up. What goes first is what one sees least. Ink, paint and doors are on every step, and so are people, only fewer strangers of a crowd on the last three ([a crowd](#a-crowd)).
+
+**How something gets plainer with the distance.** Whoever draws a piece of a town with a `Solid` can say `near(() => …)` for what nobody can tell from far away, and `far(() => …)` for what stands in for it. What is thinner than half a
+foot is left out by itself. Both are in the same list of corners, sorted so that either is one stretch of it, so nothing is loaded or swapped when one gets closer.
+
+**When adding something:**
+
+- Measure on the small chip before saying it is quick: Chrome started with `--force_low_power_gpu` uses it on a computer that has two. A timer on the graphics card (`EXT_disjoint_timer_query_webgl2`) says what a pass costs. Pictures a second only say what the slowest part is.
+- Compare in one go, switching back and forth. Two runs differ by a fifth, as the chip changes its speed.
+- A shader that grows can suddenly take twice as long. Two passes are often quicker than one.
+- Anything that can be seen from more than a few hundred feet needs a plainer self, and anything indoors has to go when nobody can look in.
+
+### A street full of homes
+
+- **A home is there in full only from close by.** From 440 feet on it is its outside alone: the same walls, windows, roof and plants, made by the same code, but without rooms, and poured into at most four shapes instead of sixty (`scene/homes/afar.ts`). It is built in full again within 300 feet. What is there stays until the other one is done, so nothing pops (`change` in `neighborhood.ts`).
+- **Joining walls** (`rules/base/weld.ts`) takes a fourth of the time it did, with the same result to the last digit.
+- **The browser keeps the plans of the homes it has seen** (`state/seen.ts`), so a street one knows is there without asking for any of them. The map gives each home a mark that changes whenever the home does, or the server. There is room for 500. When it is full, those farthest from one's own home and from where one is go first, and what is around one's own home counts as four times closer (`rules/earth/keeping.ts`). Whoever signs out takes all of it along.
+- **When somebody changes clothes,** only they are drawn again, and not everybody around.
+
+Forty homes around one's own, outdoors, in a browser of its own, December 31, 2026:
+
+| | Before | Now |
+|---|---|---|
+| The last one stands | 25 s | 9 to 14 s |
+| Pictures a second on a large card | 58 at 0.60 of the sharpness | 84 to 115 at full sharpness |
+| Draw calls | 744 | about 430 |
+| Memory | 755 MB | about 420 MB |
+| Homes asked for on a second visit | 40 | 0 |
+
+### A crowd
+
+The server has no more than 60 or so strangers in one spot ([copies](server.md#when-a-place-is-full)), or as many as its owner allows. However many players stand around, a browser draws no more than it can (`rules/play/crowd.ts`, `game/company.ts`):
+
+| | On most computers | On a small one |
+|---|---|---|
+| People with all they have | the closest 12, within 150 feet | 5, within 90 |
+| People as one plain shape | 120 more | 50 more |
+| Ships in full, and from afar | 6 and 80 | 2 and 30 |
+| Names | 30 | 15 |
+
+- **One's own people come first:** friends, housemates, one's party and whoever shares one's ship. They count as half as far away, none of them is left out for a stranger, and they always have their name.
+- **A computer that can't keep up draws fewer strangers.** The last three steps of the ladder take 0.8, 0.55 and 0.35 of these numbers (`crowd` in `quality.ts`).
+- **Nobody flickers between two ways of being drawn.** Whoever is drawn in full counts as a little closer than they are.
+- **Whoever comes fades in,** in 0.7 seconds, and fades out as they leave (`engine/render/fade.ts`). A figure first fills in its depth and then its paint, so one never looks through a shirt at an arm. Their ink gets fainter along with them, and the name comes once half of them is there.
+- **New figures are made for 2 ms a picture,** the closest first, so that a hundred who come at once don't stop the game.
+- **Ships of the same kind share one shape from afar** (`scene/vehicles/distant.ts`).
+
+A hundred made-up players around one, half of them with a ship, December 31, 2026:
+
+| | Before | Now |
+|---|---|---|
+| Pictures a second on a large card | 13 to 18, at 0.60 of the sharpness | 70 to 83, at full sharpness, and 47 for the first seconds |
+| On the small chip | 11 to 16 | 40 to 43 |
+| Draw calls on a large card | 1991 to 3143 | 839 to 1194 |
+| Longest stop as they come | 657 ms, on the small chip 1084 | 73 ms, on the small chip 68 |
+
+**A small computer** is one with four threads or 4 GB, or less (`engine/base/machine.ts`). It starts fewer workers for the map, the far land and the walls, and homes are there in full from 200 feet on instead of 300. A browser never says more than 8 GB, and some don't say at all: then the threads decide.
+
+### Until the title is there
+
+The server answers within a fraction of a second; the rest is the browser's work, one thing after the other. So the title only waits for what it shows. The house is closed there, so its furniture and the light of its lamps are worked out once the street stands, or under the curtain for whoever plays at once (`ui/Stack.tsx`). The first hills are laid out once for all of their pieces and not once for each. One's own street, from opening the page to the menu, went from 5.9 to 2.7 seconds on a fast desktop. A browser that was there before shows its last picture of the street after a tenth of a second.
+
+## The map in Explore
+
+- **Great squares first.** The far map (`scene/earth/quilt.ts`) asks for the coarse square before the fine ones, keeps the whole globe in memory, and lets the small squares stand until the great one is there. Nothing is taken away before what replaces it is drawn.
+- **What is no longer in view is no longer fetched.** Panning cancels the squares, hills and streets that were on their way.
+- **A block of streets appears as a whole,** once everything on it stands, and the far map dissolves off it.
+- **The camera slides along walls** close to the ground and is lifted over roofs further up (`rules/base/push.ts`, `game/explore.ts`). In the places next door it also keeps to where there is something to see.
+- **The title and Explore share one stage and one camera.** Whatever the title does to the camera late, it must not do while Explore is open: that once switched off turning for a whole visit.
+- **A shop's glass door is shut** until its room is set up behind it.
+
+## What is still wrong with it
+
+- The renderer, cameras and light live in a React component.
+- Nine small windows (drafts, the wardrobe, the shop, previews) make a renderer of their own and copy the light. They should share one stage.
+- About ten files write to the camera, and some 45 ask for pictures by themselves. There should be one loop with the order above.
+- `game/voyage.ts`, `game/play.ts` and `scene/homes/model.ts` are far too long.
+- Every universe is in the first download. They should load when somebody goes there, from a list where each says its name, its ground, its rules, its sky and its games. That comes first, as [the town in the margin and the blocks](worlds.md#a-town-in-the-margin) need it.

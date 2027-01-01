@@ -1,0 +1,14 @@
+{
+  "region": "US-NJ",
+  "name": "New Jersey",
+  "city": "Trenton",
+  "at": [40.22024, -74.7701],
+  "building": {
+    "name": "New Jersey State House",
+    "wide": 412,
+    "deep": 250,
+    "turn": -71,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

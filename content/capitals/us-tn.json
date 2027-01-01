@@ -1,0 +1,13 @@
+{
+  "region": "US-TN",
+  "name": "Tennessee",
+  "city": "Nashville",
+  "at": [36.16583, -86.78424],
+  "building": {
+    "name": "Tennessee State Capitol",
+    "wide": 271,
+    "deep": 163,
+    "turn": 61.5,
+    "style": "cupola"
+  }
+}

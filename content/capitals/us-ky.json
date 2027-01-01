@@ -1,0 +1,13 @@
+{
+  "region": "US-KY",
+  "name": "Kentucky",
+  "city": "Frankfort",
+  "at": [38.18673, -84.87539],
+  "building": {
+    "name": "Kentucky State Capitol",
+    "wide": 408,
+    "deep": 183,
+    "turn": 6,
+    "style": "dome"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "region": "US-NH",
+  "name": "New Hampshire",
+  "city": "Concord",
+  "at": [43.20691, -71.53814],
+  "building": {
+    "name": "New Hampshire State House",
+    "wide": 189,
+    "deep": 161,
+    "turn": -17.5,
+    "style": "dome",
+    "dome": "#d9a93a"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "may": [
+    { "id": "look", "name": "Look at your homes", "text": "See your homes and drafts, the shape of your lot, and how much money you have", "tools": ["my_homes", "building_guide", "get_home", "look_at_plot", "see_home", "shop"] },
+    { "id": "homes", "name": "Build and design", "text": "Walls, floors, doors, paint, the yard and free furniture. It costs nothing, and your home only changes when you say so", "tools": ["save_home", "change_home", "ready"] },
+    { "id": "buy", "name": "Buy furniture", "text": "Pay for the big pieces with money you have in the game. Never with real money", "tools": ["buy_furniture"] },
+    { "id": "street", "admins": true, "name": "Build a street", "text": "Find an address, read the lots and fences around it, and put homes on lots that nobody has claimed, as Exoverse. Whoever plays here sees them at once", "tools": ["find_address", "look_at_street", "see_street", "put_on_lot", "take_off_lot"] }
+  ],
+  "never": [
+    "Learn from us where you live, your email or your password",
+    "Play for you: no quests, no travel, no work",
+    "Change the home you walk around in before you say yes, or touch anybody else’s"
+  ],
+  "paste": "Read {read} and follow it.\nStop when I need to sign in.\nThen ask me where my house is, and find out what is public about it: the lot, the size, plans, old listings, and how it looks from above and from the street. Use my browser if you can.\nFind photos of the front yourself, close enough to see the trim, the stone and the porch, and build a first version without asking me more. Then show me what you found and what you guessed, and I tell you what looks wrong.",
+  "yourself": [
+    "Connect yourself. Find the program you are below, and run or write down what stands there. If you can’t, as in a chat in a browser, show the player the steps for theirs and wait.",
+    "Signing in opens the player’s browser. Stop there: only they can say what you may do.",
+    "Call my_homes. If you have no such tool yet, ask the player to start you again, and go on from here.",
+    "Call building_guide before you build anything.",
+    "Ask whether you are to build a real house, or one they make up. For a real one of their own, ask for the address and whether you may look it up. If they would rather not say, go on with what they give you.",
+    "Look it up yourself before you ask for more: public records, the lot, old listings with photos and plans, and views from above and from the street. If you can use their browser, do. Get close pictures of the front yourself: the porch, the door, each group of windows, the stone and the trim. The guide says where to look.",
+    "Build a first version as a draft from what you found: an address is enough for that. Go through the front window by window, as the guide says, and hold it against the photos with see_home until nothing on your list is wrong.",
+    "Show in a few lines what you found, what you guessed and what doesn’t fit together. Ask what looks wrong to them, with a photo of it if they have one. Then ask, in one go, only for what is missing: photos of rooms nobody has pictures of, the length of one wall, what has changed since.",
+    "Put in what they answer, and look at it again from where the photos were taken.",
+    "Call ready once it is worth walking around in. The game asks the player, and nothing changes before they say yes.",
+    "Ask before you buy anything. The address stays between you and the player: never write it, or anything that gives it away, into a home, its name or a note."
+  ],
+  "apps": [
+    { "id": "claude", "name": "Claude", "steps": ["In Claude on the web or your computer, open Customize, then Connectors.", "Add a custom connector and paste the address.", "Press Connect. This game opens and asks you."], "note": "Claude comes from the internet. It can’t reach a server that only runs at your home." },
+    { "id": "chatgpt", "name": "ChatGPT", "steps": ["In ChatGPT on the web, open Plugins at chatgpt.com/plugins.", "Press the plus, then Add custom MCP server. Call it Exoverse, paste the address as the server URL, and pick OAuth.", "Press Create as a plugin and install it. This game opens and asks you.", "In a chat, type @ and pick Exoverse."], "note": "At work or at school, whoever runs the workspace has to allow it. ChatGPT comes from the internet, so it can’t reach a server that only runs at your home." },
+    { "id": "claude-code", "name": "Claude Code", "steps": ["Run this in a terminal.", "Run claude mcp login exoverse, or type /mcp inside Claude Code, and sign in."], "copy": "claude mcp add --scope user --transport http exoverse {address}" },
+    { "id": "codex", "name": "Codex", "steps": ["Run this in a terminal.", "If no browser opens by itself, run codex mcp login exoverse, and sign in."], "copy": "codex mcp add exoverse --url {address}" },
+    { "id": "cursor", "name": "Cursor", "steps": ["Put this into the file .cursor/mcp.json in your home folder.", "Open the MCP page in Cursor’s settings, and sign in next to exoverse."], "copy": "{ \"mcpServers\": { \"exoverse\": { \"url\": \"{address}\" } } }" },
+    { "id": "vscode", "name": "VS Code", "steps": ["Open the Command Palette and run MCP: Add Server.", "Pick HTTP, paste the address and call it exoverse.", "Allow it to sign in when it asks."] },
+    { "id": "other", "name": "Anything else that speaks MCP", "steps": ["Add a remote server with the address. If it asks for a kind, it is Streamable HTTP.", "It opens a browser to sign in. There is no key to fill in."] }
+  ],
+  "say": [
+    "Find out what is public about my house, and ask me for the rest.",
+    "Build my house from these photos.",
+    "Here is my floor plan. Make it match.",
+    "This is my lot from above. Does the house sit right on it?",
+    "Move the kitchen wall two feet back, and paint the hall green."
+  ],
+  "trouble": [
+    { "when": "It can’t reach the address", "then": "Most apps want https, or localhost on the same computer. Copy the address again, all of it." },
+    { "when": "It says there is nothing it can do", "then": "You left something unticked when you signed in. Disconnect it, connect again, and tick it." },
+    { "when": "It worked, and now it doesn’t", "then": "It was disconnected, your password was reset, or it wasn’t used for 60 days. Sign in again from the app." }
+  ]
+}

@@ -1,0 +1,509 @@
+// Package homes is what the other domains may know and do about where people live.
+package homes
+
+import (
+	"context"
+	"encoding/json/jsontext"
+	"time"
+
+	"github.com/flagon-io/exoverse/internal/calls"
+	"github.com/flagon-io/exoverse/internal/clients/accounts"
+	"github.com/flagon-io/exoverse/internal/geo"
+)
+
+// Where is a spot anywhere: the tile, in steps from the home's, and the feet from its corner.
+type Where struct {
+	E int     `json:"e"`
+	S int     `json:"s"`
+	X float64 `json:"x"`
+	Z float64 `json:"z"`
+}
+
+// Home is where a player lives: in front of the door, facing it, or on the lot if there is no house on it yet. Yaw: unless there is no
+// front to face.
+type Home struct {
+	At   Where    `json:"at"`
+	Yaw  *float64 `json:"yaw"`
+	Plot string   `json:"plot"`
+}
+
+// Lives is what somebody gets to know about the home they live in.
+type Lives struct {
+	Owner string `json:"owner"`
+	Name  string `json:"name"`
+	Mine  bool   `json:"mine"`
+	// Stands is another one whenever the house or its place is: whatever was told from its front door is of no use then.
+	Stands string `json:"stands"`
+	// Place counts who lives there, from 0 on, so that nobody wakes up inside somebody else.
+	Place int `json:"place"`
+	// Own: there is a house of theirs that they can move back into. Kept is the lot it stands on.
+	Own  bool   `json:"own,omitzero"`
+	Kept string `json:"kept,omitzero"`
+	// Made is whose work the house is that one lives in.
+	Made Made `json:"made"`
+}
+
+// Asker is somebody who would like one to move in.
+type Asker struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// Mate is somebody who lives in the home of somebody else.
+type Mate struct{ Account, Owner string }
+
+// Lie is how a home lies: its tile, how far it is turned, and how high the ground is, in feet.
+type Lie struct {
+	On   geo.Tile `json:"on"`
+	Turn float64  `json:"turn"`
+	High float64  `json:"high"`
+}
+
+// House is one of somebody's homes, for their AI: the one they live in, or a draft in the Editor.
+type House struct {
+	ID    string `json:"id"`
+	Name  string `json:"name"`
+	Lives bool   `json:"they_live_there"`
+	// Waits: something about it was changed that they haven't put on their land yet.
+	Waits bool `json:"changes_waiting,omitzero"`
+	// Elsewhere: it stands on a lot that isn't the one they live on.
+	Elsewhere bool `json:"stands_elsewhere,omitzero"`
+	// Size is how wide and deep the house is, in feet.
+	Size   [2]float64 `json:"size"`
+	Floors int        `json:"floors"`
+}
+
+// File is a home as it is written down. Seen names how it was when it was read: whoever writes says so, and is refused if it isn't any more.
+type File struct {
+	ID   string         `json:"id"`
+	Seen string         `json:"seen"`
+	Home jsontext.Value `json:"home"`
+}
+
+// Room is how large a room came out, from the walls around it.
+type Room struct {
+	Name  string    `json:"name"`
+	Level string    `json:"level"`
+	At    geo.Point `json:"at"`
+	Wide  float64   `json:"wide"`
+	Deep  float64   `json:"deep"`
+	Area  float64   `json:"square_feet"`
+}
+
+// Saved is what came of writing a home.
+type Saved struct {
+	ID   string `json:"id"`
+	Seen string `json:"seen"`
+	// Wrong is what has to be put right before anybody can live in it, and where.
+	Wrong []string `json:"wrong,omitempty"`
+	Rooms []Room   `json:"rooms,omitempty"`
+	// Missing is what the story will look for in it and not find.
+	Missing []string `json:"story_misses,omitempty"`
+	Unpaid  string   `json:"unpaid,omitzero"`
+	// Fits is why it doesn't fit on their land, and Left what of its yard has no room there.
+	Fits string   `json:"does_not_fit,omitzero"`
+	Left []string `json:"left_out,omitempty"`
+}
+
+// Plot is somebody's land on the plan of one of their homes, in feet. It never says where that is.
+type Plot struct {
+	Home  string        `json:"home"`
+	Lives bool          `json:"they_live_there"`
+	Lot   []geo.Point   `json:"lot,omitempty"`
+	Feet  int           `json:"lot_square_feet,omitzero"`
+	House []geo.Point   `json:"house"`
+	More  [][]geo.Point `json:"garages_and_sheds,omitempty"`
+	// Turn is how far the plan is turned clockwise on a map with north up.
+	Turn float64  `json:"plan_turned_clockwise_from_north"`
+	Why  string   `json:"does_not_fit,omitzero"`
+	Left []string `json:"left_out,omitempty"`
+	Road bool     `json:"on_a_street,omitzero"`
+}
+
+// View is from where a home is drawn.
+type View struct {
+	From   string    `json:"from"`
+	Level  string    `json:"level,omitzero"`
+	North  bool      `json:"north,omitzero"`
+	At     geo.Point `json:"at,omitzero"`
+	Toward geo.Point `json:"toward,omitzero"`
+	Up     float64   `json:"up,omitzero"`
+	Lens   float64   `json:"lens,omitzero"`
+}
+
+// Sketch is the drawing. Scale is how many dots a foot is, Grid how many feet lie between two lines on the ground.
+type Sketch struct {
+	PNG   []byte  `json:"png"`
+	Scale float64 `json:"scale"`
+	Grid  int     `json:"grid"`
+}
+
+// Good is something for a home that costs money.
+type Good struct {
+	ID    string   `json:"id"`
+	Name  string   `json:"name"`
+	Price int      `json:"price"`
+	Kinds []string `json:"kinds"`
+	Wide  float64  `json:"only_from_feet_wide,omitzero"`
+	Owned int      `json:"they_own"`
+	Came  int      `json:"came_with_this_home,omitzero"`
+	There int      `json:"in_this_home,omitzero"`
+}
+
+// Spot is a place that an address may mean.
+type Spot struct {
+	Name  string     `json:"name"`
+	Near  string     `json:"near,omitzero"`
+	At    geo.LatLon `json:"at"`
+	Exact bool       `json:"exact,omitzero"`
+}
+
+// Looking is a spot on a street, and the home of an admin whose plan it is told on, turned so many quarters. Within is in feet. Only: the
+// house without its yard.
+type Looking struct {
+	At       geo.LatLon `json:"at"`
+	Home     string     `json:"home"`
+	Quarters int        `json:"quarters"`
+	Only     bool       `json:"house_only"`
+	Within   float64    `json:"within"`
+}
+
+// Around is a street as it is told to the AI of an admin. It never says whose a lot is.
+type Around struct {
+	At   geo.LatLon `json:"at"`
+	Plan string     `json:"measured_on"`
+	// Turn, Why and Left are for the plan of a home: how far it is turned, and how it would stand there.
+	Turn    float64  `json:"plan_turned_clockwise_from_north,omitzero"`
+	Why     string   `json:"does_not_fit,omitzero"`
+	Left    []string `json:"left_out,omitempty"`
+	Lots    []Ground `json:"lots"`
+	Fences  []Line   `json:"fences"`
+	Streets []Road   `json:"streets"`
+}
+
+// Ground is one lot. At is a spot on it, to name it by.
+type Ground struct {
+	At        geo.LatLon  `json:"at"`
+	Is        string      `json:"is"` // free, claimed or not for homes
+	Outline   []geo.Point `json:"outline"`
+	Feet      int         `json:"square_feet"`
+	Buildings []Block     `json:"on_the_map,omitempty"`
+	Home      *Standing   `json:"home,omitzero"`
+}
+
+// Block is a building as the map has it.
+type Block struct {
+	Outline []geo.Point `json:"outline"`
+	Kind    string      `json:"kind"`
+	Floors  float64     `json:"floors,omitzero"`
+	High    float64     `json:"feet_high,omitzero"`
+}
+
+// Standing is a home that somebody drew. It only has a name if Exoverse put it there.
+type Standing struct {
+	ID      string      `json:"id,omitzero"`
+	Name    string      `json:"name,omitzero"`
+	Only    bool        `json:"house_only,omitzero"`
+	Outline []geo.Point `json:"outline"`
+}
+
+// Line is a fence, a wall or a hedge. Lot is the number of the lot whose home has it, counted from 0.
+type Line struct {
+	Path []geo.Point `json:"path"`
+	Kind string      `json:"kind"`
+	Of   string      `json:"of,omitzero"`
+	High float64     `json:"feet_high,omitzero"`
+	From string      `json:"from"`
+	Lot  *int        `json:"lot,omitzero"`
+}
+
+// Road is a street.
+type Road struct {
+	Name string      `json:"name,omitzero"`
+	Kind string      `json:"kind"`
+	Wide float64     `json:"feet_wide"`
+	Line []geo.Point `json:"line"`
+}
+
+// Stood is a home that was put on a free lot.
+type Stood struct {
+	ID   string   `json:"id"`
+	Turn float64  `json:"plan_turned_clockwise_from_north"`
+	Left []string `json:"left_out,omitempty"`
+}
+
+type (
+	owning struct {
+		What string `json:"what"`
+		Who  string `json:"who"`
+	}
+	two struct {
+		A string `json:"a"`
+		B string `json:"b"`
+	}
+	building struct {
+		Who  string         `json:"who"`
+		ID   string         `json:"id"`
+		Seen string         `json:"seen"`
+		Home jsontext.Value `json:"home"`
+		App  string         `json:"app"`
+		Own  bool           `json:"own"`
+	}
+	looking struct {
+		Who  string `json:"who"`
+		ID   string `json:"id"`
+		View View   `json:"view"`
+	}
+	offering struct {
+		Who string `json:"who"`
+		ID  string `json:"id"`
+		Say string `json:"say"`
+	}
+	seeking struct {
+		Who  *accounts.Account `json:"who"`
+		What string            `json:"what"`
+	}
+	standing struct {
+		Who  *accounts.Account `json:"who"`
+		On   Looking           `json:"on"`
+		View View              `json:"view"`
+	}
+	buying struct {
+		Who *accounts.Account `json:"who"`
+		Own map[string]int    `json:"own"`
+		Pay int               `json:"pay"`
+	}
+)
+
+var (
+	lies      = calls.Reading[string, *Lie]("homes.lies")
+	homeOf    = calls.Reading[*accounts.Account, *Home]("homes.home_of")
+	lives     = calls.Reading[string, *Lives]("homes.lives")
+	askedBy   = calls.Reading[string, []Asker]("homes.asked_by")
+	hasHome   = calls.Reading[string, bool]("homes.has_home")
+	owns      = calls.Reading[owning, bool]("homes.owns")
+	mates     = calls.Reading[calls.None, []Mate]("homes.mates")
+	lotsOf    = calls.Reading[string, int]("homes.lots_of")
+	livesWith = calls.Reading[string, string]("homes.lives_with")
+	everybody = calls.Reading[string, []string]("homes.everybody")
+	hasRoom   = calls.Reading[string, calls.None]("homes.has_room")
+	states    = calls.Reading[string, jsontext.Value]("homes.states")
+	join      = calls.Again[two, calls.None]("homes.join")
+	parted    = calls.Again[two, calls.None]("homes.parted")
+	houses    = calls.Reading[string, []House]("homes.houses")
+	house     = calls.Reading[owning, *File]("homes.house").Within(20 * time.Second)
+	plot      = calls.Reading[owning, *Plot]("homes.plot").Within(20 * time.Second)
+	sketched  = calls.Reading[looking, *Sketch]("homes.sketch").Within(30 * time.Second)
+	shop      = calls.Reading[owning, []Good]("homes.shop")
+	whole     = calls.Reading[owning, jsontext.Value]("homes.whole_house").Within(20 * time.Second)
+	save      = calls.Once[building, *Saved]("homes.save").Within(30 * time.Second)
+	offer     = calls.Again[offering, calls.None]("homes.offer").Within(20 * time.Second)
+	found     = calls.Reading[seeking, []Spot]("homes.find_address").Within(30 * time.Second)
+	street    = calls.Reading[standing, *Around]("homes.street").Within(60 * time.Second)
+	streets   = calls.Reading[standing, *Sketch]("homes.sketch_street").Within(60 * time.Second)
+	putOn     = calls.Once[standing, *Stood]("homes.put_on_lot").Within(60 * time.Second)
+	takeOff   = calls.Once[seeking, calls.None]("homes.take_off_lot")
+	// how many to own, so that asking twice buys once
+	buy = calls.Again[buying, calls.None]("homes.buy")
+)
+
+// Answers is what the domain has to know and do.
+type Answers interface {
+	Lies(ctx context.Context, who string) (*Lie, error)
+	HomeOf(ctx context.Context, who *accounts.Account) (*Home, error)
+	Lives(ctx context.Context, who string) (*Lives, error)
+	AskedBy(ctx context.Context, who string) ([]Asker, error)
+	HasHome(ctx context.Context, who string) (bool, error)
+	Owns(ctx context.Context, plot, who string) (bool, error)
+	Mates(ctx context.Context) ([]Mate, error)
+	LotsOf(ctx context.Context, who string) (int, error)
+	LivesWith(ctx context.Context, who string) (string, error)
+	Everybody(ctx context.Context, owner string) ([]string, error)
+	HasRoom(ctx context.Context, owner string) error
+	MoveInWith(ctx context.Context, who, owner string) error
+	Parted(ctx context.Context, a, b string) error
+	HousesOf(ctx context.Context, who string) ([]House, error)
+	WholeHouse(ctx context.Context, who, id string) (jsontext.Value, error)
+	HouseOf(ctx context.Context, who, id string) (*File, error)
+	SaveHouse(ctx context.Context, who, id, seen string, file jsontext.Value, app string, own bool) (*Saved, error)
+	PlotOf(ctx context.Context, who, id string) (*Plot, error)
+	SketchOf(ctx context.Context, who, id string, v View) (*Sketch, error)
+	OfferHouse(ctx context.Context, who, id, note string) error
+	ShopOf(ctx context.Context, who, id string) ([]Good, error)
+	BuyFor(ctx context.Context, who *accounts.Account, own map[string]int, pay int) error
+	FindAddress(ctx context.Context, who *accounts.Account, text string) ([]Spot, error)
+	StreetAt(ctx context.Context, who *accounts.Account, q Looking) (*Around, error)
+	SketchStreet(ctx context.Context, who *accounts.Account, q Looking, v View) (*Sketch, error)
+	PutOnLot(ctx context.Context, who *accounts.Account, q Looking) (*Stood, error)
+	TakeOffLot(ctx context.Context, who *accounts.Account, id string) error
+}
+
+// Answer has the domain answer. now: what every device in somebody's home does, which another package of the domain knows.
+func Answer(d *calls.Desk, s Answers, now func(ctx context.Context, who string) (jsontext.Value, error)) {
+	done := func(err error) (calls.None, error) { return calls.None{}, err }
+	calls.Answer(d, lies, s.Lies)
+	calls.Answer(d, homeOf, s.HomeOf)
+	calls.Answer(d, lives, s.Lives)
+	calls.Answer(d, askedBy, s.AskedBy)
+	calls.Answer(d, hasHome, s.HasHome)
+	calls.Answer(d, owns, func(ctx context.Context, in owning) (bool, error) { return s.Owns(ctx, in.What, in.Who) })
+	calls.Answer(d, mates, func(ctx context.Context, _ calls.None) ([]Mate, error) { return s.Mates(ctx) })
+	calls.Answer(d, lotsOf, s.LotsOf)
+	calls.Answer(d, livesWith, s.LivesWith)
+	calls.Answer(d, everybody, s.Everybody)
+	calls.Answer(d, hasRoom, func(ctx context.Context, owner string) (calls.None, error) { return done(s.HasRoom(ctx, owner)) })
+	calls.Answer(d, states, now)
+	calls.Answer(d, join, func(ctx context.Context, in two) (calls.None, error) { return done(s.MoveInWith(ctx, in.A, in.B)) })
+	calls.Answer(d, parted, func(ctx context.Context, in two) (calls.None, error) { return done(s.Parted(ctx, in.A, in.B)) })
+	calls.Answer(d, houses, s.HousesOf)
+	calls.Answer(d, house, func(ctx context.Context, in owning) (*File, error) { return s.HouseOf(ctx, in.Who, in.What) })
+	calls.Answer(d, save, func(ctx context.Context, in building) (*Saved, error) {
+		return s.SaveHouse(ctx, in.Who, in.ID, in.Seen, in.Home, in.App, in.Own)
+	})
+	calls.Answer(d, plot, func(ctx context.Context, in owning) (*Plot, error) { return s.PlotOf(ctx, in.Who, in.What) })
+	calls.Answer(d, sketched, func(ctx context.Context, in looking) (*Sketch, error) { return s.SketchOf(ctx, in.Who, in.ID, in.View) })
+	calls.Answer(d, offer, func(ctx context.Context, in offering) (calls.None, error) {
+		return done(s.OfferHouse(ctx, in.Who, in.ID, in.Say))
+	})
+	calls.Answer(d, shop, func(ctx context.Context, in owning) ([]Good, error) { return s.ShopOf(ctx, in.Who, in.What) })
+	calls.Answer(d, buy, func(ctx context.Context, in buying) (calls.None, error) {
+		return done(s.BuyFor(ctx, in.Who, in.Own, in.Pay))
+	})
+	calls.Answer(d, found, func(ctx context.Context, in seeking) ([]Spot, error) { return s.FindAddress(ctx, in.Who, in.What) })
+	calls.Answer(d, street, func(ctx context.Context, in standing) (*Around, error) { return s.StreetAt(ctx, in.Who, in.On) })
+	calls.Answer(d, streets, func(ctx context.Context, in standing) (*Sketch, error) {
+		return s.SketchStreet(ctx, in.Who, in.On, in.View)
+	})
+	calls.Answer(d, putOn, func(ctx context.Context, in standing) (*Stood, error) { return s.PutOnLot(ctx, in.Who, in.On) })
+	calls.Answer(d, takeOff, func(ctx context.Context, in seeking) (calls.None, error) {
+		return done(s.TakeOffLot(ctx, in.Who, in.What))
+	})
+	calls.Answer(d, whole, func(ctx context.Context, in owning) (jsontext.Value, error) {
+		return s.WholeHouse(ctx, in.Who, in.What)
+	})
+}
+
+// Client asks the domain.
+type Client struct{ to calls.Way }
+
+func NewClient(to calls.Way) *Client { return &Client{to} }
+
+// Lies is how the home of somebody lies, or nil if they have none.
+func (c *Client) Lies(ctx context.Context, who string) (*Lie, error) {
+	return calls.Ask(ctx, c.to, lies, who)
+}
+
+// HomeOf is where somebody lives, as it is told to whoever asks.
+func (c *Client) HomeOf(ctx context.Context, who *accounts.Account) (*Home, error) {
+	return calls.Ask(ctx, c.to, homeOf, who)
+}
+
+// Lives says how somebody lives, or nil while they have no home.
+func (c *Client) Lives(ctx context.Context, who string) (*Lives, error) {
+	return calls.Ask(ctx, c.to, lives, who)
+}
+
+// AskedBy are those who wait for somebody to say whether they move in.
+func (c *Client) AskedBy(ctx context.Context, who string) ([]Asker, error) {
+	return calls.Ask(ctx, c.to, askedBy, who)
+}
+
+// HasHome says whether somebody has a home, and Owns whether a lot is somebody's.
+func (c *Client) HasHome(ctx context.Context, who string) (bool, error) {
+	return calls.Ask(ctx, c.to, hasHome, who)
+}
+func (c *Client) Owns(ctx context.Context, plot, who string) (bool, error) {
+	return calls.Ask(ctx, c.to, owns, owning{plot, who})
+}
+
+// Mates are all the housemates there are, whoever has lived there longest first.
+func (c *Client) Mates(ctx context.Context) ([]Mate, error) {
+	return calls.Ask(ctx, c.to, mates, calls.None{})
+}
+
+// LotsOf is how many lots somebody holds: one, or none.
+func (c *Client) LotsOf(ctx context.Context, who string) (int, error) {
+	return calls.Ask(ctx, c.to, lotsOf, who)
+}
+
+// Household is everybody who lives where somebody lives.
+func (c *Client) Household(ctx context.Context, who string) ([]string, error) {
+	owner, err := calls.Ask(ctx, c.to, livesWith, who)
+	if err != nil {
+		return nil, err
+	}
+	return calls.Ask(ctx, c.to, everybody, owner)
+}
+
+// HasRoom refuses if nobody can move in with somebody, and Join has somebody do that.
+func (c *Client) HasRoom(ctx context.Context, owner string) error {
+	return calls.Do(ctx, c.to, hasRoom, owner)
+}
+func (c *Client) Join(ctx context.Context, who, owner string) error {
+	return calls.Do(ctx, c.to, join, two{who, owner})
+}
+
+// Parted is for two who are friends no more: they give back each other's keys.
+func (c *Client) Parted(ctx context.Context, a, b string) error {
+	return calls.Do(ctx, c.to, parted, two{a, b})
+}
+
+// States is what every device in somebody's home does now.
+func (c *Client) States(ctx context.Context, who string) (jsontext.Value, error) {
+	return calls.Ask(ctx, c.to, states, who)
+}
+
+// Houses are all the homes somebody has, House is all of one of them, and Save writes it anew, or begins one if there is no id. Nothing of
+// that shows in the world before they say so themselves.
+func (c *Client) Houses(ctx context.Context, who string) ([]House, error) {
+	return calls.Ask(ctx, c.to, houses, who)
+}
+func (c *Client) House(ctx context.Context, who, id string) (*File, error) {
+	return calls.Ask(ctx, c.to, house, owning{id, who})
+}
+func (c *Client) Save(ctx context.Context, who, id, seen string, home jsontext.Value, app string, own bool) (*Saved, error) {
+	return calls.Ask(ctx, c.to, save, building{who, id, seen, home, app, own})
+}
+
+// Plot is the land under a home, without an id that of the one they live in. Sketch is a drawing of it.
+func (c *Client) Plot(ctx context.Context, who, id string) (*Plot, error) {
+	return calls.Ask(ctx, c.to, plot, owning{id, who})
+}
+func (c *Client) Sketch(ctx context.Context, who, id string, v View) (*Sketch, error) {
+	return calls.Ask(ctx, c.to, sketched, looking{who, id, v})
+}
+
+// Offer has the game ask them whether they want to walk around in it.
+func (c *Client) Offer(ctx context.Context, who, id, say string) error {
+	return calls.Do(ctx, c.to, offer, offering{who, id, say})
+}
+
+// Shop is what costs money, and Buy has them own so many of each.
+func (c *Client) Shop(ctx context.Context, who, id string) ([]Good, error) {
+	return calls.Ask(ctx, c.to, shop, owning{id, who})
+}
+func (c *Client) Buy(ctx context.Context, who *accounts.Account, own map[string]int, pay int) error {
+	return calls.Do(ctx, c.to, buy, buying{who, own, pay})
+}
+
+// Find, Street, SketchStreet, PutOnLot and TakeOffLot are for admins: homes that Exoverse puts on lots nobody has claimed.
+func (c *Client) Find(ctx context.Context, who *accounts.Account, address string) ([]Spot, error) {
+	return calls.Ask(ctx, c.to, found, seeking{who, address})
+}
+func (c *Client) Street(ctx context.Context, who *accounts.Account, on Looking) (*Around, error) {
+	return calls.Ask(ctx, c.to, street, standing{Who: who, On: on})
+}
+func (c *Client) SketchStreet(ctx context.Context, who *accounts.Account, on Looking, v View) (*Sketch, error) {
+	return calls.Ask(ctx, c.to, streets, standing{who, on, v})
+}
+func (c *Client) PutOnLot(ctx context.Context, who *accounts.Account, on Looking) (*Stood, error) {
+	return calls.Ask(ctx, c.to, putOn, standing{Who: who, On: on})
+}
+func (c *Client) TakeOffLot(ctx context.Context, who *accounts.Account, id string) error {
+	return calls.Do(ctx, c.to, takeOff, seeking{who, id})
+}
+
+// WholeHouse is everything there is about one of them, for whoever it belongs to: its file, what it was before, and its furniture.
+func (c *Client) WholeHouse(ctx context.Context, who, id string) (jsontext.Value, error) {
+	return calls.Ask(ctx, c.to, whole, owning{id, who})
+}

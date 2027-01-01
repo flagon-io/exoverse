@@ -1,0 +1,13 @@
+{
+  "region": "US-LA",
+  "name": "Louisiana",
+  "city": "Baton Rouge",
+  "at": [30.45709, -91.18738],
+  "building": {
+    "name": "Louisiana State Capitol",
+    "wide": 343,
+    "deep": 134,
+    "turn": -2,
+    "style": "tower"
+  }
+}

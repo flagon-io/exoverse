@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`what a door is called > comes from the rooms beside it in bungalow 1`] = `
+{
+  "Door 1": "Back door",
+  "Door 2": "Laundry door",
+  "Door 3": "Bathroom door",
+  "Door 4": "Bedroom door",
+  "Door 5": "Study door",
+}
+`;
+
+exports[`what a door is called > comes from the rooms beside it in family 1`] = `
+{
+  "Door 1": "Laundry door",
+  "Door 2": "Primary bedroom door",
+  "Door 3": "Bathroom door",
+  "Door 4": "Bedroom door",
+  "Door 5": "Small bedroom door",
+}
+`;
+
+exports[`what a door is called > comes from the rooms beside it in narrow 1`] = `
+{
+  "Door 1": "Back door",
+  "Door 2": "Bathroom door",
+  "Door 3": "Bedroom door",
+}
+`;
+
+exports[`what a door is called > comes from the rooms beside it in town 1`] = `
+{
+  "Door 1": "Back door",
+  "Door 2": "Laundry door",
+  "Door 3": "Primary bedroom door",
+  "Door 4": "Bathroom door",
+  "Door 5": "Bedroom door",
+  "Door 6": "Study door",
+}
+`;

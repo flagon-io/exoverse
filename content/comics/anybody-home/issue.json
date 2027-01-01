@@ -1,0 +1,520 @@
+{
+  "no": 8,
+  "series": "doors",
+  "name": "Anybody Home?",
+  "scenes": [
+    {
+      "pages": 24,
+      "get": {"quest": "hatch"},
+      "say": "It is in Tilda’s notebook, and she has never lent that to anybody.",
+      "from": "2026-12-29",
+      "leaves": [
+        {
+          "cover": {"title": ["Anybody", "home"], "issue": "Exoverse No. 8", "price": "Price: eleven years", "tag": "Who’s in the refrigerator?", "ink": "#2f8dff", "before": "Everybody had portals once, until an army came through them. Since then only the government of all the worlds may run any, with a guard at each end. On one small planet nobody had heard about any of this."},
+          "sound": "night",
+          "high": 150,
+          "wide": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-0", "tint": "#aa9bae",
+              "size": [1440, 1800],
+              "seen": "The cover. A dark kitchen. In the door of the refrigerator is a hole with a bright blue edge, and three eyes look out of it. In front stands Tilda, from behind, with a pencil in her hair and something in her hands that she has made herself.",
+              "words": []
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 196,
+          "wide": {"a": [4, 4, 140, 4, 140, 50, 4, 50], "b": [4, 52.8, 69.2, 52.8, 69.2, 86, 4, 86], "c": [74.8, 52.8, 140, 52.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 68, 3, 68], "b": [3, 71, 97, 71, 97, 131, 3, 131], "c": [3, 134, 97, 134, 97, 193, 3, 193]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-1a", "tint": "#444a50",
+              "size": [2100, 720],
+              "seen": "Night, in a deep pit. Two floodlights shine on something as tall as a house, under a tarpaulin. Below its edge there is blue light. Six people in hats stand in front of it.",
+              "words": [
+                {"text": "In *1951* somebody on earth dug up a gate. It was older than people.", "at": [33.8, 16], "tall": [50, 11], "wide": 24.3, "tallWide": 80},
+                {"text": "They told *nobody.*", "at": [66.1, 7.4], "tall": [50, 90], "wide": 27, "tallWide": 34}
+              ],
+              "tallFocus": [50, 55],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-1b", "tint": "#393a80",
+              "size": [940, 670],
+              "seen": "Somewhere else. A bell, gray with dust, hangs in a dark hall, and swings. The dust falls off it.",
+              "words": [{"text": "Far, far away a bell rang.", "at": [87.1, 82.3], "tall": [73, 89], "wide": 15.3, "tallWide": 46}],
+              "loud": [{"text": "BONG", "at": [23, 82], "tall": [24, 82], "high": 6, "tallHigh": 9, "turn": -6, "color": "#ffd23f"}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-1c", "tint": "#a9895d",
+              "size": [1600, 520],
+              "seen": "An old photo, all in brown: the opening. Two rows of people in hats, and a ribbon. In the front row somebody in a dark hat and sunglasses is eating a sandwich.",
+              "words": [{"text": "Somebody else had *noticed.*", "at": [39.5, 10.2], "tall": [50, 89], "wide": 38, "tallWide": 50}],
+              "tallFocus": [66, 45],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 250,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 34.6, 74.8, 34.6], "c": [74.8, 37.4, 140, 37.4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 118, 3, 118], "b": [3, 121, 97, 121, 97, 163, 3, 163], "c": [3, 166, 97, 166, 97, 247, 3, 247]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-2a", "tint": "#505a76",
+              "size": [1200, 1500],
+              "seen": "A cellar, thirty years later. The gate is taller than two people, and its glass is dark. Tilda, young, in a yellow coat and with a pencil in her hair, leans her ear against its frame and smiles. Behind her stand people with clipboards, who are bored.",
+              "words": [
+                {"text": "For thirty years it only *hummed,* and nobody could make it do anything else.", "at": [22.1, 9], "tall": [40, 9], "wide": 27.3, "tallWide": 62},
+                {"text": "Then they hired *Tilda.*", "at": [23, 92.6], "tall": [24, 94], "wide": 15.3, "tallWide": 40},
+                {"who": "Tilda", "text": "You’re not *broken.* You’re *lonely.*", "at": [83, 34.1], "tall": [74, 30], "wide": 19.3, "tallWide": 36, "to": [51, 59]}
+              ],
+              "focus": [50, 50],
+              "tallFocus": [45, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-2b", "tint": "#836f74",
+              "size": [1600, 630],
+              "seen": "A screw in the frame, as large as a coin. She turns it, with a red screwdriver.",
+              "words": [],
+              "tallFocus": [60, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-2c", "tint": "#5a7199",
+              "size": [1600, 910],
+              "seen": "The gate is full of blue. Everybody claps. Tilda looks up at a man in a suit, who has a finger on his chin.",
+              "words": [{"who": "The man in the suit", "text": "Think of the *mail!*", "at": [69.8, 16.6], "tall": [73, 12], "wide": 19.3, "tallWide": 34, "to": [85, 51]}],
+              "tallFocus": [62, 50],
+              "focus": [87, 50]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 179,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 31, 4, 31], "b": [4, 33.8, 69.2, 33.8, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 47, 74.8, 47], "d": [74.8, 49.8, 140, 49.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 55, 3, 55], "b": [3, 58, 42, 58, 42, 112, 3, 112], "c": [45.5, 58, 97, 58, 97, 112, 45.5, 112], "d": [3, 115, 97, 115, 97, 176, 3, 176]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-3a", "tint": "#777065",
+              "size": [1700, 700],
+              "seen": "Eleven soldiers with helmets and packs walk past her desk in a row, and the first one is already in the blue.",
+              "words": [
+                {"text": "The first test was on a *Tuesday.*", "at": [50, 17.5], "tall": [50, 13], "wide": 24.3, "tallWide": 56},
+                {"text": "It wasn’t *mail.*", "at": [87.1, 17.5], "tall": [78, 87], "wide": 15.3, "tallWide": 30}
+              ],
+              "tallFocus": [25, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-3b", "tint": "#807688",
+              "size": [900, 850],
+              "seen": "Her coffee, still full. It steams.",
+              "words": [{"text": "Her coffee was still too hot to *drink.*", "at": [70.4, 15.9], "tall": [50, 16], "wide": 19.3, "tallWide": 34}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-3c", "tint": "#5b6c80",
+              "size": [1300, 710],
+              "seen": "The soldiers come out again, one after the other. The man in the suit has both hands on his lapels, and is pleased.",
+              "words": [{"who": "The man in the suit", "text": "Back before *lunch!*", "at": [63.2, 13.9], "tall": [42, 12], "wide": 19.3, "tallWide": 32, "to": [77, 51]}],
+              "tallFocus": [90, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "tilda-3d", "tint": "#646f79",
+              "size": [1500, 690],
+              "seen": "In the back two people shake hands. Tilda stands alone and looks at the floor: marks of boots, brown, in rows, out and back.",
+              "words": [{"text": "Nobody said where they had been. Nobody said who *lived* there.", "at": [34.6, 24.1], "tall": [50, 11], "wide": 21.3, "tallWide": 84}],
+              "tallFocus": [55, 60],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "portal",
+          "high": 217,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 51.9, 4, 51.9], "b": [4, 54.7, 69.2, 54.7, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 53, 74.8, 53], "d": [74.8, 55.8, 140, 55.8, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 60, 3, 60], "b": [3, 63, 97, 63, 97, 107, 3, 107], "c": [3, 110, 97, 110, 97, 163, 3, 163], "d": [3, 166, 97, 166, 97, 214, 3, 214]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-4a", "tint": "#5f6174",
+              "size": [1100, 830],
+              "seen": "Two fingers hold a splinter of blue glass. Behind them, in the edge of the gate, there is a gap of the same shape.",
+              "words": [{"text": "A piece had come off. It was no longer than a *match.*", "at": [71.3, 12.6], "tall": [31, 85], "wide": 27.3, "tallWide": 54}],
+              "tallFocus": [55, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-4b", "tint": "#645957",
+              "size": [1700, 780],
+              "seen": "Tilda looks at the guard out of the corner of her eye, with both hands in front of her. The guard sits on a stool and yawns.",
+              "words": [],
+              "loud": [{"text": "Yawn", "at": [88, 30], "tall": [87, 26], "high": 4, "tallHigh": 4.4, "turn": 8, "color": "#fff6e0"}],
+              "tallFocus": [45, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-4c", "tint": "#7b7663",
+              "size": [1100, 725],
+              "seen": "The fingers let go of the splinter over an open thermos.",
+              "words": [{"text": "A piece of a portal is still a *portal.*", "at": [84, 16.8], "tall": [78, 17], "wide": 19.3, "tallWide": 34}],
+              "loud": [{"text": "Plink", "at": [20, 56], "tall": [19, 60], "high": 4.6, "tallHigh": 6, "turn": 8, "color": "#8fe4ff"}],
+              "tallFocus": [48, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "tilda-4d", "tint": "#5c686f",
+              "size": [1700, 680],
+              "seen": "Tilda walks out with the thermos under her arm and smiles a little. Behind her the man in the suit holds up both hands.",
+              "words": [{"who": "Tilda", "text": "I *quit.*", "at": [87.3, 8.6], "tall": [62, 13], "wide": 15, "tallWide": 22, "to": [77, 46]}],
+              "tallFocus": [55, 50],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 243,
+          "wide": {"a": [4, 4, 36.4, 4, 34, 52.4, 4, 52.4], "b": [39.2, 4, 69.2, 4, 69.2, 52.4, 36.8, 52.4], "c": [4, 55.2, 22.7, 55.2, 25.1, 86, 4, 86], "d": [25.5, 55.2, 45.3, 55.2, 47.7, 86, 27.9, 86], "e": [48.1, 55.2, 69.2, 55.2, 69.2, 86, 50.5, 86], "f": [74.8, 4, 94.4, 4, 92, 31.9, 74.8, 31.9], "g": [97.2, 4, 140, 4, 140, 31.9, 94.8, 31.9], "h": [74.8, 34.7, 140, 34.7, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 32.4, 3, 32.4, 47, 3, 47], "b": [35.3, 3, 64.7, 3, 64.7, 47, 35.3, 47], "c": [67.6, 3, 97, 3, 97, 47, 67.6, 47], "d": [3, 50, 32.4, 50, 32.4, 94, 3, 94], "e": [35.3, 50, 64.7, 50, 64.7, 94, 35.3, 94], "f": [67.6, 50, 97, 50, 97, 94, 67.6, 94], "g": [3, 97, 97, 97, 97, 160, 3, 160], "h": [3, 163, 97, 163, 97, 240, 3, 240]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-5a", "tint": "#ada372",
+              "size": [600, 860],
+              "seen": "Her kitchen table. She looks at the orange grip of a leaf blower, and is happy.",
+              "words": [{"text": "It took her *eleven years.*", "at": [64.8, 14.2], "tall": [50, 20], "wide": 21.3, "tallWide": 26}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-5b", "tint": "#977965",
+              "size": [600, 860],
+              "seen": "The same table. The splinter is in a jar now, and shines on her face.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-5c", "tint": "#bb9a5d",
+              "size": [600, 860],
+              "seen": "Her hair is lighter. She pulls a strip of tape, and glares.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "tilda-5d", "tint": "#7f6468",
+              "size": [600, 860],
+              "seen": "Smoke. Her hands are up, and her eyes are very large.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "tilda-5e", "tint": "#a6846a",
+              "size": [600, 860],
+              "seen": "Snow at the window. She is asleep, sitting up, among cups.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "tilda-5f", "tint": "#c1a365",
+              "size": [600, 860],
+              "seen": "Her hair is nearly white. On the table lies something with a grip, a glass and two claws. She smiles.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "g",
+              "pic": "tilda-5g", "tint": "#bf8766",
+              "size": [1500, 830],
+              "seen": "Night. She stands in the kitchen and aims it at the refrigerator. A cord runs from it to the wall.",
+              "words": [{"who": "Tilda", "text": "*Please.*", "at": [13.1, 17.5], "tall": [16, 17], "wide": 13.3, "tallWide": 24, "to": [28, 49]}],
+              "tallFocus": [55, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "h",
+              "pic": "tilda-5h", "tint": "#928d9f",
+              "size": [1300, 880],
+              "seen": "A hole in the door of the refrigerator, as large as a plate, with a blue edge that wobbles.",
+              "words": [],
+              "loud": [{"text": "Foomp", "at": [50, 13], "tall": [50, 13], "high": 7, "tallHigh": 9, "turn": -4, "color": "#ffd23f", "grow": 1.4}],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 170,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 171, -1, 171]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-6", "tint": "#80736a",
+              "size": [2400, 1350],
+              "seen": "What is on the other side. A hall as large as a town, under a roof of glass, with a clock as large as a house. Blue gates stand in rows, and in front of each of them somebody waits: with bags, with horns, with six legs. One gate is dark. Somebody with three eyes stands next to it and is bored. Behind them, in the dark glass, there is a small hole, and warm light comes out of it.",
+              "words": [
+                {"text": "This is how the rest of them *travel.* Every portal stands in a hall, and at every one there is a guard.", "at": [12.3, 88.4], "tall": [50, 7], "wide": 30.3, "tallWide": 84},
+                {"text": "Nobody in there had ever seen one open *by itself.*", "at": [89.8, 91.2], "tall": [50, 94], "wide": 24.3, "tallWide": 78}
+              ],
+              "focus": [50, 50],
+              "tallFocus": [77, 50]
+            }
+          ]
+        },
+        {
+          "sound": "crowd",
+          "high": 226,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 45, 4, 45], "b": [4, 47.8, 69.2, 47.8, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 31.4, 74.8, 31.4], "d": [74.8, 34.2, 140, 34.2, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 55, 3, 55], "b": [3, 58, 97, 58, 97, 110, 3, 110], "c": [3, 113, 97, 113, 97, 166, 3, 166], "d": [3, 169, 97, 169, 97, 223, 3, 223]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-7a", "tint": "#6d729b",
+              "size": [1400, 770],
+              "seen": "The guard, with three tired eyes. Behind them is the hole, and in it Tilda, with two very large ones.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-7b", "tint": "#2f4887",
+              "size": [1500, 770],
+              "seen": "The guard has turned around. They look at each other.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-7c", "tint": "#a5abb2",
+              "size": [1800, 720],
+              "seen": "Her kitchen. Three eyes look out of the refrigerator. She stands in front of it and doesn’t move.",
+              "words": [{"who": "The guard", "text": "Anybody *home?*", "at": [43.2, 13.7], "tall": [42, 12], "wide": 13.3, "tallWide": 34, "to": [65, 54]}],
+              "tallFocus": [55, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "tilda-7d", "tint": "#344960",
+              "size": [950, 810],
+              "seen": "A hand pulls a plug out of the wall.",
+              "words": [],
+              "loud": [{"text": "Click", "at": [64, 14], "tall": [66, 15], "high": 6, "tallHigh": 8, "turn": 6, "color": "#ffd23f"}],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 150,
+          "wide": {"a": [-1, -1, 145, -1, 145, 91, -1, 91]},
+          "tall": {"a": [-1, -1, 101, -1, 101, 151, -1, 151]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-8", "tint": "#000000",
+              "size": [1600, 900],
+              "seen": "It is dark. Only the refrigerator hums.",
+              "words": [],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 246,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 51, 4, 51], "b": [4, 53.8, 69.2, 53.8, 69.2, 86, 4, 86], "c": [74.8, 4, 107.2, 4, 104.8, 43.6, 74.8, 43.6], "d": [110, 4, 140, 4, 140, 43.6, 107.6, 43.6], "e": [74.8, 46.4, 104.8, 46.4, 107.2, 86, 74.8, 86], "f": [107.6, 46.4, 140, 46.4, 140, 86, 110, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 66, 3, 66], "b": [3, 69, 97, 69, 97, 119, 3, 119], "c": [3, 122, 48.5, 122, 48.5, 176, 3, 176], "d": [51.5, 122, 97, 122, 97, 176, 51.5, 176], "e": [3, 179, 48.5, 179, 48.5, 243, 3, 243], "f": [51.5, 179, 97, 179, 97, 243, 51.5, 243]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-9a", "tint": "#be3827",
+              "size": [1150, 840],
+              "seen": "She pulls the curtains shut, from inside. The moon looks in through the gap.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-9b", "tint": "#bb8b6c",
+              "size": [1700, 795],
+              "seen": "She sits on a stool in the kitchen, with the thing in her lap. Next to her is the refrigerator, with a burnt ring on it.",
+              "words": [],
+              "focus": [50, 50],
+              "tallFocus": [45, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-9c", "tint": "#4f4f9d",
+              "size": [850, 900],
+              "seen": "What she thinks of: somebody with a sack steps out of a blue hole, in a vault.",
+              "words": [{"text": "A thief could *use* it.", "at": [50, 91.4], "tall": [50, 86], "wide": 27, "tallWide": 38}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "tilda-9d", "tint": "#6c50a0",
+              "size": [850, 900],
+              "seen": "And of an old man in uniform, who points, in front of a map with three blue spots.",
+              "words": [{"text": "So could a *general.*", "at": [32.8, 77.2], "tall": [50, 86], "wide": 15.3, "tallWide": 37}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "e",
+              "pic": "tilda-9e", "tint": "#48487a",
+              "size": [850, 900],
+              "seen": "And of rows of soldiers, more than eleven, from behind. They walk into the blue.",
+              "words": [],
+              "focus": [50, 50]
+            },
+            {
+              "on": "f",
+              "pic": "tilda-9f", "tint": "#9d7b5a",
+              "size": [850, 900],
+              "seen": "Her hand takes a roll of foil out of a drawer.",
+              "words": [{"text": "So she told *nobody.*", "at": [50, 19.6], "tall": [50, 14], "wide": 27.2, "tallWide": 37}],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "night",
+          "high": 241,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 53.1, 4, 53.1], "b": [4, 55.9, 69.2, 55.9, 69.2, 86, 4, 86], "c": [74.8, 4, 140, 4, 140, 31.4, 74.8, 31.4], "d": [74.8, 34.2, 140, 34.2, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 58, 3, 58], "b": [3, 61, 97, 61, 97, 121, 3, 121], "c": [3, 124, 97, 124, 97, 175, 3, 175], "d": [3, 178, 97, 178, 97, 238, 3, 238]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-10a", "tint": "#b79357",
+              "size": [1100, 800],
+              "seen": "Over a counter one hand gives another some banknotes. Rolls of tape stand next to them.",
+              "words": [{"text": "She paid in *cash.*", "at": [51.7, 85.9], "tall": [50, 88], "wide": 13.3, "tallWide": 34}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-10b", "tint": "#ca5b56",
+              "size": [1700, 710],
+              "seen": "She wears a hat of foil now, and looks out through a gap in the curtains.",
+              "words": [
+                {"text": "When a car went down her street too slowly, she *counted* the seconds.", "at": [16, 53.3], "tall": [74, 80], "wide": 19.3, "tallWide": 45},
+                {"who": "Tilda", "text": "*Nine. Ten.* Eleven.", "at": [83, 20], "tall": [81, 16], "wide": 19.3, "tallWide": 28, "to": [48, 58]}
+              ],
+              "tallFocus": [45, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-10c", "tint": "#554a97",
+              "size": [1800, 720],
+              "seen": "One car stands at the end of the street, at night. In it sits somebody in a hat and sunglasses, very upright, with a sandwich.",
+              "words": [{"text": "She was *right* about that.", "at": [82.5, 17.3], "tall": [20, 14], "wide": 21.3, "tallWide": 34}],
+              "tallFocus": [55, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "d",
+              "pic": "tilda-10d", "tint": "#aba5be",
+              "size": [950, 810],
+              "seen": "Their notebook. It says NICE, and NICE, and STILL NICE.",
+              "words": [],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 246,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 40.8, 4, 40.8], "c": [4, 43.6, 69.2, 43.6, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 64, 3, 64], "c": [3, 67, 97, 67, 97, 139, 3, 139], "b": [3, 142, 97, 142, 97, 243, 3, 243]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-11a", "tint": "#e89944",
+              "size": [1100, 720],
+              "seen": "Today. Two old hands hold it, and tremble. There is a crack in its glass, and tape around its claws.",
+              "words": [{"text": "Then her hands began to *shake.*", "at": [63.4, 19], "tall": [50, 11], "wide": 24.3, "tallWide": 56}],
+              "focus": [50, 50]
+            },
+            {
+              "on": "c",
+              "pic": "tilda-11c", "tint": "#c3a755",
+              "size": [1100, 850],
+              "seen": "Tilda, today: white hair, goggles, a hat of foil. Leaves blow past her. She holds her head to one side and smiles.",
+              "words": [{"text": "And next door something hummed the wrong *note.*", "at": [22.1, 14.3], "tall": [22, 14], "wide": 27.3, "tallWide": 38}],
+              "tallFocus": [50, 50],
+              "focus": [50, 50]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-11b", "tint": "#bea44f",
+              "size": [1500, 1340],
+              "seen": "She looks over the fence. In the next garden somebody walks away from us with a leaf blower, in a cloud of leaves. We only see their back.",
+              "words": [
+                {"text": "Whoever it was hummed *along.*", "at": [80.2, 5.8], "tall": [72, 8], "wide": 24.3, "tallWide": 46},
+                {"text": "She had waited *years* for somebody who does that.", "at": [79.1, 88.4], "tall": [60, 93], "wide": 21.3, "tallWide": 66}
+              ],
+              "tallFocus": [46, 50],
+              "focus": [50, 50]
+            }
+          ]
+        },
+        {
+          "sound": "water",
+          "high": 222,
+          "wide": {"a": [4, 4, 69.2, 4, 69.2, 86, 4, 86], "b": [74.8, 4, 140, 4, 140, 86, 74.8, 86]},
+          "tall": {"a": [3, 3, 97, 3, 97, 118, 3, 118], "b": [3, 121, 97, 121, 97, 219, 3, 219]},
+          "panels": [
+            {
+              "on": "a",
+              "pic": "tilda-12a", "tint": "#d99f45",
+              "size": [800, 1490],
+              "seen": "She looks over the top of the fence, to one side, and then to the other.",
+              "words": [{"who": "Tilda", "text": "*Psst.*", "at": [17.6, 32.6], "tall": [17, 37], "wide": 11.2, "tallWide": 22, "to": [45, 44]}],
+              "focus": [50, 49],
+              "tallFocus": [50, 36]
+            },
+            {
+              "on": "b",
+              "pic": "tilda-12b", "tint": "#c6a263",
+              "size": [1700, 1350],
+              "seen": "Her hand holds the thing out over the fence, handle first. At the edge stands somebody, from behind.",
+              "words": [
+                {"who": "Tilda", "text": "Not a *word.*", "at": [91, 12.6], "tall": [78, 9], "wide": 13.3, "tallWide": 30, "to": [99, 38]},
+                {"who": "Tilda", "text": "To *anybody.*", "at": [85.6, 83.4], "tall": [78, 91], "wide": 21, "tallWide": 32, "to": [99, 62]}
+              ],
+              "focus": [50, 50],
+              "tallFocus": [50, 45]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

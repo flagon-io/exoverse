@@ -1,0 +1,173 @@
+{
+  "id": "w223918433",
+  "name": "Walker Center",
+  "year": 1912,
+  "say": "For decades the lights on its roof told the weather: blue for a clear sky, flashing blue for clouds, red for rain, and flashing red for snow.",
+  "added": { "by": "syntaqx", "on": "2026-12-30" },
+  "credit": [
+    { "what": "Walker Bank Building (5)", "by": "Tamanoeconomico", "license": "CC BY-SA 4.0", "at": "https://commons.wikimedia.org/wiki/File:Walker_Bank_Building_(5).jpg" },
+    { "what": "Walker Center Salt Lake", "by": "Omar Prestwich", "license": "CC0", "at": "https://commons.wikimedia.org/wiki/File:Walker_Center_Salt_Lake_(Unsplash).jpg" }
+  ],
+  "fronts": {
+    "brick": {
+      "wall": "#a07c66",
+      "of": "brick",
+      "glass": "#3f4a54",
+      "bay": 7.4,
+      "floor": 12,
+      "pane": [0.52, 0.56],
+      "cap": { "high": 6, "out": 4, "color": "#c9b8a2" },
+      "above": 8
+    },
+    "stone": {
+      "wall": "#d5cbb9",
+      "of": "ashlar",
+      "glass": "#3f4a54",
+      "bay": 15,
+      "floor": 19,
+      "pane": [0.62, 0.68],
+      "cap": { "high": 2.6, "out": 1.4, "color": "#e2d9c8" }
+    },
+    "house": { "wall": "#a07c66", "of": "brick" },
+    "low": {
+      "wall": "#c9bda9",
+      "of": "ashlar",
+      "glass": "#475560",
+      "bay": 16,
+      "floor": 18,
+      "pane": [0.6, 0.6],
+      "cap": { "high": 2.4, "out": 1.2, "color": "#e2d9c8" }
+    }
+  },
+  "masses": [
+    {
+      "at": [-75, -42, 9, 42],
+      "to": 40,
+      "front": "stone"
+    },
+    {
+      "at": [-75, -42, -30, 42],
+      "to": 190,
+      "front": "brick",
+      "from": 40
+    },
+    {
+      "at": [-30, -42, 9, -13],
+      "to": 190,
+      "front": "brick",
+      "from": 40
+    },
+    {
+      "at": [-30, 13, 9, 42],
+      "to": 190,
+      "front": "brick",
+      "from": 40
+    },
+    {
+      "at": [9, -2, 75, 42],
+      "to": 39,
+      "front": "low"
+    },
+    {
+      "at": [9, -42, 75, -2],
+      "to": 17,
+      "front": "low"
+    },
+    {
+      "at": [-66, -20, -29, 16],
+      "to": 206,
+      "front": "house",
+      "from": 190
+    }
+  ],
+  "things": [
+    {
+      "kind": "mast",
+      "at": [-62, -16],
+      "to": 232,
+      "wide": 2,
+      "color": "#3a3f46",
+      "from": 206
+    },
+    {
+      "kind": "mast",
+      "at": [-33, -16],
+      "to": 232,
+      "wide": 2,
+      "color": "#3a3f46",
+      "from": 206
+    },
+    {
+      "kind": "mast",
+      "at": [-62, 12],
+      "to": 232,
+      "wide": 2,
+      "color": "#3a3f46",
+      "from": 206
+    },
+    {
+      "kind": "mast",
+      "at": [-33, 12],
+      "to": 232,
+      "wide": 2,
+      "color": "#3a3f46",
+      "from": 206
+    },
+    {
+      "kind": "spire",
+      "at": [-47.5, -2],
+      "to": 296,
+      "wide": 26,
+      "sides": 4,
+      "color": "#454b54",
+      "from": 222
+    },
+    {
+      "kind": "text",
+      "text": "WALKER",
+      "side": "w",
+      "at": [-63.5, -2],
+      "y": 226,
+      "high": 8,
+      "color": "#5fb4ff",
+      "lit": true
+    },
+    {
+      "kind": "text",
+      "text": "CENTER",
+      "side": "w",
+      "at": [-63.5, -2],
+      "y": 214,
+      "high": 8,
+      "color": "#5fb4ff",
+      "lit": true
+    },
+    {
+      "kind": "text",
+      "text": "WALKER",
+      "side": "e",
+      "at": [-31.5, -2],
+      "y": 226,
+      "high": 8,
+      "color": "#5fb4ff",
+      "lit": true
+    },
+    {
+      "kind": "text",
+      "text": "CENTER",
+      "side": "e",
+      "at": [-31.5, -2],
+      "y": 214,
+      "high": 8,
+      "color": "#5fb4ff",
+      "lit": true
+    },
+    {
+      "kind": "ball",
+      "at": [-47.5, -2],
+      "y": 296,
+      "wide": 5,
+      "color": "#8fd0ff"
+    }
+  ]
+}
