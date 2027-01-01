@@ -277,13 +277,7 @@ func (s *Service) PutWork(ctx context.Context, in homes.Putting) (string, error)
 			return "", bad(err)
 		}
 		p.Model, p.Low, p.High = new(printOf(in.GLB)), facts.Low[:], facts.High[:]
-		if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO world.models (id, body, faces, low, high, who, state) VALUES ($1, $2, $3, $4, $5, $6, 'in') ON CONFLICT (id) DO UPDATE SET state = 'in' WHERE models.state = 'waiting'",
-			*p.Model, in.GLB, facts.Faces, p.Low, p.High, in.By); err != nil {
-			return "", err
-		}
-		if err := s.known(ctx, *p.Model); err != nil {
-			return "", err
-		}
+		p.Faces = new(facts.Faces)
 	} else if was != nil && was.Model != nil {
 		p.Model, p.Low, p.High = was.Model, was.Low, was.High
 	} else {
@@ -301,6 +295,15 @@ func (s *Service) PutWork(ctx context.Context, in homes.Putting) (string, error)
 	defer s.works.forget()
 	return p.ID, s.db.Do(ctx, func(ctx context.Context) error {
 		q := s.db.Q(ctx)
+		if p.Faces != nil {
+			if _, err := q.Exec(ctx, "INSERT INTO world.models (id, body, faces, low, high, who, state) VALUES ($1, $2, $3, $4, $5, $6, 'in') ON CONFLICT (id) DO UPDATE SET state = 'in' WHERE models.state = 'waiting'",
+				*p.Model, in.GLB, *p.Faces, p.Low, p.High, in.By); err != nil {
+				return err
+			}
+			if err := s.known(ctx, *p.Model); err != nil {
+				return err
+			}
+		}
 		if _, err := q.Exec(ctx, `INSERT INTO world.works (id, model, name, near, country, lat, lon, turn, credit, who) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
 			ON CONFLICT (id) DO UPDATE SET model = excluded.model, name = excluded.name, near = excluded.near, country = excluded.country, lat = excluded.lat, lon = excluded.lon, turn = excluded.turn, credit = excluded.credit, who = excluded.who, at = now()`,
 			p.ID, p.Model, p.Name, p.Near, p.Country, p.Lat, p.Lon, p.Turn, p.Credit, in.By); err != nil {

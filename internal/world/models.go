@@ -28,6 +28,10 @@ import (
 const (
 	letIn    = "in"
 	takenOut = "out"
+	// what is done to one that is out, if nobody may keep it: the file goes, and the fingerprint stays out
+	forGood = "gone"
+	// for how long one that is out can come back: whoever objects to that has to be heard (docs/sudo.md)
+	backFor = "interval '60 days'"
 	// how much of all theirs is kept for somebody, and how far a model may reach over the walls inside of it
 	mostModels = 60
 	overhang   = 16
@@ -225,40 +229,62 @@ func (s *Service) around(ctx context.Context) ([]Around, error) {
 	return out, nil
 }
 
-// decide lets the street see a model, or takes it out of this world: out of every home that has it, and whatever they were before.
-// It is written down first: that is in another domain, and nothing is taken out that nobody can read about.
+// decide lets the street see a model, or takes it out of this world: out of every home that has it, and whatever they were before. For a
+// while it can be let in again, and is back where it was. It is written down first: that is in another domain, and nothing is taken out that nobody can read about.
 func (s *Service) decide(ctx context.Context, by, id, state, why string) error {
 	r, ok, err := database.One[struct {
 		Who   *string
 		State string
-	}](ctx, s.db.Q(ctx), "SELECT who, state FROM world.models WHERE id = $1", id)
+		Kept  bool
+	}](ctx, s.db.Q(ctx), "SELECT who, state, length(body) > 0 AS kept FROM world.models WHERE id = $1", id)
+	out := r.State == takenOut
+	did := map[string]string{letIn: "let in a model of", takenOut: "took out a model of", forGood: "deleted a model of"}[state]
 	switch {
-	case err != nil || !ok:
+	case err != nil || !ok || did == "":
 		return cmp.Or(err, errNone)
-	case r.State == takenOut:
+	case out && (!r.Kept || state == takenOut):
 		return errTaken // nothing is left of it that one could let in
+	case !out && state == forGood:
+		return web.Refuse(http.StatusConflict, "Remove it first")
+	case out && state == letIn:
+		did = "brought back a model of"
 	}
-	did := map[string]string{letIn: "let in a model of", takenOut: "took out a model of"}[state]
 	if err := s.who.Note(ctx, by, did, r.Who, why); err != nil {
 		return err
 	}
 	return s.db.Do(ctx, func(ctx context.Context) error {
 		q := s.db.Q(ctx)
-		if _, err := q.Exec(ctx, "UPDATE world.models SET state = $2, looked = $3, why = $4, looked_at = now() WHERE id = $1", id, state, by, why); err != nil {
+		if state == forGood {
+			return s.emptied(ctx, "id = $1", id)
+		}
+		// two admins at once: the second one finds it done
+		if n, err := q.Exec(ctx, "UPDATE world.models SET state = $2, looked = $3, why = $4, looked_at = now() WHERE id = $1 AND state = $5", id, state, by, why, r.State); err != nil {
 			return err
+		} else if n.RowsAffected() == 0 {
+			return web.Refuse(http.StatusConflict, "Somebody else was faster. Load this page anew")
+		}
+		if out {
+			return s.backIn(ctx, id)
 		}
 		// whoever kept such a home has to ask for it anew
 		if _, err := q.Exec(ctx, "UPDATE world.blueprints SET id = id WHERE tile IS NOT NULL AND data #>> '{house,model,id}' = $1", id); err != nil {
 			return err
 		}
 		if state == takenOut {
-			const without = " #- '{house,model}' #- '{form,model}'"
 			const has = " #>> '{house,model,id}' = $1"
+			without := func(c string) string {
+				return c + " = CASE WHEN " + c + has + " THEN " + c + " #- '{house,model}' #- '{form,model}' ELSE " + c + " END"
+			}
+			from := func(table, n, ahead, data, whole string) string {
+				return "INSERT INTO world.removed (model, blueprint, n, ahead, house, form) SELECT $1, " + n + ", " + ahead + ", d #> '{house,model}', d #> '{form,model}' FROM (SELECT *, CASE WHEN " + data + has + " THEN " + data + " ELSE " + whole + " END AS d FROM " + table + " WHERE " + data + has + " OR " + whole + has + ") t"
+			}
 			for _, sql := range []string{
-				"UPDATE world.blueprints SET data = data" + without + ", whole = whole" + without + ", ahead = ahead" + without + ", ahead_whole = ahead_whole" + without + ", revision = revision + 1, updated_at = now() WHERE data" + has + " OR whole" + has + " OR ahead" + has + " OR ahead_whole" + has,
-				"UPDATE world.versions SET data = data" + without + ", whole = whole" + without + " WHERE data" + has + " OR whole" + has,
+				from("world.blueprints", "id, NULL::integer", "false", "data", "whole"),
+				from("world.blueprints", "id, NULL::integer", "true", "ahead", "ahead_whole"),
+				from("world.versions", "blueprint, n", "false", "data", "whole"),
+				"UPDATE world.blueprints SET " + without("data") + ", " + without("whole") + ", " + without("ahead") + ", " + without("ahead_whole") + ", revision = revision + 1, updated_at = now() WHERE data" + has + " OR whole" + has + " OR ahead" + has + " OR ahead_whole" + has,
+				"UPDATE world.versions SET " + without("data") + ", " + without("whole") + " WHERE data" + has + " OR whole" + has,
 				"DELETE FROM world.works WHERE model = $1", // one of ours stands there as we drew it again
-				"UPDATE world.models SET body = '' WHERE id = $1",
 			} {
 				if _, err := q.Exec(ctx, sql, id); err != nil {
 					return err
@@ -267,6 +293,36 @@ func (s *Service) decide(ctx context.Context, by, id, state, why string) error {
 		}
 		return nil
 	})
+}
+
+// backIn puts a model around every home again that it was taken from, but for those that have another one since.
+func (s *Service) backIn(ctx context.Context, id string) error {
+	again := func(c string) string {
+		was := "t." + c
+		return c + " = CASE WHEN " + was + " ? 'house' AND " + was + " #> '{house,model}' IS NULL THEN jsonb_set(CASE WHEN r.form IS NULL THEN " + was + " ELSE jsonb_set(" + was + ", '{form,model}', r.form) END, '{house,model}', r.house) ELSE " + was + " END"
+	}
+	for _, sql := range []string{
+		"UPDATE world.blueprints t SET " + again("data") + ", " + again("whole") + ", revision = t.revision + 1, updated_at = now() FROM world.removed r WHERE r.model = $1 AND r.blueprint = t.id AND r.n IS NULL AND NOT r.ahead AND t.data #> '{house,model}' IS NULL",
+		"UPDATE world.blueprints t SET " + again("ahead") + ", " + again("ahead_whole") + ", revision = t.revision + 1, updated_at = now() FROM world.removed r WHERE r.model = $1 AND r.blueprint = t.id AND r.n IS NULL AND r.ahead AND t.ahead #> '{house,model}' IS NULL",
+		"UPDATE world.versions t SET " + again("data") + ", " + again("whole") + " FROM world.removed r WHERE r.model = $1 AND r.blueprint = t.blueprint AND r.n = t.n",
+		"DELETE FROM world.removed WHERE model = $1",
+	} {
+		if _, err := s.db.Q(ctx).Exec(ctx, sql, id); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// emptied deletes the files of those among the ones that are out. Their fingerprints stay, so that nobody can bring them again.
+func (s *Service) emptied(ctx context.Context, which string, args ...any) error {
+	_, err := s.db.Q(ctx).Exec(ctx, "WITH e AS (UPDATE world.models SET body = '' WHERE state = 'out' AND length(body) > 0 AND "+which+" RETURNING id) DELETE FROM world.removed WHERE model IN (SELECT id FROM e)", args...)
+	return err
+}
+
+// Tidy deletes the files of models that have been out for so long that nobody can ask for them back.
+func (s *Service) Tidy(ctx context.Context) error {
+	return s.emptied(ctx, "looked_at < now() - "+backFor)
 }
 
 func (s *Service) modelRoutes(api func(string, accounts.Handler)) {

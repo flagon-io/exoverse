@@ -279,7 +279,9 @@ type Model struct {
 	Faces int        `json:"faces"`
 	Bytes int        `json:"bytes"`
 	Size  [3]float64 `json:"size"` // in feet: wide, high and deep
-	// Home is what it stands around, unless nothing has it any more, and Lot where that is, unless it is still a draft.
+	// Until is how long one that is out can come back. After that, or without it, its file is gone.
+	Until int64 `json:"until,omitzero"`
+	// Home is what it stands or stood around, unless nothing has it any more, and Lot where that is, unless it is still a draft.
 	Home   string `json:"home,omitzero"`
 	Lot    string `json:"lot,omitzero"`
 	Credit Credit `json:"credit"`
@@ -324,6 +326,11 @@ type (
 		By string `json:"by"`
 		ID string `json:"id"`
 		In bool   `json:"in"`
+	}
+	judging struct {
+		By    string `json:"by"`
+		ID    string `json:"id"`
+		State string `json:"state"`
 	}
 	owning struct {
 		What string `json:"what"`
@@ -399,7 +406,7 @@ var (
 	planned   = calls.Reading[string, jsontext.Value]("homes.plan").Within(20 * time.Second)
 	models    = calls.Reading[Which, []Model]("homes.models")
 	modelFile = calls.Reading[string, []byte]("homes.model").Within(30 * time.Second)
-	decide    = calls.Once[deciding, calls.None]("homes.decide")
+	decide    = calls.Once[judging, calls.None]("homes.decide")
 	works     = calls.Reading[calls.None, []Work]("homes.works")
 	putWork   = calls.Once[Putting, string]("homes.put_work").Within(30 * time.Second)
 	showWork  = calls.Once[deciding, calls.None]("homes.show_work")
@@ -440,7 +447,7 @@ type Answers interface {
 	PlanOn(ctx context.Context, home string) (jsontext.Value, error)
 	Models(ctx context.Context, q Which) ([]Model, error)
 	ModelFile(ctx context.Context, id string) ([]byte, error)
-	Decide(ctx context.Context, by, id string, in bool) error
+	Decide(ctx context.Context, by, id, state string) error
 	Works(ctx context.Context) ([]Work, error)
 	PutWork(ctx context.Context, p Putting) (string, error)
 	ShowWork(ctx context.Context, by, id string, show bool) error
@@ -490,8 +497,8 @@ func Answer(d *calls.Desk, s Answers, now func(ctx context.Context, who string) 
 	calls.Answer(d, planned, s.PlanOn)
 	calls.Answer(d, models, s.Models)
 	calls.Answer(d, modelFile, s.ModelFile)
-	calls.Answer(d, decide, func(ctx context.Context, in deciding) (calls.None, error) {
-		return done(s.Decide(ctx, in.By, in.ID, in.In))
+	calls.Answer(d, decide, func(ctx context.Context, in judging) (calls.None, error) {
+		return done(s.Decide(ctx, in.By, in.ID, in.State))
 	})
 	calls.Answer(d, works, func(ctx context.Context, _ calls.None) ([]Work, error) { return s.Works(ctx) })
 	calls.Answer(d, putWork, s.PutWork)
@@ -638,8 +645,8 @@ func (c *Client) Models(ctx context.Context, q Which) ([]Model, error) {
 func (c *Client) ModelFile(ctx context.Context, id string) ([]byte, error) {
 	return calls.Ask(ctx, c.to, modelFile, id)
 }
-func (c *Client) Decide(ctx context.Context, by, id string, in bool) error {
-	return calls.Do(ctx, c.to, decide, deciding{by, id, in})
+func (c *Client) Decide(ctx context.Context, by, id, state string) error {
+	return calls.Do(ctx, c.to, decide, judging{by, id, state})
 }
 
 // Works is all that Exoverse stands somewhere for everybody. PutWork stands a model there and says what it goes by. ShowWork puts one away,

@@ -24,7 +24,7 @@ export type Lot = {
 }
 /** Nobody looked at it yet, the street sees it, or it was taken out. */
 export type State = 'waiting' | 'in' | 'out'
-export type Model = { id: string; state: State; who?: string; by?: string; came: number; faces: number; bytes: number; size: [number, number, number]; home?: string; lot?: string; credit: Credit }
+export type Model = { id: string; state: State; who?: string; by?: string; came: number; faces: number; bytes: number; size: [number, number, number]; /** How long one that is out can come back. */ until?: number; home?: string; lot?: string; credit: Credit }
 /** Something that Exoverse stands somewhere for everybody. draw: what the game draws it from, if that is a file. */
 export type Work = {
   id: string; kind: 'landmark' | 'building' | 'capitol' | 'added'; name: string; near?: string; at?: { lat: number; lon: number }; turn?: number

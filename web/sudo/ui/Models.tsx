@@ -2,7 +2,7 @@
 import dynamic from 'next/dynamic'
 import { useCallback, useState } from 'react'
 import { call, type Credit, type Model, PAGE, type State as Stands } from '~/lib/api'
-import { ago, author, measures, STATE, weight, when } from '~/lib/say'
+import { ago, author, day, measures, STATE, weight, when } from '~/lib/say'
 import { Act, Facts, Trouble, useAsked, useList } from './parts'
 import { Shot } from './Shot'
 
@@ -23,12 +23,19 @@ export function Work({ by, of: c }: { by: string; of: Credit }) {
 
 /** What one does about a model, wherever it is shown. */
 function Deeds({ of: m, then }: { of: Model; then: (say: string) => void }) {
-  if (m.state === 'out') return null
+  if (m.state === 'out') return m.until ? (
+    <div className="deeds">
+      <Act name="Bring it back" path={`/api/models/${m.id}/in`} then={() => then('It is back where it was')} />
+      <Act grave name="Delete the file" go="Delete it for good" path={`/api/models/${m.id}/gone`} then={() => then('The file is gone')}>
+        <p>For what may not be kept at all. This can’t be undone.</p>
+      </Act>
+    </div>
+  ) : null
   return (
     <div className="deeds">
       {m.state === 'waiting' && <Act name="Approve" path={`/api/models/${m.id}/in`} then={() => then('Approved. Everybody sees it now')} />}
-      <Act grave name="Remove" go="Remove it for good" path={`/api/models/${m.id}/out`} then={() => then('Removed')}>
-        <p>It goes from every home that has it, and the file is deleted. This can’t be undone. The houses stay, without it.</p>
+      <Act grave name="Remove" path={`/api/models/${m.id}/out`} then={() => then('Removed')}>
+        <p>It goes from every home that has it, and the houses stay without it. For 60 days you can bring it back. Then the file is deleted.</p>
       </Act>
     </div>
   )
@@ -40,9 +47,10 @@ export function ModelCards({ all, mine, then }: { all: Model[]; /** All of them 
   return (
     <ul className="lots">{all.map((m) => (
       <li key={m.id}>
-        {m.state === 'out' ? <span className="shot gone">The file is gone</span> : <a className="to" href={`/models/${m.id}`} aria-label={called(m)}><Shot of={{ id: m.id, kind: 'added', model: m.id }} /></a>}
+        {m.state === 'out' && !m.until ? <span className="shot gone">The file is gone</span> : <a className="to" href={`/models/${m.id}`} aria-label={called(m)}><Shot of={{ id: m.id, kind: 'added', model: m.id }} /></a>}
         <h3><a href={`/models/${m.id}`}>{called(m)}</a>{mine && <> <State of={m.state} /></>}</h3>
         <p>{!mine && <>{whose(m)}, </>}<time title={when(m.came)} dateTime={new Date(m.came).toISOString()}>{ago(m.came)}</time></p>
+        {m.until && <p>Kept until {day(m.until)}</p>}
         {m.home && <p>Made by {author(m.credit, m.by)}{m.credit.license && <>, {m.credit.license}</>}</p>}
         <Deeds of={m} then={then} />
       </li>
@@ -89,17 +97,18 @@ export function ModelPage({ id, changed }: { id: string; changed: () => Promise<
       {back}
       <h1>{called(m)} <State of={m.state} /></h1>
       <Trouble say={error} />
-      {m.state === 'out' ? <p className="shut">It was removed from every home that had it. The file is gone, and nobody can bring the same one again.</p> : <Stand shape={shape} />}
+      {m.state === 'out' && <p className="shut">{m.until ? `Nobody but the console sees it, and nobody can bring the same one again. You can bring it back until ${day(m.until)}. Then the file is deleted.` : 'It was removed from every home that had it. The file is gone, and nobody can bring the same one again.'}</p>}
+      {(m.state !== 'out' || m.until) && <Stand shape={shape} />}
       <Deeds of={m} then={then} />
       <p className="done" role="status">{done}</p>
       {m.home && <Work by={author(m.credit, m.by)} of={m.credit} />}
       <Facts of={[
         ['Brought by', whose(m)],
         ['Came', when(m.came)],
-        ['Around', m.home ? <>{m.home}{m.lot ? <>. <a href={`/lots/${m.lot}`}>See the lot</a></> : ', a draft that stands nowhere yet'}</> : 'Nothing'],
+        [m.state === 'out' ? 'Was around' : 'Around', m.home ? <>{m.home}{m.lot ? <>. <a href={`/lots/${m.lot}`}>See the lot</a></> : ', a draft that stands nowhere yet'}</> : 'Nothing'],
         ['Size', measures(m.size)],
         ['Triangles', m.faces.toLocaleString('en-US')],
-        ['File', m.state === 'out' ? 'Gone' : weight(m.bytes)],
+        ['File', !m.bytes ? 'Gone' : weight(m.bytes)],
       ]} />
     </>
   )

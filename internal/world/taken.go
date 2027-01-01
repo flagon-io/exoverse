@@ -159,12 +159,15 @@ func (s *Service) Models(ctx context.Context, q homes.Which) ([]homes.Model, err
 		Came         int64
 		Faces, Bytes int
 		Low, High    []float64
+		Until        *int64
 		Home, Lot    *string
 		Credit       homes.Credit
 	}
-	all, err := database.All[row](ctx, s.db.Q(ctx), `SELECT m.id, m.state, m.who, (extract(epoch FROM m.came) * 1000)::bigint, m.faces, length(m.body), m.low, m.high, b.name, b.lot, coalesce(b.credit, '{}')
+	all, err := database.All[row](ctx, s.db.Q(ctx), `SELECT m.id, m.state, m.who, (extract(epoch FROM m.came) * 1000)::bigint, m.faces, length(m.body), m.low, m.high,
+			CASE WHEN m.state = 'out' AND length(m.body) > 0 THEN (extract(epoch FROM m.looked_at + `+backFor+`) * 1000)::bigint END AS until, b.name AS home, b.lot, coalesce(b.credit, '{}')
 		FROM world.models m LEFT JOIN LATERAL (SELECT b.name, b.credit, CASE WHEN b.tile IS NOT NULL THEN coalesce((SELECT plot FROM world.claims c WHERE c.account = b.account), b.id::text) END AS lot
-			FROM world.blueprints b WHERE m.id IN (b.data #>> '{house,model,id}', b.whole #>> '{house,model,id}', b.ahead #>> '{house,model,id}', b.ahead_whole #>> '{house,model,id}') ORDER BY b.tile IS NULL, b.created_at LIMIT 1) b ON true
+			FROM world.blueprints b WHERE m.id IN (b.data #>> '{house,model,id}', b.whole #>> '{house,model,id}', b.ahead #>> '{house,model,id}', b.ahead_whole #>> '{house,model,id}')
+				OR b.id IN (SELECT blueprint FROM world.removed WHERE model = m.id) ORDER BY b.tile IS NULL, b.created_at LIMIT 1) b ON true
 		WHERE ($1 = '' OR m.id = $1) AND ($2 = '' OR m.who::text = $2) AND (b.name IS NOT NULL OR NOT EXISTS (SELECT 1 FROM world.works WHERE model = m.id))
 		ORDER BY array_position(ARRAY['waiting', 'in', 'out'], m.state), CASE WHEN m.state = 'waiting' THEN m.came END, m.came DESC, m.id OFFSET $3 LIMIT $4`, q.ID, q.Who, q.Skip, q.Most)
 	if err != nil {
@@ -176,6 +179,9 @@ func (s *Service) Models(ctx context.Context, q homes.Which) ([]homes.Model, err
 		if m.By, err = s.nameOf(ctx, r.Who, names); err != nil {
 			return nil, err
 		}
+		if r.Until != nil {
+			m.Until = *r.Until
+		}
 		for k := range m.Size {
 			m.Size[k] = geo.Round((r.High[k]-r.Low[k])*10) / 10
 		}
@@ -184,21 +190,17 @@ func (s *Service) Models(ctx context.Context, q homes.Which) ([]homes.Model, err
 	return out, nil
 }
 
-// ModelFile is one of them, as it was brought.
+// ModelFile is one of them, as it was brought, for as long as it is kept.
 func (s *Service) ModelFile(ctx context.Context, id string) ([]byte, error) {
-	m, ok, err := database.One[struct{ Body []byte }](ctx, s.db.Q(ctx), "SELECT body FROM world.models WHERE id = $1 AND state <> 'out'", id)
+	m, ok, err := database.One[struct{ Body []byte }](ctx, s.db.Q(ctx), "SELECT body FROM world.models WHERE id = $1 AND length(body) > 0", id)
 	if err != nil || !ok {
 		return nil, cmp.Or(err, errNone)
 	}
 	return m.Body, nil
 }
 
-// Decide lets the street see a model, or takes it out.
-func (s *Service) Decide(ctx context.Context, by, id string, in bool) error {
-	state := takenOut
-	if in {
-		state = letIn
-	}
+// Decide lets the street see a model, takes it out, or deletes the file of one that is out.
+func (s *Service) Decide(ctx context.Context, by, id, state string) error {
 	if err := s.decide(ctx, by, id, state, ""); err != nil {
 		return err
 	}

@@ -111,9 +111,44 @@ func TestAModelAroundAHome(t *testing.T) {
 	if n := p.count("SELECT count(*) FROM world.versions WHERE data::text LIKE '%' || $1 || '%' OR whole::text LIKE '%' || $1 || '%'", towers); n != 0 {
 		t.Errorf("%d versions still have it", n)
 	}
-	if n := p.count("SELECT count(*) FROM world.models WHERE id = $1 AND length(body) = 0", towers); n != 1 {
-		t.Error("what was taken out is still kept")
+
+	// for a while it can come back, and is where it was
+	host.ask(http.StatusUnprocessableEntity, "POST", "/api/models/"+towers, map[string]string{"state": "out"}, nil)
+	host.ask(http.StatusNoContent, "POST", "/api/models/"+towers, map[string]string{"state": "in"}, nil)
+	if !sees(ada, big.ID) || !sees(ben, big.ID) || !strings.Contains(string(ada.draft(big.ID).Form), towers) {
+		t.Error("it was brought back, and isn’t there")
 	}
+	if got := ben.ask(http.StatusOK, "GET", "/api/models/"+towers, nil, nil); len(got) < 1000 {
+		t.Errorf("of its file %d bytes are left", len(got))
+	}
+	const versions = "SELECT count(*) FROM world.versions WHERE data #>> '{house,model,id}' = $1"
+	if n := p.count(versions, towers); n == 0 {
+		t.Error("the versions don’t have it back")
+	}
+	if n := p.count("SELECT count(*) FROM world.removed"); n != 0 {
+		t.Errorf("%d places of it are still written down", n)
+	}
+
+	// after that only its fingerprint is left
+	tidy := func(days int) int {
+		t.Helper()
+		if _, err := p.app.db.Q(t.Context()).Exec(t.Context(), "UPDATE world.models SET looked_at = now() - make_interval(days => $2) WHERE id = $1", towers, days); err != nil {
+			t.Fatal(err)
+		}
+		if err := p.app.world.Tidy(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+		return p.count("SELECT count(*) FROM world.models WHERE id = $1 AND length(body) > 0", towers)
+	}
+	if tidy(90) != 1 {
+		t.Error("one that everybody sees has run out")
+	}
+	host.ask(http.StatusNoContent, "POST", "/api/models/"+towers, map[string]string{"state": "out"}, nil)
+	if tidy(59) != 1 || tidy(61) != 0 || p.count("SELECT count(*) FROM world.removed") != 0 {
+		t.Error("it isn’t kept for 60 days")
+	}
+	host.ask(http.StatusUnprocessableEntity, "POST", "/api/models/"+towers, map[string]string{"state": "in"}, nil)
+	ada.ask(http.StatusUnprocessableEntity, "POST", "/api/drafts", map[string]any{"form": castle}, nil)
 }
 
 func TestAModelHasToBeOneOfOurs(t *testing.T) {

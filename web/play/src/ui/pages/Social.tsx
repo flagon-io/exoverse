@@ -191,7 +191,7 @@ function Models({ after }: { after: () => Promise<unknown> }) {
         {sure === m.id ? (
           <form onSubmit={(e) => { e.preventDefault(); decide(m, 'out') }}>
             <label>Why? It stays in the log<input type="text" maxLength={160} required autoFocus value={why} onChange={(e) => setWhy(e.target.value)} /></label>
-            <p>The model is deleted here, from all of its homes. The rooms stay.</p>
+            <p>It goes from all of its homes. The rooms stay.</p>
             <div className="row"><button className="danger" disabled={busy}>Take it out</button><button type="button" onClick={() => setSure('')}>Never mind</button></div>
           </form>
         ) : <div className="row">

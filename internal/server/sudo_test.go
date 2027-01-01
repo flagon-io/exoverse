@@ -332,9 +332,22 @@ func TestTheConsoleShowsLotsAndModels(t *testing.T) {
 	if all := queue(); all[0].State != "in" {
 		t.Errorf("after it was let in it is %q", all[0].State)
 	}
+	in.ask(http.StatusConflict, "POST", at+"/gone", nil, nil)
 	in.ask(http.StatusNoContent, "POST", at+"/out", nil, nil)
-	if all := queue(); len(all) != 1 || all[0].State != "out" || all[0].Lot != "" {
+	// only the console still has it, and knows where it stood
+	if all := queue(); len(all) != 1 || all[0].State != "out" || all[0].Lot != l.ID || all[0].Credit.By != "Carla" || time.Until(time.UnixMilli(all[0].Until)).Round(24*time.Hour) != 60*24*time.Hour {
 		t.Errorf("after it was taken out: %+v", all)
+	}
+	in.ask(http.StatusOK, "GET", at+"/file", nil, nil)
+	ada.ask(http.StatusNotFound, "GET", at, nil, nil)
+	in.ask(http.StatusNoContent, "POST", at+"/in", nil, nil)
+	if all := queue(); all[0].State != "in" || all[0].Until != 0 || all[0].Lot != l.ID {
+		t.Errorf("after it was brought back: %+v", all)
+	}
+	in.ask(http.StatusNoContent, "POST", at+"/out", nil, nil)
+	in.ask(http.StatusNoContent, "POST", at+"/gone", nil, nil)
+	if all := queue(); len(all) != 1 || all[0].State != "out" || all[0].Bytes != 0 || all[0].Until != 0 || all[0].Lot != "" {
+		t.Errorf("after its file was deleted: %+v", all)
 	}
 	in.ask(http.StatusNotFound, "GET", at+"/file", nil, nil)
 	in.ask(http.StatusUnprocessableEntity, "POST", at+"/in", nil, nil)
@@ -448,6 +461,9 @@ func TestOurOwnModels(t *testing.T) {
 	add(http.StatusConflict, along(0))
 	add(http.StatusConflict, tower)
 	add(http.StatusUnprocessableEntity, geo.LatLon{Lat: 89})
+	if models() != 0 {
+		t.Errorf("%d models stayed that were refused", models())
+	}
 	spot := along(6)
 	id := add(http.StatusOK, spot)
 	if w := works()[id]; w.Kind != "added" || w.Name != "The Tower" || w.Turn != 30 || w.At == nil || geo.TileOf(*w.At) != geo.TileOf(spot) {

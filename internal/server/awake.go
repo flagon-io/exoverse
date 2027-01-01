@@ -110,6 +110,9 @@ func (a *App) tidy(ctx context.Context) {
 	if a.who != nil {
 		errs = append(errs, a.who.Tidy(ctx), a.social.Tidy(ctx))
 	}
+	if a.world != nil {
+		errs = append(errs, a.world.Tidy(ctx))
+	}
 	if a.agent != nil {
 		errs = append(errs, a.agent.Tidy(ctx))
 	}

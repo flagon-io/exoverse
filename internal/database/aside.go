@@ -23,6 +23,7 @@ var aside = []struct{ table, where string }{
 	{"world.models", "who IN " + ours},
 	{"world.works", "who IN " + ours + " AND (model IS NULL OR model IN (SELECT id FROM world.models WHERE who IN " + ours + "))"},
 	{"world.versions", "blueprint IN (SELECT id FROM world.blueprints WHERE account IN " + ours + ")"},
+	{"world.removed", "blueprint IN (SELECT id FROM world.blueprints WHERE account IN " + ours + ") AND model IN (SELECT id FROM world.models WHERE who IN " + ours + ")"},
 	{"world.homes", "account IN " + ours},
 	{"world.housemates", "account IN " + ours + " AND owner IN " + ours},
 	{"world.asked", "account IN " + ours + " AND owner IN " + ours},

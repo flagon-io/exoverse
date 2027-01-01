@@ -213,7 +213,7 @@ CREATE TABLE world.versions (
 );
 
 -- the 3D models that people put around their homes, by their fingerprints. state: waiting until an admin had a look, in, or out of this
--- world for good, which leaves the fingerprint and nothing else
+-- world. What is out can be brought back for a while, and then only its fingerprint is left
 CREATE TABLE world.models (
   id          text PRIMARY KEY,
   body        bytea NOT NULL,
@@ -230,6 +230,18 @@ CREATE TABLE world.models (
 );
 CREATE INDEX models_who ON world.models (who);
 CREATE INDEX models_waiting ON world.models (came) WHERE state = 'waiting';
+-- where a model that was taken out stood, for as long as it can come back: around a home as it is, as it will be (ahead), or as it was (n)
+CREATE TABLE world.removed (
+  model       text NOT NULL REFERENCES world.models (id) ON DELETE CASCADE,
+  blueprint   uuid NOT NULL REFERENCES world.blueprints (id) ON DELETE CASCADE,
+  n           integer,
+  ahead       boolean NOT NULL DEFAULT false,
+  -- what its file said about it there
+  house       jsonb NOT NULL,
+  form        jsonb
+);
+CREATE INDEX removed_model ON world.removed (model);
+CREATE INDEX removed_blueprint ON world.removed (blueprint);
 -- What Exoverse stands somewhere for everybody, as far as it isn't as the release has it. id: one of ours ('chrysler', 'capitol US-CO'), or
 -- of a building that we drew ('w33194160'), or one of its own ('own-...') for what was added. Without a model it was put away
 CREATE TABLE world.works (

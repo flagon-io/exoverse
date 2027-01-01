@@ -201,12 +201,12 @@ func (s *Service) Handler(pages http.Handler) http.Handler {
 		return one(s.homes.Models(ctx, homes.Which{ID: r.PathValue("id"), Most: 1}))
 	})
 	file("/api/models/{id}/file", "model/gltf-binary", s.homes.ModelFile)
-	act("/api/models/{id}/in", func(ctx context.Context, by *accounts.Account, id string) error {
-		return s.homes.Decide(ctx, by.ID, id, true)
-	})
-	act("/api/models/{id}/out", func(ctx context.Context, by *accounts.Account, id string) error {
-		return s.homes.Decide(ctx, by.ID, id, false)
-	})
+	// in also brings back what was out, and gone deletes the file of what is out
+	for _, state := range []string{"in", "out", "gone"} {
+		act("/api/models/{id}/"+state, func(ctx context.Context, by *accounts.Account, id string) error {
+			return s.homes.Decide(ctx, by.ID, id, state)
+		})
+	}
 
 	// what stands there for everybody. An id has a space in it for a capitol, which an address has as a line
 	get("/api/works", func(ctx context.Context, _ *http.Request) (any, error) { return s.homes.Works(ctx) })

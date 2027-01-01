@@ -22,7 +22,7 @@ Every place has an address of its own, so that a letter can link to it.
 | Page | What |
 | --- | --- |
 | `/reports` | What players reported and nobody has looked into, the oldest first, with the last that was said |
-| `/models`, `/models/{id}` | The 3D models that players put around their homes: the pending ones first, then those that were approved, and those that were removed. One turns it around, reads who made it, under which license and who brought it, and approves or removes it |
+| `/models`, `/models/{id}` | The 3D models that players put around their homes: the pending ones first, then those that were approved, and those that were removed. One turns it around, reads who made it, under which license and who brought it, and approves, removes or brings it back |
 | `/works`, `/works/{id}` | [Our own models](#our-own-models): landmarks, capitols, drawn buildings, and what was added since. Each can be put away, most can be replaced, and `/works/new` adds one |
 | `/lots`, `/lots/{id}` | Every lot that is taken, and every home that Exoverse put somewhere: whose, the address, and the house as the Editor shows it, to turn around and to look into floor by floor |
 | `/players`, `/players/{id}` | Found by a part of their name or a whole email address. Their email, lots, models and reports. Sign out, ban for some time, let in again, send the letter for a new password |
@@ -30,7 +30,7 @@ Every place has an address of its own, so that a letter can link to it.
 - **Nothing asks why, and nothing is hidden.** It is for the few who run this, and they see it all. A ban can have a reason, since the player gets to read it. What the game writes down by itself (`/log`) goes on.
 - **The address of a lot is the one on the map** (`AddressIn` in `internal/maps/numbers.go`). The one that somebody wrote into the file of their home is theirs, and isn't shown.
 - **No link leads to a map of somebody else:** that would tell them where a player lives.
-- **Taking a model out is for good,** for now ([below](#take-it-down)), so it asks once more.
+- **What was removed is kept for 60 days** (`decide` in [`internal/world/models.go`](../internal/world/models.go)). Only the console has the file by then. *Bring it back* puts it around every home again that it was taken from, also in drafts and versions, but for those that have another model since. What stood in the world for everybody has to be added again. After 60 days, or at once with *Delete the file*, only the fingerprint is left, so that nobody can bring it again.
 - **It can't be somebody else.** No signing in as a player, no reading of passwords or private chat, beyond what was reported.
 - **Models of buildings** come into the same queue once they can be sent in ([buildings](bring-a-building.md#letting-it-in)).
 
@@ -68,7 +68,7 @@ What the console still has to do for it:
 3. **Take it out everywhere at once:** homes, drafts and versions. The home stays, without the model around it, and its player can go on playing.
 4. **Keep it out.** The fingerprint stays, so the same file is refused from then on, in packs too.
 5. **Say so.** Whoever brought it gets a letter with the reason and how to object. Whoever asked gets one that it is done.
-6. **An objection** (a counter-notice, for copyright): it goes to whoever asked. Without a lawsuit it comes back after 10 to 14 business days, with one click. **So what was taken out has to be put aside for 60 days, where only the console reads it.** Today `decide` in `internal/world/models.go` empties it right away, and that has to change first. What may not be kept by law is the exception.
+6. **An objection** (a counter-notice, for copyright): it goes to whoever asked. Without a lawsuit it comes back after 10 to 14 business days, with one click. What was taken out is already [put aside for that](#what-is-in-it). What may not be kept by law is the exception, and can be deleted at once.
 7. **Who does it again.** Three that were right within a year, and the account is shut out. The page of the player counts them.
 8. **Fix the credit instead,** if that is all somebody wants.
 
@@ -76,5 +76,5 @@ Before sign-ups open, Flagon, Inc. has to name an agent for these letters at the
 
 ## What comes next
 
-1. Setting a model aside instead of deleting it, and [the cases](#take-it-down). Before sign-ups open.
+1. [The cases](#take-it-down). Before sign-ups open.
 2. Models of buildings, together with the first one that can be sent in.
