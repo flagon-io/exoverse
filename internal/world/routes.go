@@ -8,6 +8,7 @@ import (
 	"encoding/json/v2"
 	"errors"
 	"fmt"
+	"math"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -196,11 +197,9 @@ func (s *Service) Routes(mux *http.ServeMux) {
 		case FromSpace:
 			w.Header().Set("X-From", "space")
 		}
-		raw, err := binary.Append(nil, binary.LittleEndian, all)
-		if err != nil {
-			return err
-		}
-		return bytes(w, raw)
+		w.Header().Set("Content-Type", "application/x-hills") // which the server presses smaller, see smaller in internal/server/client.go
+		_, _ = w.Write(packed(all, int(math.Sqrt(float64(len(all))))))
+		return nil
 	})
 	// The tile the home is on, how the plan is turned there, and how high the ground is in feet. Whoever flies up from the house sees
 	// the real earth under it, so they could find it anyway; but the exact spot stays here.

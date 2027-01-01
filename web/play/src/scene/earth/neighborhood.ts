@@ -5,7 +5,8 @@
  * What nobody has drawn yet is a sketch in soft ink. Houses with a blueprint are built the same way as the home.
  */
 import * as T from 'three'
-import { joined, PIECE } from '@/rules/earth/joined'
+import { joined, PIECE, ROW } from '@/rules/earth/joined'
+import { unpacked } from '@/rules/earth/hills'
 import type { Held, Lot, Where, WorldTile } from '@/rules/base/answers'
 import type { Made } from '@/rules/home/credit'
 import { type Car, leanOf, parked } from '@/rules/play/drive'
@@ -33,6 +34,7 @@ import { type Area, area, type Building, type Grid, middle, type Road } from '@/
 import { clearOf } from '@/rules/base/push'
 import { addDecks, addGround, addLot, hollowOut, housesHere, landBy, dropLot, moveLot, type Spot } from '@/rules/play/walk'
 import { call } from '@/state/live'
+import { asking, hillsUrl, LAID, tileUrl } from '@/state/ahead'
 import { type Afar, afarPaints, buildAfar } from '@/scene/homes/afar'
 import { buildModel, type Model, seal } from '@/scene/homes/model'
 import { frontDoor } from '@/rules/home/walks'
@@ -577,7 +579,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     const [mx, mz] = [x - base.x, z - base.z].map((n) => Math.round(n / CELL) * CELL)
     ground.at(x, z, [base.x, base.z])
     const [u, v] = over(x, z)
-    const reach = 3
+    const reach = LAID
     // what was a guess gets better when the map does
     if (guessed && ++waited % 60 === 0) {
       let all = true
@@ -648,9 +650,9 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     const stop = new AbortController()
     climbing.set(name, stop)
     try {
-      const r = await fetch(`/api/world/hills?v=5&e=${i * PIECE}&s=${j * PIECE}`, { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(LONGEST)]) })
+      const { r } = await asking(hillsUrl(i, j), { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(LONGEST)]) })
       if (!r.ok) throw new Error(((await r.json()) as { error?: string }).error ?? `${r.status}`)
-      const got = new Float32Array(await r.arrayBuffer())
+      const got = unpacked(new Uint8Array(await r.arrayBuffer()), ROW)
       if (gone || stop.signal.aborted) return
       // as long as the survey isn't there one hears the same again. Taken for new land, every tile on it would be drawn once more, for nothing
       const same = !!rough && rough.length === got.length && got.every((h, k) => h === rough[k])
@@ -861,7 +863,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     }
     let map: WorldTile
     try {
-      map = await call<WorldTile>('GET', `/api/world/${e}/${s}`, undefined, { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(LONGEST)]) })
+      map = await call<WorldTile>('GET', tileUrl(e, s), undefined, { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(LONGEST)]) })
     } catch (error) {
       if (over_()) return
       console.warn(`No map for tile ${name}:`, (error as Error).message)

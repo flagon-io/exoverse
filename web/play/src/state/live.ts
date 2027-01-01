@@ -1,6 +1,7 @@
 'use client'
 /** The line to the server: what the devices do, and word of everything that changed. */
 import { heardAt } from '@/rules/base/clock'
+import { asking } from './ahead'
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import type { HouseEvent, Message, Said } from '@/rules/base/answers'
 import type { Hub, States } from '@/rules/home/hub'
@@ -113,8 +114,7 @@ export function onChanged(what: What, then: () => void) {
 
 /** Asks the server; throws with its reason when it says no. */
 export async function call<T = void>(method: string, url: string, body?: unknown, more?: RequestInit): Promise<T> {
-  const asked = Date.now()
-  const r = await fetch(url, { method, ...(body !== undefined && { body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }), ...more })
+  const { r, asked } = await asking(url, { method, ...(body !== undefined && { body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }), ...more })
   // an answer that the browser had kept says when it was written, and that may be long ago
   if (/no-store/.test(r.headers?.get('cache-control') ?? '')) heardAt(r.headers.get('date'), asked)
   if (!r.ok) {

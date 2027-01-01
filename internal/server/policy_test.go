@@ -177,3 +177,22 @@ func TestPartsOfAPageAreFoundWhereverItWasBuilt(t *testing.T) {
 		}
 	}
 }
+
+func TestWhatWasPackedWithTheBuildGoesOutThatWay(t *testing.T) {
+	const at = "_next/static/chunks/"
+	h := built(fstest.MapFS{at + "a.js": {Data: []byte("plain")}, at + "a.js.br": {Data: []byte("packed")}, at + "b.js": {Data: []byte("plain")}})
+	for _, c := range []struct{ name, takes, how, body string }{
+		{"a.js", "gzip, deflate, br, zstd", "br", "packed"},
+		{"a.js", "gzip, deflate", "", "plain"}, // as over plain http
+		{"a.js", "", "", "plain"},
+		{"b.js", "br", "", "plain"},
+	} {
+		w, r := httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "/"+at+c.name, nil)
+		r.Header.Set("Accept-Encoding", c.takes)
+		h.ServeHTTP(w, r)
+		got := w.Header()
+		if w.Code != http.StatusOK || w.Body.String() != c.body || got.Get("Content-Encoding") != c.how || !strings.HasPrefix(got.Get("Content-Type"), "text/javascript") || !strings.Contains(got.Get("Cache-Control"), "immutable") {
+			t.Errorf("%s for %q: %d %q %v", c.name, c.takes, w.Code, w.Body, got)
+		}
+	}
+}

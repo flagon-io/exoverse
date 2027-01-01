@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node tools/dev.ts",
-    "build": "next build",
+    "build": "next build && node tools/pack.ts",
     "start": "cd ../.. && go run ./cmd/exoverse serve",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",

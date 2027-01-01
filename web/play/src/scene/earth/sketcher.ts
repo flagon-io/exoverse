@@ -8,6 +8,20 @@ const MANY = hands(3, 2)
 const PATIENCE = 2000
 type Job = { order: Order; far: () => number; /** Nobody waits for it any more. */ stop?: AbortSignal; done: (d: Drawn) => void; fail: (e: Error) => void }
 
+const recruit = () => new Worker(new URL('./tile.worker.ts', import.meta.url), { type: 'module' })
+/** Those that were hired before there was a tile to draw: it takes one a while to learn the trade, and the page is still on its way then. */
+const early: Worker[] = []
+/** Hires them, for a page that will draw a street as soon as it can. Whoever isn't needed by then is sent home. */
+export function getReady() {
+  if (early.length) return
+  for (let i = 0; i < Math.min(2, MANY); i++) {
+    const w = recruit()
+    early.push(w)
+    w.onerror = () => { const k = early.indexOf(w); if (k >= 0) early.splice(k, 1); w.terminate() }
+  }
+  setTimeout(() => { for (const w of early.splice(0)) w.terminate() }, 30_000)
+}
+
 export function startSketcher() {
   const line: Job[] = []
   const all: { worker: Worker; job: Job | null; home?: ReturnType<typeof setTimeout> }[] = []
@@ -25,7 +39,7 @@ export function startSketcher() {
     next()
   }
   const hire = () => {
-    const hand: (typeof all)[number] = { worker: new Worker(new URL('./tile.worker.ts', import.meta.url), { type: 'module' }), job: null }
+    const hand: (typeof all)[number] = { worker: early.shift() ?? recruit(), job: null }
     const finish = (how: (j: Job) => void) => {
       const j = hand.job
       hand.job = null

@@ -9,6 +9,7 @@ import (
 	"html"
 	"io/fs"
 	"log/slog"
+	"mime"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -123,6 +124,9 @@ func built(in fs.FS) http.Handler {
 				continue
 			}
 			if !strings.HasSuffix(name, ".html") {
+				if ready(w, r, in, name) {
+					return
+				}
 				http.ServeFileFS(w, r, in, name)
 				return
 			}
@@ -142,6 +146,23 @@ func built(in fs.FS) http.Handler {
 		w.WriteHeader(http.StatusNotFound)
 		_, _ = w.Write(page)
 	})
+}
+
+// ready sends a file the way it was packed when the game was built (web/play/tools/pack.ts), if there is such a one and the browser can read it.
+// That is a seventh smaller than what could be done while somebody waits, and costs nothing then. Browsers only take it over https.
+func ready(w http.ResponseWriter, r *http.Request, in fs.FS, name string) bool {
+	if !slices.ContainsFunc(strings.Split(r.Header.Get("Accept-Encoding"), ","), func(s string) bool { return strings.TrimSpace(s) == "br" }) {
+		return false
+	}
+	kind := mime.TypeByExtension(path.Ext(name))
+	if i, err := fs.Stat(in, name+".br"); kind == "" || err != nil || i.IsDir() {
+		return false
+	}
+	w.Header().Set("Content-Type", kind)
+	w.Header().Set("Content-Encoding", "br")
+	w.Header().Add("Vary", "Accept-Encoding")
+	http.ServeFileFS(w, r, in, name+".br")
+	return true
 }
 
 // foldered is where a part of a page is that was built on Windows. Next names it a/__next.b.c.txt, asks for it by that name, and writes it to
@@ -302,7 +323,7 @@ func (h *held) Write(b []byte) (int, error) { return h.body.Write(b) }
 
 // smaller packs what is text, and leaves alone what comes bit by bit.
 func smaller() (func(http.Handler) http.Handler, error) {
-	pack, err := gzhttp.NewWrapper(gzhttp.MinSize(1024), gzhttp.ContentTypes([]string{"application/json", "text/html", "text/css", "text/plain", "text/javascript", "application/javascript", "image/svg+xml", "text/x-component"}))
+	pack, err := gzhttp.NewWrapper(gzhttp.MinSize(1024), gzhttp.ContentTypes([]string{"application/json", "text/html", "text/css", "text/plain", "text/javascript", "application/javascript", "image/svg+xml", "text/x-component", "application/x-hills"}))
 	if err != nil {
 		return nil, err
 	}

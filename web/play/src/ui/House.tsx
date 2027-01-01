@@ -4,7 +4,7 @@ import { Edition } from './Edition'
 import { Early } from './Early'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
-import { bringHome, Unfetched } from '@/state/home'
+import { Unfetched } from '@/state/home'
 import { Logo } from './Logo'
 import { HomeLoading } from './HomeLoading'
 import { Postcard, usePostcard } from './Postcard'
@@ -72,4 +72,4 @@ function Nowhere() {
 }
 
 /** Only in the browser: all of it is drawn from what the browser remembers and can do. And only once it is known who plays. */
-export const House = dynamic(() => import('@/state/me').then((m) => m.bringMe()).then(() => bringHome()).then(() => import('./App').then((m) => m.App), (e) => { if (e instanceof Unfetched) return Nowhere; throw e }), { ssr: false, loading: Opening })
+export const House = dynamic(() => import('./bring').then((m) => m.bring()).then(() => import('./App').then((m) => m.App), (e) => { if (e instanceof Unfetched) return Nowhere; throw e }), { ssr: false, loading: Opening })

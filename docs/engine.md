@@ -174,6 +174,24 @@ A hundred made-up players around one, half of them with a ship, December 31, 202
 
 The server answers within a fraction of a second; the rest is the browser's work, one thing after the other. So the title only waits for what it shows. The house is closed there, so its furniture and the light of its lamps are worked out once the street stands, or under the curtain for whoever plays at once (`ui/Stack.tsx`). The first hills are laid out once for all of their pieces and not once for each. One's own street, from opening the page to the menu, went from 5.9 to 2.7 seconds on a fast desktop. A browser that was there before shows its last picture of the street after a tenth of a second.
 
+What could begin at the same time used to wait in line: who plays, then their home, then the program, then the map, then those who draw it. Now (`ui/bring.ts`):
+
+- **Who plays and their home are asked for at once,** and their street as soon as it is known where it is (`state/ahead.ts`). The program is still on its way then, and finds the answers when it gets there.
+- **Two of those who draw tiles are hired right away** (`getReady` in `sketcher.ts`), so that they have read their program before there is something to draw.
+- **Every page names the whole program** (`tools/pack.ts`, after each build). By itself it loads the next part once the one before it has run.
+- **Scripts are packed when the game is built** and not when somebody asks, which makes them a seventh smaller. Over plain http a browser doesn't take that and gets them as before.
+- **The land goes over in steps of a thirty-second of a foot** (`rules/earth/hills.ts`): 70 to 80 kB for a piece instead of 264.
+
+Somebody's own street in San Francisco, in seconds from opening the page to the menu, with 40 Mbit and 50 ms to the server, on a fast desktop, 2027-01-01:
+
+| | Before | Now |
+| --- | --- | --- |
+| The first time | 4.6 | 3.6 |
+| After that | 2.8 | 2.6 |
+| Downloaded the first time | 4.9 MB | 3.3 MB |
+
+What is left is work: drawing the tile (1.4 seconds), running the program (1 second) and the first pictures, for which every shader has to be made.
+
 ## The map in Explore
 
 - **Great squares first.** The far map (`scene/earth/quilt.ts`) asks for the coarse square before the fine ones, keeps the whole globe in memory, and lets the small squares stand until the great one is there. Nothing is taken away before what replaces it is drawn.
