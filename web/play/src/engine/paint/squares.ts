@@ -1,5 +1,5 @@
-/** A stretch of a list of triangles that lies close together. at and far: its middle and how far it reaches, on the ground. */
-export type Square = { from: number; count: number; at: [x: number, z: number]; far: number; /** Too far away for anybody to see what is in it. */ off?: boolean }
+/** A stretch of a list of triangles that lies close together. at and far: its middle and how far it reaches, on the ground. half: how far to each side. */
+export type Square = { from: number; count: number; at: [x: number, z: number]; half: [x: number, z: number]; far: number; /** Too far away for anybody to see what is in it. */ off?: boolean; /** Something stands in front of all of it. */ behind?: boolean }
 
 const EACH = 2500 // triangles: fewer are not worth a call of their own
 const MOST = 4 // squares to a side
@@ -41,7 +41,7 @@ export function squared(points: Float32Array): { points: Float32Array; squares: 
       c = Math.min(c, sorted[i + 2])
       d = Math.max(d, sorted[i + 2])
     }
-    squares.push({ from: from / 3, count: (to - from) / 3, at: [(a + b) / 2, (c + d) / 2], far: Math.hypot(b - a, d - c) / 2 })
+    squares.push({ from: from / 3, count: (to - from) / 3, at: [(a + b) / 2, (c + d) / 2], half: [(b - a) / 2, (d - c) / 2], far: Math.hypot(b - a, d - c) / 2 })
   }
   return { points: sorted, squares }
 }
@@ -49,7 +49,7 @@ export function squared(points: Float32Array): { points: Float32Array; squares: 
 export function stretches(squares: Square[], seen: (s: Square) => boolean) {
   const all: { start: number; count: number }[] = []
   for (const s of squares) {
-    if (s.off || !seen(s)) continue
+    if (s.off || s.behind || !seen(s)) continue
     const last = all[all.length - 1]
     if (last && last.start + last.count === s.from) last.count += s.count
     else all.push({ start: s.from, count: s.count })

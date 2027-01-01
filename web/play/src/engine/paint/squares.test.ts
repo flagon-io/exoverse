@@ -28,8 +28,9 @@ it('sorts many into squares, loses none, and says where each of them is', () => 
   expect(next).toBe(120_000)
 })
 it('draws squares that follow each other at once, and leaves out the others', () => {
-  const all = Array.from({ length: 6 }, (_, i) => ({ from: i * 30, count: 30, at: [i, 0] as [number, number], far: 1, off: i === 4 }))
+  const all = Array.from({ length: 6 }, (_, i) => ({ from: i * 30, count: 30, at: [i, 0] as [number, number], half: [1, 1] as [number, number], far: 1, off: i === 4 }))
   expect(stretches(all, () => true)).toEqual([{ start: 0, count: 120 }, { start: 150, count: 30 }])
   expect(stretches(all, (s) => s.at[0] > 1)).toEqual([{ start: 60, count: 60 }, { start: 150, count: 30 }])
   expect(stretches(all, () => false)).toEqual([])
+  expect(stretches(all.map((s, i) => ({ ...s, behind: i < 2 })), () => true)).toEqual([{ start: 60, count: 60 }, { start: 150, count: 30 }])
 })
