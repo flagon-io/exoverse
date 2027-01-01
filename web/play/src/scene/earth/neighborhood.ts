@@ -162,6 +162,8 @@ export type Neighborhood = {
   asked: () => Promise<void>
   /** The color of a part of some furniture. */
   color: (tone: Tone, shade: (k: number) => T.Color) => T.Color
+  /** Whether a spot so high above the ground is in a home from the Editor. The buildings of the map leave those out. */
+  housed: (x: number, up: number, z: number) => boolean
   /** The lot at a spot, with its outline in the scene. */
   plot: (x: number, z: number) => Owned | null
   /** The front door of the house on a spot, in the scene, and the way out of it. sure: no better answer is on its way. */
@@ -1658,6 +1660,10 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       fresh_ = true
       spaced = (!e && !s) || !!earth
     },
+    housed: (x, up, z) => [{ house: HOME as House, o: home() }, ...loaded().flatMap((t) => t.yards.map((y) => ({ house: y.house, o: spotOf(t, y) })))].some(({ house, o }) => {
+      const [u, v] = turned(0, 0, -o.turn, [x - o.x, z - o.z])
+      return Math.hypot(u, v) < 400 && house.ROOFS.some((r) => up < r.height(u, v) && inside(r.outline, u, v))
+    }),
     plot(x, z) {
       for (const t of loaded()) {
         const [a, b] = place(t.e, t.s)

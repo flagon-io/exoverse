@@ -39,6 +39,8 @@ type Lives struct {
 	// Own: there is a house of theirs that they can move back into. Kept is the lot it stands on.
 	Own  bool   `json:"own,omitzero"`
 	Kept string `json:"kept,omitzero"`
+	// Barred counts the homes of their own that an admin took off the street, so that they hear of another one.
+	Barred int `json:"barred,omitzero"`
 	// Made is whose work the house is that one lives in.
 	Made Made `json:"made"`
 }
@@ -256,6 +258,21 @@ type Taken struct {
 	Lot  []geo.Point `json:"lot,omitempty"`
 	Feet int         `json:"square_feet,omitzero"`
 	Home *OnLot      `json:"home,omitzero"`
+	// Barred are the homes of theirs that an admin took off the street.
+	Barred []Barred `json:"barred,omitempty"`
+}
+
+// Barred is a home that nobody can live in until an admin lets them, and why, if that was said.
+type Barred struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	Why  string `json:"why,omitzero"`
+}
+
+// Lived is a home that somebody lives in, and who.
+type Lived struct {
+	Home string `json:"home"`
+	Who  string `json:"who"`
 }
 
 // OnLot is the home that stands on one.
@@ -331,6 +348,11 @@ type (
 		By    string `json:"by"`
 		ID    string `json:"id"`
 		State string `json:"state"`
+	}
+	barring struct {
+		By   string `json:"by"`
+		Home string `json:"home"`
+		Why  string `json:"why"`
 	}
 	owning struct {
 		What string `json:"what"`
@@ -410,6 +432,9 @@ var (
 	works     = calls.Reading[calls.None, []Work]("homes.works")
 	putWork   = calls.Once[Putting, string]("homes.put_work").Within(30 * time.Second)
 	showWork  = calls.Once[deciding, calls.None]("homes.show_work")
+	livedOn   = calls.Reading[geo.LatLon, Lived]("homes.lived_on").Within(30 * time.Second)
+	bar       = calls.Once[barring, calls.None]("homes.bar").Within(30 * time.Second)
+	unbar     = calls.Once[deciding, calls.None]("homes.unbar")
 	// how many to own, so that asking twice buys once
 	buy = calls.Again[buying, calls.None]("homes.buy")
 )
@@ -451,6 +476,9 @@ type Answers interface {
 	Works(ctx context.Context) ([]Work, error)
 	PutWork(ctx context.Context, p Putting) (string, error)
 	ShowWork(ctx context.Context, by, id string, show bool) error
+	LivedOn(ctx context.Context, at geo.LatLon) (Lived, error)
+	Bar(ctx context.Context, by, home, why string) error
+	Unbar(ctx context.Context, by, home string) error
 }
 
 // Answer has the domain answer. now: what every device in somebody's home does, which another package of the domain knows.
@@ -505,6 +533,11 @@ func Answer(d *calls.Desk, s Answers, now func(ctx context.Context, who string) 
 	calls.Answer(d, showWork, func(ctx context.Context, in deciding) (calls.None, error) {
 		return done(s.ShowWork(ctx, in.By, in.ID, in.In))
 	})
+	calls.Answer(d, livedOn, s.LivedOn)
+	calls.Answer(d, bar, func(ctx context.Context, in barring) (calls.None, error) {
+		return done(s.Bar(ctx, in.By, in.Home, in.Why))
+	})
+	calls.Answer(d, unbar, func(ctx context.Context, in deciding) (calls.None, error) { return done(s.Unbar(ctx, in.By, in.ID)) })
 	calls.Answer(d, whole, func(ctx context.Context, in owning) (jsontext.Value, error) {
 		return s.WholeHouse(ctx, in.Who, in.What)
 	})
@@ -659,6 +692,18 @@ func (c *Client) PutWork(ctx context.Context, p Putting) (string, error) {
 }
 func (c *Client) ShowWork(ctx context.Context, by, id string, show bool) error {
 	return calls.Do(ctx, c.to, showWork, deciding{by, id, show})
+}
+
+// LivedOn is the home that somebody lives in on the lot at a spot. Bar takes one off the street: a starter home stands there instead, and
+// nobody can live in the other one until Unbar.
+func (c *Client) LivedOn(ctx context.Context, at geo.LatLon) (Lived, error) {
+	return calls.Ask(ctx, c.to, livedOn, at)
+}
+func (c *Client) Bar(ctx context.Context, by, home, why string) error {
+	return calls.Do(ctx, c.to, bar, barring{by, home, why})
+}
+func (c *Client) Unbar(ctx context.Context, by, home string) error {
+	return calls.Do(ctx, c.to, unbar, deciding{By: by, ID: home})
 }
 
 // WholeHouse is everything there is about one of them, for whoever it belongs to: its file, what it was before, and its furniture.

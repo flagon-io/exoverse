@@ -1,4 +1,5 @@
 /** Back to how things were: for trying the game out over and over. Both load the page anew, since whatever runs still remembers. */
+import { tellLater } from './news'
 import { LEFTOVERS, NOWHERE } from '@/rules/story/carried'
 import { call } from './live'
 import { flush, forgetPlace, me, stayPut } from './me'
@@ -30,17 +31,10 @@ export function rehomed(to = '/', news = '', walk = false) {
   hush()
   forgetPlace()
   for (const k of LEFTOVERS) localStorage.removeItem(k), sessionStorage.removeItem(k)
-  if (news) sessionStorage.setItem(NEWS, news)
+  tellLater(news)
   // straight to the front door, and not by way of the title
   if (walk) sessionStorage.setItem('house:mode', '"walk"')
   location.replace(to)
-}
-const NEWS = 'house:news'
-/** What happened to one's home while one was looking elsewhere, to be said once. */
-export function takeNews() {
-  const news = sessionStorage.getItem(NEWS) ?? ''
-  sessionStorage.removeItem(NEWS)
-  return news
 }
 /** Moves in with whoever asked, or whose link it is. What lies around one's own house has to be on the server first, to be there later. */
 export async function moveInWith(who: { with: string } | { code: string }) {

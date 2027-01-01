@@ -295,7 +295,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     let hit = all.find((q) => y < q.high && x > q.box[0] && x < q.box[2] && z > q.box[1] && z < q.box[3] && inside(q.b.outline, x - q.by[0], z - q.by[1]))
     const mark = y < 1200 && y > -2 ? monuments.at(x, z) : null
     const famous = mark && monuments.near(x, z)
-    if (!hit && y > 0) return undefined
+    if (!hit && y > 0 && !hood.housed(x, y, z)) return undefined
     const lot = hood.plot(x, z)
     // who points at a yard means the house in it, the largest there is
     const wide = (q: typeof all[number]) => (q.box[2] - q.box[0]) * (q.box[3] - q.box[1])

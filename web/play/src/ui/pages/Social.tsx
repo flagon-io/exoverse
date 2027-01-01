@@ -172,7 +172,7 @@ function Invite() {
   )
 }
 
-const DID: Record<string, string> = { op: 'made an admin of', deop: 'took admin away from', kick: 'signed out', ban: 'banned', unban: 'let in again', settle: 'closed a report about', god: 'turned god mode', story: 'moved the story of', remove: 'removed for good', place: 'put a home on a free lot:', clear: 'took a home off a free lot:', copy: 'copied a home of', rebuild: 'changed the home of', load: 'loaded a saved world' }
+const DID: Record<string, string> = { op: 'made an admin of', deop: 'took admin away from', kick: 'signed out', ban: 'banned', unban: 'let in again', settle: 'closed a report about', god: 'turned god mode', story: 'moved the story of', remove: 'removed for good', place: 'put a home on a free lot:', clear: 'took a home off a free lot:', copy: 'copied a home of', rebuild: 'changed the home of', bar: 'took off the street the home of', unbar: 'allowed again a home of', load: 'loaded a saved world' }
 const when = (at: number) => new Date(at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 /** The models around people's homes. One of somebody new waits until an admin had a look at it. */
 function Models({ after }: { after: () => Promise<unknown> }) {
@@ -234,7 +234,7 @@ function Admins() {
           <ul>
             {reports.map((r) => (
               <li key={r.id} className="report">
-                <p><b>{r.who}</b> about <b>{r.whom}</b>, {when(r.at)}</p>
+                <p><b>{r.who}</b> about {r.home && 'the home of '}<b>{r.whom}</b>, {when(r.at)}</p>
                 <p>{r.why}</p>
                 {r.said.length > 0 && <ul>{r.said.map((q, i) => <li key={i}><q>{q.text}</q></li>)}</ul>}
                 <button disabled={busy} onClick={() => void run(async () => { await call('DELETE', `/api/reports/${r.id}`); await Promise.all([load(), look()]) })}>Done with it</button>

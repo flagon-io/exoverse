@@ -563,8 +563,8 @@ func (s *Service) addressed(ctx context.Context, id string, address *string) err
 // copied makes a draft for somebody that is what a home is in the Editor, furniture included.
 func (s *Service) copied(ctx context.Context, from, who string) (string, error) {
 	id := secret.ID()
-	if _, err := s.db.Q(ctx).Exec(ctx, `INSERT INTO world.blueprints (id, name, data, whole, off, account, open, based, builder, credit, came, address)
-		SELECT $2, name, coalesce(ahead, data), CASE WHEN coalesce(ahead, data) ? 'craft' THEN NULL ELSE coalesce(ahead_whole, whole) END, coalesce(ahead_off, off), $3, open AND NOT data ? 'craft', based, builder, credit, came, CASE WHEN account = $3 THEN address ELSE '' END FROM world.blueprints WHERE id = $1`, from, id, who); err != nil {
+	if _, err := s.db.Q(ctx).Exec(ctx, `INSERT INTO world.blueprints (id, name, data, whole, off, account, open, based, builder, credit, came, address, barred)
+		SELECT $2, name, coalesce(ahead, data), CASE WHEN coalesce(ahead, data) ? 'craft' THEN NULL ELSE coalesce(ahead_whole, whole) END, coalesce(ahead_off, off), $3, open AND NOT data ? 'craft', based, builder, credit, came, CASE WHEN account = $3 THEN address ELSE '' END, CASE WHEN account = $3 THEN barred END FROM world.blueprints WHERE id = $1`, from, id, who); err != nil {
 		return "", err
 	}
 	in, err := s.inside(ctx, from)

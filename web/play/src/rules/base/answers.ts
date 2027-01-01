@@ -26,7 +26,7 @@ export type Where = { e: number; s: number; x: number; z: number }
 export type Around = { id: string; state: 'waiting' | 'in'; home: string; name: string; who: string; faces: number; came: number; credit: Credit }
 export type Blueprint = { id: string; name: string; /** The player it belongs to. */ who: string | null; placed: boolean; craft: boolean; /** Where it stands, by steps from the home's tile. */ at?: { e: number; s: number; x: number; z: number }; /** Which way it is turned, in degrees. */ turn?: number
   /** And of one's own ones. revision goes up with every change; ahead: something about the home one lives in waits to be put on one's land. */
-  home?: boolean; revision?: number; off?: Off[]; ahead?: boolean; /** Feet across and deep. */ size?: [number, number]; floors?: number; updated?: number; /** Who built it, by name. */ by?: string; credit?: Credit; /** The lot one means it for. */ address?: string }
+  home?: boolean; revision?: number; off?: Off[]; ahead?: boolean; /** Feet across and deep. */ size?: [number, number]; floors?: number; updated?: number; /** Who built it, by name. */ by?: string; credit?: Credit; /** The lot one means it for. */ address?: string; /** An admin took it off the street, and why, if they said so. */ barred?: string }
 /** One of one's homes, for the Editor. plan is all of it, and off is what is to be left out (bare.ts). on: what a copy to take apart began with. */
 export type Draft = { id: string; name: string; revision: number; off: Off[]; craft: boolean; home: boolean; placed: boolean; ahead: boolean; plan: Plan; /** What the plan was made of, once a wall was changed. */ form?: Form; on?: Plan; /** Who built it, and whose work it is. */ by?: string; credit?: Credit }
 /** A home that their AI has finished, and what it says about it. home: it is the one they live in. */
@@ -70,7 +70,7 @@ export type Place = Omit<Shop, 'at'> & { at: Where; /** Feet from where one aske
 /** Who one is here. home.yaw: unless there is no front to face. kept: what one carries from one device to the next. */
 export type Me = { id: string; name: string; looks: Looks | null; host: boolean; /** Looks after this world, as its host does. */ admin: boolean; /** Whether they may have everything at once: admins, and anybody while the game is being built. */ god: boolean; /** The server is for working on the game: what is still to come is shown in full. */ dev?: boolean; /** Whose world this is. */ of: string; /** None for whoever came by a link and never chose a password. */ email?: string; /** Whether they have shown that it is theirs. */ confirmed: boolean; home: { at: Where; yaw: number | null; plot: string } | null; /** Whose home that is. */ household: Lives | null; /** Who would like them to move in. */ asked: Asker[]; /** Where homes may stand in this world, if not anywhere: 'us'. */ homesIn?: string; kept: Kept }
 /** The home one lives in. mine: it is one's own. stands: another one whenever the house or its place is. place: counts those who live there. own: there is a house of one's own to move back into, and kept is the lot it stands on. */
-export type Lives = { owner: string; name: string; mine: boolean; stands: string; place: number; own?: boolean; kept?: string; /** Whose work the house is. */ made?: Made }
+export type Lives = { owner: string; name: string; mine: boolean; stands: string; place: number; own?: boolean; kept?: string; /** How many homes of their own an admin took off the street. */ barred?: number; /** Whose work the house is. */ made?: Made }
 /** What a lot costs whoever moves there, and whether the one they have is free for others then. */
 export type Terms = { price: number; leaves: boolean }
 /** A lot, before one does anything about it. made: whose work the house on it is, as far as one may know. why: nobody can live there. */
@@ -123,6 +123,6 @@ export type Answer = { said?: Said; say?: string[]; do?: 'god' | 'visit'; who?: 
 /** Keys to homes: whose one has, and who has one to one's own. */
 export type Keyring = { mine: Asker[]; given: Asker[] }
 /** What somebody reported, with the last lines they heard. of: the id of the one it is about. */
-export type Report = { id: string; who: string; whom: string; of: string; why: string; said: { to: string; text: string; at: number }[]; at: number }
+export type Report = { id: string; who: string; whom: string; of: string; /** The home of theirs that it is about. */ home?: string; why: string; said: { to: string; text: string; at: number }[]; at: number }
 /** What an admin did. */
 export type Noted = { id: string; who: string; did: string; whom?: string; note?: string; at: number }

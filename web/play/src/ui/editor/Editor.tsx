@@ -188,18 +188,19 @@ export function Editor({ onClose, pick, first }: Props) {
     const fit = fits?.[b.id]
     return (
       <li key={b.id} className="homecard" data-home={b.home || undefined}>
-        <button className="shot" aria-label={pick ? `Use ${b.name}` : `Open ${b.name}`} disabled={!!pick && !!fit?.why} onClick={() => (pick ? pick.use(b.id) : setOpen(b.id))}><Shown shot={pictures[b.id]} name="" /><span className="state">{state(b)}</span></button>
+        <button className="shot" aria-label={pick ? `Use ${b.name}` : `Open ${b.name}`} disabled={!!pick && (!!fit?.why || b.barred !== undefined)} onClick={() => (pick ? pick.use(b.id) : setOpen(b.id))}><Shown shot={pictures[b.id]} name="" /><span className="state">{state(b)}</span></button>
         <h3>{b.name}</h3>
         <p>{b.size && `${Math.round(b.size[0])} × ${Math.round(b.size[1])} feet, `}{b.floors === 1 ? 'one floor' : `${b.floors ?? 1} floors`}</p>
         <Credit of={b} />
-        {b.ahead ? <p className="fits">Your changes are not on your land yet.</p>
+        {b.barred !== undefined ? <p className="fits no">An admin took it off the street{b.barred && `: ${b.barred.replace(/\.$/, '')}`}. Nobody can live in it.</p>
+          : b.ahead ? <p className="fits">Your changes are not on your land yet.</p>
           : b.home ? <p className="fits">{host ? 'It waits for you until you move out.' : 'You live here.'}</p>
           : fit ? <p className={fit.why ? 'fits no' : 'fits'}>{fit.why ? fit.why : `Fits ${pick ? 'this' : 'your'} lot${fit.left ? ', with less of its yard' : ''}.`}</p>
           : b.placed ? <p className="fits">To live in it, make a copy.</p> : null}
-        {pick ? <div className="acts"><button disabled={!!fit?.why} onClick={() => pick.use(b.id)}>Use this one</button></div> : (
+        {pick ? <div className="acts"><button disabled={!!fit?.why || b.barred !== undefined} onClick={() => pick.use(b.id)}>Use this one</button></div> : (
           <div className="acts">
             <button onClick={() => setOpen(b.id)}>Open</button>
-            {!host && !b.home && fit && !fit.why && <button onClick={() => setWanted({ id: b.id, name: b.name, revision: b.revision!, home: false })}>Make this my home</button>}
+            {!host && !b.home && b.barred === undefined && fit && !fit.why && <button onClick={() => setWanted({ id: b.id, name: b.name, revision: b.revision!, home: false })}>Make this my home</button>}
             {!host && b.home && b.ahead && <button onClick={() => setWanted({ id: b.id, name: b.name, revision: b.revision!, home: true })}>Put it on my land</button>}
             <button disabled={!!busy} onClick={() => void copy(b)}>Copy</button>
             <button disabled={!!busy} title="Save it as a file, for another server or a friend" onClick={() => void run('Packing it…', () => toFile(b.id))}>Export</button>

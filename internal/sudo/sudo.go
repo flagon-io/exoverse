@@ -190,6 +190,34 @@ func (s *Service) Handler(pages http.Handler) http.Handler {
 		return s.homes.PlanOn(ctx, id)
 	})
 
+	on("POST /api/homes/{id}/bar", func(w http.ResponseWriter, r *http.Request) error {
+		var in struct {
+			Why string `json:"why,omitzero"`
+		}
+		if err := web.Read(w, r, 4096, &in); err != nil {
+			return err
+		}
+		id, err := known(r.PathValue("id"))
+		if err != nil {
+			return err
+		}
+		why, err := web.Text("why", in.Why, 0, 200)
+		if err != nil {
+			return err
+		}
+		if err := s.homes.Bar(r.Context(), admin(r.Context()).ID, id, why); err != nil {
+			return err
+		}
+		return web.Done(w)
+	})
+	act("/api/homes/{id}/unbar", func(ctx context.Context, by *accounts.Account, id string) error {
+		id, err := known(id)
+		if err != nil {
+			return err
+		}
+		return s.homes.Unbar(ctx, by.ID, id)
+	})
+
 	get("/api/models", func(ctx context.Context, r *http.Request) (any, error) {
 		skip, err := skipped(r)
 		if err != nil {

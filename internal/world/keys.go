@@ -31,6 +31,9 @@ func (s *Service) runs(ctx context.Context, who string) (bool, error) {
 
 // opens are the homes that somebody can enter with a key or as an admin, the latter among those with these ids.
 func (s *Service) opens(ctx context.Context, who string, among []string) ([]string, error) {
+	if who == "" { // the console asks, and it is nobody here
+		return nil, nil
+	}
 	all, err := database.All[struct{ ID string }](ctx, s.db.Q(ctx), unlocked+"$1", who)
 	if err != nil {
 		return nil, err
@@ -51,6 +54,9 @@ func (s *Service) opens(ctx context.Context, who string, among []string) ([]stri
 
 // knows are those who somebody may know the home of: themselves, whoever lives with them, and their friends.
 func (s *Service) knows(ctx context.Context, who string) (map[string]bool, error) {
+	if who == "" { // the console asks, and it is nobody here
+		return nil, nil
+	}
 	owner, err := s.LivesWith(ctx, who)
 	if err != nil {
 		return nil, err

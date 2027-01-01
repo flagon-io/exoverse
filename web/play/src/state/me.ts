@@ -10,6 +10,7 @@ import { hush, load, onSaved, save } from '@/engine/base/storage'
 import { forgetPostcard } from './postcard'
 import { forgetSeen } from './seen'
 import { forgetTracings } from './tracings'
+import { tellLater } from './news'
 import { resend } from './unsent'
 import { wish } from '@/engine/base/wishes'
 
@@ -64,7 +65,7 @@ export async function stayPut(work: () => Promise<unknown>) {
 }
 /** What to say to somebody whose home has changed without them doing it. */
 export const newsOf = (was: Me['household'], now: Me['household']) =>
-  !was || was.mine ? '' : now?.owner === was.owner ? `${was.name} has moved house, and you came along` : `You don’t live with ${was.name} any more`
+  !was ? '' : was.mine ? ((now?.barred ?? 0) > (was.barred ?? 0) ? 'An admin took your home off the street. Another one stands there, and the Editor says why' : '') : now?.owner === was.owner ? `${was.name} has moved house, and you came along` : `You don’t live with ${was.name} any more`
 
 /** Finds out who plays, and brings their things, before anything reads them. */
 let brought: Promise<void> | null = null
@@ -87,7 +88,10 @@ async function bring() {
     void forgetSeen()
   }
   // they live somewhere else since this browser was last here
-  else if (last?.household !== undefined && last.household?.stands !== now.household?.stands) forgetPlace()
+  else if (last?.household !== undefined && last.household?.stands !== now.household?.stands) {
+    forgetPlace()
+    tellLater(newsOf(last.household, now.household))
+  }
   const when = times()
   if (startedOver(now.kept, when)) {
     // where this browser last stood belongs to the game before, also if it told the server so a moment ago

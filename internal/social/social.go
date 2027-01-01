@@ -11,7 +11,9 @@ import (
 	"time"
 
 	"github.com/flagon-io/exoverse/internal/accounts"
+	"github.com/flagon-io/exoverse/internal/clients/homes"
 	"github.com/flagon-io/exoverse/internal/database"
+	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/saved"
 	"github.com/flagon-io/exoverse/internal/web"
 )
@@ -47,6 +49,8 @@ type Others struct {
 	Told   func(ctx context.Context, who string)
 	// Anew has the world look up again whom these belong to: their party and their friends.
 	Anew func(ctx context.Context, who ...string)
+	// LivedOn is the home that somebody lives in on the lot at a spot, and who.
+	LivedOn func(ctx context.Context, at geo.LatLon) (homes.Lived, error)
 	// Out closes every line of somebody who was signed out.
 	Out func(ctx context.Context, who string)
 }

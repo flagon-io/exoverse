@@ -367,7 +367,11 @@ func (s *Service) listReports(ctx context.Context, _ *accounts.Account, _ string
 			out = append(out, strconv.Itoa(len(all)-i)+" more. All of them are on the page Friends")
 			break
 		}
-		out = append(out, r.Who+" about "+r.Whom+": "+r.Why)
+		about := r.Whom
+		if r.Home != "" {
+			about = "the home of " + about
+		}
+		out = append(out, r.Who+" about "+about+": "+r.Why)
 		for _, q := range r.Said {
 			out = append(out, "  “"+q.Text+"”")
 		}

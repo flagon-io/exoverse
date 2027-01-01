@@ -1,6 +1,6 @@
 /** What the server answers (internal/sudo), and how to ask it. */
 export type Me = { id: string; name: string; host: boolean }
-export type Report = { id: string; who: string; whom: string; of: string; why: string; said: { to: string; text: string; at: number }[]; at: number; closed?: number }
+export type Report = { id: string; who: string; whom: string; of: string; /** The home of theirs that it is about. */ home?: string; why: string; said: { to: string; text: string; at: number }[]; at: number; closed?: number }
 export type Entry = { id: string; name: string; host?: boolean; admin?: boolean; banned?: boolean; since: number; seen?: number }
 export type Person = Entry & {
   login: boolean
@@ -21,6 +21,7 @@ type Point = [number, number]
 export type Lot = {
   id: string; who?: string; name?: string; since: number; at: { lat: number; lon: number }; address?: string; town?: string; lot?: Point[]; square_feet?: number
   home?: { id: string; name: string; made: { by?: string; credit: Credit }; outline: Point[]; model?: string; state?: State }
+  /** Homes of theirs that were taken off the street. */ barred?: { id: string; name: string; why?: string }[]
 }
 /** Nobody looked at it yet, the street sees it, or it was taken out. */
 export type State = 'waiting' | 'in' | 'out'

@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/flagon-io/exoverse/internal/accounts"
+	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/web"
 )
 
@@ -98,11 +99,19 @@ func (s *Service) Routes(mux *http.ServeMux) {
 
 	api("POST /api/reports", func(w http.ResponseWriter, r *http.Request, me *accounts.Player) error {
 		var in struct {
-			Whom string `json:"whom"`
-			Why  string `json:"why"`
+			Whom string `json:"whom,omitzero"`
+			// At is a lot, if it is about the home there.
+			At  *geo.LatLon `json:"at,omitzero"`
+			Why string      `json:"why"`
 		}
 		if err := web.Read(w, r, 4<<10, &in); err != nil {
 			return err
+		}
+		if in.At != nil {
+			if err := s.ReportHome(r.Context(), &me.Account, *in.At, in.Why); err != nil {
+				return err
+			}
+			return web.Done(w)
 		}
 		if err := s.Report(r.Context(), &me.Account, in.Whom, in.Why); err != nil {
 			return err

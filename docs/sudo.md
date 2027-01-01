@@ -21,10 +21,10 @@ Every place has an address of its own, so that a letter can link to it.
 
 | Page | What |
 | --- | --- |
-| `/reports` | What players reported and nobody has looked into, the oldest first, with the last that was said |
+| `/reports` | What players reported and nobody has looked into, the oldest first, with the last that was said. One can be about a home, and leads to its lot |
 | `/models`, `/models/{id}` | The 3D models that players put around their homes: the pending ones first, then those that were approved, and those that were removed. One turns it around, reads who made it, under which license and who brought it, and approves, removes or brings it back |
 | `/works`, `/works/{id}` | [Our own models](#our-own-models): landmarks, capitols, drawn buildings, and what was added since. Each can be put away, most can be replaced, and `/works/new` adds one |
-| `/lots`, `/lots/{id}` | Every lot that is taken, and every home that Exoverse put somewhere: whose, the address, and the house as the Editor shows it, to turn around and to look into floor by floor |
+| `/lots`, `/lots/{id}` | Every lot that is taken, and every home that Exoverse put somewhere: whose, the address, and the house as the Editor shows it, to turn around and to look into floor by floor. A home that somebody lives in can be [taken off the street](#a-home-that-cant-stay) |
 | `/players`, `/players/{id}` | Found by a part of their name or a whole email address. Their email, lots, models and reports. Sign out, ban for some time, let in again, send the letter for a new password |
 
 - **Nothing asks why, and nothing is hidden.** It is for the few who run this, and they see it all. A ban can have a reason, since the player gets to read it. What the game writes down by itself (`/log`) goes on.
@@ -33,6 +33,16 @@ Every place has an address of its own, so that a letter can link to it.
 - **What was removed is kept for 60 days** (`decide` in [`internal/world/models.go`](../internal/world/models.go)). Only the console has the file by then. *Bring it back* puts it around every home again that it was taken from, also in drafts and versions, but for those that have another model since. What stood in the world for everybody has to be added again. After 60 days, or at once with *Delete the file*, only the fingerprint is left, so that nobody can bring it again.
 - **It can't be somebody else.** No signing in as a player, no reading of passwords or private chat, beyond what was reported.
 - **Models of buildings** come into the same queue once they can be sent in ([buildings](bring-a-building.md#letting-it-in)).
+
+## A home that can't stay
+
+Nobody has to let a home in, but everybody can report one: *Report this home*, on its card in Explore. Whoever does that isn't told whose it is, and the report says so to admins alone. On the page of its lot, *Take it off the street* ([`internal/world/bar.go`](../internal/world/bar.go)) does this:
+
+- The first starter home that fits stands there from then on. Its owner keeps the lot, their things and the story.
+- Theirs goes into their Editor, with the reason next to it if there was one. They hear of it at once, or when they come back.
+- Nobody can live in it or in a copy of it until *Allow it again*. To make it right, they build another one, or ask.
+
+Your own home can't be taken off the street: change it in the Editor.
 
 ## Our own models
 

@@ -108,4 +108,6 @@ it('says what became of the home of whoever lives with somebody', async () => {
   expect(newsOf(with_, at('own'))).toBe('You don’t live with Ada any more')
   expect(newsOf(with_, null)).toBe('You don’t live with Ada any more')
   expect(newsOf(at('x'), at('y'))).toBe('')
+  expect(newsOf(at('x', { barred: 1 }), at('y', { barred: 1 }))).toBe('')
+  expect(newsOf(at('x'), at('y', { barred: 1 }))).toMatch(/^An admin took your home off the street/)
 })

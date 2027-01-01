@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { call, type Lot as Taken, PAGE } from '~/lib/api'
 import { author, called, day, land, spot } from '~/lib/say'
 import { State, Work } from './Models'
-import { Facts, Trouble, useAsked, useList } from './parts'
+import { Act, Facts, Trouble, useAsked, useList } from './parts'
 
 const nobody = <i>Exoverse</i>
 const whose = (l: Taken) => (l.who ? l.name ? <a href={`/players/${l.who}`}>{l.name}</a> : 'Somebody who is gone' : nobody)
@@ -75,7 +75,10 @@ export function Lots() {
 }
 
 export function Lot({ id }: { id: string }) {
-  const { data: l, error } = useAsked<Taken>(`/api/lots/${id}`)
+  const { data: l, error, load } = useAsked<Taken>(`/api/lots/${id}`)
+  const [why, setWhy] = useState('')
+  const [done, setDone] = useState('')
+  const then = (say: string) => () => { setDone(say); setWhy(''); void load() }
   const back = <p className="back"><a href="/lots">All lots</a></p>
   if (!l) return <>{back}<Trouble say={error} /></>
   return (
@@ -95,7 +98,18 @@ export function Lot({ id }: { id: string }) {
         <h2>{l.home.name}</h2>
         <Work by={author(l.home.made.credit, l.home.made.by)} of={l.home.made.credit} />
         {l.home.model && l.home.state && <p>It has a 3D model around it. <State of={l.home.state} /> <a href={`/models/${l.home.model}`}>Look at the model</a></p>}
+        {l.who && <div className="deeds">
+          <Act grave name="Take it off the street" path={`/api/homes/${l.home.id}/bar`} body={{ why: why.trim() }} then={then('A starter home stands there now')}>
+            <p>A starter home stands there instead. This one goes into their Editor, and they can’t live in it until you allow it again.</p>
+            <label>What to tell them, if anything<input value={why} maxLength={200} autoComplete="off" onChange={(e) => setWhy(e.target.value)} /></label>
+          </Act>
+        </div>}
       </> : <p className="empty">No home stands here yet.</p>}
+      <p className="done" role="status">{done}</p>
+      {!!l.barred?.length && <>
+        <h2>Taken off the street</h2>
+        {l.barred.map((b) => <div key={b.id} className="deeds"><p><b>{b.name}</b>{b.why && `: ${b.why}`}</p><Act name="Allow it again" path={`/api/homes/${b.id}/unbar`} then={then('They can live in it again')} /></div>)}
+      </>}
     </>
   )
 }

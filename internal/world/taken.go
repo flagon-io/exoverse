@@ -36,14 +36,16 @@ func (s *Service) Taken(ctx context.Context, q homes.Which) ([]homes.Taken, erro
 		Builder        *string
 		Credit         homes.Credit
 		Model, State   *string
+		Barred         []homes.Barred
 	}
-	all, err := database.All[row](ctx, s.db.Q(ctx), `SELECT l.id, l.tile, l.account, (extract(epoch FROM l.at) * 1000)::bigint, l.outline, b.id, b.tile, b.name, b.x, b.z, b.turn, b.street->'house', b.builder, coalesce(b.credit, '{}'), m.id, m.state
+	all, err := database.All[row](ctx, s.db.Q(ctx), `SELECT l.id, l.tile, l.account, (extract(epoch FROM l.at) * 1000)::bigint, l.outline, b.id, b.tile, b.name, b.x, b.z, b.turn, b.street->'house', b.builder, coalesce(b.credit, '{}'), m.id, m.state,
+			coalesce((SELECT jsonb_agg(jsonb_build_object('id', o.id, 'name', o.name, 'why', o.barred) ORDER BY o.created_at) FROM world.blueprints o WHERE o.account = l.account AND o.barred IS NOT NULL), '[]')
 		FROM (SELECT c.plot AS id, c.tile, c.account, c.created_at AS at, c.outline,
 				(SELECT b.id FROM world.blueprints b WHERE b.account = c.account AND b.tile IS NOT NULL ORDER BY EXISTS (SELECT 1 FROM world.homes WHERE blueprint = b.id) DESC, b.created_at LIMIT 1) AS home
 			FROM world.claims c
 			UNION ALL SELECT id::text, tile, account, created_at, '[]', id FROM world.blueprints b WHERE tile IS NOT NULL AND NOT EXISTS (SELECT 1 FROM world.claims c WHERE c.account = b.account)) l
 		LEFT JOIN world.blueprints b ON b.id = l.home LEFT JOIN world.models m ON m.id = b.data #>> '{house,model,id}'
-		WHERE ($1 = '' OR l.id = $1) AND ($2 = '' OR l.account::text = $2) ORDER BY l.at DESC, l.id OFFSET $3 LIMIT $4`, q.ID, q.Who, q.Skip, q.Most)
+		WHERE ($1 = '' OR l.id = $1 OR l.home::text = $1 OR l.account IN (SELECT account FROM world.blueprints WHERE id::text = $1)) AND ($2 = '' OR l.account::text = $2) ORDER BY l.at DESC, l.id OFFSET $3 LIMIT $4`, q.ID, q.Who, q.Skip, q.Most)
 	if err != nil {
 		return nil, err
 	}
@@ -56,7 +58,7 @@ func (s *Service) Taken(ctx context.Context, q homes.Which) ([]homes.Taken, erro
 		if !ok {
 			continue
 		}
-		l := homes.Taken{ID: r.ID, Since: r.Since, Who: or(r.Who)}
+		l := homes.Taken{ID: r.ID, Since: r.Since, Who: or(r.Who), Barred: r.Barred}
 		if l.Name, err = s.nameOf(ctx, r.Who, names); err != nil {
 			return nil, err
 		}

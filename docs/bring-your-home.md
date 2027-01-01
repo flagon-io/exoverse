@@ -245,7 +245,7 @@ Decided on December 31, 2026: **nobody has to let a home in.** A building of the
 
 - **Nobody waits to play.** One moves in at once, model or not.
 - **Once is enough.** After the first model that was fine, those of the same player are shown to everybody right away. If one is taken out, theirs wait again.
-- **Everybody can report a home,** and an admin takes it out: strangers see the starter there, and its owner is told why. Words in a file (its name, the author, what the work is called) go through the same filter as names.
+- **Everybody can report a home,** and an admin [takes it off the street](sudo.md#a-home-that-cant-stay): a starter stands there, and its owner is told why. *Done.* Words in a file (its name, the author, what the work is called) go through the same filter as names.
 
 ## Where things are kept
 

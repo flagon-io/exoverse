@@ -206,7 +206,7 @@ func (a *App) together() {
 		}
 	}
 	a.social = social.NewService(a.db, a.who, social.Others{
-		Near: a.play.Near, Playing: a.play.Playing, Split: a.play.Split, Anew: a.play.Anew, Parted: a.who.Part, Mates: a.homes.Household,
+		Near: a.play.Near, Playing: a.play.Playing, Split: a.play.Split, Anew: a.play.Anew, Parted: a.who.Part, Mates: a.homes.Household, LivedOn: a.homes.LivedOn,
 		Jump: a.told.Jump, Stands: a.told.Stands, Told: func(ctx context.Context, who string) { a.live.ChangedFor(ctx, []string{who}, news.Story) },
 		Say: func(ctx context.Context, to []string, l social.Line) {
 			raw, err := json.Marshal(l)

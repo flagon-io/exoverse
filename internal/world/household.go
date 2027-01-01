@@ -78,7 +78,8 @@ func (s *Service) Lives(ctx context.Context, who string) (*Lives, error) {
 	}
 	l := &Lives{Made: made, Owner: owner, Name: of.Name, Mine: owner == who, Place: max(0, slices.Index(all, who)), Stands: secret.Hash(fmt.Sprintf("home %s %d %.6f %.6f %.2f", a.id, a.built, a.Lat, a.Lon, a.Turn))[:12]}
 	if l.Mine {
-		return l, nil
+		err := s.db.Q(ctx).QueryRow(ctx, "SELECT count(*) FROM world.blueprints WHERE account = $1 AND barred IS NOT NULL", who).Scan(&l.Barred)
+		return l, err
 	}
 	own, err := s.StandsAt(ctx, who)
 	if own == nil {

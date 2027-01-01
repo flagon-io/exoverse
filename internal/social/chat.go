@@ -12,6 +12,7 @@ import (
 
 	"github.com/flagon-io/exoverse/internal/accounts"
 	"github.com/flagon-io/exoverse/internal/database"
+	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/secret"
 	"github.com/flagon-io/exoverse/internal/web"
 )
@@ -262,9 +263,11 @@ type Quote struct {
 type Report struct {
 	ID string `json:"id"`
 	// Who reports whom, by name. Of is the id of the one it is about.
-	Who  string  `json:"who"`
-	Whom string  `json:"whom"`
-	Of   string  `json:"of"`
+	Who  string `json:"who"`
+	Whom string `json:"whom"`
+	Of   string `json:"of"`
+	// Home is the home of theirs that it is about, if it is about one.
+	Home string  `json:"home,omitzero"`
 	Why  string  `json:"why"`
 	Said []Quote `json:"said"`
 	At   int64   `json:"at"`
@@ -272,7 +275,24 @@ type Report struct {
 	Closed int64 `json:"closed,omitzero"`
 }
 
+// ReportHome is about the home on a lot. Whose it is isn't told to whoever reports it.
+func (s *Service) ReportHome(ctx context.Context, me *accounts.Account, at geo.LatLon, why string) error {
+	l, err := s.do.LivedOn(ctx, at)
+	if err != nil {
+		return err
+	}
+	if l.Who == me.ID {
+		return web.Refuse(http.StatusUnprocessableEntity, "That is your own home")
+	}
+	return s.report(ctx, me, l.Who, l.Home, why)
+}
+
+// Report is about a player, with the last that was heard from them.
 func (s *Service) Report(ctx context.Context, me *accounts.Account, id, why string) error {
+	return s.report(ctx, me, id, "", why)
+}
+
+func (s *Service) report(ctx context.Context, me *accounts.Account, id, home, why string) error {
 	a, err := s.other(ctx, me, id)
 	if err != nil {
 		return err
@@ -286,20 +306,25 @@ func (s *Service) Report(ctx context.Context, me *accounts.Account, id, why stri
 	if err := s.slow(ctx, "report", me.ID, 10, time.Hour, "That is enough for now. They will read what you sent"); err != nil {
 		return err
 	}
-	quotes, err := database.All[Quote](ctx, s.db.Q(ctx), `SELECT place, words, (extract(epoch FROM created_at) * 1000)::bigint FROM social.said
-		WHERE account = $1 AND heard @> ARRAY[$2::uuid] ORDER BY id DESC LIMIT 10`, id, me.ID)
-	if err != nil {
-		return err
-	}
-	slices.Reverse(quotes)
-	if quotes == nil {
-		quotes = []Quote{}
+	quotes, about := []Quote{}, a.Name
+	if home != "" {
+		about = "the home of " + a.Name
+	} else {
+		quotes, err = database.All[Quote](ctx, s.db.Q(ctx), `SELECT place, words, (extract(epoch FROM created_at) * 1000)::bigint FROM social.said
+			WHERE account = $1 AND heard @> ARRAY[$2::uuid] ORDER BY id DESC LIMIT 10`, id, me.ID)
+		if err != nil {
+			return err
+		}
+		slices.Reverse(quotes)
+		if quotes == nil {
+			quotes = []Quote{}
+		}
 	}
 	raw, err := json.Marshal(quotes)
 	if err != nil {
 		return err
 	}
-	if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO social.reports (id, account, whom, why, said) VALUES ($1, $2, $3, $4, $5::text::jsonb)", secret.ID(), me.ID, id, why, string(raw)); err != nil {
+	if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO social.reports (id, account, whom, home, why, said) VALUES ($1, $2, $3, nullif($4, '')::uuid, $5, $6::text::jsonb)", secret.ID(), me.ID, id, home, why, string(raw)); err != nil {
 		return err
 	}
 	all, err := s.who.All(ctx)
@@ -308,7 +333,7 @@ func (s *Service) Report(ctx context.Context, me *accounts.Account, id, why stri
 	}
 	for i := range all {
 		if all[i].Runs() {
-			s.news(ctx, all[i].ID, me.Name+" reported "+a.Name+". /reports shows what is open")
+			s.news(ctx, all[i].ID, me.Name+" reported "+about+". /reports shows what is open")
 		}
 	}
 	return nil
@@ -327,11 +352,11 @@ func (s *Service) ReportsAbout(ctx context.Context, whom string) ([]Report, erro
 func (s *Service) reports(ctx context.Context, which string, by ...any) ([]Report, error) {
 	type row struct {
 		ID              string
-		Account         *string
+		Account, Home   *string
 		Whom, Why, Said string
 		At, Closed      int64
 	}
-	all, err := database.All[row](ctx, s.db.Q(ctx), "SELECT id, account, whom, why, said::text, (extract(epoch FROM created_at) * 1000)::bigint, coalesce((extract(epoch FROM closed_at) * 1000)::bigint, 0) FROM social.reports WHERE "+which, by...)
+	all, err := database.All[row](ctx, s.db.Q(ctx), "SELECT id, account, home, whom, why, said::text, (extract(epoch FROM created_at) * 1000)::bigint, coalesce((extract(epoch FROM closed_at) * 1000)::bigint, 0) FROM social.reports WHERE "+which, by...)
 	if err != nil {
 		return nil, err
 	}
@@ -340,6 +365,9 @@ func (s *Service) reports(ctx context.Context, which string, by ...any) ([]Repor
 	out := make([]Report, len(all))
 	for i, r := range all {
 		out[i] = Report{ID: r.ID, Of: r.Whom, Why: r.Why, At: r.At, Closed: r.Closed}
+		if r.Home != nil {
+			out[i].Home = *r.Home
+		}
 		if err := json.Unmarshal([]byte(r.Said), &out[i].Said); err != nil {
 			return nil, err
 		}

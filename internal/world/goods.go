@@ -190,11 +190,17 @@ func (s *Service) paid(ctx context.Context, owner, home string, plan, layout jso
 	return web.Refuse(http.StatusPaymentRequired, "Not paid for yet: %s. That is %s, in the Editor", strings.Join(names, ", "), dollars(total))
 }
 
-// readyToLive refuses a draft with something in it that isn't paid for, as it is now.
+// readyToLive refuses a draft that an admin took off the street, or with something in it that isn't paid for, as it is now.
 func (s *Service) readyToLive(ctx context.Context, owner, home string) error {
-	r, _, err := database.One[struct{ Plan jsontext.Value }](ctx, s.db.Q(ctx), "SELECT coalesce(ahead, data) FROM world.blueprints WHERE id = $1", home)
+	r, _, err := database.One[struct {
+		Plan   jsontext.Value
+		Barred *string
+	}](ctx, s.db.Q(ctx), "SELECT coalesce(ahead, data) AS plan, barred FROM world.blueprints WHERE id = $1", home)
 	if err != nil {
 		return err
+	}
+	if r.Barred != nil {
+		return web.Refuse(http.StatusConflict, "An admin took this home off the street, so nobody can live in it")
 	}
 	in, err := s.inside(ctx, home)
 	if err != nil {

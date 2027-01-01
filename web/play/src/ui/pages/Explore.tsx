@@ -19,6 +19,7 @@ import { Credit } from '@/ui/Credit'
 import { Postcard, usePostcard } from '@/ui/Postcard'
 import type { Blueprint } from '@/rules/base/answers'
 import { Help } from '@/ui/pages/Help'
+import { Report } from '@/ui/pages/Report'
 import { recent, Unclaimed } from '@/ui/pages/Unclaimed'
 import { nest, useMe } from '@/state/me'
 
@@ -216,6 +217,7 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
           {shown.work && <p className="after"><a href={shown.work.at} target="_blank" rel="noreferrer">{shown.work.what}</a> by {shown.work.by} ({shown.work.license}). Changed: {shown.work.changed[0].toLowerCase()}{shown.work.changed.slice(1)}.</p>}
           {me?.admin && shown.at && shown.lot && shown.lot.of === null && shown.lot.whose !== 'mine' && !shown.lot.why && <Unclaimed key={shown.lot.id} at={shown.at} there={shown.lot.unclaimed} onDone={() => setShown(null)} />}
           {me?.admin && shown.at && shown.lot && shown.lot.of !== null && shown.lot.whose !== 'mine' && <Help key={shown.lot.id} at={shown.at} onDone={() => setShown(null)} />}
+          {shown.at && shown.as === 'kept' && shown.lot && shown.lot.of !== null && shown.lot.whose !== 'mine' && <Report key={`report ${shown.lot.id}`} at={shown.at} />}
           {free && onMove && <button className="primary" onClick={() => onMove(shown.at!)}>Live here</button>}
         </section>
       )}

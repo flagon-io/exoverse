@@ -50,6 +50,8 @@ type Blueprint struct {
 	Updated int64        `json:"updated,omitzero"`
 	// Address is the lot they mean it for.
 	Address string `json:"address,omitzero"`
+	// Barred: an admin took it off the street, and why, if they said so.
+	Barred *string `json:"barred,omitzero"`
 }
 
 // Lot is a house on a tile: where on that tile it stands, and whose it is.
@@ -120,9 +122,10 @@ func (s *Service) Blueprints(ctx context.Context) ([]Blueprint, error) {
 		Builder    *string
 		Credit     homes.Credit
 		Address    string
+		Barred     *string
 	}
 	all, err := database.All[row](ctx, s.db.Q(ctx), `SELECT id, name, account, tile, x, z, turn, coalesce(ahead, data) ? 'craft', EXISTS (SELECT 1 FROM world.homes WHERE blueprint = b.id), revision, coalesce(ahead_off, off), ahead IS NOT NULL,
-		data->'site'->'house', jsonb_array_length(coalesce(data->'house'->'zones'->'up', '[]')) > 0, updated_at, builder, credit, address FROM world.blueprints b WHERE account = $1 ORDER BY created_at, id`, accounts.Asking(ctx))
+		data->'site'->'house', jsonb_array_length(coalesce(data->'house'->'zones'->'up', '[]')) > 0, updated_at, builder, credit, address, barred FROM world.blueprints b WHERE account = $1 ORDER BY created_at, id`, accounts.Asking(ctx))
 	if err != nil {
 		return nil, err
 	}
@@ -132,7 +135,7 @@ func (s *Service) Blueprints(ctx context.Context) ([]Blueprint, error) {
 	}
 	out, names := make([]Blueprint, len(all)), map[string]string{}
 	for i, r := range all {
-		out[i] = Blueprint{ID: r.ID, Name: r.Name, Who: r.Who, Placed: r.Tile != nil, Craft: r.Craft, Home: r.Home, Revision: r.Revision, Off: r.Off, Ahead: r.Ahead, Updated: database.Ms(r.Updated), Floors: 1, Size: extent(r.House), Credit: r.Credit, Address: r.Address}
+		out[i] = Blueprint{ID: r.ID, Name: r.Name, Who: r.Who, Placed: r.Tile != nil, Craft: r.Craft, Home: r.Home, Revision: r.Revision, Off: r.Off, Ahead: r.Ahead, Updated: database.Ms(r.Updated), Floors: 1, Size: extent(r.House), Credit: r.Credit, Address: r.Address, Barred: r.Barred}
 		if r.Up {
 			out[i].Floors = 2
 		}

@@ -187,6 +187,8 @@ CREATE TABLE world.blueprints (
   credit      jsonb NOT NULL DEFAULT '{}',
   -- the lot its owner means it for, as they wrote it into the file. Nobody else is ever told, and a copy for somebody else has none
   address     text NOT NULL DEFAULT '',
+  -- an admin took it off the street, and why, if they said so. Nobody can live in it until an admin lets them
+  barred      text,
   -- the home that a copy to take apart began with
   based       uuid,
   -- whether everybody may see all of it, the inside included
@@ -577,6 +579,8 @@ CREATE TABLE social.reports (
   id          uuid PRIMARY KEY,
   account     uuid,
   whom        uuid NOT NULL,
+  -- the home of theirs that it is about, if it is about one
+  home        uuid,
   why         text NOT NULL,
   said        jsonb NOT NULL DEFAULT '[]',
   created_at  timestamptz NOT NULL DEFAULT now(),
