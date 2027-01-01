@@ -21,7 +21,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/ ./cmd/exoverse github.com/fergusstrange/embedded-postgres/v2/cmd/embedded-postgres
 
-FROM postgres:18
+FROM postgres:19
 # 99:100 is nobody:users on Unraid, who owns appdata. A Postgres wants its user to have a name.
 RUN echo "exoverse:x:99:100:exoverse:/data:/usr/sbin/nologin" >> /etc/passwd && install -d -o 99 -g 100 -m 0750 /data
 # whom to trust: without it no map service can be asked anything
