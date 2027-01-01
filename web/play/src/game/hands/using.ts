@@ -2,6 +2,7 @@
 import * as T from 'three'
 import { turned } from '@/rules/home/house'
 import type { Item } from '@/rules/home/layout'
+import { nameOf } from '@/rules/home/layout'
 import { DEVICES, type Point } from '@/rules/home/plan'
 import { BOOKS } from '@/rules/home/books'
 import { parts } from '@/rules/home/furniture'
@@ -201,6 +202,7 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
     }
     return null
   }
+  const power = (t: Thing, on: boolean) => { change(t.key, { on }); switchPc(t.key, on) }
   let tried = 0
   function use(t: Thing, how: Use) {
     const r = running(t.key)
@@ -212,6 +214,7 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
       if (how === 'watch') say(on ? 'On' : 'Off', 'use')
       return
     }
+    if (how === 'power') return (sound.click(), power(t, on))
     if (how === 'machine') {
       change(t.key, { on, time: 0 })
       sound.door()
@@ -310,9 +313,8 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
       desk.on.mesh.position.set(0, (pane.y[0] + pane.y[1]) / 2, pane.z[1] + 0.012)
       change(screen.key, { on: true })
       // and with the screen the computer it belongs to
-      const h = hood.home()
-      const pc = screen.kind !== 'arcade' && DEVICES.filter((d) => d.kind === 'computer').map((d) => { const [x, z] = turned(h.x, h.z, h.turn, d.at); return { d, far: Math.hypot(x - screen.x, z - screen.z) + Math.abs(d.y - screen.y) } }).filter((o) => o.far < 10).sort((a, b) => a.far - b.far)[0]
-      if (pc) switchPc(pc.d.id, true)
+      const pc = screen.kind !== 'arcade' && things.filter((t) => useOf(t.kind) === 'power').map((t) => ({ t, far: Math.hypot(t.x - screen.x, t.z - screen.z) + Math.abs(t.y - screen.y) })).filter((o) => o.far < 10).sort((a, b) => a.far - b.far)[0]
+      if (pc) power(pc.t, true)
     }
     if (sat && (desk || book)) sat.seat.eye = { x: eyes.x, y: eyes.y, z: eyes.z, yaw: eyes.yaw, pitch: eyes.pitch }
   }
@@ -343,7 +345,8 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
     for (const n of ['x', 'y', 'z', 'pitch'] as const) e[n] += (want[n] - e[n]) * k
     e.yaw += Math.atan2(Math.sin(want.yaw - e.yaw), Math.cos(want.yaw - e.yaw)) * k
   }
-  const NAMES: Partial<Record<string, string>> = { sink: 'Sink', laundrysink: 'Laundry sink', faucet: 'Faucet', vanity: 'Sink', shower: 'Shower', tub: 'Bathtub', toilet: 'Toilet', hottub: 'Hot tub', range: 'Stove', fireplace: 'Fireplace', washer: 'Washer', dryer: 'Dryer', dishwasher: 'Dishwasher', fridge: 'Fridge', screen: 'TV', television: 'TV', monitor: 'Computer', standdesk: 'Standing desk', plant: 'Plant', bed: 'Bed', sofa: 'Sofa', chair: 'Chair', stool: 'Stool', gamer: 'Chair', bench: 'Bench', ottoman: 'Ottoman', greenchair: 'Chair', redchair: 'Chair', tufted: 'Ottoman', shelves: 'Bookcase', bookcase: 'Bookcase', whitecase: 'Bookcase', fibervault: 'Fiber vault', firepit: 'Fire pit', patioheater: 'Patio heater', grill: 'Pellet grill', outdoorkitchen: 'Outdoor kitchen', popcorn: 'Popcorn cart', sauna: 'Sauna', swingset: 'Swing', hammock: 'Hammock', trampoline: 'Trampoline', projector: 'Projector', arcade: 'Arcade cabinet', cannon: 'Confetti cannon', telescope: 'Telescope', aquarium: 'Aquarium' }
+  const NAMES: Partial<Record<string, string>> = { computer: 'Computer', wallpc: 'Computer', sink: 'Sink', laundrysink: 'Laundry sink', faucet: 'Faucet', vanity: 'Sink', shower: 'Shower', tub: 'Bathtub', toilet: 'Toilet', hottub: 'Hot tub', range: 'Stove', fireplace: 'Fireplace', washer: 'Washer', dryer: 'Dryer', dishwasher: 'Dishwasher', fridge: 'Fridge', screen: 'TV', television: 'TV', monitor: 'Computer', standdesk: 'Standing desk', plant: 'Plant', bed: 'Bed', sofa: 'Sofa', chair: 'Chair', stool: 'Stool', gamer: 'Chair', bench: 'Bench', ottoman: 'Ottoman', greenchair: 'Chair', redchair: 'Chair', tufted: 'Ottoman', shelves: 'Bookcase', bookcase: 'Bookcase', whitecase: 'Bookcase', fibervault: 'Fiber vault', firepit: 'Fire pit', patioheater: 'Patio heater', grill: 'Pellet grill', outdoorkitchen: 'Outdoor kitchen', popcorn: 'Popcorn cart', sauna: 'Sauna', swingset: 'Swing', hammock: 'Hammock', trampoline: 'Trampoline', projector: 'Projector', arcade: 'Arcade cabinet', cannon: 'Confetti cannon', telescope: 'Telescope', aquarium: 'Aquarium' }
+  const called = (kind: string) => NAMES[kind] ?? nameOf(kind)
   return {
     around: () => things,
     /** Somebody has emptied one of these, done or not: it does not go on without what was in it. */
@@ -380,13 +383,13 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
     hint(): { say: string; hint: string } | null {
       if (desk) return desk.on.hint()
       if (sat && book) return { say: book.book.title, hint: `${book.last() ? 'E to close it' : 'E for the next page'}, A to go back, X to get up` }
-      if (sat) return { say: NAMES[sat.t.kind]!, hint: sat.t.kind === 'hottub' ? 'E to get out, Q for the jets' : 'E to get up' }
+      if (sat) return { say: called(sat.t.kind), hint: sat.t.kind === 'hottub' ? 'E to get out, Q for the jets' : 'E to get up' }
       if (!aim) return null
       const { t, use: how } = aim
       const { on, full } = running(tapOf(t).key)
       const hint = how === 'jump' ? 'E to jump on it' : how === 'pop' ? 'E to light it' : how === 'tell' ? 'E to look' : how === 'desk' && t.kind === 'arcade' ? 'E to play' : how === 'sit' ? 'E to sit down' : how === 'lie' ? 'E to lie down' : how === 'spa' ? `E to get in, Q for the jets` : how === 'flush' ? 'E to flush' : how === 'locked' ? (!unlocked(t.kind) ? 'E to try to open it' : running(t.key).on ? 'E to shut it' : 'E to open it') : how === 'snack' ? 'E for a snack' : how === 'water' ? 'E to water it' : how === 'raise' ? `E to ${lifts.get(t.key)?.to ? 'lower' : 'raise'} it` : how === 'desk' ? (liftOf(t.key) > 0.5 ? 'E to work standing up' : 'E to sit down at it') : how === 'book' ? (book ? `E to put ${book.book.title} back` : 'E to take a book')
         : `E to turn it ${on ? 'off' : 'on'}`
-      return { say: NAMES[t.kind]! + (how === 'bath' && full > 0.02 ? `, ${Math.round(full * 100)}% full` : ''), hint }
+      return { say: called(t.kind) + (how === 'bath' && full > 0.02 ? `, ${Math.round(full * 100)}% full` : ''), hint }
     },
     tick(now: Eyes, seconds: number) {
       time += seconds
@@ -457,7 +460,7 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
           change(t.key, { time: r.time + seconds })
           if (r.time > RUNS[t.kind]) {
             change(t.key, { on: false })
-            if (far < 60) { sound.chime(false); say(`${NAMES[t.kind]}: done`, 'use') }
+            if (far < 60) { sound.chime(false); say(`${called(t.kind)}: done`, 'use') }
           }
         }
         if (r.on) {

@@ -15,7 +15,6 @@ export const STATE = z.strictObject({
   lock: z.enum(['open', 'in', 'out', 'shut']),
   volume: z.number().min(0).max(100),
   battery: z.number().min(0).max(100),
-  load: z.number().min(0).max(1000),
 }).partial()
 /** What a page may ask for; the rest of a state is only ever reported. */
 export const WANTED = STATE.pick({ on: true, level: true, color: true, target: true, mode: true, lock: true, volume: true })

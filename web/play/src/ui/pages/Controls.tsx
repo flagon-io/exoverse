@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Card } from '@/ui/Card'
-import { ask, bulbs, type Color, controls, css, degrees, dim, type Lock, LOCKS, type Mode, range, status, tint, toggle, useDevices, warm } from '@/rules/home/devices'
+import { ask, bulbs, type Color, controls, css, degrees, dim, type Lock, LOCKS, type Mode, status, tint, toggle, useDevices, warm } from '@/rules/home/devices'
 import { DEVICES } from '@/rules/home/plan'
 
 const WHITES: [string, number][] = [['Candle', 2000], ['Warm', 2700], ['Neutral', 4000], ['Daylight', 6500]]
@@ -70,11 +70,11 @@ export function Controls({ id, onClose }: { id: string; onClose: () => void }) {
       {has.includes('climate') && s && (
         <>
           <div className="climate">
-            <button aria-label="Cooler" onClick={() => warm(device.id, (s.target ?? 70) - range(device.id)[2])}>−</button>
+            <button aria-label="Cooler" onClick={() => warm(device.id, (s.target ?? 70) - 1)}>−</button>
             <output>
               <b>{degrees(s.target)}</b> set, {degrees(s.temperature)} now
             </output>
-            <button aria-label="Warmer" onClick={() => warm(device.id, (s.target ?? 70) + range(device.id)[2])}>+</button>
+            <button aria-label="Warmer" onClick={() => warm(device.id, (s.target ?? 70) + 1)}>+</button>
           </div>
           {s.mode && <div className="choice" role="group" aria-label="Mode">
             {MODES.map(([mode, name]) => (

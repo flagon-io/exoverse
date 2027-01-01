@@ -11,7 +11,7 @@ const SIZE = {
   fridge: [3, 2.6, 5.9], range: [2.5, 2.2, 3], dishwasher: [2, 2, 2.9], sink: [2.4, 1.9, 3.1], washer: [2.3, 2.3, 3.6], dryer: [2.3, 2.3, 3.6], toilet: [1.5, 2.3, 2.5], vanity: [3, 1.8, 2.8], tub: [5, 2.6, 1.6],
   shedbase: [5, 2, 3], toolrack: [3.4, 0.8, 3], toteshelf: [3.3, 1.6, 6], mower: [1.7, 3, 3.2], television: [4.6, 0.8, 2.9], tvstand: [5, 1.5, 1.7], bookcase: [2.4, 1.2, 6.3], dresser: [5, 1.6, 2.8], garagedesk: [5.5, 2.1, 2.9], toolchest: [4.3, 2, 5.4], lamp: [1.4, 1.4, 5], plant: [1.6, 1.6, 4], rug: [8, 5, 0.05], coatrack: [1.85, 1.05, 6],
   nightstand: [1.5, 1.4, 2], tablelamp: [0.9, 0.9, 1.5], smartclock: [0.5, 0.35, 0.34], small: [3, 3, 2.5], low: [3.6, 1.5, 1.4], hood: [2.5, 1.3, 3.1], coffeemaker: [0.7, 0.9, 1.15], steelbin: [0.9, 1.1, 2.2], linen: [2.8, 1.15, 6.8], bathmat: [4, 2.1, 0.06],
-  monitor: [2.3, 0.7, 1.8], wide: [3, 0.7, 1.8], half: [2, 0.7, 1.75], keyboard: [1.5, 0.55, 0.1], mouse: [0.8, 0.7, 0.13],
+  monitor: [2.3, 0.7, 1.8], wide: [3, 0.7, 1.8], half: [2, 0.7, 1.75], keyboard: [1.5, 0.55, 0.1], mouse: [0.8, 0.7, 0.13], router: [0.9, 0.6, 0.2], computer: [0.7, 1.4, 1.4],
 } satisfies Record<string, Size>
 const KIND: Partial<Record<keyof typeof SIZE, string>> = { king: 'bed', queen: 'bed', twin: 'bed', coffee: 'table', dining: 'table', small: 'table', low: 'table', wide: 'monitor', half: 'monitor' }
 const BUILT_IN = ['sink', 'dishwasher', 'range', 'washer', 'dryer', 'toilet', 'vanity', 'tub']
@@ -44,22 +44,17 @@ const lamp = (id: string, room: string, x: number, z: number, floor: Floor = 'ma
 const flip = (id: string, room: string, x: number, z: number, turn: number, floor: Floor = 'main'): Device => ({ id: `wall.${id}`, kind: 'wallswitch', name: 'Light switch', room, at: [x, z], y: LEVELS[floor] + 3.8, turn, works: [`light.${id}`] })
 const porch = (x: number, z: number): Device => ({ id: 'light.front-door', kind: 'light', name: 'Front door light', room: 'Outdoors', at: [x, z], y: 7, turn: 180, size: [0.6, 1, 0.6] })
 /** Somewhere to work: a desk, a chair that faces it, a keyboard, a mouse, and one screen, one wide one or a pair, with the computer and the router. */
-function office(room: string, floor: Floor, x: number, z: number, turn: number, screens: 'monitor' | 'wide' | 'half'): { things: Placed[]; devices: Device[] } {
+function office(floor: Floor, x: number, z: number, turn: number, screens: 'monitor' | 'wide' | 'half'): Placed[] {
   const put = at(floor)
   const top = SIZE.desk[2]
   const on = (what: keyof typeof SIZE, u: number, v: number, more = 0, up = top) => { const [a, b] = turned(x, z, turn, [u, v]); return put(what, a, b, turn + more, up) }
-  const spot = (u: number, v: number) => turned(x, z, turn, [u, v]).map((n) => Math.round(n * 100) / 100) as Point
   const pair = screens === 'half'
-  return {
-    things: [
-      put('desk', x, z, turn), on('greenchair', 0, 2.4, 180, 0), ...(pair ? [on('half', -1.02, -0.4, -9), on('half', 1.02, -0.4, 9)] : [on(screens, 0, -0.45)]), on('keyboard', 0, 0.55), on('mouse', 1.25, 0.55),
-    ],
-    devices: [
-      { id: 'router.1', kind: 'router', name: 'Router', room, at: pair ? spot(-1.8, 0.7) : spot(2, -0.7), y: LEVELS[floor] + top, turn, size: [0.9, 0.2, 0.6] },
-      // next to one screen there is room for it, and under two there is not
-      { id: 'computer.1', kind: 'computer', name: 'Desktop computer', room, at: pair ? spot(-1.9, -0.3) : spot(-2.05, -0.2), y: LEVELS[floor] + (pair ? 0 : top), turn, size: [0.7, 1.4, 1.4] },
-    ],
-  }
+  return [
+    put('desk', x, z, turn), on('greenchair', 0, 2.4, 180, 0), ...(pair ? [on('half', -1.02, -0.4, -9), on('half', 1.02, -0.4, 9)] : [on(screens, 0, -0.45)]), on('keyboard', 0, 0.55), on('mouse', 1.25, 0.55),
+    pair ? on('router', -1.8, 0.7) : on('router', 2, -0.7),
+    // next to one screen there is room for it, and under two there is not
+    pair ? on('computer', -1.75, -0.3, 0, 0) : on('computer', -2.05, -0.2),
+  ]
 }
 const heat = (room: string, x: number, z: number, turn: number): Device => ({ id: 'thermostat.1', kind: 'thermostat', name: 'Thermostat', room, at: [x, z], y: 5.5, turn })
 
@@ -94,7 +89,7 @@ const raised = (c: Craft, floor: Floor, x: number, z: number, sill: number, head
 
 /** The house everybody ends up at: five people, one bathroom, and a door that is never locked. */
 function family(): [Craft, Record<'main' | 'up', Device[]>] {
-  const desk = office('Study', 'main', 18.3, 10.2, 90, 'half')
+  const desk = office('main', 18.3, 10.2, 90, 'half')
   const stair: Craft['stairs'][number] = { x: -6, z: 4, up: 'E' }
   let c: Craft = { ...empty('Family house'), colors: { wall: '#9cc7d6', roof: '#4f6478', trim: '#fffaf0', door: '#ef6f4e', style: 1 }, stairs: [stair] }
   c = rooms(c, [
@@ -123,7 +118,7 @@ function family(): [Craft, Record<'main' | 'up', Device[]>] {
       m('tvstand', -18.85, 4.8, [5, 1.5, 1.7], 270), m('television', -18.85, 4.8, [4.6, 0.8, 2.9], 270, 1.7), west('bookcase', 1.4, 0, [1.6, 1.1, 7.4]), west('bookcase', 8.2, 0, [1.6, 1.1, 7.4]), west('windowseat', 11.7, 0, [3.8, 1.9, 1.7]), curtains('main', 270, -20, 11.5, 4, 0.35),
       m('rug', -14, 4.8, [9.2, 6.6, 0.05], 90), m('sofa', -11, 4.8, [6.8, 3, 2.8], 90), main('coffee', -15.3, 4.8, 90), m('sidetable', -10.6, 9.3, [1.7, 1.7, 1.9]), m('tablelamp', -10.6, 9.3, [1, 1, 1.6], 0, 1.9), m('armchair', -13.9, 11.3, [3.2, 3, 2.8], 165), m('plant', -7.4, 12.4, [2, 2, 5.6]), curtains('main', 180, 14, -13, 7), m('pouf', -14.9, 8.2, [1.7, 1.7, 1.2]),
       // study, where the piano is too
-      ...desk.things, m('piano', 9.42, 3, [4.8, 2.1, 4.1], 270), m('stool', 11.9, 3, [1.4, 1.4, 1.9]), wall('main', 270, 8)('gallery', 3, 5, [4.4, 0.1, 2.7]), east('bookcase', -0.9, 0, [3.4, 1.1, 7.4]), m('rug', 14.2, 5.4, [7.6, 5.6, 0.05], 90), curtains('main', 180, 14, 13, 7), curtains('main', 90, 20, 4, 4, 0.35), m('lamp', 18.9, 7.03, [1.2, 1.2, 5.2]), m('plant', 9.2, 12.4, [1.5, 1.5, 2.9]),
+      ...desk, m('piano', 9.42, 3, [4.8, 2.1, 4.1], 270), m('stool', 11.9, 3, [1.4, 1.4, 1.9]), wall('main', 270, 8)('gallery', 3, 5, [4.4, 0.1, 2.7]), east('bookcase', -0.9, 0, [3.4, 1.1, 7.4]), m('rug', 14.2, 5.4, [7.6, 5.6, 0.05], 90), curtains('main', 180, 14, 13, 7), curtains('main', 90, 20, 4, 4, 0.35), m('lamp', 18.9, 7.03, [1.2, 1.2, 5.2]), m('plant', 9.2, 12.4, [1.5, 1.5, 2.9]),
       // laundry
       main('washer', 18.5, -12.5, 90), main('dryer', 18.5, -10, 90), main('garagedesk', 18.6, -6, 90), main('toolchest', 11.4, -11, 270), { ...east('uppers', -11.2, OVER + 0.3, [4.8, 1.05, 2.6]), fixed: true }, m('basket', 11.4, -5.2, [1.6, 1.3, 1.5], 270), strip('main', 270, 10, -13.7, -3.3, 'wainscot', 4), wall('main', 270, 10)('towels', -6.6, 4.6, [2.4, 0.3, 1.6]),
       ...crowned('main', 10, -14, 20, -3), ...crowned('main', 8, -3, 20, 14), ...crowned('main', -20, -14, -4, -1), strip('main', 270, -20, -0.7, 13.7, 'crown'), strip('main', 180, 14, -19.7, 7.7, 'crown'), strip('main', 0, -1, -19.7, -3.7, 'crown'), strip('main', 0, -14, -3.7, 9.7, 'crown'), strip('main', 270, -4, -13.7, -1, 'crown'), strip('main', 90, 10, -13.7, -3, 'crown'), strip('main', 90, 8, -3, 13.7, 'crown'),
@@ -145,13 +140,13 @@ function family(): [Craft, Record<'main' | 'up', Device[]>] {
     ],
   }
   return [c, {
-    main: [hung('bowl', 'kitchen', 'Kitchen', -10.6, -6.4), ...fan('living', 'Living room', -13.4, 5), hung('chandelier', 'dining', 'Dining room', 3, -7.6), hung('dome', 'laundry', 'Laundry', 15, -8.5), hung('dome', 'hall', 'Entry', 1, 11), hung('dome', 'study', 'Study', 14, 6), porch(3, 14.5), ...desk.devices, heat('Dining room', -3.6, -3, 270), flip('kitchen', 'Kitchen', -4.4, -4, 90), flip('living', 'Living room', -6.6, -0.6, 0)],
+    main: [hung('bowl', 'kitchen', 'Kitchen', -10.6, -6.4), ...fan('living', 'Living room', -13.4, 5), hung('chandelier', 'dining', 'Dining room', 3, -7.6), hung('dome', 'laundry', 'Laundry', 15, -8.5), hung('dome', 'hall', 'Entry', 1, 11), hung('dome', 'study', 'Study', 14, 6), porch(3, 14.5), heat('Dining room', -3.6, -3, 270), flip('kitchen', 'Kitchen', -4.4, -4, 90), flip('living', 'Living room', -6.6, -0.6, 0)],
     up: [...fan('bed1', 'Primary bedroom', -12, -6, 'up'), hung('dome', 'bed2', 'Bedroom', 12, -6, 'up'), hung('dome', 'bed3', 'Small bedroom', 15, 7, 'up'), hung('vanitybar', 'bath', 'Bathroom', 1.7, -13.4, 'up', 0, 6.6), hung('dome', 'landing', 'Landing', -4, 10, 'up'), ...fan('nook', 'Landing', -14, 6, 'up')],
   }]
 }
 /** A bungalow of a hundred years ago: oak that was never painted, green tiles, and more plants than its owner can name. */
 function bungalow(): [Craft, Record<'main' | 'up', Device[]>] {
-  const desk = office('Study', 'main', 18.8, 13.4, 180, 'wide')
+  const desk = office('main', 18.8, 13.4, 180, 'wide')
   let c: Craft = { ...empty('Bungalow'), roof: 'hip', colors: { wall: '#93a878', roof: '#7a4b3a', trim: '#f3e6c4', door: '#c4582f', style: 2 } }
   c = rooms(c, [
     { floor: 'main', x: -22, z: -15, w: 44, d: 30, finish: 'wide', paint: '#efd9a0' }, { floor: 'main', x: -22, z: -15, w: 12, d: 13, finish: 'tile', paint: '#e9d28c' }, { floor: 'main', x: -10, z: -15, w: 10, d: 13, finish: 'tile', paint: '#dcd9ab' },
@@ -176,7 +171,7 @@ m('lino', -16, -8.5, [11.4, 12.4, 0.03]), m('kettle', -20.7, -11.8, [0.75, 0.75,
       // bedroom
       m('rug', 15, -8.4, [10, 7.4, 0.05]), main('queen', 15, -11.27), ...bedside(main, 11.6, -13.95, 0, true), ...bedside(main, 18.4, -13.95), north('fernart', 12.9, 4.9, [1.7, 0.1, 2.3]), north('beetleart', 15, 4.9, [1.8, 0.1, 2.3]), north('fernart', 17.1, 4.9, [1.7, 0.1, 2.3]), m('dresser', 20.88, -3.95, [3, 1.6, 2.8], 90), east('roundmirror', -3.95, 3.6, [2.4, 0.12, 2.4]), curtains('main', 90, 22, -8, 4, 0.35), m('armchair', 9.75, -5.3, [2.7, 2.8, 2.8], 270), m('lamp', 9.1, -7.6, [1.4, 1.4, 5.2]), m('plant', 20.4, -12.6, [1.8, 1.8, 5.2]), m('ottoman', 15, -6.4, [4.4, 1.5, 1.5]), strip('main', 0, -15, 8.3, 21.7, 'wainscot', 4), strip('main', 270, 8, -14.7, -2.3, 'wainscot', 4),
       // the grandchildren sleep where the seed catalogs are
-      strip('main', 0, 3, 8.3, 21.7, 'papered'), main('twin', 18.35, 5.3, 90), ...bedside(main, 20.95, 7.8, 90, true), ...desk.things, m('rug', 14, 8.4, [6, 4.6, 0.05]), wall('main', 270, 8)('bookcase', 5.3, 0, [3.6, 1.1, 7.4]), wall('main', 0, 3)('fernart', 17.8, 4.4, [1.7, 0.1, 2.2]), curtains('main', 180, 15, 13.4, 3.2), m('plant', 9.4, 13.6, [1.8, 1.8, 4.8]),
+      strip('main', 0, 3, 8.3, 21.7, 'papered'), main('twin', 18.35, 5.3, 90), ...bedside(main, 20.95, 7.8, 90, true), ...desk, m('rug', 14, 8.4, [6, 4.6, 0.05]), wall('main', 270, 8)('bookcase', 5.3, 0, [3.6, 1.1, 7.4]), wall('main', 0, 3)('fernart', 17.8, 4.4, [1.7, 0.1, 2.2]), curtains('main', 180, 15, 13.4, 3.2), m('plant', 9.4, 13.6, [1.8, 1.8, 4.8]),
       // living room, behind two bookcases with a post on each
       ...watch(-20.86, 4.4, 270), west('bookcase', 0.62, 0, [2, 1.1, 6.6]), west('bookcase', 8.18, 0, [1.8, 1.1, 6.6]), west('windowseat', 11.7, 0, [4.4, 1.9, 1.7]), m('rug', -15.6, 4.6, [10, 7, 0.05], 90), main('sofa', -12.6, 4.4, 90), main('coffee', -17, 4.4, 90), m('armchair', -15.4, 11.2, [3.2, 3, 2.8], 172), m('sidetable', -12.6, 9.2, [1.7, 1.7, 1.9]), m('tablelamp', -12.6, 9.2, [1.1, 1.1, 1.7], 0, 1.9), curtains('main', 180, 15, -13, 7), m('plant', -7.6, 13.4, [2, 2, 5.8]), m('lamp', -9.4, -0.8, [1.5, 1.5, 5.4]), wall('main', 0, -2)('shipart', -9.4, 4.3, [2.4, 0.1, 1.9]),
       m('colonnade', -5, -0.35, [2.6, 1.1, 8.4], 270), m('colonnade', -5, 12.5, [4.2, 1.1, 8.4], 270), m('beam', -5, 6.5, [16.4, 0.8, 0.65], 90, 8.35), ...[-17.6, -13.2, -8.8].map((x) => m('beam', x, 6.5, [16.4, 0.45, 0.4], 90, 8.55)),
@@ -196,12 +191,12 @@ m('lino', -16, -8.5, [11.4, 12.4, 0.03]), m('kettle', -20.7, -11.8, [0.75, 0.75,
     ],
   }
   return [c, {
-    main: [hung('bowl', 'kitchen', 'Kitchen', -14.6, -7.4), hung('dome', 'living', 'Living room', -15.4, 5), hung('bowl', 'dining', 'Dining room', 1.4, 4), hung('dome', 'laundry', 'Laundry', -5, -8.5), hung('vanitybar', 'bath', 'Bathroom', 5.8, -14.4, 'main', 0, 6.7), ...fan('bed1', 'Bedroom', 15, -7), hung('dome', 'study', 'Study', 14, 9), hung('dome', 'hall', 'Hall', 13, 0.5), hung('dome', 'entry', 'Entry', 3, 11.6), porch(0.6, 15.5), ...desk.devices, heat('Living room', -10.9, -1.6, 0), flip('kitchen', 'Kitchen', -10.4, -4.2, 90), flip('living', 'Living room', -17.4, -1.6, 0)], up: [],
+    main: [hung('bowl', 'kitchen', 'Kitchen', -14.6, -7.4), hung('dome', 'living', 'Living room', -15.4, 5), hung('bowl', 'dining', 'Dining room', 1.4, 4), hung('dome', 'laundry', 'Laundry', -5, -8.5), hung('vanitybar', 'bath', 'Bathroom', 5.8, -14.4, 'main', 0, 6.7), ...fan('bed1', 'Bedroom', 15, -7), hung('dome', 'study', 'Study', 14, 9), hung('dome', 'hall', 'Hall', 13, 0.5), hung('dome', 'entry', 'Entry', 3, 11.6), porch(0.6, 15.5), heat('Living room', -10.9, -1.6, 0), flip('kitchen', 'Kitchen', -10.4, -4.2, 90), flip('living', 'Living room', -17.4, -1.6, 0)], up: [],
   }]
 }
 /** Bricks between two others in a street, with records up to the ceiling and a piano that the neighbors know well. */
 function town(): [Craft, Record<'main' | 'up', Device[]>] {
-  const desk = office('Study', 'up', 10.3, 11.6, 90, 'half')
+  const desk = office('up', 10.3, 11.6, 90, 'half')
   const stair: Craft['stairs'][number] = { x: -7, z: -2, up: 'E' }
   let c: Craft = { ...empty('Town house'), roof: 'flat', colors: { wall: '#b5533c', roof: '#3d4450', trim: '#f4e6ca', door: '#e8b23a', style: 3 }, stairs: [stair] }
   c = rooms(c, [
@@ -239,7 +234,7 @@ function town(): [Craft, Record<'main' | 'up', Device[]>] {
       // for whoever stays the night
       strip('up', 270, -12, 5.3, 17.7, 'papered'), u('rug', -8, 11.5, [8, 6.6, 0.05], 90), up('queen', -8.27, 11.5, 270), ...bedside(up, -10.95, 8, 270, true), u('nightstand', -10.95, 15, [1.5, 1.4, 2], 270), u('tablelamp', -10.95, 15, [0.9, 0.9, 1.5], 270, 2), wall('up', 270, -12)('shipart', 11.5, 4.7, [2.8, 0.1, 2.1]), up('dresser', -1.12, 13.4, 90), wall('up', 90, 0)('wallmirror', 13.4, 3.6, [3.2, 0.06, 2.6]), curtains('up', 180, 18, -2.2, 3), curtains('up', 180, 18, -8, 3.6), u('plant', -1.2, 8.6, [1.5, 1.5, 3.8]), ...crowned('up', -12, 5, 0, 18),
       // study
-      ...desk.things, wall('up', 270, 0)('bookcase', 10.4, 0, [6.6, 1.1, 8.2]), u('rug', 5.4, 11.8, [7, 5.4, 0.05], 90), u('armchair', 2.6, 15.6, [3, 3, 2.8], 215), u('lamp', 10.7, 16.6, [1.4, 1.4, 5.4]), curtains('up', 180, 18, 7, 4), u('plant', 10.9, 6.6, [1.5, 1.5, 4]), wall('up', 90, 12)('gigart', 11.6, 5.2, [1.8, 0.1, 2.5]), ...crowned('up', 0, 5, 12, 18),
+      ...desk, wall('up', 270, 0)('bookcase', 10.4, 0, [6.6, 1.1, 8.2]), u('rug', 5.4, 11.8, [7, 5.4, 0.05], 90), u('armchair', 2.6, 15.6, [3, 3, 2.8], 215), u('lamp', 10.7, 16.6, [1.4, 1.4, 5.4]), curtains('up', 180, 18, 7, 4), u('plant', 10.9, 6.6, [1.5, 1.5, 4]), wall('up', 90, 12)('gigart', 11.6, 5.2, [1.8, 0.1, 2.5]), ...crowned('up', 0, 5, 12, 18),
       // outside
       out('stoop', 7, 20.35, [5, 4, 0.98]), out('path', 7, 27.4, [5, 9.6, 0.07]), out('awning', -5, 19.35, [8.4, 2, 1.7], 0, 8), out('housenumber', 9.5, 18.36, [0.9, 0.08, 0.7], 0, 6), out('postbox', 4.5, 18.5, [1.1, 0.4, 0.9], 0, 4.3), out('border', -5.4, 20, [12.4, 2.8, 2.2]), out('band', 0, 18.36, [24.4, 0.16, 0.7], 0, 10), out('band', 0, 18.36, [24.4, 0.16, 0.5], 0, 1.4), out('band', 0, 18.42, [24.6, 0.3, 0.9], 0, 19.2),
       ...[-8, -2, 7].flatMap((x) => [out('windowbox', x, 18.72, [4.2, 0.85, 1.4], 0, 12.6), out('band', x, 18.38, [5.2, 0.2, 0.55], 0, 17.95)]), out('band', 7, 18.38, [4.4, 0.24, 0.6], 0, 8), out('tub_plant', 10.6, 19.4, [1.5, 1.5, 3], 0, 0), out('tub_plant', 3.6, 19.4, [1.5, 1.5, 3], 0, 0),
@@ -248,12 +243,12 @@ function town(): [Craft, Record<'main' | 'up', Device[]>] {
   }
   return [c, {
     main: [hung('chandelier', 'kitchen', 'Kitchen', 3.4, -8.8), hung('dome', 'laundry', 'Laundry', -6, -13.5), hung('loops', 'living', 'Living room', -6, 10), hung('dome', 'hall', 'Entry', 7, 9), hung('dome', 'piano', 'Piano corner', -7, -5), porch(4.6, 18.5), heat('Living room', 11.6, 1, 90), flip('living', 'Living room', 11.6, 7.2, 90), flip('laundry', 'Laundry', -1.4, -10, 90)],
-    up: [hung('loops', 'bed1', 'Primary bedroom', -4.5, -10, 'up'), hung('vanitybar', 'bath', 'Bathroom', 9.6, -17.4, 'up', 0, 6.7), hung('dome', 'bed2', 'Bedroom', -5, 11, 'up'), hung('dome', 'study', 'Study', 5.6, 11, 'up'), hung('dome', 'landing', 'Landing', 8, 1, 'up'), ...desk.devices],
+    up: [hung('loops', 'bed1', 'Primary bedroom', -4.5, -10, 'up'), hung('vanitybar', 'bath', 'Bathroom', 9.6, -17.4, 'up', 0, 6.7), hung('dome', 'bed2', 'Bedroom', -5, 11, 'up'), hung('dome', 'study', 'Study', 5.6, 11, 'up'), hung('dome', 'landing', 'Landing', 8, 1, 'up')],
   }]
 }
 /** The narrowest house of the street, and the fullest: whoever lives here collects beetles, clocks and worlds, and paints whatever stands still. */
 function narrow(): [Craft, Record<'main' | 'up', Device[]>] {
-  const desk = office('Bedroom', 'up', 6.3, 8.8, 90, 'monitor')
+  const desk = office('up', 6.3, 8.8, 90, 'monitor')
   const stair: Craft['stairs'][number] = { x: -8, z: -3, up: 'E' } // there has to be a floor in front of the lowest step as well
   let c: Craft = { ...empty('Narrow house'), colors: { wall: '#b49bd0', roof: '#5b4a78', trim: '#fdf0d4', door: '#e0559a', style: 4 }, stairs: [stair] }
   c = rooms(c, [
@@ -281,7 +276,7 @@ m('lino', -1.5, -8.5, [18.4, 10.4, 0.03]), m('kettle', -7, -12.7, [0.75, 0.75, 0
       // landing
       wall('up', 90, 8)('moonart', -1, 4.2, [2, 0.1, 2.6]), wall('up', 270, -11)('bookcase', -1, 0, [4.2, 1.1, 7.6]),
       // bedroom
-      strip('up', 270, -11, 2.3, 13.7, 'papered'), u('rug', -6.8, 8.6, [8, 7, 0.05], 90), up('queen', -7.27, 8.6, 270), ...bedside(up, -9.95, 5.1, 270, true), u('nightstand', -9.95, 12.1, [1.5, 1.4, 2], 270), u('tablelamp', -9.95, 12.1, [0.9, 0.9, 1.5], 270, 2), wall('up', 270, -11)('worldsart', 8.6, 4.9, [4, 0.12, 2.3]), wall('up', 0, 2)('dresser', -5.6, 0, [5, 1.6, 2.8]), u('orrery', -6.4, 3.1, [2, 1.3, 1.6], 0, 2.8), u('globe', -4, 3.1, [0.9, 0.9, 1.2], 0, 2.8), wall('up', 0, 2)('gallery', -0.4, 4, [4, 0.1, 2.6]), ...desk.things, curtains('up', 180, 14, -5.5, 4), curtains('up', 180, 14, 5, 3.4), wall('up', 180, 14)('bookcase', -0.2, 0, [3.6, 1.1, 8]), wall('up', 90, 8)('beetleart', 4.4, 4.4, [1.7, 0.1, 2]), u('plant', 2.5, 12.6, [1.1, 1.1, 2.8], 180), ...crowned('up', -11, 2, 8, 14),
+      strip('up', 270, -11, 2.3, 13.7, 'papered'), u('rug', -6.8, 8.6, [8, 7, 0.05], 90), up('queen', -7.27, 8.6, 270), ...bedside(up, -9.95, 5.1, 270, true), u('nightstand', -9.95, 12.1, [1.5, 1.4, 2], 270), u('tablelamp', -9.95, 12.1, [0.9, 0.9, 1.5], 270, 2), wall('up', 270, -11)('worldsart', 8.6, 4.9, [4, 0.12, 2.3]), wall('up', 0, 2)('dresser', -5.6, 0, [5, 1.6, 2.8]), u('orrery', -6.4, 3.1, [2, 1.3, 1.6], 0, 2.8), u('globe', -4, 3.1, [0.9, 0.9, 1.2], 0, 2.8), wall('up', 0, 2)('gallery', -0.4, 4, [4, 0.1, 2.6]), ...desk, curtains('up', 180, 14, -5.5, 4), curtains('up', 180, 14, 5, 3.4), wall('up', 180, 14)('bookcase', -0.2, 0, [3.6, 1.1, 8]), wall('up', 90, 8)('beetleart', 4.4, 4.4, [1.7, 0.1, 2]), u('plant', 2.5, 12.6, [1.1, 1.1, 2.8], 180), ...crowned('up', -11, 2, 8, 14),
       // outside
       out('porch', 3.5, 16.8, [9, 5, 10.4]), out('path', 3.5, 26, [4.2, 10.4, 0.07]), out('housenumber', 2.4, 14.36, [0.9, 0.08, 0.7], 0, 6), out('postbox', 2.4, 14.5, [1.1, 0.4, 0.9], 0, 4.3), out('tub_plant', 0.6, 15.5, [1.4, 1.4, 2.6], 0, 0.95), out('sidings', -5.5, 14.38, [9.6, 0.16, 6], 0, 2.3), out('windowbox', -5.5, 14.72, [6.8, 0.85, 1.4], 0, 1.5), out('border', -6.2, 16, [9.4, 2.8, 2.2]),
       ...[-5.5, 5].flatMap((x) => [out('sidings', x, 14.38, [6.6, 0.16, 4.2], 0, 13.7), out('windowbox', x, 14.72, [4, 0.85, 1.4], 0, 12.6)]), out('band', -1.5, 14.38, [19.2, 0.18, 0.7], 0, 10.6), ...[-11.1, 8.1].flatMap((x) => [-14.1, 14.1].map((z) => out('cornerboard', x, z, [0.6, 0.6, 19.9]))), out('stack', -12.2, -5, [3.6, 1.8, 28], 90),
@@ -290,7 +285,7 @@ m('lino', -1.5, -8.5, [18.4, 10.4, 0.03]), m('kettle', -7, -12.7, [0.75, 0.75, 0
   }
   return [c, {
     main: [hung('wire', 'kitchen', 'Kitchen', -1.5, -8.6), hung('loops', 'living', 'Living room', -5, 8), hung('dome', 'hall', 'Entry', 5, 11), porch(7.3, 14.5), heat('Living room', 7.6, 8.4, 90), flip('kitchen', 'Kitchen', 2.2, -3.4, 180), flip('living', 'Living room', 2.2, 13.6, 180)],
-    up: [hung('dome', 'bath', 'Bathroom', -3, -9, 'up'), hung('loops', 'bed1', 'Bedroom', -2, 8, 'up'), hung('dome', 'landing', 'Landing', 6.2, -1, 'up'), ...desk.devices],
+    up: [hung('dome', 'bath', 'Bathroom', -3, -9, 'up'), hung('loops', 'bed1', 'Bedroom', -2, 8, 'up'), hung('dome', 'landing', 'Landing', 6.2, -1, 'up')],
   }]
 }
 export const HOMES = { family, bungalow, town, narrow }

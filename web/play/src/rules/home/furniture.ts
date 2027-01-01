@@ -54,7 +54,8 @@ export type Part = {
 const plank = (w: number, d: number): Part[] => [box([-w / 2, w / 2], [0.27, 0.4], [-d / 2, d / 2], '#4a2c26'), ...[-1, 1].flatMap((i) => [box(around(i * w * 0.34, 0.12), [0, 0.27], [-d / 2, -d / 2 + 0.04], '#2b2a2d'), box(around(i * w * 0.34, 0.12), [0.23, 0.27], [-d / 2, d / 2 + 0.02], '#2b2a2d'), box(around(i * w * 0.34, 0.12), [0.23, 0.42], [d / 2, d / 2 + 0.03], '#2b2a2d')])]
 const six = (x: number, y: number, r: number): Point[] => range(6).map((m) => [x + Math.cos((m * Math.PI) / 3) * r, y + Math.sin((m * Math.PI) / 3) * r])
 /** A rug of patches in dark red, olive, black and sand. */
-const patches = ['#6e1f2b', '#4a4f34', '#2a2527', '#b9a271', '#7d2733', '#5d5a3e'] as const
+/** What a rug of patches is made of, and how each of them is in the shade. */
+const patches: [Tone, Tone][] = [['#7a1f2e', '#4a1620'], ['#7a1f2e', '#4a1620'], ['#4c5947', '#38402f'], ['#513a26', '#35271c'], ['#2c2826', '#3b322b'], ['#9a8753', '#6b5b38'], ['#8d2434', '#4a1620']]
 /** For someone who sits all day: on five casters, with a high back and arms. */
 const swivel = (dark: Tone, grey: Tone, pad: Tone = dark) => (w: number, h: number, d: number): Part[] => [
     ...range(5).flatMap((k) => [box([0.05, w * 0.45], [0.18, 0.28], [-0.07, 0.07], dark, { turn: k * 72 }), roll([w * 0.42, w * 0.5], [0, 0.2], [-0.1, 0.1], dark, { turn: k * 72 })]),
@@ -281,6 +282,8 @@ const SHAPES: Record<string, Shape> = {
     ...cornice(w, h, d, beside),
   ],
   /** On turned legs, with beaded boards for its sides and a dark top with cut corners. It isn't fixed to anything. */
+  /** A kitchen counter of one's own. In the house it is drawn by what is around it (scene/homes/model.ts). */
+  worktop: (w, h, d) => cabinet(w, h, d),
   island(w, h, d) {
     const [u, v] = [w / 2, d / 2]
     const cut = 0.36
@@ -1062,11 +1065,62 @@ const SHAPES: Record<string, Shape> = {
     ...[-1, 1].map((i) => box(around(i * 0.62, 0.06), [2.12, h], around(-d / 2 + 0.2, 0.06), 'black')), ...[0, 1].flatMap((k) => { const y = 2.75 + k * 0.95; return [box([-0.65, 0.65], [y - 0.06, y], [-d / 2 + 0.1, -d / 2 + 0.42], 'black'), box(around(0, 1), [y, y + 0.86], [-d / 2 + 0.2, -d / 2 + 0.26], k ? '#6e4030' : '#23303f'), box(around(0, 0.6), [y + 0.2, y + 0.6], [-d / 2 + 0.26, -d / 2 + 0.265], k ? '#d9a441' : '#d9d3c4')] }),
   ],
   speaker: (w, h, d) => [box([-w / 2, w / 2], [0, 0.08], [-d / 2, d / 2], 'black', stop), round(around(0, 0.14), [0.08, h - 1.1], around(0, 0.14), 'black', stop), box([-w / 2 + 0.05, w / 2 - 0.05], [h - 1.1, h], [-d / 2, d / 2 - 0.05], '#2b2c33', stop), sheet(oval(0, h - 0.74, 0.25, 0.25, 16), [d / 2 - 0.05, d / 2 - 0.02], '#6b6e77'), sheet(oval(0, h - 0.27, 0.12, 0.12, 12), [d / 2 - 0.05, d / 2 - 0.02], '#6b6e77')],
-  /** A rug in broad waves of dark red, brown and sand. */
-  bigrug: (w, h, d) => [box([-w / 2, w / 2], [0, h * 0.6], [-d / 2, d / 2], '#3a2a24'), ...[[0.92, '#6e1f2b'], [0.62, '#b9a271'], [0.42, '#3a2a24']].map(([k, c], i): Part => ({ ...box([-w / 2, w / 2], [h * 0.6, h * (0.7 + i * 0.1)], [-d / 2, d / 2], c as Tone), form: 'flat', side: [[-w / 2, d / 2], ...range(13).map((n): Point => { const a = (n / 12) * (Math.PI / 2); return [-w / 2 + Math.sin(a) * w * (k as number), d / 2 - Math.cos(a) * d * (k as number)] })] }))],
+  /** A rug in broad waves that bow the same way: black, sand, cream and dark red, with a patch of brown at one end. */
+  bigrug(w, h, d) {
+    // where each of them ends along the rug, how much further along that is on the other side, and how far it bows out
+    const waves: [end: number, lean: number, bow: number, tone: Tone][] = [
+      [0.05, 0.1, 0.1, '#2b282a'], [0.14, 0.12, 0.13, '#a79a84'], [0.24, 0.16, 0.15, '#6e1f2f'], [0.3, 0.18, 0.16, '#2b282a'], [0.43, 0.14, 0.17, '#cdc3ae'], [0.47, 0.12, 0.17, '#2b282a'], [0.54, 0.1, 0.16, '#7d2436'], [0.58, 0.1, 0.15, '#4f1624'],
+      [0.61, 0.09, 0.14, '#2b282a'], [0.72, 0.02, 0.1, '#cdc3ae'], [0.8, -0.06, 0.07, '#a79a84'], [0.88, -0.14, 0.03, '#5d453a'], [2, 0, 0, '#2b282a'],
+    ]
+    const n = 16
+    const edge = ([end, lean, bow]: (typeof waves)[number] | [number, number, number]) => range(n + 1).map((i): Point => { const v = i / n; return [(Math.max(0, Math.min(1, end + lean * (v - 0.5) - bow * Math.sin(v * Math.PI))) - 0.5) * w, (v - 0.5) * d] })
+    return [box([-w / 2, w / 2], [0, h * 0.5], [-d / 2, d / 2], '#2b282a'), ...waves.map((o, i): Part => ({ ...box([-w / 2, w / 2], [h * 0.5, h], [-d / 2, d / 2], o[3], { bare: true }), form: 'flat', side: [...edge(i ? waves[i - 1] : [-1, 0, 0]), ...edge(o).reverse()] })),
+      // at the brown end a few more of them go around one corner
+      ...([[0.56, '#a79a84'], [0.47, '#cdc3ae'], [0.35, '#2b282a'], [0.31, '#7d2436'], [0.2, '#2b282a']] as [number, Tone][]).map(([r, tone], i): Part => ({ ...box([-w / 2, w / 2], [h, h * (1.1 + i * 0.1)], [-d / 2, d / 2], tone, { bare: true }), form: 'flat', side: [[w / 2, d / 2], ...range(n + 1).map((k): Point => { const a = (k / n) * (Math.PI / 2); return [w / 2 - Math.sin(a) * r * 0.62 * w, d / 2 - Math.cos(a) * r * d] })] })),
+    ]
+  },
+  /** One of patches of every size with sand between them. Some are darker in one corner, and some have rings on them. */
   patchrug(w, h, d) {
-    const [m, n] = [Math.max(2, Math.round(w / 0.85)), Math.max(2, Math.round(d / 0.85))]
-    return [box([-w / 2, w / 2], [0, h * 0.7], [-d / 2, d / 2], '#c8b27e'), ...split([-w / 2 + 0.1, w / 2 - 0.1], m, 0.07).flatMap((x, i) => split([-d / 2 + 0.1, d / 2 - 0.1], n, 0.07).map((z, k) => box(x, [h * 0.7, h], z, patches[Math.floor(some(i * 5 + k * 11 + 1) * 6)], { bare: true })))]
+    const long = d > w
+    const [W, L] = long ? [w, d] : [d, w]
+    const flat = (q: Point[], y: Span, tone: Tone): Part => ({ ...box([-w / 2, w / 2], y, [-d / 2, d / 2], tone, { bare: true }), form: 'flat', side: long ? q : q.map(([u, v]): Point => [v, u]) })
+    const cuts = (from: number, to: number, size: number, seed: number) => { const n = Math.max(1, Math.round((to - from) / size)); const all = range(n).map((i) => 0.62 + some(seed + i * 3.7) * 0.9); const sum = all.reduce((a, b) => a + b); let at = from; return all.map((k): Span => [at, (at += (k / sum) * (to - from))]) }
+    const [edge, gap] = [0.1, 0.045]
+    const sand = ([x0, x1, z0, z1]: readonly [number, number, number, number]) => flat([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], [h * 0.6, h], '#c8b88e')
+    return [
+      box([-w / 2, w / 2], [0, h * 0.6], [-d / 2, d / 2], '#c8b88e'),
+      // the sand between them is as high as they are: an edge that sticks out would get ink, in dots
+      ...([[-W / 2, edge - W / 2, -L / 2, L / 2], [W / 2 - edge, W / 2, -L / 2, L / 2], [edge - W / 2, W / 2 - edge, -L / 2, edge - L / 2], [edge - W / 2, W / 2 - edge, L / 2 - edge, L / 2]] as const).map(sand),
+      ...cuts(edge - W / 2, W / 2 - edge, 0.68, W * 7).flatMap(([a, b], i) => cuts(edge - L / 2, L / 2 - edge, 0.82, i * 31 + L).flatMap(([p, q], k): Part[] => {
+        const seed = i * 17 + k * 5 + 1
+        const [tone, deep] = patches[Math.floor(some(seed) * patches.length)]
+        const [x0, x1, z0, z1] = [a + gap, b - gap, p + gap, q - gap]
+        const [y, how] = [[h * 0.6, h] as Span, some(seed + 2)]
+        const frame = ([[a, x0, p, q], [x1, b, p, q], [x0, x1, p, z0], [x0, x1, z1, q]] as const).map(sand)
+        const corners: Point[] = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]
+        const turned_ = range(4).map((n) => corners[(n + Math.floor(how * 40)) % 4])
+        if (how < 0.45) return [...frame, flat([turned_[0], turned_[1], turned_[2]], y, tone), flat([turned_[0], turned_[2], turned_[3]], y, deep)]
+        const ring = (x: number, z: number, r: number) => [0, 1].map((half) => { const arc = range(11).map((n) => (half + n / 10) * Math.PI); return flat([...arc.map((t): Point => [x + Math.cos(t) * r, z + Math.sin(t) * r]), ...arc.reverse().map((t): Point => [x + Math.cos(t) * (r - 0.03), z + Math.sin(t) * (r - 0.03)])], [h, h * 1.3], '#a8925a') })
+        const r = Math.min(x1 - x0, z1 - z0) * 0.34
+        return [...frame, flat(corners, y, tone), ...(how > 0.72 && tone !== '#9a8753' ? [...ring((x0 + x1) / 2 - r * 0.2, (z0 + z1) / 2 - r * 0.3, r), ...ring((x0 + x1) / 2 + r * 0.25, (z0 + z1) / 2 + r * 0.35, r * 0.8)] : [])]
+      })),
+    ]
+  },
+  /** Red, with pale flowers and leaves all over and a darker border. */
+  flowerrug(w, h, d) {
+    const flat = (q: Point[], y: Span, tone: Tone): Part => ({ ...box([-w / 2, w / 2], y, [-d / 2, d / 2], tone, { bare: true }), form: 'flat', side: q })
+    const [u, v] = [w / 2, d / 2]
+    const [nu, nv] = [Math.max(1, Math.round((w - 1.6) / 1.5)), Math.max(1, Math.round((d - 1.6) / 1.5))]
+    const at = (i: number, n: number, half: number) => (i - (n - 1) / 2) * ((half * 2 - 1.6) / n)
+    const petal = (x: number, z: number, a: number, from: number, to: number, wide: number): Point[] => ([[from, 0], [(from + to) / 2, wide], [to, 0], [(from + to) / 2, -wide]] as Point[]).map(([p, q]) => [x + Math.cos(a) * p - Math.sin(a) * q, z + Math.sin(a) * p + Math.cos(a) * q])
+    return [
+      box([-u, u], [0, h * 0.5], [-v, v], '#5c1a26'), box([0.3 - u, u - 0.3], [h * 0.5, h * 0.7], [0.3 - v, v - 0.3], '#d8c8a4', { bare: true }), box([0.38 - u, u - 0.38], [h * 0.7, h * 0.85], [0.38 - v, v - 0.38], '#8e2533', { bare: true }),
+      ...range(nu).flatMap((i) => range(nv).flatMap((k) => {
+        const [x, z] = [at(i, nu, u), at(k, nv, v)]
+        const big = (i + k) % 2 === 0
+        return [...range(big ? 6 : 4).map((n) => flat(petal(x, z, (n / (big ? 6 : 4)) * Math.PI * 2 + 0.4 * k, 0.1, big ? 0.5 : 0.42, big ? 0.13 : 0.08), [h * 0.85, h], big ? '#e0d2b0' : '#7f8a63')), flat(oval(x, z, 0.1, 0.1, 10), [h * 0.85, h], '#c99a4b')]
+      })),
+    ]
   },
   /** Coats on a rail over three boards of shoes. */
   coatrack: (w, h, d) => [

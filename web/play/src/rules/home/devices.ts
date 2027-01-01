@@ -20,7 +20,6 @@ const CONTROLS: Record<string, Control[]> = {
   fan: ['power', 'level', 'color'],
   cover: ['power'],
   thermostat: ['climate'],
-  grill: ['power', 'climate'],
   flap: ['lock'],
   cast: ['power', 'volume'],
   display: ['volume'],
@@ -85,7 +84,7 @@ export function ask(id: string, change: Partial<State>) {
         update({ [b]: { problem: "didn't respond" } })
       })
 }
-/** Flips a light, a garage door, a TV or the grill. A switch on the wall turns off whatever it works if any of it is on. */
+/** Flips a light, a garage door, or a TV. A switch on the wall turns off whatever it works if any of it is on. */
 export function toggle(id: string) {
   const worked = DEVICES.find((d) => d.id === id)?.works
   if (worked) return worked.forEach((w) => ask(w, { on: !worked.some((o) => states[o]?.on) }))
@@ -95,10 +94,8 @@ const between = (v: number, low: number, high: number) => Math.max(low, Math.min
 /** Sets how bright a light is and turns it on. */
 export const dim = (id: string, level: number) => ask(id, { on: true, level: between(level, 1, 100) })
 export const tint = (id: string, color: Color) => ask(id, { on: true, color })
-/** What something that heats can be set to, and how far one press goes. */
-const RANGE: Record<string, [low: number, high: number, step: number]> = { thermostat: [45, 90, 1], grill: [165, 500, 5] }
-export const range = (id: string) => RANGE[DEVICES.find((d) => d.id === id)?.kind ?? ''] ?? RANGE.thermostat
-export const warm = (id: string, target: number) => ask(id, { target: between(target, range(id)[0], range(id)[1]) })
+/** What a thermostat can be set to. */
+export const warm = (id: string, target: number) => ask(id, { target: between(target, 45, 90) })
 
 const WHITES: [kelvin: number, rgb: [number, number, number]][] = [[2000, [255, 178, 102]], [2700, [255, 223, 174]], [4000, [255, 240, 220]], [6500, [226, 236, 255]]]
 /** A light's color for a screen, in a form that both CSS and three.js read. */
@@ -124,14 +121,10 @@ export function status(d: Device, s?: State): string {
       return s.on ? 'open' : 'closed'
     case 'thermostat':
       return `${degrees(s.temperature)}, ${s.mode === 'off' ? 'off' : `${running(s) ? `${running(s)} to` : 'holding'} ${degrees(s.target)}`}`
-    case 'grill':
-      return s.on ? `${degrees(s.temperature)}, set to ${degrees(s.target)}` : `off, ${degrees(s.temperature)}`
     case 'sensor':
       return `${degrees(s.temperature)}, ${s.occupied ? 'someone is there' : 'nobody there'}`
     case 'flap':
       return LOCKS[s.lock ?? 'open'].toLowerCase()
-    case 'ups':
-      return `${s.battery}% charged, ${s.load}% loaded`
     case 'chandelier':
     case 'loops':
     case 'wire':

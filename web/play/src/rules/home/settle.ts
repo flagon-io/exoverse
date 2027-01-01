@@ -5,6 +5,7 @@
  */
 import { inside, turned } from './house'
 import type { Item } from './layout'
+import { outlineOf } from './outlines'
 import type { Floor, Plan, Point } from './plan'
 import { basinOf, tapOf } from './uses'
 
@@ -39,10 +40,7 @@ export type Rooms = {
   floorAt: (layer: Floor, x: number, z: number) => number | undefined
   /** Whether there is wall at a spot, at some height. open: also where a door or a window is. */
   wall: (layer: Floor, x: number, z: number, y?: number) => boolean
-  /** Worktops that are built in. */
-  counters: { layer: Floor; outline: Point[]; low: number; high: number }[]
   gaps: { layer: Floor; at: Point }[]
-  gear: { id: string; kind: string; layer: Floor; x: number; y: number; z: number; w: number; h: number; d: number; turn: number }[]
 }
 export function roomsOf(plan: Plan): Rooms {
   const [zones, floors] = [plan.house.zones, plan.floors]
@@ -58,26 +56,27 @@ export function roomsOf(plan: Plan): Rooms {
       const up = y === undefined ? undefined : y - (zones[layer].find(([o]) => inside(o, x, z))?.[1] ?? plan.house.levels[layer === 'up' ? 'upper' : 'primary'] ?? 1)
       return !gaps.some(([a, b]) => u > Math.min(a, b) && u < Math.max(a, b)) && !(up !== undefined && windows.some(([a, b, sill = plan.house.sill, head = plan.house.head]) => u > Math.min(a, b) && u < Math.max(a, b) && up > sill && up < head))
     }) || floors[layer].solids.some(([o, low, high, kind]) => kind !== 'glass' && kind !== 'counter' && high - low > 4 && (y === undefined || (y > low && y < high)) && inside(o, x, z)),
-    counters: layers.flatMap((layer) => floors[layer].solids.filter(([, low, high, kind]) => kind === 'counter' && high - low > 0.5).map(([outline, low, high]) => ({ layer, outline, low, high }))),
     gaps: layers.flatMap((layer) => floors[layer].doors.map(([, x, z, width, closed]) => ({ layer, at: turned(x, z, closed, [width / 2, 0]) }))),
-    gear: layers.flatMap((layer) => floors[layer].devices.filter((d) => d.size).map((d) => ({ id: d.id, kind: d.kind, layer, x: d.at[0], y: d.y, z: d.at[1], w: d.size![0], h: d.size![1], d: d.size![2], turn: d.turn }))),
   }
 }
 const known = () => (store ??= new WeakMap())
 let store: WeakMap<Plan, Rooms> | undefined
 const rooms = (plan: Plan) => { const all = known(); let r = all.get(plan); if (!r) all.set(plan, (r = roomsOf(plan))); return r }
 
+/** Worktops, which are of any outline. */
+const worktops = (all: readonly Item[], layer: Floor) => all.filter((i) => i.kind === 'worktop' && i.layer === layer).map((i) => ({ outline: outlineOf(i), low: i.y, high: i.y + i.h }))
+
 // ---------- sinks ----------
 /** The worktop that a sink is in, if its middle is over one that is about as high. */
-function hostOf(sink: Item, all: readonly Item[], r: Rooms) {
+function hostOf(sink: Item, all: readonly Item[]) {
   const near = (top: number, low: number) => (sink.h < 1.5 ? Math.abs(sink.y - top) < 0.4 : Math.abs(sink.y + sink.h - top) < 0.7 && low < sink.y + sink.h)
   const thing = all.find((o) => o.key !== sink.key && o.layer === sink.layer && HOSTS().includes(o.kind) && near(o.y + o.h, o.y) && over(o, sink.x, sink.z))
-  const built = thing ? undefined : r.counters.find((c) => c.layer === sink.layer && near(c.high, c.low) && inside(c.outline, sink.x, sink.z))
+  const built = thing ? undefined : worktops(all, sink.layer).find((c) => near(c.high, c.low) && inside(c.outline, sink.x, sink.z))
   return thing ? { thing, top: thing.y + thing.h } : built ? { top: built.high } : null
 }
 /** The basin alone, as large as fits into that worktop. */
-function hang(sink: Item, all: readonly Item[], r: Rooms): Item {
-  const host = hostOf(sink, all, r)
+function hang(sink: Item, all: readonly Item[]): Item {
+  const host = hostOf(sink, all)
   if (!host) return sink
   if (!host.thing) return sink.h < 1.5 ? sink : { ...sink, y: host.top, h: 0.06, d: Math.min(sink.d, 1.8) }
   const o = host.thing
@@ -112,9 +111,9 @@ const faucetOf = (sink: Item, all: readonly Item[]) => all.filter((o) => o.kind 
 
 // ---------- screens ----------
 /** What a screen stands on: anything whose top is right under its foot. */
-const under = (i: Item, all: readonly Item[], r: Rooms) =>
-  all.some((o) => o !== i && o.key !== i.key && o.layer === i.layer && o.h > 0.3 && (o.kind === 'monitorarm' ? Math.hypot(o.x - i.x, o.z - i.z) < 3 : over(o, i.x, i.z, 0.2) && o.y < i.y - 0.1 && o.y + o.h > i.y - 0.5)) ||
-  r.counters.some((c) => c.layer === i.layer && c.high > i.y - 0.5 && c.low < i.y && inside(c.outline, i.x, i.z))
+const under = (i: Item, all: readonly Item[]) =>
+  all.some((o) => o !== i && o.key !== i.key && o.layer === i.layer && o.kind !== 'worktop' && o.h > 0.3 && (o.kind === 'monitorarm' ? Math.hypot(o.x - i.x, o.z - i.z) < 3 : over(o, i.x, i.z, 0.2) && o.y < i.y - 0.1 && o.y + o.h > i.y - 0.5)) ||
+  worktops(all, i.layer).some((c) => c.high > i.y - 0.5 && c.low < i.y && inside(c.outline, i.x, i.z))
 const behind = (i: Item, all: readonly Item[], r: Rooms) => [0.15, 0.4, 0.7].some((far) => {
   const [x, z] = turned(i.x, i.z, i.turn, [0, -i.d / 2 - far])
   return r.wall(i.layer, x, z) || all.some((o) => o.layer === i.layer && o.h > 5 && o.key !== i.key && !['drapes', 'plant', 'lamp', 'staircase'].includes(o.kind) && over(o, x, z))
@@ -123,7 +122,7 @@ const behind = (i: Item, all: readonly Item[], r: Rooms) => [0.15, 0.4, 0.7].som
 const EYES = 3.3
 function onStand(i: Item, all: readonly Item[], r: Rooms, look?: number): Item {
   const floor = r.floorAt(i.layer, i.x, i.z) ?? i.y
-  if (under(i, all, r)) return i
+  if (under(i, all)) return i
   if (i.y - floor > 1.2 && behind(i, all, r)) return i.kind === 'television' ? { ...i, as: { hung: true, done: true } } : i
   const middle = (i.kind === 'television' || i.h > 1.7 ? 0.42 + i.h : i.h) / 2
   const h = Math.max(0.7, Math.round((EYES - middle) * 20) / 20)
@@ -131,8 +130,8 @@ function onStand(i: Item, all: readonly Item[], r: Rooms, look?: number): Item {
   return { ...i, y: floor + h, as: { stand: { w: Math.max(i.w + (free ? 0.6 : 0), 1.8), d: Math.max(i.d, 1.4), h, ...(look && { look }) }, done: true } }
 }
 /** A screen, a keyboard and a mouse for a computer that has none, on its desk and in front of whoever sits there. */
-function screenFor(pc: { id: string; layer: Floor; x: number; y: number; z: number; w: number; d: number; turn: number }, all: readonly Item[], r: Rooms): Item[] {
-  if (all.some((o) => o.layer === pc.layer && SCREENS().includes(o.kind) && (o.kind !== 'monitor' || under(o, all, r)) && Math.hypot(o.x - pc.x, o.z - pc.z) < 5)) return []
+function screenFor(pc: Item, all: readonly Item[]): Item[] {
+  if (all.some((o) => o.layer === pc.layer && SCREENS().includes(o.kind) && (o.kind !== 'monitor' || under(o, all)) && Math.hypot(o.x - pc.x, o.z - pc.z) < 5)) return []
   const far = (o: Item) => { const [u, v] = local(o, pc.x, pc.z); return Math.hypot(Math.max(0, Math.abs(u) - o.w / 2), Math.max(0, Math.abs(v) - o.d / 2)) }
   const desk = all.filter((o) => o.layer === pc.layer && DESKS().includes(o.kind) && o.h > 1.9 && o.h < 3.8 && o.w > 1.7 && far(o) < 1.6 && Math.abs(pc.y - o.y) < 4).sort((a, b) => far(a) - far(b) || DESKS().indexOf(a.kind) - DESKS().indexOf(b.kind))[0]
   if (!desk) return []
@@ -144,7 +143,7 @@ function screenFor(pc: { id: string; layer: Floor; x: number; y: number; z: numb
   const [w, d] = side % 180 ? [desk.d, desk.w] : [desk.w, desk.d]
   const top = desk.y + desk.h
   const near = Math.min(d / 2, 1.2)
-  const taken = [...all, ...r.gear.filter((g) => g.layer === desk.layer)].filter((o) => o !== desk && o.y < top + 1.4 && o.y + o.h > top + 0.05 && !CHAIRS().includes(o.kind)).map((o) => {
+  const taken = all.filter((o) => o !== desk && o.layer === desk.layer && o.y < top + 1.4 && o.y + o.h > top + 0.05 && !CHAIRS().includes(o.kind)).map((o) => {
     const q = ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as Point[]).map(([a, b]) => local(seen, ...turned(o.x, o.z, o.turn, [(a * o.w) / 2, (b * o.d) / 2])))
     return [Math.min(...q.map((p) => p[0])), Math.min(...q.map((p) => p[1])), Math.max(...q.map((p) => p[0])), Math.max(...q.map((p) => p[1]))] as Rect
   })
@@ -156,7 +155,7 @@ function screenFor(pc: { id: string; layer: Floor; x: number; y: number; z: numb
   let [wide, u]: [number, number | undefined] = [0, undefined]
   for (wide of [2.3, 1.9, 1.5]) if ((u = spots(wide).find((x) => free(x, v, wide + 0.06, 0.7))) !== undefined) break
   if (u === undefined) [wide, u] = [1.5, want]
-  const put = (kind: string, x: number, z: number, [a, b, h]: [number, number, number]): Item => { const [p, q] = turned(seen.x, seen.z, seen.turn, [x, z]); return { key: `made.${kind} ${pc.id}`, layer: desk.layer, kind, x: p, y: top, z: q, turn: ((seen.turn % 360) + 360) % 360, w: a, d: b, h, as: { done: true } } }
+  const put = (kind: string, x: number, z: number, [a, b, h]: [number, number, number]): Item => { const [p, q] = turned(seen.x, seen.z, seen.turn, [x, z]); return { key: `made.${kind} ${pc.key}`, layer: desk.layer, kind, x: p, y: top, z: q, turn: ((seen.turn % 360) + 360) % 360, w: a, d: b, h, as: { done: true } } }
   const front = Math.min(d / 2 - 0.35, v + 1)
   const mouse = [u + 1.05, u - 1.05].find((x) => Math.abs(x) < w / 2 - 0.15 && free(x, front, 0.25, 0.4))
   return [put('monitor', u, v, [wide, 0.7, 1.75]), ...(front - v > 0.6 ? [put('keyboard', u, front, [Math.min(1.4, wide), 0.45, 0.1]), ...(mouse === undefined ? [] : [put('mouse', mouse, front, [0.22, 0.36, 0.13])])] : [])]
@@ -166,12 +165,12 @@ function screenFor(pc: { id: string; layer: Floor; x: number; y: number; z: numb
 export function settled(items: readonly Item[], plan: Plan): Item[] {
   const r = rooms(plan)
   const style = plan.house.colors?.style
-  const pcs = [...r.gear.filter((g) => g.kind === 'computer' && g.w <= g.d), ...items.filter((i) => i.kind === 'computer' && i.w <= i.d).map((i) => ({ ...i, id: i.key }))]
-  const out = pcs.reduce((all, pc) => [...all, ...screenFor(pc, all, r)], [...items])
+  const pcs = items.filter((i) => i.kind === 'computer' && i.w <= i.d)
+  const out = pcs.reduce((all, pc) => [...all, ...screenFor(pc, all)], [...items])
   const sinks = new Map<string, Item>()
   const spouts = new Map<string, Item>()
   for (const i of out) if (i.kind === 'sink') {
-    const now = i.as?.done ? i : hang(i, out, r)
+    const now = i.as?.done ? i : hang(i, out)
     const f = faucetOf(now, out)
     sinks.set(i.key, { ...now, as: { ...(f && { tap: false as const }), done: true } })
     if (f && !spouts.has(f.key)) spouts.set(f.key, f.as?.done ? f : reach(f, now))
@@ -216,14 +215,16 @@ export function land<I extends Item>(i: I, all: readonly Item[], plan: Plan): I 
       best = { far, to: { ...i, x, z, turn: o.turn, y: tall ? o.y + o.h - tall : o.y + o.h } }
     }
     if (best) return best.to
-    if (r.counters.some((c) => c.layer === i.layer && inside(c.outline, i.x, i.z))) return { ...i, y: floor }
+    const top = worktops(all, i.layer).find((c) => inside(c.outline, i.x, i.z))?.high
+    if (top !== undefined) return { ...i, y: tall ? top - tall : top }
   }
   if (i.kind === 'sink' || i.kind === 'laundrysink' || i.kind === 'vanity') return { ...(wallNear(i, r, 1.6) ?? i), y: floor } as I
   if (['television', 'monitor', 'smartclock', 'router'].includes(i.kind)) {
     const on = all.filter((o) => o.key !== i.key && o.layer === i.layer && TOPS().includes(o.kind) && o.h < 4 && over(o, i.x, i.z)).sort((a, b) => b.y + b.h - a.y - a.h)[0]
     if (on) return { ...i, y: on.y + on.h }
-    if (r.counters.some((c) => c.layer === i.layer && inside(c.outline, i.x, i.z))) return i
-    return i.y - floor > 1.2 && (behind(i, all, r) || under(i, all, r)) ? i : { ...i, y: floor }
+    const top = worktops(all, i.layer).find((c) => inside(c.outline, i.x, i.z))?.high
+    if (top !== undefined) return i.y > top ? i : { ...i, y: top }
+    return i.y - floor > 1.2 && (behind(i, all, r) || under(i, all)) ? i : { ...i, y: floor }
   }
   return i
 }
@@ -231,12 +232,12 @@ export function land<I extends Item>(i: I, all: readonly Item[], plan: Plan): I 
 export function dry(i: Item, all: readonly Item[], plan: Plan): string | null {
   if (!['sink', 'laundrysink', 'vanity'].includes(i.kind)) return null
   const r = rooms(plan)
-  const host = i.kind === 'sink' ? hostOf(i, all, r) : null
+  const host = i.kind === 'sink' ? hostOf(i, all) : null
   if (host?.thing && i.w > host.thing.w) return 'Too wide for that worktop'
   if (!host && i.h < 1.5) return 'It needs a worktop to hang in'
   if (!host && !behind(i, all, r)) return 'A sink goes into a worktop, or against a wall'
   const base = r.floorAt(i.layer, i.x, i.z) ?? i.y
-  const s = host ? hang(i, all, r) : i
+  const s = host ? hang(i, all) : i
   // somebody has to stand there; in a bathroom there is less room for that
   const spots = [-0.4, 0, 0.4].flatMap((u) => (i.kind === 'vanity' ? [0.5, 1] : [0.5, 1.1, 1.7]).map((v) => turned(s.x, s.z, s.turn, [u, s.d / 2 + v])))
   if (spots.some(([x, z]) => r.wall(i.layer, x, z) || all.some((o) => o.key !== i.key && o.layer === i.layer && o.h > 1 && o.y < base + 3 && !['chair', 'stool', 'greenchair', 'redchair'].includes(o.kind) && over(o, x, z)))) return 'Nobody could stand in front of it'

@@ -202,6 +202,8 @@ Every entry in `things` ends with one of two words:
 
 Furnishing starts from both, and saves only what differs. The home itself never changes.
 
+**All of it is furniture,** whatever the home came with. Any piece can be picked, moved, turned, made larger or smaller, duplicated and taken out, the same as one from the catalogue. That goes for what runs on power as well: computers, servers, routers, access points, battery backups and the grill are `things`. And it goes for a worktop, which is a `counter` among the `solids` that is at least half a foot thick: it takes its cabinets and its sink along. `devices` is only for what is switched by itself or belongs to the walls: lights, switches, thermostats, locks, cameras and doors.
+
 ### Cars
 
 A car, van or motorcycle in a plan keeps its own proportions. Its `size` is the room it may take: it is made smaller as a whole until its width and length fit, and never larger than it really is. The height squeezes nothing; for a plain `car` it helps to tell whether a sedan, a wagon or a pickup is meant.

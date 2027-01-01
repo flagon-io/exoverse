@@ -9,7 +9,7 @@ import { nearTo, offGrass } from '@/rules/home/lawn'
 import { HOME, turned } from '@/rules/home/house'
 import type { Item } from '@/rules/home/layout'
 import { type At, beds, before, bedside as wakeAt, aimedAt, bench, beside as placeBeside, blowerAt, clear, CRATE, fern as fernAt, dishes, meetAt, heapsAround, type Lying, NEXT_TO, one, perch as placePerch, rakeAt, shop, type Thing } from '@/rules/home/placing'
-import { DEVICES, type Point } from '@/rules/home/plan'
+import type { Point } from '@/rules/home/plan'
 import { firstDoor, HELLO, OPENS, OUT, PACE } from '@/rules/story/firstdoor'
 import { lacking, tellLoad } from '@/rules/things/goods'
 import { ITEMS, shopping } from '@/rules/story/money'
@@ -201,12 +201,10 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
   const front = (): Point => { const own = nest(); if (own) return hood.scene(own.at); const h = hood.home(); return turned(h.x, h.z, h.turn, [HOME.HOUSE.start[0], HOME.HOUSE.start[1]]) }
   /** A free piece of floor close to something: see placing.ts. away: how far from whoever looks. */
   const beside = (t: Thing, wide: number, from?: number, away?: number, taken?: At[]) => placeBeside(t, wide, from, away, taken, eyes)
-  /** The computers and routers of the plan, which stand on desks as well. */
-  const gadgets = (): Thing[] => { if (nest()) return []; const h = hood.home(); return DEVICES.filter((d) => d.size && ['computer', 'router'].includes(d.kind)).map((d) => { const [x, z] = turned(h.x, h.z, h.turn, d.at); const [w, tall, deep] = d.size!; return { kind: d.kind, x, y: d.y, z, w, d: deep, h: tall, turn: d.turn + h.turn } }) }
-  const perch = (t: Thing, all: Thing[], n = 0) => placePerch(t, [...all, ...gadgets()], n)
+  const perch = (t: Thing, all: Thing[], n = 0) => placePerch(t, all, n)
   /** Where the leaf blower is kept: in the shed, or else where one works on things. */
   function shed(all: Thing[]): Lying | null {
-    const at = blowerAt([...all, ...gadgets()])
+    const at = blowerAt(all)
     if (at) return at
     const by = beside({ kind: '', x: front()[0], y: 0, z: front()[1], w: 2, d: 2, h: 0, turn: 0 }, 1)
     return by && { ...by, y: by.y + CRATE, turn: 0, crate: true }
@@ -353,12 +351,12 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     const dying = steps.some(({ q }) => q.id === 'plant')
     if (dying || past(s, 'plant')) {
       const door: Thing = { kind: '', x: front()[0], y: 0, z: front()[1], w: 4, d: 4, h: 0, turn: 0 }
-      const { at, pot: top_ } = fernAt(all.concat(gadgets()))
+      const { at, pot: top_ } = fernAt(all)
       put('fern', `${top_ ? 'pot' : 'fern'}${dying ? 0 : 1}`, at ?? beside(door, 0.8), 'The fern', dying ? 'E to water it' : 'It is fine. Leave it alone, or it will notice', () => { if (!dying) return sound.tock(0.2); sound.pour(); did('plant') }, top_ ? 0.5 : 1.9, 0, !dying)
     }
     for (const { q, i, now } of steps) {
       if (q.id === 'dishes' && i === 0) {
-        dishes(all.concat(gadgets()), [0, 1, 2].filter((n) => !picked.has(`dish${n}`)).slice(0, 3 - now)).forEach(({ n, at }) => put(`dish${n}`, `dish${n}`, at, DISHES[n], 'E to pick them up', () => { picked.add(`dish${n}`); sound.tock(0.5); did('dish') }, 0.2))
+        dishes(all, [0, 1, 2].filter((n) => !picked.has(`dish${n}`)).slice(0, 3 - now)).forEach(({ n, at }) => put(`dish${n}`, `dish${n}`, at, DISHES[n], 'E to pick them up', () => { picked.add(`dish${n}`); sound.tock(0.5); did('dish') }, 0.2))
       }
       if (q.id === 'cat' && i === 0) { const t = one(all, 'fridge', 'pantry', 'range', 'sink', 'table'); if (t) put('bowl', 'bowl', beside(t, 0.5, 0.6, 0, props), 'The bowl. Empty, or so the cat says', 'E to fill it', () => { sound.pour(); did('bowl') }, 0.15) }
       if (q.id === 'dryer' && i === 0) { const t = one(all, ...NEXT_TO.wet); if (t) put('wet', 'nothing', before(t), 'The laundry. As clean as it gets', 'E to take it out', () => { still(t.kind); did('wet') }, Math.min(3, t.h * 0.8)) }
@@ -366,7 +364,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
         const rack = one(all, 'racks')
         const t = rack ?? one(all, 'shelves', 'whitecase', 'bookcase', ...TOPS)
         // the one that is in the plan, if there is one
-        const own = rack ? undefined : [...gadgets(), ...all].find((g) => g.kind === 'router')
+        const own = rack ? undefined : all.find((g) => g.kind === 'router')
         const at = rack ? before(rack) : own ? { x: own.x, y: own.y, z: own.z } : t ? (TOPS.includes(t.kind) ? perch(t, all) : before(t)) : null
         const left = () => Math.ceil(off + 6 - begin)
         put('router', rack || own ? 'nothing' : 'router', at, 'The router', () => (!now ? 'E to turn it off' : left() > 0 ? `Everybody says to count to ten: ${Math.min(10, 11 - Math.ceil(left() * 1.6))}` : 'E to turn it on again'), () => {

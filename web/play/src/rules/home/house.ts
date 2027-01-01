@@ -7,7 +7,7 @@ import { doorNames } from './doornames'
 import { type FenceLook, FENCES, grown, lookOf, stretches, swings } from './fencing'
 import { settled } from './settle'
 import { known, type Part, parts, SIZES } from './furniture'
-import { type Device, type Floor, FLOORS, HOME_PLAN, type Layer, type Plan, type Plane, type Point } from './plan'
+import { type Device, type Floor, FLOORS, HOME_PLAN, isWorktop, type Layer, type Plan, type Plane, type Point } from './plan'
 import { drives } from '../things/vehicles'
 
 export type Height = (x: number, z: number) => number
@@ -272,7 +272,7 @@ export function raise(plan: Plan, own = '') {
         return [main('wall', wall, foot, sill), main('glass', along(bay[i], b, 0.1), sill, head), main('wall', wall, head, top)]
       }),
     ),
-    ...FLOORS.flatMap((layer) => FLOOR_PLANS[layer].solids.map(([outline, low, high, kind]): Block => ({ layer, kind, outline, low, high, pane: kind === 'glass', art: kind === 'furniture' ? layer : undefined }))),
+    ...FLOORS.flatMap((layer) => FLOOR_PLANS[layer].solids.map((o): Block => { const [outline, low, high, kind] = o; return { layer, kind, outline, low, high, pane: kind === 'glass', art: kind === 'furniture' ? layer : undefined, ...(isWorktop(o) && { movable: true }) } })),
     ...HOUSE.outside.map(([outline, high, low = 0, tone]): Block => ({ ...main('slab', outline, low, high), art: 'main', ...(tone && { tone }) })),
     ...steps,
     ...HOUSE.rails.map(([layer, a, b, low, high, climb, half]): Block => ({ layer, kind: 'rail', outline: along(a, b, half), low, high, climb: climb || undefined })),

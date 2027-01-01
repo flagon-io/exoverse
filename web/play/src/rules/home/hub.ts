@@ -13,7 +13,7 @@ export type Lock = 'open' | 'in' | 'out' | 'shut'
 /** Everything there is to know about a device; each kind only has some of it. Temperatures are in °F, shares in percent. */
 export type State = {
   online?: boolean
-  /** A light is lit, a garage door is open, a TV plays, the grill burns. */
+  /** A light is lit, a garage door is open, a TV plays. */
   on?: boolean
   level?: number
   color?: Color
@@ -25,7 +25,6 @@ export type State = {
   lock?: Lock
   volume?: number
   battery?: number
-  load?: number
   /** Why the last request failed. Filled in by devices.ts, not by a hub. */
   problem?: string
 }
@@ -47,12 +46,10 @@ const START: Record<string, State> = {
   ...Object.fromEntries(FIXTURES.map((k) => [k, { on: false, level: 100, color: { kelvin: 2700 } }])),
   cover: { on: false },
   thermostat: { temperature: 69, humidity: 38, target: 70, mode: 'heat' },
-  grill: { on: false, temperature: 58, target: 225 },
   sensor: { temperature: 68, occupied: false },
   flap: { lock: 'open', battery: 80 },
   cast: { on: false, volume: 40 },
   display: { on: true, volume: 40 },
-  ups: { battery: 100, load: 20 },
 }
 /** What is on when nobody has touched anything yet. */
 const EVENING = ['light.living', 'light.hall', 'light.kitchen', 'light.bar', 'light.dining', 'light.bedrooms', 'light.front-door']
@@ -64,14 +61,10 @@ export function standIn(): Hub {
     states[id] = { ...states[id], ...to }
     report({ [id]: to })
   }
-  /** The house slowly warms up or cools down to what the thermostat asks for, and the grill to what it is set to. */
+  /** The house slowly warms up or cools down to what the thermostat asks for. */
   const weather = () => {
     for (const d of DEVICES) {
       const s = states[d.id]
-      if (d.kind === 'grill') {
-        const [now, to] = [s.temperature ?? 58, s.on ? (s.target ?? 225) : 58]
-        if (now !== to) change(d.id, { temperature: now + Math.sign(to - now) * Math.min(Math.abs(to - now), s.on ? 12 : 6) })
-      }
       if (d.kind !== 'thermostat' || s?.temperature === undefined) continue
       const action = running(s)
       if (action) change(d.id, { temperature: Math.round((s.temperature + (action === 'heating' ? 0.5 : -0.5)) * 10) / 10 })

@@ -5,7 +5,7 @@
 import * as T from 'three'
 import { besideOf } from '@/rules/home/cabinets'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { type Item, mown, original, outlineOf } from '@/rules/home/layout'
+import { blocks, type Item, mown, original, outlineOf } from '@/rules/home/layout'
 import { settled } from '@/rules/home/settle'
 import { bulbs as bulbsOf, css, degrees, deviceStates, FIXTURES, type State, type States } from '@/rules/home/devices'
 import { openDoors } from '@/rules/home/doors'
@@ -20,8 +20,8 @@ import { type Lamplight, lamplight } from '@/scene/light/lamplight'
 import { weldAside } from './welder'
 import { made } from '@/engine/paint/finishes'
 import { detailed, snowy, stands as onLand } from '@/scene/earth/land'
-import { buildPc } from './pc'
-import { carries, riders, rises } from '@/rules/home/desks'
+import { buildPc, opensUp } from './pc'
+import { riders, rises } from '@/rules/home/desks'
 import { type Device, DRAWING, type Floor, FLOORS, type Layer, LAYERS, type Plan, type Point } from '@/rules/home/plan'
 import { GROUND } from '@/scene/earth/grass'
 import { drawFence, drawGate, vinyl } from './fences'
@@ -745,9 +745,15 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       s.line(at(-half, y0), at(half, y0), at(half, y1), at(-half, y1), at(-half, y0))
     }
   }
+  /** What a worktop leaves room for, or has a basin for. */
+  const inside_ = (i: Item) => i.kind !== 'worktop' && (i.part === 'fixture' || ['sink', 'range', 'dishwasher', 'cabinet', 'washer', 'dryer', 'fridge'].includes(i.kind))
+  /** What else is built like one and may touch it. */
+  const nextTo = (top: Item, items: Item[]): Block[] => [...BLOCKS.filter((o) => !o.movable && (o.kind === 'furniture' || o.kind === 'counter')), ...items.filter((i) => i.kind === 'worktop' && i.key !== top.key).flatMap(blocks)].filter((o) => o.layer === top.layer)
   /** Cupboards under a worktop of stone, with doors wherever one can stand in front of them, and slate on the wall above. */
-  function worktop(s: Solid, b: Block, items: Item[]) {
-    const fixtures = items.filter((i) => i.part === 'fixture' || i.kind === 'sink')
+  function worktop(s: Solid, top: Item, items: Item[]) {
+    const [b] = blocks(top)
+    const fixtures = items.filter((i) => inside_(i) && i.layer === top.layer)
+    const beside = nextTo(top, items)
     const [maple, stone] = [stuff('maple')!, stuff('stone')!]
     s.prism(b.outline, b.low, b.low + 0.3, stuff('black')!)
     // a basin is a hole in the stone, and the cupboard under it is open at the top
@@ -770,7 +776,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       const facing = (Math.atan2(-nx, nz) * 180) / Math.PI
       const blocked = (u: number) =>
         walls.some((w) => w.layer === b.layer && w.high > b.low + 1 && inside(w.outline, ...at(u, 0.3))) ||
-        BLOCKS.some((o) => o !== b && (o.kind === 'furniture' || o.kind === 'counter') && o.layer === b.layer && o.low < b.high && o.high > b.low && inside(o.outline, ...at(u, 0.12)))
+        beside.some((o) => o.low < b.high && o.high > b.low && inside(o.outline, ...at(u, 0.12)))
       const built = (u: number) => fixtures.some((f) => f.layer === b.layer && f.y < b.high - 0.5 && inside(outlineOf(f), ...at(u, 0.02)))
       // stretches of doors, which end where something else stands; only the worktop goes on over what is built in
       const stretches: { from: number; to: number; doors: boolean }[] = []
@@ -992,18 +998,15 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
   }
   let loose = false
   /** The tops of the desks that go up and down, what stands on them, and how high they are. */
-  const tops = new Map<string, { group: T.Group; devices: string[] }>()
+  const tops = new Map<string, T.Group>()
   const heights = new Map<string, number>()
-  /** Devices that a desk may carry, drawn by themselves. */
-  const carried = new Map<string, T.Object3D>()
+  /** Computers that show their insides, by the thing they are. */
+  const pcs = new Map<string, { size: string; pc: ReturnType<typeof buildPc> }>()
   const raise = (key: string, feet: number) => {
     heights.set(key, feet)
     const top = tops.get(key)
-    if (!top) return
-    top.group.position.y = feet
-    for (const id of top.devices) carried.get(id)!.position.y = feet
+    if (top) top.position.y = feet
   }
-  const worktops = BLOCKS.filter((b) => b.kind === 'counter' && !b.hidden && b.high - b.low >= 0.5 && b.layer in furniture)
   /** What was drawn last, the way it stands. */
   let now: Item[] = []
   let stands = ''
@@ -1018,65 +1021,63 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     stands = ''
     const items = (now = settled(raw, plan))
     mow(items)
+    for (const { pc } of pcs.values()) pc.root.removeFromParent()
     if (!apart || !loose) {
       for (const k of FLOORS) for (const o of [...furniture[k].children]) free(o)
       pieces.clear()
     }
     loose = apart
     tops.clear()
-    for (const o of carried.values()) o.position.y = 0
     if (apart) {
       const here = new Set(items.map((i) => i.key))
-      const inThem = items.filter((i) => i.kind === 'sink' || i.part === 'fixture')
-      for (const [n, b] of worktops.entries()) {
-        const [key, look] = [`worktop ${n}`, JSON.stringify(inThem.filter((i) => i.layer === b.layer).map((i) => [i.kind, i.x, i.z, i.w, i.d, i.turn]))]
-        here.add(key)
-        const old = pieces.get(key)
-        if (old?.look !== look) {
-          if (old) free(old.group)
-          const s = new Solid()
-          worktop(s, b, items)
-          pieces.set(key, { look, group: new T.Group().add(...s.build(faces, lines)) })
-        }
-        furniture[b.layer as Floor].add(pieces.get(key)!.group)
-      }
       for (const [key, p] of pieces) if (!here.has(key)) (free(p.group), pieces.delete(key))
       for (const i of items) {
-        const next = besideOf(i, items)
-        const look = JSON.stringify([i.kind, i.w, i.h, i.d, i.look, next, i.as])
+        const stone = i.kind === 'worktop'
+        const next = stone ? undefined : besideOf(i, items)
+        // a worktop is drawn where it is, by the walls behind it and what is built into it
+        const look = stone ? JSON.stringify([outlineOf(i), i.y, i.h, items.filter((o) => o.layer === i.layer && inside_(o)).map((o) => [o.x, o.z, o.y, o.w, o.d, o.turn]), nextTo(i, items).map((o) => o.outline)]) : JSON.stringify([i.kind, i.w, i.h, i.d, i.look, next, i.as])
         let p = pieces.get(i.key)
         if (p?.look !== look) {
           if (p) free(p.group)
           const s = new Solid()
-          fill(s, parts(i.kind, i.w, i.h, i.d, i.look, next, i.as), 0, 0, 0, 0, i.kind)
+          if (stone) worktop(s, i, items)
+          else fill(s, parts(i.kind, i.w, i.h, i.d, i.look, next, i.as), 0, 0, 0, 0, i.kind)
           p = { look, group: new T.Group().add(...s.build(faces, softLines)) }
           p.group.userData.item = i.key
           pieces.set(i.key, p)
         }
         furniture[i.layer].add(p.group)
-        settle(p.group, i)
+        if (!stone) settle(p.group, i)
       }
     } else {
       const all = Object.fromEntries(FLOORS.map((k) => [k, new Solid()])) as Record<Floor, Solid>
       const up = new Map<string, Solid>() // by what goes up, the drawing it goes up in
-      const desks = (home ? items : []).filter((i) => rises(i.kind)).map((desk) => { const [s, on] = [new Solid(), riders(desk, items)]; for (const i of [desk, ...on]) up.set(i.key, s); return { desk, s, on } })
+      const desks = (home ? items : []).filter((i) => rises(i.kind)).map((desk) => { const s = new Solid(); for (const i of [desk, ...riders(desk, items)]) up.set(i.key, s); return { desk, s } })
       for (const i of items) {
+        if (i.kind === 'worktop') { worktop(all[i.layer], i, items); yield; continue }
         const [list, top] = [parts(i.kind, i.w, i.h, i.d, i.look, besideOf(i, items), i.as), up.get(i.key)]
         const still_ = !top ? list : rises(i.kind) ? list.filter((p) => !p.lifts) : []
         fill(all[i.layer], still_, i.x, i.y, i.z, i.turn, i.kind)
         if (top) fill(top, list.filter((p) => !still_.includes(p)), i.x, i.y, i.z, i.turn, i.kind)
         yield
       }
-      for (const b of worktops) { worktop(all[b.layer as Floor], b, items); yield }
-      for (const { desk, s, on } of desks) {
+      for (const { desk, s } of desks) {
         const group = new T.Group().add(...s.build(faces, softLines))
         furniture[desk.layer].add(group)
-        tops.set(desk.key, { group, devices: DEVICES.filter((d) => carried.has(d.id) && d.floor === desk.layer && carries(desk, on, d)).map((d) => d.id) })
+        tops.set(desk.key, group)
         raise(desk.key, heights.get(desk.key) ?? 0)
       }
       for (const k of FLOORS) { furniture[k].add(...all[k].build(faces, softLines)); yield }
     }
     for (const h of hanging) hang(h, items.find((i) => i.key === h.key))
+    const open = new Map(items.filter(opensUp).map((i) => [i.key, i]))
+    for (const [key, { size, pc }] of pcs) { const i = open.get(key); if (!i || size !== `${i.w} ${i.h} ${i.d}`) (pc.dispose(), pcs.delete(key)) }
+    for (const i of open.values()) {
+      if (!pcs.has(i.key)) pcs.set(i.key, { size: `${i.w} ${i.h} ${i.d}`, pc: buildPc(i.key, [i.w, i.h, i.d]) })
+      const { root } = pcs.get(i.key)!.pc
+      furniture[i.layer].add(root)
+      settle(root, i)
+    }
     if (!apart) stands = JSON.stringify(raw)
   }
   /** The same as furnish, all in one, but a few things at a time. */
@@ -1100,7 +1101,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     const o = outlineOf(item, -0.12)
     const [y0, y1] = [item.y + 0.04, item.y + item.h + 0.1]
     const line = o.flatMap((p, i) => {
-      const q = o[(i + 1) % 4]
+      const q = o[(i + 1) % o.length]
       return [p[0], y0, p[1], q[0], y0, q[1], p[0], y1, p[1], q[0], y1, q[1], p[0], y0, p[1], p[0], y1, p[1]]
     })
     frame.geometry.dispose()
@@ -1555,9 +1556,6 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
         say(degrees(s.temperature), h * 0.45, 230, color)
         say(s.mode === 'off' ? 'Off' : `${action ? (action === 'heating' ? 'Heating to' : 'Cooling to') : 'Set to'} ${degrees(s.target)}`, h * 0.76, 52, color)
         say(`${s.humidity ?? '–'}% humidity`, h * 0.16, 42, '#a9b0b5')
-      } else if (p.d.kind === 'grill') {
-        say(degrees(s.temperature), h * 0.42, 200, s.on ? '#ff9a4d' : '#f4f4f0')
-        say(s.on ? `Set to ${degrees(s.target)}` : 'Off', h * 0.8, 62, '#a9b0b5')
       } else if (p.d.kind === 'display') say(time, h / 2, 110, '#f4f4f0')
       else if (s.on) {
         c.fillStyle = '#16324a'
@@ -1568,7 +1566,6 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     }
     return changed
   }
-  const pcs: ReturnType<typeof buildPc>[] = []
   for (const d of DEVICES) {
     const [x, z] = d.at
     const [w, h, deep] = d.size ?? SIZES[d.kind] ?? [0.5, 0.5, 0.5]
@@ -1608,29 +1605,14 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       continue
     }
     const own = parts(d.kind, w, h, deep)
-    if (home && d.kind === 'computer' && w <= deep) {
-      const s = new Solid()
-      fill(s, own, x, d.y, z, d.turn)
-      const [mesh, ink_] = s.build(faces, lines) as [T.Mesh, T.LineSegments]
-      mesh.add(ink_)
-      named(mesh, d.id)
-      layers[d.floor].add(mesh)
-      carried.set(d.id, mesh)
-      continue
-    }
     for (const [u, v] of d.spots ?? [d.at]) fill(gear[d.floor].solid, own.filter((p) => p.tone !== 'glow'), u, d.y, v, d.turn)
     glassOf(d, own)
-    if (d.kind === 'thermostat' || d.kind === 'display' || d.kind === 'grill') panel(d, own, x, d.y, z, d.turn)
+    if (d.kind === 'thermostat' || d.kind === 'display') panel(d, own, x, d.y, z, d.turn)
     if (d.kind === 'cast') {
       // what it plays shows on the TV it is plugged into
       const [tv] = settled(original(plan), plan).filter((t) => (t.kind === 'screen' || t.kind === 'television') && t.layer === d.floor).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))
       const shown = tv && panel(d, parts(tv.kind, tv.w, tv.h, tv.d, 0, undefined, tv.as), tv.x, tv.y, tv.z, tv.turn)
       if (shown) hanging.push({ ...shown, key: tv.key })
-    }
-    if (d.kind === 'computer' && w > deep) {
-      const pc = buildPc(d, [w, h, deep])
-      layers[d.floor].add(pc.root)
-      pcs.push(pc)
     }
     gear[d.floor].ends.push([gear[d.floor].solid.size, d.id])
     if (d.kind === 'light') {
@@ -1680,7 +1662,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       devices(deviceStates())
     }
     paint(deviceStates()) // for the clock
-    for (const p of pcs) p.tick(seconds)
+    for (const { pc } of pcs.values()) pc.tick(seconds)
     const open = openDoors()
     for (const d of DOORS) moving.get(d.id)!.to = open[d.id] ? 1 : 0
     let any = false
@@ -1771,6 +1753,8 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       if (!p) return
       furniture[item.layer].add(p.group)
       settle(p.group, item)
+      const open = pcs.get(item.key)?.pc.root
+      if (open) (furniture[item.layer].add(open), settle(open, item))
       for (const h of hanging) if (h.key === item.key) hang(h, item)
     },
     mark,
@@ -1794,7 +1778,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       if (exact || !near) return exact ?? doorway(ray)
       // most of them are small: take the one closest to the middle of the view, if it is in sight
       const [from, ahead] = [ray.ray.origin.clone(), ray.ray.direction.clone()]
-      const close = DEVICES.map((d) => ({ d, to: root.localToWorld(new T.Vector3(d.at[0], d.y + (carried.get(d.id)?.position.y ?? 0) + (d.size ?? SIZES[d.kind] ?? [0, 0])[1] / 2, d.at[1])).sub(from) }))
+      const close = DEVICES.map((d) => ({ d, to: root.localToWorld(new T.Vector3(d.at[0], d.y + (d.size ?? SIZES[d.kind] ?? [0, 0])[1] / 2, d.at[1])).sub(from) }))
         .filter(({ d, to }) => !d.span && !d.door && to.length() < ray.far)
         .map(({ d, to }) => ({ d, to, off: ahead.angleTo(to) }))
         .filter(({ d, to, off }) => off < near + (d.kind === 'fan' ? 0.8 / to.length() : 0))

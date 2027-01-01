@@ -1,6 +1,7 @@
 package content
 
 import (
+	"cmp"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"math"
@@ -310,6 +311,7 @@ func LabWrongs(layout jsontext.Value) ([]Wrong, error) {
 		i.Layer = "main"
 		if m, ok := to.Moved[i.Key]; ok {
 			i.Layer, i.X, i.Y, i.Z, i.Turn = m.Layer, m.X, m.Y, m.Z, m.Turn
+			i.W, i.D, i.H = cmp.Or(m.W, i.W), cmp.Or(m.D, i.D), cmp.Or(m.H, i.H)
 		}
 		items = append(items, i)
 	}

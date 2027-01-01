@@ -10103,6 +10103,21 @@
          "type": "integer",
          "minimum": 0,
          "maximum": 40
+        },
+        "w": {
+         "type": "number",
+         "minimum": 0.01,
+         "maximum": 40
+        },
+        "d": {
+         "type": "number",
+         "minimum": 0.01,
+         "maximum": 40
+        },
+        "h": {
+         "type": "number",
+         "minimum": 0.01,
+         "maximum": 40
         }
        },
        "required": [
@@ -10188,6 +10203,29 @@
          "type": "number",
          "minimum": 0.01,
          "maximum": 40
+        },
+        "shape": {
+         "minItems": 3,
+         "maxItems": 60,
+         "type": "array",
+         "items": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "number",
+            "minimum": -0.5,
+            "maximum": 0.5
+           },
+           {
+            "type": "number",
+            "minimum": -0.5,
+            "maximum": 0.5
+           }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+         }
         }
        },
        "required": [
@@ -15974,11 +16012,6 @@
        "type": "number",
        "minimum": 0,
        "maximum": 100
-      },
-      "load": {
-       "type": "number",
-       "minimum": 0,
-       "maximum": 1000
       }
      },
      "additionalProperties": false
@@ -16052,6 +16085,21 @@
       "look": {
        "type": "integer",
        "minimum": 0,
+       "maximum": 40
+      },
+      "w": {
+       "type": "number",
+       "minimum": 0.01,
+       "maximum": 40
+      },
+      "d": {
+       "type": "number",
+       "minimum": 0.01,
+       "maximum": 40
+      },
+      "h": {
+       "type": "number",
+       "minimum": 0.01,
        "maximum": 40
       }
      },
@@ -16138,6 +16186,29 @@
        "type": "number",
        "minimum": 0.01,
        "maximum": 40
+      },
+      "shape": {
+       "minItems": 3,
+       "maxItems": 60,
+       "type": "array",
+       "items": {
+        "type": "array",
+        "prefixItems": [
+         {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+         },
+         {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+         }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+       }
       }
      },
      "required": [
@@ -16674,11 +16745,6 @@
     "type": "number",
     "minimum": 0,
     "maximum": 100
-   },
-   "load": {
-    "type": "number",
-    "minimum": 0,
-    "maximum": 1000
    }
   },
   "additionalProperties": false

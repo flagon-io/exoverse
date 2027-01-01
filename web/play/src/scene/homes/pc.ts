@@ -1,19 +1,16 @@
 /** Computers that show their insides: the fans turn and light up while it is on. Whether one is on is known in this game and nowhere else. */
 import * as T from 'three'
-import type { Device } from '@/rules/home/plan'
+import type { Item } from '@/rules/home/layout'
 import { PC } from '@/rules/home/furniture'
 
 const on = new Map<string, boolean>()
-const listeners = new Set<() => void>()
 export const pcOn = (id: string) => on.get(id) ?? false
-export function switchPc(id: string, to = !pcOn(id)) {
-  on.set(id, to)
-  listeners.forEach((l) => l())
-}
-export const watchPcs = (l: () => void) => (listeners.add(l), () => void listeners.delete(l))
+export const switchPc = (id: string, to: boolean) => void on.set(id, to)
 
-/** What moves and shines in one that hangs on the wall, and the pane in front of it. */
-export function buildPc(d: Device, [w, h, deep]: [number, number, number]) {
+/** One that hangs on the wall; a tower keeps its insides to itself. */
+export const opensUp = (i: Item) => i.kind === 'wallpc' || (i.kind === 'computer' && i.w > i.d)
+/** What moves and shines in one that hangs on the wall, and the pane in front of it. It stands at the middle, for whoever draws it to put where it goes. */
+export function buildPc(id: string, [w, h, deep]: [number, number, number]) {
   const root = new T.Group()
   const made: { dispose: () => void }[] = []
   const keep = <V extends { dispose: () => void }>(v: V) => (made.push(v), v)
@@ -55,16 +52,15 @@ export function buildPc(d: Device, [w, h, deep]: [number, number, number]) {
     o.rotation.z = a
     root.add(o)
   }
-  root.position.set(d.at[0], d.y, d.at[1])
-  root.rotation.y = (-d.turn * Math.PI) / 180
+  root.userData.item = id
   let [fast, time] = [0, 0]
   const c = new T.Color()
   return {
     root,
     tick(seconds: number) {
       time += seconds
-      fast += (+pcOn(d.id) - fast) * (1 - Math.exp(-(pcOn(d.id) ? 1.6 : 0.9) * seconds))
-      if (fast < 0.002 && !pcOn(d.id)) fast = 0
+      fast += (+pcOn(id) - fast) * (1 - Math.exp(-(pcOn(id) ? 1.6 : 0.9) * seconds))
+      if (fast < 0.002 && !pcOn(id)) fast = 0
       for (const f of fans) {
         f.wheel.rotation.z -= seconds * fast * (f.color ? 11 : 15)
         if (!f.rim || !f.back) continue

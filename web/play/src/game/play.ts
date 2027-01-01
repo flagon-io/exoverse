@@ -39,7 +39,6 @@ import type { Model } from '@/scene/homes/model'
 import { homeCars, type Neighborhood, type Pad, type Parked, type Rig } from '@/scene/earth/neighborhood'
 import { startPace } from '@/engine/render/pace'
 import { LADDER, lastStep, quality, setStep } from '@/engine/render/quality'
-import { switchPc } from '@/scene/homes/pc'
 import { buildPerson } from '@/scene/people/person'
 import { startPets } from '@/scene/people/pets'
 import { engineOf } from '@/rules/space/warp'
@@ -767,11 +766,10 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const home = saved?.seat && [...hood.cars.values()].find((p) => p.car.key === saved.seat)
   if (home) sit(home)
   /** Whether something on the wall or a shelf does anything when it is pressed. */
-  const handy = (id: string) => { const d = DEVICES.find((o) => o.id === works(id)); return isDoor(id) || (!!d && (switchable(d) || d.kind === 'computer')) }
+  const handy = (id: string) => { const d = DEVICES.find((o) => o.id === works(id)); return isDoor(id) || (!!d && switchable(d)) }
   /** Uses something, and is heard doing it. */
   function touch(id: string, show: boolean) {
     const kind = DEVICES.find((d) => d.id === works(id))?.kind
-    if (kind === 'computer' && !show) return sound.click(), switchPc(id)
     // what can't be used by hand has a card with its details, and only for whoever asks
     if (!show && !handy(id)) return
     if (!show) (isDoor(id) ? sound.door : kind === 'cover' ? sound.garage : sound.click)()

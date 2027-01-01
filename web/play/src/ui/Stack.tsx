@@ -14,7 +14,6 @@ import { DEVICES, LAYERS } from '@/rules/home/plan'
 import { type Grid, middle } from '@/rules/earth/tile'
 import { onRound, roundOf, vantage } from '@/rules/home/vantage'
 import { air, furnishWalk } from '@/rules/play/walk'
-import { pcOn, watchPcs } from '@/scene/homes/pc'
 import { type Daylight, daylight } from '@/scene/light/daylight'
 import { letGo, useHud } from '@/state/game'
 import { Said } from '@/ui/hud/Said'
@@ -574,10 +573,8 @@ export function Stack({ mode, trip, veiled, coming, onThere, items: all, onPick,
   const paging = useHud().over
   const device = DEVICES.find((d) => d.id === (aim?.id && works(aim.id)))
   const door = DOORS.find((d) => d.id === aim?.id) ?? (aim?.id && isDoor(aim.id) ? { id: aim.id, name: doorCalled(aim.id) } : undefined)
-  const lit = useSyncExternalStore(watchPcs, () => !!device && pcOn(device.id), () => false)
-  const pc = device?.kind === 'computer' && walking
-  const readout = !walking ? null : pc ? `${device.name}: ${lit ? 'on' : 'off'}` : device ? describe(device, states[device.id]) : door ? `${door.name}: ${open[door.id] ? 'open' : 'closed'}` : aim?.pet ? (aim.pet === 'dog' ? 'Your dog' : 'Your cat') : aim?.car ? aim.car : (aim?.say ?? null)
-  const hint = aim?.hint ? aim.hint : aim?.pet ? 'E to pet' : aim?.car ? 'E to drive' : door || (device && switchable(device)) ? (door || !device || controls(device).length < 2 ? 'E' : 'E, or Q for more') : pc ? `E to turn it ${lit ? 'off' : 'on'}` : device && controls(device).length ? 'Q to set it' : 'Q for details'
+  const readout = !walking ? null : device ? describe(device, states[device.id]) : door ? `${door.name}: ${open[door.id] ? 'open' : 'closed'}` : aim?.pet ? (aim.pet === 'dog' ? 'Your dog' : 'Your cat') : aim?.car ? aim.car : (aim?.say ?? null)
+  const hint = aim?.hint ? aim.hint : aim?.pet ? 'E to pet' : aim?.car ? 'E to drive' : door || (device && switchable(device)) ? (door || !device || controls(device).length < 2 ? 'E' : 'E, or Q for more') : device && controls(device).length ? 'Q to set it' : 'Q for details'
   return (
     <div ref={host} className="model" role="img" aria-label="Model of the house and yard" aria-busy={!model || (walking && !hood)}>
       {readout && !paging && <output className="sees">{readout !== hint && <b>{readout}</b>}{hint && <span><Said>{hint}</Said></span>}</output>}

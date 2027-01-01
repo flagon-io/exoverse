@@ -21,8 +21,6 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
   const items = original(plan)
   const things: Thing[] = items.map((i) => ({ ...i }))
   const [craft] = HOMES[id]()
-  const gadgets: Thing[] = house.DEVICES.filter((d) => d.size && ['router', 'computer'].includes(d.kind)).map((d) => ({ kind: d.kind, x: d.at[0], y: d.y, z: d.at[1], w: d.size![0], h: d.size![1], d: d.size![2], turn: d.turn }))
-  const full = [...things, ...gadgets]
   const of = (kind: string) => things.filter((t) => t.kind === kind)
   const floorOf = (y: number): Floor => (y > 9 ? 'up' : 'main')
   /** The number of the room that something is in, or -1 outside. */
@@ -76,11 +74,11 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
       expect(with_(of(kind)[0], 'range'), kind).toBe(true)
       expect(near(front(of(kind)[0])), kind).toBe(true)
     }
-    const { at } = fern(full)
+    const { at } = fern(things)
     expect(with_(at, 'range')).toBe(true)
     expect(near(at)).toBe(true)
     // and it stands in no cabinet, whose door would hide it
-    expect(full.filter((o) => o.h > 1 && at!.y > o.y - 0.5 && at!.y + 0.5 < o.y + o.h && inside(outlineOf(o as never), at!.x, at!.z)).map((o) => o.kind)).toEqual([])
+    expect(things.filter((o) => o.h > 1 && at!.y > o.y - 0.5 && at!.y + 0.5 < o.y + o.h && inside(outlineOf(o as never), at!.x, at!.z)).map((o) => o.kind)).toEqual([])
     const bag = beside(one(things, ...NEXT_TO.bag)!, 0.6)
     expect(with_(bag, 'range')).toBe(true)
     expect(near(bag)).toBe(true)
@@ -103,13 +101,13 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
   it('has no curtain in a bookcase, and nothing else in the room of another', () => {
     // flat on a wall or on the floor, tucked under a table, or made to go together: a window box over the border, a seat in front of the curtains
     const flat = ['rug', 'lino', 'bathmat', 'path', 'crown', 'wainscot', 'beam', 'tiled', 'papered', 'band', 'sidings', 'cornerboard', 'staircase', 'porch', 'stoop', 'monitorarm', 'chair', 'bistro']
-    const pairs = ['windowbox border', 'border windowbox', 'windowseat drapes', 'drapes windowseat']
+    const pairs = ['desk computer', 'windowbox border', 'border windowbox', 'windowseat drapes', 'drapes windowseat']
     const big = stood(plan).filter((i) => !flat.includes(i.kind))
     const wrong = big.flatMap((a, n) => big.slice(n + 1).filter((b) => a.layer === b.layer && a.y + 0.06 < b.y + b.h && b.y + 0.06 < a.y + a.h && !pairs.includes(`${a.kind} ${b.kind}`) && overlap(outlineOf(a, 0.04), outlineOf(b, 0.04))).map((b) => `${a.key} in ${b.key}`))
     expect(wrong).toEqual([])
   })
   it('has three places for dirty dishes, all in reach', () => {
-    const at = dishes(full).map((m) => m.at)
+    const at = dishes(things).map((m) => m.at)
     expect(at).toHaveLength(3)
     for (const a of at) { expect(near(a), `${room(a)} ${a.x} ${a.z}`).toBe(true); expect(room(a)).not.toBe(-1) }
   })
@@ -127,10 +125,10 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
     const desk = things.filter((t) => t.kind === 'desk').sort((a, b) => Math.hypot(a.x - screen.x, a.z - screen.z) - Math.hypot(b.x - screen.x, b.z - screen.z))[0]
     expect(screen.y).toBeCloseTo(desk.y + desk.h, 1)
     for (const kind of ['keyboard', 'mouse']) expect(of(kind)[0].y, kind).toBeCloseTo(desk.y + desk.h, 1)
-    const router = gadgets.find((g) => g.kind === 'router')!
+    const router = things.find((g) => g.kind === 'router')!
     expect(near(router)).toBe(true)
     expect(Math.hypot(router.x - desk.x, router.z - desk.z)).toBeLessThan(5)
-    expect(gadgets.some((g) => g.kind === 'computer' && Math.hypot(g.x - desk.x, g.z - desk.z) < 5)).toBe(true)
+    expect(things.some((g) => g.kind === 'computer' && Math.hypot(g.x - desk.x, g.z - desk.z) < 5)).toBe(true)
   })
   it('has three things to get back on the internet', () => {
     const kinds = new Set(things.filter((t) => t.kind in ONLINE && near(front(t))).map((t) => ONLINE[t.kind]))
@@ -148,18 +146,18 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
     expect(of('television').length).toBeGreaterThan(0)
   })
   it('has whatever belongs on something standing on it', () => {
-    const loose = things.filter((t) => ['monitor', 'keyboard', 'mouse', 'tablelamp', 'coffeemaker', 'television'].includes(t.kind)).concat(gadgets.filter((g) => g.y > 1.5 && g.y !== 11))
+    const loose = things.filter((t) => ['monitor', 'keyboard', 'mouse', 'tablelamp', 'coffeemaker', 'television'].includes(t.kind)).concat(things.filter((g) => ['router', 'computer'].includes(g.kind) && g.y > 1.5 && g.y !== 11))
     const wrong = loose.filter((t) => !things.some((s) => { if (s === t || Math.abs(s.y + s.h - t.y) > 0.12) return false; const [x, z] = turned(0, 0, -s.turn, [t.x - s.x, t.z - s.z]); return Math.abs(x) < s.w / 2 && Math.abs(z) < s.d / 2 })).map((t) => t.kind)
     expect(wrong).toEqual([])
   })
   it('has a place for the tools, and a workbench with room for a door and for Tilda', () => {
     const tools = toolsAt(things)!
     expect(tools.kind).toBe(shed === 'a shed' ? 'shedbase' : 'garagedesk')
-    expect(near(perch(tools, full))).toBe(true)
+    expect(near(perch(tools, things))).toBe(true)
     const desk = bench(things)!
     expect(desk.kind).toBe('garagedesk')
     expect(near(front(desk))).toBe(true)
-    expect(near(perch(desk, full, 1))).toBe(true)
+    expect(near(perch(desk, things, 1))).toBe(true)
     const door = doorAt(desk)
     expect(door).not.toBeNull()
     expect(near(door)).toBe(true)
@@ -169,15 +167,15 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
     expect(near(host)).toBe(true)
   })
   it('has the leaf blower in plain sight, in reach, and nothing else that answers for it', () => {
-    const lying = blowerAt(full)!
+    const lying = blowerAt(things)!
     expect(lying.crate).toBeUndefined()
     // it stays where it is, however often one asks
-    expect(blowerAt(full)).toEqual(lying)
+    expect(blowerAt(things)).toEqual(lying)
     // nothing over it, on it or right next to it
     if (shed === 'a shed') expect(items.filter((i) => i.h > 0.1 && Math.hypot(i.x - lying.x, i.z - lying.z) < 1.2 && i.y > lying.y - 0.5 && i.y < lying.y + 2.5).map((i) => i.kind)).toEqual([])
     const stands = been.filter((p) => Math.abs(p.y - (lying.y - 3)) < 1.2 && Math.hypot(p.x - lying.x, p.z - lying.z) < 5)
     expect(stands.length).toBeGreaterThan(3)
-    const props = [{ ...lying, id: 'blower', mid: 0.7 }, { ...rakeAt(full)!.at, id: 'rake', mid: 2.4 }]
+    const props = [{ ...lying, id: 'blower', mid: 0.7 }, { ...rakeAt(things)!.at, id: 'rake', mid: 2.4 }]
     for (const p of stands) for (const u of [0, 0.7, -0.7]) {
       const eyes = { x: p.x, y: p.y + 5.4, z: p.z }
       const [x, z] = turned(lying.x, lying.z, lying.turn, [u, 0])
@@ -188,7 +186,7 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
     if (shed !== 'a shed') return
     // the rake leans on a wall, with the locker there as well, and not in front of the blower
     const locker = lockerOf(house, items, wayDown(house, items)).item
-    const rake = rakeAt(full, [locker])!
+    const rake = rakeAt(things, [locker])!
     expect(rake.leans).toBe(true)
     expect(Math.hypot(rake.at.x - lying.x, rake.at.z - lying.z)).toBeGreaterThan(2.5)
     expect(near(rake.at)).toBe(true)

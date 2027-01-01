@@ -139,6 +139,8 @@ Each has a `kind`, stands on a `level` `at` a spot, and has a `size`: width, dep
 
 A car keeps its own proportions. Its `size` is the room it may take.
 
+A computer, a router or a grill is a thing like a sofa, and so can be moved and taken out. `devices` holds what belongs to the walls, such as lights and switches.
+
 The story asks for a few things at home, such as a fridge, a table and a computer. If one is missing, the Editor says so, and can put it in.
 
 ## Fences and walks

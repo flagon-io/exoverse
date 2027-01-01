@@ -2,11 +2,11 @@
 import type { Point } from './plan'
 import type { Around } from './settle'
 
-export type Use = 'tap' | 'shower' | 'bath' | 'flush' | 'spa' | 'sit' | 'lie' | 'cook' | 'fire' | 'machine' | 'snack' | 'watch' | 'water' | 'desk' | 'book' | 'raise' | 'locked' | 'jump' | 'pop' | 'tell'
+export type Use = 'tap' | 'shower' | 'bath' | 'flush' | 'spa' | 'sit' | 'lie' | 'cook' | 'fire' | 'machine' | 'snack' | 'watch' | 'water' | 'desk' | 'book' | 'raise' | 'locked' | 'jump' | 'pop' | 'tell' | 'power'
 const USES: Record<string, Use> = {
   sink: 'tap', laundrysink: 'tap', faucet: 'tap', vanity: 'tap', shower: 'shower', tub: 'bath', toilet: 'flush', hottub: 'spa',
   sofa: 'sit', armchair: 'sit', windowseat: 'sit', deckchair: 'sit', swing: 'sit', pouf: 'sit', chair: 'sit', bistro: 'sit', stool: 'sit', gamer: 'sit', bench: 'sit', ottoman: 'sit', greenchair: 'sit', redchair: 'sit', tufted: 'sit', bed: 'lie',
-  range: 'cook', fireplace: 'fire', washer: 'machine', dryer: 'machine', dishwasher: 'machine', fridge: 'snack', screen: 'watch', television: 'watch', monitor: 'desk', standdesk: 'raise', shelves: 'book', bookcase: 'book', whitecase: 'book', plant: 'water', hatch: 'locked', fibervault: 'locked',
+  range: 'cook', fireplace: 'fire', washer: 'machine', dryer: 'machine', dishwasher: 'machine', fridge: 'snack', screen: 'watch', television: 'watch', monitor: 'desk', computer: 'power', wallpc: 'power', standdesk: 'raise', shelves: 'book', bookcase: 'book', whitecase: 'book', plant: 'water', hatch: 'locked', fibervault: 'locked',
   firepit: 'fire', patioheater: 'fire', grill: 'snack', outdoorkitchen: 'snack', popcorn: 'snack', sauna: 'sit', swingset: 'sit', hammock: 'lie', trampoline: 'jump', projector: 'watch', arcade: 'desk', cannon: 'pop', telescope: 'tell', aquarium: 'tell',
 }
 export const useOf = (kind: string): Use | undefined => USES[kind]

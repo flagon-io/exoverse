@@ -22,9 +22,9 @@ describe.each(Object.keys(HOMES) as (keyof typeof HOMES)[])('the starter %s', (i
     expect(lacks(plan)).toEqual([])
     expect(lacks(shedless(id))).toEqual([])
     const kinds = Object.values(plan.floors).flatMap((f) => f.devices.map((d) => d.kind))
-    expect(kinds).toEqual(expect.arrayContaining(['router', 'computer', 'light', 'thermostat', 'wallswitch']))
+    expect(kinds).toEqual(expect.arrayContaining(['light', 'thermostat', 'wallswitch']))
     const things = items.map((i) => i.kind)
-    expect(things).toEqual(expect.arrayContaining(['bed', 'fridge', 'range', 'sink', 'washer', 'dryer', 'toilet', 'tub', 'desk', 'garagedesk', 'television', 'sofa']))
+    expect(things).toEqual(expect.arrayContaining(['router', 'computer', 'bed', 'fridge', 'range', 'sink', 'washer', 'dryer', 'toilet', 'tub', 'desk', 'garagedesk', 'television', 'sofa']))
   })
   it('has nothing standing in a wall, or in something else', () => {
     const wrong: string[] = []

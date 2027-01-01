@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"log/slog"
 	"maps"
-	"math"
 	"net/http"
 	"slices"
 	"time"
@@ -210,8 +209,8 @@ func (s *Service) tell(ctx context.Context, of string, changes map[string]jsonte
 
 const beat = 8 * time.Second
 
-// Work is what goes on by itself: the house slowly warms up or cools down to what the thermostat asks for, and the grill to what it is
-// set to. Of several servers one does it. While nobody is there to see it, it waits, and catches up with whoever comes back.
+// Work is what goes on by itself: the house slowly warms up or cools down to what the thermostat asks for.
+// Of several servers one does it. While nobody is there to see it, it waits, and catches up with whoever comes back.
 func (s *Service) Work(ctx context.Context, anybody func() bool) {
 	t := time.NewTicker(beat)
 	defer t.Stop()
@@ -257,7 +256,7 @@ func (s *Service) warm(ctx context.Context) error {
 			if err != nil {
 				return err
 			}
-			all = slices.DeleteFunc(all, func(d device) bool { return d.Kind != "grill" && d.Kind != "thermostat" })
+			all = slices.DeleteFunc(all, func(d device) bool { return d.Kind != "thermostat" })
 			states, err := s.states(ctx, o.Account, all)
 			if err != nil {
 				return err
@@ -309,28 +308,16 @@ func next(kind string, s State) (float64, bool) {
 		}
 		return or
 	}
+	if kind != "thermostat" || s["temperature"] == nil || s["target"] == nil {
+		return 0, false
+	}
 	now := num("temperature", 58)
-	switch kind {
-	case "grill":
-		to, step := 58.0, 6.0
-		if s["on"] == true {
-			to, step = num("target", 225), 12
-		}
-		if now == to {
-			return 0, false
-		}
-		return now + math.Copysign(min(math.Abs(to-now), step), to-now), true
-	case "thermostat":
-		if s["temperature"] == nil || s["target"] == nil {
-			return 0, false
-		}
-		to, mode := num("target", now), s["mode"]
-		if (mode == "heat" || mode == "auto") && now < to-0.5 {
-			return geo.Round((now+0.5)*10) / 10, true
-		}
-		if (mode == "cool" || mode == "auto") && now > to+0.5 {
-			return geo.Round((now-0.5)*10) / 10, true
-		}
+	to, mode := num("target", now), s["mode"]
+	if (mode == "heat" || mode == "auto") && now < to-0.5 {
+		return geo.Round((now+0.5)*10) / 10, true
+	}
+	if (mode == "cool" || mode == "auto") && now > to+0.5 {
+		return geo.Round((now-0.5)*10) / 10, true
 	}
 	return 0, false
 }

@@ -61,7 +61,8 @@ export function Build({ store, keeper = HERE, rules = OWN, house = HOME, items, 
   const layout = store.all.find((l) => l.id === store.active)?.data
   const item = items.find((i) => i.key === selected)
   const gone = ORIGINAL.filter((i) => layout?.removed.includes(i.key))
-  const wrong = item && problem(item, items)
+  // what stands the way it came is as it should be
+  const wrong = item && (!!layout?.moved[item.key] || !fromPlan(item.key)) && problem(item, items)
   /** Runs an edit on a layout; without one there is nothing to undo, so the first edit makes one. */
   const on = async (work: () => void) => (store.active || (await make(false))) && work()
   const turn = (by: number) => item && change({ ...item, turn: (((item.turn + by) % 360) + 360) % 360 })
@@ -133,7 +134,7 @@ export function Build({ store, keeper = HERE, rules = OWN, house = HOME, items, 
       {item ? (
         <section className="piece">
           <h2>{item.name ?? (CATALOGUE.find((m) => m.kind === item.kind && m.size[0] === item.w && m.size[1] === item.d)?.name ?? nameOf(item.kind))}</h2>
-          <p>{feet(item.w)} wide, {feet(item.d)} deep, {feet(item.h)} high. {item.key === HATCH ? 'It goes wherever you like, as often as you like.' : lab && fromPlan(item.key) ? 'It came with the lab.' : item.part === 'fixture' ? 'Built into the house.' : fromPlan(item.key) ? 'In the house today.' : 'Added here.'}</p>
+          <p>{feet(item.w)} wide, {feet(item.d)} deep, {feet(item.h)} high. {item.key === HATCH ? 'It goes wherever you like, as often as you like.' : lab && fromPlan(item.key) && 'It came with the lab.'}</p>
           {wrong && <p className="wrong">{wrong}{item.key === HATCH && '. It stays where it was until there is room'}</p>}
           <div className="row">
             <button onClick={() => turn(-15)}>Turn left</button>
@@ -145,10 +146,10 @@ export function Build({ store, keeper = HERE, rules = OWN, house = HOME, items, 
               <select value={item.look ?? 0} onChange={(e) => change({ ...item, look: +e.target.value })}>{LOOKS[item.kind].map((name, i) => <option key={name} value={i}>{name}</option>)}</select>
             </label>
           )}
-          {!fromPlan(item.key) && item.key !== HATCH && <div className="sizes">{size('w', 'Width')}{size('d', 'Depth')}{size('h', 'Height')}</div>}
+          {!(lab && fromPlan(item.key)) && item.key !== HATCH && <div className="sizes">{size('w', 'Width')}{size('d', 'Depth')}{size('h', 'Height')}</div>}
           {item.key !== HATCH && <div className="row">
             {!single && <button onClick={double}>Duplicate</button>}
-            {fromPlan(item.key) && <button disabled={!layout?.moved[item.key]} onClick={() => edit((l) => restore(l, item.key))}>Put back</button>}
+            {layout?.moved[item.key] && <button onClick={() => edit((l) => restore(l, item.key))}>Put back</button>}
             {!stays && <button onClick={drop}>Remove</button>}
           </div>}
           {stays && <p>It can be moved, but not taken out. {stays}.</p>}
@@ -169,14 +170,14 @@ export function Build({ store, keeper = HERE, rules = OWN, house = HOME, items, 
       </div>
       <MyThings add={add} />
       {gone.length > 0 && (
-        <>
-          <h2>Taken out</h2>
+        <details>
+          <summary>Taken out: {gone.length}</summary>
           <div className="views">
             {gone.map((i) => (
               <button key={i.key} onClick={() => (edit((l) => restore(l, i.key)), setFloor(i.layer), select(i.key))}>Bring back: {nameOf(i.kind)}{!lab && `, ${NAMES[i.layer].toLowerCase()}`}</button>
             ))}
           </div>
-        </>
+        </details>
       )}
     </>
   )

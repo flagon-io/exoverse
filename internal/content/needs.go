@@ -192,6 +192,9 @@ func furnished(plan, layout jsontext.Value) ([]thing, error) {
 				x, y, z = to.X, to.Y, to.Z
 			}
 			w, _ := t[3].(float64)
+			if to := l.Moved[key].W; to > 0 {
+				w = to
+			}
 			put(kind, x, y, z, w)
 		}
 		for _, d := range f.Devices {

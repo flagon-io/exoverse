@@ -108,7 +108,7 @@ A machine or a database that is paid by the minute can sleep, so nothing asks th
 | --- | --- |
 | Throwing away what has run out, and looking for what a server that is gone still owed | As it starts, then once an hour, and only if somebody was here since |
 | Calls that are [owed](#taking-it-apart) | As it starts, right after one failed, then after 2 seconds, 4, 8 and so on up to an hour, for as long as one is left. A purchase that costs something has it look once more, two minutes later |
-| Thermostats and grills | Every 8 seconds while somebody plays. What they missed they make up for when somebody comes back |
+| Thermostats | Every 8 seconds while somebody plays. What they missed they make up for when somebody comes back |
 | Whether a player is still let in | Every 20 to 25 seconds for each open line. **So a page that somebody forgot to close keeps the database awake** |
 | Views from above of the places of the story | Once, as it starts. That asks the map services and not the database |
 

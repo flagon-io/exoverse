@@ -139,6 +139,8 @@ export type Plan = {
   house: Frame
   floors: Record<Floor, { walls: Wall[]; diag: number[][]; /** Walls that run any way, or are only so high. Their openings count from their first end. */ free?: [...Wall, high?: number][]; stairs: (number | string)[][]; solids: [Point[], low: number, high: number, kind: string][]; things: Thing[]; /** What was there and was taken off with the yard: of each kind, which one it was, so that the others keep their numbers. */ gone?: [kind: string, which: number][]; doors: Door[]; devices: Omit<Device, 'floor'>[]; finishes: [finish: string, outline: Point[]][] }>
 }
+/** Whether a solid of a plan is a worktop on cupboards, which is furniture (layout.ts). A thinner one is the stone on a low wall, and belongs to that. */
+export const isWorktop = ([, low, high, kind]: Plan['floors'][Floor]['solids'][number]) => kind === 'counter' && high - low >= 0.5
 /** The home this app is about: the one with devices and layouts. Others only stand in the neighborhood. */
 export const HOME_PLAN = homeOr(starter as unknown as Plan)
 const plan = HOME_PLAN

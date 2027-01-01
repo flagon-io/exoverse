@@ -6158,6 +6158,7 @@
   "builtin",
   "wallclock",
   "pantry",
+  "worktop",
   "island",
   "uppers",
   "uppercorner",
@@ -6254,6 +6255,7 @@
   "speaker",
   "bigrug",
   "patchrug",
+  "flowerrug",
   "coatrack",
   "keyshelf",
   "calendar",
@@ -6826,11 +6828,6 @@
     "target": 70,
     "mode": "heat"
    },
-   "grill": {
-    "on": false,
-    "temperature": 58,
-    "target": 225
-   },
    "sensor": {
     "temperature": 68,
     "occupied": false
@@ -6846,10 +6843,6 @@
    "display": {
     "on": true,
     "volume": 40
-   },
-   "ups": {
-    "battery": 100,
-    "load": 20
    }
   },
   "evening": [

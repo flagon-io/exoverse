@@ -5,7 +5,7 @@
  */
 import { parts } from './furniture'
 import { type Block, footprint, type House, inside, rect, turned } from './house'
-import { type Item, outlineOf, overlap } from './layout'
+import { blocks, type Item, outlineOf, overlap } from './layout'
 import type { Floor, Point } from './plan'
 import { drives } from '../things/vehicles'
 
@@ -57,7 +57,7 @@ function ray([x, z]: Point, [dx, dz]: Point, all: Point[][], most: number) {
 export function look(house: House, items: Item[]) {
   const things = items.filter((i) => i.kind !== 'garagedoor')
   const still: Box[] = house.BLOCKS.filter((b) => !b.movable && b.kind !== 'door' && b.kind !== 'cover')
-  const stuff: Box[] = things.flatMap((i) => (drives(i.kind) ? [{ kind: 'car', outline: outlineOf(i, -0.3), low: i.y, high: i.y + i.h }] : parts(i.kind, i.w, i.h, i.d, i.look, undefined, i.as).map((p) => ({ kind: 'thing', outline: footprint(p).map((q) => turned(i.x, i.z, i.turn, q)), low: i.y + p.y[0], high: i.y + p.y[1] }))))
+  const stuff: Box[] = things.flatMap((i) => (drives(i.kind) ? [{ kind: 'car', outline: outlineOf(i, -0.3), low: i.y, high: i.y + i.h }] : i.kind === 'worktop' ? blocks(i) : parts(i.kind, i.w, i.h, i.d, i.look, undefined, i.as).map((p) => ({ kind: 'thing', outline: footprint(p).map((q) => turned(i.x, i.z, i.turn, q)), low: i.y + p.y[0], high: i.y + p.y[1] }))))
   const across = ([a, b, c]: Point[], y: number): Way_ => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { mid: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2], along: [(b[0] - a[0]) / l, (b[1] - a[1]) / l], wide: l, y } }
   /** The wide doors that a car gets in by, with the floor they stand on. */
   const gates = [

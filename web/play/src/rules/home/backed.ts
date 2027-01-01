@@ -3,8 +3,8 @@
  * they make no sense anywhere else. Rules only: the Editor asks while somebody drags.
  */
 import { off } from './fill'
-import { type House, turned } from './house'
-import type { Item } from './layout'
+import { type House, inside, turned } from './house'
+import { HOLDS, type Item, outlineOf } from './layout'
 import type { Point } from './plan'
 
 const WET = ['sink', 'laundrysink', 'vanity']
@@ -45,12 +45,15 @@ export function perched<I extends Item>(i: I, all: readonly Item[]): I | null {
 /** A thing that was moved, and all that stands on it. */
 export function carried(was: Item | undefined, now: Item, all: readonly Item[]): Item[] {
   if (!was || was.h < 0.15 || was.layer !== now.layer) return [now]
-  const on = all.filter((o) => o.key !== now.key && o.layer === was.layer && Math.abs(o.y - was.y - was.h) < 0.1 && off(was, [o.x, o.z]) < 0.01)
+  const top = was.y + was.h
+  const over = was.kind === 'worktop' ? ((q) => (o: Item) => inside(q, o.x, o.z))(outlineOf(was)) : (o: Item) => off(was, [o.x, o.z]) < 0.01
+  const on = all.filter((o) => o.key !== now.key && o.layer === was.layer && (Math.abs(o.y - top) < 0.1 || (was.kind === 'worktop' && o.kind === 'sink' && Math.abs(o.y + o.h - top) < 0.7)) && over(o))
+  const held = new Set(HOLDS.includes(was.kind) ? all.filter((o) => o.key !== now.key && !on.includes(o) && o.layer === was.layer && o.h < was.h && o.y >= was.y && o.y < top - 0.1 && off(was, [o.x, o.z]) < 0.01) : [])
   const by = now.turn - was.turn
-  return [now, ...on.flatMap((o) => {
+  return [now, ...[...on, ...held].flatMap((o) => {
     const [u, v] = turned(0, 0, -was.turn, [o.x - was.x, o.z - was.z])
     const [x, z] = turned(now.x, now.z, now.turn, [u, v]).map((n) => Math.round(n * 1000) / 1000)
-    return carried(o, { ...o, x, z, y: o.y + now.y + now.h - was.y - was.h, turn: (((o.turn + by) % 360) + 360) % 360 }, all)
+    return carried(o, { ...o, x, z, y: o.y + now.y - was.y + (held.has(o) ? 0 : now.h - was.h), turn: (((o.turn + by) % 360) + 360) % 360 }, all)
   })]
 }
 
