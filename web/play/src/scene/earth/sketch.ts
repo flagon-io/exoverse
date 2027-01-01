@@ -761,7 +761,9 @@ function pens(theme: Theme) {
     if (ends[0]) s.side(a, d, [-0.4, -0.4], [from, from], grey, false)
     if (ends[1]) s.side(b, c, [-0.4, -0.4], [to, to], grey, false)
     s.flat([a, b, c, d], (x, z) => ((x === a[0] && z === a[1]) || (x === d[0] && z === d[1]) ? from : to), white)
-    s.line([a[0], from, a[1]], [b[0], to, b[1]])
+    // on the side of the street and a hair below the top: along the very edge, whoever stands behind it would see a dot of it here and there
+    const on = ([x, z]: Point, y: number): Corner => [x - out[0] * 0.03, y - 0.06, z - out[1] * 0.03]
+    s.line(on(a, from), on(b, to))
   }
   const grassy = new T.Color('#7cb043') // as the lawns are
   const [block, coping, pavers] = [made('ashlar', '#b9ab95', { size: 1.4, wear: 2 }), new T.Color('#d9d0bd'), new T.Color('#cfc5b4')]

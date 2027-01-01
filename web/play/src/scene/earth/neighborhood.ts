@@ -66,8 +66,10 @@ import type { Cover } from '@/rules/earth/what'
 import { CAR_PAINT, fabric, LOTS, OUTSIDE, paintsOn, pick, stuff, tint } from '@/engine/paint/tints'
 
 const NEAR = 2000 // feet, for loading a tile
-/** What lies on the ground in strips of half a foot: from so many feet on they are less than a dot, and a third of all the ground there is. */
-const NARROW: Partial<Record<Paint, number>> = { joint: 350, edge: 600, dash: 700, mark: 700, tie: 700, kerb: 900 }
+/** Strips that are soon less than a dot wide, and would come and go from dot to dot. From so many feet on they get fainter, until they are gone. */
+const FADES: Partial<Record<Paint, [from: number, to: number]>> = { joint: [10, 50], edge: [10, 50], rim: [12, 60], bound: [25, 110], kerb: [50, 200] }
+/** What lies on the ground in strips, a third of all the ground there is, and from how many feet on it isn't drawn. At the sides of a picture that is further than what FADES goes by. */
+const NARROW: Partial<Record<Paint, number>> = { joint: 85, edge: 85, dash: 700, mark: 700, tie: 700, kerb: 340 }
 const FAR = 3200 // and for letting go of it
 const SOON = 12 // seconds ahead, for loading what someone is on the way to
 const [CALL, LEAVE, ATONCE] = [110, 300, 4] // feet: from where on a house has rooms and until when, and how many do
@@ -276,6 +278,11 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     ...(Object.fromEntries(Object.entries(COVERED).map(([k, [color, order]]) => [k, paint(new T.Color(color), order)])) as Record<Exclude<Cover, 'lawn'>, ReturnType<typeof paint>>),
     // light that falls on the ground: added to what is there, so nothing is hidden by it
     glow: { order: -18, material: new T.MeshBasicMaterial({ color: '#2a2417', side: T.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -20, blending: T.AdditiveBlending }) },
+  }
+  for (const [k, far] of Object.entries(FADES) as [keyof typeof PAINT, [number, number]][]) {
+    // one over the other still goes by their order, and how dark the ink is there stays as it is
+    Object.assign(PAINT[k].material, { blending: T.CustomBlending, blendSrc: T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor })
+    PAINT[k].material.userData.fades = far
   }
   // cars and boots keep a road clearer than a lawn
   for (const [k, much] of Object.entries({ lawn: 1.02, line: 0.9, sand: 0.9, bank: 0.95, brink: 0.6, trail: 0.85, parking: 0.55, water: 0.5, court: 0.9, drive: 0.8, walk: 0.75, kerb: 0.8, road: 0.48, verge: 1.02, ...SNOWED }) as [keyof typeof PAINT, number][]) snowy(PAINT[k].material, much)

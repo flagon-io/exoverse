@@ -587,7 +587,7 @@ function lights(shader: Shader) {
 /** For lines that fade with the distance: from so many feet on, until they are gone. */
 function thin(shader: Shader, [from, to]: readonly [number, number]) {
   shader.uniforms.lineEnds = { value: new T.Vector2(from, to) }
-  shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying float lineFar;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\nlineFar = -mvPosition.z;')
+  shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying float lineFar;\nvoid main() {').replace('#include <fog_vertex>', '#include <fog_vertex>\nlineFar = gl_Position.w;') // lay() has taken the place of project_vertex
   shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec2 lineEnds;\nvarying float lineFar;\nvoid main() {').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= 1.0 - smoothstep(lineEnds.x, lineEnds.y, lineFar);')
 }
 /**
@@ -610,7 +610,7 @@ function drawn(shader: Shader, still: boolean) {
  */
 const common = (m: T.Material) => !m.userData.still && (m as T.MeshLambertMaterial).isMeshLambertMaterial && !m.userData.yields && m.userData.detail !== 'water' ? ((m as T.MeshLambertMaterial).vertexColors ? 'wall' : 'road') : null
 T.Material.prototype.onBeforeCompile = function (this: T.Material, shader) {
-  const { detail, snowy, yields, still, near, ink } = this.userData
+  const { detail, snowy, yields, still, near, fades, ink } = this.userData
   const all = common(this)
   if (detail === 'water') flow(shader as unknown as Shader, GRAIN)
   else if (all) brush(shader as unknown as Shader, all, detail === all)
@@ -625,7 +625,8 @@ T.Material.prototype.onBeforeCompile = function (this: T.Material, shader) {
   // before lay(), which knows where it is in the end: what goes in after the same line comes out behind it
   rooms(shader as unknown as Shader, !still, !!this.userData.grounded)
   if (!still) lay(shader as unknown as Shader, this.userData.grounded ? { ...this.userData.stands, lies: true } : this.userData.stands)
-  if (near) thin(shader as unknown as Shader, near)
+  // all that is flat has it, as one shader draws it, and most of it ends nowhere
+  if (near || all === 'road') thin(shader as unknown as Shader, near ?? fades ?? [1e8, 2e8])
   if (ink) drawn(shader as unknown as Shader, !!still)
   if (this.userData.shines) shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', '#ifdef USE_FOG\n  gl_FragColor.rgb *= 1.0 - smoothstep(fogNear, fogFar, vFogDepth);\n#endif')
 }
