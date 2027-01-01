@@ -96,3 +96,65 @@ jobs:
         with:
           go-version-file: go.mod
       - run: make test-shapes
+  # What is on main and passed all of the above goes online, each app only if something of it changed since it was deployed last.
+  # Each has an environment of its own at GitHub, which only main may use, with a token that can deploy that one app.
+  deploy:
+    name: Deploy ${{ matrix.app }}
+    needs: [check, shapes]
+    if: github.repository == 'flagon-io/exoverse' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # the game and the console, which are one program
+          - app: play
+            url: https://play.exoverse.io
+            of: cmd internal content web/play web/sudo web/comic web/www/art go.mod go.sum package.json pnpm-lock.yaml pnpm-workspace.yaml .dockerignore .docker/play.Dockerfile .deploy/fly/play
+          - app: www
+            url: https://exoverse.io
+            of: web/www web/comic content/comics docs/guide package.json pnpm-lock.yaml pnpm-workspace.yaml .dockerignore .docker/www.Dockerfile .deploy/fly/www
+          # the tunnel to the console
+          - app: sudo
+            url: https://sudo.exoverse.io
+            of: .deploy/fly/sudo
+    environment:
+      name: ${{ matrix.app }}
+      url: ${{ matrix.url }}
+    permissions:
+      contents: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Look for changes
+        id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ matrix.app }}
+          OF: ${{ matrix.of }}
+        run: |
+          last=
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=$APP&per_page=50" --jq '.[].id'); do
+            if gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[].state' | grep -qx success; then
+              last=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id" --jq .sha)
+              break
+            fi
+          done
+          # one that isn't known, or isn't in the history any more, counts as a change
+          # shellcheck disable=SC2086 # several paths
+          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- $OF; then
+            echo "Nothing of $APP changed since $last" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.go
+        uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
+      - if: steps.changes.outputs.go
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          APP: ${{ matrix.app }}
+        run: flyctl deploy --remote-only --ha=false --config ".deploy/fly/$APP/fly.toml"
