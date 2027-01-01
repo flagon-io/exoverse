@@ -2,6 +2,7 @@
 #
 # Small steps come as one pull request for each kind, once a week, and workflows/automerge.yml merges them when every check has passed. It knows
 # them by the name of their group, which begins with "small". Large steps (2.x to 3.0) come one by one, and wait for a person.
+# Postgres stays at 18 until Fly's Managed Postgres has a newer one: what we test on is what the game runs on. Then the two "ignore" go.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -30,6 +31,7 @@ updates:
     directory: /.docker
     schedule: { interval: weekly, day: monday, time: "06:00", timezone: Etc/UTC }
     cooldown: { default-days: 3 }
+    ignore: [{ dependency-name: postgres, update-types: ["version-update:semver-major"] }]
     groups:
       small: { applies-to: version-updates, patterns: ["*"], update-types: [minor, patch] }
       small-security: { applies-to: security-updates, patterns: ["*"], update-types: [minor, patch] }
@@ -37,6 +39,7 @@ updates:
     directories: [/, /.deploy/compose]
     schedule: { interval: weekly, day: monday, time: "06:00", timezone: Etc/UTC }
     cooldown: { default-days: 3 }
+    ignore: [{ dependency-name: postgres, update-types: ["version-update:semver-major"] }]
     groups:
       small: { applies-to: version-updates, patterns: ["*"], update-types: [minor, patch] }
       small-security: { applies-to: security-updates, patterns: ["*"], update-types: [minor, patch] }

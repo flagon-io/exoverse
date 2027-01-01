@@ -255,9 +255,8 @@ func TestWorkLooksOnlyWhileSomethingIsLeft(t *testing.T) {
 	if err := b.Owe(t.Context(), Debt{Account: ada, What: "say", Body: 1}); err != nil {
 		t.Fatal(err)
 	}
-	if next().IsZero() {
-		t.Error("a call failed, and nobody means to try again")
-	}
+	// not at once: Work may be looking just now, and only then says when it comes back
+	wait("somebody means to try again after a call failed", func() bool { return !next().IsZero() })
 	wait("it was made good", func() bool { mu.Lock(); defer mu.Unlock(); return done == 1 })
 	wait("it rests again", func() bool { return next().IsZero() })
 	// what is to happen later is found at its time

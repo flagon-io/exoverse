@@ -194,12 +194,12 @@ func TestAPartyIsNoWayAroundABlock(t *testing.T) {
 	}
 }
 
-func TestAPartyHasRoomForEight(t *testing.T) {
+func TestAPartyHasRoomForFive(t *testing.T) {
 	aside(t)
 	p := start(t, conf(t))
 	host := p.enter("Host")
 	var all []*somebody
-	for _, n := range []string{"Ann", "Ben", "Cleo", "Dan", "Eve", "Fay", "Gus"} {
+	for _, n := range []string{"Ann", "Ben", "Cleo", "Dan"} {
 		who := p.enter(n)
 		host.invites(who)
 		all = append(all, who)
@@ -212,9 +212,9 @@ func TestAPartyHasRoomForEight(t *testing.T) {
 	host.ask(http.StatusConflict, "PUT", "/api/party/people/"+all[0].id, nil, nil)
 
 	// whoever goes for good is out, and so is whoever hasn't played for a while
-	gus := all[6]
-	host.ask(http.StatusNoContent, "DELETE", "/api/people/"+gus.id, nil, nil)
-	if got := host.with(); strings.Contains(got, "Gus") {
+	dan := all[3]
+	host.ask(http.StatusNoContent, "DELETE", "/api/people/"+dan.id, nil, nil)
+	if got := host.with(); strings.Contains(got, "Dan") {
 		t.Errorf("they are %s", got)
 	}
 	host.settle(0, 0)
@@ -222,7 +222,7 @@ func TestAPartyHasRoomForEight(t *testing.T) {
 	if err := p.app.social.Tidy(t.Context()); err != nil {
 		t.Fatal(err)
 	}
-	if got := host.party().People; len(got) != 7 {
+	if got := host.party().People; len(got) != 4 {
 		t.Errorf("there are %d, and nobody has been away for long", len(got))
 	}
 	if _, err := p.app.db.Q(t.Context()).Exec(t.Context(), "UPDATE social.members SET away_at = now() - interval '31 minutes' WHERE account <> $1", host.id); err != nil {

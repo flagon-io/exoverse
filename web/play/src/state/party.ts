@@ -5,7 +5,7 @@ import { call, onChanged } from './live'
 
 /** How often to ask where they are, in milliseconds. Whoever is close by is seen anyway. */
 const OFTEN = 8000
-const NONE: Party = { people: [], asked: [], bids: [], most: 8 }
+const NONE: Party = { people: [], asked: [], bids: [], most: 5 }
 let state: Party = NONE
 let stop: (() => void) | null = null
 const listeners = new Set<() => void>()

@@ -405,7 +405,7 @@ Each player in a full copy hears some 590 words a second of 150 bytes each, abou
 
 ### A party
 
-Up to eight who play together (`internal/social/party.go`, in the tables `social.parties`, `members` and `bids`). Anybody can be asked, friend or not, and everybody in a party may ask.
+Up to five who play together (`internal/social/party.go`, in the tables `social.parties`, `members` and `bids`). Anybody can be asked, friend or not, and everybody in a party may ask.
 
 - **An invitation stands for ten minutes,** and goes when whoever sent it goes. Saying no isn't told. Nobody hears of one from somebody they blocked, and whoever sent it isn't told that either.
 - **Whoever leads it** is who began it, then who has been in it the longest. Only they can take somebody out.

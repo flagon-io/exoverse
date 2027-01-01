@@ -10,6 +10,9 @@ import (
 	"testing"
 	"time"
 
+	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
+	"go.opentelemetry.io/otel/sdk/metric/metricdata"
+
 	"github.com/flagon-io/exoverse/internal/telemetry/collector"
 )
 
@@ -96,6 +99,25 @@ func TestNothingNewIsNotSent(t *testing.T) {
 	soon(t, "the next one comes", func() bool { return to.Reports() > was && to.Number("exoverse.work.duration") != nil })
 	gone()
 	soon(t, "nobody plays on a server that stops", func() bool { return to.Number("exoverse.players").GetGauge().DataPoints[0].GetAsInt() == 0 })
+}
+
+type counting struct {
+	sdkmetric.Exporter
+	sent int
+}
+
+func (c *counting) Export(context.Context, *metricdata.ResourceMetrics) error { c.sent++; return nil }
+
+// What is counted while a report is on its way isn't in it, and comes with the next one.
+func TestOneMoreFollowsWhatIsNew(t *testing.T) {
+	to, of := &counting{}, &sending{}
+	q := &quiet{Exporter: to, of: of}
+	of.fresh.Store(true)
+	for i, want := range []int{1, 2, 2, 2} {
+		if err := q.Export(t.Context(), nil); err != nil || to.sent != want {
+			t.Errorf("%d sent after %d, want %d: %v", to.sent, i+1, want, err)
+		}
+	}
 }
 
 // Whoever takes it is away: the server goes on, and what was counted comes later.

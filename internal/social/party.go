@@ -17,7 +17,7 @@ import (
 // others are. Everybody is in one at most.
 
 const (
-	mostParty = 8
+	mostParty = 5
 	stands    = 10 * time.Minute // an invitation
 	away      = 30 * time.Minute // until somebody who doesn't play any more is out of it
 )

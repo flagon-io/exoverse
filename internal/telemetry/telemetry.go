@@ -420,12 +420,16 @@ func Watch(name, what string, read func() int) (stop func()) {
 type quiet struct {
 	sdkmetric.Exporter
 	of *sending
+	// again is that the last one had something new. What was counted while that one was on its way isn't in it, so one more follows.
+	again bool
 }
 
 func (q *quiet) Export(ctx context.Context, all *metricdata.ResourceMetrics) error {
-	if !q.of.fresh.Swap(false) {
+	fresh := q.of.fresh.Swap(false)
+	if !fresh && !q.again {
 		return nil
 	}
+	q.again = fresh
 	err := q.Exporter.Export(ctx, all)
 	if err != nil {
 		q.of.fresh.Store(true) // all of it is in the next one
