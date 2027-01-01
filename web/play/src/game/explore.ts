@@ -31,6 +31,8 @@ import { startGrip } from './grip'
 import { startNames } from './names'
 import { measure } from './roofs'
 import type { Outlook } from './outlook'
+import { startPace } from '@/engine/render/pace'
+import { LADDER, lastStep, quality, setStep } from '@/engine/render/quality'
 import { goOn, type Steps, warm } from '@/engine/render/warm'
 import { RADIUS, upAt } from '@/rules/base/ball'
 import type { Stood } from '@/rules/base/answers'
@@ -167,6 +169,8 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
   let out: Outlook | null = null
   let laying: { steps: Steps<void>; made: Outlook | null } | null = null
   const grip = startGrip(el, camera, c, () => { glide = calls = null })
+  // a whole city from above is more than a street, so what it finds out about this machine is no use to the game
+  const rhythm = startPace({ worth: LADDER.map((l) => l.worth), at: lastStep(false), go: (n) => setStep(n, false) })
   const names = startNames(el)
   // the map ends short of the poles, and what is missing there is ice
   const caps = [0, 1].map((south) => {
@@ -341,6 +345,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     if (gone) return
     id = requestAnimationFrame(step)
     const seconds = Math.min(0.05, (now - before) / 1000)
+    if (!waits && !laying && now - before < 400 && !document.hidden) rhythm(now - before)
     before = now
     // ---------- where to ----------
     const far = camera.position.distanceTo(c.target)
@@ -483,7 +488,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     tickLand(seconds)
     if (!quiet.matches) tickWater(seconds)
     monuments.live(x, z, quiet.matches ? 0 : seconds)
-    if (v.light(x, z) || moved || count % 30 === 0) v.renderer.shadowMap.needsUpdate = true
+    if (v.light(x, z) || (moved && count % quality.shade === 0) || count % 30 === 0) v.renderer.shadowMap.needsUpdate = true
     hood.cull(camera, true)
     // the ink is as dark over a whole city as it is over one street: it goes by how far up one is
     v.pen.draw(scene, camera, d.dark, Math.max(260, Math.min(2600, far * 0.8)))
@@ -621,6 +626,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
       gone = true
       land()
       cancelAnimationFrame(id)
+      lastStep(false)
       el.removeEventListener('pointerdown', press, true)
       el.removeEventListener('pointerup', release)
       grip.stop()

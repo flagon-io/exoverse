@@ -84,6 +84,8 @@ The last of the six passes of a picture sometimes seems to take 5 ms on a timer.
 
 **A block of houses behind other houses is left out** (`engine/render/skyline.ts`, `hideBehind` in `neighborhood.ts`). In every picture the walls within 900 ft are put up around the eyes, the closest first, in 1024 slices of the view, and a block whose box ends below them isn't drawn. Its shadow still is. It only errs by drawing too much: a shop one can walk into, a landmark, a ruin and a house that isn't there yet hide nothing, and a tower only hides with its lowest 60 ft. In a street of San Francisco, New York or Chicago that leaves out 60 to 150 calls and saves some 2 ms of 25 on this chip. To check it, hidden blocks were drawn last and the chip asked whether any dot of them would have been seen: never in 580,000 times, walking and turning in seven places. That is how to check it again after a change. A screenshot misses what only shows while the houses are still coming in.
 
+**So are squares of the ground behind houses.** What is painted on the ground (streets, lawns, paths) already came in squares, and each is now asked about among the blocks (`Square.behind`). In a street of Chicago or San Francisco that is a third fewer triangles, and 1.5 to 3 ms less for a picture. Asked of the chip as above, 5.9 million times in eight places, a square would have been seen six times, each for one picture and from more than 1,500 ft. Whoever asks again has to turn off `polygonOffset` for it: paint is pulled towards the eyes, by several feet that far away, and comes through walls when it is drawn after them. In the game it is drawn before them.
+
 **The ink only looks where something bends** (`SPOTS` in `pen.ts`). It goes by 16 spots around a dot, and most of a picture is a wall, a street or the sky. One over the distance runs across any flat face at the same slope from dot to dot, however it is turned. So a pass of an eighth of the size notes for each 8 by 8 dots whether that changes anywhere, and everything that isn't next to such a square has no ink. That leaves 8 to 45% of a picture to look at and saves 1.5 to 3 ms on this chip. Drawn both ways for 128 pictures in four places, not one dot was different. The limits have to stay below those in `LINES`: whoever changes one changes both.
 
 **Thin strips fade before they fall apart** (`FADES` in `neighborhood.ts`). The dark edge of a path is 0.12 ft wide. Seen across, that is less than a dot from some 30 ft on, and it came and went from dot to dot. Edges, joints and curbs now get fainter with the distance and are gone by 50 to 200 ft, and squares of them that lie further off aren't drawn. The line on a curb lies a hair below its top on the side of the street. Along the very edge it was whole from the street and in dashes from behind. The fine pen for windows and furniture (`finePen`) fades the same way.
@@ -120,6 +122,15 @@ A house itself takes 1 to 2.5 seconds. What took longer was that it only began o
 | Tokyo | 14.4 s | 11.2 s | 22% |
 
 Most of it came from the plots around shops. The same for the street that each guessed house looks at (`rough`) was tried and saved nothing.
+
+**Explore next to utahtransit.app**, both over the middle of Salt Lake City on this chip, in milliseconds for a picture, January 1, 2027. Theirs shows more of the city from higher up, ours has ink, shadows and trees. Explore had been left without the ladder and drew everything at its best, however long that took (`rhythm` in `game/explore.ts`). What it finds out is not kept, as a city from above is more than a street.
+
+| | utahtransit.app | Explore before | Explore now |
+|---|---|---|---|
+| Standing still | 19 | 36 | 18 |
+| Turning | 31 | 50 | 22 |
+
+The far ground has half a million triangles in such a picture and takes 0.7 ms, so it isn't worth making plainer.
 
 **The ladder.** `LADDER` in `quality.ts` has six steps. A machine that is slow goes down one or two at a time until it is quick enough, remembers where that was, and tries the next one up now and then. Where nothing on it
 helps, the picture is not what is slow, and it goes back up. What goes first is what one sees least. Ink, paint and doors are on every step, and so are people, only fewer strangers of a crowd on the last three ([a crowd](#a-crowd)).
