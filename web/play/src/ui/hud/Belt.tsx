@@ -140,7 +140,7 @@ export function Tracker({ out }: { /** Off the earth, where the name of the plac
           const to = goTo(s, q)
           if (to) return <li key={q.id}><b>{q.name}</b><span key={to}>{to}</span></li>
           const lack = step && lackFor(missing, q.id, step.on)
-          return <li key={q.id} data-stops={lack ? '' : undefined}><b>{q.name}</b><span key={step && askOf(step, post)}>{step && askOf(step, post)}{many > 1 && ` ${now}/${many}`}</span>{lack && <em>This needs {lack.what}, and your home has none. {lack.add ? 'Add one in the Editor, under Furnish.' : 'Put one in with the Editor.'}</em>}</li>
+          return <li key={q.id} data-stops={lack ? '' : undefined}><b>{q.name}</b><span key={step && askOf(s, step, post)}>{step && askOf(s, step, post)}{many > 1 && ` ${now}/${many}`}</span>{lack && <em>This needs {lack.what}, and your home has none. {lack.add ? 'Add one in the Editor, under Furnish.' : 'Put one in with the Editor.'}</em>}</li>
         })}
       </ul>
     </div>
@@ -218,7 +218,7 @@ function Quests({ all, s, post, whole = false }: { all: Quest[]; s: Story; post:
             {(at || whole) && <p>{q.say}</p>}
             {whole && !at && <ol>{q.steps.map((t) => <li key={t.say} className={done ? 'done' : undefined}>{t.say}{(t.many ?? 1) > 1 && ` ×${t.many}`}</li>)}</ol>}
             {at && goTo(s, q) && <ol><li>{goTo(s, q)}</li></ol>}
-            {at && !goTo(s, q) && <ol>{q.steps.slice(0, i + 1).map((t, n) => <li key={t.say} className={n < i ? 'done' : undefined}>{n < i ? t.say : askOf(t, post)}{n === i && (t.many ?? 1) > 1 && ` ${stepOf(s, q).now}/${t.many}`}</li>)}</ol>}
+            {at && !goTo(s, q) && <ol>{q.steps.slice(0, i + 1).map((t, n) => <li key={t.say} className={n < i ? 'done' : undefined}>{n < i ? t.say : askOf(s, t, post)}{n === i && (t.many ?? 1) > 1 && ` ${stepOf(s, q).now}/${t.many}`}</li>)}</ol>}
             {at && paid(q) && <span className="tag">For {paid(q)}</span>}
           </li>
         )

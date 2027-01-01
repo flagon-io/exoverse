@@ -277,7 +277,7 @@ export function Atlas({ again, onLeave }: Ways) {
     // ---------- quests
     const quests = s.begun ? open(s).map((q) => {
       const { step, now, many } = stepOf(s, q)
-      const say = goTo(s, q) ?? `${step ? askOf(step, !!post) : q.say}${many > 1 ? ` ${now}/${many}` : ''}`
+      const say = goTo(s, q) ?? `${step ? askOf(s, step, !!post) : q.say}${many > 1 ? ` ${now}/${many}` : ''}`
       const [to, sight] = [game.errand(q.id), known.led.find((l) => l.quest.id === q.id)?.at]
       const id = `quest ${q.id}`
       if (to) add({ id, kind: 'quest', name: q.name, say, at: game.hood.where(...to), near: 30 })

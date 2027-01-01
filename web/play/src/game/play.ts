@@ -472,7 +472,10 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const jetted = startLift(true)
   const season = startSeason(v.scene, hood, monuments, sound, model.root)
   const skulks = startSkulks(v.scene, hood, sound)
-  if (process.env.NODE_ENV !== 'production') Object.assign(window, { walk_: { lift, push, support, walk, isOpen, air }, scene_: v.scene, chores_: () => chores, chalk_: () => chalk, opener_: opener, puddles_: { ...puddles, at: () => w, back: () => Object.assign(w, { x: 0, z: 75, y: 0 }) }, gate_: gate, taps_: () => taps, stops_: () => stops, stores_: () => stores, monuments_: () => monuments, bureaus_: () => bureaus, mail_: () => mail, lab_: () => lab, decor_: () => decor, perks_: () => perks, season_: season, skulks_: skulks, things_: () => home_.around(), ball_: () => toys.ball, did_: did, off_: leaveEarth, sail, daylight, go: (x: number, y: number, z: number, a = 0, b = 0) => ([w.x, w.y, w.z, w.vy, height, yaw, pitch] = [x, y, z, 0, y, a, b]), hood, HOME, traffic, jobs, toys, home_, at: () => ({ w, yaw, pitch }), pets, way: () => way, bring, sitIn: (kind: Ride) => (bring(kind), sit(hood.cars.get(`own ${kind}`)!)) })
+  if (process.env.NODE_ENV !== 'production') Object.assign(window, { walk_: { lift, push, support, walk, isOpen, air }, scene_: v.scene, chores_: () => chores, chalk_: () => chalk, opener_: opener, puddles_: { ...puddles, at: () => w, back: () => Object.assign(w, { x: 0, z: 75, y: 0 }) }, gate_: gate, taps_: () => taps, stops_: () => stops, stores_: () => stores, monuments_: () => monuments, bureaus_: () => bureaus, mail_: () => mail, lab_: () => lab, decor_: () => decor, perks_: () => perks, season_: season, skulks_: skulks, things_: () => home_.around(), ball_: () => toys.ball, did_: did, off_: leaveEarth, sail, daylight, go: (x: number, y: number, z: number, a = 0, b = 0) => ([w.x, w.y, w.z, w.vy, height, yaw, pitch] = [x, y, z, 0, y, a, b]), hood, HOME, traffic, jobs, toys, home_, at: () => ({ w, yaw, pitch }), pets, way: () => way, wants_: () => wants(), bring, sitIn: (kind: Ride) => (bring(kind), sit(hood.cars.get(`own ${kind}`)!)) })
+
+  /** What the quests want one to go to next, and has a mark. */
+  const wants = (): Spot[] => (!story().begun ? [] : !driving && chores.meets().length ? chores.meets() : [...stops.where(), ...bureaus.where(), ...stores.where(), ...taps.where(), ...(driving ? [] : [...mail.where(), ...doorstep.where(), ...chores.where(), ...chalk.where(), ...lab.where(), ...(fixing() ? [[sail.where().x, sail.where().z] as Spot] : [])])])
 
   // ---------- a pin on the map, and the weather ----------
   let pin: Where | null = null
@@ -1941,7 +1944,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       return { x: w.x, z: w.z, y: w.y, yaw: driving ? driving.car.yaw : yaw, north, marks }
     },
     /** What is far away one drives to, so that stays while driving. */
-    wants: () => (!story().begun ? [] : !driving && chores.meets().length ? chores.meets() : [...stops.where(), ...bureaus.where(), ...stores.where(), ...taps.where(), ...(driving ? [] : [...mail.where(), ...doorstep.where(), ...chores.where(), ...chalk.where(), ...lab.where(), ...(fixing() ? [[sail.where().x, sail.where().z] as Spot] : [])])]),
+    wants,
     mine: () => mine.filter((c) => c !== driving?.car).map((c) => ({ name: c.kind && c.kind !== 'car' ? rideOf(c.kind).name : 'Your car', x: c.x, z: c.z })),
     pin: () => pin && hood.scene(pin),
     drive: () => (pin && way.length > 1 ? longOf(way) : null),

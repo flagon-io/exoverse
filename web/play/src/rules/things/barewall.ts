@@ -11,9 +11,10 @@ export type Spot = { x: number; y: number; z: number; /** Degrees clockwise; at 
 export const [WIDE, HIGH] = [4.6, 7.4]
 const NEAR = 7
 
-/** The doors of a home, as things on its walls: a shut one is as flat as a wall, and somebody will want to use it. at: where the home stands. */
+/** The doors of a home, as things on its walls: a shut one is as flat as a wall, and somebody will want to use it.
+ *  As thick as the wall they hang in the middle of, or they would count as what is on its other side. at: where the home stands. */
 export const doorsOf = ({ DOORS }: Pick<House, 'DOORS'>, at: { x: number; z: number; turn: number } = { x: 0, z: 0, turn: 0 }): Thing[] =>
-  DOORS.map((d) => { const [x, z] = turned(at.x, at.z, at.turn, turned(d.x, d.z, d.closed, [d.width / 2, 0])); return { kind: 'door', x, y: d.y, z, w: d.width, d: 0.2, h: d.high, turn: d.closed + at.turn } })
+  DOORS.map((d) => { const [x, z] = turned(at.x, at.z, at.turn, turned(d.x, d.z, d.closed, [d.width / 2, 0])); return { kind: 'door', x, y: d.y, z, w: d.width, d: 0.9, h: d.high, turn: d.closed + at.turn } })
 /** How far it is to a wall that way, to a hair. */
 function reach(x: number, y: number, z: number, u: number, v: number, most: number): number | null {
   for (let k = 0; k < most; k += 0.12) {
@@ -69,11 +70,14 @@ export function fit(x: number, z: number, floor: number, yaw: number, things: Th
   }
   return { at: { x: cx, y: floor, z: cz, turn }, why: '' }
 }
-/** A bare wall, as close as can be to where the chalk was, for whoever sees none. home: how the house is turned. */
-export function seek(things: Thing[], home: number): Spot | null {
+/** A bare wall, as close as can be to where the chalk was, for whoever sees none. home: how the house is turned. In a house full of
+ *  furniture that takes most of a second, so it stops after each place, and the game goes on with it in the next picture. */
+export function* seeking(things: Thing[], home: number): Generator<undefined, Spot | null> {
   let tight: Spot | null = null
+  // furniture stands close together, and around each of it are mostly the same places
+  const tried = new Set<string>()
   const of = (...kinds: string[]) => things.filter((t) => kinds.includes(t.kind))
-  const all = [...of('toolchest', 'garagedoor', 'mower', 'toteshelf', 'workbench', 'garagedesk'), ...of('dryer', 'washer', 'sofa', 'table', 'desk', 'bed')]
+  const all = [...of('toolchest', 'garagedoor', 'mower', 'toteshelf', 'workbench', 'garagedesk'), ...of('dryer', 'washer', 'sofa', 'table', 'desk', 'bed'), ...of('fridge', 'stove', 'bookcase', 'dresser', 'piano', 'tv', 'chair', 'plant')]
   for (const t of all) for (const far of [3, 6, 9, 13]) for (let i = 0; i < 12; i++) {
     const [x, z] = [t.x + Math.cos(i * 0.524) * far, t.z + Math.sin(i * 0.524) * far]
     if (Math.abs(support(x, z, t.y + 0.6) - t.y) > 0.5 || !air(x, t.y + 5, z)) continue
@@ -82,9 +86,18 @@ export function seek(things: Thing[], home: number): Spot | null {
     for (let k = 0.1; k < 1 && free; k += 0.08) free = air(t.x + (x - t.x) * k, t.y + 6.6, t.z + (z - t.z) * k)
     if (!free) continue
     const floor = support(x, z, t.y + 0.6)
+    const place = [x / 1.5, floor, z / 1.5].map(Math.round).join()
+    if (tried.has(place)) continue
+    tried.add(place)
+    yield
     for (let k = 0; k < 4; k++) { const { at } = fit(x, z, floor, ((-home - k * 90) * Math.PI) / 180, things, home); if (at && roomy(at)) return at; tight ??= at }
   }
   return tight
+}
+/** All of it at once. */
+export function seek(things: Thing[], home: number): Spot | null {
+  const search = seeking(things, home)
+  for (;;) { const { done, value } = search.next(); if (done) return value }
 }
 /** Whether there is room to step back and look at it: not where a car is parked right in front. */
 export function roomy(at: Spot) {

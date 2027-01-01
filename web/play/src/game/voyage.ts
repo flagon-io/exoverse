@@ -2779,7 +2779,16 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
       if (!r.air && (me.step += Math.abs(r.speed) * seconds) > 1.6) { me.step = 0; for (const u of [-3, 3]) g.prints.one(p.x + cos * u, p.z - sin * u, r.yaw, 1.6) }
       Object.assign(me, { x: p.x, y: p.y, z: p.z })
       if (Math.abs(r.speed) > 2 && !drag) yaw += Math.atan2(Math.sin(r.yaw - yaw), Math.cos(r.yaw - yaw)) * (1 - Math.exp(-1.8 * seconds))
+    } else if (g.town?.sat() && !flying) {
+      const s = g.town.sat()!
+      const k = 1 - Math.exp(-7 * seconds)
+      jet = false
+      Object.assign(me, { x: me.x + (s.x - me.x) * k, y: me.y + (s.y - 2.75 * (wishes().tall / 5.8) - (s.lie ? 1.6 : 0) - me.y) * k, z: me.z + (s.z - me.z) * k, vx: 0, vy: 0, vz: 0, grounded: true, facing: s.yaw })
+      if (!s.set) { const off = Math.atan2(Math.sin(s.yaw - yaw), Math.cos(s.yaw - yaw)); yaw += off * k; s.set = Math.abs(off) < 0.02 }
+      if (!halt && (forward || right || has('Space'))) g.town.rise()
     } else {
+      const up_ = g.town?.risen()
+      if (up_) { const [x, z] = g.town!.push(up_[0], up_[1], me.y + 2, 0.9); Object.assign(me, { x, z, y: land.height(x, z), vy: 0, grounded: true }) }
       const worn = packed && purse().jetpack
       jet = worn && !flying && !halt && !!has('Space')
       const drift = worn && !flying && !me.grounded
@@ -2968,7 +2977,8 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
         person.root.rotation.set(0, facing, 0)
         person.root.visible = Math.hypot(film.from[0] - x, film.from[1] - y - 5.4, film.from[2] - z) > 3.2
       }
-      person.stride(seconds, Math.hypot(me.vx, me.vz), me.grounded)
+      if (g.town?.sat() && !film?.stands) person.sit()
+      else person.stride(seconds, Math.hypot(me.vx, me.vz), me.grounded)
       if (hand.full()) person.hold(pitch)
     }
     perks.tick(seconds, { scene: g.scene, person, looks: myself()?.looks ?? undefined, x: me.x, y: me.y, z: me.z, facing: me.facing, yaw, vx: me.vx, vy: me.vy, vz: me.vz, grounded: me.grounded, afoot: !aboard && !ride && !flying, seen: person.root.visible, size: 1, eyes: eyes.position, gaze: yaw, floor: (a, b) => land.height(a, b), bowl: bowl.visible ? bowl.position.y + BOWL : 0, pack: !airy || (packed && purse().jetpack) })
@@ -3189,7 +3199,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
   setVoyage({ strip: around_, site: () => on?.site.id ?? null, go, at: () => { const h = where.get(anchor)!; return { from: [zero[0] + h[0] + own[0], zero[1] + h[1] + own[1], zero[2] + h[2] + own[2]], on: anchor, course: helm?.course ?? null, wheel: !!helm && !guest } }, setCourse, goHome: () => goHome(), call: callShip, arrival: () => arriving('Folding space'), resume: () => (sound.wake(), setHud({ over: null }), matchMedia('(hover: hover)').matches && grab()) })
   setHud({ over: null, driving: null, job: null, lot: null, air: null, armed: !!first })
   if (!first && !bound.ship) note('W to fly, W twice to rush, the mouse to steer. T turns time faster', 'space')
-  if (process.env.NODE_ENV !== 'production') Object.assign(window, { trip: { opener_: opener, gate_: gate, course_: setCourse, off: (id: BodyId) => minus(where.get(id)!, where.get(anchor)!), helm: () => helm, jump: () => jump, fly: (s: Sailing) => board(s), sailing, set: (o: V3) => (own = o), dots, space, go, act, me, state: () => ({ anchor, own, k, yaw, pitch, aimed, spot, on: on?.site.id, ride: !!ride }), all: () => all, bare: () => bare.length, sight: () => sight, deep, wildlife: () => on?.wildlife, aim: (a: number, b: number) => ([yaw, pitch] = [a, b]), put: (x: number, z: number) => Object.assign(me, { x, z }), grow: (n: number) => (k = n), view: (b: boolean) => (behind = b), fire: (a: boolean, b = false) => void ([firing, aiming] = [a, b]), near: () => on?.finds, on: () => on, town: () => on?.town, cut: (b: boolean) => (cutting_ = b) } })
+  if (process.env.NODE_ENV !== 'production') Object.assign(window, { trip: { marks: () => around_()?.marks, opener_: opener, gate_: gate, course_: setCourse, off: (id: BodyId) => minus(where.get(id)!, where.get(anchor)!), helm: () => helm, jump: () => jump, fly: (s: Sailing) => board(s), sailing, set: (o: V3) => (own = o), dots, space, go, act, me, state: () => ({ anchor, own, k, yaw, pitch, aimed, spot, on: on?.site.id, ride: !!ride }), all: () => all, bare: () => bare.length, sight: () => sight, deep, wildlife: () => on?.wildlife, aim: (a: number, b: number) => ([yaw, pitch] = [a, b]), put: (x: number, z: number) => Object.assign(me, { x, z }), grow: (n: number) => (k = n), view: (b: boolean) => (behind = b), fire: (a: boolean, b = false) => void ([firing, aiming] = [a, b]), near: () => on?.finds, on: () => on, town: () => on?.town, cut: (b: boolean) => (cutting_ = b) } })
   }
   function rest() {
     drops()

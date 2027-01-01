@@ -173,7 +173,7 @@ export const checkout: Maker = (s, a) => {
   s.wall(-HALF + 9, -84, 4.6, 23, 4.5)
   s.act(-HALF + 14, -84, 5, 'E: ring the bell', () => { a.sound.sing(1568, 0.7, 0.7); s.later(1.1, () => say(pick(['Something in the wall rolls over, and sleeps on', 'A bell answers, further in. Nobody has built anything there yet', 'Room 12 is ready. Room 12 was here a moment ago']))) })
   // somewhere to sit
-  for (const [x, z, t, c] of [[-11, -84, Math.PI / 2, '#2f8f83'], [11, -84, -Math.PI / 2, '#2f8f83'], [0, -91, 0, '#e8a33d']] as const) { still.put(sofa(c), x, 0.34, z, t); s.put(new T.Group(), x, z, 0, 3.4) }
+  for (const [x, z, t, c] of [[-11, -84, Math.PI / 2, '#2f8f83'], [11, -84, -Math.PI / 2, '#2f8f83'], [0, -91, 0, '#e8a33d']] as const) { still.put(sofa(c), x, 0.34, z, t); s.put(new T.Group(), x, z, 0, 3.4); s.sits({ kind: 'sofa', x, y: s.high(x, z) + 0.34, z, w: 11.2, d: 4.4, h: 4.6, turn: (-t * 180) / Math.PI }, 2.5) }
   still.put((q) => { can(q, 0, 0.34, 0, 0.5, 1.7, paint(BRASS), 10); can(q, 0, 2, 0, 3, 0.3, paint('#f0e2c6'), 22); flat(q, -1.7, 2.36, 0.8, 1.6, 1.4, paint('#d5402f')); flat(q, 0.2, 2.36, 1.2, 1.7, 2.2, CHALK) }, 0, 0, -83)
   s.put(new T.Group(), 0, -83, 0, 2.6)
   for (const [x, z] of [[-41, -109], [41, -64], [-41, -62]]) { still.put(palm, x, 0.14, z, x); s.put(new T.Group(), x, z, 0, 1.4) }

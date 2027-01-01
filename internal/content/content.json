@@ -6192,6 +6192,7 @@
     },
     {
      "say": "Buy a spark plug. A shop has them, or order one on a computer",
+     "wait": "Gus brings the spark plug. Open the parcel at your front door",
      "on": [
       "bought:plug"
      ],
@@ -6478,7 +6479,7 @@
    ],
    "steps": [
     {
-     "say": "Press M, pick a place that has stamped your hand, and shoot a blue door onto a wall",
+     "say": "Shoot a blue door onto a wall, walk in, and pick a place that has stamped your hand",
      "on": [
       "blue"
      ],
@@ -8415,7 +8416,7 @@
      "on": [
       "claim:number"
      ],
-     "then": "So that is what the signs say. It is not a number. It is NOT PICKED UP. It is on the suitcase in Rome, and on the blue glass in your portal gun. Tilda broke that off an old gate, and the gate had been lying in the ground since before there were people. Nobody ever came to get it"
+     "then": "So that is what the signs say. It is not a number. It is NOT PICKED UP. It is on the suitcase in Rome, and on the blue glass in your portal gun. Tilda broke that off an old gate, and the gate had been lying in the ground for as long as there have been people. Somebody left it there, and nobody ever came to get it"
     },
     {
      "say": "Take what was held for you",

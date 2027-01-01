@@ -238,6 +238,8 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
       sound.click()
       return say(l.to ? 'Going up' : 'Going down', 'use')
     }
+    // whoever wants the computer puts the book down first, or it would be in front of the screen
+    if (how === 'desk' && book) { book.dispose(); book = null }
     // at a desk that is up one works on one's feet
     if (how === 'desk' && (t.kind === 'arcade' || liftOf(t.key) > 0.5)) return stand(t)
     if (how === 'desk') {

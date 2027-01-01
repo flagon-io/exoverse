@@ -35,7 +35,7 @@ const GREETS = [
 const GIVES = [
   'Look at my hands. They shake these days. So you had better have your own, and look after it.',
   'It shoots blue. Blue takes you home from anywhere, and to every gate that has stamped your hand. It doesn’t run out. But a gate you have never been to won’t know you.',
-  'Press M, pick one, and shoot. My door upstairs stays open without me: I put a brick in it. Don’t move the brick.',
+  'Shoot at a wall, walk in, and pick one. My door upstairs stays open without me: I put a brick in it. Don’t move the brick.',
   'And not a word. Until lunch there was one of these. Now there are two, and that is one more than I know how to hide.',
 ]
 const AFTER = ['Go on. Shoot something. Not the kettle.', 'Mine is a little jealous. It will get over it.', 'I made the grip a bit smaller. I looked at your mugs.']

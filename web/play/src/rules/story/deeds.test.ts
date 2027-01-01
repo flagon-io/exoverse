@@ -4,7 +4,7 @@ import { ALL_FLUIDS, FLUIDS, fluidFor, noPortal, reachTo, TANK } from '../things
 import { ALL_GOODS } from '../things/goods'
 import { mainline } from './mainline.fixture'
 import { dayOf, HOURLY, offer, orders } from './money'
-import { type Made, GODLY, NEW, PARTS, POCKETS, QUESTS, type Story } from './story'
+import { type Made, GODLY, NEW, PARTS, POCKETS, QUESTS, type Story, wants } from './story'
 
 const go = (s: Story, ...all: Deed[]) => all.reduce((now, d) => after(now, d, Math.floor(Date.now() / 1000))?.story ?? now, s)
 const tell = (what: string): Deed => ({ do: 'tell', what, many: 1 })
@@ -160,7 +160,10 @@ test('orders ask for what one can get, pay better than the counter, and are done
   const [o] = orders(armed, T)
   const s: Story = { ...armed, cash: 0, goods: { [o.good]: o.many + 1 } }
   const done = after(s, { do: 'order', day: dayOf(T), n: o.n }, T)!.story
-  expect([done.cash, done.goods]).toEqual([o.pays, { [o.good]: 1 }])
+  expect([done.cash, done.goods, done.tally.sold]).toEqual([o.pays, { [o.good]: 1 }, o.many])
+  // whoever has to sell something has done so with that
+  const asked: Story = { ...s, done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'bureau')).map((q) => q.id), at: { bureau: [1, 1, 1] } }
+  expect([asked, after(asked, { do: 'order', day: dayOf(T), n: o.n }, T)!.story].map((a) => wants(a, 'sold'))).toEqual([true, false])
   expect(after({ ...done, goods: s.goods }, { do: 'order', day: dayOf(T), n: o.n }, T)).toBe(null)
   expect(after(s, { do: 'order', day: dayOf(T) - 1, n: o.n }, T)).toBe(null)
   expect(orders(done, T)[0].done && !orders(done, T + 86_400)[0].done).toBe(true)

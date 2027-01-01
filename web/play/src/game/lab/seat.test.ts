@@ -59,3 +59,37 @@ it('has a door with a seat behind it, which one walks into and comes back out of
   told = upTo('row', { done: [...upTo('row').done, 'row', 'opening', 'mess'] })
   expect(way(build('lab'))).toBeUndefined()
 }, 120_000)
+
+it('has a couch and an armchair that one sits down on as one does at home', async () => {
+  browser()
+  const { startTown } = await import('@/game/places/towns')
+  const { labItems } = await import('@/state/labstore')
+  const { seat, useOf } = await import('@/rules/home/uses')
+  const eyes = { x: 0, y: 5.4, z: 14, yaw: 0, afoot: true }
+  const around = { go() {}, home() {}, leave() {}, back() {}, docked: () => false, to() {}, sound: new Proxy({}, { get: () => () => {} }), eyes: () => eyes, who: 1 } as unknown as Around
+  told = upTo('bureau')
+  const lab = startTown(new T.Scene(), siteNamed('lab')!, { height: () => 0, dark: () => 0 } as never, around)!
+  const seats = labItems().filter((i) => useOf(i.kind) === 'sit')
+  expect(seats.map((i) => i.kind)).toEqual(expect.arrayContaining(['sofa', 'armchair']))
+  for (const i of seats) {
+    // from in front of it, looking at it
+    const a = (i.turn * Math.PI) / 180
+    const [x, z] = [i.x - Math.sin(a) * (i.d / 2 + 1.5), i.z + Math.cos(a) * (i.d / 2 + 1.5)]
+    Object.assign(eyes, { x, z, yaw: Math.atan2(x - i.x, z - i.z) })
+    lab.tick(x, z, 0.05, true, eyes.yaw)
+    expect(lab.hint(), i.kind).toBe('E: sit down')
+    expect(lab.use()).toBe(true)
+    const sat = lab.sat()!
+    expect(Math.hypot(sat.x - i.x, sat.z - i.z)).toBeLessThan(i.w / 2)
+    expect(sat.y).toBeCloseTo(i.y + seat(i, [0, 0]).y)
+    // with one's back to the back of it
+    expect(-Math.sin(sat.yaw) * (x - i.x) - Math.cos(sat.yaw) * (z - i.z)).toBeGreaterThan(0)
+    expect(lab.hint()).toBe('E: get up')
+    lab.use()
+    expect(lab.sat()).toBeNull()
+    const [u, v] = lab.risen()!
+    // and nobody ends up in something else, but for a step aside
+    const [p, q] = lab.push(u, v, 0, 0.9)
+    expect(Math.hypot(p - u, q - v), i.kind).toBeLessThan(1)
+  }
+}, 120_000)

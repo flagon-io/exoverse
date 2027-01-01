@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { BLUEPRINT } from '../home/blueprint.schema'
 import { known } from '../home/furniture'
-import { CLOSET, doorOutline, FIXED, floorAt, floorsAt, GALLERY, HALL, hasDoor, hasSeat, KEEP, kept, LAB, labProblem, landingOf, polar, REACH, reachOf, roomOf, ROOMS, SEAT, STAGE, STAIR, type StationId, STATIONS, stationOf, within } from './labplan'
+import { below, CLOSET, doorOutline, FIXED, floorAt, floorsAt, GALLERY, HALL, hasDoor, hasSeat, inLab, KEEP, kept, LAB, labProblem, landingOf, polar, REACH, reachOf, roomOf, ROOMS, SEAT, STAGE, STAIR, type StationId, STATIONS, stationOf, within } from './labplan'
 import { original, outlineOf, overlap } from '../home/layout'
 import { NEW, QUESTS } from '../story/story'
 
@@ -96,4 +96,12 @@ test('there is a door for the seat for as long as somebody needs it, and then a 
 })
 test('nothing of the seed stands where it has to stay clear', () => {
   for (const i of ITEMS.filter((o) => o.kind !== 'labgate')) expect(FIXED.some((f) => overlap(outlineOf(i, 0.12), f)), i.key).toBe(false)
+})
+test('whatever a step says is in the lab has a mark there, and one on the hatch', () => {
+  // a page of the notebook is pinned wherever one is
+  const steps = QUESTS.filter((q) => !q.soon).flatMap((q) => q.steps).filter((t) => /\b(in|into|to) your lab\b/.test(t.say))
+  expect(steps.length).toBeGreaterThan(8)
+  expect(steps.filter((t) => !t.on.some((on) => inLab(on) || on.startsWith('idea:'))).map((t) => [t.say, t.on])).toEqual([])
+  const before = (id: string) => ({ ...NEW, begun: true, done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === id)).map((q) => q.id) })
+  expect([below(before('gun')), below(before('mail0'))]).toEqual([true, false])
 })

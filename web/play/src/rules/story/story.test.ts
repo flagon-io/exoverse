@@ -8,7 +8,7 @@ import { numberOf } from './episodes'
 import { BUILT, WORLD } from './journey'
 import { holders, MESS, PLACE_OF, SCULPTOR, statue } from './trail'
 import { ASIDE } from './aside'
-import { built, carried, choresLeft, doorNeeds, doorTo, errand, errandNeeds, FIRST, flies, GODLY, left, make, move, NEW, open, PARTS, plugged, POCKETS, QUESTS, ROOM, rode, roomAtHome, shut, type Story, stepOf, tell, WRECK } from './story'
+import { askOf, built, carried, choresLeft, doorNeeds, doorTo, errand, errandNeeds, FIRST, flies, GODLY, left, make, move, NEW, open, PARTS, plugged, POCKETS, QUESTS, ROOM, rode, roomAtHome, shut, type Story, stepOf, tell, WRECK } from './story'
 
 const start: Story = { ...NEW, begun: true }
 /** With the cutter in hand, and all of the ordinary day behind. */
@@ -34,6 +34,15 @@ test('one thing leads to the next, and never to more than three at once', () => 
   }
   expect(ids(s)).toEqual(['yard'])
   expect(ids(run(start, ...upTo('blower')))).toEqual(['blower'])
+})
+test('what has been ordered is waited for, and not asked for again', () => {
+  const buy = QUESTS.find((q) => q.id === 'blower')!.steps.find((t) => t.on.includes('bought:plug'))!
+  expect(askOf(start, buy, true)).toBe(buy.say)
+  expect(askOf(start, buy, false)).toBe(buy.say)
+  expect(askOf({ ...start, parcels: [{ what: 'plug', due: 0 }] }, buy, true)).toBe(buy.wait)
+  const letter = QUESTS.find((q) => q.id === 'blower')!.steps[0]
+  expect(askOf(start, letter, false)).toBe(letter.wait)
+  expect(askOf(start, letter, true)).toBe(letter.say)
 })
 test('the car waits for the chores, and is there before the first errand to a shop', () => {
   let s = run(start, ...BREAKFAST)

@@ -8,7 +8,7 @@
 import { turned } from '../home/house'
 import { type Item, original, outlineOf, overlap } from '../home/layout'
 import type { Plan, Point } from '../home/plan'
-import { open as begun, past, type Story } from '../story/story'
+import { open as begun, past, stepOf, type Story, UNDER } from '../story/story'
 
 /** The hall: from its middle to its wall, how high the wall goes up before the dome begins, and how high the dome is over that. */
 export const HALL = { r: 40, wall: 23, dome: 27 } as const
@@ -119,6 +119,19 @@ export const KEEP: Partial<Record<StationId, string>> = {
 export const REACH: Record<StationId, Point> = {
   gate: [0, 4.6], bench: [0, 6.6], store: [0, 4.6], machine: [0, 9.6], ring: [0, 9.6], taps: [0, 4.6], jar: [0, 3.8], finds: [0, 4.4], tank: [0, 5.6], screens: [0, 5], kettle: [0, 3.6], board: [0, 4],
 }
+const ASKED: [on: RegExp, at: StationId | DoorId][] = [
+  [/^(store|take)$/, 'store'], [/^(made|brew)(:|$)|^(bench:look|gun:take)$/, 'bench'], [/^(drained$|tarp(:|$)|still:)/, 'machine'], [/^(ring:.*|land:downstairs)$/, 'ring'],
+  [/^mother:/, 'mother'], [/^grow:/, 'greenhouse'], [/^mix:/, 'range'], [new RegExp(`^(${BEHIND.join('|')})$`), SEAT.id],
+]
+/** Where in here one does what a step asks for, if it is in here. */
+export const askedAt = (on: string) => ASKED.find(([is]) => is.test(on))?.[1] ?? null
+const asks = (s: Story) => begun(s).flatMap((q) => stepOf(s, q).step?.on ?? [])
+/** What the story wants in here next, and where. */
+export const taskIn = (s: Story): { on: string; at: StationId | DoorId } | null => { for (const on of asks(s)) { const at = askedAt(on); if (at) return { on, at } } return null }
+/** What is done in the lab. The funnel has a mark of its own down there (labstop.ts). */
+export const inLab = (on: string) => on === `land:${UNDER.site}` || on === 'red:blue' || on === 'leave' || !!askedAt(on)
+/** Whether the story has something to do down here. What has to be put away can go into a locker upstairs as well. */
+export const below = (s: Story) => asks(s).some((on) => on !== 'store' && inLab(on))
 export const stationOf = (items: readonly Item[], id: StationId) => items.find((i) => i.key === STATIONS[id])
 export const reachOf = (i: Item, id: StationId): Point => turned(i.x, i.z, i.turn, REACH[id])
 /** Where one steps out of the gate, as one stands: turn is the way one looks, as for furniture. */

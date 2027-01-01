@@ -357,7 +357,7 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
             did(`stamp:${u.id}`)
             note(known ? 'Another stamp, on top of the first one. It has to be official' : 'A stamp on your hand. It does not wash off')
           }
-          // whoever had that door open before it was time only has to go in
+          // it is over once one is in there and sees it, whenever that door was opened
           if (u.open && z < PART && step('bureau') === 4 && time - said > 3) { said = time; did('bureau:back') }
           if (u.capital?.here && step('capital') === 0) did('capital')
           if (u.capital?.here && !story().been.includes(`capital:${u.capital.region}`)) did(`capital:${u.capital.region}`)
@@ -392,8 +392,8 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
         ground(u)
         sound.clang(6)
         aim = null
-        if (step('bureau') === 4) did('bureau:back')
-        else if (step('bureau') === 2) note('The clerk coughs. Perhaps ask first')
+        // what is in there counts once one stands in front of it
+        if (step('bureau') === 2) note('The clerk coughs. Perhaps ask first')
         else if (step('bureau') === 3) note('The clerk coughs. Customers first, then closets')
       }
       return true
@@ -402,7 +402,13 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
       const all = [...up.values()]
       // the closest one, or the capital's for whoever is there already
       const to = waitsFor(story(), CLERK).length ? all.filter((u) => !Number.isNaN(u.spot[0])).sort((a, b) => far_(a) - far_(b))[0] : step('bureau') > 0 ? all[0] : step('capital') >= 0 ? all.find((u) => u.capital?.here) : null
-      return to && !Number.isNaN(to.spot[0]) ? [to.spot] : []
+      if (!to || Number.isNaN(to.spot[0])) return []
+      // in there it is one of two things: whoever stands at the counter, or the door behind them
+      const i = step('bureau')
+      if (i < 2) return [to.spot]
+      const [a, b] = i < 4 ? [-3, -1.4] : to.open ? [FRAME.x, FRAME.z] : [(DOOR.from + DOOR.to) / 2, PART]
+      const t = (to.turn * Math.PI) / 180
+      return [[to.spot[0] + a * Math.cos(t) - b * Math.sin(t), to.spot[1] + a * Math.sin(t) + b * Math.cos(t)]]
     },
     all: () => [...up.values()].map((u) => u.spot).filter((p) => !Number.isNaN(p[0])),
     shift([x, z]) { for (const u of up.values()) u.spot = [u.spot[0] - x, u.spot[1] - z] },

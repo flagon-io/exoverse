@@ -3,7 +3,7 @@
  * wherever they wanted it, on any bare wall, and only they see it.
  */
 import * as T from 'three'
-import { doorsOf, fit, HIGH, roomy, seek, type Spot, WIDE } from '@/rules/things/barewall'
+import { doorsOf, fit, HIGH, roomy, seeking, type Spot, WIDE } from '@/rules/things/barewall'
 import { LOST, wants } from '@/rules/story/story'
 import { HOME, turned } from '@/rules/home/house'
 import type { Item } from '@/rules/home/layout'
@@ -153,6 +153,7 @@ export function startChalk(scene: T.Scene, hood: Neighborhood, items: Item[], so
   let guide: Spot | null = null
   let sought = ''
   let again = 0
+  let search: ReturnType<typeof seeking> | null = null
   const cross = chalked(1.5, 1.5, 200, [[[30, 35], [170, 165]], [[165, 30], [35, 172]]], 13)
   cross.to(1)
   cross.mesh.position.set(0, 4.6, 0.05)
@@ -240,10 +241,12 @@ export function startChalk(scene: T.Scene, hood: Neighborhood, items: Item[], so
         wall = ready() && !drawing && eyes.afoot && at_home && Math.abs(eyes.pitch) < 0.7 ? fit(eyes.x, eyes.z, floor, eyes.yaw, onWalls(), home.turn) : { at: null, why: '' }
         const key = `${home.x} ${home.z} ${wanting()}`
         // somebody may have parked in front of it since
-        if (at_home && (key !== sought || (wanting() && time > again && !(guide && roomy(guide))))) { sought = key; again = time + 4; guide = wanting() ? seek(onWalls(), home.turn) : null }
+        if (at_home && (key !== sought || (wanting() && !search && time > again && !(guide && roomy(guide))))) { sought = key; again = time + 4; search = wanting() ? seeking(onWalls(), home.turn) : null; if (!search) guide = null }
         mark.visible = !!guide && !drawing
         if (guide) place(mark, guide)
       }
+      // three thousandths of a second of every picture, until it is found
+      for (const end = performance.now() + 3; search && performance.now() < end;) { const { done, value } = search.next(); if (done) { search = null; guide = value; look = 0 } }
       if (drawing && door) {
         drawing += seconds
         door.o.draw(drawing / TAKES)
@@ -261,6 +264,7 @@ export function startChalk(scene: T.Scene, hood: Neighborhood, items: Item[], so
     },
     shift([x, z]: readonly [number, number]) {
       home = { ...home, x: home.x - x, z: home.z - z }
+      if (search) { search = null; sought = '' }
       for (const at of [door?.at, guide]) if (at) { at.x -= x; at.z -= z }
       if (door) place(door.o.root, door.at)
       shown = drawing ? shown : JSON.stringify([story().chalk, home])

@@ -506,8 +506,10 @@ function doing(s: Story, d: Deed, now: number): Outcome | null {
       const o = d.day === day ? orders(s, now).find((o) => o.n === d.n) : null
       if (shut(s) || !o || o.done || (s.goods[o.good] ?? 0) < o.many) return null
       out.story = { ...s, goods: plus(s.goods, { [o.good]: o.many }, -1), cash: s.cash + o.pays, orders: { day, done: [...(s.orders.day === day ? s.orders.done : []), d.n] } }
-      out.story = more(out.story, 'orders')
+      // an order is a sale as well, only a better one
+      out.story = more(more(out.story, 'orders'), 'sold', o.many)
       say('order')
+      say('sold')
       return out
     }
     case 'find': {

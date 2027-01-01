@@ -7,9 +7,8 @@ import * as T from 'three'
 import { HALF, MID, OPEN } from '@/rules/home/dig'
 import { PAD } from '@/rules/home/hatch'
 import type { Item } from '@/rules/home/layout'
-import { BEHIND } from '@/rules/lab/labplan'
 import type { Point } from '@/rules/home/plan'
-import { digs, QUESTS, type Placed, type Story, UNDER, wants } from '@/rules/story/story'
+import { digs, QUESTS, type Placed, type Story } from '@/rules/story/story'
 import { unheard } from '@/rules/people/voices'
 import { type Down, downOf, type Eyes, lookedAt } from '@/scene/homes/around'
 import { GROUND } from '@/scene/earth/grass'
@@ -23,8 +22,6 @@ import { GOO } from '@/game/places/towns'
 const FROM = QUESTS.find((q) => q.steps.some((t) => t.on.includes('hatch:place')))
 /** It opens for whoever Tilda has given it to, once she has. */
 export const opens = (s: Story) => digs(s) && !(FROM && unheard(s, FROM))
-/** Whether the story has something to do in the lab. */
-export const below = (s: Story) => [`land:${UNDER.site}`, 'take', 'tarp:read', 'tarp', 'still:note', 'still:valve', 'ring:left', 'ring:right', 'ring:face', 'ring:dial', ...BEHIND].some((o) => wants(s, o))
 
 // ---------- the way back ----------
 let coming = false

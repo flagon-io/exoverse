@@ -4,6 +4,7 @@ import type { Point } from '@/rules/home/plan'
 import type { Site, V3 } from '@/rules/space/planets'
 import { toBox } from '@/rules/play/blaster'
 import { rect, turned } from '@/rules/home/house'
+import { seat, type Size, useOf } from '@/rules/home/uses'
 import { dice } from '@/rules/base/rough'
 import type { Met } from '@/game/hands/blaster'
 import { type Alien, buildAlien, type Form } from '@/scene/people/aliens'
@@ -133,8 +134,10 @@ function pushed(walls: Wall[], x: number, z: number, y: number, wide: number): P
   }
   return [x, z]
 }
+/** Where somebody sits or lies: their hips, which way they look, and where they end up who get up. */
+export type Sat = { x: number; y: number; z: number; yaw: number; lie: boolean; out: Point; /** Whether they have been turned to the front. Then they look where they like. */ set?: boolean }
 /** What a place has of its own, where it isn't like the others: where one comes out, and which way one looks; the way to something, for the mark over it; how far a camera gets; whose hands are tied, and why; and what is left to do when it goes away. */
-export type Own = { begin?: { x: number; y: number; z: number; yaw: number }; lead?: (me: V3, to: [x: number, z: number, y?: number][]) => [x: number, z: number, y?: number][]; clear?: (p: V3, d: V3, most: number) => number; quiet?: string; keep?: string; over?: () => void; /** How close the haze is right now, where that isn't what it always is. */ dusk?: { near: number; far: number } | null; /** How much lower one's eyes are right now, on a chair. */ low?: number; /** Whether one is where nobody could look at one from behind: in bed, or in a very low corridor. */ lies?: boolean; /** Where nothing grows by itself either, apart from around the middle. */ swept?: (x: number, z: number) => boolean; /** Where one is wanted, for the compass. */ marks?: () => { at: Point; name: string }[] }
+export type Own = { /** What one sits on right now. */ sat?: Sat | null; begin?: { x: number; y: number; z: number; yaw: number }; lead?: (me: V3, to: [x: number, z: number, y?: number][]) => [x: number, z: number, y?: number][]; clear?: (p: V3, d: V3, most: number) => number; quiet?: string; keep?: string; over?: () => void; /** How close the haze is right now, where that isn't what it always is. */ dusk?: { near: number; far: number } | null; /** How much lower one's eyes are right now, on a chair. */ low?: number; /** Whether one is where nobody could look at one from behind: in bed, or in a very low corridor. */ lies?: boolean; /** Where nothing grows by itself either, apart from around the middle. */ swept?: (x: number, z: number) => boolean; /** Where one is wanted, for the compass. */ marks?: () => { at: Point; name: string }[] }
 /** What a place is made with. */
 function stage(land: Land, seed: number) {
   const root = new T.Group()
@@ -175,6 +178,17 @@ function stage(land: Land, seed: number) {
     },
     wall: (x: number, z: number, w: number, d: number, high: number, turn = 0, low = 0) => void walls.push({ x, z, w, d, high, turn, low }),
     act: (x: number, z: number, r: number, hint: Act['hint'], what: () => void, y?: number) => void acts.push({ x, z, r, hint, do: what, y }),
+    /** Something to sit or lie on, the way one does at home. y: from where its foot is. hips: how high one sits, where it isn't built like the one at home. */
+    sits(i: Size & { x: number; y: number; z: number; turn: number }, hips?: number) {
+      const lie = useOf(i.kind) === 'lie'
+      const local = () => turned(0, 0, -i.turn, [me.x - i.x, me.z - i.z])
+      acts.push({ x: i.x, z: i.z, r: Math.max(i.w, i.d) / 2 + 3, hint: lie ? 'E: lie down' : 'E: sit down', y: i.y, do: () => {
+        const q = seat(i, local())
+        const [x, z] = turned(i.x, i.z, i.turn, [q.x, q.z])
+        const side = i.kind === 'bed' ? Math.sign(q.x || 1) * (i.w / 2 + 1.2) : q.x
+        own.sat = { x, y: i.y + (hips ?? q.y), z, yaw: Math.PI - ((i.turn + q.turn) * Math.PI) / 180, lie, out: turned(i.x, i.z, i.turn, [side, i.kind === 'bed' ? q.z : i.d / 2 + 1.2]) }
+      } })
+    },
     /** A lamp for a place under a roof, where the sun doesn't get to. */
     lamp(x: number, y: number, z: number, color: string, reach: number, bright = 1.7) {
       const l = new T.PointLight(color, Math.PI * bright, reach, 0.35)
@@ -252,6 +266,7 @@ export function* layTown(scene: T.Object3D, site: Site, land: Land, around: Arou
   let time = 0
   const footing = () => { const { y } = around.eyes(); return typeof y === 'number' ? y - (5.4 * wishes().tall) / 5.8 : Infinity }
   let near: { act?: Act; folk?: Folk } = {}
+  let up: Point | null = null
   const within = (w: Omit<Wall, 'high'>, x: number, z: number, more = 0): Point | null => {
     const q = turned(0, 0, -w.turn, [x - w.x, z - w.z])
     return Math.abs(q[0]) < w.w / 2 + more && Math.abs(q[1]) < w.d / 2 + more ? q : null
@@ -341,14 +356,21 @@ export function* layTown(scene: T.Object3D, site: Site, land: Land, around: Arou
       }
       // over a counter one sees the face of whoever is behind it, and through a wall one does not
       const [level, feet] = [s.decks.length > 0, footing()]
-      near = afoot ? meant({ x, z, yaw }, level ? s.acts.filter((a) => a.y === undefined || Math.abs(a.y - feet) < 7) : s.acts, level ? s.folk.filter((f) => Math.abs(f.alien.root.position.y - feet) < 8) : s.folk, (f) => { const d = Math.hypot(f.x - x, f.z - z); return wallAhead(s.walls, [x, eye, z], [(f.x - x) / d, 0, (f.z - z) / d], d - 1) === null }) : {}
+      near = afoot && !s.own.sat ? meant({ x, z, yaw }, level ? s.acts.filter((a) => a.y === undefined || Math.abs(a.y - feet) < 7) : s.acts, level ? s.folk.filter((f) => Math.abs(f.alien.root.position.y - feet) < 8) : s.folk, (f) => { const d = Math.hypot(f.x - x, f.z - z); return wallAhead(s.walls, [x, eye, z], [(f.x - x) / d, 0, (f.z - z) / d], d - 1) === null }) : {}
     },
-    hint: () => (near.act ? (typeof near.act.hint === 'string' ? near.act.hint : near.act.hint()) : near.folk ? near.folk.sells?.hint ?? `E: talk to ${near.folk.name.replace(/^(The|A|Whoever|Somebody)\b/, (w) => w.toLowerCase())}` : (s.hints.map((h) => h()).find((h) => !!h) ?? null)),
+    hint: () => (s.own.sat ? 'E: get up' : near.act ? (typeof near.act.hint === 'string' ? near.act.hint : near.act.hint()) : near.folk ? near.folk.sells?.hint ?? `E: talk to ${near.folk.name.replace(/^(The|A|Whoever|Somebody)\b/, (w) => w.toLowerCase())}` : (s.hints.map((h) => h()).find((h) => !!h) ?? null)),
     /** Whoever has something to sell, close enough to be given something. */
     keeper: () => { const f = near.folk; return f?.sells ? () => { f.talk = 2.4; return `${f.name} has never been given anything. They put it in the window, not for sale` } : null },
+    /** What one sits on. */
+    sat: () => s.own.sat ?? null,
+    /** Gets up, which whoever walks off does as well. */
+    rise(): Point | null { const out = s.own.sat?.out ?? null; s.own.sat = null; return (up = out) },
+    /** Where somebody has just got up to, once. */
+    risen(): Point | null { const at = up; up = null; return at },
     /** E. Says whether anything came of it. */
     use(): boolean {
-      if (near.act) return near.act.do(), true
+      if (s.own.sat) return this.rise(), true
+      if (near.act) { near.act.do(); if (s.own.sat) around.sound.step(true, false); return true }
       const f = near.folk
       if (!f) return false
       // whoever has something to sell says what there is to say over the counter

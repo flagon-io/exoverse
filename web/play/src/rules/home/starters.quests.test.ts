@@ -215,6 +215,8 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
     expect(at).not.toBeNull()
     expect(roomy(at!)).toBe(true)
     expect(near(at, 2.5)).toBe(true)
+    // and not half of it over a door that happens to be shut
+    expect(doorsOf(house).filter((d) => Math.abs(d.y - at!.y) < 3 && Math.hypot(d.x - at!.x, d.z - at!.z) < 2.5).map((d) => [d.x, d.z])).toEqual([])
   })
   it('has a locker with STORAGE on it that one can get to, by the tools', () => {
     const { where, item } = lockerOf(house, items, wayDown(house, items))

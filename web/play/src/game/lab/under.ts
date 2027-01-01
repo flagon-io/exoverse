@@ -6,7 +6,8 @@
 import * as T from 'three'
 import { beenTo } from '@/rules/story/achievements'
 import { parts } from '@/rules/home/furniture'
-import { BEHIND, type DoorId, doorOf, floorsAt, GALLERY, HALL, hasDoor, hasSeat, inward, kept, landingOf, NICHE, polar, reachOf, REACH, ROOMS, SEAT, STATIONS, type StationId, stationOf, within } from '@/rules/lab/labplan'
+import { useOf } from '@/rules/home/uses'
+import { taskIn, type DoorId, doorOf, floorsAt, GALLERY, HALL, hasDoor, hasSeat, inward, kept, landingOf, NICHE, polar, reachOf, REACH, ROOMS, SEAT, STATIONS, type StationId, stationOf, within } from '@/rules/lab/labplan'
 import { placeFunnel, placeGlass } from '@/rules/lab/labstop'
 import { FRONT_PARTS, GATE } from '@/rules/lab/labware'
 import { markOf, type ShadeId, SHADES } from '@/rules/things/palette'
@@ -37,14 +38,6 @@ export { startFarEnd } from './labring'
 /** Which lamps the light in each piece belongs to. */
 const WAKES: Record<string, number> = { labgate: ROW.gate, labbench: ROW.bench, labdrawers: ROW.store, labfinds: ROW.finds, labtank: ROW.finds, labscreens: ROW.finds, labkettle: ROW.low }
 const ALL_MIXES = (Object.keys(SHADES) as ShadeId[]).map(markOf)
-/** What a quest may ask for in here, and where that is. */
-const ASKED: [on: string, at: StationId | DoorId][] = [
-  ['store', 'store'], ['take', 'store'], ['bench:look', 'bench'], ['gun:take', 'bench'], ['made', 'bench'], ['made:camp', 'bench'], ['made:starter', 'bench'], ['made:burner', 'bench'],
-  ...['drained', 'tarp:read', 'tarp', 'still:note', 'still:valve'].map((o): [string, StationId] => [o, 'machine']), ...['ring:left', 'ring:right', 'ring:face', 'ring:dial', 'land:downstairs'].map((o): [string, StationId] => [o, 'ring']),
-  ['mother:shelf', 'mother'], ['mother:green', 'mother'], ['grow:sown', 'greenhouse'], ['grow:wet', 'greenhouse'], ['grow:picked', 'greenhouse'],
-  ...ALL_MIXES.map((o): [string, DoorId] => [o, 'range']),
-  ...BEHIND.map((o): [string, DoorId] => [o, SEAT.id]),
-]
 const NAMES: Partial<Record<StationId | DoorId, string>> = { store: 'The drawers', bench: 'The workbench', machine: 'The big machine', ring: 'The ring', dock: 'A new door', mother: 'Mother’s room', greenhouse: 'The greenhouse', range: 'The range', seat: SEAT.name }
 
 /** What there is to say about a door that comes by itself. */
@@ -113,6 +106,7 @@ export const under: Maker = function* (s, { go, home, to, eyes, sound, wanted })
   rows.build()
   const own = (i: Item) => { const g = seat(new T.Group(), i); root.add(g); return g }
   const act = (id: StationId, r: number, hint: string | (() => string), what: () => void) => { const i = at(id); if (!i) return; const [x, z] = reachOf(i, id); s.act(x, z, r, hint, what, i.y) }
+  for (const i of items) if (['sit', 'lie'].includes(useOf(i.kind) ?? '')) s.sits(i)
   const day = at('bench') ? startYourGun(s, at('bench')!, sound) : null
   const store = at('store') && buildDrawers(own(at('store')!), at('store')!, sound)
   const bench = at('bench') && buildBench(own(at('bench')!), at('bench')!, rows)
@@ -238,8 +232,9 @@ export const under: Maker = function* (s, { go, home, to, eyes, sound, wanted })
   function find() {
     asks = null
     if (timeOf('lab-wakes') !== null || !begun) return
-    const [on, there] = ASKED.find(([o]) => wants(story(), o)) ?? []
-    if (!on || !there) return
+    const what = taskIn(story())
+    if (!what) return
+    const { on, at: there } = what
     // a color goes into the gun first, and that happens at the taps
     const id = there === 'range' && !ALL_MIXES.some((o) => wants(story(), o) && o === `mix:${loaded()?.id}`) ? 'ring' : there
     const name = on === 'gun:take' ? 'Tilda' : id !== there ? 'The taps' : NAMES[id] ?? ''

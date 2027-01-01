@@ -1124,8 +1124,11 @@ func after(s Story, d Deed, now int64) (*Outcome, bool) {
 		}
 		done.Done = append(done.Done, d.N)
 		out.Story.Goods, out.Story.Cash, out.Story.Orders = plus(s.Goods, Load{o.Good: o.Many}, -1), s.Cash+o.Pays, done
+		// an order is a sale as well, only a better one
 		out.count("orders", 1)
+		out.count("sold", o.Many)
 		out.say("order", 1)
+		out.say("sold", 1)
 	case "find":
 		next, ok := s.find(d.Thing, d.Spot, now)
 		if !ok {
