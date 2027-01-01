@@ -72,13 +72,14 @@ func TestAParty(t *testing.T) {
 	}
 	ann.ask(http.StatusConflict, "PUT", "/api/party/people/"+ben.id, nil, nil)
 
-	// each knows where the other is, and nothing of their home. Nobody else gets to know
+	// each knows that the other plays, and nothing of where. Nobody else gets to know even that
 	at, bat := ann.play(), ben.play()
 	at.stand(t, 0)
 	bat.stand(t, 0)
 	soon(t, "they know where they are", func() bool { return ann.sees(ben).At != nil && ben.sees(ann).At != nil })
-	if got := ben.party().People; len(got) != 2 || got[0].At == nil || got[1].At == nil {
-		t.Errorf("the party is at %+v", got)
+	raw := ben.ask(http.StatusOK, "GET", "/api/party", nil, nil)
+	if got := ben.party().People; len(got) != 2 || got[0].At == nil || got[1].At == nil || strings.Count(raw, `"spot"`) != 1 {
+		t.Errorf("he may know where he is himself, and hears %s", raw)
 	}
 	if s := ben.sees(ann); !s.Party || s.Home != nil || s.Tie != "" {
 		t.Errorf("he sees %+v", s)

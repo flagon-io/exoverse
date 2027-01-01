@@ -688,3 +688,45 @@ func landmark(t *testing.T, id string) famous {
 	l := all[slices.IndexFunc(all, func(l content.Landmark) bool { return l.ID == id })]
 	return famous{l.Name, geo.LatLon{Lat: l.Lat, Lon: l.Lon}}
 }
+
+// A party is together for an evening, and nobody in it learns where the others went after it: not by a spot, and not by how long it took.
+func TestAPartyIsNotToldWhereSomebodyLives(t *testing.T) {
+	aside(t)
+	c := casting(t)
+	tower := landmark(t, "harbour")
+	ann := func() string {
+		t.Helper()
+		return string(c.fellow.told(c.ann)["party"])
+	}
+	c.ann.says(tower.at, nil)
+	c.fellow.says(tower.at, nil)
+	c.fellow.hears("Ann", true)
+	soon(t, "they meet at the landmark", func() bool { got := ann(); return strings.Contains(got, `"spot"`) && strings.Contains(got, tower.name) })
+	c.app.play.Mark()
+	c.fellow.forget()
+	// she goes home, and for the others she is playing, somewhere, whatever it is that she passes
+	for _, at := range []geo.LatLon{road, on(150, 600), along(0)} {
+		c.ann.says(at, nil)
+		c.fellow.hears("Ann", false)
+		soon(t, "the landmark is behind her", func() bool { return !strings.Contains(ann(), tower.name) })
+		if got := ann(); !strings.Contains(got, `"at":{}`) {
+			t.Errorf("on the way home the party reads %s", got)
+		}
+	}
+	c.app.play.Mark()
+	if got := ann(); !strings.Contains(got, `"at":{"home":true}`) {
+		t.Errorf("at home the party reads %s", got)
+	}
+	// somebody of the party comes to the very house, and is none the wiser
+	c.fellow.says(along(0), nil)
+	still()
+	c.fellow.never("in front of her, in one party", c.ann)
+	if got := ann(); !strings.Contains(got, `"at":{"home":true}`) {
+		t.Errorf("next to her the party reads %s", got)
+	}
+	// out of the party, out of everything
+	c.fellow.ask(http.StatusNoContent, "DELETE", "/api/party", nil, nil)
+	if s := c.fellow.finds("Ann"); s.At != nil || s.Party {
+		t.Errorf("they left, and are told %+v", s)
+	}
+}

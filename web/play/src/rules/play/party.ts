@@ -1,5 +1,5 @@
 /** A party, as one sees it: a few who play together and always see each other. Who is in it the server knows. */
-import type { At, Bid, Party, Where } from '../base/answers'
+import type { At, Bid, Member, Party, Where } from '../base/answers'
 import type { Point } from '../home/plan'
 import type { OutAt } from '../base/here'
 import { body, type BodyId, onGlobe, type V3 } from '../space/planets'
@@ -31,6 +31,9 @@ export function gapOut(a: OutAt, b: OutAt): number | null {
 
 /** What somebody is at, in words, or null if all that is known is that they play somewhere. */
 export const placeOf = ({ place, home }: At): string | null => (place === 'visitors' ? 'At a Visitors’ Bureau' : place ? `At ${place}` : home ? 'At home' : null)
+
+/** Who of the party is on the map without being seen: where the server said last, and only if it may say where that is. */
+export const mapped = (people: Member[], self: string | undefined, seen: (id: string) => boolean) => people.flatMap(({ id, at }) => (id !== self && at?.spot && !seen(id) ? [{ id, spot: at.spot }] : []))
 
 /** Oneself, to tell from: on the earth, or by what one is off it. */
 export type From = { at: Point } | { out: string }

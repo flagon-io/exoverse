@@ -65,6 +65,7 @@ import { load, save } from '@/engine/base/storage'
 import { visiting } from '@/state/visited'
 import { me as myself, nest } from '@/state/me'
 import { housemate } from '@/state/people'
+import { mapped } from '@/rules/play/party'
 import { fellow, party } from '@/state/party'
 import { startTitles } from '@/state/titles'
 import { startFall } from './fall'
@@ -1912,7 +1913,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     spots: () => {
       const seen = company.spots()
       // whoever of the party is too far off to be seen is where the server said last, if it may say that
-      const far = party().people.flatMap((p) => { if (p.id === myself()?.id || !p.at?.spot || seen.some((s) => s.who === p.id)) return []; const [x, z] = hood.scene(p.at.spot); return [{ x, z, kind: 'mate' as const, who: p.id }] })
+      const far = mapped(party().people, myself()?.id, (id) => seen.some((s) => s.who === id)).map(({ id, spot }) => { const [x, z] = hood.scene(spot); return { x, z, kind: 'mate' as const, who: id } })
       return [
       ...traffic.spots().map((s) => ({ x: s.x, z: s.z, kind: s.person ? ('person' as const) : ('car' as const) })),
       ...mine.filter((c) => c !== driving?.car).map((c) => ({ x: c.x, z: c.z, kind: 'mine' as const })),

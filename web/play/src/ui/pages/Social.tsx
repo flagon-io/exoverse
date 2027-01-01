@@ -67,7 +67,7 @@ function Together({ again }: { again?: Again }) {
     <Part title="Your party">
       {standing(bids, Date.now()).map((b) => (
         <div key={b.party} className="asks">
-          <p><b>{b.by.name}</b> asks you into a party{among(b)}.{id ? ' You would leave this one.' : ''} Everybody in it sees on the map where you are, but not where you live.</p>
+          <p><b>{b.by.name}</b> asks you into a party{among(b)}.{id ? ' You would leave this one.' : ''} Everybody in it sees when you play, and whether you are at home or at a landmark, but not where you live.</p>
           <div className="row"><button className="primary" disabled={busy} onClick={() => act('PUT', `/bids/${b.party}`)}>Join</button><button disabled={busy} onClick={() => act('DELETE', `/bids/${b.party}`)}>No</button></div>
         </div>
       ))}

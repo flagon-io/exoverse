@@ -453,8 +453,8 @@ Up to five who play together (`internal/social/party.go`, in the tables `social.
 
 - **An invitation stands for ten minutes,** and goes when whoever sent it goes. Saying no isn't told. Nobody hears of one from somebody they blocked, and whoever sent it isn't told that either.
 - **Whoever leads it** is who began it, then who has been in it the longest. Only they can take somebody out.
-- **Everybody in it knows where the others are,** and nothing of where they live. `GET /api/party` says it, and a page asks every 8 seconds for as long as it is in one.
-- **Whoever blocks somebody in it is out of it.** So is, within the hour, whoever hasn't played for 30 minutes, so that nobody is told for good where somebody is whom they met once.
+- **Everybody in it reads what a friend reads** ([the table](#who-hears-of-whom)): *At home*, a landmark, or that somebody plays. There is no spot and no distance but at a landmark, and so no dot on the map either. `GET /api/party` says it, and a page asks every 8 seconds for as long as it is in one. Somebody with a key to one's home sees more, in a party or not.
+- **Whoever blocks somebody in it is out of it.** So is, within the hour, whoever hasn't played for 30 minutes, so that nobody is told for good what somebody is up to whom they met once.
 
 ### A world full of homes
 

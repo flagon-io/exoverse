@@ -3,7 +3,7 @@ import type { At, Bid, Party, Where } from '../base/answers'
 import type { Point } from '../home/plan'
 import type { OutAt } from '../base/here'
 import { body, type BodyId } from '../space/planets'
-import { among, gapOut, room, STANDS, standing, whereabouts } from './party'
+import { among, gapOut, mapped, room, STANDS, standing, whereabouts } from './party'
 
 const bid = (more: Partial<Bid> = {}): Bid => ({ party: 'p', by: { id: 'a', name: 'Ann' }, with: [], at: 1000, ...more })
 const scene = (at: Where): Point => [at.e * 1000 + at.x, at.s * 1000 + at.z]
@@ -46,6 +46,11 @@ it('gives no distance to whoever may not know where they are', () => {
   expect(whereabouts({ at: {} }, { at: [0, 0] }, scene, say)).toBe('Playing')
   // at a landmark everybody may know where they stand
   expect(whereabouts({ at: { ...at({ x: 30, z: 40 }), place: 'Big Ben' } }, { at: [0, 0] }, scene, say)).toBe('50 ft')
+})
+it('puts only those on the map whose spot one may know', () => {
+  const one = (id: string, where?: At) => ({ id, name: id, at: where })
+  const all = [one('me', at()), one('home', { home: true }), one('street', {}), one('bureau', { place: 'visitors' }), one('moon', { out: 'moon' }), one('tower', { ...at(), place: 'Big Ben' }), one('seen', at()), one('off')]
+  expect(mapped(all, 'me', (id) => id === 'seen').map((p) => p.id)).toEqual(['tower'])
 })
 it('says how far off they are out there, or what they are close to', () => {
   expect(whereabouts({ off: 1200 }, { out: 'moon' }, scene, say)).toBe('1200 ft')
