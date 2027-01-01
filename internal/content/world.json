@@ -6297,12 +6297,10 @@
   "monster",
   "racks",
   "ap",
-  "cast",
   "camera",
   "doorbell",
   "thermostat",
   "sensor",
-  "display",
   "flap",
   "opener",
   "garagedoor",
@@ -6835,14 +6833,6 @@
    "flap": {
     "lock": "open",
     "battery": 80
-   },
-   "cast": {
-    "on": false,
-    "volume": 40
-   },
-   "display": {
-    "on": true,
-    "volume": 40
    }
   },
   "evening": [

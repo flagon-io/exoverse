@@ -13,11 +13,10 @@ export const STATE = z.strictObject({
   mode: z.enum(['heat', 'cool', 'auto', 'off']),
   occupied: z.boolean(),
   lock: z.enum(['open', 'in', 'out', 'shut']),
-  volume: z.number().min(0).max(100),
   battery: z.number().min(0).max(100),
 }).partial()
 /** What a page may ask for; the rest of a state is only ever reported. */
-export const WANTED = STATE.pick({ on: true, level: true, color: true, target: true, mode: true, lock: true, volume: true })
+export const WANTED = STATE.pick({ on: true, level: true, color: true, target: true, mode: true, lock: true })
 export const deviceId = z.string().refine((id) => DEVICES.some((d) => d.id === id), 'unknown device')
 
 export const INCOMING = z.strictObject({

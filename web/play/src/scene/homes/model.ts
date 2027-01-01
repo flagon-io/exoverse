@@ -5,7 +5,7 @@
 import * as T from 'three'
 import { besideOf } from '@/rules/home/cabinets'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { blocks, type Item, mown, original, outlineOf } from '@/rules/home/layout'
+import { blocks, type Item, mown, outlineOf } from '@/rules/home/layout'
 import { settled } from '@/rules/home/settle'
 import { bulbs as bulbsOf, css, degrees, deviceStates, FIXTURES, type State, type States } from '@/rules/home/devices'
 import { openDoors } from '@/rules/home/doors'
@@ -14,7 +14,7 @@ import { mapleDoor, mapleDrawer, type Part, parts, SIZES, type Tone } from '@/ru
 import { type Block, type Height, HOME, type House, inside, onShed, rect, SLAB, turned, underRoofs } from '@/rules/home/house'
 import { type Lump, lump, type Spot, weld } from '@/rules/base/weld'
 import { ashcan, AT_HOME } from '@/scene/things/ashcan'
-import { daylight, timeHere } from '@/scene/light/daylight'
+import { daylight } from '@/scene/light/daylight'
 import type { Lamp } from '@/rules/home/lamplight'
 import { type Lamplight, lamplight } from '@/scene/light/lamplight'
 import { weldAside } from './welder'
@@ -988,14 +988,6 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     o.position.set(x, y, z)
     o.rotation.y = (-turn * Math.PI) / 180
   }
-  /** Screens that hang on a piece of furniture and go where it goes. */
-  const hanging: { mesh: T.Mesh; key: string; at: T.Vector3 }[] = []
-  const hang = (h: (typeof hanging)[number], item?: Item) => {
-    h.mesh.visible = !!item
-    if (!item) return
-    settle(h.mesh, item)
-    h.mesh.position.add(h.at.clone().applyEuler(h.mesh.rotation))
-  }
   let loose = false
   /** The tops of the desks that go up and down, what stands on them, and how high they are. */
   const tops = new Map<string, T.Group>()
@@ -1069,7 +1061,6 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       }
       for (const k of FLOORS) { furniture[k].add(...all[k].build(faces, softLines)); yield }
     }
-    for (const h of hanging) hang(h, items.find((i) => i.key === h.key))
     const open = new Map(items.filter(opensUp).map((i) => [i.key, i]))
     for (const [key, { size, pc }] of pcs) { const i = open.get(key); if (!i || size !== `${i.w} ${i.h} ${i.d}`) (pc.dispose(), pcs.delete(key)) }
     for (const i of open.values()) {
@@ -1528,14 +1519,12 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     named(mesh, d.id)
     layers[d.floor].add(mesh)
     panels.set(d.id, { d, c: canvas.getContext('2d')!, map, shown: '' })
-    return { mesh, at: new T.Vector3((pane.x[0] + pane.x[1]) / 2, (pane.y[0] + pane.y[1]) / 2, pane.z[1] + 0.008) }
   }
   function paint(states: States) {
-    const time = timeHere()
     let changed = false
     for (const p of panels.values()) {
       const s: State = states[p.d.id] ?? {}
-      const now = JSON.stringify([s, p.d.kind === 'display' && time])
+      const now = JSON.stringify(s)
       if (now === p.shown) continue
       p.shown = now
       p.map.needsUpdate = changed = true
@@ -1548,7 +1537,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       }
       c.textAlign = 'center'
       c.textBaseline = 'middle'
-      c.fillStyle = p.d.kind === 'cast' && !s.on ? palette.screen : '#0a0c0e'
+      c.fillStyle = '#0a0c0e'
       c.fillRect(0, 0, w, h)
       if (p.d.kind === 'thermostat') {
         const action = running(s)
@@ -1556,12 +1545,6 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
         say(degrees(s.temperature), h * 0.45, 230, color)
         say(s.mode === 'off' ? 'Off' : `${action ? (action === 'heating' ? 'Heating to' : 'Cooling to') : 'Set to'} ${degrees(s.target)}`, h * 0.76, 52, color)
         say(`${s.humidity ?? '–'}% humidity`, h * 0.16, 42, '#a9b0b5')
-      } else if (p.d.kind === 'display') say(time, h / 2, 110, '#f4f4f0')
-      else if (s.on) {
-        c.fillStyle = '#16324a'
-        c.fillRect(0, 0, w, h)
-        say('Nothing is on', h * 0.44, 56, '#f4f4f0')
-        say('Ready to cast', h * 0.64, 30, '#b9cbd8')
       }
     }
     return changed
@@ -1607,13 +1590,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     const own = parts(d.kind, w, h, deep)
     for (const [u, v] of d.spots ?? [d.at]) fill(gear[d.floor].solid, own.filter((p) => p.tone !== 'glow'), u, d.y, v, d.turn)
     glassOf(d, own)
-    if (d.kind === 'thermostat' || d.kind === 'display') panel(d, own, x, d.y, z, d.turn)
-    if (d.kind === 'cast') {
-      // what it plays shows on the TV it is plugged into
-      const [tv] = settled(original(plan), plan).filter((t) => (t.kind === 'screen' || t.kind === 'television') && t.layer === d.floor).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))
-      const shown = tv && panel(d, parts(tv.kind, tv.w, tv.h, tv.d, 0, undefined, tv.as), tv.x, tv.y, tv.z, tv.turn)
-      if (shown) hanging.push({ ...shown, key: tv.key })
-    }
+    if (d.kind === 'thermostat') panel(d, own, x, d.y, z, d.turn)
     gear[d.floor].ends.push([gear[d.floor].solid.size, d.id])
     if (d.kind === 'light') {
       const [fx, fz] = turned(x, z, d.turn, [0, 0.03])
@@ -1755,7 +1732,6 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       settle(p.group, item)
       const open = pcs.get(item.key)?.pc.root
       if (open) (furniture[item.layer].add(open), settle(open, item))
-      for (const h of hanging) if (h.key === item.key) hang(h, item)
     },
     mark,
     pickItem(ray) {

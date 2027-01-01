@@ -16003,11 +16003,6 @@
         "shut"
        ]
       },
-      "volume": {
-       "type": "number",
-       "minimum": 0,
-       "maximum": 100
-      },
       "battery": {
        "type": "number",
        "minimum": 0,
@@ -16736,11 +16731,6 @@
      "shut"
     ]
    },
-   "volume": {
-    "type": "number",
-    "minimum": 0,
-    "maximum": 100
-   },
    "battery": {
     "type": "number",
     "minimum": 0,
@@ -16819,11 +16809,6 @@
      "out",
      "shut"
     ]
-   },
-   "volume": {
-    "type": "number",
-    "minimum": 0,
-    "maximum": 100
    }
   },
   "additionalProperties": false

@@ -23,7 +23,6 @@ export type State = {
   mode?: Mode
   occupied?: boolean
   lock?: Lock
-  volume?: number
   battery?: number
   /** Why the last request failed. Filled in by devices.ts, not by a hub. */
   problem?: string
@@ -48,8 +47,6 @@ const START: Record<string, State> = {
   thermostat: { temperature: 69, humidity: 38, target: 70, mode: 'heat' },
   sensor: { temperature: 68, occupied: false },
   flap: { lock: 'open', battery: 80 },
-  cast: { on: false, volume: 40 },
-  display: { on: true, volume: 40 },
 }
 /** What is on when nobody has touched anything yet. */
 const EVENING = ['light.living', 'light.hall', 'light.kitchen', 'light.bar', 'light.dining', 'light.bedrooms', 'light.front-door']

@@ -138,8 +138,9 @@ export function placed(house: House, items: Item[], name: string): Item[] {
     const own = items.find((i) => DESKS.includes(i.kind) && !items.some((o) => o !== i && Math.abs(o.y - i.y - i.h) < 0.3 && o.h > 0.8 && off(i, [o.x, o.z]) === 0))
     const desk = own ?? against('Desk', (i) => !!seat(i).length) ?? against('Desk')
     if (!desk) return []
-    const [x, z] = turned(desk.x, desk.z, desk.turn, [0, 0.55 - desk.d / 2])
-    return [...(own ? [] : [desk]), { ...rules.create(model, desk.layer, x, z, desk.turn), y: Math.round((desk.y + desk.h) * 100) / 100 }]
+    // in the middle, or as close to it as what stands there leaves room for
+    const on = [0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2].filter((u) => Math.abs(u) + model.size[0] / 2 <= desk.w / 2 || !u).map((u) => { const [x, z] = turned(desk.x, desk.z, desk.turn, [u, 0.55 - desk.d / 2]); return { ...rules.create(model, desk.layer, x, z, desk.turn), y: Math.round((desk.y + desk.h) * 100) / 100 } })
+    return [...(own ? [] : [desk]), on.find((i) => !rules.problem(i, items)) ?? on[0]]
   }
   const one = name.startsWith('Raised bed') ? outside() : WAYS[name]?.free ? amid() : WAYS[name] ? against(name) : null
   return one ? [one] : []

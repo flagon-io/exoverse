@@ -1400,12 +1400,10 @@ const SHAPES: Record<string, Shape> = {
 
   // ---------- devices ----------
   ap: (w, h, d) => [soft([-w / 2, w / 2], [0, h], [-d / 2, d / 2], WHITE), box(around(0, 0.08), [h * 0.75, h * 0.82], [d / 2, d / 2 + 0.01], 'red')],
-  cast: (w, h, d) => [round([-w / 2, w / 2], [0, h], [-d / 2, d / 2], WHITE), box(around(0, 0.05), [h, h + 0.2], [-0.02, 0.02], DARK)],
   camera: (w, h, d) => [box(around(0, 0.25), [h * 0.3, h * 0.7], [-d / 2, 0], WHITE), roll([-w / 2, w / 2], [0, h], [-0.02, d / 2], WHITE), box(around(0, 0.16), around(h / 2, 0.16), [d / 2 - 0.02, d / 2 + 0.02], 'screen')],
   doorbell: (w, h, d) => [soft([-w / 2, w / 2], [0, h], [-d / 2, d / 2], DARK), box(around(0, 0.13), [0.09, 0.22], [d / 2, d / 2 + 0.02], WHITE), box(around(0, 0.1), [h - 0.2, h - 0.1], [d / 2, d / 2 + 0.02], 'screen')],
   thermostat: (w, h, d) => [box([-w / 2, w / 2], [0, h], [-d / 2, d / 2], WHITE), box([-w / 2 + 0.03, w / 2 - 0.03], [0.03, h - 0.03], [d / 2, d / 2 + 0.01], 'screen')],
   sensor: (w, h, d) => [soft([-w / 2, w / 2], [0, h], [-d / 2, d / 2], WHITE)],
-  display: (w, h, d) => [soft(around(0, w * 0.6), [0, 0.14], [-d / 2, d / 2], CLOTH), box([-w / 2, w / 2], [0.12, h], [-0.02, 0.06], WHITE), box([-w / 2 + 0.05, w / 2 - 0.05], [0.17, h - 0.05], [0.06, 0.07], 'screen')],
   flap: (w, h, d) => [box([-w / 2, w / 2], [0, h], [-d / 2, d / 2], WHITE), box([-w / 2 + 0.1, w / 2 - 0.1], [0.1, h - 0.2], [-d / 2 - 0.01, d / 2 + 0.01], CLOTH), box(around(0, 0.06), [h - 0.13, h - 0.07], [-d / 2 - 0.02, d / 2 + 0.02], 'red')],
   opener: slab,
   /** Four rows of panels, for garages nobody has the measurements of. */
@@ -1547,12 +1545,10 @@ export const SIZES: Record<string, [w: number, h: number, d: number]> = {
   bulb: [0.3, 0.42, 0.3],
   wallswitch: [0.27, 0.4, 0.05],
   ap: [0.5, 0.6, 0.4],
-  cast: [0.22, 0.05, 0.22],
   camera: [0.35, 0.35, 0.55],
   doorbell: [0.2, 0.45, 0.1],
   thermostat: [0.36, 0.36, 0.09],
   sensor: [0.17, 0.17, 0.12],
-  display: [0.75, 0.5, 0.35],
   flap: [0.75, 0.85, 0.24],
   opener: [0.3, 0.35, 0.18],
   fiber: [0.5, 0.6, 0.14],

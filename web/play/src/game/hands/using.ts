@@ -3,7 +3,7 @@ import * as T from 'three'
 import { turned } from '@/rules/home/house'
 import type { Item } from '@/rules/home/layout'
 import { nameOf } from '@/rules/home/layout'
-import { DEVICES, type Point } from '@/rules/home/plan'
+import { type Point } from '@/rules/home/plan'
 import { BOOKS } from '@/rules/home/books'
 import { parts } from '@/rules/home/furniture'
 import { flow, RUNS, screenOf, seat, LOCKED, SERVED, SNACKS, TELLS, type Use, useOf } from '@/rules/home/uses'
@@ -72,9 +72,7 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
   function find(): Thing[] {
     const h = hood.home()
     const own = items.filter((i) => useOf(i.kind)).map((i): Thing => { const [x, z] = turned(h.x, h.z, h.turn, [i.x, i.z]); return { key: i.key, kind: i.kind, x, y: i.y + (rises(i.kind) ? 0 : liftOf(i.key)), z, w: i.w, d: i.d, h: i.h + (rises(i.kind) ? liftOf(i.key) : 0), turn: i.turn + h.turn, look: i.look, as: i.as } })
-    // a TV that is one of the house's devices is switched as that
-    const casts = DEVICES.filter((d) => d.kind === 'cast').map((d) => turned(h.x, h.z, h.turn, [d.at[0], d.at[1]]))
-    return [...own.filter((t) => useOf(t.kind) !== 'watch' || !casts.some(([x, z]) => Math.hypot(x - t.x, z - t.z) < 3.4)), ...hood.things().filter((t) => useOf(t.kind) && !rises(t.kind))]
+    return [...own, ...hood.things().filter((t) => useOf(t.kind) && !rises(t.kind))]
   }
   /** The tap that belongs to a sink. */
   const tapOf = (t: Thing) => t.kind === 'sink' && t.as?.tap === false ? things.filter((o) => o.kind === 'faucet' && Math.hypot(o.x - t.x, o.z - t.z) < 3).sort((a, b) => Math.hypot(a.x - t.x, a.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z))[0] ?? t : t

@@ -11,7 +11,7 @@ export const ONLINE: Record<string, string> = {
   fridge: 'The fridge', range: 'The stove', dishwasher: 'The dishwasher', washer: 'The washer', dryer: 'The dryer', speaker: 'The speaker', robovac: 'The robot vacuum', smartclock: 'The clock', windowac: 'The air conditioner', hottub: 'The hot tub',
 }
 /** Dark glass, but nobody at home: windows, cars, and what hangs on the wall and has a page of its own (devices.ts). */
-export const OFFLINE = ['arcade', 'glasscase', 'hood', 'fireplace', 'grill', 'cart', 'moto', 'sport', 'van', 'monster', 'camera', 'doorbell', 'thermostat', 'display']
+export const OFFLINE = ['arcade', 'glasscase', 'hood', 'fireplace', 'grill', 'cart', 'moto', 'sport', 'van', 'monster', 'camera', 'doorbell', 'thermostat']
 /** Nobody expects these to be on the internet. They are only asked in a house with hardly anything else. */
 export const ODD: Record<string, string> = { tub: 'The bathtub, for some reason,', bed: 'The bed, for some reason,', sofa: 'The sofa, for some reason,' }
 /** What a kitchen is made of, and what somebody sits on in front of a screen. */

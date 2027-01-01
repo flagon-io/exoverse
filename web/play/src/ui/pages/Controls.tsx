@@ -94,12 +94,6 @@ export function Controls({ id, onClose }: { id: string; onClose: () => void }) {
           ))}
         </div>
       )}
-      {has.includes('volume') && (
-        <label>
-          Volume
-          <input type="range" min={0} max={100} value={s?.volume ?? 0} onChange={(e) => ask(device.id, { volume: +e.target.value })} />
-        </label>
-      )}
       {(whole.kind === 'camera' || whole.kind === 'doorbell') && <p>It looks at the yard. Nobody is there.</p>}
       <dl>
         {whole.note && <Fact name="What" value={whole.note} />}

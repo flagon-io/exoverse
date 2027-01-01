@@ -11,7 +11,7 @@ export { FIXTURES } from './hub'
 export type { Color, Lock, Mode, State, States } from './hub'
 
 /** What someone can do with each kind of device; the control card has a part for each. */
-export type Control = 'power' | 'level' | 'color' | 'climate' | 'lock' | 'volume'
+export type Control = 'power' | 'level' | 'color' | 'climate' | 'lock'
 const CONTROLS: Record<string, Control[]> = {
   light: ['power', 'level', 'color'],
   bulb: ['power', 'level', 'color'],
@@ -21,8 +21,6 @@ const CONTROLS: Record<string, Control[]> = {
   cover: ['power'],
   thermostat: ['climate'],
   flap: ['lock'],
-  cast: ['power', 'volume'],
-  display: ['volume'],
 }
 export const controls = (d: Device) => CONTROLS[d.kind] ?? []
 export const switchable = (d: Device) => controls(d).includes('power')
