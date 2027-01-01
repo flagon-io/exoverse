@@ -65,7 +65,7 @@ export function look(house: House, items: Item[]) {
     ...items.filter((i) => i.kind === 'garagedoor').map((i) => ({ ...across([turned(i.x, i.z, i.turn, [-i.w / 2, 0]), turned(i.x, i.z, i.turn, [i.w / 2, 0]), turned(i.x, i.z, i.turn, [i.w / 2, 0])], i.y), layer: i.layer })),
   ]
   const doors: Way_[] = [
-    ...house.DOORS.map((d): Way_ => { const wide = d.slide ? d.width * 2 : d.width; const to = turned(d.x, d.z, d.closed, [wide * (d.slide && d.slide < 0 ? -1 : 1), 0]); return across([[d.x, d.z], to, to], d.y) }),
+    ...house.DOORS.filter((d) => !d.jammed).map((d): Way_ => { const wide = d.slide ? d.width * 2 : d.width; const to = turned(d.x, d.z, d.closed, [wide * (d.slide && d.slide < 0 ? -1 : 1), 0]); return across([[d.x, d.z], to, to], d.y) }),
     ...house.DOORWAYS.map((b) => across(b.outline, b.low)),
   ]
   return { still, stuff, doors, gates }

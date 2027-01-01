@@ -8,7 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { blocks, type Item, mown, outlineOf } from '@/rules/home/layout'
 import { settled } from '@/rules/home/settle'
 import { bulbs as bulbsOf, css, degrees, deviceStates, FIXTURES, type State, type States } from '@/rules/home/devices'
-import { openDoors } from '@/rules/home/doors'
+import { openDoors, rattle } from '@/rules/home/doors'
 import { running } from '@/rules/home/hub'
 import { mapleDoor, mapleDrawer, type Part, parts, SIZES, type Tone } from '@/rules/home/furniture'
 import { type Block, type Height, HOME, type House, inside, onShed, rect, SLAB, turned, underRoofs } from '@/rules/home/house'
@@ -263,7 +263,7 @@ export type Model = {
   /** Moves the doors on; says whether any of them still has some way to go. */
   tick: (seconds: number) => boolean
   /** The device or door under a ray, if nothing hides it. near: how far beside a small one it may point, in radians. */
-  pick: (ray: T.Raycaster, near?: number) => string | null
+  pick: (ray: T.Raycaster, near?: number, /** What counts when nothing is pointed at exactly. */ counts?: (id: string) => boolean) => string | null
   dispose: () => void
 }
 
@@ -1418,7 +1418,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
   // ---------- doors ----------
   const named = (mesh: T.Object3D, id: string) => (mesh.userData.device = id)
   /** Everything that moves: how far it is, from 0 to 1, and how far it should be. */
-  const moving = new Map<string, { at: number; to: number; move: (k: number) => void }>()
+  const moving = new Map<string, { at: number; to: number; move: (k: number) => void; /** How much of the way in a second, if not as fast as a hand. */ pace?: number }>()
   const leaves = new Map<string, T.Mesh>()
   /** The front door: the one closest to the walk that leads there. */
   const front = DOORS.find((d) => plan.craft && d.name === 'Front door') ?? [...DOORS].sort((a, b) => Math.hypot(a.x - HOUSE.start[0], a.z - HOUSE.start[1]) - Math.hypot(b.x - HOUSE.start[0], b.z - HOUSE.start[1]))[0]
@@ -1567,7 +1567,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       const k = deviceStates()[d.id]?.on ? 1 : 0
       const move = (at: number) => (door.scale.y = 1 - at * 0.91) // rolled up
       move(k)
-      moving.set(d.id, { at: k, to: k, move })
+      moving.set(d.id, { at: k, to: k, move, pace: 0.55 }) // for as long as one hears its motor
       continue
     }
     // what hangs on a wall may hang outside of it
@@ -1633,6 +1633,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     paint(states)
   }
   let dusk = daylight().dark
+  const shaken = new Set<string>() // the jammed doors that somebody has just tried
   function tick(seconds: number) {
     if (Math.abs(daylight().dark - dusk) > 0.03) {
       dusk = daylight().dark
@@ -1641,13 +1642,22 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     paint(deviceStates()) // for the clock
     for (const { pc } of pcs.values()) pc.tick(seconds)
     const open = openDoors()
-    for (const d of DOORS) moving.get(d.id)!.to = open[d.id] ? 1 : 0
     let any = false
+    for (const d of DOORS) {
+      const m = moving.get(d.id)!
+      if (!d.jammed) { m.to = open[d.id] ? 1 : 0; continue }
+      const by = rattle(d.id)
+      if (!by && !shaken.has(d.id)) continue
+      any = true
+      m.move(by * 0.014)
+      if (by) shaken.add(d.id)
+      else shaken.delete(d.id)
+    }
     for (const m of moving.values()) {
       if (m.at === m.to) continue
       any = true
       // a late picture is no reason to skip most of the way
-      m.at += Math.sign(m.to - m.at) * Math.min(Math.abs(m.to - m.at), Math.min(seconds, 0.034) * 1.6)
+      m.at += Math.sign(m.to - m.at) * Math.min(Math.abs(m.to - m.at), Math.min(seconds, 0.034) * (m.pace ?? 1.6))
       m.move(m.at * m.at * (3 - 2 * m.at)) // starts and stops gently
     }
     if (!shut) lamplit?.work(3) // nobody sees into it from outside
@@ -1678,8 +1688,9 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
   function doorway(ray: T.Raycaster): string | null {
     const [from, way] = [root.worldToLocal(ray.ray.origin.clone()), ray.ray.direction.clone().transformDirection(root.matrixWorld.clone().invert())]
     let [found, close] = [null as string | null, Math.min(ray.far, 7.5)]
-    for (const d of DOORS) {
-      if (!openDoors()[d.id]) continue
+    // a garage door that is up hangs over one's head
+    const gates = DEVICES.flatMap(({ id, span }) => (span && deviceStates()[id]?.on ? [{ id, x: span[0], z: span[1], y: BLOCKS.find((b) => b.device === id)?.low ?? 0, width: Math.hypot(span[2] - span[0], span[3] - span[1]), closed: (Math.atan2(span[3] - span[1], span[2] - span[0]) * 180) / Math.PI, high: span[4] }] : []))
+    for (const d of [...DOORS.filter((d) => openDoors()[d.id]), ...gates]) {
       const [ux, uz] = turned(0, 0, d.closed, [1, 0])
       const across = way.x * uz - way.z * ux
       if (Math.abs(across) < 0.2) continue
@@ -1741,7 +1752,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
       while (o && !o.userData.item) o = o.parent
       return o ? { key: o.userData.item as string, at: hit.point } : null
     },
-    pick(ray, near = 0) {
+    pick(ray, near = 0, counts = () => true) {
       if (!root.visible) return null // it waits somewhere under one's feet for as long as one is far away
       root.updateMatrixWorld()
       const seen: T.Object3D[] = LAYERS.filter((k) => layers[k].visible).flatMap((k) => layers[k].children.filter((c) => c instanceof T.Mesh && c.visible && c.material !== glass && c.material !== blank))
@@ -1751,10 +1762,10 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
         return ends?.find(([last]) => hit.faceIndex! < last)?.[1] ?? (hit?.object.userData.device as string | undefined) ?? null
       }
       const exact = at()
-      if (exact || !near) return exact ?? doorway(ray)
+      if ((exact && counts(exact)) || !near) return exact ?? doorway(ray)
       // most of them are small: take the one closest to the middle of the view, if it is in sight
       const [from, ahead] = [ray.ray.origin.clone(), ray.ray.direction.clone()]
-      const close = DEVICES.map((d) => ({ d, to: root.localToWorld(new T.Vector3(d.at[0], d.y + (d.size ?? SIZES[d.kind] ?? [0, 0])[1] / 2, d.at[1])).sub(from) }))
+      const close = DEVICES.filter((d) => counts(d.id)).map((d) => ({ d, to: root.localToWorld(new T.Vector3(d.at[0], d.y + (d.size ?? SIZES[d.kind] ?? [0, 0])[1] / 2, d.at[1])).sub(from) }))
         .filter(({ d, to }) => !d.span && !d.door && to.length() < ray.far)
         .map(({ d, to }) => ({ d, to, off: ahead.angleTo(to) }))
         .filter(({ d, to, off }) => off < near + (d.kind === 'fan' ? 0.8 / to.length() : 0))

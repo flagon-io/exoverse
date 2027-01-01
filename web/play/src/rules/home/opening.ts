@@ -222,7 +222,7 @@ export function open(plan: Plan): { form: Form; left: Left[] } {
   }
   if (shapes.length) keep('shaped', shapes)
   for (const k of here) for (const d of floors[k].doors) {
-    const [name, x, z, width, closed, opened, up, shut] = d
+    const [name, x, z, width, closed, opened, up, shut, jammed] = d
     const found = holes.filter((h) => h.floor === k && h.opening.kind !== 'window' && h.opening.kind !== 'slider').map((h) => {
       const [p, q] = [(x - h.a[0]) * h.u[0] + (z - h.a[1]) * h.u[1], -(x - h.a[0]) * h.u[1] + (z - h.a[1]) * h.u[0]]
       const turn = (Math.atan2(h.u[1], h.u[0]) * 180) / Math.PI
@@ -238,6 +238,7 @@ export function open(plan: Plan): { form: Form; left: Left[] } {
     if (Math.abs(q) > 1e-3) leaf.off = round(q)
     if (Math.abs(Math.abs(angle) - 90) > 1e-3) leaf.open = round(Math.abs(angle))
     if (!shut) leaf.shut = false
+    if (jammed) leaf.jammed = true
     leaf.width = round(width)
     leaf.up = round(up - levelOf(k).floor)
     h.opening.kind = 'door'

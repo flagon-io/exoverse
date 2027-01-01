@@ -4,7 +4,7 @@ import { AmbientLight, DirectionalLight, Fog, HemisphereLight, MOUSE, PCFShadowM
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import type { Blueprint, Where } from '@/rules/base/answers'
 import { controls, describe, switchable, toggle, useDevices, works } from '@/rules/home/devices'
-import { doorCalled, isDoor, openDoors, swing, watchDoors } from '@/rules/home/doors'
+import { doorCalled, isDoor, jammed, openDoors, swing, watchDoors } from '@/rules/home/doors'
 import { bared } from '@/rules/home/dig'
 import { DOORS, HOME } from '@/rules/home/house'
 import { settled } from '@/rules/home/settle'
@@ -573,8 +573,8 @@ export function Stack({ mode, trip, veiled, coming, onThere, items: all, onPick,
   const paging = useHud().over
   const device = DEVICES.find((d) => d.id === (aim?.id && works(aim.id)))
   const door = DOORS.find((d) => d.id === aim?.id) ?? (aim?.id && isDoor(aim.id) ? { id: aim.id, name: doorCalled(aim.id) } : undefined)
-  const readout = !walking ? null : device ? describe(device, states[device.id]) : door ? `${door.name}: ${open[door.id] ? 'open' : 'closed'}` : aim?.pet ? (aim.pet === 'dog' ? 'Your dog' : 'Your cat') : aim?.car ? aim.car : (aim?.say ?? null)
-  const hint = aim?.hint ? aim.hint : aim?.pet ? 'E to pet' : aim?.car ? 'E to drive' : door || device ? (door || !device || controls(device).length < 2 ? 'E' : 'E, or Q for more') : null
+  const readout = !walking ? null : device ? describe(device, states[device.id]) : door ? `${door.name}: ${jammed(door.id) ? 'jammed' : open[door.id] ? 'open' : 'closed'}` : aim?.pet ? (aim.pet === 'dog' ? 'Your dog' : 'Your cat') : aim?.car ? aim.car : (aim?.say ?? null)
+  const hint = aim?.hint ? aim.hint : aim?.pet ? 'E to pet' : aim?.car ? 'E to drive' : door || device ? (door || !device || (!device.works && controls(device).length < 2) ? 'E' : 'E, or Q for more') : null
   return (
     <div ref={host} className="model" role="img" aria-label="Model of the house and yard" aria-busy={!model || (walking && !hood)}>
       {readout && !paging && <output className="sees">{readout !== hint && <b>{readout}</b>}{hint && <span><Said>{hint}</Said></span>}</output>}

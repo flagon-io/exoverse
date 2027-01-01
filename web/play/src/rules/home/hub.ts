@@ -2,6 +2,7 @@
  * What a hub is: whatever knows and switches the real devices. The server has one for the whole house (server/hub.ts), and every
  * page watches that one (state/live.ts). Without a real one, the stand-in below makes its answers up and reaches nothing.
  */
+import { FIXTURES } from './fixtures'
 import type { Device } from './plan'
 import { DEVICES } from './plan'
 
@@ -36,8 +37,6 @@ export type Hub = {
   set: (id: string, change: Partial<State>) => Promise<void>
 }
 
-/** Lights that hang in a room and aren't fans. */
-export const FIXTURES = ['chandelier', 'loops', 'wire', 'bowl', 'dome', 'cans', 'tube', 'vanitybar', 'sconce'] as const
 /** What the stand-in starts with. None of it is measured. */
 const START: Record<string, State> = {
   light: { on: false, level: 100, color: { kelvin: 2700 } },

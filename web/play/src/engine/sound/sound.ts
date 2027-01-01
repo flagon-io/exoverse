@@ -20,6 +20,8 @@ export type Sound = {
   thump: (force: number) => void
   click: () => void
   door: () => void
+  /** A door that doesn't open. */
+  rattle: () => void
   garage: () => void
   horn: (on: boolean, far?: number) => void
   chime: (last: boolean) => void
@@ -485,6 +487,9 @@ export function startSound(): Sound {
     door() {
       note('sawtooth', 190, 260, 0.008, 0.28)
       puff('lowpass', 300, 1, 0.3, 0.14, 0.3)
+    },
+    rattle() {
+      for (let i = 0; i < 4; i++) puff('bandpass', 520 + (i % 2) * 160, 5, 0.3, 0.05, i * 0.085), puff('lowpass', 190, 1, 0.35, 0.07, i * 0.085)
     },
     garage() {
       for (let i = 0; i < 16; i++) puff('bandpass', 380 + (i % 2) * 120, 4, 0.12, 0.13, i * 0.11)

@@ -13,6 +13,7 @@ import { startDesk } from '@/game/work/desk'
 import type { startEffects } from '@/game/work/effects'
 import type { Neighborhood } from '@/scene/earth/neighborhood'
 import { switchPc } from '@/scene/homes/pc'
+import { buildFront, hasFront } from './fronts'
 import { startReading } from './reading'
 import type { Solid } from '@/engine/paint/solid'
 import type { startSound } from '@/engine/sound/sound'
@@ -24,20 +25,37 @@ import { wishes } from '@/engine/base/wishes'
 const unlocked = (kind: string) => (load<string[]>('house:unlocked', localStorage) ?? []).includes(kind)
 
 const ARM = 8 // feet from the eyes to something
+const AJAR = 1.3 // seconds that a dishwasher stands open, before it starts and after it is done
 const NEAR = 70 // feet, for drawing what is running
 export type Thing = { key: string; kind: string; x: number; y: number; z: number; w: number; d: number; h: number; turn: number; look?: number; as?: Item['as'] }
 export type Seat = { x: number; y: number; z: number; yaw: number; lie: boolean; wet: boolean; /** Where one looks from, when that is not where one sits. */ eye?: { x: number; y: number; z: number; yaw: number; pitch: number } }
 type Eyes = { x: number; y: number; z: number; yaw: number; pitch: number; afoot: boolean; /** To the left or right, -1 to 1. */ steer: number; /** The way the body faces. */ body: number }
-type Running = { on: boolean; /** How full, from 0 to 1. */ full: number; time: number; last: number }
+type Running = { on: boolean; /** How full, from 0 to 1. */ full: number; time: number; last: number; /** How far its door is open, from 0 to 1. */ open: number }
 
 const WATER = '#8ddcf2'
 const [FOAM, STEAM] = ['#ffffff', 1.1]
+/** A shape on a screen: x, y, width and height as parts of it, a color, and where it is by then. */
+type Bit = [x: number, y: number, w: number, h: number, color: string, moves?: (t: number) => Point]
+const hop = (t: number, high: number) => Math.abs(Math.sin(t)) * high
+/** From 0 to 1 and back, as even as a clock. */
+const there = (t: number) => Math.abs((((t % 2) + 2) % 2) - 1)
+const drives_ = (t: number): Point => [there(t * 0.28) * 0.56, hop(t * 9, 0.008)]
+const kick = (t: number): Point => [there(t * 0.7) * 0.42, hop(t * 0.7 * Math.PI, 0.3)]
 /** What is on: flat scenes of a few shapes each. */
-const SHOWS: [string, [number, number, number, number, string][]][] = [
-  ['#7fd3ee', [[0, 0, 1, 0.34, '#76c04f'], [0.62, 0.22, 0.24, 0.42, '#e9764a'], [0.12, 0.7, 0.16, 0.16, '#ffe27a']]],
-  ['#1d1b3a', [[0.38, 0.28, 0.26, 0.46, '#e2a873'], [0.2, 0.46, 0.62, 0.07, '#ecca7c'], [0.1, 0.8, 0.03, 0.05, '#fff'], [0.85, 0.7, 0.03, 0.05, '#fff']]],
-  ['#f3c9a0', [[0.32, 0, 0.36, 0.5, '#4d6fb5'], [0.38, 0.44, 0.24, 0.36, '#f0b48c'], [0.36, 0.72, 0.28, 0.14, '#5d3a26']]],
-  ['#c8e8a6', [[0, 0, 1, 0.5, '#4fa35a'], [0.47, 0.18, 0.06, 0.1, '#fff'], [0.18, 0.3, 0.07, 0.28, '#d8432f'], [0.74, 0.34, 0.07, 0.28, '#2f5fc4']]],
+const SHOWS: [string, Bit[]][] = [
+  // the one with the car
+  ['#7fd3ee', [[0, 0, 1, 0.34, '#76c04f'], [0, 0.1, 1, 0.13, '#565d6b'], [0.74, 0.72, 0.13, 0.18, '#ffe27a'], [0.1, 0.72, 0.2, 0.09, '#fff', (t) => [there(t * 0.05) * 0.3, 0]], [0.62, 0.34, 0.16, 0.3, '#e9b26a'], [0.66, 0.42, 0.07, 0.1, '#5d3a26'],
+    [0.06, 0.2, 0.3, 0.13, '#e9764a', drives_], [0.12, 0.33, 0.16, 0.1, '#bfe9f5', drives_], [0.1, 0.14, 0.06, 0.1, '#23202b', drives_], [0.26, 0.14, 0.06, 0.1, '#23202b', drives_]]],
+  // the one in space
+  ['#1d1b3a', [[0.1, 0.8, 0.03, 0.05, '#fff', (t) => [0, hop(t * 2, 0.02)]], [0.85, 0.7, 0.03, 0.05, '#fff', (t) => [0, hop(t * 2 + 1, 0.02)]], [0.72, 0.14, 0.02, 0.04, '#fff'], [0.24, 0.14, 0.02, 0.04, '#fff'], [0.38, 0.28, 0.26, 0.46, '#e2a873'], [0.2, 0.46, 0.62, 0.07, '#ecca7c'],
+    [0.08, 0.14, 0.12, 0.08, '#f4f1e8', (t) => [there(t * 0.2) * 0.66, there(t * 0.13) * 0.5]], [0.06, 0.155, 0.03, 0.05, '#ff7d29', (t) => [there(t * 0.2) * 0.66, there(t * 0.13) * 0.5 - hop(t * 20, 0.01)]]]],
+  // the news
+  ['#f3c9a0', [[0.06, 0.48, 0.24, 0.4, '#4fa39a'], [0.1, 0.56, 0.05, 0.1, '#fff', (t) => [0, hop(t, 0.1)]], [0.17, 0.56, 0.05, 0.2, '#fff', (t) => [0, hop(t + 1, 0.08)]], [0.36, 0.16, 0.36, 0.36, '#4d6fb5'], [0.51, 0.18, 0.06, 0.3, '#c9543c'],
+    ...([[0.42, 0.46, 0.24, 0.34, '#f0b48c'], [0.4, 0.72, 0.28, 0.14, '#5d3a26'], [0.47, 0.64, 0.03, 0.05, '#23202b'], [0.58, 0.64, 0.03, 0.05, '#23202b']] as Bit[]).map(([x, y, w, h, c]): Bit => [x, y, w, h, c, (t) => [Math.sin(t * 1.3) * 0.008, hop(t * 2, 0.012)]]), [0.49, 0.52, 0.1, 0.045, '#8f3b32', (t) => [0, hop(t * 8, 0.025)]],
+    [0, 0, 1, 0.16, '#c9402f'], [0.04, 0.05, 0.34, 0.06, '#fff', (t) => [there(t * 0.1) * 0.5, 0]]]],
+  // the match, for as long as nobody scores
+  ['#c8e8a6', [[0, 0, 1, 0.62, '#4fa35a'], [0, 0.62, 1, 0.12, '#6d7f9a'], [0.495, 0, 0.01, 0.62, '#e9f5df'], [0.04, 0.16, 0.02, 0.36, '#fff'], [0.94, 0.16, 0.02, 0.36, '#fff'],
+    [0.18, 0.2, 0.07, 0.22, '#d8432f', (t) => [0, hop(t * 5, 0.04)]], [0.19, 0.42, 0.05, 0.09, '#f0b48c', (t) => [0, hop(t * 5, 0.04)]], [0.74, 0.2, 0.07, 0.22, '#2f5fc4', (t) => [0, hop(t * 5 + 1, 0.04)]], [0.75, 0.42, 0.05, 0.09, '#8a5a3c', (t) => [0, hop(t * 5 + 1, 0.04)]], [0.27, 0.16, 0.04, 0.07, '#fff', kick], [0.03, 0.84, 0.26, 0.11, '#23202b'], [0.06, 0.87, 0.06, 0.05, '#d8432f'], [0.2, 0.87, 0.06, 0.05, '#2f5fc4']]],
 ]
 
 export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[], sound: ReturnType<typeof startSound>, effects: ReturnType<typeof startEffects>, open: Open, say: (text: string, key?: string) => void, /** Raises a desk at home by so many feet. */ raise: (key: string, feet: number) => void) {
@@ -59,7 +77,7 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
   const liftOf = (key: string) => { for (const [k, l] of lifts) if (k === key || l.with.includes(key)) return l.at; return 0 }
   let settled = !lifts.size // whether they are drawn, and in the way, where they are
   let eyes: Eyes = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, afoot: false, steer: 0, body: 0 }
-  const running = (key: string) => runs.get(key) ?? { on: false, full: 0, time: 0, last: 0 }
+  const running = (key: string) => runs.get(key) ?? { on: false, full: 0, time: 0, last: -9, open: 0 }
   const change = (key: string, now: Partial<Running>) => runs.set(key, { ...running(key), ...now })
   /** Without lines of its own: the pen goes around it, which is enough for something this small. */
   const plain = (o: T.Group) => { o.children[1]?.removeFromParent(); return o }
@@ -131,7 +149,14 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
     if (use === 'fire' || use === 'cook') {
       const wood = use === 'fire'
       const flames = Array.from({ length: wood ? 9 : 4 }, (_, i) => ({ i, o: put(wood ? pipe(i % 2 ? 'flame' : 'fire', i % 2 ? '#ffd24a' : '#ff7d29', 5) : pipe('coil', '#ff5a2c')) }))
+      // the back of the fireplace is lit by it
+      const glow = t.kind === 'fireplace' ? put(block('glow', '#8a3a22')) : null
       return { root: g, tick(_, at, r) {
+        if (glow) {
+          glow.visible = r.on
+          glow.position.set(0, 0.12, -at.d / 2 + 0.12)
+          glow.scale.set(at.w - 2.3, 1.5 + 0.12 * Math.sin(time * 6) + 0.07 * Math.sin(time * 11), 0.02)
+        }
         for (const { i, o } of flames) {
           o.visible = r.on
           if (at.kind === 'firepit') {
@@ -160,14 +185,21 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
         }
       } }
     }
+    if (use === 'snack') {
+      const front = buildFront(t, hood.thing)
+      return { root: front.root, tick: (_, __, r) => front.open(r.open) }
+    }
     if (use === 'machine') {
+      const front = hasFront(t.kind) ? buildFront(t, hood.thing) : null
+      if (front) g.add(front.root)
       const lamp = put(ball('#7dff62'))
       let puff = 0
       return { root: g, tick(seconds, at, r) {
-        lamp.visible = r.on && time % 1 < 0.7
+        front?.open(r.open)
+        lamp.visible = r.on && !r.open && time % 1 < 0.7
         lamp.position.set(at.w * 0.36, at.kind === 'dishwasher' ? at.h - 0.16 : at.h - 0.22, at.d / 2 + 0.04)
         lamp.scale.setScalar(0.08)
-        if (r.on && (puff -= seconds) < 0) {
+        if (r.on && !r.open && (puff -= seconds) < 0) {
           puff = 1.4
           const [x, z] = spot(at, (Math.random() - 0.5) * at.w * 0.6, at.d / 2)
           effects.puff(x, at.y + at.h, z, 0.22, 0, 0.9, 0)
@@ -180,18 +212,18 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
       const wide = t.w - (stand ? 0.1 : t.kind === 'projector' ? 0.32 : 0.14)
       const scenes = SHOWS.map(([back, bits]) => {
         const s = new T.Group()
-        const pane = (x: number, y: number, w: number, h: number, color: string, k: number) => {
+        const moving = ([[0, 0, 1, 1, back], ...bits] as Bit[]).map(([x, y, w, h, color, moves], k) => {
           const o = block('pane', color)
-          o.position.set((x + w / 2 - 0.5) * wide, y0 + y * (y1 - y0), z + k * 0.004)
+          const to = ([u, v]: Point) => o.position.set((x + u + w / 2 - 0.5) * wide, y0 + (y + v) * (y1 - y0), z + k * 0.004)
+          to([0, 0])
           o.scale.set(w * wide, h * (y1 - y0), 0.004)
           s.add(o)
-        }
-        pane(0, 0, 1, 1, back, 0)
-        bits.forEach(([x, y, w, h, c], i) => pane(x, y, w, h, c, i + 1))
+          return () => moves && to(moves(time))
+        })
         g.add(s)
-        return s
+        return { s, moving }
       })
-      return { root: g, tick: (_, __, r) => scenes.forEach((s, i) => (s.visible = r.on && Math.floor(time / 3.7) % SHOWS.length === i)) }
+      return { root: g, tick: (_, __, r) => scenes.forEach(({ s, moving }, i) => { s.visible = r.on && Math.floor(time / 9) % SHOWS.length === i; if (s.visible) for (const m of moving) m() }) }
     }
     if (use === 'desk') {
       if (desk?.key !== t.key) return null
@@ -214,7 +246,7 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
     }
     if (how === 'power') return (sound.click(), power(t, on))
     if (how === 'machine') {
-      change(t.key, { on, time: 0 })
+      change(t.key, { on, time: 0, last: time })
       sound.door()
       return say(on ? { washer: 'Washing', dryer: 'Drying', dishwasher: 'Doing the dishes' }[t.kind]! : 'Stopped', 'use')
     }
@@ -260,6 +292,11 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
       return say(`${book.book.title}. Sit down to read it`, 'use')
     }
     if (how === 'flush') return sound.flush()
+    if (how === 'snack' && hasFront(t.kind)) {
+      // whoever wants more only has to reach in again
+      if (!r.on) sound.door()
+      return change(t.key, { on: true, time: r.on ? 0.3 : 0, last: -9 })
+    }
     if (how === 'snack') {
       sound.munch()
       const all = SERVED[t.kind] ?? SNACKS
@@ -456,10 +493,21 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
           // the overflow keeps up with it, but nobody lets a tub run for good
           if (r.on && t.kind === 'tub' && full >= 1) change(t.key, { on: false })
         }
+        if (hasFront(t.kind) && (r.on || r.open || time - r.last < AJAR)) {
+          const fridge = how === 'snack'
+          const now = r.time + seconds
+          if (fridge && r.on) {
+            change(t.key, { time: now })
+            if (r.time < 0.7 && now >= 0.7) { sound.munch(); say(SNACKS[Math.floor(Math.random() * SNACKS.length)], 'use') }
+            if (now > 3) { change(t.key, { on: false }); sound.door() }
+          }
+          const to = (fridge ? r.on : time - r.last < AJAR) ? 1 : 0
+          change(t.key, { open: to ? Math.min(1, r.open + seconds * 2.2) : Math.max(0, r.open - seconds * 2.2) })
+        }
         if (r.on && how === 'machine') {
           change(t.key, { time: r.time + seconds })
           if (r.time > RUNS[t.kind]) {
-            change(t.key, { on: false })
+            change(t.key, { on: false, last: time })
             if (far < 60) { sound.chime(false); say(`${called(t.kind)}: done`, 'use') }
           }
         }
@@ -470,8 +518,7 @@ export function startUsing(scene: T.Object3D, hood: Neighborhood, items: Item[],
           if (how === 'machine') heard.motor = Math.max(heard.motor, loud)
           if (how === 'fire') heard.fire = Math.max(heard.fire, loud)
         }
-        if (far > NEAR || !(r.on || r.full > 0 || shown.has(t.key))) continue
-        if (!r.on && !r.full) continue
+        if (far > NEAR || !(r.on || r.full || running(t.key).open)) continue
         near.add(t.key)
         let s = shown.get(t.key)
         if (!s) {

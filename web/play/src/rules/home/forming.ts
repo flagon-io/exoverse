@@ -410,7 +410,7 @@ export function form(f: Form): { plan: Plan; problems: Problem[] } {
         const swing = (leaf.swing === 'right' ? 1 : -1) * side * (leaf.open ?? 90)
         const room = on(o.at)
         const into: Point = leaf.swing === 'right' ? [room[0] - dz, room[1] + dx] : [room[0] + dz, room[1] - dx]
-        to.doors.push([leaf.name, round(hinge[0] - dz * off), round(hinge[1] + dx * off), round(leaf.width ?? (o.width - 2 * inset) / (o.doors!.length > 1 ? 2 : 1)), closed, round(closed + swing), round(leaf.up === undefined ? y(into) : level.floor + leaf.up), leaf.shut ?? true])
+        to.doors.push([leaf.name, round(hinge[0] - dz * off), round(hinge[1] + dx * off), round(leaf.width ?? (o.width - 2 * inset) / (o.doors!.length > 1 ? 2 : 1)), closed, round(closed + swing), round(leaf.up === undefined ? y(into) : level.floor + leaf.up), leaf.shut ?? true, ...(leaf.jammed ? [true] as [true] : [] as [])])
       }
     }
     const order = (all: number[][]) => all.sort((p, q) => p[0] - q[0])

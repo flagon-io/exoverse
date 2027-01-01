@@ -14,7 +14,7 @@ const color = z.string().regex(/^#[0-9a-f]{6}$/i)
 /** Along x or along z, on a line, from one end to the other. */
 const run = { floor, along: z.enum(['x', 'z']), line: n, from: n, to: n }
 const WALL = z.strictObject({ ...run, thick: size })
-const OPENING = z.strictObject({ ...run, sill: size, head: size, /** What hangs in it, if anything. */ door: z.strictObject({ name: z.string().max(60), x: n, z: n, width: size, closed: z.number(), open: z.number(), y: n, shut: z.boolean() }).optional() })
+const OPENING = z.strictObject({ ...run, sill: size, head: size, /** What hangs in it, if anything. */ door: z.strictObject({ name: z.string().max(60), x: n, z: n, width: size, closed: z.number(), open: z.number(), y: n, shut: z.boolean(), jammed: z.boolean().optional() }).optional() })
 const ROOM = z.strictObject({ floor, x: n, z: n, w: size, d: size, finish: z.string().max(20), /** What its walls are painted, if not like the outside. */ paint: color.optional() })
 const THING = z.strictObject({ floor, name: z.string().max(80).optional(), kind: z.string().max(700), x: n, z: n, w: size, d: size, h: size, turn: z.number().min(-720).max(720), up: n, fixed: z.boolean().optional() })
 const STAIRS = z.strictObject({ x: n, z: n, up: z.enum(['E', 'W']) })
@@ -171,7 +171,7 @@ export function homeCraft(name = 'Copy of my house'): Craft {
       for (const [a, b, head] of gaps) {
         const i = doors.findIndex(([, x, z]) => (along === 'x' ? Math.abs(z - line) < 0.6 && x > a - 0.6 && x < b + 0.6 : Math.abs(x - line) < 0.6 && z > a - 0.6 && z < b + 0.6))
         const [d] = i < 0 ? [] : doors.splice(i, 1)
-        c.openings.push({ floor: f, along, line, from: a, to: b, sill: 0, head: head ?? HOME_PLAN.house.door, ...(d && { door: { name: d[0], x: d[1], z: d[2], width: d[3], closed: d[4], open: d[5], y: d[6], shut: d[7] } }) })
+        c.openings.push({ floor: f, along, line, from: a, to: b, sill: 0, head: head ?? HOME_PLAN.house.door, ...(d && { door: { name: d[0], x: d[1], z: d[2], width: d[3], closed: d[4], open: d[5], y: d[6], shut: d[7], ...(d[8] && { jammed: true }) } }) })
       }
       for (const [a, b, sill = HOME_PLAN.house.sill, head = HOME_PLAN.house.head] of windows) c.openings.push({ floor: f, along, line, from: a, to: b, sill, head })
     }
@@ -300,7 +300,7 @@ export function compile(c: Craft): Plan {
       const windows = here.filter((o) => o.sill || (!o.door && slides(o) && o.to - o.from >= 5.5)).map((o) => [o.from, o.to, o.sill, o.head])
       return [...(w.along === 'x' ? [w.from, w.line, w.to, w.line] : [w.line, w.from, w.line, w.to]), gaps, windows, w.thick] as Plan['floors']['main']['walls'][number]
     })
-    const doors = own.flatMap(({ door: d }): Plan['floors']['main']['doors'] => (d ? [[d.name, d.x, d.z, d.width, d.closed, d.open, d.y, d.shut]] : []))
+    const doors = own.flatMap(({ door: d }): Plan['floors']['main']['doors'] => (d ? [[d.name, d.x, d.z, d.width, d.closed, d.open, d.y, d.shut, ...(d.jammed ? [true] as [true] : [] as [])]] : []))
     const things = c.things.filter((t) => t.floor === f).map((t): Plan['floors']['main']['things'][number] => [t.kind, t.x, t.z, t.w, t.d, t.turn, t.up, t.h, t.fixed ? 'fixture' : 'today'])
     const solids = c.solids.filter((s) => s.floor === f).map((s): Plan['floors']['main']['solids'][number] => [s.outline, s.low, s.high, s.kind])
     return [f, { walls, diag: old?.floors[f].diag ?? [], stairs: old?.floors[f].stairs ?? [], solids, things, doors, devices: old?.floors[f].devices ?? [], finishes: finishes.at(-1)! }]

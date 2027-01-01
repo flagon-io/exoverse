@@ -8,6 +8,7 @@ import { type FenceLook, FENCES, grown, lookOf, stretches, swings } from './fenc
 import { settled } from './settle'
 import { known, type Part, parts, SIZES } from './furniture'
 import { type Device, type Floor, FLOORS, HOME_PLAN, isWorktop, type Layer, type Plan, type Plane, type Point } from './plan'
+import { wired } from './switches'
 import { drives } from '../things/vehicles'
 
 export type Height = (x: number, z: number) => number
@@ -45,7 +46,7 @@ export function turned(x: number, z: number, degrees: number, [u, v]: Point): Po
   return [x + u * c - v * s, z + u * s + v * c]
 }
 /** Something on a hinge. */
-export type Hung = { id: string; layer: Layer; name: string; x: number; z: number; width: number; closed: number; open: number; y: number; high: number; shut: boolean; gate?: boolean; /** The braced door of a shed. */ barn?: boolean; /** Of a gate in a fence that somebody drew. */ look?: FenceLook; /** One that slides instead: how far, along the way it lies. */ slide?: number }
+export type Hung = { id: string; layer: Layer; name: string; x: number; z: number; width: number; closed: number; open: number; y: number; high: number; shut: boolean; jammed?: boolean; gate?: boolean; /** The braced door of a shed. */ barn?: boolean; /** Of a gate in a fence that somebody drew. */ look?: FenceLook; /** One that slides instead: how far, along the way it lies. */ slide?: number }
 export const footprint = ({ x, z }: Part): Point[] => rect(x[0], z[0], x[1] - x[0], z[1] - z[0])
 
 /** Whether what stands here is a shed: the end of its roof is made of the same as its walls, and not of what the house is. */
@@ -60,7 +61,7 @@ export function raise(plan: Plan, own = '') {
   const { site: SITE, house: HOUSE, floors: FLOOR_PLANS } = plan
   const LEVEL = HOUSE.levels
   const PIT = HOUSE.basement // the ground is open here
-  const DEVICES: Device[] = FLOORS.flatMap((floor) => FLOOR_PLANS[floor].devices.map((d) => ({ ...d, id: own + d.id, group: d.group && own + d.group, floor })))
+  const DEVICES: Device[] = FLOORS.flatMap((floor) => wired(plan, floor).map((d) => ({ ...d, id: own + d.id, group: d.group && own + d.group, floor })))
   const ZONES: Zone[] = FLOORS.flatMap((layer) => HOUSE.zones[layer].map(([outline, y, ceiling, under = outline]) => ({ layer, outline, y, ceiling, under })))
   const boxes = ZONES.map((q) => [Math.min(...q.outline.map((p) => p[0])), Math.max(...q.outline.map((p) => p[0])), Math.min(...q.outline.map((p) => p[1])), Math.max(...q.outline.map((p) => p[1]))])
   const zone = (floor: Floor, x: number, z: number) => ZONES.find((q, i) => { const [x0, x1, z0, z1] = boxes[i]; return q.layer === floor && x >= x0 && x <= x1 && z >= z0 && z <= z1 && inside(q.outline, x, z) })
@@ -98,7 +99,7 @@ export function raise(plan: Plan, own = '') {
 
   /** Doors on hinges. Their names in the file double as ids, as `door.` and the name; what they are called when one aims at them may be another. */
   const CALLED = doorNames(plan)
-  const HUNG: Hung[] = FLOORS.flatMap((layer) => FLOOR_PLANS[layer].doors.map(([name, x, z, width, closed, open, y, shut]) => ({ id: `${own}door.${name}`, layer, name: CALLED.get(name) ?? name, x, z, width, closed, open, y, high: HOUSE.door - 0.05, shut })))
+  const HUNG: Hung[] = FLOORS.flatMap((layer) => FLOOR_PLANS[layer].doors.map(([name, x, z, width, closed, open, y, shut, jammed]) => ({ id: `${own}door.${name}`, layer, name: CALLED.get(name) ?? name, x, z, width, closed, open, y, high: HOUSE.door - 0.05, shut: shut || !!jammed, ...(jammed && { jammed }) })))
 
   /** Glass down to the floor that one can walk through is a sliding door. */
   const sliding = (sill: number, head: number) => sill === 0 && head > 6

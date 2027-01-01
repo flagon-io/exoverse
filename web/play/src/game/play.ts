@@ -4,8 +4,8 @@ import { CLERK } from '@/rules/story/journey'
 import { waitsFor } from '@/rules/people/voices'
 import { Color, Fog, Raycaster, Vector2 } from 'three'
 import type { Outside, Where } from '@/rules/base/answers'
-import { deviceStates, switchable, works } from '@/rules/home/devices'
-import { isDoor, openDoors } from '@/rules/home/doors'
+import { byHand, deviceStates, works } from '@/rules/home/devices'
+import { isDoor, jammed, openDoors } from '@/rules/home/doors'
 import type { Here } from '@/rules/base/here'
 import { pushed, rushes, type Thumb, thumbOn, WALKS } from '@/rules/base/thumb'
 import { upright } from '@/rules/base/upright'
@@ -130,6 +130,7 @@ const CARS = 'house:cars'
 const FLASH = new Color('#ffffff')
 const REACH = 14 // feet, for switching something
 const CAR = 5 // feet, for getting in
+const JAMMED = ['Jammed', 'It gives a little, and then it doesn’t', 'Still jammed']
 const REMOTE = 60 // feet, for the garage door opener in the car
 const HORIZON = 700 // milliseconds the curtain waits for the far land, once all that is near is there
 type Saved = { at: Where; /** All but where it is. */ w?: Walker; yaw: number; pitch: number; /** The car they sit in. */ seat?: string; /** Up in the ship, and how it hangs there. */ air?: { high: number; yaw: number; pitch: number }; /** Flying without anything, in feet a second. */ ghost?: number; /** Off the earth. The rest says where on it one left. */ out?: Away }
@@ -766,11 +767,13 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const home = saved?.seat && [...hood.cars.values()].find((p) => p.car.key === saved.seat)
   if (home) sit(home)
   /** Whether something on the wall or a shelf does anything when it is pressed. What doesn't is nothing to point at. */
-  const handy = (id: string) => { const d = DEVICES.find((o) => o.id === works(id)); return isDoor(id) || (!!d && switchable(d)) }
+  const handy = (id: string) => { const d = DEVICES.find((o) => o.id === works(id)); return isDoor(id) || (!!d && byHand(d)) }
+  let tries = 0
   /** Uses something, and is heard doing it. */
   function touch(id: string, show: boolean) {
     const kind = DEVICES.find((d) => d.id === works(id))?.kind
-    if (!show) (isDoor(id) ? sound.door : kind === 'cover' ? sound.garage : sound.click)()
+    if (jammed(id)) sound.rattle(), note(JAMMED[tries++ % JAMMED.length], 'use')
+    else if (!show) (isDoor(id) ? sound.door : kind === 'cover' ? sound.garage : sound.click)()
     use(id, show)
   }
   /** The opener on the sun visor: for the garage door that is closest. */
@@ -1669,7 +1672,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       ray.far = driving ? 45 : REACH
       if (behind && !driving) ray.ray.origin.set(w.x, height + eyes(), w.z)
       pet = driving || aloft ? null : pets.near(w.x, w.y, w.z)
-      aimed = aloft || home_.busy() ? null : model.pick(ray, 0.05) ?? hood.models().map((m) => m.pick(ray)).find(Boolean) ?? null
+      aimed = aloft || home_.busy() ? null : model.pick(ray, 0.05, handy) ?? hood.models().map((m) => m.pick(ray)).find(Boolean) ?? null
       const errand = aloft || driving || ghost ? null : ((lab.laying() ? lab.hint() : null) ?? stops.hint() ?? mail.hint() ?? bureaus.hint() ?? (sipping() ? sips.hint(stores.sells()) : null) ?? stores.hint() ?? chores.hint() ?? taps.hint() ?? chalk.hint() ?? doorstep.hint() ?? decor.hint() ?? monuments.hint() ?? season.hint() ?? hatch.hint() ?? lab.hint())
       if (errand || (aimed && !handy(aimed))) aimed = null
       setHud({ armed: !driving && !aloft && !ghost && !seated() })

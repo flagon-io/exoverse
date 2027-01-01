@@ -3,11 +3,12 @@
  * when the hub reports it, not before. Which hub that is, is up to hub.ts.
  */
 import { useSyncExternalStore } from 'react'
-import { type Color, FIXTURES, type Hub, type State, type States } from './hub'
+import { FIXTURES } from './fixtures'
+import type { Color, Hub, State, States } from './hub'
 import { type Device, DEVICES } from './plan'
+import { LIGHTS } from './switches'
 
-/** Lights that hang in a room and aren't fans. */
-export { FIXTURES } from './hub'
+export { FIXTURES } from './fixtures'
 export type { Color, Lock, Mode, State, States } from './hub'
 
 /** What someone can do with each kind of device; the control card has a part for each. Only what makes a difference that one sees: a thermostat or a cat flap just hangs there. */
@@ -22,6 +23,9 @@ const CONTROLS: Record<string, Control[]> = {
 }
 export const controls = (d: Device) => CONTROLS[d.kind] ?? []
 export const switchable = (d: Device) => controls(d).includes('power')
+const WORKED = new Set(DEVICES.flatMap((d) => d.works ?? []))
+/** Whether one uses it by hand. A light isn't: there is a switch for it on the wall. Only one that found no wall for a switch is its own. */
+export const byHand = (d: Device) => switchable(d) && !(LIGHTS.includes(d.kind) && (WORKED.has(d.id) || (!!d.group && WORKED.has(d.group))))
 /** What something works when it is pressed: the opener beside a garage door works that door. */
 export const works = (id: string) => (/\bopener\./.test(id) ? DEVICES.find((d) => d.id === id.replace('opener.', 'cover.garage-'))?.id ?? id : id)
 

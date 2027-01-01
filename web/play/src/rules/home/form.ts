@@ -30,8 +30,8 @@ const SKIN = z.strictObject({ color: color.optional(), made: z.enum(SKINS).optio
 const WALL = z.strictObject({ id, level: id, path: z.array(id).min(2).max(200), thick: size, high: size.optional(), short: z.tuple([n, n]).optional(), left: SKIN.optional(), right: SKIN.optional() })
 /** Where a room ends without a wall: another floor, or a step. */
 const LINE = z.strictObject({ id, level: id, path: z.array(id).min(2).max(200) })
-/** The leaf of a door. hinge: at which end of the opening, going along the wall. swing: to which side, for whoever goes along it. */
-const LEAF = z.strictObject({ name: id, hinge: z.enum(['start', 'end']), swing: z.enum(['left', 'right']), open: z.number().min(0).max(180).optional(), shut: z.boolean().optional(), inset: n.optional(), off: n.optional(), width: size.optional(), up: n.optional() })
+/** The leaf of a door. hinge: at which end of the opening, going along the wall. swing: to which side, for whoever goes along it. jammed: it looks like any other, and doesn't open. */
+const LEAF = z.strictObject({ name: id, hinge: z.enum(['start', 'end']), swing: z.enum(['left', 'right']), open: z.number().min(0).max(180).optional(), shut: z.boolean().optional(), jammed: z.boolean().optional(), inset: n.optional(), off: n.optional(), width: size.optional(), up: n.optional() })
 /** What stands in front of a door that leads out. All that is left out is as usual for its kind: see PORCHES in porches.ts. shift: how far its middle is to the right of the door's, for whoever stands before it. down: where its steps go. */
 const PORCH = z.strictObject({
   kind: z.enum(['step', 'stoop', 'porch', 'deck']), width: size.optional(), depth: size.optional(), shift: n.optional(), down: z.enum(['front', 'left', 'right']).optional(),

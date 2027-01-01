@@ -225,7 +225,7 @@ What the form is built into, `house-blueprint`: it is what the game draws and wa
 | `walls` | `[x1, y1, x2, y2, openings, windows, thickness]`, thickness in inches. Openings and windows are `[from, to]` along the wall. |
 | `free` | Walls that run any way, or are only so high: as above, openings counted from the first end, and a height at the end if it isn't up to the ceiling |
 | `things` | `[kind, x, y, width, depth, turn, bottom, height, "fixture" or "today"]`, with `x, y` in its middle |
-| `doors` | `[name, hinge x, hinge y, width, closed, open, bottom, shut]`, angles clockwise from the right |
+| `doors` | `[name, hinge x, hinge y, width, closed, open, bottom, shut, jammed]`, angles clockwise from the right. `jammed` may be left out |
 | `devices` | `id`, `kind`, `name`, `room`, `at`, `y`, `turn`; for a light with several lamps `spots`, and for a switch the ids it `works` |
 | `finishes` | `[floor finish, outline]` |
 
@@ -256,6 +256,10 @@ A plan has room for three floors.
 ### What a door is called
 
 Every door has a name, and walks and layouts know it by that. A door that somebody puts in gets "Door 2" and so on in the file, and keeps it for good. Nobody gets to see that: [`doornames.ts`](../web/play/src/rules/home/doornames.ts) calls it after the rooms on both sides, "Bathroom door", "Back door" or "Closet", with a number only for the second of the same. A room is called what its lamps and switches say in `room`, else by what stands in it. A name that somebody wrote is shown as it is.
+
+A leaf with `jammed` looks like any other, rattles when somebody tries it, and never opens: for a room that nobody wants to furnish. In the Editor it is a button on the door.
+
+**Every light has a switch.** One that no `wallswitch` names in its `works` gets one each time the home is raised, beside a door of its room and on the side of the handle ([`switches.ts`](../web/play/src/rules/home/switches.ts)). It is never saved. Where no wall has room for one, the light is used by hand.
 
 ### Fences
 

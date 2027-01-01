@@ -25,7 +25,7 @@ const FLOOR = z.strictObject({
   solids: many(z.tuple([outline, n, n, word])),
   things: many(z.tuple([z.string().max(700), n, n, size, size, n, n, size, z.enum(['fixture', 'today'])])),
   gone: many(z.tuple([z.string().max(700), z.int().min(1).max(5000)])).optional(),
-  doors: many(z.tuple([id, n, n, size, n, n, n, z.boolean()]), 200),
+  doors: many(z.union([z.tuple([id, n, n, size, n, n, n, z.boolean()]), z.tuple([id, n, n, size, n, n, n, z.boolean(), z.boolean()])]), 200),
   devices: many(z.strictObject({ id, kind: word, name: word, room: word, at: point, y: n, turn: n, size: z.tuple([size, size, size]).optional(), note: z.string().max(300).optional(), span: z.tuple([n, n, n, n, size]).optional(), group: id.optional(), door: id.optional(), spots: z.array(point).max(40).optional(), works: z.array(id).max(12).optional() }), 500),
   finishes: many(z.tuple([word, outline]), 200),
 })

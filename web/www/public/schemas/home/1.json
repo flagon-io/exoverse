@@ -419,6 +419,9 @@
            "shut": {
             "type": "boolean"
            },
+           "jammed": {
+            "type": "boolean"
+           },
            "inset": {
             "type": "number",
             "minimum": -2000,
@@ -6422,49 +6425,101 @@
          "maxItems": 200,
          "type": "array",
          "items": {
-          "type": "array",
-          "prefixItems": [
+          "anyOf": [
            {
-            "type": "string",
-            "pattern": "^[\\w .'-]{1,80}$"
+            "type": "array",
+            "prefixItems": [
+             {
+              "type": "string",
+              "pattern": "^[\\w .'-]{1,80}$"
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 400
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "boolean"
+             }
+            ],
+            "items": false,
+            "minItems": 8,
+            "maxItems": 8
            },
            {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 400
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "boolean"
+            "type": "array",
+            "prefixItems": [
+             {
+              "type": "string",
+              "pattern": "^[\\w .'-]{1,80}$"
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 400
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "boolean"
+             },
+             {
+              "type": "boolean"
+             }
+            ],
+            "items": false,
+            "minItems": 9,
+            "maxItems": 9
            }
-          ],
-          "items": false,
-          "minItems": 8,
-          "maxItems": 8
+          ]
          }
         },
         "devices": {
@@ -7041,49 +7096,101 @@
          "maxItems": 200,
          "type": "array",
          "items": {
-          "type": "array",
-          "prefixItems": [
+          "anyOf": [
            {
-            "type": "string",
-            "pattern": "^[\\w .'-]{1,80}$"
+            "type": "array",
+            "prefixItems": [
+             {
+              "type": "string",
+              "pattern": "^[\\w .'-]{1,80}$"
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 400
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "boolean"
+             }
+            ],
+            "items": false,
+            "minItems": 8,
+            "maxItems": 8
            },
            {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 400
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "boolean"
+            "type": "array",
+            "prefixItems": [
+             {
+              "type": "string",
+              "pattern": "^[\\w .'-]{1,80}$"
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 400
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "boolean"
+             },
+             {
+              "type": "boolean"
+             }
+            ],
+            "items": false,
+            "minItems": 9,
+            "maxItems": 9
            }
-          ],
-          "items": false,
-          "minItems": 8,
-          "maxItems": 8
+          ]
          }
         },
         "devices": {
@@ -7660,49 +7767,101 @@
          "maxItems": 200,
          "type": "array",
          "items": {
-          "type": "array",
-          "prefixItems": [
+          "anyOf": [
            {
-            "type": "string",
-            "pattern": "^[\\w .'-]{1,80}$"
+            "type": "array",
+            "prefixItems": [
+             {
+              "type": "string",
+              "pattern": "^[\\w .'-]{1,80}$"
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 400
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "boolean"
+             }
+            ],
+            "items": false,
+            "minItems": 8,
+            "maxItems": 8
            },
            {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 400
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "number",
-            "minimum": -2000,
-            "maximum": 2000
-           },
-           {
-            "type": "boolean"
+            "type": "array",
+            "prefixItems": [
+             {
+              "type": "string",
+              "pattern": "^[\\w .'-]{1,80}$"
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 400
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "number",
+              "minimum": -2000,
+              "maximum": 2000
+             },
+             {
+              "type": "boolean"
+             },
+             {
+              "type": "boolean"
+             }
+            ],
+            "items": false,
+            "minItems": 9,
+            "maxItems": 9
            }
-          ],
-          "items": false,
-          "minItems": 8,
-          "maxItems": 8
+          ]
          }
         },
         "devices": {

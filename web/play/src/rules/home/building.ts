@@ -51,7 +51,7 @@ export type Op = Of & (
   | { do: 'remove_wall'; at: Piece }
   | { do: 'add_opening'; wall: string; from: number; hole: Hole }
   | { do: 'move_opening'; opening: string; wall: string; from: number }
-  | { do: 'set_opening'; opening: string; to: { width?: number; sill?: number; head?: number; hole?: Hole; hinge?: boolean; swing?: boolean } }
+  | { do: 'set_opening'; opening: string; to: { width?: number; sill?: number; head?: number; hole?: Hole; hinge?: boolean; swing?: boolean; jammed?: boolean } }
   | { do: 'remove_opening'; opening: string }
   | { /** What stands in front of a door. null: nothing. Whatever is null in it is as usual for its kind. */ do: 'set_porch'; opening: string; to: PorchLike | null }
   | { do: 'set_trim'; to: Trim }
@@ -1099,7 +1099,7 @@ export function apply(f: Form, op: Op): Form {
       const o = b.openings.find((e) => e.id === op.opening)
       const w = o && b.walls.find((e) => e.id === o.wall)
       if (!o || !w) return f
-      const { hole, hinge, swing, ...sizes } = op.to
+      const { hole, hinge, swing, jammed, ...sizes } = op.to
       if (hole) {
         const like = HOLES[hole]
         const names = o.doors
@@ -1117,6 +1117,7 @@ export function apply(f: Form, op: Op): Form {
       if (sizes.sill !== undefined) o.sill = sizes.sill
       if (sizes.head !== undefined) o.head = sizes.head
       if (o.shape && (sizes.width ?? sizes.sill ?? sizes.head) !== undefined) delete o.shape
+      if (jammed !== undefined) o.doors = o.doors?.map(({ jammed: _, ...d }) => ({ ...d, ...(jammed && { jammed }) }))
       if (hinge) o.doors = o.doors?.map((d) => ({ ...d, hinge: d.hinge === 'start' ? 'end' : 'start' }))
       if (swing) o.doors = o.doors?.map((d) => ({ ...d, swing: d.swing === 'left' ? 'right' : 'left', ...(d.off && { off: -d.off }) }))
       return finish()

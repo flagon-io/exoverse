@@ -18,11 +18,19 @@ const left = (): Record<string, boolean> => {
 }
 
 export const openDoors = () => state.open
+/** Those that don't open, and when somebody last tried. */
+const stuck = new Map<string, number>(DOORS.filter((d) => d.jammed).map((d) => [d.id, -Infinity]))
+export const jammed = (id: string) => stuck.has(id)
+/** How far a jammed door gives right now, from -1 to 1: it rattles in its frame for a moment. */
+export function rattle(id: string, now = performance.now()) {
+  const t = (now - (stuck.get(id) ?? -Infinity)) / 450
+  return t < 1 ? Math.sin(t * 22) * (1 - t) : 0
+}
 /** What the doors of other houses are called. */
 const names = new Map<string, string>()
 export const doorCalled = (id: string) => names.get(id) ?? id.split('door.').at(-1)!
 /** The doors of one more house. */
-export const addDoors = (house: House) => void (house.DOORS.forEach((d) => names.set(d.id, d.name)), state.open = { ...asDrawn(house.DOORS), ...Object.fromEntries(Object.entries(left()).filter(([id]) => house.DOORS.some((d) => d.id === id))), ...state.open })
+export const addDoors = (house: House) => void (house.DOORS.forEach((d) => { names.set(d.id, d.name); if (d.jammed) stuck.set(d.id, -Infinity) }), state.open = { ...asDrawn(house.DOORS), ...Object.fromEntries(Object.entries(left()).filter(([id]) => house.DOORS.some((d) => d.id === id && !d.jammed))), ...state.open })
 export const isDoor = (id: string) => id in state.open
 export function watchDoors(changed: () => void) {
   state.listeners.add(changed)
@@ -31,6 +39,7 @@ export function watchDoors(changed: () => void) {
   }
 }
 export function swing(id: string) {
+  if (stuck.has(id)) return void stuck.set(id, performance.now())
   state.open = { ...state.open, [id]: !state.open[id] }
   if (id.startsWith('in ')) {
     // the last few hundred will do

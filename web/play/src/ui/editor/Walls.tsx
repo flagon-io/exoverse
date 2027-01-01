@@ -566,7 +566,7 @@ function About({ home, picked, does, gone, twin, take, lot }: { take: (t: Tool) 
           <Length name="Up to" value={o.head ?? (o.kind === 'window' || o.kind === 'slider' ? b.usual.head : b.usual.door)} least={(o.sill ?? 0) + 0.5} most={b.levels.find((l) => l.id === w.level)!.height} onSet={(head) => set({ head })} />
         </div>
         <Before {...{ b, o, does }} />
-        <div className="row">{o.doors && <><button onClick={() => set({ hinge: true })}>Hinge on the other side</button><button onClick={() => set({ swing: true })}>Open the other way</button></>}{out}</div>
+        <div className="row">{o.doors && <><button onClick={() => set({ hinge: true })}>Hinge on the other side</button><button onClick={() => set({ swing: true })}>Open the other way</button><button aria-pressed={!!o.doors[0]?.jammed} onClick={() => set({ jammed: !o.doors![0]?.jammed })}>Jammed</button></>}{out}</div>
       </section>
     )
   }

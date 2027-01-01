@@ -125,7 +125,7 @@ export function compare(a: Plan, b: Plan): Record<Part, Tally> {
   return {
     walls: each((f) => pair(wallsOf(a, f), wallsOf(b, f), (p, q) => Math.max(apart([p.a, p.b, p.high], [q.a, q.b, q.high]), Math.abs(p.thick - q.thick)))),
     openings: each((f) => pair(tagged(a, f), tagged(b, f), apart)),
-    doors: each((f) => pair(a.floors[f].doors, b.floors[f].doors, ([n, x, z, w, c, o, y, s], [m, u, v, r, d, p, t, k]) => (n === m && s === k ? Math.max(Math.hypot(x - u, z - v), Math.abs(w - r), Math.abs(y - t), turnOff(c, d), turnOff(o, p)) : Infinity))),
+    doors: each((f) => pair(a.floors[f].doors, b.floors[f].doors, ([n, x, z, w, c, o, y, s, j], [m, u, v, r, d, p, t, k, l]) => (n === m && s === k && !j === !l ? Math.max(Math.hypot(x - u, z - v), Math.abs(w - r), Math.abs(y - t), turnOff(c, d), turnOff(o, p)) : Infinity))),
     floors: { of: NAMES.reduce((s, f) => s + h.zones[f].length, 0), off: 0, lost: [], extra: unseen.reduce((s, u) => s + u.floors, 0) },
     finishes: { of: NAMES.reduce((s, f) => s + a.floors[f].finishes.length, 0), off: 0, lost: [], extra: unseen.reduce((s, u) => s + u.finishes, 0) },
     stairs: pair(steps(a), steps(b), apart), steps: plain(h.steps, i.steps), decks: plain<unknown>(h.outside, i.outside),

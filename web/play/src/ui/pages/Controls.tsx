@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Card } from '@/ui/Card'
 import { bulbs, type Color, controls, css, dim, status, tint, toggle, useDevices } from '@/rules/home/devices'
 import { DEVICES } from '@/rules/home/plan'
@@ -7,8 +7,18 @@ const WHITES: [string, number][] = [['Candle', 2000], ['Warm', 2700], ['Neutral'
 const HUES: [string, number][] = [['Red', 0], ['Orange', 28], ['Yellow', 52], ['Green', 125], ['Cyan', 185], ['Blue', 225], ['Purple', 270], ['Pink', 325]]
 const same = (a?: Color, b?: Color) => JSON.stringify(a) === JSON.stringify(b)
 
-/** Everything a device can do, on one card. The plan, the house and the list all open this one. */
+/** Everything a device can do, on one card. The plan, the house and the list all open this one. A switch has the card of the lights it works. */
 export function Controls({ id, onClose }: { id: string; onClose: () => void }) {
+  const lights = DEVICES.find((d) => d.id === id)?.works
+  const [at, setAt] = useState(0)
+  if (!lights?.length) return <One id={id} onClose={onClose} />
+  return <One key={lights[at]} id={lights[at]} onClose={onClose}>
+    {lights.length > 1 && <div className="choice" role="group" aria-label="Which light">
+      {lights.map((l, i) => <button key={l} aria-pressed={i === at} onClick={() => setAt(i)}>{DEVICES.find((d) => d.id === l)?.name ?? l}</button>)}
+    </div>}
+  </One>
+}
+function One({ id, onClose, children }: { id: string; onClose: () => void; children?: ReactNode }) {
   const states = useDevices()
   const [one, setOne] = useState<string | null>(null) // a single bulb of the light, instead of all of them
   const whole = DEVICES.find((d) => d.id === id)
@@ -32,6 +42,7 @@ export function Controls({ id, onClose }: { id: string; onClose: () => void }) {
           ×
         </button>
       </header>
+      {children}
       {members.length > 1 && (
         <div className="choice" role="group" aria-label="Which bulb">
           <button aria-pressed={device === whole} onClick={() => setOne(null)}>All</button>

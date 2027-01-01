@@ -1,5 +1,6 @@
 import starter from '../../../../../content/homes/starters/family.json'
 import { homeOr } from '../base/early'
+import { wired } from './switches'
 
 export type Point = [x: number, y: number]
 export type Floor = 'up' | 'main' | 'base'
@@ -56,8 +57,8 @@ export type Device = {
 }
 /** Furniture: x and y are its middle, turn is as for a device, bottom counts from the ground. */
 type Thing = [kind: string, x: number, y: number, width: number, depth: number, turn: number, bottom: number, height: number, part: 'fixture' | 'today']
-/** Hinge, width, and its direction closed and open, in degrees clockwise from the right. */
-type Door = [name: string, x: number, y: number, width: number, closed: number, open: number, bottom: number, shut: boolean]
+/** Hinge, width, and its direction closed and open, in degrees clockwise from the right. jammed: it hangs there, and nobody gets it open. */
+type Door = [name: string, x: number, y: number, width: number, closed: number, open: number, bottom: number, shut: boolean, jammed?: boolean]
 /** A roof face: height = a + b·x + c·y */
 export type Plane = [a: number, b: number, c: number]
 /** Heights, and what is built from them. */
@@ -152,7 +153,7 @@ export const NAMES: Record<Layer, string> = { roofs: 'Roofs', up: 'Upstairs', ma
 /** Bottom to top, the order they are painted in. */
 export const LAYERS: Layer[] = ['ground', 'base', 'main', 'up', 'roofs']
 export const FLOORS: Floor[] = ['base', 'main', 'up']
-export const DEVICES: Device[] = FLOORS.flatMap((floor) => plan.floors[floor].devices.map((d) => ({ ...d, floor })))
+export const DEVICES: Device[] = FLOORS.flatMap((floor) => wired(plan, floor).map((d) => ({ ...d, floor })))
 const [left, top, size] = plan.window
 export const DRAWING = { x: left, y: top, width: size, height: size }
 
