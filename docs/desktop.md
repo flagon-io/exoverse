@@ -35,6 +35,17 @@ The app uses the engine of a browser, so by itself it is no quicker than one. Th
 
 **Not with Electron** (decided January 1, 2027). The way there is the renderer of our own. Steam draws its overlay into a window that uses Direct3D, Vulkan, OpenGL or Metal by itself, and reportedly can't do so with WebView2, which the app uses now.
 
-To find out first, as it decides how the menus are made: whether the overlay still shows, and takes the mouse, when the menus are a WebView2 that lies on top of a wgpu window. If it ends up behind them, the page has to be drawn into the picture of the game instead of over it.
+**Tried with Steam on January 1, 2027,** with an HTML menu in a WebView2 on top of a wgpu window:
 
-`desktop/overlay-test` is that try: `cargo build --release` in there, and add the program to Steam as a game that isn't from Steam. With *Vulkan* in the name of its file it draws with Vulkan, else with Direct3D 12. Without Steam both show the page over the picture, see-through as well.
+- Steam's overlay opens over wgpu by itself, with Direct3D 12 and with Vulkan.
+- It lies under the menu, which covers it, and clicks on the menu go to the menu while the overlay is open.
+- **While the menu has the keyboard, Steam doesn't hear Shift+Tab,** as the page is a process of its own.
+
+So a page that simply lies on top isn't enough. Two ways on, neither of them tried:
+
+1. **Step aside.** The page hears Shift+Tab, the app opens the overlay through Steam's own API, and hides the page until Steam says that it is closed. Little work. Steam's notes stay hidden behind menus, and its screenshots and recordings most likely lack them.
+2. **Draw the page into the picture.** The app takes what the WebView2 shows as a texture, draws it over the game, and hands the mouse and the keys on. The window of the game keeps the keyboard, so Steam works as in any other game. More work, above all for typing.
+
+The first does to begin with, the second is where it should end up.
+
+`desktop/overlay-test` is what it was tried with: `cargo build --release` in there, and add the program to Steam as a game that isn't from Steam. With *Vulkan* in the name of its file it draws with Vulkan, else with Direct3D 12. Without Steam both show the page over the picture, see-through as well.
