@@ -14,7 +14,8 @@ import { ALL_PETS, PETS } from '@/rules/people/pets'
 import { hallOf } from '@/rules/play/bowling'
 import type { Point } from '@/rules/home/plan'
 import { aroundOf, dice, doorOf, rough } from '@/rules/base/rough'
-import { type Fixture, furnish, staffDoor, type Store, storeOf } from '@/rules/things/stores'
+import { type Fixture, furnish, type Store, storeOf } from '@/rules/things/stores'
+import { staffDoor } from '@/rules/things/station'
 import { type Article, type ArticleId, articleOf, roomFor, shopNumber, STOCK, stockNow } from '@/rules/things/stock'
 import type { Building } from '@/rules/earth/tile'
 import { blocks, type Place as Chair, placesOf, type Ways, waysIn, wayTo } from '@/rules/people/waiter'
@@ -42,6 +43,7 @@ import type { Visited } from '@/state/visited'
 import { type Bench, cupOf, machine, mealOf, packed, type Served, startServing, type Table } from '@/game/work/serving'
 import { openTill, type Row } from '@/state/till'
 import { letsDown, toBureau } from './bureaus'
+import { stationPiece, stationWalls } from './station'
 import { board } from './towns'
 import { scrapped } from '@/scene/things/wares'
 
@@ -56,7 +58,7 @@ const AISLES: Partial<Record<Trade, string[]>> = {
   groceries: ['CEREAL', 'SOUP', 'SOUP, BUT CLEAR', 'CHEESE-ISH', 'BEANS', 'SEASONAL BEANS'],
   sports: ['BALLS', 'THINGS FOR BALLS', 'SHOES', 'EXCUSES'],
   stuff: ['STUFF', 'OTHER STUFF', 'CANDLES', 'BASKETS FOR STUFF'],
-  pharmacy: ['HEAD', 'SHOULDERS', 'KNEES', 'TOES'], pets: ['BIG', 'SMALL', 'WET', 'SCALY'], fuel: ['CHIPS', 'MORE CHIPS'], clothes: ['LEFT SLEEVES', 'RIGHT SLEEVES', 'NECKS'],
+  pharmacy: ['HEAD', 'SHOULDERS', 'KNEES', 'TOES'], pets: ['BIG', 'SMALL', 'WET', 'SCALY'], fuel: ['CHIPS', 'MORE CHIPS', 'JERKY', 'GUM', 'MAPS OF HERE', 'CANDY, EMERGENCY'], clothes: ['LEFT SLEEVES', 'RIGHT SLEEVES', 'NECKS'],
   corner: ['MILK', 'NOT MILK', 'STRING'], books: ['READ', 'NOT READ', 'MEANT TO READ'], wine: ['RED', 'NOT RED', 'FIZZY'], toys: ['LOUD', 'LOUDER', 'SMALL PARTS'], shoes: ['LEFT', 'RIGHT'], souvenirs: ['MAGNETS', 'SMALLER MAGNETS', 'SPOONS'], antiques: ['OLD', 'OLDER', 'BROKEN'], greens: ['ROUND', 'LONG', 'LEAFY'], beauty: ['BEFORE', 'AFTER'], bikes: ['WHEELS', 'BELLS', 'LYCRA'],
 }
 /** What the keeper of a shop says when something was bought: whatever it was, and then by the kind of thing. */
@@ -115,6 +117,7 @@ function draw(s: Store, trade: Trade, brand: Brand, all: Fixture[], seed: number
     k.box(at, back + 0.14, wide * 0.7, 0.05, 0.7, 1.7, steel)
     k.box(at - wide * 0.36, back + 0.2, 0.22, 0.24, 3.5, 4.1, c('#e8b23a'))
     k.box(at, back + 0.07, wide, 0.16, 0.31, 0.41, neon('#3f9dff'))
+    stationWalls(k, s, D, all, brand, seed)
   }
   // daylight in the windows beside the door
   const day = c('#cfe6ee')
@@ -125,6 +128,7 @@ function draw(s: Store, trade: Trade, brand: Brand, all: Fixture[], seed: number
   // a mat that says one is welcome, without letters
   k.box(u, -2.6, gap * 0.8, 3, 0.3, 0.36, trim)
   for (const f of all) {
+    if (stationPiece(k, f, brand, seed)) continue
     const [x0, z0] = [f.x - f.w / 2, f.z - f.d / 2]
     const [y, top] = [0.3, 0.3 + f.h]
     if (f.kind === 'till') {
@@ -302,12 +306,12 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     person.root.position.set(till.x, 0.3, till.z - 2.4)
     person.root.rotation.y = Math.PI
     live.add(person.root)
-    const say = (text: string, high: number, x: number, y: number, z: number) => { const o = board(text, high, brand.ink, brand.band); o.position.set(x, y, z); live.add(o) }
+    const say = (text: string, high: number, x: number, y: number, z: number) => { for (const way of [1, -1]) { const o = board(text, high, brand.ink, brand.band); o.position.set(x, y, z + way * 0.03); if (way < 0) o.rotation.y = Math.PI; live.add(o) } }
     say(ITEMS.plug.trades.includes(trade as never) && shopping(story()) ? 'SPARK PLUGS: ASK HERE' : 'PAY HERE, PLEASE', 0.8, till.x, Math.min(s.high - 0.7, 8.2), till.z)
     if (trade === 'fuel' && !kept) { const o = board('STAFF ONLY', 0.56, '#3a4152', '#fff6e2'); o.position.set(staffDoor(s).u, 5.5, -s.d + BACK + 0.2); live.add(o) }
     const names = kept ? [] : AISLES[trade] ?? []
-    const lanes = [...new Set(all.filter((f) => f.kind !== 'till' && f.d > f.w).map((f) => f.x))].sort((p, q) => p - q)
-    const front = Math.max(...all.filter((f) => f.d > f.w).map((f) => f.z + f.d / 2))
+    const lanes = [...new Set(all.filter((f) => f.kind !== 'till' && f.kind !== 'brew' && f.d > f.w).map((f) => f.x))].sort((p, q) => p - q)
+    const front = Math.max(...all.filter((f) => f.kind !== 'brew' && f.d > f.w).map((f) => f.z + f.d / 2))
     if (s.high > 9) for (let i = 0; i < Math.min(names.length, lanes.length); i++) say(names[i], 1, lanes[Math.floor((i * lanes.length) / Math.min(names.length, lanes.length))], s.high - 1.3, front + 0.3)
     // the till is to the left of whoever works there, and the machine to their right
     const bench: Bench = { at: (p, q) => [till.x + p, till.z + q], turn: Math.PI, high: 0.3 + till.h, floor: 0.3, rear: -till.d / 2, front: till.d / 2, from: -till.w / 2 + 0.5, to: till.w / 2 - 0.5, stand: -2 }

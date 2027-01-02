@@ -4,6 +4,7 @@
  */
 import { barroom } from './bars'
 import { EATS, isBar, type Trade } from '../earth/brands'
+import { stationRoom } from './station'
 import { turned } from '../home/house'
 import type { Point } from '../home/plan'
 import { dice, doorOf, type Rough } from '../base/rough'
@@ -45,17 +46,16 @@ export function storeOf(r: Rough): Store | null {
   return null
 }
 
-export type Fixture = { kind: 'till' | 'shelf' | 'rack' | 'cooler' | 'table' | 'seats' | /** The front of a cinema or a theater. */ 'screen' | /** Of bars: see bars.ts. floor is one to dance on, and in nobody's way. */ 'counter' | 'island' | 'backbar' | 'stool' | 'booth' | 'low' | 'high' | 'bench' | 'pool' | 'darts' | 'jukebox' | 'stage' | 'floor'
+export type Fixture = { kind: 'till' | 'shelf' | 'rack' | 'cooler' | 'table' | 'seats' | /** The front of a cinema or a theater. */ 'screen' | /** Of bars: see bars.ts. floor is one to dance on, and in nobody's way. */ 'counter' | 'island' | 'backbar' | 'stool' | 'booth' | 'low' | 'high' | 'bench' | 'pool' | 'darts' | 'jukebox' | 'stage' | 'floor' | /** Of gas stations: see station.ts. */ 'gondola' | 'fridge' | 'brew' | 'papers' | 'chest'
   x: number; z: number; /** Along x and along z, as it stands. */ w: number; d: number; h: number; /** Which way its front looks: 0 to the street, 90 to the left of whoever comes in, 180 to the back. */ face?: number }
-const SHELVES: Trade[] = ['hardware', 'groceries', 'stuff', 'pharmacy', 'pets', 'fuel', 'sports', 'corner', 'greens', 'wine', 'books', 'souvenirs', 'toys', 'shoes', 'beauty', 'bikes', 'antiques', 'kiosk', 'sweets', 'florist', 'furniture', 'laundry']
+const SHELVES: Trade[] = ['hardware', 'groceries', 'stuff', 'pharmacy', 'pets', 'sports', 'corner', 'greens', 'wine', 'books', 'souvenirs', 'toys', 'shoes', 'beauty', 'bikes', 'antiques', 'kiosk', 'sweets', 'florist', 'furniture', 'laundry']
 const TABLES: Trade[] = [...new Set<Trade>([...EATS, 'coffee', 'tea', 'bakery'])]
 /** Who keeps things cold at the back. */
-const COLD: Trade[] = ['groceries', 'fuel', 'corner', 'butcher', 'florist']
-/** The door behind which the staff of a gas station goes down to the storeroom: in the wall at the back, as far from the till as it gets. */
-export const staffDoor = (s: Pick<Store, 'w' | 'door'>) => ({ u: (s.door.u > 0 ? 1 : -1) * (s.w / 2 - 3.9), w: 3.6, h: 7.2 })
+const COLD: Trade[] = ['groceries', 'corner', 'butcher', 'florist']
 /** What stands in it. The till is always there, and always first, and the way to it from the door is free. */
 export function furnish(s: Store, trade: Trade, seed: number): Fixture[] {
   if (isBar(trade)) return barroom(s, trade, seed)
+  if (trade === 'fuel') return stationRoom(s, seed)
   const roll = dice(seed)
   const [W, D] = [s.w / 2, s.d]
   // on the side of the door that has more room
@@ -67,11 +67,9 @@ export function furnish(s: Store, trade: Trade, seed: number): Fixture[] {
   // behind whoever stands at it
   const from = at - 9
   const back = -D + 1
-  // what is kept cold stands along the back, with a gap for the door of the staff at a gas station
-  const way_ = trade === 'fuel' ? staffDoor(s).u : 0
-  const [a0, b0] = [way_ < 0 ? way_ + 2.9 : -W + 2, way_ > 0 ? way_ - 2.9 : W - 2]
+  const [a0, b0] = [-W + 2, W - 2]
   const wall = (kind: Fixture['kind']) => (b0 - a0 > 2 ? cut(a0, b0, 16).map(([a, b]): Fixture => ({ kind, x: (a + b) / 2, z: back + 1.1, w: b - a - 0.3, d: 2, h: Math.min(7.4, s.high - 1.4) })) : [])
-  if (from - back < 9) return trade === 'fuel' && at - back > 8 ? [...out, ...wall('cooler')] : out
+  if (from - back < 9) return out
   if (SHELVES.includes(trade) || trade === 'clothes') {
     const tall = trade === 'hardware' ? Math.min(10, s.high - 2.5) : trade === 'clothes' ? 4.6 : Math.min(6.2, s.high - 2)
     const deep = trade === 'hardware' ? 3.6 : 2.8
@@ -106,7 +104,7 @@ export function furnish(s: Store, trade: Trade, seed: number): Fixture[] {
   return out
 }
 /** A length in even parts that are not longer than so much. */
-function cut(from: number, to: number, most: number): [number, number][] {
+export function cut(from: number, to: number, most: number): [number, number][] {
   const n = Math.max(1, Math.ceil((to - from) / most))
   return Array.from({ length: n }, (_, i) => [from + ((to - from) * i) / n, from + ((to - from) * (i + 1)) / n])
 }

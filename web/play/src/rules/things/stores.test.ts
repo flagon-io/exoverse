@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import type { Trade } from '../earth/brands'
 import { rect } from '../home/house'
 import { aroundOf, rough } from '../base/rough'
-import { furnish, staffDoor, storeOf } from './stores'
+import { staffDoor } from './station'
+import { furnish, storeOf } from './stores'
 import type { Area, Building, Road } from '../earth/tile'
 
 const road: Road = { line: [[-500, 120], [500, 120]], width: 40, kind: 'main' }
@@ -44,6 +45,26 @@ it('keeps the door for the staff of a gas station free, and the way to it', () =
     const { u, w: wide } = staffDoor(s)
     expect(Math.abs(u) + wide / 2).toBeLessThan(s.w / 2)
     for (const f of furnish(s, 'fuel', 5)) if (f.z - f.d / 2 < -s.d + 7) expect(Math.abs(f.x - u) - f.w / 2, `${w} ${d} ${f.kind}`).toBeGreaterThan(wide / 2 + 0.3)
+  }
+})
+
+it('has shelves in a gas station of any shape, and lets one get to the counter, every fridge and the door of the staff', () => {
+  for (const [w, d] of [[30, 30], [137, 25], [39, 50], [80, 51], [73, 42], [53, 27], [74, 28], [102, 54], [50, 36], [30, 24], [49, 18]]) for (const id of [88, 89]) {
+    const s = storeOf(rough(shop(w, d, 'fuel', id), [road]))!
+    const all = furnish(s, 'fuel', id)
+    const named = `${w} by ${d}`
+    expect(all.some((f) => f.kind === 'gondola'), named).toBe(true)
+    expect(all.some((f) => f.kind === 'fridge'), named).toBe(true)
+    // walking, half a foot at a time, and a good foot away from everything
+    const open = (x: number, z: number) => Math.abs(x) < s.w / 2 - 1.2 && z < -1 && z > -s.d + 2.2 && all.every((f) => Math.abs(x - f.x) > f.w / 2 + 1 || Math.abs(z - f.z) > f.d / 2 + 1)
+    const seen = new Set<string>()
+    const key = (x: number, z: number) => `${Math.round(x * 2)} ${Math.round(z * 2)}`
+    const go: [number, number][] = [[Math.round(s.door.u * 2) / 2, -1.5]]
+    seen.add(key(...go[0]))
+    for (let p = go.pop(); p; p = go.pop()) for (const [a, b] of [[0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]]) { const [x, z] = [p[0] + a, p[1] + b]; if (!seen.has(key(x, z)) && open(x, z)) { seen.add(key(x, z)); go.push([x, z]) } }
+    const reached = (x: number, z: number, by: number) => [...seen].some((k) => { const [a, b] = k.split(' ').map((n) => +n / 2); return Math.hypot(a - x, b - z) < by })
+    expect(reached(staffDoor(s).u, -s.d + 3.4, 1.2), `${named}: the staff`).toBe(true)
+    for (const f of all) expect(reached(f.x, f.z + (f.kind === 'gondola' ? 0 : f.d / 2), f.kind === 'gondola' ? f.w / 2 + 2 : 3), `${named}: ${f.kind} ${f.x} ${f.z}`).toBe(true)
   }
 })
 
