@@ -133,6 +133,21 @@ export type Around = { solid: Building[]; lots: Point[][]; /** The banks of ever
 export const aroundOf = (solid: Building[], areas: Area[]): Around => ({ solid, lots: areas.filter((a) => a.kind === 'parking').map((a) => a.outline), water: areas.filter((a) => a.kind === 'water').map(({ outline }) => [...outline, outline[0]]) })
 /** For whoever asks about all the houses of a tile: everything in there sorted by where it is. */
 export const sortedOf = (solid: Building[], areas: Area[], roads: Road[]): Around => ({ ...aroundOf(solid, areas), near: sorted(solid, (b) => b.outline, 4), ways: sorted(pieces(roads), (p) => p.line, (p) => p.road.width / 2 + 36) })
+/**
+ * Where somebody has mapped a way in: a path that ends at a wall, or a small roof that leans on one. Whoever drew those has been there, so
+ * they count for more than any guess.
+ */
+export function waysIn(b: Building, around: Around | undefined, roads: Road[]): Point[] {
+  const ring = [...b.outline, b.outline[0]]
+  const spots = ring.slice(1).flatMap((q, i): Point[] => { const p = ring[i]; const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 40)); return Array.from({ length: n }, (_, k) => [p[0] + ((q[0] - p[0]) * (k + 0.5)) / n, p[1] + ((q[1] - p[1]) * (k + 0.5)) / n]) })
+  const walks = around?.ways ? [...new Set(spots.flatMap((p) => around.ways!(...p).map((o) => o.road)))].filter((r) => r.kind === 'walk') : roads.filter((r) => r.kind === 'walk')
+  const same = (p: Point, q: Point) => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) < 0.3
+  // where two paths meet next to a wall both of them go on
+  const ends = walks.flatMap((r) => [r.line[0], r.line.at(-1)!].filter((p) => off(ring, ...p) < 8 && !walks.some((o) => o !== r && o.line.some((q) => same(p, q)))))
+  const near = around?.near ? [...new Set(spots.flatMap((p) => around.near!(...p)))] : (around?.solid ?? [])
+  const roofs = near.filter((o) => o.kind === 'roof' && !o.trade && Math.abs(area(o.outline)) < 420 && o.outline.some((p) => off(ring, ...p) < 3 || inside(b.outline, ...p)))
+  return [...ends, ...roofs.map((o) => middle(o.outline))]
+}
 export function rough(b: Building, roads: Road[], town_?: Around): Rough {
   const roll = dice(b.id)
   const size = area(b.outline)
@@ -189,16 +204,35 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
   })
   const taken: { x: number; z: number; w: number }[] = []
   const onSide = (s: Side, u: number, y: number, w: number, h: number): Face => ({ x: s.x + s.along[0] * u, y, z: s.z + s.along[1] * u, turn: s.turn, w, h })
+  const ways_ = b.kind === 'shed' ? [] : waysIn(b, town_, roads)
+  /** The spot on a wall that a way in leads to, if it is close enough to that. */
+  const ledTo = (s: Side, reach = 9) => ways_.map(([x, z]) => { const [dx, dz] = [x - s.x, z - s.z]; return { u: dx * s.along[0] + dz * s.along[1], v: Math.abs(dx * s.out[0] + dz * s.out[1]) } }).filter((o) => o.v < reach && Math.abs(o.u) < s.long / 2 + 5).sort((p, q) => p.v - q.v)[0]
+  /** How far the building sticks out next to an end of a wall, or how far it steps back there, which is less than nothing. Nothing at all where it ends. */
+  const beside = (s: Side, k: 1 | -1) => {
+    const [x, z] = [s.x + s.along[0] * k * (s.long / 2 + 1.6), s.z + s.along[1] * k * (s.long / 2 + 1.6)]
+    for (let v = 24; v > -24; v -= 1) if (wallAt(x + s.out[0] * v, z + s.out[1] * v)) return v
+    return null
+  }
+  /** What a wall looks like from the street: a porch sticks out a little, and a nook is where the house steps back beside the garage. */
+  const shape = (s: Side) => {
+    const [l, r] = [beside(s, -1), beside(s, 1)]
+    const back = (v: number | null) => v === null || (v < -2 && v > -13)
+    if (s.long >= 4.5 && s.long < 18 && back(l) && back(r) && (l ?? r) !== null) return { is: 'porch' as const, k: 0 }
+    const k = (l ?? 0) > 2.5 ? -1 : (r ?? 0) > 2.5 ? 1 : 0
+    return k && s.long >= 4.5 ? { is: 'nook' as const, k: (l ?? 0) > 2.5 && (r ?? 0) > 2.5 && s.long < 20 ? 0 : k } : null
+  }
   const street = b.kind === 'hall' ? null : b.front ? { x: b.front[0], z: b.front[1], far: Math.hypot(b.front[0] - middle(b.outline)[0], b.front[1] - middle(b.outline)[1]) } : nearestRoad(roads, ...middle(b.outline))
-  if (!town && street && street.far < 220) {
+  if (!town && street) {
     const seen = (s: Side) => { const [dx, dz] = [street.x - s.x, street.z - s.z]; const l = Math.hypot(dx, dz) || 1; return { s, face: (dx * s.out[0] + dz * s.out[1]) / l, far: l } }
-    const front = sides.map(seen).filter((o) => o.face > 0.6).sort((p, q) => p.far - q.far)
-    if (b.kind === 'house') {
+    const all = sides.map(seen)
+    const front = all.filter((o) => o.face > 0.6).sort((p, q) => p.far - q.far)
+    const shapes = new Map(front.map((o) => [o.s, shape(o.s)]))
+    if (b.kind === 'house' && street.far < 220) {
       // at the end of its driveway, if the map has that, or else on the side to the street
       const d = b.drive
       const off = (s: Side) => { const [dx, dz] = [d![0] - s.x, d![1] - s.z]; return { u: dx * s.along[0] + dz * s.along[1], v: dx * s.out[0] + dz * s.out[1] } }
       const led = d && sides.filter((s) => s.long >= 11).map((s) => ({ s, ...off(s) })).filter((o) => o.v > -12 && Math.abs(o.u) < o.s.long / 2 + 8).sort((p, q) => Math.abs(p.v) + Math.max(0, Math.abs(p.u) - p.s.long / 2) * 2 - Math.abs(q.v) - Math.max(0, Math.abs(q.u) - q.s.long / 2) * 2)[0]
-      const g = led ?? front.find((o) => o.s.long >= 11)
+      const g = led ?? front.find((o) => o.s.long >= 11 && shapes.get(o.s)?.is !== 'porch')
       if (g) {
         const w = g.s.long >= 19 ? 16 : 9
         const most = g.s.long / 2 - w / 2 - 1
@@ -213,8 +247,13 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
         if (reach < 130) out.drive = ([[-half, 0], [half, 0], [half, reach], [-half, reach]] as Point[]).map(([p, q]) => [f.x + ax * p + ox * q, f.z + az * p + oz * q])
       }
     }
-    for (const { s } of front) {
-      const spots = [0, -s.long / 2 + 3, s.long / 2 - 3]
+    // where a path of the map ends, or else on the porch, in the nook beside the garage, or wherever there is room to the street
+    const led = all.map((o) => ({ ...o, to: ledTo(o.s) })).filter((o) => o.to && o.s.long > 4).sort((p, q) => q.face - p.face)
+    const nice = (s: Side) => (shapes.get(s) ? 26 : 0)
+    for (const { s, to } of [...led, ...[...front.sort((p, q) => p.far - nice(p.s) - q.far + nice(q.s)), ...all.filter((o) => o.face <= 0.6).sort((p, q) => q.face - p.face)].map((o) => ({ ...o, to: undefined }))]) {
+      const edge = Math.max(0, s.long / 2 - 3)
+      const k = shapes.get(s)?.k ?? 0
+      const spots = [...(to ? [Math.max(-edge, Math.min(edge, to.u))] : []), ...(k ? [k * Math.max(0, edge - 1.5)] : []), 0, -edge, edge]
       const u = spots.find((v) => Math.abs(v) <= s.long / 2 - 2 && !taken.some((t) => Math.hypot(t.x - s.x - s.along[0] * v, t.z - s.z - s.along[1] * v) < t.w / 2 + 2))
       if (u === undefined) continue
       out.door = onSide(s, u, 0.6, 3.2, 6.9)
@@ -223,7 +262,10 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
     }
   }
   if (b.kind === 'shed') return out
-  if (b.trade && BRANDS[b.trade]) {
+  // which way a business looks. In a row of houses along a street that is the street, and out of town it is wherever one parks
+  const sells = !!(b.trade && BRANDS[b.trade])
+  let ranked: Side[] = []
+  if (sells || (town && b.kind === 'hall' && STYLES[town.look].lots)) {
     const [mx, mz] = middle(b.outline)
     const SEEN = 900
     const by = <X>(list: X[], line: (o: X) => Point[]) => list.filter((o) => line(o).some(([x, z], i, q) => { const [u, v] = q[i - 1] ?? [x, z]; return Math.min(x, u) < mx + SEEN && Math.max(x, u) > mx - SEEN && Math.min(z, v) < mz + SEEN && Math.max(z, v) > mz - SEEN }))
@@ -246,15 +288,16 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
         const wall = Math.min(...near.map((o) => ahead([...o.outline, o.outline[0]], from, s.out)))
         const end = Math.min(SEEN, wall, ...wet.map((q) => ahead(q, from, s.out)))
         const spots = [25, 45, 65, 90, 120, 160, 200].map((v): [number, Point] => [v, [from[0] + s.out[0] * v, from[1] + s.out[1] * v]]).filter(([v]) => v < end)
-        const cars = spots.filter(([, p]) => town_?.lots.some((q) => inside(q, ...p)) || lanes.some((r) => r.aisle && off(r.line, ...p) < 28)).length / 7
+        const cars = Math.min(1, spots.filter(([, p]) => town_?.lots.some((q) => inside(q, ...p)) || lanes.some((r) => r.aisle && off(r.line, ...p) < 28)).length / 3)
         const lane = spots.some(([v, p]) => v < 50 && lanes.some((r) => off(r.line, ...p) < 16))
         const street = Math.max(0, ...streets.map((r) => { const v = ahead(r.line, from, s.out); return v < end ? (r.kind === 'main' ? 1 : 0.6) * (1 - v / SEEN / 1.4) : 0 }))
         sum += (wall < 5 ? 0.02 : wall < 12 ? 0.04 : wall < 20 ? 0.1 : wall < 29 ? 0.4 : 1) * (0.3 + cars * 2.4 + street + (lane ? 0.15 : 0) + (to ? facing(s, to.x, to.z) * 0.25 : 0))
       }
-      return Math.min(s.long, 70) * sum
+      return Math.min(s.long, 70) * (sum + (ledTo(s) ? 2 : 0))
     }
     // whoever fills up walks from the pumps to the door
-    const best = sides.filter((s) => s.long > (town ? 7 : 12)).map((s) => ({ s, good: b.pumps ? Math.min(s.long, 70) * (0.35 + facing(s, ...b.pumps)) : good(s) })).sort((p, q) => q.good - p.good)[0]?.s
+    ranked = sides.filter((s) => s.long > (town ? 7 : 12)).map((s) => ({ s, good: b.pumps ? Math.min(s.long, 70) * (0.35 + facing(s, ...b.pumps)) : good(s) })).sort((p, q) => q.good - p.good).map((o) => o.s)
+    const best = sells ? ranked[0] : undefined
     if (best) {
       out.shop = onSide(best, 0, 0, Math.min(best.long, town ? STYLES[town.look].front : Infinity), best.eave)
       const { shop: f } = out
@@ -265,8 +308,14 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
   if (town) {
     // whoever lives over the shops has a door as well
     const front = town.walls.filter((w) => w.low < 9 && w.long > 7).sort((p, q) => +q.street - +p.street || q.long - p.long)
+    // nobody lives over a school or an office out of town: there is one way in, and it looks at those who come
+    const at = (w: Town['walls'][number]) => ranked.findIndex((s) => s.x === w.x && s.z === w.z)
+    const rank = (w: Town['walls'][number]) => (ledTo({ ...w, eave: 0 }) ? 0 : 100) + (at(w) + 1 || 99)
+    if (!sells && (ranked.length || ways_.length)) front.sort((p, q) => rank(p) - rank(q))
     for (const w of front) {
-      const u = [0, w.long / 2 - 3.4, 3.4 - w.long / 2].find((v) => { const f = onSide({ ...w, eave: 0 }, v, 0, 0, 0); return !out.shop || Math.hypot(f.x - out.shop.x, f.z - out.shop.z) > out.shop.w / 2 + 2.4 || out.shop.turn !== w.turn })
+      const to = ledTo({ ...w, eave: 0 })
+      const most = w.long / 2 - 3.4
+      const u = [...(to && most > 0 ? [Math.max(-most, Math.min(most, to.u))] : []), 0, w.long / 2 - 3.4, 3.4 - w.long / 2].find((v) => { const f = onSide({ ...w, eave: 0 }, v, 0, 0, 0); return !out.shop || Math.hypot(f.x - out.shop.x, f.z - out.shop.z) > out.shop.w / 2 + 2.4 || out.shop.turn !== w.turn })
       if (u === undefined || w.long / 2 - Math.abs(u) < 3) continue
       out.door = onSide({ ...w, eave: 0 }, u, 0.6, 3.8, 7.6)
       break

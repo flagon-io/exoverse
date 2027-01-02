@@ -60,6 +60,7 @@ Cabinets join at the corners (`rules/home/cabinets.ts`), open doors are in the w
 - **Street lamps** along the streets, the map's own where it has them (`lamps` in `scene/earth/sketch.ts`). None stands in the driveway of a home: the server tells where cars get to it (`internal/world/paved.go`), and ours move along the curb.
 - **Curbs** run around every bend in one piece and slope down to the street wherever a car gets over them, as wide as the concrete. Where a street ends at a narrower one, the far side goes on past it (`curbs` and `stopped` in `scene/earth/sketch.ts`).
 - **Parking lots** with stalls, islands, lamps, carts and cars, also where the map only has the shop (`rules/earth/parking.ts`).
+- **Doors where one would look for them,** on every building that nobody has drawn: where a path of the map ends, on the porch, in the nook beside the garage, and for a shop, school or office on the side where one parks (`waysIn` and `rough` in `rules/base/rough.ts`).
 
 ## The earth
 
