@@ -71,17 +71,16 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 [Progression](docs/progression.md) is the whole plan, and says what each part needs.
 
 - [ ] **Somebody who has never seen the game plays chapter one,** and we watch the clock: it is meant to take about 25 minutes, and has to have been played on a phone as well. Played through on a keyboard on 2027-01-01
-- [ ] **The episodes that are left,** 16 of 69, with the second summit, [in this order](docs/progression.md#what-is-missing-and-in-which-order), where it also says what each needs. Those marked * are finished as text:
+- [ ] **The episodes that are left,** 15 of 69, with the second summit, [in this order](docs/progression.md#what-is-missing-and-in-which-order), where it also says what each needs. Those marked * are finished as text:
   1. [The second summit](docs/story.md#two-summits-one-room)
   2. The wrong door\*
   3. Exo, and the way there\*
-  4. The first name (Uruk)\*
-  5. Two doors that should have stayed shut\*
-  6. **The other universes,** an episode each: Phillip and the dark in between, Zorbo Plaza, Sugarfall, the First Draft, and an earth without the wheel
-  7. Upstairs
-  8. Under the ice (Titan and Enceladus)
-  9. A fair contest
-- [ ] [Three places that hold a copy](docs/progression.md#places-to-build-in-order-of-worth): Q'eswachaka, Salisbury, Uruk. Their quests are written (`src/rules/story/trail.ts`), and until a place stands its copy comes by mail
+  4. Two doors that should have stayed shut\*
+  5. **The other universes,** an episode each: Phillip and the dark in between, Zorbo Plaza, Sugarfall, the First Draft, and an earth without the wheel
+  6. Upstairs
+  7. Under the ice (Titan and Enceladus)
+  8. A fair contest
+- [ ] [Three places that hold a copy](docs/progression.md#places-to-build-in-order-of-worth): Q'eswachaka, Salisbury, Uruk. Their quests are written (`src/rules/story/trail.ts`), and until a place stands its keeper has only written. Nothing waits for them: each would be one more visit
 - [ ] **Alexandria** stands. To do: listen to it under water, and play it with a friend: each has mirrors of their own so far, and a friend under water stands upright instead of swimming
 - [ ] **The cave on Sulawesi** stands. To do: listen to the drops, and let a friend in the dark room be as dark as the room is
 - [ ] **Putting up the hall in Antarctica together:** so far everybody builds their own, and friends next to each other don't see the same walls ([what is planned](docs/progression.md#the-first-summit-beat-by-beat))
@@ -156,7 +155,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
   Where people pray today it is quiet, and there are no jokes about faith
 - [ ] **Great buildings everywhere, without making each by hand.** There are thousands worth seeing, and the user doesn't want to overdo it: after the ten above no more wonders by hand, unless the story needs one. Instead their parts (dome, glass vault, spire, buttress, colonnade, bell tower) become a kit, and where the map says cathedral, basilica, mosque, temple, palace, station or covered arcade, the kit puts up one of that kind, by its real outline and height, the same one every time
 - [ ] **All fifty capitols as they really are,** and the federal buildings of Washington, since the United States are where the game can be played first. They come with the game, so they are there at once. Utah's is done from outside. Inside all of them share one hall, in their own colors ([how, and which are next](docs/progression.md#the-fifty-capitols))
-- [ ] **Landmarks one can enter,** the Eiffel Tower next; the Colosseum is done. Capitols and flags for other countries, so that Tilda's lever can reach them too
+- [ ] **Landmarks one can enter:** the stairs and the first floor of the Eiffel Tower next, whose hoist and second platform are there. Capitols and flags for other countries, so that Tilda's lever can reach them too
 - [ ] **Better models for the big landmarks,** as with the Statue of Liberty: scans and models under CC BY (or freer), cut down and in our colors, credited under `/credits`. Eleven more are downloaded (`.private/models/`) and have to be cut down. The Colosseum is [made in code instead](docs/progression.md#the-colosseum), as one walks around inside it. The Statue of Liberty and the Chrysler Building are done; [what makes one look like ours](docs/look.md#behind-the-title) is decided, and [the tool](content/README.md#add-a-model-of-a-landmark) does most of it.
 - [ ] Famous places as good as a guided tour, with the right surroundings
 

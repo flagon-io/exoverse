@@ -22,54 +22,61 @@ export const NOTEBOOK = 'Tilda’s notebook'
 export const BUILT: { arena: boolean; launch: boolean; ward: boolean } & Record<Place | Hall, boolean> = { concern: true, fallow: true, headset: true, salisbury: false, eighty: true, bridge: false, alexandria: true, uruk: false, cave: true, arena: true, launch: true, ward: false }
 
 const HOLDERS = holders(CLERK)
-/** What there is to say as long as a place isn't made, and somebody had to send what is there. */
-const mailed = (place: Place, ...lines: string[]) => (BUILT[place] ? [] : lines)
 /** What is behind the door with LII over it, in the lab. It hangs on the side: whoever stays out of it misses nothing that the story needs. */
 const BLACK: Quest[] = BUILT.eighty ? [{ ...HOLDERS.opening, after: ['row'] }, MESS] : []
+/** One of the holders who have written (mail.ts). One may go and look, in any order or not at all: what each of them knows is in the letter as well. */
+const visit = (after: string, q: Omit<Quest, 'after' | 'spare'>): Quest => ({ ...q, after: [after], spare: true })
 /**
- * One thread around the world, and back in time: the slip behind the letter of 1776 is copy nine of something, and everybody who had one was sure that
- * it began with them. Each is there once the one before is done, and those whose place is not made are left out.
+ * The other eight. The slip behind the letter of 1776 is copy nine, and everybody who has one is sure that it began with them. The tower in Paris
+ * hears where they are. The one that nobody keeps is fetched first, from the bottom of a harbor, and two of them side by side show that somebody
+ * has copied something wrong. Then the keepers write, each of them with the original, and whoever likes goes to see them. All eight were copied
+ * from number one, each by itself, so each has another mistake in it: that is why all nine have to lie on top of each other, and why there is a
+ * meeting in Antarctica. Those whose places are not made are left out here, and have only written.
  */
 const TRAIL: Quest[] = [
-  { id: 'tower', chapter: 'The tower that stayed', name: 'Temporary', from: CLERK,
-    say: 'The Eiffel Tower hears everything, even paper, if it hums. It was also only allowed to stay for twenty years, and somebody has come with a wrench.',
-    hello: ['Stamped! Then you are here, officially, and you may go. Everywhere. We are all very excited about it. This is how I look when I am.', 'Only one small thing. It is the ninth of nine! So yours is the youngest. Your people kept it behind the thing they are proudest of, and thought that it had begun with them.', 'Somebody had it before them, and somebody had it before that, and every one of them was sure that it began with them. Each knows what one line of it says, and nobody knows more than that. Head office would like to see number one. I would like to see their faces.', 'Copies hum, and there is a tower in Paris that hears them all. Quickly, please. It says in the leaflet “temporary, remove by 1909”, and they have sent somebody with a wrench.'],
+  { id: 'tower', chapter: 'The tower that stayed', name: 'Temporary', after: ['hall'], from: CLERK,
+    say: 'Whatever has those signs on it hums, and the Eiffel Tower hears everything. It was also only allowed to stay for twenty years, and somebody has come with a wrench.',
+    hello: ['Stamped! Then you are here, officially, and you may go. Everywhere. We are all very excited about it. This is how I look when I am.', 'Nine of nine! So there are eight more. Nobody has ever asked where. Head office would like to know, and would like it to be somebody else who goes.', 'Whatever has those signs on it hums, as the blue glass does. Very low. And there is a tower in Paris that hears everything. That is the only reason why it is still there.', 'So please be quick. In our leaflet it says “temporary, remove by 1909”. Somebody has read the leaflet, and has gone there with a wrench.'],
     steps: [
       { say: 'Take the tour to Paris', on: ['visit:eiffel'], then: 'You have seen it a thousand times. You have never seen it' },
+      { say: 'Tilda has a question. It isn’t about the tower', on: ['tower:lunch'], then: 'You hear her write it down' },
       { say: 'Pull the tags off its four feet: TO BE REMOVED', on: ['tower:tag'], many: 4, then: 'Four tags, all signed the same: L. F., and a small wheel, drawn with one line. The one with the wrench counts them, twice' },
-      { say: 'Tell the one with the wrench why it was allowed to stay', on: ['tower:reason'], then: '“Useful,” they write down. “It is not only beautiful. It is useful.” It seems to be a relief' },
-      { say: 'Turn the old receiver until you hear what the tower hears', on: ['tower:tune'], then: 'One note, very low. You know it. It is the one that blue doors hum. And behind it, much softer, eight more, from all over the world. You write down where from' },
+      { say: 'Tell the one with the wrench why it was allowed to stay', on: ['tower:reason'], then: '“Useful,” they write down. “It is not only beautiful. It is useful.” It seems to be a relief. You may have the hoist. It hangs in the middle. It was for taking things out' },
+      { say: 'The receiver is upstairs. Take the hoist to the second platform', on: ['tower:up'], then: 'Three hundred and seventy-seven feet, and all of it is holes. Paris lies down there as if somebody had combed it' },
+      { say: 'Turn the old receiver until you hear what the tower hears', on: ['tower:tune'], then: 'One note, very low. You know it: it is the one that blue doors hum. And behind it, much softer, eight more. London. Tokyo. Rome. Peru, high up. Giza. A desert in Iraq. An island in Indonesia. And one from the bottom of a harbor. You write it all down' },
+      { say: 'Your ear has clicked', on: ['tower:company'], then: 'She has asked, and she has waited for the answer. It is a small thing. You notice it all the same' },
+      { say: 'Wait for her. There is a bench, on the side with the river', on: ['tower:wait'], then: 'She has two sandwiches with her, and no breath' },
+      { say: 'Have lunch with Tilda, whatever time it is', on: ['tower:why'], then: 'It is a very good sandwich. Somewhere below, somebody is tightening a screw again' },
+      { say: 'She has put her sandwich down. Listen to her', on: ['tower:told'], then: 'You stay until there is nothing left to eat, and then for a while longer. “That’s all of it,” says Tilda. “That’s why I left. You’re the first one I’ve told.” And then the whole tower begins to glitter. It does that on the hour. It isn’t the hour' },
     ], pays: { cash: 120 } },
-  { id: 'seconds', chapter: 'Two stolen seconds', name: 'A pinch of pennies', from: 'The clerk in London',
-    say: 'Big Ben’s clock is set with old pennies on its pendulum. It is two seconds slow, and somebody has the pennies.',
-    hello: ['Good morning, this is the counter in London. I am told that you are calling about the recent unpleasantness. The one of 1776. We do hope that you have settled in.', 'You have a copy. How nice. Ours is from 1215, so I dare say that yours was made from it. Ours is the original, yes. It has always been.', ...mailed('salisbury', 'I have had a tracing made for you, from the one in Salisbury. A crooked edge, some marks, and four words that nobody has ever been able to read. It needs a better light than we have. We are in London.'), 'There is an older clock, out in the fields, and the light there is very good, once a day, on time. People will tell you that one can go back in time in it. One can, somewhere else, and one did. One went for a cup of tea. We do not speak of it. Only that our own clock is two seconds slow. Somebody has been at the pennies. Would you mind awfully?'],
+  HOLDERS.borrowed,
+  visit('borrowed', { id: 'seconds', chapter: 'Two stolen seconds', name: 'A pinch of pennies', from: 'The clerk in London',
+    say: 'Copy eight is in England, and it is a law. They would show it to you, but Big Ben is two seconds slow, and somebody has the pennies.',
     steps: [
       { say: 'Take the tour to London', on: ['visit:bigben'], then: 'Ben is the bell. The clock has no name, and has never complained' },
-      { say: 'Set the clock right: it loses two seconds a day, and each penny gives some back', on: ['clock:right'], then: 'Five pennies, two seconds. That is how they do it to this day. Nobody has found anything better' },
-      { say: 'Ask the one with the empty tray where the pennies went', on: ['clock:ask'], then: 'They took them to an older clock, out in the fields. That one needs no pennies' },
-    ], pays: { cash: 80 } },
-  HOLDERS.charter,
-  { id: 'henge', chapter: 'Two stolen seconds', name: 'The older clock', 
+      { say: 'Set the clock right: it loses two seconds a day, and each penny gives some back', on: ['clock:right'], then: 'Five pennies, two seconds. That is how they do it to this day. Nobody has found anything better. The mechanic gives you an envelope from the clerk: one photograph of number eight, and “a poor one, on purpose”' },
+      { say: 'Ask the one with the empty tray where the pennies went', on: ['clock:ask'], then: 'They took them to an older clock, out in the fields. That one needs no pennies. It has the best light in England, though, and you have a very poor photograph' },
+    ], pays: { cash: 80 } }),
+  ...(BUILT.salisbury ? [visit('seconds', HOLDERS.charter)] : []),
+  visit(BUILT.salisbury ? 'charter' : 'seconds', { id: 'henge', chapter: 'Two stolen seconds', name: 'The older clock',
     say: 'Out in the fields stands a clock with one tick a year. Somebody left five pennies in it, and it has the best reading light in England.',
     steps: [
       { say: 'Take the tour to Stonehenge', on: ['visit:henge'], then: 'Some of these stones came from Wales. That is 150 miles, on foot, with a stone' },
       { say: 'Stand in the middle, and look to where the sun comes up on the longest day', on: ['henge:face'], then: 'Right there, over the lone stone. It has been on time for 4,500 years' },
-      { say: 'Pick up what lies where you are looking', on: ['henge:penny'], then: 'Five old pennies, warm from the sun. You hold the tracing up to it, and there it is, between the lines: COPY EIGHT, and THERE IS A CHARGE. They read that as a law, and built a country on it' },
-    ], pays: { cash: 100 } },
-  { id: 'copy', chapter: 'The copy', name: 'See Paris', from: CLERK,
-    say: 'In the leaflet, all it says about Tokyo Tower is “see Paris”. The clerk in Tokyo has not slept since.',
-    hello: ['London had it from somebody older! They have asked me not to tell anybody. I have told everybody.', 'Number seven is in Tokyo. And they have written to us. Eleven pages, very polite. Not about the copy: about two words in the leaflet. Would you apologize first? You are good at it.'],
+      { say: 'Pick up what lies where you are looking', on: ['henge:penny'], then: 'Five old pennies, warm from the sun. You hold the photograph up, and now one sees it: COPY EIGHT. Four lines, a crooked edge, a smudge. Under the second line somebody has written, in 1215, what they were sure that it says: THERE IS A CHARGE. They read that as a law, and built a country on it' },
+    ], pays: { cash: 100 } }),
+  visit('borrowed', { id: 'copy', chapter: 'The copy', name: 'See Paris', from: 'The clerk from Tokyo',
+    say: 'Copy seven is in Tokyo, in a box in a box. In the leaflet, all it says about the tower there is “see Paris”. The clerk has not slept since.',
     steps: [
       { say: 'Take the tour to Tokyo', on: ['visit:tokyo'], then: 'It is orange and white so that no airplane can say it did not see it' },
-      { say: 'Apologize to the clerk', on: ['copy:sorry'], then: '“Ten feet taller,” they say. “And lighter. A third of it was tanks once.” They have practiced this. Then they show you number seven. It was traced in the eighth century, hair by hair, and every mistake is marked in red. “It is a copy,” they say. “It is the only one that knows.”' },
-      { say: 'The tower sings when the wind is right. Sing it back, so that it knows it was heard', on: ['copy:song'], then: 'Paris hums one note, and Tokyo the next. Draw a line from each tower to where the hum comes from, and they cross in Rome. Next to one word of number seven it says, in red: this is a number, and nobody since has copied it right. ONE OF THREE. “I have never told anybody,” says the clerk. “But I don’t think that it is a law. I think that it is a receipt”' },
-    ], pays: { cash: 120 } },
-  { id: 'row', chapter: 'Gate fifty-two', name: 'Still in line', from: CLERK,
-    say: 'Somebody at the Colosseum has been standing in line for a very long time. Since the year 80, they say. It gets hot in Rome, and people say things.',
-    hello: ['Number six is in Rome, and it is not even on paper. We lost a tourist there. They had a ticket for the opening. Would you look whether they are still in line?', 'The opening of what? Of the season, I suppose. It says so on the file. The file is made of clay.'],
+      { say: 'Apologize to the clerk', on: ['copy:sorry'], then: '“Ten feet taller,” they say. “And lighter. A third of it was tanks once.” They have practiced this. Then they open a box, and the box in it. It was traced in the eighth century, hair by hair. “It is a copy,” they say. “It is the only one that knows”' },
+      { say: 'The tower sings when the wind is right. Sing it back, so that it knows it was heard', on: ['copy:song'], then: 'Paris hums one note, and Tokyo the next. Under the third line of number seven it says, in red: ONE OF THREE. And next to the smudge: “This was already so. We have copied the hole as well.” “I have never told anybody,” says the clerk. “But I don’t think that it is a law. I think that it is a receipt”' },
+    ], pays: { cash: 120 } }),
+  visit('borrowed', { id: 'row', chapter: 'Gate fifty-two', name: 'Still in line', from: 'Somebody in line in Rome',
+    say: 'Copy six is in Rome, and somebody is holding it. They have been standing in line at the Colosseum since the year 80, they say. It gets hot there, and people say things.',
     steps: [
       { say: 'Take the tour to Rome', on: ['visit:colosseum'], then: 'Fifty thousand people went in and out of here, and each of them had a number' },
-      { say: 'Talk to whoever is still in line', on: ['row:ticket'], then: 'Gate LII, it says on the piece of pottery. That is fifty-two. On the back are the marks that you know by now: COPY SIX, BRING THIS WITH YOU. In Rome they thought it was a ticket. It is a very good copy, or it is not a copy' },
+      { say: 'Talk to whoever is still in line', on: ['row:ticket'], then: 'It is a piece of a pot. On the front it says gate LII, which is fifty-two. On the back are the signs, scratched in, and the crooked edge: COPY SIX, and under the last line BRING THIS WITH YOU. In Rome they thought that it was a ticket. Nobody has ever let them in with it' },
       { say: 'Find gate LII. The numbers are over the arches, on the tall side', on: ['row:gate'], then: 'There it is. The number has been over that arch for almost two thousand years, in case somebody comes late' },
       ...(BUILT.arena ? [
         { say: 'Go in through gate LII, and find the seat on the ticket: block VII, lowest row', on: ['row:seat'], then: 'Cold stone, with a number cut into it. It is a very good seat. One sees everything from here, and that is what is wrong with it' },
@@ -77,33 +84,31 @@ const TRAIL: Quest[] = [
         { say: 'Under the floor there are eighty lifts, and one of them has a new rope. Take the stairs down, and find it', on: ['row:lift'], then: 'It runs without a sound. Somebody has oiled it this week' },
         { say: 'Something has been left next to it. Read the tag', on: ['row:case'], then: 'A suitcase, handed in and never picked up. The number on the tag is in no alphabet that you know. You do know it, though: it is on the blue glass in Tilda’s portal gun' },
       ] : []),
-      { say: 'Go back, and tell them about the show', on: ['row:tell'], then: 'They press the ticket into your hand. It can’t be returned, they say. They have asked. Then they ask where one gets ice cream' },
-    ], pays: { cash: 140 } },
-  HOLDERS.knots,
-  HOLDERS.borrowed,
-  { id: 'souvenir', chapter: 'The souvenir', name: 'It does not fit in the suitcase', from: CLERK,
-    say: 'A visitor took a stone home from Giza, has been ashamed of it for a very long time, and would like to put it back.',
-    hello: [...(BUILT.bridge && BUILT.alexandria ? [] : ['There is something for you in your mailbox. Gus wouldn’t bend it. I haven’t looked. I have looked.']), 'Now number three. Somebody at the counter in Cairo is crying. They took a stone, years ago. It has not brought them any luck.', 'It is a tomb, so please go quietly. And have a look at the leaflet while you are there. It says that the Office built them. I have asked around. Nobody remembers doing it.'],
+      { say: 'Go back, and tell them about the show', on: ['row:tell'], then: 'They have had a second ticket all along, for the seat next to theirs, with nothing on the back. They press it into your hand. It can’t be returned, they say. They have asked. Then they ask where one gets ice cream' },
+    ], pays: { cash: 140 } }),
+  ...(BUILT.bridge ? [visit('borrowed', HOLDERS.knots)] : []),
+  visit('borrowed', { id: 'souvenir', chapter: 'The souvenir', name: 'It does not fit in the suitcase', from: 'The guard from Giza',
+    say: 'Copy three belongs to somebody who is asleep in Giza, and a piece of it is missing. A visitor took a stone home once, has been ashamed of it for a very long time, and would like to put it back.',
     steps: [
       { say: 'Take the tour to Giza', on: ['visit:pyramids'], then: 'It is larger than that. Whatever you are thinking of, it is larger' },
-      { say: 'Take the stone from the visitor. Look at its shape', on: ['stone:take'], then: 'Long and flat, with one corner gone. Underneath, where the crews painted their names, somebody has painted the marks as well: COPY THREE' },
+      { say: 'Take the stone from the visitor. Look at its shape', on: ['stone:take'], then: 'Long and flat, with one corner gone. Underneath, where the crews painted their names, somebody has painted the signs as well: COPY THREE' },
       { say: 'Find the gap at the foot of the pyramid that it came out of', on: ['stone:fit'], then: 'It slides in as if it had only been out for lunch. For a moment nobody says anything, and that is right' },
-      { say: 'Correct the leaflet: who built them?', on: ['stone:book'], then: 'It is signed at the bottom, L. F., with a small wheel. You cross that out as well. People. With ropes, bread, beer, and days off. Their own graves are right next to it, and that was an honor. One of them could read a little of the marks: CALL FOR IT, they say. They took it for a prayer, and were very careful with it' },
-    ], pays: { cash: 140 } },
-  HOLDERS.receipt,
+      { say: 'Correct the leaflet: who built them?', on: ['stone:book'], then: 'It is signed at the bottom, L. F., with a small wheel. You cross that out as well. People. With ropes, bread, beer, and days off. Their own graves are right next to it, and that was an honor. The guard tells you what they have always read there, over the smudge: CALL FOR IT. They took it for a prayer, and were very careful with it' },
+    ], pays: { cash: 140 } }),
+  ...(BUILT.uruk ? [visit('borrowed', HOLDERS.receipt)] : []),
   HOLDERS.hands,
-  { id: 'orange', chapter: 'One orange', name: 'Peel', from: CLERK,
-    say: 'All the roofs of the opera in Sydney are cut from one ball. You have nine crooked pieces of something as well.',
-    hello: [...(BUILT.uruk && BUILT.cave ? [] : ['Your mailbox, please! The last ones are in it. Number ONE is in it. I am quite calm.']), 'So those are all nine. Every one of them has a crooked edge, and they do not fit together. I have tried it on the floor.', 'Sydney had the same trouble, with a roof. For years! And then one of them saw that it is all one ball, in pieces. Somebody there is trying it with an orange. Take the nine along.'],
+  { id: 'orange', chapter: 'One orange', name: 'Peel', after: ['hands'], from: CLERK,
+    say: 'In the middle of each of the nine is a gray smudge, and no two of them are alike. Somebody in Sydney knows about round things that somebody has made flat.',
+    hello: ['Eight people stood in front of one wall, at different times, and every one of them took it home with a mistake in it. I have read your report three times. I have laminated it.', 'So the smudge in the middle is no smudge. It is something that nobody could draw. I have asked the other counters whether anybody knows that kind of trouble. Sydney does.', 'They once had a roof that nobody could build. Then somebody saw that all the pieces were cut out of one ball. There is somebody down there who has been trying it with an orange since. Take your two tracings along.'],
     steps: [
       { say: 'Take the tour to Sydney', on: ['visit:opera'], then: 'Somebody drew that before anybody knew how to build it. They began anyway' },
       { say: 'Somebody has been trying it with an orange. Pick up the peel', on: ['peel'], many: 5, then: 'Five pieces, none like the other, and it smells wonderful' },
-      { say: 'Put the pieces together, on the table by the water', on: ['peel:whole'], then: 'One orange. Then you do it with nine crooked edges. They close. It is a ball, gray, with spots on it. It is a map, and it is not a map of the earth' },
+      { say: 'Put the pieces together, on the table by the water', on: ['peel:whole'], then: 'One orange. Flat it was a mess, and round it is an orange. You look at the smudge in the middle of number nine, and then at the one in number four. Somebody has drawn a ball there, and everybody has taken it for a stain. It is gray, with spots on it, and something is marked on it. Number nine has the left half of that, and number four doesn’t agree' },
     ], pays: { cash: 140 } },
   ...(BUILT.concern ? [concern(CLERK)] : []),
-  { id: 'pin', chapter: 'The last pin', name: 'Hold at nine minutes', after: [], from: CLERK,
+  { id: 'pin', chapter: 'The last pin', name: 'Hold at nine minutes', after: [BUILT.concern ? 'concern' : 'orange'], from: CLERK,
     say: 'There is one more pin on the leaflet, and it is not on the map. It is pinned to the table next to the map. That is about where the moon would be.',
-    hello: ['The MOON? Nine times, for fifty thousand years, everybody has copied a map of the moon. And every one of them put it in a safe, and nobody looked up.', 'There is a pin on our leaflet that is not on the map. It is next to the map. I always thought somebody had missed.', 'Ask in Florida. They know how one leaves the paper.'],
+    hello: ['The MOON? For fifty thousand years they have kept a picture of the moon. In a safe, in a box in a box, behind a law. And it was overhead the whole time. Nobody looked up.', 'There is a pin on our leaflet that is not on the map. It is next to the map. I always thought somebody had missed.', 'Ask in Florida. They know how one leaves the paper.'],
     steps: [
       { say: 'Take the tour to Florida, to the Space Shuttle', on: ['visit:shuttle'], then: 'It went up like a building, and came down like a brick with wings. A hundred and thirty-five times' },
       { say: 'Somebody has been holding the countdown since 2011. Finish it with them: press when the needle is at zero', on: ['pin:go'], many: 3, then: '“Go,” they say, very quietly. “Go, go, go.” They have waited a long time to say that' },
@@ -114,7 +119,7 @@ export const WORLD: Quest[] = [
   OFFICE,
   // the hunt for the letter: burglary, shadow, lenses, hall
   ...hunt(CLERK),
-  ...TRAIL.flatMap((q, i) => [{ ...q, after: q.id === 'pin' ? TRAIL.slice(0, i).map((o) => o.id) : [TRAIL[i - 1]?.id ?? 'hall'] }, ...(q.id === 'row' ? BLACK : [])]),
+  ...TRAIL.flatMap((q) => [q, ...(q.id === 'row' ? BLACK : [])]),
 ]
 
 /** The first way up is somebody else's, since Tilda has pulled the plug of the gate up there, and a door needs both ends. The crew lands at a site of its own, and the ship lies a rover ride away from it (moonbase.ts). It ends when that one runs: from then on Tilda's leads there and back. */

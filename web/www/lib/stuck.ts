@@ -61,7 +61,13 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
     ] },
     { name: 'The tower that stayed', all: [
       { ask: 'Why was it allowed to stay?', hints: ['Being pretty wasn’t enough.', 'It was useful. It is a very good antenna.'] },
+      { ask: 'How do I get up there?', hints: ['Not by the stairs, unless you want to. Somebody has hung up something of their own.', 'In the middle, between the four feet, hangs a hoist. Pull its lever. It goes once you have told them why the tower may stay.'] },
       { ask: 'The receiver only crackles', hints: ['Turn it one step at a time. It tells you when there is something behind the crackle.', 'It is a bit past the middle.'] },
+      { ask: 'And now?', hints: ['Somebody would like to know whether you want company. There is no wrong answer, and no hurry.', 'Sit down on the bench by the rail, on the side with the river.'] },
+    ] },
+    { name: 'The bottom of the harbor', all: [
+      { ask: 'The mirrors', hints: ['One after the other, from the light inward. Turn the first until the next one lights up.', 'The third one sends it through the door in the rock. Then read the jar that the light falls on.'] },
+      { ask: 'What is wrong with it?', hints: ['You have two now. Hold one next to the other.', 'Show both of them to the librarian. They don’t say the same.'] },
     ] },
     { name: 'Two stolen seconds', all: [
       { ask: 'How many pennies?', hints: ['Each one gives back two fifths of a second, and two seconds are missing.', 'Five.'] },
@@ -76,12 +82,12 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
       { ask: 'And block seven?', hints: ['V, and two more.', 'VII, in the lowest row.'] },
     ] },
     { name: 'The souvenir', all: [
-      { ask: 'Alexandria: the mirrors', hints: ['One after the other, from the light inward. Turn the first until the next one lights up.', 'The third one sends it through the door in the rock. Then read the jar that the light falls on.'] },
-      { ask: 'Giza: where does the stone go?', hints: ['It is long and flat, and it is missing a corner. So somewhere there is a corner without a stone.', 'The gap on the right, seen from the visitor: long, flat, and one corner of it is full.'] },
+      { ask: 'Where does the stone go?', hints: ['It is long and flat, and it is missing a corner. So somewhere there is a corner without a stone.', 'The gap on the right, seen from the visitor: long, flat, and one corner of it is full.'] },
       { ask: 'Who built them?', hints: ['Not lasers.', 'People, who were paid in bread and beer.'] },
     ] },
     { name: 'Hands', all: [
       { ask: 'It is too dark, or too bright', hints: ['They were painted by a very small light.', 'Turn off all of yours but the smallest one. Then go close to the wall.'] },
+      { ask: 'Who else has been here?', hints: ['Look at the picture first. Then look under it.', 'Eight small marks, in a row. One of them is a year.'] },
     ] },
     { name: 'One orange', all: [
       { ask: 'The pieces don’t fit', hints: ['You are trying it flat.', 'All of them are cut from the same ball. Put them together round.'] },

@@ -76,6 +76,10 @@
     "say": "It was only meant to be there for a while. Who isn’t?"
    },
    {
+    "name": "The bottom of the harbor",
+    "say": "They always gave back a lovely copy."
+   },
+   {
     "name": "Two stolen seconds",
     "say": "Somebody has been at the clock."
    },
@@ -90,11 +94,6 @@
    {
     "name": "The souvenir",
     "say": "Some things are not for taking home."
-   },
-   {
-    "name": "The first name",
-    "say": "It is not a king. It is somebody who counted.",
-    "soon": true
    },
    {
     "name": "Hands",

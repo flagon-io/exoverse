@@ -180,6 +180,8 @@ const TOLD: Hand[] = [
 ]
 /** And the picture next to them: where its middle is, and how large. */
 export const PICTURE = { s: 19.6, y: 5.3, wide: 4.6, high: 4 }
+/** What those who have copied it left under it, for whoever would come after them: one small mark each, in a row. */
+export const MARKS = { s: 19.6, y: 2.6, wide: 3.6, high: 0.9 }
 /** All the others, laid where there is room, always in the same way: thick in the middle of the wall, a few at the height of a knee, a few where somebody had to be lifted. */
 export const HANDS: Hand[] = (() => {
   const all: Hand[] = [...TOLD]
@@ -189,6 +191,7 @@ export const HANDS: Hand[] = (() => {
     const s = -22.4 + 45 * p
     const y = q < 0.12 ? 1.5 + r * 1.2 : q > 0.8 ? 7.9 + r * 1.3 : 2.8 + r * 5
     if (abs(s - PICTURE.s) < PICTURE.wide / 2 + 0.9 && abs(y - PICTURE.y) < PICTURE.high / 2 + 0.9) continue
+    if (abs(s - MARKS.s) < MARKS.wide / 2 + 0.5 && y < MARKS.y + 1) continue
     const shape = y < 2.8 ? 'small' : kinds[floor(hash(n, 4) * kinds.length)]
     const size = shape === 'small' ? 0.5 + 0.14 * hash(n, 5) : 0.82 + 0.3 * hash(n, 5)
     const near = (o: Hand) => hypot(o.s - s, o.y - y) < (o.id ? 1.95 : hash(n, 6) > 0.75 ? 0.9 : 1.45)
@@ -207,6 +210,11 @@ export const before = (s: number, y: number): Point => { const [x, , z] = painte
 /** The picture, in strokes: somebody small, the moon behind them, and a line around it all. From -1 to 1 across and up. Thicknesses in the same measure. */
 export type Stroke = { line: Point[]; thick: number; /** Its other end, where it gets thinner. */ end?: number }
 const oval = (x: number, y: number, a: number, b: number, n = 18, from = 0, to = 2 * PI): Point[] => Array.from({ length: n + 1 }, (_, i): Point => { const t = from + ((to - from) * i) / n; return [x + sin(t) * a, y + cos(t) * b] })
+/** Signs that nobody can read, each in a square from 0 to 1. */
+const SIGNS: Point[][][] = [
+  [[[0, 1], [0, 0], [1, 0]], [[0.9, 0.9], [0.95, 0.9]]], [oval(0.5, 0.5, 0.45, 0.5, 9, 0.6, 5.6)], [[[0, 0.9], [1, 0.9]], [[0.5, 0.9], [0.5, 0]]],
+  [[[0, 0], [0.5, 1], [1, 0]], [[0.48, 0.25], [0.52, 0.25]]], [[[0.1, 1], [0.1, 0]], [[0.5, 0.7], [0.5, 0]], [[0.9, 1], [0.9, 0]]], [[[0, 1], [1, 0.6], [0, 0.3], [1, 0]]], [oval(0.5, 0.65, 0.35, 0.35, 9), [[0.5, 0.3], [0.5, 0]]],
+]
 export const STROKES: Stroke[] = [
   // the moon, more than half of it behind their shoulder
   { line: oval(0.24, 0.34, 0.33, 0.33, 22, -0.3, 3.75), thick: 0.026 },
@@ -224,11 +232,46 @@ export const STROKES: Stroke[] = [
   // bare: five toes to the right, and three heels to the left of the ankle, one behind the other
   { line: [[-0.09, -0.6], [0.02, -0.645], [0.1, -0.655]], thick: 0.036 }, ...[0, 1, 2].map((i): Stroke => ({ line: [[-0.1 - i * 0.05, -0.63 - i * 0.022], [-0.102 - i * 0.05, -0.635 - i * 0.022]], thick: 0.03 })),
   ...[0, 1, 2, 3, 4].map((i): Stroke => ({ line: [[0.135 + i * 0.004, -0.612 - i * 0.017], [0.15 + i * 0.004, -0.612 - i * 0.017]], thick: 0.009 })),
+  // four rows of signs, as somebody wrote them who had just been shown how
+  ...[0, 1, 2, 3].flatMap((row) => Array.from({ length: 6 }, (_, i): Stroke[] => {
+    const at = ([u, v]: Point): Point => [0.215 + i * 0.075 + u * 0.05, -0.13 - row * 0.15 + v * 0.085 + (hash(row * 7 + i, 3) - 0.5) * 0.014]
+    return SIGNS[floor(hash(row * 11 + i * 3, 5) * SIGNS.length)].map((line): Stroke => ({ line: line.map(at), thick: 0.0095 }))
+  }).flat()),
   // the crooked edge
   { line: [[-0.72, 0.62], [-0.44, 0.7], [-0.3, 0.63], [-0.02, 0.76], [0.26, 0.74], [0.38, 0.8], [0.7, 0.66], [0.74, 0.4], [0.66, 0.24], [0.76, 0.02], [0.7, -0.3], [0.78, -0.48], [0.66, -0.76], [0.36, -0.79], [0.24, -0.86], [-0.08, -0.79], [-0.36, -0.86], [-0.52, -0.78], [-0.72, -0.8], [-0.77, -0.5], [-0.68, -0.34], [-0.78, -0.08], [-0.7, 0.2], [-0.77, 0.36], [-0.72, 0.62]], thick: 0.017 },
 ]
-/** The same as bones(), for the picture. */
-export const strokes = (): Bone[] => STROKES.flatMap(({ line, thick, end = thick }) => line.slice(1).map((q, i): Bone => {
+/** The smudge, as one of the nine sheets has it: a small moon with a cross on it, and a line of signs, of which every sheet has another two wrong. From -1 to 1 across and up. */
+export const SMUDGED = 12
+export const smudge = (sheet: number): Stroke[] => [
+  { line: oval(0, 0.32, 0.36, 0.36, 26), thick: 0.03 },
+  { line: oval(-0.13, 0.46, 0.08, 0.06, 9), thick: 0.016 }, { line: oval(-0.16, 0.16, 0.05, 0.04, 8), thick: 0.016 }, { line: oval(0.02, 0.1, 0.07, 0.045, 9), thick: 0.016 },
+  { line: [[0.09, 0.42], [0.23, 0.28]], thick: 0.034 }, { line: [[0.23, 0.42], [0.09, 0.28]], thick: 0.034 },
+  ...Array.from({ length: SMUDGED }, (_, i): Stroke[] => {
+    // no two sheets have the same one wrong in the same way, so what they agree on is what it says
+    const off = i === sheet % SMUDGED || i === (sheet * 5 + 7) % SMUDGED ? 1 + (sheet % (SIGNS.length - 1)) : 0
+    return SIGNS[(floor(hash(i * 3, 11) * SIGNS.length) + off) % SIGNS.length].map((line): Stroke => ({ line: line.map(([u, v]): Point => [-0.85 + i * 0.145 + u * 0.1, -0.62 + v * 0.24]), thick: 0.022 }))
+  }).flat(),
+]
+/** The marks under it, each by somebody from somewhere else: Uruk, Giza, Alexandria, the Andes, Rome, Nara, Salisbury, and Philadelphia. From -1 to 1 across, and -0.25 to 0.25 up. */
+export const MARKED: Stroke[] = (() => {
+  const all: Stroke[] = []
+  const at = (i: number, thick: number, ...lines: Point[][]) => { for (const line of lines) all.push({ line: line.map(([u, v]): Point => [-0.86 + i * 0.232 + u * 0.085, v * 0.1 + (hash(i, 9) - 0.5) * 0.05]), thick }) }
+  // a wedge, as a reed leaves it: a head, and a tail that gets thinner
+  at(0, 0.011, [[-0.6, 0.9], [0.6, 0.9], [0, 0.3], [-0.6, 0.9]], [[0, 0.3], [0, -1]])
+  // an eye, with what runs down from it
+  at(1, 0.009, [[-1, 0.1], [-0.4, 0.55], [0.3, 0.5], [0.9, 0.1], [0.3, -0.25], [-0.4, -0.25], [-1, 0.1]], [[-0.02, 0.14], [0.02, 0.12]], [[-0.05, -0.3], [0, -0.95]], [[0.3, -0.25], [0.6, -0.65], [0.95, -0.6]], [[-1, 0.75], [-0.3, 1.05], [0.5, 1], [1, 0.65]])
+  at(2, 0.011, [[-0.8, -1], [0, 1], [0.8, -1]], [[-0.47, -0.2], [0.47, -0.2]])
+  // a knot in a cord that hangs
+  at(3, 0.01, [[0, 1.3], [0, 0.5]], oval(0, 0.1, 0.5, 0.42, 12), [[-0.5, 0.3], [0.5, -0.1]], [[0, -0.32], [0.05, -1.3]])
+  at(4, 0.008, ...[-1, -0.6, -0.2, 0.2, 0.6, 1].map((u, i): Point[] => [[u, 0.9 - (i % 3) * 0.1], [u + 0.06, -0.8 + (i % 2) * 0.15]]))
+  at(5, 0.011, [[-0.85, 0.95], [0.85, 0.95], [0.85, -0.95], [-0.85, -0.95], [-0.85, 0.95]], [[-0.4, 0.5], [0.4, 0.5]], [[0, 0.5], [0, -0.55]], [[-0.45, 0], [0.45, 0]], [[-0.4, -0.55], [0.4, -0.55]])
+  at(6, 0.012, [[0, 1.1], [0, -1.1]], [[-0.65, 0.4], [0.65, 0.4]])
+  // 1774, in very neat writing
+  at(7, 0.006, [[-1.25, 0.35], [-1, 0.6], [-1, -0.6]], [[-0.7, 0.6], [-0.1, 0.6], [-0.45, -0.6]], [[0.1, 0.6], [0.7, 0.6], [0.35, -0.6]], [[1.25, -0.6], [1.25, 0.6], [0.85, -0.15], [1.45, -0.15]])
+  return all
+})()
+/** The same as bones(), for the picture or for what is under it. */
+export const strokes = (all = STROKES): Bone[] => all.flatMap(({ line, thick, end = thick }) => line.slice(1).map((q, i): Bone => {
   const at = (k: number) => thick + ((end - thick) * k) / (line.length - 1)
   return [...line[i], ...q, at(i), at(i + 1)]
 }))

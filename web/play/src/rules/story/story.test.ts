@@ -9,6 +9,7 @@ import { BUILT, WORLD } from './journey'
 import { holders, MESS, PLACE_OF, SCULPTOR, statue } from './trail'
 import { ASIDE } from './aside'
 import { askOf, built, carried, choresLeft, doorNeeds, doorTo, errand, errandNeeds, FIRST, flies, GODLY, left, make, move, NEW, open, PARTS, plugged, POCKETS, QUESTS, ROOM, rode, roomAtHome, shut, type Story, stepOf, tell, WRECK } from './story'
+import { unheard } from '../people/voices'
 
 const start: Story = { ...NEW, begun: true }
 /** With the cutter in hand, and all of the ordinary day behind. */
@@ -189,22 +190,32 @@ test('once Tilda is gone nobody hears from her', () => {
   const behind = (id: string): string[] => (QUESTS.find((q) => q.id === id)!.after ?? []).flatMap((a) => [a, ...behind(a)])
   const before = new Set(behind('gone'))
   // whatever she begins, she has begun before that, or it can't begin any more
-  for (const q of QUESTS.slice(0, gone)) if (q.hello && !q.from && !q.until) for (const id of q.after ?? []) expect(before, q.id).toContain(id)
+  for (const q of QUESTS.slice(0, gone)) if (q.hello && !q.from && !q.until && !q.spare) for (const id of q.after ?? []) expect(before, q.id).toContain(id)
+  // and what can wait until then is simply there, without a word from her
+  const late: Story = { ...start, kit: ['cutter', 'portalgun'], done: QUESTS.slice(0, gone).map((q) => q.id).filter((id) => id !== 'opening') }
+  expect([ids(late).includes('opening'), unheard(late, QUESTS.find((q) => q.id === 'opening')!)]).toEqual([true, false])
   for (const q of QUESTS.slice(gone)) if (q.hello) expect(q.from, q.id).toBeTruthy()
   const s: Story = { ...start, kit: ['cutter', 'portalgun'], done: [...before, 'opening'] }
   expect(ids(s)).not.toContain('mess')
   expect(ids({ ...s, at: { mess: [1] } })).toContain('mess')
 })
-test('around the world there is one thread, back from the youngest copy to the oldest', () => {
-  // what is behind the door in the lab with LII over it hangs on the side, and nothing waits for it
-  const aside = ['opening', 'mess', ...ASIDE.map((q) => q.id)]
+test('around the world there is one thread, and those who have written can all be visited, in any order or not at all', () => {
+  const [first, last] = ['tower', 'pin'].map((id) => QUESTS.findIndex((q) => q.id === id))
+  const visits = QUESTS.slice(first, last).filter((q) => q.spare).map((q) => q.id)
+  for (const id of ['seconds', 'henge', 'copy', 'row', 'souvenir', 'opening', 'mess']) expect(visits).toContain(id)
+  // all of them have written by then, and none of them calls
+  const written: Story = { ...armed, done: [...QUESTS.slice(0, first).map((q) => q.id), 'tower', 'borrowed'] }
+  for (const id of ['seconds', 'copy', 'row', 'souvenir']) expect([id, open(written).some((q) => q.id === id), unheard(written, QUESTS.find((q) => q.id === id)!)]).toEqual([id, true, false])
+  const aside = [...visits, ...ASIDE.map((q) => q.id)]
   const ids = (s: Story) => open(s).map((q) => q.id).filter((id) => !aside.includes(id))
   const from: Story = { ...armed, done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'tower')).map((q) => q.id) }
   const trail = QUESTS.slice(QUESTS.findIndex((q) => q.id === 'tower'), QUESTS.findIndex((q) => q.id === 'pin') + 1).map((q) => q.id).filter((id) => !aside.includes(id))
-  expect(trail.filter((id) => ['tower', 'seconds', 'henge', 'copy', 'row', 'souvenir', 'orange', 'pin'].includes(id))).toEqual(['tower', 'seconds', 'henge', 'copy', 'row', 'souvenir', 'orange', 'pin'])
+  expect(trail).toEqual(['tower', 'borrowed', 'hands', 'orange', 'concern', 'pin'])
   trail.forEach((id, i) => expect(ids({ ...from, done: [...from.done, ...trail.slice(0, i)] })).toEqual([id]))
   // and nobody gets to the pin without all of it
-  for (const id of trail.slice(0, -1)) expect(ids({ ...from, done: [...from.done, ...trail.filter((o) => o !== id && o !== 'pin')] })).toEqual([id])
+  const behind = (id: string): string[] => (QUESTS.find((q) => q.id === id)!.after ?? []).flatMap((a) => [a, ...behind(a)])
+  expect(trail.slice(0, -1).filter((id) => !behind('pin').includes(id))).toEqual([])
+  for (const id of visits) expect(behind('pin'), id).not.toContain(id)
 })
 test('going back in time solves nothing, and what it breaks stays broken', () => {
   for (const q of QUESTS) expect([q.id, (q.after ?? []).filter((id) => id === 'opening' || (id === 'mess'))]).toEqual([q.id, q.id === 'mess' ? ['opening'] : []])

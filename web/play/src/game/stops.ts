@@ -13,9 +13,11 @@ import { support } from '@/rules/play/walk'
 import { type Alien, buildAlien, type Shape, SPECIES } from '@/scene/people/aliens'
 import type { Eyes } from '@/scene/homes/around'
 import { buildSet, HUNTED, lamplit } from '@/game/work/hunt'
-import { note, setHud } from '@/state/game'
+import { wishes } from '@/engine/base/wishes'
+import { hud, note, setHud } from '@/state/game'
 import { lift } from '@/scene/earth/land'
 import { swipe } from '@/game/places/launch/things'
+import { pictured } from '@/scene/things/articles'
 import { buildMarker } from '@/scene/things/marker'
 import type { Monuments } from '@/scene/earth/monuments'
 import { someone } from '@/rules/people/looks'
@@ -245,7 +247,7 @@ export function hideout(which: number) {
 type Me = { x: number; z: number; yaw: number; afoot: boolean; /** The feet over the ground of the place, for one with more than one floor. */ y?: number }
 /** How the ground lies there, in the frame of the stop. */
 export type Lie = { /** What to go to first, for whoever wants to get to something that is on another floor or around a corner. */ lead?: (me: [x: number, y: number, z: number], to: [x: number, z: number, y?: number][]) => [x: number, z: number, y?: number][]; height: (x: number, z: number) => number; /** How high the land is that lifts a person by itself. Whoever is from elsewhere is not, and nothing of the stop is. */ land?: (x: number, z: number) => number; paper: string; /** What the floors of it are counted from. */ ground?: () => number; /** Where the landmark is in the scene, for the rooms in it. */ spot?: () => { x: number; z: number; turn: number }; /** Lifts whoever plays by so much. */ ride?: (dy: number, /** Or along, in the scene. */ along?: Point) => void; /** One of the heads moves its mouth. */ talk?: (who: number, seconds: number) => void }
-type Someone = Folk & { is: Alien | Person; alien: boolean; to: number; yaw: number; pace: number; talks: number; said: number; stays?: boolean }
+type Someone = Folk & { is: Alien | Person; alien: boolean; to: number; yaw: number; pace: number; talks: number; said: number; stays?: boolean; /** Whether they have their lunch in their hand, and how far they have turned to whoever sits next to them. */ bite?: boolean; turns?: number }
 type Target = { id: string; name: string; x: number; z: number; y?: number; mid: number; reach: number }
 const NOTES = [196, 246.9, 293.7, 392]
 /** What the tower, the stones and the hatch have in common. */
@@ -291,6 +293,7 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     // whoever is no longer in the book is a Longshanks
     const is = f.who === 'tilda' ? buildPerson(lie.paper, stop.quest === 'mess' ? UNCOVERED : COVERED) : alien && typeof f.who === 'object' ? buildAlien(f.who.shape in SPECIES ? (f.who.shape as Shape) : 'stilt', f.who.skin, f.who.cloth, undefined, undefined, f.who.kind) : dressed(buildPerson(lie.paper, f.wears ? { ...someone(who * 9973), ...f.wears } : who), f.gloves)
     if (f.busy === 'stamp' && !alien) (is as Person).carry(thing((s) => { s.add(new T.CylinderGeometry(0.06, 0.08, 0.5, 8), paint('#8a5a3a'), 40); s.add(new T.BoxGeometry(0.5, 0.16, 0.34).translate(0, -0.32, 0), paint('#b3322a'), 30) }), 'fist')
+    if (f.holds === 'wrench' && !alien) (is as Person).carry(thing((s) => { const steel = paint('#8d98a3'); s.add(new T.BoxGeometry(0.13, 1.5, 0.09), steel, 30); s.add(new T.BoxGeometry(0.42, 0.16, 0.12).translate(0.08, 0.78, 0), steel, 30); for (const x of [-0.07, 0.22]) s.add(new T.BoxGeometry(0.13, 0.26, 0.12).translate(x, 0.96, 0), steel, 30) }), 'fist')
     return { ...f, is, alien, to: 0, yaw: 0, pace: 0, talks: 0, said: -1 }
   })
   const set = lie.spot && 'mark' in stop.on ? buildSet(stop.on.mark) : null
@@ -376,6 +379,20 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     sound.mumble(false)
     speak(f.name, [f.lines[f.said]])
   }
+  /** Somebody in one's ear, who waits until nobody else talks, and doesn't mind a no. */
+  let [quietly, no] = [0, 0]
+  function inEar(on: string, t: Extract<Task, { do: 'ear' }>, seconds: number) {
+    const { talk, over, letter, film } = hud()
+    if (!me.afoot || talk || letter || over || film !== null || !level(t.y) || (t.y !== undefined && me.y === undefined)) return void (quietly = 0)
+    if ((quietly += seconds) < (no ? 35 : 5)) return
+    quietly = 0
+    sound.click()
+    ask(`${t.who}, in your ear`, (no && t.again) || t.lines, t.options, (n) => {
+      const will = !t.right || t.right.includes(n)
+      if (t.keeps) save(t.keeps, n)
+      speak(`${t.who}, in your ear`, [t.replies[n]], () => { if (will) no = 0, right(true), done(on); else no++ }, 'ear')
+    }, 'ear')
+  }
   function use(): boolean {
     if (!aim) return false
     if (aim.id === DOOR) return document.exitPointerLock?.(), setHud({ over: 'departures' }), true
@@ -396,9 +413,11 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
       if (f) f.talks = 6
       if (t.quiet) sound.pour()
       else sound.mumble(false)
-      if (!t.options) return speak(aim.name, t.lines, () => done(on)), true
+      const back = t.recall && (t.recall.says[load<number>(t.recall.of) ?? -1] ?? t.recall.says.at(-1)!)
+      const lines = back === undefined ? t.lines : t.lines.map((l) => l.replace('{}', back))
+      if (!t.options) return speak(aim.name, lines, () => done(on)), true
       const who = aim.name
-      ask(who, t.lines, t.options, (n) => speak(who, [t.replies![n]], () => { if (t.right === undefined || n === t.right) right(true), done(on) }))
+      ask(who, lines, t.options, (n) => speak(who, [t.replies![n]], () => { if (t.right === undefined || n === t.right) right(true), done(on) }))
     } else if (t.do === 'ask') question(on, t.of.find((q) => q.at === aim!.id)!)
     else if (t.do === 'dial') {
       dial = (dial + 1) % t.places
@@ -462,19 +481,34 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     } else if (f) chat(f)
     return true
   }
+  /** Lunch, on a bench: a bite now and then, and a look at whoever sits next to them. */
+  function eats(f: Someone, p: Person, t: number, seconds: number) {
+    f.bite ??= (() => { const o = pictured('sandwich', 1.05); const holds = new T.Group().add(o.root); o.root.position.set(0, -0.3, -0.16); p.carry(holds, 'fist'); return true })()
+    // while she talks she looks at whoever it is, and holds it still
+    const asks = f.talks > 0 || hud().talk?.who === f.name
+    const s = t % 11
+    const up = asks ? 0 : Math.min(1, Math.max(0, s - 7)) * (1 - Math.min(1, Math.max(0, s - 8.6)))
+    const k = up * up * (3 - 2 * up)
+    p.hand(1, hand.set(0.42 - k * 0.3, 3.5 + k * 1.15, -1.25 + k * 0.1))
+    p.hand(0, hand.set(-0.5, 3.2, -1.1), FLAT[0])
+    f.turns = (f.turns ?? 0) + ((me.afoot && Math.hypot(me.x - f.x, me.z - f.z) < 14 && (asks || t % 17 > 9) ? 1 : 0) - (f.turns ?? 0)) * (1 - Math.exp(-3 * seconds))
+    const way = Math.atan2(-(me.x - f.x), -(me.z - f.z)) - f.yaw
+    p.neck.rotation.y = Math.max(-1.1, Math.min(1.1, Math.atan2(Math.sin(way), Math.cos(way)))) * f.turns * (1 - k)
+  }
   /** Somebody at a desk, who goes on with it until they are spoken to. */
   function sits(f: Someone, seconds: number) {
     const p = f.is as Person
     f.talks = Math.max(0, f.talks - seconds)
     f.yaw = ((f.faces ?? 0) * Math.PI) / 180
-    p.root.visible = !f.y || level(f.y)
+    p.root.visible = (!f.y || level(f.y)) && (!(f.from || f.until) || about(f))
     if (!p.root.visible) return
     put(p.root, f.x, floor(f) + SEAT - (lie.land?.(f.x, f.z) ?? 0), f.z, f.yaw)
     // everybody in time of their own
-    const mine = f.x * 0.37 + f.z * 0.91
+    const mine = Math.abs(f.x * 0.37 + f.z * 0.91)
     const [was, t] = [time - seconds + mine, time + mine]
     p.sit()
     p.talk(f.talks > 0)
+    if (f.busy === 'eat') return eats(f, p, t, lie.talk ? seconds : 0)
     const works = f.talks <= 0
     const near = Math.max(0, 1 - Math.hypot(me.x - f.x, me.z - f.z) / 22)
     if (f.busy === 'type') {
@@ -530,6 +564,7 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     }
     if (!d) return
     for (const [on, t] of d.all) {
+      if (t.do === 'ear') inEar(on, t, seconds)
       if (t.do === 'arrive' && stop.land && Math.hypot(me.x - stop.land[0], me.z - stop.land[1]) < 240) {
         // first one looks, and only then somebody says something about it
         if ((here += seconds) > 4) here = 0, done(on)
@@ -599,6 +634,8 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     within: () => !!set?.within(me.x, me.z, me.y ?? 0),
     roar: () => set?.roar?.() ?? null,
     wet: (x: number, z: number, y: number) => set?.wet?.(x, z, y) ?? null,
+    seat: () => set?.seat?.() ?? null,
+    rise: () => set?.rise?.(),
     hint(): { say: string; hint: string } | null {
       const d = due()
       const along = d?.all.find(([, t]) => t.do === 'along')?.[1]
@@ -661,16 +698,19 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
       // the hills get there later than what stands on them
       if ((laid -= seconds) < 0) laid = 1.5, lay()
       tasks(seconds)
-      if (set) set.tick({ me: { x: me.x, z: me.z, y: me.y ?? 0, yaw: me.yaw }, spot: lie.spot!(), ground: lie.ground?.() ?? 0, land: lie.land, past: behind, ride: (dy, along) => lie.ride?.(dy, along) }, seconds, { door: () => sound.door(), hum: () => sound.tock(0.3), bell: () => sound.chime(false), fire: () => sound.scratch(), rock: () => { sound.clang(4); sound.thump(9) }, drip: () => sound.drip(), sing: (hz, long, loud) => sound.sing(hz, long, loud) })
+      if (set) set.tick({ me: { x: me.x, z: me.z, y: me.y ?? 0, yaw: me.yaw }, spot: lie.spot!(), ground: lie.ground?.() ?? 0, land: lie.land, past: behind, ride: (dy, along) => lie.ride?.(dy, along) }, seconds, { door: () => sound.door(), hum: () => sound.tock(0.3), bell: () => sound.chime(false), fire: () => sound.scratch(), rock: () => { sound.clang(4); sound.thump(9) }, drip: () => sound.drip(), step: () => sound.step(false, true), sing: (hz, long, loud) => sound.sing(hz, long, loud) })
       const d = due()
       for (const p of props) p.is.root.visible = there(p.id) && !(p.kind === 'case' && low > 0.02)
       for (const p of props) {
         const t = d?.all.find(([, o]) => 'at' in o && o.at === p.id)?.[1]
+        const found = Object.entries(stop.tasks).flatMap(([on, o]) => (o.do === 'dial' && o.at === p.id && behind(on) ? [o] : []))[0]
         if (p.kind === 'chimes') p.is.show!(-1)
         else if (p.kind === 'table' || p.kind === 'fender') p.is.show!(story().done.includes(stop.quest) ? 1 : 0)
         else if (p.kind === 'shaft') p.is.show!(low)
         else if (p.kind === 'keypad') p.is.show!(+behind('case:code'))
         else if (p.kind === 'slip') p.is.show!(+behind('case:back'))
+        // a needle stays where somebody has found something
+        else if (p.kind === 'radio' && found) p.is.show!(found.right / found.places)
         else if (p.kind === 'clock') { const c = Object.values(stop.tasks).find((o) => o.do === 'shade'); if (c?.do === 'shade') p.is.show!(c.hours[hour]) }
         else if (p.is.show) p.is.show(t?.do === 'dial' ? dial / t.places : t?.do === 'weigh' ? many : t?.do === 'beat' ? (time % t.every) / t.every : 0)
       }
@@ -712,7 +752,7 @@ export type Running = ReturnType<typeof runStop>
 // ---------- those on the earth ----------
 const NEAR = 1400
 /** How far one is still there: the launch site is looked at from across the water. */
-const nearOf = (s: Stop) => { const far = s.land ? Math.hypot(...s.land) : 0; return s.later ? 9000 : far > 2000 ? far + NEAR : far > 900 ? 2600 : NEAR }
+const nearOf = (s: Stop) => { const far = s.land ? Math.hypot(...s.land) : 0; return s.seen ?? (s.later ? 9000 : far > 2000 ? far + NEAR : far > 900 ? 2600 : NEAR) }
 /** The stop that one is at, for the board at its door. */
 let at: Stop | null = null
 export const stopHere = () => at
@@ -765,6 +805,15 @@ export function startStops(scene: T.Object3D, sound: ReturnType<typeof startSoun
     within: () => !!is?.run.within(),
     /** Water to swim in, for somebody in the scene. */
     wet(x: number, z: number, y: number) { const o = is?.run.wet(...local(x, z), y); return o ? { ...o, air: o.air && world(o.air) } : null },
+    /** Where one sits, in the scene, as it is for any other chair. */
+    seat(): { x: number; y: number; z: number; yaw: number; lie: boolean; wet: boolean; eye?: undefined } | null {
+      const s = is?.run.seat()
+      if (!s) return null
+      const [x, z] = world([s.x, s.z])
+      return { x, z, y: lift(is!.x, is!.z) + is!.over - lift(x, z) + s.y + (2.75 * wishes().tall) / 5.8, yaw: s.yaw - (is!.turn * Math.PI) / 180, lie: false, wet: false }
+    },
+    /** Gets up, and says where to stand then. */
+    rise(): Point | null { const s = is?.run.seat(); is?.run.rise(); return s ? world(s.up) : null },
     /** How far a lift has taken whoever plays since this was asked the last time. */
     taken: () => { const by = up; up = 0; return by },
     /** And how far something has carried them along, in the scene. */

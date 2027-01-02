@@ -11,6 +11,7 @@ import { eightyStops } from './eightystop'
 import { WARD_STOP } from './wardstop'
 import { HUNT } from './huntstops'
 import { CASTLE_STOP } from './officestop'
+import { BENCH, HERS, SECOND } from '../places/eiffel'
 import { at as spot, DEEP, FLOOR, GATES as ARCHES, roman, SEATS } from '../places/colosseum'
 import { BUILT } from './journey'
 import { MAROS } from './cavestop'
@@ -23,15 +24,17 @@ import { open, past, rode, type Quest, stepOf, type Story } from './story'
 
 export type Kind = 'case' | 'lamp' | 'cap' | 'telescope' | 'cabinet' | 'returns' | 'tag' | 'radio' | 'pennies' | 'penny' | 'plate' | 'cut' | 'stone' | 'square' | 'tall' | 'long' | 'book' | 'chimes' | 'peel' | 'table' | 'desk' | 'map' | 'fender' | 'mirror' | 'dish' | 'bolt' | 'form' | 'winch' | 'trunk' | 'spot' | 'plaque' | 'item' | 'keypad' | 'button' | 'shaft' | 'slip' | 'warmer' | 'clock' | 'glasses' | 'box' | 'patch' | 'pair' | 'prints' | 'reader' | 'swipe' | 'here' | 'page' | 'blue'
 export type Prop = { id: string; kind: Kind; x: number; z: number; /** The floor it stands on, over the ground of the place or under it, where that isn't simply the ground. */ y?: number; /** Degrees clockwise, from looking to the front. */ turn?: number; /** What it is called. */ name: string; /** Letters on it. */ word?: string; /** Only there from the step that asks for this on, and until the one that asks for that is done. */ from?: string; until?: string }
-export type Folk = { id: string; name: string; x: number; z: number; y?: number; /** Who it is: somebody from here, by a number, or somebody from elsewhere. Or the one whom everybody knows by then. */ who: number | 'tilda' | { shape: string; skin: string; cloth: string; /** What they are among their own, where that shows: a guard has a cap and a badge. */ kind?: string }; /** What somebody from here has on for their work, instead of what they would wear. */ wears?: Partial<Looks>; /** The color of their gloves, over long sleeves. */ gloves?: string; /** Where they walk, one spot after the other and around again, and how fast. */ way?: Point[]; pace?: number; /** What they do all day, sitting at their desk, and which way they look there. */ busy?: 'type' | 'stamp'; faces?: number; /** What they say if nobody has asked them anything. */ lines: string[]; /** Only while the story is between these steps. Whoever has been there stays until one leaves. */ from?: string; until?: string }
+export type Folk = { id: string; name: string; x: number; z: number; y?: number; /** Who it is: somebody from here, by a number, or somebody from elsewhere. Or the one whom everybody knows by then. */ who: number | 'tilda' | { shape: string; skin: string; cloth: string; /** What they are among their own, where that shows: a guard has a cap and a badge. */ kind?: string }; /** What somebody from here has on for their work, instead of what they would wear. */ wears?: Partial<Looks>; /** The color of their gloves, over long sleeves. */ gloves?: string; /** Where they walk, one spot after the other and around again, and how fast. */ way?: Point[]; pace?: number; /** What they have in their hand. */ holds?: 'wrench'; /** What they do all day, sitting at their desk, and which way they look there. */ busy?: 'type' | 'stamp' | 'eat'; faces?: number; /** What they say if nobody has asked them anything. */ lines: string[]; /** Only while the story is between these steps. Whoever has been there stays until one leaves. */ from?: string; until?: string }
 export type Question = { at: string; who: string; lines: string[]; options: string[]; right: number; yes: string; no: string }
 export type Task =
   /** Somebody gets there. */
   | { do: 'arrive' }
   /** Something is touched, or each of several. secs: all of them in that time, or it begins again. */
   | { do: 'touch'; of: string[]; hint: string; secs?: number; late?: string; sound?: 'click' | 'clang' | 'chime'; /** What there is to read on it. */ tell?: Record<string, string[]> }
-  /** Somebody is talked to. right: which answer it takes; without one, any of them will do. */
-  | { do: 'talk'; to: string; lines: string[]; options?: string[]; right?: number; replies?: string[]; /** It is no somebody, and doesn't mumble. */ quiet?: true }
+  /** Somebody in one's ear asks something, wherever one is, and asks again after a while. right: which answers will do; without it, any. keeps: what the answer is remembered as. */
+  | { do: 'ear'; who: string; lines: string[]; options: string[]; replies: string[]; right?: number[]; again?: string[]; keeps?: string; /** Only on that floor. */ y?: number }
+  /** Somebody is talked to. recall: what it says where the first line has {}, by what was answered back then, and the last of them for whoever can't be asked any more. right: which answer it takes; without one, any of them will do. */
+  | { do: 'talk'; to: string; lines: string[]; options?: string[]; right?: number; replies?: string[]; /** It is no somebody, and doesn't mumble. */ quiet?: true; recall?: { of: string; says: string[] } }
   /** Things that have a question of their own, and each of them counts once. */
   | { do: 'ask'; of: Question[]; hint: string }
   /** A dial with so many places, of which one is right. The closer, the clearer. */
@@ -76,6 +79,8 @@ export type Stop = {
   name: string; say: string; quest: string
   /** Where one comes out, what one sees first, and where the blue door for the way on stands. For places on the earth. */
   land?: Point; look?: Point; door?: [x: number, z: number, turn: number]
+  /** From how far off one already sees something of it, where that is farther than usual. */
+  seen?: number
   /** For a place with two ends: the same for the other one, where one comes out once a step has been done. */
   later?: { after: string; land: Point; look: Point; door: [x: number, z: number, turn: number] }
   props: Prop[]; folk: Folk[]
@@ -103,17 +108,38 @@ export const STOPS: Stop[] = [
   ...HUNT,
   {
     on: { mark: 'eiffel' }, quest: 'tower', name: 'Paris: the Eiffel Tower', say: 'Temporary since 1889',
-    land: [0, 520], look: [0, 0], door: [56, 505, 0],
+    land: [520, 0], look: [0, 0], door: [512, -27, -90], seen: 6000,
     props: [
       ...([[-116, -116], [116, -116], [116, 116], [-116, 116]].map(([x, z], i): Prop => ({ id: `tag${i}`, kind: 'tag', x, z, turn: [-45, 45, 135, -135][i], name: 'A tag on the foot of the tower', word: 'TO BE REMOVED', until: 'tower:tag' }))),
-      { id: 'radio', kind: 'radio', x: 34, z: 26, turn: 20, name: 'An old receiver, with a wire up the whole tower' },
+      { id: 'radio', kind: 'radio', x: 46, z: 14, y: SECOND, turn: 90, name: 'An old receiver, with a wire up the whole tower' },
+      { id: 'bench', kind: 'here', x: BENCH.x, z: 2, y: BENCH.floor, name: 'A bench' },
     ],
-    folk: [{ id: 'wrench', name: 'The one with the wrench', x: 10, z: 34, who: { shape: 'boulder', skin: '#9aa39a', cloth: '#d9772f' }, lines: ['Lefty loosey. Two and a half million rivets. I will be done by Thursday, some Thursday.', 'It is nothing personal. It says here: TEMPORARY.'] }],
+    folk: [{ id: 'wrench', name: 'The one with the wrench', holds: 'wrench', x: 10, z: 34, who: { shape: 'boulder', skin: '#9aa39a', cloth: '#d9772f' }, lines: ['Lefty loosey. Two and a half million rivets. I will be done by Thursday, some Thursday.', 'It is nothing personal. It says here: TEMPORARY.', 'The hoist is mine. I hung it up myself. It was for taking things out, one after the other, and that last.'] },
+      { id: 'tilda', name: 'Tilda', x: HERS[0], z: HERS[1], y: BENCH.floor, who: 'tilda', busy: 'eat', faces: 90, from: 'tower:why', lines: ['“It does that every hour, once it’s dark,” she says. “For five minutes. But it isn’t the hour.” She looks at it for a while. “I haven’t done anything. I’ve only said it.”', '“I’ll stay until I have to be somewhere,” she says. “I don’t know yet where that is. I’ll ask.”', '“Six hundred and seventy-four down as well,” says Tilda. “I’ve only just thought of that.”'] }],
     tasks: {
       'visit:eiffel': { do: 'arrive' },
+      'tower:lunch': { do: 'ear', who: 'Tilda', keeps: 'lunch',
+        lines: ['Are you there? Good. It’s nothing. It’s only a question.', 'If somebody were to make a sandwich. And I’m not saying that anybody is. What would be on yours?'],
+        options: ['Cheese.', 'Egg.', 'Whatever you’re having.'],
+        replies: ['“Cheese,” she says. You hear a pencil. “No reason.”', '“Egg,” she says. You hear a pencil. “No reason.”', 'It is quiet for a moment. “Nobody has ever said that to me,” says Tilda. Then you hear a pencil. “No reason. Go on.”'] },
       'tower:tag': { do: 'touch', of: ['tag0', 'tag1', 'tag2', 'tag3'], hint: 'E to pull it off', sound: 'click' },
       'tower:reason': { do: 'talk', to: 'wrench', lines: ['Somebody took off my tags. All four. That is a lot of nerve, or a reason.', 'It was allowed to stay for twenty years. That was over in 1909. So why is it still here?'], options: ['People like the view.', 'It is a very good antenna. They needed it for the radio.', 'Nobody had a box that big.'], right: 1, replies: ['“They hated it,” they say. “There was a letter, signed by everybody who had a beard. A view is no reason. Not on my form.”', '“Useful!” The wrench goes back into the belt. “Useful is on the form. There is a box for it, and I have never been able to tick it.”', '“I do,” they say. “I have it with me.” You decide not to ask where.'] },
+      'tower:up': { do: 'reach', spot: [34, 0], y: SECOND, within: 20, hint: 'It is upstairs' },
       'tower:tune': { do: 'dial', at: 'radio', places: 9, right: 6, hint: 'E to turn it a little further', says: ['Crackle, and somebody’s weather', 'There is something behind the crackle'] },
+      'tower:company': { do: 'ear', who: 'Tilda', y: SECOND, right: [0, 1],
+        lines: ['You’ve stopped moving. Is that good stopped, or bad stopped?', 'I was going to say: I’m coming up. I’d got my coat on. And then I thought, no. I said that I’d ask.', 'So I’m asking. Would you like some company?'],
+        again: ['It’s me again. I’ve read the same page four times.', 'Would you like some company now? You can still say no.'],
+        options: ['Yes.', 'I was hoping that you’d ask.', 'I’d like to be by myself for a bit.'],
+        replies: ['“Oh,” she says. “Good. I’m already in the closet at the bottom. I’ll take the stairs. I don’t get into anything that hangs from somebody with a wrench.”', 'It is quiet for a moment. “I was hoping that you would be,” says Tilda. “I’m in the closet at the bottom. I’ll take the stairs. I don’t get into anything that hangs from somebody with a wrench.”', '“All right,” she says. And it is. “I’m down here, with a book. There’s no hurry.”'] },
+      'tower:wait': { do: 'touch', of: ['bench'], hint: 'E to sit down' },
+      'tower:why': { do: 'talk', to: 'tilda', recall: { of: 'lunch', says: ['Cheese. As ordered.', 'Egg. As ordered.', 'The same as mine. I hope that you like mustard.', 'I couldn’t read my own writing. It’s cheese.'] },
+        lines: ['{} And there’s a little packet of salt, in the paper. I take one from everywhere. Everybody thinks that theirs is the good one.', 'This one is from a gas station next to a dry lake. It’s the worst salt in the world. But it has a point of view.', 'So when we hear where the other eight are, I’m going to write to them. I’ll ask whether I may have a packet. People tell you a lot, if that’s all you want from them.', 'Can I ask you something else? Your leaf blower. It was the first thing that you ever did down there. Nobody would have noticed. Why did you bother?'],
+        options: ['There was nothing wrong with it. It was only empty.', 'Somebody had asked me to.', 'I wanted to see whether I could.'],
+        replies: ['“That’s what I said about the gate,” says Tilda. She folds her paper in half, and in half again.', '“I had,” she says. “In a letter with no name on it. And you simply did it.” She thinks about that. “That is nice. And you should really stop doing it.”', '“Yes,” she says, very quietly. “That’s how it starts.”'] },
+      'tower:told': { do: 'talk', to: 'tilda',
+        lines: ['They told me that the gate was for mail. And medicine. In an hour, to anybody, anywhere. I had a plant on my desk, and I believed it for six years.', 'Then one morning eleven soldiers stood in front of it. They walked in through our ring, and they came out of another one, a long way off. I never found out where. It was in the hallway of somebody’s house. There were coats hanging on it.', 'Nobody was hurt. They had a look around, and wrote down what they saw. They were back before my coffee was cold, and everybody in that cellar clapped.', 'I could see through it. There was somebody in that hallway, with a ladle. They didn’t look at the soldiers. They looked at me. Because I was the only one who wasn’t surprised.'],
+        options: ['You didn’t know.', 'What happened to the people in the house?', 'Give her the rest of your sandwich.'],
+        replies: ['“No,” says Tilda. “But I hadn’t asked, either. So now I ask.”', '“I don’t know,” she says. “Nobody went back to say sorry. I’d like to, one day. I only know the coats.”', '“You hate the crust,” she says. She eats it anyway.'] },
     },
   },
   {
@@ -121,7 +147,7 @@ export const STOPS: Stop[] = [
     land: [-40, -92], look: [0, 0], door: [-78, -70, -150],
     props: [{ id: 'tray', kind: 'pennies', x: -34, z: -34, turn: 175, name: 'A pendulum, for practice, and a tray of old pennies' }],
     folk: [
-      { id: 'winder', name: 'The clock mechanic', x: -26, z: -46, who: 29, lines: ['We go up three times a week, on foot. Three hundred and thirty-four steps, and then you check it against your phone, and it is right.', 'One penny on the pendulum, and it gains two fifths of a second a day. Take it off, and it loses them again. We have tried other things. There is nothing better than a penny.', 'Your letter of 1776? Lovely handwriting. We have older ones.'] },
+      { id: 'winder', name: 'The clock mechanic', x: -26, z: -46, who: 29, lines: ['We go up three times a week, on foot. Three hundred and thirty-four steps, and then you check it against your phone, and it is right.', 'One penny on the pendulum, and it gains two fifths of a second a day. Take it off, and it loses them again. We have tried other things. There is nothing better than a penny.', 'Your letter of 1776? Lovely handwriting. We have older ones. There is an envelope here for you from the clerk. I am to give it to you once the clock is right.'] },
       { id: 'tourist', name: 'Somebody with an empty tray', x: -58, z: -52, who: { shape: 'bird', skin: '#7a8fb0', cloth: '#efdcb4' }, lines: ['I did not take them. I borrowed them. For a clock. It is not the same clock, that is all.'] },
     ],
     tasks: {
@@ -188,7 +214,7 @@ export const STOPS: Stop[] = [
     on: { mark: 'tokyo' }, quest: 'copy', name: 'Tokyo: Tokyo Tower', say: 'Not a copy. Do not say copy',
     land: [0, 250], look: [0, 0], door: [46, 236, 0],
     props: [{ id: 'chimes', kind: 'chimes', x: -14, z: 136, name: 'Four pipes, tuned to the tower' }],
-    folk: [{ id: 'tokyo', name: 'The clerk from Tokyo', x: 14, z: 142, who: { shape: 'stilt', skin: '#e3b08c', cloth: '#c9a873' }, lines: ['It is ten feet taller. I do not want to make anything of it. It is only a number. It is a larger number.', 'Everybody comes here and says: we have the original. We nod. We have a very good copy, and it has outlived two originals.'] }],
+    folk: [{ id: 'tokyo', name: 'The clerk from Tokyo', x: 14, z: 142, who: { shape: 'stilt', skin: '#e3b08c', cloth: '#c9a873' }, lines: ['It is ten feet taller. I do not want to make anything of it. It is only a number. It is a larger number.', 'Everybody writes to us and says: we have the original. We nod. We have a very good copy, and it has outlived two originals.'] }],
     tasks: {
       'visit:tokyo': { do: 'arrive' },
       'copy:sorry': { do: 'talk', to: 'tokyo', lines: ['You are from the leaflet.', 'Two words. “See Paris.” I have looked after this tower for every one of its years, and that is what it says. See. Paris.'], options: ['I am sorry. It is a tower of its own, and we should have come and looked.', 'But it does look like it.', 'Which leaflet?'], right: 0, replies: ['They nod. You nod. They nod a little lower. This goes on for a while, and at the end of it nobody is angry any more.', 'It gets very quiet. Even the traffic is listening. You would like to say that again, differently.', 'They take out the leaflet. They have it with them. They have it with them every day.'] },
@@ -202,7 +228,7 @@ export const STOPS: Stop[] = [
       ...([[-120, 420], [-46, 438], [104, 414], [30, 408], [150, 440]].map(([x, z], i): Prop => ({ id: `peel${i}`, kind: 'peel', x, z, turn: i * 73, name: 'A piece of orange peel', until: 'peel' }))),
       { id: 'table', kind: 'table', x: 64, z: 430, name: 'A small table, with a view' },
     ],
-    folk: [{ id: 'peeler', name: 'Somebody with sticky fingers', x: 74, z: 436, who: { shape: 'softboiled', skin: '#e8d6b8', cloth: '#d9772f' }, lines: ['They worked on that roof for years. Every piece was another shape, and every piece needed another mold, and nobody could pay for it.', 'And then somebody saw that they could all be cut out of one ball. The same ball! I have been trying it with an orange since. This is my ninth.', 'What have you got there? Nine pieces, and none of them fits? Have you tried it round?'] }],
+    folk: [{ id: 'peeler', name: 'Somebody with sticky fingers', x: 74, z: 436, who: { shape: 'softboiled', skin: '#e8d6b8', cloth: '#d9772f' }, lines: ['They worked on that roof for years. Every piece was another shape, and every piece needed another mold, and nobody could pay for it.', 'And then somebody saw that they could all be cut out of one ball. The same ball! I have been trying it with an orange since. This is my ninth.', 'What have you got there, a stain? And another one of the same stain? I had that. Mine was an orange.'] }],
     tasks: {
       'visit:opera': { do: 'arrive' },
       'peel': { do: 'touch', of: ['peel0', 'peel1', 'peel2', 'peel3', 'peel4'], hint: 'E to pick it up', sound: 'click' },

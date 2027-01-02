@@ -450,7 +450,7 @@ export const layover: Maker = function* (s, around) {
   signs.push({ text: 'INFORMATION', high: 1.8, ink: '#ffe9b8', at: [INFO.x, 13, INFO.z + 7.4] }, { text: 'BACK IN 5 MINUTES', high: 1.15, ink: '#23202b', under: '#f1e4c8', hand: true, at: [INFO.x, 6.6, INFO.z + 7.35] })
   yield
   // the other half of a slip, which has been behind the counter for a while
-  const claims = [['tune:bell', 'E: ring the bell'], ['tune:dial', 'E: hold out the headset'], ['claim:slip', 'E: lay down the nine copies'], ['claim:number', 'E: ask about the number'], ['claim:take', 'E: take what was held for you']]
+  const claims = [['tune:bell', 'E: ring the bell'], ['tune:dial', 'E: hold out the headset'], ['claim:slip', 'E: lay down the nine tracings'], ['claim:number', 'E: ask about the number'], ['claim:take', 'E: take what was held for you']]
   s.act(INFO.x + 5, INFO.z + 10, 6, () => claims.find(([on]) => wants(story(), on))?.[1] ?? 'E: ring for somebody', () => {
     const now = claims.find(([on]) => wants(story(), on))
     sound.tock(0.6)

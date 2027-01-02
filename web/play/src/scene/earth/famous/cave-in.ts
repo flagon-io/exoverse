@@ -3,7 +3,7 @@
  * the hands. Those come up for whoever puts out the large light and waits. The numbers are in rules/places/cave.ts.
  */
 import * as T from 'three'
-import { bones, CAVE, DARK, DAY, daylit, drift, HANDS, type Hand, type Hollow, inCave, inDark, lead, MAIN, MOUTH, mouthAt, onTower, painted, PASSAGE, PICTURE, PIT, PLOTS, roofAt, SHAPES, side, spread, strokes, through, TO_SEE, TUBE, WATER } from '@/rules/places/cave'
+import { bones, CAVE, DARK, DAY, daylit, drift, HANDS, type Hand, type Hollow, inCave, inDark, lead, MAIN, MOUTH, mouthAt, onTower, painted, MARKED, MARKS, PASSAGE, PICTURE, PIT, PLOTS, roofAt, SHAPES, side, spread, strokes, through, TO_SEE, TUBE, WATER } from '@/rules/places/cave'
 import { wants } from '@/rules/story/story'
 import { daylight } from '@/scene/light/daylight'
 import type { Set } from '@/game/work/hunt'
@@ -185,15 +185,16 @@ function rooms() {
 
 // ---------- hands ----------
 const CELL = 256
-/** How far everything is from the edge of a hand, for eight kinds of them, and from a stroke of the picture. */
+/** How far everything is from the edge of a hand, for eight kinds of them, from a stroke of the picture, and from one of the marks under it. */
 function sheet() {
-  const [wide, high] = [CELL * 6, CELL * 2]
+  const [wide, high] = [CELL * 8, CELL * 2]
   const all = new Uint8Array(wide * high)
   const code = (d: number) => max(0, min(255, Math.round(((d + 0.15) / 0.65) * 255)))
   const put = (d: Float32Array, n: number, x0: number, y0: number, by: number) => { for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) all[(y0 + j) * wide + x0 + i] = code(d[j * n + i] * by) }
   const step = 2.1 / CELL
   SHAPES.forEach((shape, n) => put(spread(bones(shape), CELL, -1.05 + step / 2, -0.75 + step / 2, step, 0.5), CELL, (n % 4) * CELL, floor(n / 4) * CELL, 1))
   put(spread(strokes(), CELL * 2, -1 + 0.5 / CELL, -1 + 0.5 / CELL, 1 / CELL, 0.25), CELL * 2, CELL * 4, 0, 2)
+  put(spread(strokes(MARKED), CELL * 2, -1 + 0.5 / CELL, -1 + 0.5 / CELL, 1 / CELL, 0.25), CELL * 2, CELL * 6, 0, 2)
   const t = new T.DataTexture(all, wide, high, T.RedFormat)
   t.magFilter = T.LinearFilter
   t.minFilter = T.LinearMipmapLinearFilter
@@ -229,9 +230,11 @@ function wallOf() {
     const n = SHAPES.indexOf(h.shape)
     // its cell is 2.1 hands across, and the middle of that is 0.3 above the wrist
     const w = 2.1 * h.size
-    lay(h.s, h.y, w, w, h.turn, !!h.left, [(n % 4) / 6, floor(n / 4) / 2, 1 / 6, 0.5], paint(PAINTS[h.paint]), 0, h.id)
+    lay(h.s, h.y, w, w, h.turn, !!h.left, [(n % 4) / 8, floor(n / 4) / 2, 1 / 8, 0.5], paint(PAINTS[h.paint]), 0, h.id)
   }
-  lay(PICTURE.s, PICTURE.y, PICTURE.wide, PICTURE.high, 0, false, [4 / 6, 0, 2 / 6, 1], paint('#8f3823'), 1, 'picture')
+  lay(PICTURE.s, PICTURE.y, PICTURE.wide, PICTURE.high, 0, false, [4 / 8, 0, 2 / 8, 1], paint('#8f3823'), 1, 'picture')
+  // only the middle quarter of its square is used
+  lay(MARKS.s, MARKS.y, MARKS.wide, MARKS.high, 0, false, [6 / 8, 3 / 8, 2 / 8, 1 / 4], paint('#4a3230'), 2, 'marks')
   const g = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(at, 3)).setAttribute('uv', new T.Float32BufferAttribute(uv, 2)).setAttribute('color', new T.Float32BufferAttribute(color, 3)).setAttribute('mark', new T.Float32BufferAttribute(mark, 3).setUsage(T.DynamicDrawUsage)).setAttribute('sky', new T.Float32BufferAttribute(new Float32Array(at.length / 3), 1))
   g.setIndex(index)
   return { g, all }
@@ -247,7 +250,7 @@ float cloudy(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
 const BLOWN = /* glsl */ `
   float away = texture2D(caveHands, vAt).r * 0.65 - 0.15;
   float wide = fwidth(away) * 0.8 + 0.0008;
-  vec2 grain = vAt * vec2(18.0, 6.0) + vMark.z;
+  vec2 grain = vAt * vec2(24.0, 6.0) + vMark.z;
   float shown = clamp(vMark.x, 0.0, 1.0);
   float some;
   if (vMark.y < 0.5) {
@@ -258,6 +261,13 @@ const BLOWN = /* glsl */ `
     float drop = 1.0 - smoothstep(0.24, 0.34, length(fract(cell) - 0.5));
     some = max(some, drop * step(0.66 + (away - reach) * 2.4, grit(cell)) * step(0.0, away) * (1.0 - smoothstep(0.36, 0.44, away)) * 0.7 * shown);
   } else some = (1.0 - smoothstep(-wide, wide, away)) * 0.92;
+  // water has come down over one side of the picture, and has taken half of the signs along
+  if (vMark.y > 0.5 && vMark.y < 1.5) {
+    vec2 p = vec2((vAt.x - 0.5) * 4.0, vAt.y);
+    float edge = 0.05 * (cloudy(vec2(p.x * 30.0, p.y * 9.0)) - 0.5);
+    float ran = smoothstep(0.7, 0.73, p.x + edge) * (1.0 - smoothstep(0.84, 0.88, p.x + edge)) * (1.0 - smoothstep(0.44, 0.5, p.y + edge)) * smoothstep(0.0, 0.1, p.y);
+    some = mix(some, some * 0.1 + 0.16 + 0.1 * cloudy(vec2(p.x * 60.0, p.y * 7.0)), ran);
+  }
   // flakes that have come off
   some *= 1.0 - 0.85 * smoothstep(0.70, 0.73, cloudy(grain * 1.1 + 40.0)) * (vMark.y < 0.5 ? 1.0 : 0.5);
   diffuseColor.a = some * smoothstep(0.0, 0.55, shown);
@@ -362,7 +372,7 @@ export function caveSet(): Set {
     // in the dark nothing points at anything: one looks
     quiet: () => dark,
     lead: (me, goals) => (goals.every(([x, z, y]) => inDark(me.x, me.z, me.y) && inDark(x, z, y ?? 0)) ? goals : goals.slice(0, 1).map((to) => lead([me.x, me.y, me.z], to))),
-    shows: (id) => (!TO_SEE.includes(id) && id !== 'picture') || (all.find((m) => m.id === id)?.up ?? 0) > 0.6,
+    shows: (id) => (!TO_SEE.includes(id) && id !== 'picture' && id !== 'marks') || (all.find((m) => m.id === id)?.up ?? 0) > 0.6,
     says() {
       if (!dark) return null
       if (LIGHTS.large) return { say: 'A few feet of plain wall, and nothing else', hint: 'F to put the large light out' }

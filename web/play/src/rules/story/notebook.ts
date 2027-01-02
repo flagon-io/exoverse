@@ -18,7 +18,7 @@ export const PAGES: Page[] = [
   { id: 'logbook', who: 'The captain', says: 'Full speed, straight ahead, for nine years by our clock, and 317 by everybody else’s. Still not there, and this morning we passed the same rest stop again', thinks: 'They must have opened a second one', after: 'weekend' },
   { id: 'photo', who: 'Gus', says: 'There is a photo of the day the Bureau opened, in 1951. The clerk in it is the clerk', thinks: 'It runs in the family. So does the moustache', after: 'capital' },
   { id: 'nine', who: 'The clerk', says: 'Nine copies, and everybody who has one was sure that it is the first. Nobody has ever asked what it is a copy of', thinks: 'Something very important, with a seal', after: 'hall' },
-  { id: 'held', who: 'Somebody in line', says: 'Whoever has a number in their hand is waiting for something', thinks: 'The show is a little late', after: 'row' },
+  { id: 'held', who: 'Somebody in line', says: 'Whoever has a number in their hand is waiting for something', thinks: 'The show is a little late', after: 'borrowed' },
   { id: 'rent', who: 'Tilda', says: 'She has taken that gate apart more often than anybody, and never found a screw. The number on it is in no alphabet', thinks: 'The lowest bidder', after: 'scrap' },
   { id: 'address', who: 'Gus', says: 'Now and then there is a letter for an address that no map has. It never comes back', thinks: 'The sorting machine is broken', after: 'lost' },
   { id: 'lamps', who: 'Moreth Vane', says: 'We put out nine lamps, to save the oil for somebody who needed it. When we lit them again, nobody answered', thinks: 'It was us. We put out the lamps', after: 'weekend', read: 'note/lamps' },

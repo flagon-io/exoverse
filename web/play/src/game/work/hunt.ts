@@ -16,6 +16,7 @@ import { libraryIn } from '@/scene/earth/famous/library-in'
 import { caveSet } from '@/scene/earth/famous/cave-in'
 import { pharosSet } from '@/scene/earth/famous/pharos-in'
 import { assemblySet } from '@/game/places/assembly/set'
+import { eiffelSet } from '@/game/places/eiffel'
 import { launchSet } from '@/game/places/launch/set'
 import type { Roar } from '@/game/places/launch/sound'
 import { recordsIn } from '@/scene/earth/famous/records-in'
@@ -131,8 +132,9 @@ export type Here = {
   /** Lifts whoever rides by so much. */
   ride: (dy: number, /** Or along, in the scene. */ along?: Point) => void
 }
-type Sounds = { door: () => void; hum: () => void; bell: () => void; fire: () => void; rock: () => void; /** One drop of water, somewhere in the back. */ drip?: () => void; /** One note: how high, how long and how loud. */ sing?: (hz: number, seconds: number, loud: number) => void }
+type Sounds = { door: () => void; hum: () => void; bell: () => void; fire: () => void; /** Somebody's shoe on iron. */ step?: () => void; rock: () => void; /** One drop of water, somewhere in the back. */ drip?: () => void; /** One note: how high, how long and how loud. */ sing?: (hz: number, seconds: number, loud: number) => void }
 type Door = { id: string; at: Bare; root: T.Group; open: (h: Here) => boolean; up: number; k: number; shut: boolean | null; rock?: boolean }
+export type Seat = { x: number; y: number; z: number; /** Radians, as of a player. */ yaw: number; up: Point }
 export type Set = {
   root: T.Group
   /** Things of the place itself that can be used, whatever the story says. */
@@ -148,6 +150,9 @@ export type Set = {
   shows?: (id: string) => boolean
   /** Whether no marker may stand there now: one looks for oneself. */
   quiet?: () => boolean
+  /** Where one sits in there, which way one looks, and where one stands once one gets up. */
+  seat?: () => Seat | null
+  rise?: () => void
   /** What there is to say where nothing is in front of one. */
   says?: () => { say: string; hint: string } | null
   /** Water to swim in there: how high its surface is, whether whoever swims is out of breath, and where the air is if it isn't right above them. */
@@ -188,6 +193,7 @@ let made = 0
 export function buildSet(mark: Mark): Set | null {
   if (mark === 'launchpad') return launchSet()
   if (mark === 'concern') return assemblySet()
+  if (mark === 'eiffel') return eiffelSet()
   if (mark === 'maros') return caveSet()
   if (mark === 'pharos') return pharosSet()
   if (mark !== 'archives' && mark !== 'rushmore' && mark !== 'library' && mark !== 'castle') return null

@@ -936,7 +936,11 @@ main:has(.hud[data-film]) :is(.aim, .sees) { display: none; }
 .letter header svg { grid-area: 1 / 2 / 3; width: 58px; fill: none; stroke: #c23b2a; stroke-width: 2.5; rotate: 5deg; }
 .letter h2 { font-size: 31px; font-style: italic; }
 .letter p { color: inherit; font-size: 17px; }
-.letter .enclosed { width: 100%; max-height: 220px; fill: none; stroke: #262338; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.letter .enclosed { width: 100%; max-height: min(220px, 20vh); fill: none; stroke: #262338; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+/* Four paragraphs are a long letter. Nobody can scroll in it who is holding a controller. */
+.letter:has(p:nth-of-type(4)) { width: min(680px, 92vw); padding: 20px 36px 18px; }
+.letter:has(p:nth-of-type(4)) p { font-size: 16px; }
+.letter:has(p:nth-of-type(4)) .enclosed { max-height: min(150px, 12vh); }
 .letter .with { font-weight: 700; color: #2f7a1c; }
 .letter button { color: inherit; border-color: #26233855; }
 .letter kbd { color: inherit !important; border-color: currentColor !important; }

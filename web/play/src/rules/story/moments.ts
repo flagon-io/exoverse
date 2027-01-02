@@ -47,7 +47,7 @@ export type Moment = {
 /** What the story remembers it by, so that it only plays once. */
 export const seenAs = (id: string) => `moment/${id}`
 /** All that there are, and what somebody did in the one that asks: whoever adds one adds it here, and `make content` tells the server. */
-export const MOMENTS = ['first-door', 'layover', 'own-green', 'crossing', 'channel-twelve', 'lab-wakes', 'your-gun', 'door-greenhouse', 'door-mother', 'door-range', 'door-seat', 'door-dock', 'the-window', 'window-door', 'window-lowered'] as const
+export const MOMENTS = ['first-door', 'layover', 'own-green', 'crossing', 'channel-twelve', 'lab-wakes', 'your-gun', 'door-greenhouse', 'door-mother', 'door-range', 'door-seat', 'door-dock', 'the-window', 'window-door', 'window-lowered', 'tower-lunch'] as const
 
 /** How long Space is held to skip one, in seconds. */
 export const HOLD = 0.5

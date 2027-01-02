@@ -35,11 +35,11 @@ With it you get into the places that the government keeps behind closets: the Vi
 
 It begins on your own street. Three spots have worn thin, and what comes out of them runs into your lab: power, water and a way out. The machine under the tarpaulin has all that it needs, and nobody turns it on yet. (The first black door comes later, after [Rome](#black).)
 
-Nine countries each keep the original of the same old letter. The clerk would like to know why. You follow it by blue gate, from copy nine to copy one: Washington, London, Tokyo, Rome, Giza, Uruk, and at last a cave with hands on its wall. **It was never a treaty. It is half a claim ticket.** Somebody who didn't come from here left something behind, long ago, and people have kept the slip for fifty thousand years.
+Nine places each keep the original of the same old slip. The clerk would like to know why. A tower in Paris hears where the other eight are. You fetch the one that nobody keeps, off the bottom of the harbor in Alexandria, and it has a mistake in it. Then the keepers write, and every one of them has the only original. Whoever likes goes to look: London, Tokyo, Rome, Giza. The road itself goes to the wall that all eight were copied from, in a cave with hands on it. **It was never a treaty. It is half a claim ticket.** Somebody who didn’t come from here left something behind, long ago, and people have kept the slip for fifty thousand years.
 
 Traveling around like that gets noticed. Each of the nine has heard that somebody has a portal, and whoever has one can stand in all the others' bedrooms. So they meet where nobody is at home, in Antarctica. You put the hall up with them, out of crates. They sign one sentence: **nobody walks through a door with a weapon.** An interpreter in a glass box writes it down as well, and it isn't for them.
 
-> **So:** there is peace, for now. And nine crooked edges, laid side by side, make a picture of the moon. PLEASE CALL FOR IT HERE.
+> **So:** there is peace, for now. And nine copies, each with another mistake in it, laid on top of each other over a lamp, are right: a small moon with a cross on it. PLEASE CALL FOR IT HERE.
 
 ### Three. The moon
 
@@ -270,9 +270,9 @@ About 2 hours, all of it built.
 
 About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, and no two of them the same kind of thing to do. All of it by blue door, which is free on the tour. It is always the real place, at its real spot, with real things to know about it; odd people are the joke, and the building never is. **Nobody in this act looks like anything but a person** ([why](#nobody-expects-aliens)).
 
-*Why one goes:* the clerk would like to know why nine countries each say that theirs is the original.
+*Why one goes:* the clerk would like to know why nine places each say that theirs is the original.
 
-**One thread runs through it:** a torn slip of paper, kept behind the letter of 1776, is the ninth copy of something, and the act goes back in time from copy to copy until it is the first. See [Nine copies](#nine-copies).
+**One thread runs through it:** a torn slip of paper, kept behind the letter of 1776, is the ninth copy of something. Eight more hum, and all of them were made from the first. See [Nine copies](#nine-copies). **The road** is 7 to 12, then 17 to 20. Episodes 13 to 16 are visits to people who have written: in any order, or not at all (`visit` in `journey.ts`).
 
 | | Episode | Where | Copy | What one does | Who, and what one learns | The picture | About |
 |---|---|---|---|---|---|---|---|
@@ -280,20 +280,20 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 | 8 | The good buildings | Your state's capitol, then [the Office in Washington](#the-office-in-washington) | | Step through a closet, get a stamp, and be sent on to head office | The clerk there. All closets of a state lead here, and all states lead to Washington | A dome, from the bottom of its steps. Then nine red towers at dusk | 45 min |
 | 9 | A very polite burglary | The National Archives, then Independence Hall and the Library of Congress | 9 | A treasure hunt in three quests ([beat by beat](#the-archives-and-mount-rushmore)): a thumb in wax, past a guard by **talking, a guide's cap, or sneaking,** a date for a lock, the back of a frame, pickles and a warm lamp, the gift shop. Then a tower's shadow, and three lenses | The guard. Tilda, in your ear. The letter is just what it says it is. Behind it is a torn slip with the signs on it, and COPY NINE | One case with light on it, in a round, dark room | 45 min |
 | 10 | Four opinions | Mount Rushmore | 9 | Win an argument with stone through a telescope: three of four have to agree. Light one torch in the hall behind them, find the right counter, have the slip stamped, and **send it back** | Four heads with opinions, a ranger who knows whose hills these are. What you get is a tracing, a **passport**, and a stamp: NINE OF NINE | The mountain from the terrace, in low sun | 25 min |
-| 11 | The tower that stayed | Eiffel Tower | | Pull four tags, talk somebody out of taking it down, tune a receiver | Somebody with a wrench. The tower hears every copy there is, and the hum from inside your lab | From between its feet, straight up | 20 min |
-| 12 | Two stolen seconds | Big Ben, [Salisbury](#5-salisbury-the-room-with-eight-sides), Stonehenge | 8 | Set a clock with pennies; cross a church only while the choir sings; hold a tracing against a sunrise | A very polite clerk, who calls 1776 "the recent unpleasantness". A clock mechanic, a penny thief. Stones hum too | Sunrise line over the lone stone | 30 min, 50 with Salisbury (new) |
-| 13 | The copy | Tokyo Tower | 7 | Apologize, then play back what the tower sings | The clerk from Tokyo, the first one who says that theirs is a copy, and is proud of how good it is. ONE OF THREE. The next note of the hum | Red and white, with the city around it | 20 min |
-| 14 | Gate fifty-two | The Colosseum, and, for whoever wants to, [the same place in 80](#2-rome-in-the-year-80-through-a-black-door) | 6 | Find a Roman number over an arch, then [go in and all the way down](#the-colosseum): a seat, the sand, the lifts under it | Somebody who says they have been in line since the year 80. A suitcase with a number in no alphabet. **The first black door:** you needed the seat, and the lab has made room for it | From the sand, up at fifty thousand seats | 35 min, 1 h with [the black door](#black) (new) |
-| 15 | The souvenir | [Alexandria](#3-alexandria-the-harbor) (built), then the pyramids of Giza | 4, 3 | Dive to a sphinx, find the door behind it, and send the sun down a passage with mirrors. Put a stone back into the gap that it came from: it is a tomb, so quietly | Somebody who is sorry. People built them, with bread, beer and days off | The edge of one, running up out of sight | 20 min, 50 with the harbor |
-| 16 | The first name | [Uruk, Iraq](#6-uruk-the-first-name) | 2 | Trade a guard dog for a teapot for a trowel, roll a seal, sort a shelf | An excavator. It was a receipt all along | A city of clay, and the desert where its river was | 20 min, new |
-| 17 | Hands | [A cave on Sulawesi](#1-the-cave-hands) | 1 | Climb, put out the lamp, look | Nobody. It is the only stop where nobody is there | Hands, all over a wall, by one small light | 20 min, built |
-| 18 | One orange | The Sydney Opera House | all | Collect the peel and put the ball together | Somebody with sticky fingers. All the shells are cut from one ball, and nine crooked edges close into one as well: the moon | The shells from the water side | 20 min |
+| 11 | The tower that stayed | Eiffel Tower | | [Beat by beat](#the-tower-that-stayed-beat-by-beat): a question in your ear, four tags, talk somebody out of taking it down, the hoist, a receiver, and lunch on a bench | Somebody with a wrench. The tower hears where the eight are. **Tilda asks before she tells you something,** and then tells you why she left | The tower glitters from the inside, and it isn’t the hour | 20 min |
+| 12 | The bottom of the harbor | [Alexandria](#3-alexandria-the-harbor) | 4 | Dive to a sphinx, find the door behind it, and send the sun down a passage with mirrors | Somebody from the library, on the quay with a towel. Nobody keeps this copy, so nobody has to be asked. Next to number nine it has a stroke too many: **somebody has copied it wrong** | A shelf of jars, in the last of the light | 25 min |
+| 13 | Two stolen seconds *(a visit)* | Big Ben, Stonehenge ([Salisbury](#5-salisbury-the-room-with-eight-sides) is written) | 8 | Set a clock with pennies; hold a poor photograph against a sunrise | A very polite clerk, who calls 1776 "the recent unpleasantness". A clock mechanic, a penny thief. Stones hum too | Sunrise line over the lone stone | 30 min, 50 with Salisbury (new) |
+| 14 | The copy *(a visit)* | Tokyo Tower | 7 | Apologize, then play back what the tower sings | The clerk from Tokyo, the only one who says that theirs is a copy, and is proud of how good it is. ONE OF THREE. The next note of the hum | Red and white, with the city around it | 20 min |
+| 15 | Gate fifty-two *(a visit)* | The Colosseum, and, for whoever wants to, [the same place in 80](#2-rome-in-the-year-80-through-a-black-door) | 6 | Find a Roman number over an arch, then [go in and all the way down](#the-colosseum): a seat, the sand, the lifts under it | Somebody who says they have been in line since the year 80. A suitcase with a number in no alphabet. **The first black door:** you needed the seat, and the lab has made room for it | From the sand, up at fifty thousand seats | 35 min, 1 h with [the black door](#black) |
+| 16 | The souvenir *(a visit)* | The pyramids of Giza | 3 | Put a stone back into the gap that it came from: it is a tomb, so quietly | Somebody who is sorry. People built them, with bread, beer and days off | The edge of one, running up out of sight | 20 min. The grass bridge and [Uruk](#6-uruk-the-first-name) can become stops of it |
+| 17 | Hands | [A cave on Sulawesi](#1-the-cave-hands) | 1 | Climb, put out the lamp, look | Nobody. It is the only stop where nobody is there. Under the picture are eight small marks: **all eight were copied from here,** each by itself, and each with another mistake. Water has taken half of it since | Hands, all over a wall, by one small light | 20 min |
+| 18 | One orange | The Sydney Opera House | all | Collect the peel and put the ball together | Somebody with sticky fingers. All the shells are cut from one ball, and the smudge in the middle is a drawing of one. Two tracings don’t agree on what is marked on it, and it takes all nine | The shells from the water side | 20 min |
 | 19 | To whom it may concern | [A room in Antarctica that comes in crates](#one-more-chair) | all | **The first summit.** Each of the nine has heard that somebody has a portal, and nobody trusts anybody. Put up a hall in the snow with them, push a table upright together, and find the one sentence that all nine can sign: *nobody walks through a door with a weapon* | Nine holders, and an interpreter in a glass box who writes everything down, and it isn't for them. **Gus:** "Oh shit. You can hear that one?" He says plainly that somebody is out there, and doesn't know who. One chair is left over | The lamps going on in the only room for hundreds of miles, seen from outside in the snow | 25 min, the hall is built, the sentence is new |
 | 20 | The last pin | The Space Shuttle, Florida | all | Poll a launch crew of one, read the last pin | Somebody with a headset. The last pin is not on the map, it is next to it: PLEASE CALL FOR IT HERE | The shuttle on its feet, and the moon over it | 15 min |
 
-*It ends with* a promise that somebody is going to break, nine edges that make a moon, the moon itself over the shuttle, and a rocket across the water that somebody is putting fuel into. The copies count down, nine to one, and the next voice that counts is the launch's.
+*It ends with* a promise that somebody is going to break, nine mistakes that cancel out and leave a moon, the moon itself over the shuttle, and a rocket across the water that somebody is putting fuel into. The copies count down, nine to one, and the next voice that counts is the launch's.
 
-- **What isn't made yet** is left out of the quests, and its copy comes by mail, in a sentence of the clerk's. So the thread holds today as well, and each place that gets built takes its sentence over (`mailed` in `journey.ts`).
+- **What isn’t made yet** is left out of the quests, and its keeper has only written: a letter of their own, with the copy's words in it ([the letters](#nine-copies), `mail.ts`). Nothing later depends on a visit, so a place that gets built becomes one more visit.
 - **The passport is how one gets abroad.** Homes stand [only in the United States for now](homes.md#where-homes-may-stand); that is about where one lives, and never about where one goes. So the first trip abroad begins with a letter of the country one lives in. Where a server lets homes stand anywhere (`HOMES_IN=anywhere`) the act works from any of them, by way of the capital of that country; only the joke about "your people" doesn't fit there yet. When homes open in a second country, it needs a letter of its own.
 - **The document** is only ever borrowed. There is no way to harm it, sell it or keep it, and the episode can't end before it is back.
 - **The hills** were promised to the Lakota for good, and taken. The ranger says so, and the heads don't get to laugh about it.
@@ -381,11 +381,11 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 | 59 | After you | The Booth, then home | Say hello to whoever does the lights. Take Tilda home | It wants two | The front row | 30 min | new |
 | 60 | **The second summit** | The hall in Antarctica | Bring Tilda home. Sit at the table while everybody out there decides about us | [What happens there](story.md#two-summits-one-room). It ends with a lamp in a window | A line of ships on the ice, and one lamp | 40 min | being written |
 
-**In all** about 56 hours, of which about 28 can be played today: 53 of the 69 episodes that the game shows ([what is missing](#what-is-missing-and-in-which-order)). That is all of the first three acts but one episode of the tour, nine of the ten neighbors, all of the stars, and next door only the table at Fallow.
+**In all** about 56 hours, of which about 28 can be played today: 54 of the 69 episodes that the game shows ([what is missing](#what-is-missing-and-in-which-order)). That is all of the first three acts but one episode of the tour, nine of the ten neighbors, all of the stars, and next door only the table at Fallow.
 
 ### What is missing, and in which order
 
-Counted on 2026-12-30 against `episodes.ts` and `BUILT`: **53 of the 69 episodes can be played, 16 can't,** with the second summit among them. Nine of the 69 lie [beside the road](#beside-the-road), and nobody needs them for the end. Salisbury is missing as a stop of episode 11, and the house and the gate as the second half of 41.
+Counted on 2027-01-02 against `episodes.ts` and `BUILT`: **54 of the 69 episodes can be played, 15 can't,** with the second summit among them. Nine of the 69 lie [beside the road](#beside-the-road), and nobody needs them for the end. Salisbury is missing as a stop of episode 13, and the house and the gate as the second half of 41.
 
 The order goes by what somebody notices who plays all the way through. **Today the story stops after Next, please, and nobody says so.** Tilda is gone, and one never gets to her. That is worse than a stop of the tour that comes by mail. So the way to her and home again comes first, then the best of the tour, then what is beautiful on the way.
 
@@ -394,18 +394,17 @@ The order goes by what somebody notices who plays all the way through. **Today t
 | 1 | **The second summit** (60) | the hall in Antarctica, stands | ships on the ice, everybody out there around one table, a lamp | nobody takes the gun | [what happens](story.md#two-summits-one-room). The words are next | medium, as the place is there |
 | 2 | **The wrong door** (51) | the Ward: one long hall, three side rooms, one low corridor | a door in a bed (five kinds of door exist), a Brogg as a nurse, a Tuffin as the doctor | nine hundred doors in beds, breathing in time | [finished](#the-ward-written-out) | medium |
 | 3 | **Exo** (57) | Allhours stands. Missing: the Booth, the Still from the inside, a door in each district | Tilda and three guards in tinfoil, the one who does the lights, a handle, a chair | “You took your time” | [finished](#gold-and-exo-written-out) | medium, as the place is there |
-| 4 | **The first name** (16) | [Uruk](#6-uruk-the-first-name): mound, trench, tent | shelf and lumps of clay, a seal that rolls, the dog | a small lump of clay with a name on it | finished, in `trail.ts` | medium |
-| 5 | **Two doors that should have stayed shut** (54) | the Fine Print: a castle that is one sentence. The Slow Room: a field, a hill, a town | the notary, who is a dragon; three townspeople, eleven hens | a day goes by in a minute, seen from the doorstep | [finished](#two-doors-written-out) | large, two worlds |
-| 6 | **The other universes** (46–50) | Zorbo Plaza, Sugarfall and Draft stand, Earth on foot is a building site, Phillip is only on the site | nothing but what each task needs | the first look at all of them from outside | table only | medium, five short ones |
-| 7 | **Upstairs** (52) | [the Acropolis, today and whole; the stairwell, the river](#the-house-upstairs) | the Parthenon as a ruin and as new, the Propylaea, the tree, the Guest in four steps, Hera, Zeus, Hermes, Charon, Hephaestus | the temple puts itself back together around you, and the stairs keep going up | beat by beat, no lines yet | large |
-| 8 | **Under the ice** (36) | Titan: a shore, a black lake, orange haze. Enceladus: a hole, an ocean lit from below, two rooms of it | wings for one's arms, something large that surfaces and waves; one creature as large as a street | the light at the bottom opens an eye | table only | medium. Swimming with a breath to hold is there, [from Alexandria](#3-alexandria-the-harbor) |
-| 9 | **A fair contest** (53) | [Valhalla](#valhalla): one hall, 540 doors, a roof of shields. [The giants' hall](#four-contests-beat-by-beat): ice, one long table | Ketil, a cook, a goat, a boar, a crowd that falls over and gets up; Thor, Thrym and his sister, the thin man, the small one, a cat, two goats, dishes that get empty | the cat's tail goes out of the door, over the hill, and on | beat by beat, no lines yet | large. Wants the wings from 8 |
+| 4 | **Two doors that should have stayed shut** (54) | the Fine Print: a castle that is one sentence. The Slow Room: a field, a hill, a town | the notary, who is a dragon; three townspeople, eleven hens | a day goes by in a minute, seen from the doorstep | [finished](#two-doors-written-out) | large, two worlds |
+| 5 | **The other universes** (46–50) | Zorbo Plaza, Sugarfall and Draft stand, Earth on foot is a building site, Phillip is only on the site | nothing but what each task needs | the first look at all of them from outside | table only | medium, five short ones |
+| 6 | **Upstairs** (52) | [the Acropolis, today and whole; the stairwell, the river](#the-house-upstairs) | the Parthenon as a ruin and as new, the Propylaea, the tree, the Guest in four steps, Hera, Zeus, Hermes, Charon, Hephaestus | the temple puts itself back together around you, and the stairs keep going up | beat by beat, no lines yet | large |
+| 7 | **Under the ice** (36) | Titan: a shore, a black lake, orange haze. Enceladus: a hole, an ocean lit from below, two rooms of it | wings for one's arms, something large that surfaces and waves; one creature as large as a street | the light at the bottom opens an eye | table only | medium. Swimming with a breath to hold is there, [from Alexandria](#3-alexandria-the-harbor) |
+| 8 | **A fair contest** (53) | [Valhalla](#valhalla): one hall, 540 doors, a roof of shields. [The giants' hall](#four-contests-beat-by-beat): ice, one long table | Ketil, a cook, a goat, a boar, a crowd that falls over and gets up; Thor, Thrym and his sister, the thin man, the small one, a cat, two goats, dishes that get empty | the cat's tail goes out of the door, over the hill, and on | beat by beat, no lines yet | large. Wants the wings from 7 |
 
 - **1 is written before 3 and played after it.** The hall stands already, and the evening decides what Exo has to lead up to.
-- **Taken out to stay at 69** (2026-12-30): *The newest old bridge*, *The lighthouse* and *Three neighbors*. *What is left of a star* is part of *The pillars* now, and *A beach in the dark* of *Under the ice*. The bridge at [Q'eswachaka](#4-qeswachaka-the-newest-old-bridge) is finished as text and can still become a stop of *The souvenir*; until then its copy comes by mail.
-- **Exo needn't wait for number 5.** The recipe for gold only asks for what comes from doors that are made, the way the trail leaves out stops that aren't. Whoever made gold without the word and the hour keeps it.
-- **8 before 9:** it brings the wings.
-- **Pulling Uruk ahead of Exo is just as right** if the first people who play matter more than those who finish: far more of them will get to act two. It is what the whole trail is a joke about.
+- **Taken out to stay at 69** (2026-12-30): *The newest old bridge*, *The lighthouse* and *Three neighbors*. *What is left of a star* is part of *The pillars* now, and *A beach in the dark* of *Under the ice*. The bridge at [Q'eswachaka](#4-qeswachaka-the-newest-old-bridge) is finished as text and can still become a stop of *The souvenir*; until then its villages have only written.
+- **Exo needn't wait for number 4.** The recipe for gold only asks for what comes from doors that are made, the way the trail leaves out stops that aren't. Whoever made gold without the word and the hour keeps it.
+- **7 before 8:** it brings the wings.
+- **Uruk is no episode any more** (2027-01-02), and its place went to Alexandria. Its keeper writes, and the letter has the best joke of the trail in it: this is a form, and nobody makes up a form. The quest is finished as text (`receipt` in `trail.ts`) and can become a second stop of *The souvenir*.
 - **[When they come home](#when-they-come-home) waits for the second summit** once `AFTER` in `evening.ts` names its quest, `lamp`. Whoever had the evening before keeps it.
 
 ### Every place of the story is made
@@ -429,7 +428,7 @@ What stands around it may be drawn from the map. A quest whose place is lacking 
 | Independence Hall | built | not planned: one is there for the yard and the shadow | built: the tower points at a stone |
 | Library of Congress | built | built: the reading room | built: eight sides, and everybody whispers |
 | Mount Rushmore | built | built: the canyon, the hall and the round room at its end | built: a mountain answers |
-| Eiffel Tower | built | to build: the stairs and the first floor | built: straight up from between its feet. To build: all its lamps, on the hour |
+| Eiffel Tower | built | built: the hoist, and the second platform with a bench. To build: the stairs and the first floor | built: straight up from between its feet, and all its lamps, on the hour |
 | Big Ben | built | to build: the clock room, behind the dials | to build: it strikes while one stands next to it |
 | Stonehenge | built | it is one inside: the ring | built: the sun comes up over the lone stone |
 | [The Colosseum](#the-colosseum) | built | built: seats, sand, the passages under it | built: standing on the sand, and looking up, and [the same spot in 80](#2-rome-in-the-year-80-through-a-black-door) |
@@ -464,19 +463,29 @@ Asked for by the user on 2026-12-28: the national treasure arc stays, "but I wan
 
 Each holder read one line, and took it for what they cared about most. One learns the slip line by line, in the wrong order.
 
+**Who copied from whom** (decided on 2027-01-02). Not one from the next, as it was until then, which made it a walk from stamp to stamp with nothing to find out. **All eight were copied from number one, each by itself, and each of them in a hurry, with another mistake.** That holds the whole act up:
+
+1. Whatever has the signs on it hums, and the tower in Paris hears where the eight are. So one knows at once where to go, and the search is for *why they differ*.
+2. Seven have a keeper, who would have to be asked. One has none: it lies in the harbor of Alexandria. So that one comes first, and there is nobody to say no to a tracing.
+3. Side by side, nine and four don’t agree. Somebody has copied it wrong.
+4. Tilda writes to the keepers, and asks for salt, since no clerk turns that down. Six answer, each with the only original and the words on it. None lets one make a tracing, **“not before the others”.** That is what Antarctica has to solve. London, Tokyo, Rome and Giza can be visited.
+5. Number one has not answered. In the cave is the picture that all of them had before them, with eight small marks under it, and water has taken half of it. So the original can’t help any more. The copies can.
+6. Sydney knows about things that nobody could draw: the smudge is a ball. Two tracings are not enough to say what is marked on it.
+7. In Antarctica all nine lie on top of each other over a lamp. Where eight agree and one doesn’t, the eight are right. Everybody was wrong, each somewhere else, so together nobody is.
+
 | Copy | Where | From | They took it for | What it is right about | What one does | State |
 |---|---|---|---|---|---|---|
 | 9 | Washington and Rushmore | 1776 | A treasure map | HELD FOR YOU | A heist, and an argument | built |
-| 8 | England | 1215 | A law | THERE IS A CHARGE FOR EVERY DAY | Set a clock, stand still, catch the light | London and Stonehenge built, Salisbury new |
-| 7 | Tokyo | 8th century | A copy | ONE OF THREE | Apologize, and play a song | built |
-| 6 | Rome | 80 | A ticket | BRING THIS WITH YOU | Go in, and go under | built |
-| 5 | The Andes | nobody knows, it is tied anew | A count | Something is held, and the other end is missing | Pull, and run | new |
+| 8 | England | 1215 | A law | THERE IS A CHARGE | Set a clock, catch the light | a visit, built. Salisbury is new |
+| 7 | Tokyo | 8th century | A copy | ONE OF THREE | Apologize, and play a song | a visit, built |
+| 6 | Rome | 80 | A ticket | BRING THIS WITH YOU | Go in, and go under | a visit, built |
+| 5 | The Andes | nobody knows, it is tied anew | A count | Something is held, and the other end is missing | Pull, and run | a letter, with the cord in it |
 | 4 | Alexandria | about 240 BC | A tragedy | It was left behind | Dive, and aim the sun | built |
-| 3 | Giza | about 2560 BC | A prayer | PLEASE CALL FOR IT | Do somebody a favor | built |
-| 2 | Uruk | about 3200 BC | **A receipt** | All of it. Only an accountant could tell | Trade, and sort | new |
-| 1 | A cave on Sulawesi | more than 50,000 years ago | What it was: a visitor | The edge, and the moon | Climb, and look | built |
+| 3 | Giza | about 2560 BC | A prayer | CALL FOR IT | Do somebody a favor | a visit, built |
+| 2 | Uruk | about 3200 BC | **A receipt** | It is a form. Only an accountant could tell | Trade, and sort | a letter, with a cast in it |
+| 1 | A cave on Sulawesi | more than 50,000 years ago | What it was: a visitor | The moon, and who it was. It has run | Climb, and look | built |
 
-Paris hears where the copies are, Sydney puts the nine edges together, [Antarctica](#one-more-chair) gets the nine originals onto one table, and Florida has the way up.
+Paris hears where the copies are, Sydney finds out what the smudge is, [Antarctica](#one-more-chair) gets the nine originals onto one table and reads them, and Florida has the way up.
 
 **The payoff** is at the Layover, in the quest `claim`. The other half has been behind the counter the whole time. The number that is on the slip, the suitcase in Rome, the ship and your portal gun means NOT PICKED UP. One gets what was held, after fifty thousand years of history, law and prayer: one very small sock with three heels. It ties the first episode to the last page of human history, and there is a letter about it later.
 
@@ -489,7 +498,26 @@ Paris hears where the copies are, Sydney puts the nine edges together, [Antarcti
 - **No holder is a stopover.** Peru, Japan, Egypt, Iraq and Indonesia have a copy in their own right, with a verb of their own, and somebody who knows more about it than the clerk.
 - **Two layers.** The back of the Layover's half has something else on it, written much later: it is [page nine of the peace](lore.md#who-took-page-nine). One has it from the Layover on and doesn't know, and nobody on earth ever had those words.
 
-**How it hangs together in the code.** `TRAIL` in `journey.ts` is one line of quests, each after the one before. The six whose places are missing are written in full in `trail.ts`, and each waits behind a switch in `BUILT`. To turn one on: a mark in `landmarks.ts`, a stop with its steps in `stops.ts`, the switch, `make content`, `make test`; for a whole episode also the `soon` in `web/www/lib/story.ts`. A quest that has been begun stays open, so nobody loses anything when a stop is put in front of it.
+**How it hangs together in the code.** `TRAIL` in `journey.ts`: `tower`, `borrowed`, `hands`, `orange`, `concern`, `pin` are the road, each after the one before. `seconds` with `henge`, `copy`, `row` and the quest at Giza are visits (`visit`, `spare`): all of them open once the mail is there, and nothing waits for them. The letters are in `mail.ts`. The quests whose places are missing are written in full in `trail.ts`, and each waits behind a switch in `BUILT`. To turn one on: a mark in `landmarks.ts`, a stop with its steps in `stops.ts`, the switch, `make content`, `make test`. What the cave shows and what lies over the lamp is drawn from the same signs (`STROKES` and `smudge` in `rules/places/cave.ts`).
+
+### The tower that stayed, beat by beat
+
+Rewritten on 2027-01-02. The last episode ended with Tilda’s “I’ll ask from now on”, and here she does.
+
+| Step | What one does | What it is for |
+|---|---|---|
+| `visit:eiffel` | Come out on the lawn of the Champ de Mars, with all of it in front of you | The view that everybody knows, for once in person |
+| `tower:lunch` | Tilda has a question, in your ear. Yes or no | **She asks.** No is an answer, and is taken for one. Then she asks again later, in other words, and one can’t miss the lunch for good |
+| `tower:tag` ×4 | Pull the tags off the four feet | One walks around under it |
+| `tower:reason` | Tell the one with the wrench why it may stay | It was allowed twenty years, until 1909, and stayed because it was useful: the radio. That is true |
+| `tower:up` | The hoist, to the second platform | 377 feet, and all of it is holes |
+| `tower:tune` | Turn the receiver until the note is there | Nine hums, and where eight of them are. From here on one knows what to look for |
+| `tower:company`, `tower:wait` | Your ear clicks. Wait for her on a bench | She walks up. All 674 steps |
+| `tower:why`, `tower:told` | Lunch | Why she left the Office. Nobody else has been told. Then the tower glitters, and it isn’t the hour |
+
+- **What is where** is `rules/places/eiffel.ts`, what happens `game/places/eiffel.ts`, the seconds on the bench `rules/story/towerlunch.ts`. One looks with one’s own eyes the whole time: one never sees her come, and she is next to one when one turns one’s head.
+- **It glitters for everybody,** on the hour after dark as the real one does, for five minutes, at its own hour.
+- **The line that ends it is not a joke,** and nothing may talk over it. Titles and telegrams wait (`calmFor` in `state/story.ts`).
 
 ### One more chair
 
@@ -955,12 +983,13 @@ In the order of most for the least:
 
 Asked for by the user on 2026-12-28: such a moment is "an animation sequence that's not up to you", so that nobody can spoil it, and we use them "to stylishly have reveals", but "just not overdoing it".
 
-**Eight in the whole game.** Everything else is played, with the camera where the player has it.
+**Ten in the whole game,** and the two smallest ones keep the camera where your own eyes are. Everything else is played, with the camera where the player has it.
 
 | Episode | The moment | What is different afterwards | About |
 |---|---|---|---|
 | 3 The leaf blower | The first door: the air next to the workbench opens, and Tilda steps out of it | There are doors | 10 s |
 | It has to go somewhere | The lab wakes up around you, row by row | You have a place for all of it | 12 s |
+| 11 The tower that stayed | Two seconds of city from a bench, steps being counted out loud behind you, and then she is there | You are two | 14 s |
 | 19 To whom it may concern | Channel twelve: the view goes to a crate with a window in it, a glove on the glass, then around to Gus in the door | There is somebody | 12 s |
 | 21 Somebody else's rocket | [The launch](#somebody-elses-rocket). The one long one | One can leave | 6½ min, a short one after that |
 | 28 The Layover | The airlock opens, once: the hall, and nobody in it is from here | Everybody is out here | 12 s |
@@ -971,7 +1000,7 @@ Asked for by the user on 2026-12-28: such a moment is "an animation sequence tha
 
 The doors in the lab that weren't there the day before (greenhouse, Mother, range) are a look over one's shoulder of six seconds each, once.
 
-Act four has none, on purpose. The tuning of the headset, the card on the chair, the quiet way out of the year 80 and the hands in the cave are not on the list: there one looks around oneself, and that is the point of them. Whoever wants a ninth takes one of these out.
+Act four has none, on purpose. The tuning of the headset, the card on the chair, the quiet way out of the year 80 and the hands in the cave are not on the list: there one looks around oneself, and that is the point of them. Whoever wants another one takes one of these out.
 
 - **Only for a moment that changes what one knows, or where one can go.** Two never follow each other.
 - **Short:** 5 to 15 seconds, the launch aside. It starts from where the player stands, and hands the view back there. No cut to black.

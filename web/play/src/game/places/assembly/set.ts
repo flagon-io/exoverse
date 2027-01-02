@@ -7,6 +7,7 @@ import * as T from 'three'
 import { against, ASIDES, BENCH, BENCH_ASKS, BOARD, BUILD, chairs, CHANNELS, DELEGATES, fits, NOES, type Pick3, PROMISE, seated, SIGN, SIGNING, TOGETHER, TOO_EARLY, TWELVE } from '@/rules/story/assembly'
 import { ARRIVE, CRATES, COUNT, DECK, doorOf, DRIFT, EMPTY, gapAt, type Gaps, GIVEN, goesInto, HOME, laid, lies, nextTo, NONE, onThree, penguinAt, placeAt, type Places, ROUND, route, slides, SNOWS, SPOTS, standing, TABLE, type Wall, WALLS, wallSolids, WIDE, wind } from '@/rules/places/hall'
 import { turned } from '@/rules/home/house'
+import { smudge } from '@/rules/places/cave'
 import { PLAIN } from '@/rules/people/looks'
 import type { Point } from '@/rules/home/plan'
 import { open as underWay, past, stepOf } from '@/rules/story/story'
@@ -344,18 +345,23 @@ export function assemblySet(): Set {
     // ten chairs, and nine people
     cell(11, at.i > UNFOLDS, () => { ring(0, 0, 24); for (let i = 0; i < 10; i++) { const b = (i / 10) * PI * 2; const [x, y] = [sin(b) * 44, -cos(b) * 44]; p.strokeRect(x - 7, y - 7, 14, 14); if (i) ring(x, y, 4, '#2a2438') } })
   })
-  const drawPile = (n: number) => originals.draw(`${n}`, (p, w, hh, font) => {
+  const drawPile = (n: number) => originals.draw(`${n}`, (p, w, hh) => {
     p.fillStyle = '#ffe9b8'; p.fillRect(0, 0, w, hh)
     p.strokeStyle = '#d9b98a'; p.lineWidth = 2
     for (let i = 0; i < n; i++) { p.save(); p.translate(w / 2, hh / 2); p.rotate((i - 4) * 0.012); p.strokeRect(-w * 0.47, -hh * 0.46, w * 0.94, hh * 0.92); p.restore() }
-    // what is on each of them is only a smudge: a ninth of the strokes, here and there
-    p.beginPath()
-    const [nx, ny] = [36, 14]
-    for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) if ((x * 5 + y * 7 + ((x * y) % 4)) % 9 < n) p.rect((x * w) / nx, (y * hh) / ny, w / nx + 0.6, hh / ny + 0.6)
-    p.save(); p.clip()
-    p.fillStyle = '#4a2f1e'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.font = `800 ${hh * 0.25}px ${font}`
-    ;['PLEASE CALL', 'FOR IT HERE'].forEach((t, i) => p.fillText(t, w / 2, hh * (0.36 + i * 0.3), w * 0.9))
-    p.restore()
+    // each of them is pale, and wrong somewhere. What they agree on gets dark, and the mistakes stay as pale as one sheet
+    p.strokeStyle = '#4a2f1e'; p.lineCap = p.lineJoin = 'round'
+    const tall = hh * 0.59
+    for (let i = 0; i < n; i++) {
+      p.globalAlpha = 0.17
+      p.fillStyle = '#8f8c98'; p.beginPath(); p.arc(w / 2, hh / 2 - 0.32 * tall, 0.36 * tall, 0, PI * 2); p.fill()
+      for (const { line, thick } of smudge(i)) {
+        p.lineWidth = thick * tall * 1.5; p.beginPath()
+        line.forEach(([x, y], k) => p[k ? 'lineTo' : 'moveTo'](w / 2 + x * tall * 1.42 * (y > -0.35 ? 0.704 : 1), hh / 2 - y * tall))
+        p.stroke()
+      }
+    }
+    p.globalAlpha = 1
   })
   const drawMinutes = () => minutes.draw(`${at.i > SIGNS}`, (p, w, hh, font) => {
     p.fillStyle = '#fff6e2'; p.fillRect(0, 0, w, hh)
@@ -657,7 +663,7 @@ export function assemblySet(): Set {
         const k = lay ? (lay.t - i * 0.5) / 0.9 : -1
         f.visible = k > 0 && k < 1
         if (!f.visible) return
-        f.position.set(nine[i].x, TOP + 0.9, nine[i].z).lerp(V(0, TABLE.high + 1.6, 0), ease(k)); f.position.y += sin(k * PI) * 0.8
+        f.position.set(nine[i].x, TOP + 0.9, nine[i].z).lerp(V(0, TABLE.high + 0.95, 0), ease(k)); f.position.y += sin(k * PI) * 0.35
         f.rotation.set(-PI / 2 + 0.6 * k, lay!.yaw, 0, 'YXZ')
       })
       const gate = doorOf(gaps)
@@ -756,7 +762,7 @@ export function assemblySet(): Set {
           if (at.i === WAITS && !wait.sits && wait.t < GIVEN) put('sit', 'A crate', 'E to sit down, and wait', CRATE)
           if (at.i === UNFOLDS && !part) put('part', 'One part that is left over', 'E to see what it is', SPOTS.left)
           if (at.i === WORDS) for (const g of [0, 1, 2]) { const x = (g - 1) * CARD; const t = easel.rotation.y; put(`word:${g}`, tally(NOES, pick, 9), tally(NOES, pick, 9), [bx + cos(t) * x, bz - sin(t) * x]) }
-          if (at.i === LIGHTS && !lay && off < 13) put('light', 'The lamp in the middle', 'E to ask for the nine originals', near(3))
+          if (at.i === LIGHTS && !lay && off < 13) put('light', 'The lamp in the middle', 'E to ask for all nine', near(3))
           if (at.i === DIALS && twelve === null) { if (channel < 0) put('dial', 'A headset for the interpreter', 'E to put it on', [phones.root.position.x, phones.root.position.z]); else put('dial', `Channel ${channel + 1} of ${CHANNELS.length}`, 'E for the next one', ahead(2)) }
           if (at.i === BENCHES) put('bench', 'A crate next to Gus', 'E to sit down', SPOTS.bench)
           if (at.i === SIGNS) put('sign', 'One sentence, in writing', 'E to hear what Giza has written', [sin(EMPTY_SEAT) * 3.4, cos(EMPTY_SEAT) * 3.4])

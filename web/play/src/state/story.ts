@@ -132,6 +132,8 @@ export function deed(d: Deed): Outcome | null {
   }
   set(next.story)
   if (next.finished.length || (d.do === 'tell' && !d.what.startsWith('hear:')) || next.said.length) cheer(next.finished.length > 0)
+  // whatever comes next waits until one has read how this one ended
+  if (next.finished.length) calmFor(next.said.join(' ').length / 18)
   for (const q of next.finished) {
     note(`${q.name}: done${paid(q) ? `  +${paid(q)}` : ''}`)
   }
@@ -171,6 +173,10 @@ export function speak(who: string, all: string[], then: (() => void) | null = nu
   ;[lines, after, choice] = [all.slice(1), then, null]
   setHud({ talk: { who, say: all[0], more: all.length > 1, ...(by && { by }) } })
 }
+let calm = 0
+/** For so many seconds nothing speaks up by itself: there is something to look at. */
+export const calmFor = (seconds: number) => void (calm = Math.max(calm, performance.now() + seconds * 1000))
+export const calmed = () => performance.now() < calm
 /** All of it at once: what somebody has to say about what comes next, and the story knows that one has heard it. */
 function tellAbout(who: string, all: Quest[], by?: Voice) {
   speak(who, all.flatMap((q) => q.hello!), () => { for (const q of all) did(`hear:${q.id}`) }, by)
@@ -184,15 +190,15 @@ export function hearFrom(who: string): boolean {
 /** Whatever one has along speaks up by itself, wherever one is: a page, a telegram, a phone. One after the other, as soon as nobody else is talking. */
 export function speakUp() {
   const [first] = news(story(), 'here', 'ear', 'page', 'telegram', 'phone', 'radio')
-  if (!first || god() || hud().talk) return
+  if (!first || god() || hud().talk || calmed()) return
   const by = voiceOf(first)
   tellAbout(saidBy(first), news(story(), by).filter((q) => giver(q) === giver(first)), by)
 }
 /** The same, but with a question at the end that wants an answer. */
-export function ask(who: string, all: string[], options: string[], then: (n: number) => void) {
-  speak(who, all)
+export function ask(who: string, all: string[], options: string[], then: (n: number) => void, by?: Voice) {
+  speak(who, all, null, by)
   choice = { options, then }
-  if (all.length === 1) setHud({ talk: { who, say: all[0], more: false, options } })
+  if (all.length === 1) setHud({ talk: { who, say: all[0], more: false, options, ...(by && { by }) } })
 }
 /** Whether a key was meant for whoever is talking. */
 export function answer(code: string): boolean {

@@ -11,8 +11,8 @@ import { open, past, type Quest, type Story, TILDA } from '../story/story'
 export type Voice = 'met' | 'here' | 'ear' | 'page' | 'telegram' | 'phone' | 'radio'
 /** Whoever would have to be flown back to for a line or two sends it after one instead, and so does whoever is on the other side of something. */
 const BY: Record<string, Voice> = {
-  burglary: 'ear', shadow: 'ear', lenses: 'ear', hall: 'telegram', tower: 'telegram', seconds: 'phone', copy: 'telegram', row: 'telegram', borrowed: 'telegram',
-  souvenir: 'telegram', hands: 'telegram', orange: 'telegram', concern: 'telegram', pin: 'telegram', census: 'telegram',
+  burglary: 'ear', shadow: 'ear', lenses: 'ear', hall: 'telegram', tower: 'telegram', borrowed: 'telegram',
+  hands: 'telegram', orange: 'telegram', concern: 'telegram', pin: 'telegram', census: 'telegram',
   opening: 'phone', mess: 'phone', wreck: 'radio', tune: 'radio', hello: 'radio', chair: 'radio', watch: 'here',
 }
 /** Whoever can be met, and where, for the list. */
