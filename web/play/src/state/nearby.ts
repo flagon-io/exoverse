@@ -16,7 +16,7 @@ import { call } from './live'
 export type Spot = { id: string; kind: Kind; trade?: Trade; name: string; say: string; can: string; /** What else one may look for it by. */ words: string; at: Where; /** The number of its gate, for a Bureau. */ gate?: { id: string }; /** From how close one is there, in feet. */ near: number }
 
 const DOES: Partial<Record<Kind, string>> = { bar: 'Take a seat, choose a song, throw three darts', food: 'Order at the till and eat at a table', cafe: 'Order something, and take it along' }
-const PLAY: Partial<Record<Trade, string>> = { bowling: 'Bowl ten frames for $6', cinema: 'Popcorn. The film is up to you' }
+const PLAY: Partial<Record<Trade, string>> = { bowling: 'Bowl ten frames for $6', cinema: 'Popcorn. The film is up to you', luxury: 'Look at something low and fast, and buy it', cycles: 'Two wheels, and somebody who talks about them' }
 /** What one can do in a shop of that trade. */
 export const doesAt = (t: Trade) => STOCK[t] && !opens(t) ? 'Closed for now. There is a note on the door' : PLAY[t] ?? DOES[kindOf(t)] ?? (STOCK[t] ? 'See what is on the shelves today' : 'Have a look')
 

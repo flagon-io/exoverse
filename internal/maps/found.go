@@ -41,7 +41,7 @@ const (
 	parade   = 3      // so many shops next to each other are a row of shops, whatever they are in
 
 	// sorting is the number of these rules: what was sorted by older ones is sorted again.
-	sorting = 3
+	sorting = 4
 )
 
 // found is what is kept of the places on a block. No name of anybody, no phone and no address: a trade, a chain of ours, and a number.

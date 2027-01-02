@@ -43,7 +43,7 @@ function town(seed: number): Element[] {
     const [w, d] = [24 + roll() * 50, 20 + roll() * 44]
     const tags: Record<string, string> = { building: of(['yes', 'house', 'detached', 'garage', 'shed', 'retail', 'church', 'school', 'roof', 'commercial']) }
     if (roll() < 0.2) tags['building:levels'] = of(['1', '2', '3', '12', '2.5', 'two'])
-    if (roll() < 0.2) Object.assign(tags, of([{ shop: 'supermarket' }, { amenity: 'fuel' }, { shop: 'yes', name: 'The Home Depot' }, { amenity: 'cafe' }, { amenity: 'place_of_worship' }, { shop: 'convenience', brand: '7-Eleven' }, { shop: 'vacant' }, { leisure: 'fitness_centre' }]))
+    if (roll() < 0.2) Object.assign(tags, of([{ shop: 'supermarket' }, { amenity: 'fuel' }, { shop: 'yes', name: 'The Home Depot' }, { amenity: 'cafe' }, { amenity: 'place_of_worship' }, { shop: 'convenience', brand: '7-Eleven' }, { shop: 'vacant' }, { leisure: 'fitness_centre' }, { shop: 'car' }, { shop: 'motorcycle' }, { shop: 'car_repair', name: 'Somebody’s Motorsports' }]))
     if (roll() < 0.3) Object.assign(tags, { 'addr:street': `${of(['Oak', 'Elm', 'Mill'])} ${of(['Street', 'Road'])}` })
     const q: Point[] = roll() < 0.3 ? [[x, z], [x + w, z], [x + w, z + d], [x + w / 2, z + d], [x + w / 2, z + d + 14], [x, z + d + 14], [x, z]] : box(x, z, w, d)
     way(roll() < 0.5 ? q : q.toReversed(), tags)

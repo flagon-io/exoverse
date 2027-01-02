@@ -33,6 +33,12 @@ it('tells one kitchen from the next', () => {
   expect(tradeOf({ amenity: 'bank', name: 'Pizza Bank' })).toBe('bank')
   for (const t of EATS) expect(BRANDS[t]).toBeTruthy()
 })
+it('takes a dealer for luxury cars or for motorcycles by its name, and nothing else', () => {
+  const dealer = (name: string, shop = 'car') => tradeOf({ shop, name })
+  expect(['Porsche Somewhere', 'Lotus of the Valley', 'Ferrari of the Valley', 'Budget Exotics'].map((n) => dealer(n))).toEqual(['luxury', 'luxury', 'luxury', 'luxury'])
+  expect([dealer('Yamaha of the Valley'), dealer('Anything', 'motorcycle'), dealer('Valley Powersports')]).toEqual(['cycles', 'cycles', 'cycles'])
+  expect([dealer('Valley Autos'), dealer('Lotus Nails', 'beauty'), dealer('Triumph', 'clothes')]).toEqual(['dealer', 'beauty', 'clothes'])
+})
 it('has names that are nobody else’s', () => {
   for (const b of Object.values(CHAINS).flat()) expect(chainOf(b.name), b.name).toBe(null)
   for (const trade of Object.keys(OWN) as Trade[]) {

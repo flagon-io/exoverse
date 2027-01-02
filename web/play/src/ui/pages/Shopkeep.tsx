@@ -10,8 +10,10 @@ import { SHELF, type Trinket } from '@/rules/things/shop'
 import { owned } from '@/rules/story/story'
 import { Lump } from '@/ui/hud/Belt'
 import { drinkOf, fitted, pictured } from '@/scene/things/articles'
+import type { Ride } from '@/rules/things/vehicles'
 import { nameOf, unbox } from '@/scene/things/decor'
 import { note, resume, useHud } from '@/state/game'
+import { rideModel } from '@/game/places/showroom'
 import { lookedCloser } from '@/game/work/boutique'
 import { useTheme } from '@/engine/base/hooks'
 import { me } from '@/state/me'
@@ -196,9 +198,9 @@ export function usePictures(ids: Shot[]) {
       const id = left.shift()
       if (!id) return
       // what comes from the earth is small, and a good part of it dark
-      scene.background = new T.Color(theme !== 'dark' ? '#e3e8fd' : /^[ad]:/.test(id) ? '#6660a6' : '#322f57')
+      scene.background = new T.Color(theme !== 'dark' ? '#e3e8fd' : /^[adr]:/.test(id) ? '#6660a6' : '#322f57')
       const [kind, color, glass] = id.split(':')
-      const p = kind === 'a' ? pictured(id.slice(2) as ArticleId, 3) : kind === 'd' ? fitted(drinkOf(color, glass as 'mug'), 3) : showpiece(id as Bought, 3)
+      const p = kind === 'a' ? pictured(id.slice(2) as ArticleId, 3) : kind === 'd' ? fitted(drinkOf(color, glass as 'mug'), 3) : kind === 'r' ? fitted(rideModel(color as Ride), 3) : showpiece(id as Bought, 3)
       p.root.rotation.y = Math.PI + 0.5
       scene.add(p.root)
       for (let t = 0; t < 3.9; t += 0.06) p.tick(0.06, IDLE)

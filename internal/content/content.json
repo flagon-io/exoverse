@@ -2318,6 +2318,31 @@
     ]
    },
    {
+    "trade": "luxury",
+    "always": [
+     "coffee"
+    ],
+    "some": [
+     "water",
+     "glossy",
+     "shades"
+    ]
+   },
+   {
+    "trade": "cycles",
+    "always": [
+     "helmet",
+     "jerky"
+    ],
+    "some": [
+     "shades",
+     "coffee",
+     "can",
+     "streets",
+     "tone"
+    ]
+   },
+   {
     "trade": "dealer",
     "always": [
      "coffee",

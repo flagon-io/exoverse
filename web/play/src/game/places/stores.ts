@@ -17,6 +17,7 @@ import type { Point } from '@/rules/home/plan'
 import { aroundOf, dice, doorOf, rough } from '@/rules/base/rough'
 import { type Fixture, furnish, type Store } from '@/rules/things/stores'
 import { roomIn, whyShut } from '@/rules/things/closed'
+import { type Ride, RIDES } from '@/rules/things/vehicles'
 import { staffDoor } from '@/rules/things/station'
 import { type Article, type ArticleId, articleOf, roomFor, shopNumber, STOCK, stockNow } from '@/rules/things/stock'
 import type { Building } from '@/rules/earth/tile'
@@ -45,6 +46,7 @@ import type { Visited } from '@/state/visited'
 import { type Bench, cupOf, machine, mealOf, packed, type Served, startServing, type Table } from '@/game/work/serving'
 import { openTill, type Row } from '@/state/till'
 import { letsDown, toBureau } from './bureaus'
+import { standCards, standPiece } from './showroom'
 import { stationPiece, stationWalls } from './station'
 import { board } from './towns'
 import { scrapped } from '@/scene/things/wares'
@@ -70,10 +72,12 @@ const SOLD_AS: Partial<Record<Article['kind'], string[]>> = {
   wear: ['It suits you. I say that a lot, but this time I looked.', 'Keep it on. Yes. Like that.'],
 }
 const THANKS = { posies: '“For me? Nobody ever.” They look for a glass, and find a mug', roses: '“Eleven! That is nearly too many.” They have to sit down for a moment', bottle: '“You should not have.” It goes under the counter, for later' }
+/** How far somebody is from the edge of something on the floor. */
+const beside = (f: Fixture, u: number, v: number) => Math.hypot(Math.max(0, Math.abs(u - f.x) - f.w / 2), Math.max(0, Math.abs(v - f.z) - f.d / 2))
 /** How tall one has to be to look over a till. */
 const TALL = 5.7
 /** Whoever is at the till of a shop. */
-type Till = { person: Person; made: T.BufferGeometry[]; till: Fixture; aim: { x: number; y: number; z: number; mid: number }; talk: number; wave: number; said: number; serving: ReturnType<typeof startServing>; bench: Bench; /** Where one sits at a table, and is served, and the ways there. */ chairs: Chair[]; ways: () => Ways; /** Where a cup would stand in something else. */ stands: number[]; brews?: ReturnType<typeof machine> }
+type Till = { person: Person; made: T.BufferGeometry[]; till: Fixture; aim: { x: number; y: number; z: number; mid: number }; talk: number; wave: number; said: number; serving: ReturnType<typeof startServing>; bench: Bench; /** Where one sits at a table, and is served, and the ways there. */ chairs: Chair[]; ways: () => Ways; /** Where a cup would stand in something else. */ stands: number[]; /** What is for sale on the floor. */ rides: (Fixture & { ride: Ride })[]; brews?: ReturnType<typeof machine> }
 /** Every one of them has a till, or is a bar and looks after itself: see bars.ts. */
 type Up = { id: number; trade: Trade; brand: Brand; s: Store; /** It is a room in something larger, which has its own walls and lamps. */ kept?: true; /** The number of the Bureau under it, for a gas station. */ below?: string; at: Where; group: T.Group; live: T.Group; spot: Point } & ({ desk: Till; /** Lanes at the back, if there is room for them. */ alley?: AlleyRoom; bar?: undefined } | { bar: BarRoom; desk?: undefined; alley?: undefined })
 
@@ -132,7 +136,7 @@ function draw(s: Store, trade: Trade, brand: Brand, all: Fixture[], seed: number
   // a mat that says one is welcome, without letters
   k.box(u, -2.6, gap * 0.8, 3, 0.3, 0.36, trim)
   for (const f of all) {
-    if (stationPiece(k, f, brand, seed)) continue
+    if (stationPiece(k, f, brand, seed) || standPiece(k, f, brand)) continue
     const [x0, z0] = [f.x - f.w / 2, f.z - f.d / 2]
     const [y, top] = [0.3, 0.3 + f.h]
     if (f.kind === 'till') {
@@ -219,7 +223,7 @@ function draw(s: Store, trade: Trade, brand: Brand, all: Fixture[], seed: number
   return k
 }
 
-export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, paper: string, tellPads: (pads: Pad[]) => void, kept: () => (Kept & { s: Store })[] = () => []) {
+export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, paper: string, tellPads: (pads: Pad[]) => void, kept: () => (Kept & { s: Store })[] = () => [], deliver: (what: Ride) => boolean = () => false) {
   const faces = snowy(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), 0.8)
   const lines = pen(0.8)
   for (const m of [faces, lines]) stands(m, { on: 'foot', clear: 0.13 })
@@ -238,6 +242,8 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   let back: Up | null = null
   /** A chair one could sit down on. */
   let chair: Chair | null = null
+  /** What one looks at on the floor of a shop that sells such things. */
+  let shown: Ride | null = null
   const none = new Set<number>()
   /** A room behind the front of a building: it is no lump any more, and its doors are open. */
   const openUp = (id: number, on: boolean) => { hollowOut(id, on); hood.openShop(id, on) }
@@ -324,6 +330,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     live.add(person.root)
     const say = (text: string, high: number, x: number, y: number, z: number) => { for (const way of [1, -1]) { const o = board(text, high, brand.ink, brand.band); o.position.set(x, y, z + way * 0.03); if (way < 0) o.rotation.y = Math.PI; live.add(o) } }
     say(ITEMS.plug.trades.includes(trade as never) && shopping(story()) ? 'SPARK PLUGS: ASK HERE' : 'PAY HERE, PLEASE', 0.8, till.x, Math.min(s.high - 0.7, 8.2), till.z)
+    for (const o of standCards(all, brand)) live.add(o)
     if (trade === 'fuel' && !kept) { const o = board('STAFF ONLY', 0.56, '#3a4152', '#fff6e2'); o.position.set(staffDoor(s).u, 5.5, -s.d + BACK + 0.2); live.add(o) }
     const names = kept ? [] : AISLES[trade] ?? []
     const lanes = [...new Set(all.filter((f) => f.kind !== 'till' && f.kind !== 'brew' && f.d > f.w).map((f) => f.x))].sort((p, q) => p - q)
@@ -350,7 +357,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     serving.lights(bench)
     let ways: Ways | null = null
     root.add(group, live)
-    const o: Up = { id, trade, brand, s, ...(kept && { kept: true as const }), below, at: hood.where(s.x, s.z), group, live, spot: [s.x, s.z], alley: hall ? startAlley({ hall, s, live, sound, id, paper }) : undefined, desk: { made: drawn.map((m) => m.geometry), person, till, aim: { x: 0, y: 0, z: 0, mid: 4.6 }, talk: 0, wave: 0, said: 0, serving, bench, brews, chairs: placesOf(all), ways: () => (ways ??= waysIn({ w: s.w, d }, blocks(all))), stands: brews || stove ? [] : [0, 1, 2, 3].map((i) => i * 0.5 - till.w * 0.38) } }
+    const o: Up = { id, trade, brand, s, ...(kept && { kept: true as const }), below, at: hood.where(s.x, s.z), group, live, spot: [s.x, s.z], alley: hall ? startAlley({ hall, s, live, sound, id, paper }) : undefined, desk: { made: drawn.map((m) => m.geometry), person, till, aim: { x: 0, y: 0, z: 0, mid: 4.6 }, talk: 0, wave: 0, said: 0, serving, bench, brews, chairs: placesOf(all), ways: () => (ways ??= waysIn({ w: s.w, d }, blocks(all))), rides: all.flatMap((f) => (f.ride ? [{ ...f, ride: f.ride }] : [])), stands: brews || stove ? [] : [0, 1, 2, 3].map((i) => i * 0.5 - till.w * 0.38) } }
     up.set(id, o)
   }
   function drop(o: Up) {
@@ -384,7 +391,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     return path ? { path, spot: t.spot, high: 0.3 + t.high } : undefined
   }
   /** What is on the list of a shop: what one came for, who needs a home, and what is out today. */
-  function rows(o: Up): Row[] {
+  function rows(o: Up, first: Ride | null = null): Row[] {
     if (!o.desk) return []
     const [s, { cash }, now, d] = [story(), purse(), clock(), o.desk]
     const short = (price: number) => (cash < price ? `$${price - cash} short` : '')
@@ -408,6 +415,17 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
         sold(price, name)
         if (pet === 'dog') sound.bark(); else sound.purr()
         return { says: pet === 'dog' ? 'He has packed already. We will bring him to your yard.' : 'She has looked at you, and she will allow it. You find her at home.' }
+      } })
+    }
+    // what one stood in front of comes first
+    for (const ride of [...new Set(d.rides.map((f) => f.ride))].sort((p, q) => +(q === first) - +(p === first))) {
+      const { name, price, say, top } = RIDES[ride]
+      const have = s.rides.includes(ride)
+      out.push({ key: ride, name, ...(ride === first && { mark: 'The one you looked at' }), say: `${say} Up to ${Math.round(top * 0.6818)} mph`, price: `$${price.toLocaleString('en-US')}`, each: price, most: 1, shot: `r:${ride}`, no: have ? 'You have this one already. It is in your garage' : short(price), buy() {
+        if (!deed({ do: 'buy', ware: ride })) return null
+        sold(price, name)
+        sound.door()
+        return { says: deliver(ride) ? 'It is outside at the curb, with the key in it. Mind the first corner.' : 'The key is yours. It is in your garage whenever you want it.' }
       } })
     }
     const at = shopNumber(o.id)
@@ -487,7 +505,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
         if (next && [...up.values()].filter((o) => !o.kept).length < ATONCE) (isBar(next.b.trade) ? pub(next.b, next.s, next.c) : build(next.b, next.s)), (moved = true)
         if (moved) pave()
       }
-      aim = atTill = chair = back = null
+      aim = atTill = chair = back = shown = null
       heard = null
       host = [...up.values()].find((o) => holds(o, eyes.x, eyes.z)) ?? null
       for (const o of up.values()) {
@@ -536,7 +554,10 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
         }
         if (in_ && seat?.of === o) aim = o
         else if (in_ && lookedAt(eyes, [{ ...d.aim, reach: 12 }], 12, () => true, 0.8)) aim = o
-        else if (in_ && !seat && STOCK[o.trade]) {
+        else if (in_ && d.rides.length) {
+          const close = d.rides.filter((f) => beside(f, u, v) < 5).map((f) => { const [x, z] = turned(spot[0], spot[1], o.s.turn, [f.x, f.z]); return { f, x, y: 0, z, mid: 2.6, reach: 20, in: true } })
+          shown = lookedAt(eyes, close, 20, () => true, 0.7)?.f.ride ?? null
+        } else if (in_ && !seat && STOCK[o.trade]) {
           const close = d.chairs.filter((q) => Math.hypot(q.x - u, q.z - v) < 6).map((q) => { const [x, z] = turned(spot[0], spot[1], o.s.turn, [q.x, q.z]); return { q, x, y: 0, z, mid: 2.4, reach: 7, in: true } })
           chair = lookedAt(eyes, close, 7, () => true, 0.86)?.q ?? null
         }
@@ -599,6 +620,10 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
       if (made) return { say: made.name, hint: 'On its way. E to have it now' }
       if (waits) return { say: waits.name, hint: 'E to pick it up' }
       if (chair) return { say: 'A chair', hint: 'E to sit down. They bring it to you' }
+      if (shown) {
+        const { name, price } = RIDES[shown]
+        return { say: `${name}, $${price.toLocaleString('en-US')}`, hint: story().rides.includes(shown) ? 'You have one of these already' : 'E to talk about it' }
+      }
       if (!aim) return shut && { say: shut.name, hint: `Closed. ${whySaid(shut)}` }
       if (seat?.table) return { say: aim.brand.name, hint: 'E to order' }
       if (aim.bar) return aim.bar.hint()
@@ -616,16 +641,18 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
       }
       if (host?.desk?.serving.busy()) return host.desk.serving.finish(), true
       if (chair && host) return (seat = { of: host, at: chair, table: chair }), sound.click(), true
-      if (!aim && shut) return sound.rattle(), true
-      if (!aim) return false
-      if (aim.bar) { const done = aim.bar.key(code); if (!seat && aim.bar.seat()) seat = { of: aim, at: aim.bar.seat()! }; return done }
-      const [o, d] = [aim, aim.desk]
+      const first = shown
+      const o = aim ?? (first ? host : null)
+      if (!o && shut) return sound.rattle(), true
+      if (!o) return false
+      if (o.bar) { const done = o.bar.key(code); if (!seat && o.bar.seat()) seat = { of: o, at: o.bar.seat()! }; return done }
+      const d = o.desk
       d.talk = 3
       if (!rows(o).length) return speak(`Somebody at ${o.brand.name}`, [said(o.brand)]), true
       sound.click()
       openTill({
         name: o.brand.name, band: o.brand.band, ink: o.brand.ink, says: item && ITEMS[item].trades.includes(o.trade as never) ? 'You look like somebody with a leaf blower. What can I do?' : said(o.brand),
-        rows: () => rows(o), here: () => up.get(o.id) === o && (atTill === o || seat?.of === o),
+        rows: () => rows(o, first), here: () => up.get(o.id) === o && (atTill === o || seat?.of === o || (host === o && d.rides.some((f) => f.ride === first && beside(f, me, off) < 7))),
         tick: (what) => (what === 'no' ? sound.tock(0.4) : sound.click()),
       })
       return true

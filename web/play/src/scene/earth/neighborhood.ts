@@ -12,7 +12,7 @@ import type { Made } from '@/rules/home/credit'
 import { type Car, leanOf, parked } from '@/rules/play/drive'
 import { moved } from '@/rules/things/bodies'
 import { fits, onWheels, specOf } from '@/rules/things/cars'
-import { drives, rideOf } from '@/rules/things/vehicles'
+import { drives, rideOf, OWN_PAINT } from '@/rules/things/vehicles'
 import { leaving } from '@/rules/earth/keeping'
 import { addDoors } from '@/rules/home/doors'
 import type { Fun } from '@/rules/earth/fun'
@@ -225,7 +225,6 @@ function boxOf(b: Building) {
 }
 /** How high it goes up. A real one as far as whoever drew it says, whatever the map thinks. */
 const tallOf = (b: Building) => Math.max(highOf(b), b.made ? topOf(b.made) : 0)
-const OWN_PAINT: Record<string, string> = { cart: '#f7f3e6', moto: '#e7c06f', sport: '#8fc0d8', van: '#f4f0e4', monster: '#a8cf9d' }
 export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () => void): Neighborhood {
   const palette = WORLD[theme]
   const [paper, ink] = [palette.paper, palette.ink].map((c) => new T.Color(c))

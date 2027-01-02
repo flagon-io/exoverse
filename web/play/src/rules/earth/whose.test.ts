@@ -45,3 +45,10 @@ it('knows what a street looks like', () => {
   expect(new Set(REGIONS.map(([look]) => look))).toEqual(new Set(LOOKS))
   expect(lookAt(41.9, 12.5) && ['trattoria', 'pizza', 'seafood']).toContain(tradeAt({ type: 'node', id: 4, lat: 41.9, lon: 12.5, tags: { amenity: 'restaurant', name: 'Nobody’s' } }))
 })
+it('makes some car dealers the expensive kind, and no chain', () => {
+  const all = Array.from({ length: 1000 }, (_, i) => ({ type: 'node' as const, id: 77 + i * 13, ...SEA, tags: { shop: 'car' } }))
+  const many = all.filter((e) => tradeAt(e) === 'luxury').length
+  expect(many).toBeGreaterThan(220)
+  expect(many).toBeLessThan(380)
+  expect(all.some((e) => tradeAt({ ...e, tags: { shop: 'car', brand: 'Toyota' } }) === 'luxury')).toBe(false)
+})

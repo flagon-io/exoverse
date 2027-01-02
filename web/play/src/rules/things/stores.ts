@@ -4,7 +4,9 @@
  */
 import { barroom } from './bars'
 import { EATS, isBar, type Trade } from '../earth/brands'
+import { showroom } from './showroom'
 import { stationRoom } from './station'
+import type { Ride } from './vehicles'
 import { turned } from '../home/house'
 import type { Point } from '../home/plan'
 import { dice, doorOf, type Rough } from '../base/rough'
@@ -46,7 +48,7 @@ export function storeOf(r: Rough): Store | null {
   return null
 }
 
-export type Fixture = { kind: 'till' | 'shelf' | 'rack' | 'cooler' | 'table' | 'seats' | /** The front of a cinema or a theater. */ 'screen' | /** Of bars: see bars.ts. floor is one to dance on, and in nobody's way. */ 'counter' | 'island' | 'backbar' | 'stool' | 'booth' | 'low' | 'high' | 'bench' | 'pool' | 'darts' | 'jukebox' | 'stage' | 'floor' | /** Of gas stations: see station.ts. */ 'gondola' | 'fridge' | 'brew' | 'papers' | 'chest'
+export type Fixture = { /** What stands on it, for a stand. */ ride?: Ride; kind: /** With something on it that one can drive. */ 'stand' | 'till' | 'shelf' | 'rack' | 'cooler' | 'table' | 'seats' | /** The front of a cinema or a theater. */ 'screen' | /** Of bars: see bars.ts. floor is one to dance on, and in nobody's way. */ 'counter' | 'island' | 'backbar' | 'stool' | 'booth' | 'low' | 'high' | 'bench' | 'pool' | 'darts' | 'jukebox' | 'stage' | 'floor' | /** Of gas stations: see station.ts. */ 'gondola' | 'fridge' | 'brew' | 'papers' | 'chest'
   x: number; z: number; /** Along x and along z, as it stands. */ w: number; d: number; h: number; /** Which way its front looks: 0 to the street, 90 to the left of whoever comes in, 180 to the back. */ face?: number }
 const SHELVES: Trade[] = ['hardware', 'groceries', 'stuff', 'pharmacy', 'pets', 'sports', 'corner', 'greens', 'wine', 'books', 'souvenirs', 'toys', 'shoes', 'beauty', 'bikes', 'antiques', 'kiosk', 'sweets', 'florist', 'furniture', 'laundry']
 const TABLES: Trade[] = [...new Set<Trade>([...EATS, 'coffee', 'tea', 'bakery'])]
@@ -65,6 +67,7 @@ export function furnish(s: Store, trade: Trade, seed: number): Fixture[] {
   const at = -Math.min(10, D * 0.5)
   const out: Fixture[] = [{ kind: 'till', x: s.door.u + side * (s.door.w / 2 + 1.5 + w / 2), z: at, w, d: 2.4, h: 3 }]
   // behind whoever stands at it
+  if (trade === 'luxury' || trade === 'cycles') return showroom(s, trade, seed, out[0])
   const from = at - 9
   const back = -D + 1
   const [a0, b0] = [-W + 2, W - 2]

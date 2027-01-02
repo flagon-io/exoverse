@@ -167,6 +167,7 @@ export const STOCK: Partial<Record<Trade, [always: ArticleId[], some: ArticleId[
   oil: [['streets', 'water'], ['can', 'coffee', 'daily', 'glossy']],
   tires: [['streets', 'water'], ['can', 'jerky', 'daily', 'coffee']],
   parts: [['streets', 'water'], ['can', 'jerky', 'chips', 'shades', 'popper']],
+  luxury: [['coffee'], ['water', 'glossy', 'shades']], cycles: [['helmet', 'jerky'], ['shades', 'coffee', 'can', 'streets', 'tone']],
   dealer: [['coffee', 'streets'], ['water', 'glossy', 'shades', 'popper']],
   gym: [['water', 'banana'], ['bar', 'nuts', 'headphones', 'juice', 'tablets']],
   laundry: [['can', 'glossy'], ['chips', 'daily', 'novel', 'bar']],

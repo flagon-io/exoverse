@@ -5,12 +5,16 @@
  */
 import { isBar, type Trade } from '../earth/brands'
 import { dice, type Rough } from '../base/rough'
+import { sells, shallow } from './showroom'
 import { type Store, storeOf } from './stores'
 
-export const OPENS: Trade[] = ['fuel', 'groceries', 'corner', 'burgers', 'pizza', 'tacos', 'chicken', 'kebab', 'sandwiches', 'donuts', 'ice', 'coffee', 'tea', 'bakery', 'hardware', 'pharmacy', 'pets', 'bar', 'pub', 'club', 'garden', 'cinema', 'bowling']
+export const OPENS: Trade[] = ['fuel', 'groceries', 'corner', 'burgers', 'pizza', 'tacos', 'chicken', 'kebab', 'sandwiches', 'donuts', 'ice', 'coffee', 'tea', 'bakery', 'hardware', 'pharmacy', 'pets', 'luxury', 'cycles', 'bar', 'pub', 'club', 'garden', 'cinema', 'bowling']
 export const opens = (trade?: Trade | null) => !!trade && OPENS.includes(trade)
 /** The room one can walk into behind the front of a building, or null where it is closed. */
-export const roomIn = (trade: Trade | undefined, r: Rough): Store | null => (opens(trade) ? storeOf(r) : null)
+export const roomIn = (trade: Trade | undefined, r: Rough): Store | null => {
+  const room = opens(trade) ? storeOf(r) : null
+  return room && sells(trade) ? shallow(room) : room
+}
 
 /** What the note on the door says, in letters of scene/earth, and short enough for a card. */
 const WHY = [

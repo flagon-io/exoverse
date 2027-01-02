@@ -94,9 +94,19 @@ func spotOf(e *Element) (LatLon, bool) {
 	return LatLon{Lat: (s + n) / 2, Lon: (w + o) / 2}, true
 }
 
-// tradeAt is TradeOf, and for a restaurant that nobody knows the kitchen of what people eat around there.
+// fast is how many car dealers that are nobody's in particular have the expensive ones.
+const fast = 0.3
+
+// tradeAt is TradeOf, for a restaurant that nobody knows the kitchen of what people eat around there, and for some car dealers the
+// expensive kind.
 func tradeAt(e *Element) Trade {
 	trade := TradeOf(e.Tags)
+	if trade == "dealer" {
+		if _, known := chainAt(e.Tags); !known && Dice(e.ID)() < fast {
+			return "luxury"
+		}
+		return trade
+	}
 	if trade != "food" || e.Tags["cuisine"] != "" {
 		return trade
 	}

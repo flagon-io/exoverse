@@ -340,7 +340,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const stops = startStops(v.scene, sound, '#fff6e2', monuments)
   const taps = startTaps(v.scene, hood, items, sound, mail, (p) => { thinPads = p; tellPads() })
   /** Through somebody else's door, off the earth. */
-  const stores = startStores(v.scene, hood, sound, paper, (p) => { storePads = p; tellPads() }, monuments.shops)
+  const stores = startStores(v.scene, hood, sound, paper, (p) => { storePads = p; tellPads() }, monuments.shops, (kind) => bring(kind, true))
   const chores = startChores(v.scene, hood, items, sound, effects, isOpen, paper, (to, name) => travel({ name, go: () => { leaveEarth(to as Bound); outAgain() }, arrival: () => outThere('Folding space'), land: () => {} }), (at, to) => getUp(at, to), home_.still)
   const sendHome = () => travel({ kind: 'ink', name: 'Home', go: () => (startAt('home'), onTrip()), arrival: () => { const now = playing(); return !now || now === game ? null : now.arrival() }, land: () => playing()?.land() })
   /** The day begins next to the bed. From too far off, or out of a car, everything starts over at home first. */
@@ -629,15 +629,16 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     car.yaw = Math.atan2(-dx, -dz)
     return true
   }
-  /** Has a car brought to the closest street, or in front of one's feet where there is none. */
-  function bring(kind: Ride) {
+  /** Has a car brought to the closest street, or in front of one's feet where there is none. From a shop it only ever goes to the street. Says whether it is there. */
+  function bring(kind: Ride, shop = false): boolean {
     const key = `own ${kind}`
-    if (driving?.car.key === key) return
+    if (driving?.car.key === key) return true
     const known = mine.find((c) => c.key === key || c.kind === kind)
-    if (known && driving?.car === known) return
+    if (known && driving?.car === known) return true
     if (known) comeback.leave(known)
     const car = known ?? own(kind)
-    const found = curb(car, [w.x, w.z], 160)
+    const found = curb(car, [w.x, w.z], shop ? 400 : 160)
+    if (!found && shop) return false
     if (!found) Object.assign(car, { x: w.x - Math.sin(yaw) * 13, z: w.z - Math.cos(yaw) * 13, yaw: yaw + Math.PI / 2 })
     Object.assign(car, { y: found ? 0 : w.y, vx: 0, vz: 0, vy: 0, pitch: 0, air: 0, steer: 0 })
     if (hood.cars.has(car.key)) hood.settle(car.key)
@@ -647,6 +648,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     }
     left[car.key] = { at: hood.where(car.x, car.z), y: car.y, yaw: car.yaw, kind }
     others()
+    return true
   }
   function startJob(kind: JobKind): string | null {
     if (kind !== 'parcels' && !driving) {

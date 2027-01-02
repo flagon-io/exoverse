@@ -12,7 +12,7 @@ import { named } from './names'
 
 export const TRADES = {
   groceries: 'Groceries', hardware: 'Hardware', coffee: 'Coffee', food: 'Food', fuel: 'Gas', bank: 'Bank', pharmacy: 'Pharmacy', library: 'Library', cinema: 'Cinema', clothes: 'Clothes', doctor: 'Clinic',
-  school: 'School', gym: 'Gym', park: 'Park', garage: 'Garage', oil: 'Oil change', tires: 'Tires', parts: 'Car parts', dealer: 'Car dealer', wash: 'Car wash', salon: 'Hair and nails', pets: 'Pets', sports: 'Sports', stuff: 'Shop',
+  school: 'School', gym: 'Gym', park: 'Park', garage: 'Garage', oil: 'Oil change', tires: 'Tires', parts: 'Car parts', dealer: 'Car dealer', luxury: 'Luxury cars', cycles: 'Motorcycles', wash: 'Car wash', salon: 'Hair and nails', pets: 'Pets', sports: 'Sports', stuff: 'Shop',
   burgers: 'Burgers', pizza: 'Pizza', tacos: 'Tacos', noodles: 'Noodles', ice: 'Ice cream', donuts: 'Donuts',
   bar: 'Bar', pub: 'Pub', club: 'Nightclub', garden: 'Beer garden', theater: 'Theater',
   trattoria: 'Trattoria', bistro: 'Bistro', sushi: 'Sushi', curry: 'Curry', steak: 'Steakhouse', seafood: 'Fish', chicken: 'Chicken', kebab: 'Kebab', sandwiches: 'Sandwiches', tea: 'Tea',
@@ -26,7 +26,7 @@ export const EATS: Trade[] = ['food', 'burgers', 'pizza', 'tacos', 'noodles', 'i
 /** What somebody may well sell at home, so that the map has it in a house. Everything else is in no small building that says nothing of itself. */
 export const HOMELY: Trade[] = ['salon', 'beauty', 'office', 'doctor', 'pets', 'garage', 'gym', 'antiques', 'stuff', 'phones', 'bikes', 'toys', 'sports', 'clothes', 'florist', 'sweets', 'tea', 'furniture', 'wash']
 /** What takes half a strip mall, where every other shop has a door and a window. */
-export const ANCHORS: Trade[] = ['groceries', 'furniture', 'cinema', 'bowling', 'gym', 'hardware', 'clothes', 'sports', 'rink', 'lasertag', 'arcade', 'dealer']
+export const ANCHORS: Trade[] = ['groceries', 'furniture', 'cinema', 'bowling', 'gym', 'hardware', 'clothes', 'sports', 'rink', 'lasertag', 'arcade', 'dealer', 'luxury']
 /** What is next door in a strip mall, where the map doesn't say. */
 export const FILLERS: Trade[] = ['salon', 'laundry', 'phones', 'optician', 'beauty', 'office', 'books', 'shoes', 'toys', 'jewelry', 'florist', 'sweets', 'stuff', 'antiques']
 /** sign: what the letters over the door say. band: the color the shop is known by, and that of the letters on it. chain: one of ours, and not a single shop. */
@@ -65,6 +65,10 @@ const OURS: [trade: Trade, name: string, say: string, band: Brand['band'], ink: 
   ['tires', 'Tread Co.', 'You have five. You have looked at four', '#26262e', '#ffd23f', /les schwab|firestone|bridgestone|michelin\b|euromaster|america'?s tire/],
   ['parts', 'Spares & Co.', 'What year? What half of the year?', '#c8452f', '#fff0cf', /auto ?zone|napa auto|advance auto|euro car parts/],
   ['parts', 'Spark & Bracket', 'It fits. You may need a hammer', '#2f6b4f', '#fff3c4', /o'?reilly|pep boys|carquest|\bhalfords\b/],
+  ['luxury', 'Velluto', 'You may look. With your hands behind your back', '#1d1d26', '#e8c97a', /ferrari|lamborghini|maserati|bugatti|pagani|koenigsegg|alfa romeo/],
+  ['luxury', 'Halcyon Motorcars', 'It does forty in the garage', '#7a1f2b', '#f4e6c8', /porsche (cent|zentrum|of )|bentley motors|rolls.?royce|aston martin|lotus cars/],
+  ['cycles', 'Iron Pigeon', 'It leaks so that you know there is oil in it', '#26262e', '#ff9a3d', /harley.?davidson|indian motorcycle/],
+  ['cycles', 'Apex & Elbow', 'Knee down. Not that far', '#b8322e', '#fff1cf', /ducati|\bktm\b|kawasaki|yamaha motor|triumph motor|aprilia|moto guzzi|royal enfield/],
   ['dealer', 'Mileage Motors', 'He has to talk to his manager', '#24476b', '#ffe9b0', /\b(toyota|honda|nissan|hyundai|subaru|mazda|volkswagen|renault|peugeot|citro(e|ë)n)\b|^kia\b/],
   ['dealer', 'Second Owner', 'One careful owner. And then him', '#8c2433', '#fff1cf', /carmax|carvana|\b(chevrolet|cadillac|chrysler|jeep|buick|lexus|mercedes|audi|bmw|tesla|volvo)\b|^ford$|^dodge$/],
   ['wash', 'Sudsy', 'It will rain tomorrow', '#2f8fd0', '#ffffff', /quick quack|mister car ?wash|zips car ?wash|tommy'?s express|tagg.?n.?go/],
@@ -102,7 +106,7 @@ const OURS: [trade: Trade, name: string, say: string, band: Brand['band'], ink: 
   ['sports', 'Summit & Stream', 'A personal worst. But you came', '#c2402f', '#ffffff', /\brei\b|scheels|golf galaxy|pga tour superstore|\bnike\b|\badidas\b|\bjd sports\b|go sport|intersport/],
   ['furniture', 'Flat & Square', 'One screw left. It is not a spare', '#2a5ea8', '#ffd84a', /\bikea\b|conforama|maisons du monde|^but\b|nitori|ニトリ|\bjysk\b|ashley (home|furn)/],
   ['phones', 'Fullbars', 'Low battery? We know a cable', '#3a3f4a', '#8fe8a0', /best buy|\bapple\b|\bfnac\b|\bdarty\b|\bcurrys\b|media ?markt|bic camera|ビックカメラ|yodobashi|ヨドバシ/],
-  ['phones', 'Signal Hill Wireless', 'Stand by the window', '#c23a6b', '#fff0e0', /t.?mobile|verizon|\bat ?(&|and) ?t\b|vodafone|\borange\b|\bsfr\b|\bee\b|\bo2\b|softbank|ソフトバンク|docomo|ドコモ|\btim\b|bouygues/],
+  ['phones', 'Signal Hill Wireless', 'Stand by the window', '#c23a6b', '#fff0e0', /\bt.?mobile|verizon|\bat ?(&|and) ?t\b|vodafone|\borange\b|\bsfr\b|\bee\b|\bo2\b|softbank|ソフトバンク|docomo|ドコモ|\btim\b|bouygues/],
   ['toys', 'Some Assembly Toys', 'And some tears', '#e0a82a', '#3a2350', /\blego\b|toys ?.?r.? ?us|hamleys|la grande r(é|e)cr(é|e)|jou(é|e)club|smyths/],
   ['beauty', 'Veloura', 'It smells expensive. It is', '#2b2430', '#f6d5c0', /sephora|\bulta\b|marionnaud|nocib(é|e)|\bkiko\b|douglas\b|l'?occitane|yves rocher|the body shop|\blush\b/],
   ['books', 'Spine & Page', 'It is how you see them all day', '#1f5a4a', '#ffeebf', /barnes (&|and) noble|waterstones|gibert|feltrinelli|kinokuniya|紀伊國屋|book ?off|ブックオフ|\bfoyles\b/],
@@ -177,9 +181,9 @@ export const CUISINE: [Trade, RegExp][] = [
   ['tacos', /mexican|taco|tex-mex|burrito|latin|taqueria/], ['steak', /steak|churrasc|焼肉|barbecue|\bbbq\b|argentinian|korean_bbq/], ['chicken', /chicken|poulet|\bwings\b|yakitori|焼き?鳥/], ['seafood', /seafood|fish|poisson|oyster|hu(î|i)tre|海鮮/],
   ['burgers', /burger|american|grill/], ['bistro', /french|bistro|brasserie|bouillon|regional/], ['sandwiches', /sandwich|bagel|\bdeli\b|panini|baguette/], ['tea', /\btea\b|\bth(é|e)s?\b|bubble_tea|茶/], ['bakery', /bakery|pastry|boulangerie|p(â|a)tisserie|cr(ê|e)pe|cake/],
 ]
-/** What a garage really does, by its name: most of the map says no more than that it is for cars. */
-export const WORKSHOP: [Trade, RegExp][] = [['oil', /\blube\b|oil change|quick oil/], ['tires', /\bt(i|y)res?\b|\bpneus?\b|reifen/], ['parts', /\bparts\b|auto supply|salvage/], ['dealer', /auto sales|used cars|pre.?owned|car sales/], ['wash', /car ?wash|detailing|auto spa/]]
-const workshop = (trade: Trade, name = ''): Trade => (trade === 'garage' && WORKSHOP.find(([, is]) => is.test(name.toLowerCase()))?.[0]) || trade
+/** What a garage or a car dealer really is, by its name: most of the map says no more than that it is for cars. */
+export const WORKSHOP: [Trade, RegExp][] = [['cycles', /motorcycle|motor ?sports|power ?sports|choppers?\b|\b(yamaha|triumph)\b/], ['luxury', /\bexotics?\b|motorcars|(luxury|sports|classic) (auto|car|motor)|\b(porsche|bentley|lotus|lucid|mclaren)\b/], ['oil', /\blube\b|oil change|quick oil/], ['tires', /\bt(i|y)res?\b|\bpneus?\b|reifen/], ['parts', /\bparts\b|auto supply|salvage/], ['dealer', /auto sales|used cars|pre.?owned|car sales/], ['wash', /car ?wash|detailing|auto spa/]]
+const workshop = (trade: Trade, name = ''): Trade => ((trade === 'garage' || trade === 'dealer') && WORKSHOP.find(([, is]) => is.test(name.toLowerCase()))?.[0]) || trade
 /** Which kitchen it is, for whatever is one of them. */
 function kitchen(trade: Trade, tags: Record<string, string>): Trade {
   if (trade !== 'food' && trade !== 'coffee') return trade
@@ -198,7 +202,7 @@ export const SHOP: Record<string, Trade> = {
   deli: 'sandwiches', cheese: 'sandwiches', seafood: 'seafood', convenience: 'corner', variety_store: 'stuff', gas: 'fuel', alcohol: 'wine', wine: 'wine', beverages: 'wine', doityourself: 'hardware', hardware: 'hardware', garden_centre: 'hardware', trade: 'hardware', paint: 'hardware', locksmith: 'hardware', electrical: 'hardware',
   chemist: 'pharmacy', hearing_aids: 'optician', optician: 'optician', medical_supply: 'pharmacy', perfumery: 'beauty', cosmetics: 'beauty', beauty: 'beauty', massage: 'beauty', hairdresser: 'salon', tattoo: 'salon',
   clothes: 'clothes', boutique: 'clothes', fabric: 'clothes', tailor: 'clothes', bag: 'clothes', leather: 'clothes', fashion_accessories: 'clothes', second_hand: 'clothes', department_store: 'clothes', mall: 'clothes', shoes: 'shoes', jewelry: 'jewelry', watches: 'jewelry',
-  car_repair: 'garage', car_parts: 'parts', tyres: 'tires', car: 'dealer', motorcycle: 'dealer', bicycle: 'bikes', pet: 'pets', pet_grooming: 'pets', sports: 'sports', golf: 'sports', outdoor: 'sports', florist: 'florist', books: 'books', stationery: 'books', comics: 'books', copyshop: 'office', travel_agency: 'office', estate_agent: 'office',
+  car_repair: 'garage', car_parts: 'parts', tyres: 'tires', car: 'dealer', motorcycle: 'cycles', bicycle: 'bikes', pet: 'pets', pet_grooming: 'pets', sports: 'sports', golf: 'sports', outdoor: 'sports', florist: 'florist', books: 'books', stationery: 'books', comics: 'books', copyshop: 'office', travel_agency: 'office', estate_agent: 'office',
   laundry: 'laundry', dry_cleaning: 'laundry', gift: 'souvenirs', souvenir: 'souvenirs', furniture: 'furniture', interior_decoration: 'furniture', bed: 'furniture', carpet: 'furniture', kitchen: 'furniture', lamps: 'furniture', houseware: 'furniture', antiques: 'antiques', art: 'art', music: 'antiques', musical_instrument: 'antiques',
   mobile_phone: 'phones', electronics: 'phones', computer: 'phones', hifi: 'phones', video_games: 'toys', toys: 'toys', games: 'toys', kiosk: 'kiosk', newsagent: 'kiosk', tobacco: 'kiosk', 'e-cigarette': 'kiosk', lottery: 'kiosk', ticket: 'kiosk',
 }

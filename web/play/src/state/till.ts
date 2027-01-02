@@ -6,11 +6,12 @@
 import { useSyncExternalStore } from 'react'
 import type { Bought } from '@/rules/things/boutiques'
 import type { ArticleId } from '@/rules/things/stock'
+import type { Ride } from '@/rules/things/vehicles'
 import { hud, letGo, resume } from './game'
 import { once } from '@/engine/base/once'
 
 /** What there is a picture of: something from the shops, from the stores on Exo, or one of the few that are neither. */
-export type Shot = Bought | `a:${ArticleId | 'plug' | 'dog' | 'cat'}` | /** A drink in a bar: its color, and its glass. */ `d:${string}:${'mug' | 'short' | 'stem' | 'tall'}`
+export type Shot = Bought | `a:${ArticleId | 'plug' | 'dog' | 'cat'}` | /** A drink in a bar: its color, and its glass. */ `d:${string}:${'mug' | 'short' | 'stem' | 'tall'}` | /** Something one drives. */ `r:${Ride}`
 export type Row = {
   key: string
   name: string

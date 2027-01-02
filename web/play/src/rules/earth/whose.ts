@@ -32,9 +32,12 @@ export function spotOf(e: Element): Spot | null {
   for (const { lat, lon } of g) [s, n, w, o] = [Math.min(s, lat), Math.max(n, lat), Math.min(w, lon), Math.max(o, lon)]
   return { lat: (s + n) / 2, lon: (w + o) / 2 }
 }
-/** tradeOf, and for a restaurant that nobody knows the kitchen of what people eat around there. */
+/** How many car dealers that are nobody's in particular have the fast ones: there are few real ones, and everybody should find one. */
+const FAST = 0.3
+/** tradeOf, for a restaurant that nobody knows the kitchen of what people eat around there, and for some car dealers the expensive kind. */
 export function tradeAt(e: Element): Trade | null {
   const trade = tradeOf(e.tags)
+  if (trade === 'dealer' && !chainAt(e.tags)) return dice(e.id)() < FAST ? 'luxury' : trade
   if (trade !== 'food' || e.tags?.cuisine || chainAt(e.tags)) return trade
   const at = spotOf(e)
   const local = at && LOCAL[lookAt(at.lat, at.lon)]

@@ -645,6 +645,8 @@
    "tires": "Tires",
    "parts": "Car parts",
    "dealer": "Car dealer",
+   "luxury": "Luxury cars",
+   "cycles": "Motorcycles",
    "wash": "Car wash",
    "salon": "Hair and nails",
    "pets": "Pets",
@@ -717,6 +719,8 @@
    "oil": "Dipstick Oil & Lube",
    "tires": "Roundabout Tire",
    "parts": "Spares & Co.",
+   "luxury": "Velluto",
+   "cycles": "Iron Pigeon",
    "dealer": "Mileage Motors",
    "wash": "Sudsy",
    "burgers": "Flame & Bun",
@@ -850,6 +854,14 @@
    "parts": [
     "Spares & Co.",
     "Spark & Bracket"
+   ],
+   "luxury": [
+    "Velluto",
+    "Halcyon Motorcars"
+   ],
+   "cycles": [
+    "Iron Pigeon",
+    "Apex & Elbow"
    ],
    "dealer": [
     "Mileage Motors",
@@ -1103,7 +1115,8 @@
    "rink",
    "lasertag",
    "arcade",
-   "dealer"
+   "dealer",
+   "luxury"
   ],
   "fillers": [
    "salon",
@@ -1179,7 +1192,7 @@
    "car_parts": "parts",
    "tyres": "tires",
    "car": "dealer",
-   "motorcycle": "dealer",
+   "motorcycle": "cycles",
    "bicycle": "bikes",
    "pet": "pets",
    "pet_grooming": "pets",
@@ -1479,6 +1492,7 @@
    "automotive_service": "garage",
    "vehicle_parts_store": "parts",
    "vehicle_dealer": "dealer",
+   "motorcycle_dealer": "cycles",
    "car_wash": "wash",
    "gas_station": "fuel",
    "library": "library",
@@ -1684,6 +1698,26 @@
     "is": "o'?reilly|pep boys|carquest|\\bhalfords\\b"
    },
    {
+    "trade": "luxury",
+    "no": 0,
+    "is": "ferrari|lamborghini|maserati|bugatti|pagani|koenigsegg|alfa romeo"
+   },
+   {
+    "trade": "luxury",
+    "no": 1,
+    "is": "porsche (cent|zentrum|of )|bentley motors|rolls.?royce|aston martin|lotus cars"
+   },
+   {
+    "trade": "cycles",
+    "no": 0,
+    "is": "harley.?davidson|indian motorcycle"
+   },
+   {
+    "trade": "cycles",
+    "no": 1,
+    "is": "ducati|\\bktm\\b|kawasaki|yamaha motor|triumph motor|aprilia|moto guzzi|royal enfield"
+   },
+   {
     "trade": "dealer",
     "no": 0,
     "is": "\\b(toyota|honda|nissan|hyundai|subaru|mazda|volkswagen|renault|peugeot|citro(e|ë)n)\\b|^kia\\b"
@@ -1871,7 +1905,7 @@
    {
     "trade": "phones",
     "no": 1,
-    "is": "t.?mobile|verizon|\\bat ?(&|and) ?t\\b|vodafone|\\borange\\b|\\bsfr\\b|\\bee\\b|\\bo2\\b|softbank|ソフトバンク|docomo|ドコモ|\\btim\\b|bouygues"
+    "is": "\\bt.?mobile|verizon|\\bat ?(&|and) ?t\\b|vodafone|\\borange\\b|\\bsfr\\b|\\bee\\b|\\bo2\\b|softbank|ソフトバンク|docomo|ドコモ|\\btim\\b|bouygues"
    },
    {
     "trade": "toys",
@@ -2030,6 +2064,14 @@
    }
   ],
   "workshop": [
+   {
+    "trade": "cycles",
+    "is": "motorcycle|motor ?sports|power ?sports|choppers?\\b|\\b(yamaha|triumph)\\b"
+   },
+   {
+    "trade": "luxury",
+    "is": "\\bexotics?\\b|motorcars|(luxury|sports|classic) (auto|car|motor)|\\b(porsche|bentley|lotus|lucid|mclaren)\\b"
+   },
    {
     "trade": "oil",
     "is": "\\blube\\b|oil change|quick oil"
@@ -4475,6 +4517,60 @@
       "",
       "G",
       "’s Used Tires"
+     ]
+    ]
+   },
+   "luxury": {
+    "hand": [
+     "If You Have to Ask"
+    ],
+    "forms": [
+     [
+      "",
+      "S",
+      " Motorcars"
+     ],
+     [
+      "",
+      "P",
+      " Exotics"
+     ],
+     [
+      "",
+      "S",
+      " & Co. Automobiles"
+     ],
+     [
+      "",
+      "P",
+      " Performance Cars"
+     ]
+    ]
+   },
+   "cycles": {
+    "hand": [
+     "Two Wheels Left"
+    ],
+    "forms": [
+     [
+      "",
+      "S",
+      " Motorcycles"
+     ],
+     [
+      "",
+      "P",
+      " Cycle Works"
+     ],
+     [
+      "",
+      "G",
+      "’s Bikes & Leather"
+     ],
+     [
+      "",
+      "P",
+      " Powersports"
      ]
     ]
    },

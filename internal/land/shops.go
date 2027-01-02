@@ -42,9 +42,9 @@ func kitchen(trade Trade, t Tags) Trade {
 	return trade
 }
 
-// workshop is what a garage really does, by its name.
+// workshop is what a garage or a car dealer really is, by its name.
 func workshop(trade Trade, name string) Trade {
-	if trade == "garage" {
+	if trade == "garage" || trade == "dealer" {
 		for _, c := range workshops() {
 			if c.is.MatchString(strings.ToLower(name)) {
 				return c.trade
