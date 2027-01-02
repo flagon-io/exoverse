@@ -5,7 +5,7 @@
  * with a well, and the castle, where somebody very large is asleep. The lever is there as well, and a stair to the watch: see watchroom.ts.
  */
 import * as T from 'three'
-import { been } from '@/rules/story/evening'
+import { been, RELIEF } from '@/rules/story/evening'
 import type { Point } from '@/rules/home/plan'
 import { rect } from '@/rules/home/house'
 import { made } from '@/engine/paint/finishes'
@@ -362,9 +362,31 @@ export const umbra: Maker = (s, around) => {
     night.visible = k > 0.01
     arm.rotation.z += ((off > 0.6 ? -0.6 : 0.6) - arm.rotation.z) * (1 - Math.exp(-14 * dt))
   })
-  s.act(LEVER.x, LEVER.z + 4, 8, () => (off ? 'You turned off the sun' : wants(story(), 'watch:shift') ? 'E: take over from Wick, for one evening' : 'E: pull the lever'), () => {
+  s.act(LEVER.x, LEVER.z + 4, 8, () => (off ? 'You turned off the sun' : wants(story(), 'watch:shift') ? SHIFT[shift] : 'E: pull the lever'), () => {
     if (off) return
-    if (wants(story(), 'watch:shift')) { s.later(3, () => (left = true)); s.later(4.8, () => did('watch:shift')) }
+    if (wants(story(), 'watch:shift')) {
+      if (shift === 'waits') return
+      if (shift === 'asked') {
+        shift = 'waits'
+        return says(['I would look it up for you. But I have got the lever, and one can’t let go of it until somebody else has it. Would you?'], () => { hum(1); s.later(1.9, () => { shift = 'hers'; say('Dame Audley has hummed two notes. She looks at you, and waits') }) })
+      }
+      if (shift === 'yours') {
+        shift = 'waits'
+        hum(1.5)
+        s.later(1.9, () => hum(0.75))
+        return s.later(3.6, () => did('watch:shift'))
+      }
+      shift = 'waits'
+      hum(1.5)
+      return s.later(1.7, () => says(['That’s how one does it. Otherwise nobody knows that you’re there.'], () => { dark(); s.later(3, () => (left = true)); s.later(5.4, () => { shift = 'yours'; say('Dame Audley has gone up to the log. Wick is back, and would take the lever, and waits for something') }) }))
+    }
+    dark()
+  })
+  /** Where the handing over of the lever has got to: she says what it is about, hums, and waits. Afterwards one does the same with Wick. */
+  let shift: 'asked' | 'waits' | 'hers' | 'yours' = 'asked'
+  const SHIFT = { asked: 'E: talk to Dame Audley', waits: '', hers: 'E: hum them back', yours: 'E: hum two notes' }
+  const hum = (pitch: number) => RELIEF.forEach((hz, i) => s.later(i * 0.55, () => sound.sing(hz * pitch, i ? 1 : 0.6, 0.9)))
+  const dark = () => {
     off = 5
     s.later(4.6, () => (awake = 5))
     sound.clang(14)
@@ -372,7 +394,7 @@ export const umbra: Maker = (s, around) => {
     if (!purse().feats.night) feat('night', 1)
     s.later(1.4, () => say(pick(['The whole town, in the dark: “AAAH.” Then, more quietly: “ooh”', 'Eight minutes from now, eight billion people will look up. Better put it back', 'Somebody whispers: “Is that what they look like? The little ones?”'])))
     s.later(4.4, () => { sound.clang(9); sound.chime(true) })
-  })
+  }
   s.someone('Wick, who does nights', 'hood', '#8a5a40', '#2f3a5c', LEVER.x - 8, LEVER.z + 3, 0, ['On in the morning, off in the evening. Since 1741, and not one thank you', 'My relief was only getting milk. That was in 1741', 'Do not lean on it. I did, once, in 1859. Their telegraphs threw sparks. I have written to apologize, and have not sent it'], Math.PI)
 
   // a lamp for it, on a post. Somebody has to hold it up to the lever all the same

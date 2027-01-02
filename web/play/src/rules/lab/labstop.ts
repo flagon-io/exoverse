@@ -47,8 +47,13 @@ export const GUARD: Stop = {
   folk: [
     { id: 'guard', name: 'The guard at gate one', x: 67, z: -121, who: { shape: 'hulk', skin: '#7f93b8', cloth: '#2c3f66', kind: 'guard' }, lines: ['Move along, please.'], from: 'guard', until: 'guard' },
     { id: 'tilda', name: 'Tilda', x: 62.4, z: -120.5, who: 'tilda', lines: ['Look at that. Nine million years, and they still queue on the wrong side.', 'Talk to them. Be nice. Keep your jacket shut.'], from: 'guard', until: 'guard' },
+    { id: 'guest', name: 'Tilda', x: -18.4, z: -101.6, who: 'tilda', lines: ['Nine million years, and there is still somebody who brings a salad.', 'They asked me how long I can stay. Nobody asked me why.', 'Is there a chair? I don’t mind. I have stood at a fence for eleven years.'], from: 'chairs:ask', until: 'chairs:put' },
   ],
   tasks: {
+    'chairs:put': {
+      do: 'talk', to: 'guest', lines: ['Chairs! Where did you get those? They’re ironed. Who irons a chair?', 'Sit down. No, here. This one has a shell, and that one has wings, and they’ve been explaining a card game to me for an hour. I think that I’m winning.'],
+      options: ['Sit down'], replies: ['It gets late. Somebody brings more soup, and somebody else sings. You haven’t seen her laugh like that before.'],
+    },
     guard: {
       do: 'talk', to: 'guard', lines: ['Evening. I won’t keep you. It is only about what you have there, on your belt.', 'We have gates. Everybody has gates. They stand still, and one of us stands next to each. That is how it is done, and there is a reason for it.', 'They look at it again. Then they look over their shoulder, and speak very quietly. “Nobody has ever had one in their hand.”', '“Whose is that?”'],
       options: ['“It’s –”'], replies: ['Tilda steps in front of you. “Mine,” she says. “I built it. They only carry it for me.”'],

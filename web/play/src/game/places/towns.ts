@@ -271,6 +271,8 @@ export function* layTown(scene: T.Object3D, site: Site, land: Land, around: Arou
   const minded = new Set<Folk>()
   scene.add(s.root)
   let time = 0
+  /** Whether there is anything to do there right now: what has nothing to say for itself must not be in the way of what has. */
+  const offers = (a: Act, x: number, z: number) => typeof a.hint === 'string' || Math.hypot(a.x - x, a.z - z) > a.r || a.hint() !== ''
   const footing = () => { const { y } = around.eyes(); return typeof y === 'number' ? y - (5.4 * wishes().tall) / 5.8 : Infinity }
   let near: { act?: Act; folk?: Folk } = {}
   let up: Point | null = null
@@ -363,7 +365,7 @@ export function* layTown(scene: T.Object3D, site: Site, land: Land, around: Arou
       }
       // over a counter one sees the face of whoever is behind it, and through a wall one does not
       const [level, feet] = [s.decks.length > 0, footing()]
-      near = afoot && !s.own.sat ? meant({ x, z, yaw }, level ? s.acts.filter((a) => a.y === undefined || Math.abs(a.y - feet) < 7) : s.acts, level ? s.folk.filter((f) => Math.abs(f.alien.root.position.y - feet) < 8) : s.folk, (f) => { const d = Math.hypot(f.x - x, f.z - z); return wallAhead(s.walls, [x, eye, z], [(f.x - x) / d, 0, (f.z - z) / d], d - 1) === null }) : {}
+      near = afoot && !s.own.sat ? meant({ x, z, yaw }, s.acts.filter((a) => (!level || a.y === undefined || Math.abs(a.y - feet) < 7) && offers(a, x, z)), level ? s.folk.filter((f) => Math.abs(f.alien.root.position.y - feet) < 8) : s.folk, (f) => { const d = Math.hypot(f.x - x, f.z - z); return wallAhead(s.walls, [x, eye, z], [(f.x - x) / d, 0, (f.z - z) / d], d - 1) === null }) : {}
     },
     hint: () => (s.own.sat ? 'E: get up' : near.act ? (typeof near.act.hint === 'string' ? near.act.hint : near.act.hint()) : near.folk ? near.folk.sells?.hint ?? `E: talk to ${near.folk.name.replace(/^(The|A|Whoever|Somebody)\b/, (w) => w.toLowerCase())}` : (s.hints.map((h) => h()).find((h) => !!h) ?? null)),
     /** Whoever has something to sell, close enough to be given something. */

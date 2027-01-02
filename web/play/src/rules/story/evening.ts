@@ -79,6 +79,8 @@ export const ROTA: Record<number, { who: string; /** How far off the note is, as
 export const FREE = 4
 /** The tune, as it goes on the great stage: the last note is not the end of it. */
 export const TUNE = [293.7, 196, 392, 246.9, 293.7, 293.7, 196, 392, 440]
+/** How a watch is handed over, everywhere out there: whoever goes hums two notes, waits, and only lets go once they have been hummed back. */
+export const RELIEF = TUNE.slice(0, 2)
 
 /** What was handed over the counter in the Layover, and stays in one's bag from then on. The slip has always had a back. */
 export function kept(s: Story): { id: 'slip' | 'sock'; name: string; say: string; /** Whether somebody would think of turning it over, and whether they have. */ turn?: 'can' | 'done' }[] {

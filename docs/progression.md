@@ -1560,7 +1560,8 @@ At the Layover a guard sees the gun on your belt. *Whose is that?* **“Mine,”
 
 | What | Where | How |
 |---|---|---|
-| The guard at gate one | The fourth step of `weekend`, `GUARD` in `rules/lab/labstop.ts` | After the logbook. In front of the first gate, in a plain cap and with a brass badge that has a gate on it (`kind: 'guard'` in `species/near/hulk.ts`). The guard asks whose that is, on your belt. Before you have an answer Tilda steps in front of you: “Mine. I built it. They only carry it for me.” |
+| The chairs | `chairs:` in `weekend`, `game/places/layover/chairs.ts` | Tilda has come up, and there is a party with too few chairs. Ferren, a small worried being next to the information, has a kitchen behind the baggage belt: four chairs, and a fifth stuck behind the refrigerator. It stays there. The last evening comes back to it |
+| The guard at gate one | The last step of `weekend`, `GUARD` in `rules/lab/labstop.ts` | After the logbook. In front of the first gate, in a plain cap and with a brass badge that has a gate on it (`kind: 'guard'` in `species/near/hulk.ts`). The guard asks whose that is, on your belt. Before you have an answer Tilda steps in front of you: “Mine. I built it. They only carry it for me.” |
 | The next morning | Quest `gone`, props in `game/work/chores.ts` | A bit of fence at the front of the house, with her foil hat on it, and tire marks on the street. A man from the government: “Nobody of that name has ever lived here.” He walks away. Under the hat is her notebook. The hat stays there |
 | Who speaks after that | `from` of each quest | Her notebook for whatever is made; the clerk for the errands and for who else to ask; the walker on Mercury for the sun. Before Voyager somebody from the Layover asks you, politely, to stop looking |
 | What she would have said | `until` of a quest | Nothing in which she stands around can begin any more once she is gone. Errands are the clerk's |

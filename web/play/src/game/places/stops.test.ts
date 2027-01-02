@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { KITCHEN } from './layover/chairs'
 import type { Around } from './towns'
 
 /** A page with nothing on it: signs want a canvas to be painted on. */
@@ -20,7 +21,7 @@ const WIDE = 0.9
 const GRID = 1.5
 
 /** Everywhere one gets to on foot from where one arrives, without jumping, as spots with a height. */
-function walked(town: Town) {
+function walked(town: Town, [x0, z0]: readonly [number, number] = [0, 15]) {
   const been = new Map<string, [number, number, number]>()
   const go = (x: number, z: number, y: number) => {
     let [u, v] = town.push(x, z, y, WIDE)
@@ -30,7 +31,7 @@ function walked(town: Town) {
     const at = Math.max(0, town.floor(x, z, y))
     return at - y > 2.2 ? null : at
   }
-  const todo: [number, number, number][] = [[0, 15, Math.max(0, town.floor(0, 15, 100))]]
+  const todo: [number, number, number][] = [[x0, z0, Math.max(0, town.floor(x0, z0, 100))]]
   while (todo.length) {
     const [x, z, y] = todo.pop()!
     const key = `${x},${z},${Math.round(y / 3)}`
@@ -46,6 +47,8 @@ const names = (town: Town) => town.acts.map((a) => (typeof a.hint === 'string' ?
 describe.each(['layover', 'laststop', 'thursday', 'offkey', 'checkout', 'onfoot', 'yours'])('%s', (id) => {
   let town: Town
   let spots: [number, number, number][]
+  /** What lies behind a door that puts one somewhere else. */
+  let behind: [number, number, number][] = []
   beforeAll(async () => {
     blank()
     // where those under construction are to be seen as well: see works.ts
@@ -55,10 +58,11 @@ describe.each(['layover', 'laststop', 'thursday', 'offkey', 'checkout', 'onfoot'
     town = startTown(new T.Scene(), siteNamed(id)!, land, { go() {}, home() {}, leave() {}, to() {}, sound: quiet, eyes: () => ({ x: 0, y: 5.4, z: 14, yaw: 0 }) as never, who: 1 })!
     town.tick(0, 14, 0.1, true)
     spots = walked(town)
+    if (id === 'layover') behind = walked(town, KITCHEN)
   }, 120_000)
 
   it('lets one walk up to everything one can do there', () => {
-    const far = town.acts.filter((a) => !spots.some(([x, z, y]) => Math.hypot(x - a.x, z - a.z) < a.r && (a.y === undefined || Math.abs(a.y - y) < 5)))
+    const far = town.acts.filter((a) => ![...spots, ...behind].some(([x, z, y]) => Math.hypot(x - a.x, z - a.z) < a.r && (a.y === undefined || Math.abs(a.y - y) < 5)))
     expect(far.map((a) => names(town)[town.acts.indexOf(a)])).toEqual([])
   })
   it('lets one get close enough to talk to everybody with a name', () => {
@@ -76,6 +80,10 @@ describe.each(['layover', 'laststop', 'thursday', 'offkey', 'checkout', 'onfoot'
     it('has a way to all of its floors, and none out of it', () => {
       for (const y of [0, 14, 20, 38]) expect(spots.filter((o) => Math.abs(o[2] - y) < 0.1).length, `floor ${y}`).toBeGreaterThan(300)
       expect(spots.filter(([x, z]) => Math.abs(x) > 143 || z > 44 || z < -176)).toEqual([])
+    })
+    it('has a kitchen in the back that one only leaves by its door', () => {
+      expect(behind.length).toBeGreaterThan(60)
+      expect(behind.filter(([x, z]) => Math.abs(x - KITCHEN[0]) > 12 || Math.abs(z - 100) > 9)).toEqual([])
     })
     it('keeps what the story needs: a mechanic, a gate, and the way back', () => {
       expect(names(town)).toEqual(expect.arrayContaining(['E: talk to the mechanic', 'Gate 3. Something behind it hums', 'E: back to your ship']))

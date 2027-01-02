@@ -19,6 +19,7 @@ import { giant } from '@/scene/people/giants'
 import { still } from '@/scene/earth/land'
 import { late } from './late'
 import { deed, did, speak, story } from '@/state/story'
+import { chairs } from '@/game/places/layover/chairs'
 import { startAirlock } from '@/game/places/layover/airlock'
 import { heard, signed } from '@/scene/people/tongue'
 import type { Corner, Solid } from '@/engine/paint/solid'
@@ -457,8 +458,10 @@ export const layover: Maker = function* (s, around) {
     // the first voice up here that one understands, from the middle of a sentence on
     if (now?.[0] === 'tune:dial') { for (const t of [0, 0.5, 0.9]) s.later(t, () => sound.mumble(false)); s.later(1.5, () => sound.chime(true)); plain(); speak(HARK, [`${veiled(TUNING.odd)} ${TUNING.clear}`, ...TUNING.then.slice(0, BUILT.concern ? 2 : 1)]) }
     if (now) did(now[0])
-    else say(kept.info() ?? (past(story(), 'claim') ? 'From below: “We have nothing else for you. We have checked. Twice, it was so nice to have a customer”' : 'Nobody. But you hear somebody down there hold their breath'))
+    else say(kept.info() ?? (past(story(), 'claim') ? 'Nobody is behind it. Ferren is standing next to it, and would rather that you asked there' : 'Nobody. But you hear somebody down there hold their breath'))
   })
+  yield
+  chairs(s, around, dress, INFO)
   yield
   // the line in front of it. The first one in it has been there the longest
   const LINE: Point[] = Array.from({ length: 21 }, (_, i): Point => { const [row, k] = [Math.floor(i / 7), i % 7]; return [row % 2 ? 40 - k * 3.6 : 18.4 + k * 3.6, -76.4 + row * 7] })
