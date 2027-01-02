@@ -43,8 +43,8 @@ export function startTrail(scene: T.Object3D, calm: () => boolean) {
       t = way.length > 1 ? track(way) : null
       if (t && t.line.length < 2) t = null
     },
-    /** me: where one is, and how high over the road. */
-    tick(seconds: number, me: { x: number; z: number; over: number }) {
+    /** me: where one is, and how high over the road. eye: what one looks from, which hangs behind a car: those just passed would stand right before it. */
+    tick(seconds: number, me: { x: number; z: number; over: number }, eye: T.Vector3) {
       for (const mesh of all) mesh.visible = !!t
       if (!t) return
       time += calm() ? 0 : seconds
@@ -57,13 +57,14 @@ export function startTrail(scene: T.Object3D, calm: () => boolean) {
       // counted from the far end, so that they stay where they are while one comes closer
       for (let d = t.long - Math.floor((t.long - 10) / step) * step; d < t.long - 8 && n < COUNT; d += step) {
         const { at: [x, z], way: [dx, dz] } = along(t, d)
-        const far = Math.hypot(x - me.x, z - me.z, me.over)
+        where.set(x, 5.5 + big * 1.5, z)
+        const far = Math.min(Math.hypot(x - me.x, z - me.z, me.over), where.distanceTo(eye))
         // right in front of one's nose it would be all there is to see
         const s = big * Math.min(1, Math.max(0, (far - 9) / 16))
         if (s < 0.02) continue
         // a wave runs along them, the way one is to go
         const wave = Math.sin(time * 4 - d / step * 0.9)
-        where.set(x, 5.5 + big * 1.5 + wave * 0.35 * big, z)
+        where.y += wave * 0.35 * big
         // from the street one looks at them from behind, and from up there at their backs
         q.copy(turn.setFromAxisAngle(up, Math.atan2(-dx, -dz))).multiply(tilt.setFromAxisAngle(side_, 0.55 / big))
         m.compose(where, q, size.setScalar(s * (1 + Math.max(0, wave) * 0.12)))

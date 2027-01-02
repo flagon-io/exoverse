@@ -1583,7 +1583,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       way = !to && p ? toPin([x, z], p) : end ? route(hood.charts().map((c) => c.roads), [x, z], end) : []
       trail.show(way)
     }
-    trail.tick(seconds, { x, z, over: driving ? 4 : height + eyes() })
+    trail.tick(seconds, { x, z, over: driving ? 4 : height + eyes() }, v.eyes.position)
 
     // whoever goes through water leaves rings in it
     tickWater(halt ? 0 : seconds, raining ? 1 : 0)
