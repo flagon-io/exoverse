@@ -8,6 +8,7 @@ import type { Orbits, Where } from '@/rules/base/answers'
 import type { OutAt } from '@/rules/base/here'
 import { BODIES, type Body, between, body, type BodyId, daysAt, DEEPEST, earthrise, fromGlobe, indoors, onGlobe, orbit, placeOf, pressure, siteAt, siteNamed, type Site, SITES, slowed, starOf, SURE, sure, timeOf, turnOf, type V3, wild } from '@/rules/space/planets'
 import { groundOf } from '@/rules/space/footing'
+import { beyond, hold, led, LOOK } from '@/rules/places/bounds'
 import { BASE_NAME } from '@/rules/places/moonbase'
 import { closest, haltAt, THERE, isMade, type MadeId, rootOf, sighted, systemOf } from '@/rules/space/systems'
 import { findsOn } from '@/rules/space/species'
@@ -1618,7 +1619,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     }
     if (on?.craft && aboard && !guest && code === 'KeyE') {
       const high = me.y - STANDS - Math.max(on.land.height(me.x, me.z), on.camp.roof(me.x, me.z, REACH))
-      if (high < 0.6) return act('Ride')
+      if (high < 0.6 && !astray(on)) return act('Ride')
       if (high > LOW) return note('Too high to land. Go down first', 'space')
       return down_ ? undefined : setDown(on)
     }
@@ -1627,6 +1628,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
       const floor = on.land.height(me.x, me.z)
       if (aboard) {
         if (me.y - floor > 14) return note('Land first: it is a long way down', 'space')
+        if (astray(on)) return setDown(on)
         aboard = false
         Object.assign(c, { x: me.x, z: me.z, y: floor + STANDS, roll: 0 })
         // it is the pilot's, and stays with them
@@ -1834,11 +1836,14 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
       return clear && level(x, z) && !g.things.some((t) => Math.hypot(t.x - x, t.z - z) < (t.r || 8) + REACH) && !(g.camp.roof(x, z, REACH) > y + 0.5) && stays(g.camp.push(x, z, y, REACH)) && (!g.town || (stays(g.town.push(x, z, y, REACH)) && stays(g.town.push(x, z, y, 3))))
     }
   }
+  /** Whether one is somewhere that is only there to be looked at. */
+  const astray = (g: Ground) => !!g.town?.own.bounds && beyond(g.town.own.bounds.outline, me.x, me.z) > 0
   /** Has the ship come down by itself: on one's own pad if that is close, or else on the closest spot with room. */
   function setDown(g: Ground) {
     const pad = g.camp.pad()
-    const [x, z] = [me.x + me.vx * 0.7, me.z + me.vz * 0.7]
-    const at = pad && Math.hypot(pad.x - x, pad.z - z) < 400 ? ([pad.x, pad.z] as Point) : spotFor(x, z, roomy(g))
+    const ends = g.town?.own.bounds?.outline
+    const [x, z] = ends ? hold(ends, me.x + me.vx * 0.7, me.z + me.vz * 0.7, REACH + 4) : [me.x + me.vx * 0.7, me.z + me.vz * 0.7]
+    const at = pad && Math.hypot(pad.x - x, pad.z - z) < 400 ? ([pad.x, pad.z] as Point) : spotFor(x, z, roomy(g), ends ? 900 : undefined)
     if (!at) return note('No room to land here. Try where it is more open', 'space')
     down_ = { x: at[0], z: at[1] }
     ;[homing, dash] = [false, false]
@@ -2875,6 +2880,17 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
         if (g.craft && aboard) Object.assign(g.craft, { x: me.x, z: me.z })
         if ((blown -= seconds) <= 0) { blown = 7; note('Nothing but fire from here on, and it pushes back. Umbra is the other way, under the dark beam', 'space') }
       }
+    }
+    const ends = g.town?.own.bounds
+    if (ends && !guest) {
+      // what one sees past it goes on, and the place doesn't: a ship gets to look at it from a little further out
+      const [x, z] = aboard ? led(ends.outline, me.x, me.z, LOOK, seconds) : hold(ends.outline, me.x, me.z, 0.8)
+      const met = Math.hypot(x - me.x, z - me.z) > 0.001 || (!aboard && !ride && !me.grounded && Math.hypot(me.vx, me.vz) > 5 && beyond(ends.outline, me.x + me.vx * 0.05, me.z + me.vz * 0.05) > 0)
+      ;[me.x, me.z] = [x, z]
+      if (aboard && g.craft) Object.assign(g.craft, { x, z })
+      if (ride) Object.assign(ride.o.position, { x, z })
+      blown -= seconds
+      if (met && !halt && blown <= 0) { blown = 9; note(ends.say, 'space') }
     }
     if (aboard || ride) jet = false
     flip('jet', packed && purse().jetpack)

@@ -12,6 +12,7 @@ import type { Corner, Solid } from '@/engine/paint/solid'
 import { type Maker, pick } from '@/game/places/towns'
 import { atDistance, box, crowd, type Draw, drawn, frame, ink, letter, loop, paint, Pile, poly, posed, say, sheet, type Sign, troupe } from '@/scene/kit/kit'
 import { large } from '@/scene/kit/large'
+import { edges } from './draftedge'
 
 const [PAPER, WASH, TONE, LEAD, COAL] = ['#fbf6e8', '#ebe3d0', '#d3cab6', '#a89f8f', '#6d675f'].map(paint)
 const [BLUE, RED] = ['#8fb3df', '#e8928a'].map(paint)
@@ -568,6 +569,7 @@ export const draft: Maker = function* (s, { sound }) {
   memo('no more grid', 14, 0.1, 31, 0.2, 2.6, flat); memo('mistakes go on the right →', 60, 0.1, 30, 0, 3, flat); memo('ask how trees work', -21, 25, -38, EAST, 1.7); memo('door??', -30.6, 5, -139, EAST, 1.6); memo('finish later', -224, 40, -100, EAST, 6); memo('finish later', 224, 44, -100, WEST, 6); memo('etc.', -56, 96, -640, 0, 16); memo('and so on', 60, 110, -640, 0, 14); memo('sky goes here', 40, 300, -900, 0, 46); memo('too many windows', 70, 74, -404 + 3, 0, 4)
   memo('buy milk', 90, 0.1, 78, 0.3, 6, flat, '#b0584e'); memo('NOT A MUG', MUG.x + 70, 0.1, MUG.z - 60, 0.2, 9, flat)
   yield
+  yield* edges(s, desk, signs)
   desk.build(s.root, { near: [140, 420], pale: PALE / 2 })
   yield
 

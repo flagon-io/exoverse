@@ -57,7 +57,9 @@ import { meant } from '@/rules/people/attention'
 import type { Dial } from '@/game/dial'
 import type { Where } from '@/rules/base/answers'
 import type { Bound } from '@/game/voyage'
+import { hold } from '@/rules/places/bounds'
 import { wishes } from '@/engine/base/wishes'
+import { type Emblem, emblem } from '@/scene/kit/emblems'
 
 type Thing = { o: T.Group; kind: string; x: number; z: number; r: number }
 type Act = { x: number; z: number; r: number; hint: string | (() => string); do: () => void; /** On which floor, where there are several. */ y?: number; /** Only small talk, or what the story waits for: see attention.ts. */ idle?: true; due?: true }
@@ -144,7 +146,7 @@ function pushed(walls: Wall[], x: number, z: number, y: number, wide: number): P
 /** Where somebody sits or lies: their hips, which way they look, and where they end up who get up. */
 export type Sat = { x: number; y: number; z: number; yaw: number; lie: boolean; out: Point; /** Whether they have been turned to the front. Then they look where they like. */ set?: boolean }
 /** What a place has of its own, where it isn't like the others: where one comes out, and which way one looks; the way to something, for the mark over it; how far a camera gets; whose hands are tied, and why; and what is left to do when it goes away. */
-export type Own = { /** What one sits on right now. */ sat?: Sat | null; begin?: { x: number; y: number; z: number; yaw: number }; lead?: (me: V3, to: [x: number, z: number, y?: number][]) => [x: number, z: number, y?: number][]; clear?: (p: V3, d: V3, most: number) => number; quiet?: string; keep?: string; over?: () => void; /** How close the haze is right now, where that isn't what it always is. */ dusk?: { near: number; far: number } | null; /** How much lower one's eyes are right now, on a chair. */ low?: number; /** Whether one is where nobody could look at one from behind: in bed, or in a very low corridor. */ lies?: boolean; /** Where nothing grows by itself either, apart from around the middle. */ swept?: (x: number, z: number) => boolean; /** Where one is wanted, for the compass. */ marks?: () => { at: Point; name: string }[] }
+export type Own = { /** How far it goes, where what one sees goes on: see rules/places/bounds.ts. say: what there is to tell whoever flies into it. */ bounds?: { outline: Point[]; say: string }; /** What one sits on right now. */ sat?: Sat | null; begin?: { x: number; y: number; z: number; yaw: number }; lead?: (me: V3, to: [x: number, z: number, y?: number][]) => [x: number, z: number, y?: number][]; clear?: (p: V3, d: V3, most: number) => number; quiet?: string; keep?: string; over?: () => void; /** How close the haze is right now, where that isn't what it always is. */ dusk?: { near: number; far: number } | null; /** How much lower one's eyes are right now, on a chair. */ low?: number; /** Whether one is where nobody could look at one from behind: in bed, or in a very low corridor. */ lies?: boolean; /** Where nothing grows by itself either, apart from around the middle. */ swept?: (x: number, z: number) => boolean; /** Where one is wanted, for the compass. */ marks?: () => { at: Point; name: string }[] }
 /** What a place is made with. */
 function stage(land: Land, seed: number) {
   const root = new T.Group()
@@ -171,7 +173,9 @@ function stage(land: Land, seed: number) {
     me, root, roll, own, things, walls, acts, folk, floors, turns, sky, late, /** One floor over another: how high each of them is at some spot. One stands on the highest that is not over one's head. */ decks, /** Walls that aren't straight: where one ends up. */ pushes, /** What there is to say while one stands in front of nothing. */ hints, /** Who can be hit, and how far off they are. */ shots,
     /** How high it is in here, where there is a roof on all of it. */
     roof: (high: number) => void (ceiling = high), top: () => ceiling,
-    push: (x: number, z: number, y: number, wide: number) => pushes.reduce(([a, b], f) => f(a, b, y, wide), pushed(walls, x, z, y, wide)),
+    push: (x: number, z: number, y: number, wide: number): Point => { const [a, b] = pushes.reduce(([a, b], f) => f(a, b, y, wide), pushed(walls, x, z, y, wide)); return own.bounds ? hold(own.bounds.outline, a, b, wide) : [a, b] },
+    /** Nobody gets past this line, and something they can see stands on it. Every place whose view goes on needs one. */
+    bound: (outline: Point[], say: string) => void (own.bounds = { outline, say }),
     rush: () => quick, hurry: (seconds: number) => void (quick = seconds),
     ease: (seconds: number) => void (quick = Math.max(0, quick - seconds)),
     /** Stands something somewhere. r: how wide it is to whoever walks into it. */
@@ -215,16 +219,17 @@ function stage(land: Land, seed: number) {
       return f
     },
     /** A ring to step through. */
-    portal(x: number, z: number, turn: number, color: string, name: string, go: (how: How) => void, y = 0) {
+    portal(x: number, z: number, turn: number, color: string, name: string, go: (how: How) => void, y = 0, /** The sign of where it goes, and its color. The goo says who runs the gate, and never where to. */ badge?: { of: Emblem; color: string }) {
       const stone = thing((s) => {
         s.add(new T.TorusGeometry(5.6, 0.7, 8, 22).translate(0, 6.2, 0), paint('#6d6590'), 36)
         for (const k of [-1, 1]) s.prism(rect(k * 4.6 - 1.4, -1.1, 2.8, 2.2), 0, 2.2, paint('#544c78'))
       })
       const m = still(new T.ShaderMaterial({ uniforms: { time: { value: roll() * 20 }, tint: { value: paint(color) } }, side: T.DoubleSide, vertexShader: 'varying vec2 at; void main() { at = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: GOO }))
       stone.add(new T.Mesh(new T.PlaneGeometry(10.6, 10.6).translate(0, 6.2, 0), m))
-      const b = board(name, 1.7, '#fff6d8', '#1d1526')
+      const b = board(name, 1.7, badge ? '#1d1526' : '#fff6d8', badge?.color ?? '#1d1526')
       b.position.set(0, 13.6, 0)
       stone.add(b)
+      if (badge) { const e = lit((q) => emblem(badge.of, badge.color)(q, q)); e.scale.setScalar(2.5); e.position.set(0, 17.2, 0); stone.add(e) }
       this.put(stone, x, z, turn, 0, y)
       turns.push((s) => (m.uniforms.time.value += s))
       const [u, v] = [Math.sin(turn), Math.cos(turn)]

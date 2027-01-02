@@ -6,14 +6,19 @@
  *   x < 0  the Late Mile: midnight, raining (exomile.ts)      x > 0  the Lobby: nine in the morning (here)
  *   on the line between them the bar (exobar.ts)              x > 250  Endless August, the fair and the pier (exofair.ts)
  *   z < -250  the Pit and the great stage, under the Booth    z > 60  Backstage (both in exoshow.ts)
+ *   all around it, whatever keeps one in (exoedge.ts)
  */
 import * as T from 'three'
 import { dice } from '@/rules/base/rough'
+import { within } from '@/rules/base/cells'
+import { beyond } from '@/rules/places/bounds'
+import { BOWL, bowlAt, CITY, LOT } from '@/rules/places/allhours'
 import { made } from '@/engine/paint/finishes'
 import type { Corner, Solid } from '@/engine/paint/solid'
 import { bar, ring } from '@/scene/space/surface'
 import { type Maker, pick } from '@/game/places/towns'
 import { encores } from './encore'
+import { edges } from './exoedge'
 import { halfPast } from './exobar'
 import { august } from './exofair'
 import { HANDS } from './exohand'
@@ -54,7 +59,7 @@ export const exo: Maker = function* (s, around) {
   const { sound } = around
   const roll = dice(2026)
   const signs: Sign[] = []
-  const live = troupe(s.root, 520 + HANDS, { dress })
+  const live = troupe(s.root, 580 + HANDS, { dress })
   heavens(s.root)
   const drops = rain(s.root)
   s.turns.push((dt) => { HOURS.hTime.value += dt; drops.visible = s.me.x < 90 && s.me.z < 100 && s.me.z > -320 })
@@ -75,7 +80,7 @@ export const exo: Maker = function* (s, around) {
     box(q, -28, 0, -204, 56, 0.5, 32, walk)
     // the Mile, First Street, and the round place in front of the stage
     q.flat([[-348, -97], [-38, -97], [-38, -147], [-348, -147]], () => y, made('cobbles', '#a49fb8', { size: 2 })); q.flat([[38, -77], [256, -77], [256, -115], [38, -115]], () => y, made('ashlar', '#ecdcc4', { size: 1.5, wear: 1 }))
-    q.flat([[-190, -250], [190, -250], [190, -470], [-190, -470]], () => y, made('hex', '#a898b8', { size: 8 })); q.flat([[-190, 60], [190, 60], [190, 210], [-190, 210]], () => y, made('concrete', '#a8a4b0', { size: 2 }))
+    q.flat([[BOWL.x, LINE.pit], ...Array.from({ length: 25 }, (_, i) => bowlAt(1 + i / 24, 0.5)), [-BOWL.x, LINE.pit]], () => y, made('hex', '#a898b8', { size: 8 })); q.flat([[-LOT.x, 60], [LOT.x, 60], [LOT.x, LOT.to], [-LOT.x, LOT.to]], () => y, made('concrete', '#a8a4b0', { size: 2 }))
     // lanes, and where one crosses
     for (const k of [-19, 19]) for (let z = 50; z > -244; z -= 12) if (Math.abs(z + 128) > 36) q.flat([[k - 0.3, z], [k + 0.3, z], [k + 0.3, z - 6], [k - 0.3, z - 6]], () => y + 0.02, pale)
     for (const z of [-10, -84, -168, -236]) for (let x = -36; x < 36; x += 4.6) if (Math.abs(x + 1.1) > 2.4) q.flat([[x, z + 4], [x + 2.4, z + 4], [x + 2.4, z - 4], [x, z - 4]], () => y + 0.03, pale)
@@ -185,6 +190,8 @@ export const exo: Maker = function* (s, around) {
   yield
   yield* backstage(s, around, show, signs, live)
   yield
+  yield* edges(s, around, show, fair, signs)
+  yield
   skyline(far)
   yield
 
@@ -199,6 +206,10 @@ export const exo: Maker = function* (s, around) {
   people.walk([[-58, 0, -84], [-30, 0, -84], [36, 0, -84], [120, 0, -88], [240, 0, -88], [300, 0, -90], [300, 0, -104], [240, 0, -104], [120, 0, -108], [36, 0, -88], [-30, 0, -80]], 15); people.walk([[-36, 0, -10], [40, 0, -10], [40, 0, -13], [-36, 0, -13]], 5); people.walk([[-36, 0, -168], [40, 0, -168], [40, 0, -171], [-36, 0, -171]], 4)
   people.walk([[280, 0, 90], [280, 0, -150], [296, 0, -150], [296, 0, 20], [288, 0, 90]], 10); people.walk([[342, 0, 86], [342, 0, -140], [330, 0, -100], [336, 0, 20]], 6)
   people.walk([[412, 6, -88], [628, 6, -88], [628, 6, -104], [412, 6, -104]], 8)
+  yield
+  // around the Pit under the seats, behind the stage, and back and forth over the lot
+  for (const k of [-1, 1]) people.walk([[k * 158, 0, -268], [k * 160, 0, -404], [k * 152, 0, -446], [k * 156, 0, -404], [k * 153, 0, -268]], 9)
+  people.walk([[-120, 0, -462], [-60, 0, -500], [60, 0, -500], [120, 0, -462], [60, 0, -503], [-60, 0, -503]], 5); people.walk([[-6, 0, 100], [-60, 0, 124], [-130, 0, 128], [-60, 0, 130], [0, 0, 126], [70, 0, 130], [140, 0, 140], [70, 0, 126], [8, 0, 104]], 9); people.walk([[-120, 0, 164], [0, 0, 160], [120, 0, 168], [0, 0, 166]], 6)
   yield
   // queues, for things that ended. They fold back and forth, and nobody minds
   for (let i = 0; i < 4; i++) for (let k = 0; k < 7; k++) people.stand(SIDE + 35 + k * 4.8, 0.6, -39 + i * 14 + (roll() - 0.5), i % 2 ? WEST : EAST)
@@ -312,12 +323,21 @@ function skyline(p: Pile) {
   const put = (x: number, z: number, h: number, looks: Look[], n: number) => { const [w, d] = [34 + roll() * 34, 34 + roll() * 30]; p.put(tower(w, d, h, looks[n % looks.length], n, n), x, 0, z, (Math.floor(roll() * 3) - 1) * 0.12) }
   let n = 0
   // midnight goes on to the left of the Mile, and behind the houses on its north side
-  for (let i = 0; i < 30; i++) { const [a, r] = [(i % 15) / 15, 1 + Math.floor(i / 15)]; const x = -150 - a * 460 - (r - 1) * 40; const z = i % 2 ? -260 - roll() * 60 - r * 60 : 40 + roll() * 70 + r * 40; put(x, z, 130 + roll() * 210 + r * 40, LATE, n++) }
+  for (let i = 0; i < 30; i++) { const [a, r] = [(i % 15) / 15, 1 + Math.floor(i / 15)]; const x = -150 - a * 460 - (r - 1) * 40; const z = i % 2 ? -260 - roll() * 60 - r * 60 : 40 + roll() * 70 + r * 40; if (x > (z < 0 ? -262 : -204)) continue; put(x, z, 130 + roll() * 210 + r * 40, LATE, n++) }
   for (let i = 0; i < 9; i++) put(-480 - (i % 3) * 70, -250 + i * 34, 180 + roll() * 220, LATE, n++)
   // the morning has the taller ones, since somebody could see what they were doing
-  for (let i = 0; i < 9; i++) put(172 + (i % 3) * 30 - (i > 5 ? 8 : 0), 96 + (i % 3) * 46 + Math.floor(i / 3) * 56, 150 + roll() * 190, MORNING, n++)
-  for (const [x, z, h] of [[190, -4, 170], [226, 24, 210], [180, 44, 250], [226, -24, 130], [150, -196, 230], [196, -190, 180], [232, -214, 150], [212, 78, 160]]) put(x, z, h, MORNING, n++)
+  for (const [x, z, w, h] of [[188, 4, 62, 210], [187, 62, 56, 250], [192, 120, 52, 180], [191, 176, 56, 290], [193, 236, 60, 220], [162, -196, 66, 230]]) p.put(tower(w, w - 8, h, MORNING[n % 4], n, n++), x, 0, z)
+  // and everything lower in between, in blocks, so that from above it is a city as well
+  for (let i = -15; i <= 6; i++) for (let j = -17; j <= 10; j++) {
+    const [x, z] = [i * 62 + 31, j * 62 - 60]
+    const far_ = Math.hypot(x, z + 130)
+    if (x > 216 && z > -560) continue
+    if (far_ > 900 || within(CITY, [x, z]) || beyond(CITY, x, z) < 36) continue
+    p.put((q) => box(q, -25, 0.5, -25, 50, 0.7, 50, paint('#c4bcc8'), false), x, 0, z)
+    const many = far_ > 620 ? 1 : 1 + Math.floor(roll() * 2)
+    for (let k = 0; k < many; k++) { const w = many > 1 ? 20 : 34 + roll() * 10; p.put(tower(w, 30 + roll() * 12, 26 + roll() * 46, (x < 0 ? LATE : MORNING)[n % 3], n * 3, (n * 4) % 24 + (n % 2) * 3), x + (many > 1 ? (k - 0.5) * 24 : 0), 1, z); n++ }
+  }
   // behind the stage, and beyond what is stacked up behind it
   for (let i = 0; i < 26; i++) { const a = -1.25 + (i / 25) * 2.5; const r = 640 + (i % 3) * 120; put(Math.sin(a) * r, -330 - Math.cos(a) * r * 0.8, 150 + ((i * 7) % 5) * 55 + roll() * 60, [...LATE, MORNING[1]], n++) }
-  for (let i = 0; i < 18; i++) { const a = -1.4 + (i / 17) * 2.5; const r = 420 + (i % 2) * 130; put(Math.sin(a) * r, 120 + Math.cos(a) * r, 120 + roll() * 170, [LATE[0], LATE[1], MORNING[0]], n++) }
+  for (let i = 0; i < 18; i++) { const a = -1.4 + (i / 17) * 2.5; const r = 420 + (i % 2) * 130; if (Math.sin(a) * r > 210) continue; put(Math.sin(a) * r, 120 + Math.cos(a) * r, 120 + roll() * 170, [LATE[0], LATE[1], MORNING[0]], n++) }
 }

@@ -20,8 +20,8 @@ export function* country(s: Stage, make: { lolly: (i: number) => Draw; drop: (i:
   const all = horizon(s.high)
   const wet = (x: number, z: number, more: number) => POOLS.some(([a, b, r]) => Math.hypot(a - x, b - z) < r + more)
   const lived = (x: number, z: number, more: number) => VILLAGES.some(([a, b, n]) => Math.hypot(a - x, b - z) < 40 + n * 9 + more)
-  /** Past the town, and the back of the cliff. */
-  const out = (x: number, z: number, more = 0) => Math.hypot(x, z + 120) > 400 + more && !(z < -200 && Math.hypot(x, z + 286) < 280 + more)
+  /** Past the railway around the town, and the back of the cliff. */
+  const out = (x: number, z: number, more = 0) => Math.hypot(x, z + 120) > 448 + more && !(z < -200 && Math.hypot(x, z + 286) < 280 + more)
 
   const flat = new Pile()
   for (const [x, z, r] of POOLS) {

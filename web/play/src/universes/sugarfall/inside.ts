@@ -14,6 +14,7 @@ import { can, orb } from '@/scene/kit/exoparts'
 import { atDistance, box, crowd, type Draw, letter, loop, paint, Pile, poly, posed, say, type Sign, troupe, vivid } from '@/scene/kit/kit'
 import { large } from '@/scene/kit/large'
 import { country } from './country'
+import { edges } from './sugaredge'
 
 const [PINK, WHITE, RED, MINT, GINGER, CHOCO, LEMON, LILAC, SKY, SODA, FOAM, CREAM, WAFER] = ['#ff7ab5', '#fffaf2', '#e8384f', '#7fe8c4', '#c07a42', '#6e3b28', '#ffd05c', '#a98bff', '#7ac8ff', '#4fd8e4', '#e6fdff', '#ffe9c8', '#e8b878'].map(paint)
 const CANDY = [RED, PINK, MINT, LEMON, LILAC, SKY]
@@ -338,7 +339,12 @@ export const sugarfall: Maker = function* (s, { sound }) {
   for (let i = 0; i < 6; i++) { const a = 0.52 + i * 1.047; const [x, z] = [Math.sin(a) * 27, SQUARE.z + Math.cos(a) * 27]; if (Math.abs(x) < 12) continue; east.put((q) => { can(q, 0, 0, 0, 0.6, 2.8, WHITE, 8); q.add(new T.CylinderGeometry(2.6, 2.6, 0.6, 18).translate(0, 3, 0), CHOCO, 40); q.add(new T.CylinderGeometry(2.4, 2.4, 0.3, 18).translate(0, 3.4, 0), PINK, 40); for (let k = 0; k < 3; k++) { const [u, v] = turned(0, 0, k * 120, [0, 4]); can(q, u, 0, v, 1.1, 1.9, CANDY[(k + i) % 6], 12) } bar(q, [0, 3, 0], [0, 10, 0], 0.24, WHITE); q.add(new T.ConeGeometry(5, 2.4, 10).translate(0, 10.8, 0), CANDY[i], 30) }, x, 0.1, z); s.wall(x, z, 4, 4, 9) }
   yield
   // hills of ice cream, all around, that never quite melt
-  for (const [x, z, r, c] of [[-250, -210, 74, [PINK, CREAM, MINT]], [-300, -70, 60, [CREAM, CHOCO, PINK]], [280, -60, 66, [MINT, PINK, WHITE]], [300, -230, 84, [CREAM, PINK, LILAC]], [-240, 130, 50, [LILAC, WHITE]], [250, 120, 56, [PINK, LEMON]], [-190, -420, 90, [WHITE, MINT, CHOCO]], [220, -430, 96, [PINK, WHITE, CREAM]], [30, 260, 60, [MINT, WHITE]]] as const) { far.put(sundae(r, [...c], r), x, -4, z); s.pushes.push((a, b, _, wide) => { const [u, v] = [a - x, b - z]; const d = Math.hypot(u, v); return d < r + wide ? [x + (u / (d || 1)) * (r + wide), z + (v / (d || 1)) * (r + wide)] : [a, b] }) }
+  const HILLS = [[-250, -210, 74, [PINK, CREAM, MINT]], [-300, -70, 60, [CREAM, CHOCO, PINK]], [280, -60, 66, [MINT, PINK, WHITE]], [300, -230, 84, [CREAM, PINK, LILAC]], [-240, 130, 50, [LILAC, WHITE]], [250, 120, 56, [PINK, LEMON]], [-190, -420, 90, [WHITE, MINT, CHOCO]], [220, -430, 96, [PINK, WHITE, CREAM]], [30, 222, 56, [MINT, WHITE]]] as const
+  for (const [x, z, r, c] of HILLS) { far.put(sundae(r, [...c], r), x, -4, z); s.pushes.push((a, b, _, wide) => { const [u, v] = [a - x, b - z]; const d = Math.hypot(u, v); return d < r + wide ? [x + (u / (d || 1)) * (r + wide), z + (v / (d || 1)) * (r + wide)] : [a, b] }) }
+  yield
+
+  yield* edges(s, far, signs, (x, z, r) => !HILLS.some(([a, b, k]) => Math.hypot(a - x, b - z) < k + r + 4) && !(z < -214 && Math.hypot(x, z + 286) < 285 + r) && !(Math.abs(x) < 96 + r && z < 96 + r)
+    && !(x > 90 && x < 220 + r && Math.abs(z + 206) < 80 + r) && !RIVER.slice(1).some((b, i) => { const a = RIVER[i]; return Array.from({ length: 9 }, (_, k) => k / 8).some((k) => Math.hypot(a[0] + (b[0] - a[0]) * k - x, a[1] + (b[1] - a[1]) * k - z) < r + 16) }))
   yield
 
   // ---------- who is about ----------

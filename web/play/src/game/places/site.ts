@@ -3,6 +3,8 @@
  * ladder, and on it a large sign, scaffolds, cones that float off, a crew on its lunch break, a mailbox for ideas and two doors. A place
  * gives what is its own, and `set` puts up the rest. How to add one: docs/worlds.md, "Under construction".
  */
+import { round as around } from '@/rules/places/bounds'
+import { BLUE } from '@/rules/things/fluids'
 import * as T from 'three'
 import { rect } from '@/rules/home/house'
 import { dice } from '@/rules/base/rough'
@@ -234,6 +236,7 @@ export function set(s: Stage, a: Around, w: Works, o: Setting) {
   const live = troupe(s.root, 60, { dress })
   const people = crowd(s, live, { seed: 7 + w.id.length })
   wall(s, s.root, o.sky)
+  s.bound(around(0, SET.z, SET.r, 48), 'The sky is painted on. It is still wet, too')
 
   // the painter, as far up as the sky goes
   const top = o.sky.until(o.painter)
@@ -305,8 +308,8 @@ export function set(s: Stage, a: Around, w: Works, o: Setting) {
 
   // ---------- the doors: home, which stays where it was put, and on to the next, for which nobody asks anything ----------
   const next = nextTo(w.id)
-  s.portal(-20, 44, Math.PI, '#2fc4b2', 'Home', (how) => a.home(how))
-  if (next) s.portal(20, 44, Math.PI, '#ffffff', next.name, (how) => a.go({ space: next.id, site: next.id }, how))
+  s.portal(-20, 44, Math.PI, BLUE.color, 'Home', (how) => a.home(how), 0, { of: 'home', color: '#2fc4b2' })
+  if (next) s.portal(20, 44, Math.PI, BLUE.color, next.name, (how) => a.go({ space: next.id, site: next.id }, how), 0, { of: 'works', color: '#ffffff' })
   if (next) signs.push({ text: 'STAFF, AND WHOEVER ELSE', high: 1.3, ink: '#2a2733', under: '#ffc93a', at: [20, 1.4, 42.8], turn: Math.PI, most: 11 })
 
   // ---------- the stage door: a ship comes down outside of the sky, and whoever was in it wants in ----------

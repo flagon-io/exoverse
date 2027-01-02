@@ -9,6 +9,8 @@ import { rect, turned } from '@/rules/home/house'
 import type { Shape } from '@/scene/people/aliens'
 import { made } from '@/engine/paint/finishes'
 import type { How } from '@/game/portal'
+import { BLUE } from '@/rules/things/fluids'
+import type { Emblem } from '@/scene/kit/emblems'
 import { earn } from '@/state/purse'
 import type { Corner } from '@/engine/paint/solid'
 import { bar, ring } from '@/scene/space/surface'
@@ -17,6 +19,7 @@ import type { Bound } from '@/game/voyage'
 import { can, orb } from '@/scene/kit/exoparts'
 import { atDistance, box, crowd, type Draw, letter, loop, paint, Pile, poly, posed, say, sheet, type Sign, troupe, vivid } from '@/scene/kit/kit'
 import { large } from '@/scene/kit/large'
+import { edges } from './plazaedge'
 import { BRIGHT, EMBLEMS, folly, inside, RIDES, unit } from './plazaparts'
 
 const C = -112
@@ -46,7 +49,7 @@ export const plaza: Maker = function* (s, around) {
   // ---------- the ground ----------
   ground.put((q, f) => {
     const y = () => 0.12
-    q.flat(ring(72, 470).map(([x, z]) => [x, z + C] as [number, number]), () => 0.04, paint('#5a4a92'))
+    q.flat(ring(72, 640).map(([x, z]) => [x, z + C] as [number, number]), () => 0.04, paint('#5a4a92'))
     q.flat(ring(72, 154).map(([x, z]) => [x, z + C] as [number, number]), y, made('ashlar', '#cbbfe6', { size: 2.5 }))
     // a star on the floor, and the rings that go around it
     for (const [r, c] of [[72, PALE], [68, LILAC], [66, paint('#ddd2f2')]] as const) q.flat(ring(72, r).map(([x, z]) => [x, z + C] as [number, number]), () => 0.14 + (72 - r) * 0.004, c)
@@ -289,17 +292,17 @@ export const plaza: Maker = function* (s, around) {
   for (let i = 0; i < 11; i++) { const c = 'ZORBO PLAZA'[i]; if (c === ' ') continue; const a = Math.PI + (5 - i) * 0.105 + Math.sign(5 - i) * 0.24; const [x, , z] = on(131, a); signs.push({ text: c, high: 27, ink: ['#ff6fb4', '#ffc93a', '#3fd6e0'][i % 3], at: [x, 92, z], turn: inward(a) }); back.put((q) => { bar(q, [0, -14, -3], [0, 8, -3], 0.8, STEEL); bar(q, [-6, -6, -3], [6, -6, -3], 0.5, STEEL) }, x, 90, z, inward(a)) }
   yield
 
-  // ---------- the rings to step through, all along the back ----------
-  const ways: [string, string, (how: How) => void][] = [['Home', '#2fc4b2', home], ['Exo', '#5cc8ff', (how) => go({ space: 'exo', site: 'exo' }, how)], ['Sugarfall', '#ff7ab5', (how) => go({ space: 'candy', site: 'sugarfall' }, how)], ['The First Draft', '#e9e0ca', (how) => go({ space: 'draft', site: 'draft' }, how)], ['Twin Dunes', '#ffb84a', (how) => go({ space: 'twindunes', site: 'dunes' }, how)], ['The Last Stop', '#ff6a3a', (how) => go({ space: 'diner', site: 'laststop' }, how)], ['Next Thursday', '#a06fae', (how) => go({ space: 'thursday', site: 'thursday' }, how)]]
-  ways.forEach(([name, color, to], i) => {
+  // ---------- the rings to step through, all along the back. They are blue, as every gate is that the Office has signed for ----------
+  const ways: [string, string, Emblem, (how: How) => void][] = [['Home', '#2fc4b2', 'home', home], ['Exo', '#ffe08a', 'exo', (how) => go({ space: 'exo', site: 'exo' }, how)], ['Sugarfall', '#ff7ab5', 'sugarfall', (how) => go({ space: 'candy', site: 'sugarfall' }, how)], ['The First Draft', '#e9e0ca', 'draft', (how) => go({ space: 'draft', site: 'draft' }, how)], ['Twin Dunes', '#ffb84a', 'dunes', (how) => go({ space: 'twindunes', site: 'dunes' }, how)], ['The Last Stop', '#ff6a3a', 'laststop', (how) => go({ space: 'diner', site: 'laststop' }, how)], ['Next Thursday', '#c89ae0', 'thursday', (how) => go({ space: 'thursday', site: 'thursday' }, how)]]
+  ways.forEach(([name, color, of, to], i) => {
     const a = ((i - 3) / 3) * 0.92
     const [x, z] = [Math.sin(a) * 84, C - Math.cos(a) * 84]
-    s.portal(x, z, -a, color, name, to)
+    s.portal(x, z, -a, BLUE.color, name, to, 0, { of, color })
     back.put((q) => { can(q, 0, 0, 0, 9, 0.5, paint(color), 24); can(q, 0, 0.5, 0, 8, 0.2, WHITE, 24); for (const k of [-8, 8]) { can(q, k, 0, 1, 0.8, 5, DEEP, 10); orb(q, k, 5.7, 1, 1, paint(color), 10) } }, x, 0.1, z, -a)
     for (const k of [-8, 8]) s.wall(x + k * Math.cos(-a) + Math.sin(-a), z - k * Math.sin(-a) + Math.cos(-a), 1.6, 1.6, 6)
   })
   signs.push({ text: 'DEPARTURES', high: 5.4, ink: '#fff6ff', under: '#2a2050', at: [0, 24.6, C - 91.4], most: 40 })
-  s.portal(on(129, Math.PI)[0], on(129, Math.PI)[2], 0, '#c08bff', 'Anywhere at all', (how) => go(pick<Bound>([{ space: 'mars', site: 'jezero' }, { space: 'mercury', site: 'mercury' }, { space: 'pluto', site: 'pluto' }, { space: 'trappiste' }, { space: 'keplerb' }, { space: 'moon', site: 'tycho' }]), how), 57)
+  s.portal(on(129, Math.PI)[0], on(129, Math.PI)[2], 0, BLUE.color, 'Anywhere at all', (how) => go(pick<Bound>([{ space: 'mars', site: 'jezero' }, { space: 'mercury', site: 'mercury' }, { space: 'pluto', site: 'pluto' }, { space: 'trappiste' }, { space: 'keplerb' }, { space: 'moon', site: 'tycho' }]), how), 57, { of: 'anywhere', color: '#c08bff' })
   back.put((q, f) => { box(q, -32, 0, -4, 64, 19, 1, INK); for (let i = 0; i < 60; i++) { const [x, y] = [((i * 37) % 60) - 30, 1.5 + ((i * 23) % 16)]; const r = 0.2 + (i % 4) * 0.12; q.triangles([[x - r, y, -2.9], [x + r, y, -2.9], [x, y + r * 1.8, -2.9]], paint(BRIGHT[i % 8])) } f.line([-32, 0.2, -2.9], [32, 0.2, -2.9]) }, 0, 57, C - 136)
   s.act(0, C - 118, 5, 'E: read the small print', () => say('“Anywhere at all” means anywhere at all. The mall is not liable for all'), 57)
   yield
@@ -447,8 +450,10 @@ export const plaza: Maker = function* (s, around) {
   for (const x of [-24, 24]) { far.put((q) => bar(q, [0, 0, 0], [0, 9, 0], 0.5, INK), x, 0, 43.9); s.wall(x, 43.9, 1, 1, 9) }
   s.act(-24, 44, 7, 'E: try to remember where you parked', () => say(pick(['It was the row with the green one. All of them have a green one', 'You came by portal. You feel very clever for a moment', 'Somebody is asleep in the space you are thinking of'])))
   const looks = [['#8f7fd0', '#ff8fc4', '#5fd8e0'], ['#5fb8c8', '#ffd45c', '#ff7a9a'], ['#ff9a6a', '#8f6fd0', '#7be0a0'], ['#d98be0', '#5f8fe0', '#ffd45c'], ['#6fc89a', '#ff8a5c', '#a98bff']]
-  for (let i = 0; i < 17; i++) { const a = 0.95 + (i / 16) * (Math.PI * 2 - 1.9); const r = 214 + (i % 3) * 52; const h = [150, 230, 185, 280, 170, 210, 250][i % 7]; far.put(folly(i % 6, h, 17 + (i % 4) * 4, looks[i % 5], i * 13 + 5), Math.sin(a) * r, 0, C + Math.cos(a) * r, a); s.wall(Math.sin(a) * r, C + Math.cos(a) * r, 40, 40, 120) }
-  for (let i = 0; i < 22; i++) { const a = 0.6 + (i / 21) * (Math.PI * 2 - 1.2); const r = 380 + (i % 3) * 70; far.put(folly((i * 5 + 2) % 6, 120 + ((i * 53) % 190), 22 + (i % 3) * 6, looks[(i * 2 + 1) % 5], i * 7 + 90), Math.sin(a) * r, 0, C + Math.cos(a) * r, a) }
+  for (let i = 0; i < 17; i++) { const a = 0.95 + (i / 16) * (Math.PI * 2 - 1.9); const r = 290 + (i % 3) * 38; const h = [150, 230, 185, 280, 170, 210, 250][i % 7]; far.put(folly(i % 6, h, 17 + (i % 4) * 4, looks[i % 5], i * 13 + 5), Math.sin(a) * r, 0, C + Math.cos(a) * r, a) }
+  for (let i = 0; i < 22; i++) { const a = 0.6 + (i / 21) * (Math.PI * 2 - 1.2); const r = 430 + (i % 3) * 60; far.put(folly((i * 5 + 2) % 6, 120 + ((i * 53) % 190), 22 + (i % 3) * 6, looks[(i * 2 + 1) % 5], i * 7 + 90), Math.sin(a) * r, 0, C + Math.cos(a) * r, a) }
+  yield
+  yield* edges(s, far, shine, signs)
   yield
 
   // ---------- and who is here: everybody ----------
