@@ -3834,6 +3834,9 @@
   "moment/door-range": 1,
   "moment/door-seat": 1,
   "moment/door-dock": 1,
+  "moment/the-window": 1,
+  "moment/window-door": 1,
+  "moment/window-lowered": 1,
   "soup/oldmars": 1,
   "soup/proximab": 1,
   "soup/trappiste": 1,
@@ -8429,17 +8432,24 @@
    "id": "gone",
    "chapter": "The lab",
    "name": "Nobody of that name",
-   "say": "It is morning, and nobody is at the fence.",
+   "say": "It was a long way home, and she talked about the soup. Now it is late, whatever the clock says.",
    "after": [
     "weekend"
    ],
    "steps": [
     {
+     "say": "You have been up for a very long time. Lie down",
+     "on": [
+      "gone:night"
+     ],
+     "then": "In the morning the street is empty"
+    },
+    {
      "say": "Go out to the front of your house. Something shiny hangs on the fence",
      "on": [
       "gone:hat"
      ],
-     "then": "Her hat. She doesn’t take it off, not even for photos. On the street are the marks of heavy tires, and they begin and end right here"
+     "then": "Her hat. She never took it off, not even for photos. On the street are the marks of heavy tires, and they begin and end right here"
     },
     {
      "say": "Somebody from the government is standing on the sidewalk. Ask where she is",
@@ -8453,7 +8463,7 @@
      "on": [
       "gone:book"
      ],
-     "then": "Her notebook. On the cover it says NOT FOR THEM, and under that, smaller: for you. She must have put it there while they were already coming up the street"
+     "then": "Her notebook. On the cover it says NOT FOR THEM, and under that, smaller: for you. So that was what she straightened"
     }
    ],
    "pays": {
@@ -8473,7 +8483,7 @@
    ],
    "from": "Tilda’s notebook",
    "hello": [
-    "Page 1. “If you are reading this, I’m not at the fence. Don’t look for my house, you won’t find it. If it was a gray car, that is the Office, and I know how to talk to them. If it wasn’t, somebody else has me. And don’t come after me with that gun. It isn’t good enough yet. Make it better.”",
+    "Page 1. “If you are reading this, I’m not at the fence. Don’t look for my house, you won’t find it. If they wore long coats, that is the Office, and I know how to talk to them. They mean well, and they write everything down. And don’t come after me with that gun. It isn’t good enough yet. Make it better.”",
     "“The tarpaulin. I have never dared to finish what is behind it. But you bring things back. So: NOW.”",
     "“Take a jacket. And pull at the left corner, there is a nail in the right one.”"
    ],
@@ -10320,6 +10330,10 @@
     [
      "laundry",
      "laundry"
+    ],
+    [
+     "gone",
+     "gone:night"
     ]
    ],
    "add": "Queen bed"

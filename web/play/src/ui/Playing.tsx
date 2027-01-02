@@ -24,7 +24,7 @@ import { TillView } from '@/ui/hud/AtTill'
 import { useTill } from '@/state/till'
 
 export function HudView(ways: Ways) {
-  const { talk, film, letter, over, driving, caught, coming, spot, job, pad, notes, caption, big, air, lot, place, reading, space, flight } = useHud()
+  const { talk, film, asks, letter, over, driving, caught, coming, spot, job, pad, notes, caption, big, air, lot, place, reading, space, flight } = useHud()
   const { cash } = usePurse()
   const { metric, spot: exact } = useWishes()
   const sells = !!useTill().open
@@ -93,7 +93,8 @@ export function HudView(ways: Ways) {
           )}
           {!caught && !pad && !space && !sells && <p className="start">Click to look around with the mouse. <kbd>Esc</kbd> to pause and decide where to go.</p>}
           {sells && !letter && <TillView />}
-          {film !== null && <p className="passes" {...hold('Space')}><span className="keyed"><Heard>Hold Space to skip</Heard></span><span className="thumbed">Hold here to skip</span><i style={{ scale: `${film} 1` }} /></p>}
+          {asks && <div className="choices">{asks.map((a) => <button key={a.code} {...hold(a.code)}><Cap of={a.code} />{a.name}</button>)}</div>}
+          {film !== null && !asks && <p className="passes" {...hold('Space')}><span className="keyed"><Heard>Hold Space to skip</Heard></span><span className="thumbed">Hold here to skip</span><i style={{ scale: `${film} 1` }} /></p>}
           {letter ? <LetterCard /> : talk ? <TalkBox /> : <Belt />}
           <Touch />
         </>

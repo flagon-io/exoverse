@@ -91,7 +91,7 @@ import { reel } from '@/game/hands/tipsy'
 import { startLab } from '@/game/work/lab'
 import { startDecor } from '@/scene/things/decor'
 import { startDoorstep } from '@/game/work/doorstep'
-import { hides, hostedBy, playing as watching, roll } from './moments'
+import { hides, hostedBy, lens, playing as watching, presses, roll } from './moments'
 import { hearWith, play as hoot } from '@/engine/sound/noises'
 import { has as owns, startPerks } from '@/game/hands/perks'
 import { startLift } from '@/game/hands/lift'
@@ -524,6 +524,8 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   let real: Outside | null = null
   let under = NaN // the longitude that the weather is from
   let change = 0
+  /** Whether it was night for somebody who was asleep, a picture ago. */
+  let wasLate = false
   let east = -new Date().getTimezoneOffset() / 4 // degrees
   let icy = false // where snow never goes away
   let heard = false // whether the weather is known by now
@@ -563,7 +565,8 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       call<Outside>('GET', `/api/world/weather?e=${at.e}&s=${at.s}`).then((o) => { if (from === under) real = o }, (e: Error) => { console.warn(e.message); if (!real) change = Math.min(change, 20) }).finally(() => (heard = true))
     }
     // a place with a moment of its own has the weather for it: no tower throws a shadow under a gray sky
-    const asked = stops.sun() === null ? staged(myself()?.dev).weather : 'clear'
+    const late = chores.night()
+    const asked = stops.sun() === null && !late ? staged(myself()?.dev).weather : 'clear'
     const live = asked === 'auto'
     outside = live ? (real?.sky ?? 'clear') : asked
     const cloud = live && real ? real.cloud : { clear: 0.2, cloudy: 0.9, fog: 0.6, rain: 0.95, snow: 0.9 }[outside]
@@ -581,7 +584,8 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       const spot = earthAt(stand, ...hood.over(x, z))
       east = spot.lon
       icy = spot.lat < -60
-      tickDaylight(stops.sun() ?? staged(myself()?.dev).hours, spot.lat, spot.lon, frameAt(spot.lat, spot.lon, stand.turn), seconds, travelling())
+      tickDaylight(stops.sun() ?? (late ? 'night' : staged(myself()?.dev).hours), spot.lat, spot.lon, frameAt(spot.lat, spot.lon, stand.turn), seconds, travelling() || late !== wasLate)
+      wasLate = late
     }
     sky.light(d)
     sky.cover(now.cloud)
@@ -936,7 +940,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     }
     if (hud().over) return
     // while something plays by itself there is only one key
-    if (watching()) return void (e.code === 'Space' && (held.add(e.code), e.preventDefault(), e.stopImmediatePropagation()))
+    if (watching()) return void (presses(e.code) || e.code === 'Space' && (held.add(e.code), e.preventDefault(), e.stopImmediatePropagation()))
     if (hud().talk && e.code === 'Enter') return void answer('KeyE')
     if (e.code === 'KeyH' && driving) return sound.horn(true)
     if (!e.repeat && (!e.ctrlKey || MOVES.includes(e.code))) act(e.code)
@@ -991,7 +995,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const down = (e: PointerEvent) => {
     if (trip) return
     sound.wake()
-    if (locked() && watching()) return
+    if (locked() && watching()) return void presses('KeyE')
     if (locked() && !driving && !ghost && !sail.aboard() && (hud().talk || hud().letter)) return act('KeyE')
     if (locked() && !driving && !sail.aboard() && tools().hand === 'portalgun' && e.button === 2) return turnDial()
     if (locked() && ghost && !driving && tools().hand === 'portalgun') return void click()
@@ -1412,6 +1416,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     light.intensity = aloft ? 0 : driving ? (beams ? 7 * daylight().dark : 0) : torch ? 5 * Math.max(0.35, daylight().dark) : 0
     if (!film && !driving && !aloft) wide = Math.max(18, Math.min(125, wide + puddles.lens()))
     if (!behind && !film) wide *= stores.zoom()
+    if (film) wide = lens() ?? wide
     wide = upright(wide, v.eyes.aspect)
     if (Math.abs(fov - wide) > 0.02) {
       fov = fov ? fov + (wide - fov) * (1 - Math.exp(-4 * seconds)) : wide

@@ -12,6 +12,7 @@ import { MIDDLE } from '@/scene/things/guns/clench'
 import { fist } from '@/game/hands/guns/hold'
 import { lift, still } from '@/scene/earth/land'
 import { me } from '@/state/me'
+import { lens } from '@/game/moments'
 import type { Grasp, Person } from '@/scene/people/person'
 import { pen, Solid } from '@/engine/paint/solid'
 import type { Sound } from '@/engine/sound/sound'
@@ -249,10 +250,13 @@ export function startHand(root: () => T.Object3D, sound?: Pick<Sound, 'gun'>, no
         // in a narrow window the edge of the picture is closer: farther out and lower, so that the middle stays free
         const near = Math.max(0.3, Math.min(1, innerWidth / innerHeight / 1.4))
         const hangs = isCutter ? LOW : HELD
+        // through a longer lens it would be larger than the street: so much farther off it is as large as ever
+        const film = lens()
+        const deep = film ? Math.tan((wishes().view * Math.PI) / 360) / Math.tan((film * Math.PI) / 360) : 1
         is.position.set(
-          hangs.x * near ** 0.6 + trail.x * 0.42 + Math.sin(stride) * 0.014 * walks + Math.sin(time * 71) * shakes,
+          hangs.x * near ** 0.6 * (film ? 1.5 : 1) + trail.x * 0.42 + Math.sin(stride) * 0.014 * walks + Math.sin(time * 71) * shakes,
           hangs.y - (1 - near) * 0.24 + sway - trail.y * 0.3 - Math.abs(Math.cos(stride)) * 0.022 * walks - (1 - comes) * 0.34 + Math.sin(time * 83) * shakes,
-          hangs.z + kick * (isGun || isBlaster || isCutter ? 0.07 : 0.08) + k * 0.05 - (1 - near) * 0.5,
+          hangs.z * deep + kick * (isGun || isBlaster || isCutter ? 0.07 : 0.08) + k * 0.05 - (1 - near) * 0.5,
         ).applyQuaternion(q).add(at as unknown as T.Vector3)
         // it points a little to the middle, where one looks, and so one sees its side
         if (isGun || isBlaster || isCutter) q.multiply(new T.Quaternion().setFromEuler(new T.Euler((isCutter ? 0.14 : 0) + (calm ? 0.3 : 1) * Math.min(1.6, kick) * 0.13 - (1 - comes) * 0.9 - trail.y * 0.7 + Math.cos(stride * 2) * 0.008 * walks, (isCutter ? 0.06 : 0.2) - trail.x * 0.8, (isCutter ? 0 : 0.03) + trail.x * 0.9 + Math.sin(stride) * 0.018 * walks, 'YXZ')))

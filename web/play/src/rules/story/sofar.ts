@@ -25,7 +25,7 @@ export const BEATS: Beat[] = [
   { after: 'far', say: 'You followed prints of street shoes across the moon. Whoever wears them listens to the sky up there, and used to own your ship. What nobody picks up, they said, goes to a counter.' },
   { after: 'layover', say: 'The counter is at the Layover, a rest stop behind the moon, and nobody in it is from earth. They have had blue portals for nine million years, and fought a war over who may open one. Since then only their government may. They watch us, because people do war as well. The clerk is one of them.' },
   { after: 'claim', say: 'The nine copies are half of a claim ticket, and the signs mean NOT PICKED UP. Fifty thousand years ago a child from out there left a sock to dry. You have it in your pocket now. The child is still out somewhere, with one shoe on.' },
-  { after: 'gone', say: 'Tilda is gone. Somebody took her in the night. Her hat was on your fence, and under it her notebook, for you.' },
+  { after: 'gone', say: 'Tilda is gone. Two people in long coats took her away in the night, and you saw it from your window. Her hat was on your fence, and under it her notebook, for you.' },
   { after: 'ring', say: 'You took off the tarpaulin, and turned on the machine. Behind it was a gate that she never dared to finish. You finished it, with the third blue stone. It goes to the moon.' },
   { after: 'dust', say: 'You went out to ask around, for Tilda and for the child. On Mars you found an old inn with its lamp lit and the soup on, and nobody in.' },
   { after: 'downstairs', say: 'You put something that you loved into blue, and it turned red. Red goes down, to a very polite hell. So blue isn’t the only color. Nobody out there knows that.' },

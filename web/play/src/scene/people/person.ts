@@ -902,7 +902,7 @@ export function buildPerson(paper: string, one: number | Looks | Role = 0, mood?
   const bright = (c: T.Color) => c.getHSL({ h: 0, s: 0, l: 0 }).l
   const [skin, hair, shoes, shirt] = [L.skin, L.hair, L.shoes, L.topColor].map(lit)
   const paints: Record<Paint, T.Color> = {
-    skin, hair, shoes, shirt, trousers: lit(L.bottomColor), hat: lit(L.hatColor), cloth: L.top === 'coat' ? lit('#f7f5ee') : shirt,
+    skin, hair, shoes, shirt, trousers: lit(L.bottomColor), hat: lit(L.hatColor), cloth: L.top === 'coat' ? lit(role?.cloth ?? '#f7f5ee') : shirt,
     sole: bright(shoes) > 0.6 ? deep(shoes, 0.62) : UNDER, strap: lit(L.hatColor), frame: L.frame ? lit(L.frame) : BLACK, beard: L.beardColor ? lit(L.beardColor) : hair, metal: lit(L.metal ?? METALS[0]),
     brow: role?.brow ? lit(role.brow.color) : L.cut === 'bald' && L.beard === 'none' ? deep(skin, 0.4) : deep(hair, bright(hair) > 0.45 ? 0.6 : 0.8),
     stubble: skin.clone().lerp(L.beardColor ? lit(L.beardColor) : hair, 0.32), scruff: skin.clone().lerp(L.beardColor ? lit(L.beardColor) : hair, 0.72), shaved: skin.clone().lerp(hair, 0.55),

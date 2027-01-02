@@ -955,7 +955,7 @@ In the order of most for the least:
 
 Asked for by the user on 2026-12-28: such a moment is "an animation sequence that's not up to you", so that nobody can spoil it, and we use them "to stylishly have reveals", but "just not overdoing it".
 
-**Seven in the whole game.** Everything else is played, with the camera where the player has it.
+**Eight in the whole game.** Everything else is played, with the camera where the player has it.
 
 | Episode | The moment | What is different afterwards | About |
 |---|---|---|---|
@@ -964,13 +964,14 @@ Asked for by the user on 2026-12-28: such a moment is "an animation sequence tha
 | 19 To whom it may concern | Channel twelve: the view goes to a crate with a window in it, a glove on the glass, then around to Gus in the door | There is somebody | 12 s |
 | 21 Somebody else's rocket | [The launch](#somebody-elses-rocket). The one long one | One can leave | 6½ min, a short one after that |
 | 28 The Layover | The airlock opens, once: the hall, and nobody in it is from here | Everybody is out here | 12 s |
+| Nobody of that name | [The night at the window](#moments-that-play-by-themselves): the vans, Tilda between two dark coats, and a gun in your hand | She is gone, and her hat hangs on your fence | 70 s |
 | 46 Downstairs | [The first crossing](#the-crossing) on the ferry | You have seen who is asleep, and how large | 20 s |
 | 47 Your own green | The first door that you shot yourself comes open | One can go anywhere | 8 s |
 | Exo | The last door | | 15 s |
 
 The doors in the lab that weren't there the day before (greenhouse, Mother, range) are a look over one's shoulder of six seconds each, once.
 
-Act four has none, on purpose. The tuning of the headset, the card on the chair, the quiet way out of the year 80 and the hands in the cave are not on the list: there one looks around oneself, and that is the point of them. Whoever wants an eighth takes one of these out.
+Act four has none, on purpose. The tuning of the headset, the card on the chair, the quiet way out of the year 80 and the hands in the cave are not on the list: there one looks around oneself, and that is the point of them. Whoever wants a ninth takes one of these out.
 
 - **Only for a moment that changes what one knows, or where one can go.** Two never follow each other.
 - **Short:** 5 to 15 seconds, the launch aside. It starts from where the player stands, and hands the view back there. No cut to black.
@@ -979,6 +980,8 @@ Act four has none, on purpose. The tuning of the headset, the card on the chair,
 - **With reduced motion** it is one still view, and the words. Where the words say that something changes, it is a few stills, so that they are true (`stills`).
 - **The words** are in the usual line at the bottom, not only in the sound.
 - **In company** each sees their own. The others see somebody who stands still for a moment, and nobody is held up.
+
+**The night at the window is the one that asks.** It is three pieces that play one after the other, and in the middle one has fourteen seconds: open a door in front of her, lower the gun, or do nothing. Only that piece waits for a key, it can't be skipped, and letting it run out is an answer as well. None of the three saves her, and she says so herself. What one did is remembered (`chosen` in `rules/story/taken.ts`), since she will bring it up. It is night for that minute whatever the clock says, and the one scene where that is so. The vans, the people and what is in the blue door are in `game/work/taken.ts`; they stand where nothing is parked and no tree is in the way, and one sees it from whichever window at home shows it best.
 
 **One piece of code for all of them,** and not one each. It is built: the rules in `rules/story/moments.ts`, the camera and the keys in `game/moments.ts`. It is hooked up at home (`game/play.ts`) and everywhere else (`game/voyage.ts`). The first door, the Layover, channel twelve, your own green and the crossing play with it. Whoever adds a moment writes it as a file like `rules/story/crossing.ts`, puts its name into `MOMENTS` and into LEARN in `lore/learnt.ts` (`moment/*` is there), and runs `make content`. A server that was built before that doesn't know the name, and forgets that one has seen it.
 

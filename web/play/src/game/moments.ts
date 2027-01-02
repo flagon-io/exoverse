@@ -39,14 +39,31 @@ export const unseen = (id: string) => !story().lore[seenAs(id)]
 /** Begins one, if it hasn't been seen and nothing else goes on. Otherwise nothing happens, and one does whatever is done without it. */
 export function play(m: Moment): boolean {
   const from = own.host?.stood()
-  if (!from || !unseen(m.id) || !free()) return false
+  if (!from || (!m.again && !unseen(m.id)) || !free()) return false
   // it counts from here on, whatever becomes of it
-  if (!deed({ do: 'learn', what: seenAs(m.id) })) return false
+  if (unseen(m.id) && !deed({ do: 'learn', what: seenAs(m.id) })) return false
   if (m.tells) did(m.tells)
   own.film = { m, from, at: -1e-6, held: 0, eyes: eyesOf(m, from), calm: matchMedia('(prefers-reduced-motion: reduce)').matches, talk: null, step: 0 }
-  setHud({ film: 0 })
+  setHud({ film: 0, asks: m.asks?.of ?? null })
   return true
 }
+/** Another one right behind the one that plays, without anybody getting their keys back in between. */
+export function goesOn(m: Moment) {
+  const f = own.film
+  if (!f) return
+  if (f.talk && hud().talk === f.talk) setHud({ talk: null })
+  own.film = { ...f, m, at: -1e-6, held: 0, eyes: eyesOf(m, f.from), talk: null }
+  setHud({ film: 0, asks: m.asks?.of ?? null })
+}
+/** A key, for one that asks what to do. Returns whether it was one of those. */
+export function presses(code: string): boolean {
+  const asks = own.film?.m.asks
+  if (!asks?.of.some((a) => a.code === code)) return false
+  asks.press(code)
+  return true
+}
+/** How much one sees right now, in degrees, or null. */
+export const lens = (): number | null => (own.film ? (own.film.m.lens?.(shown(own.film)) ?? null) : null)
 /** Once a picture. seconds: none while the menu is open. down: whether Space is. Says where the eyes are, or nothing if nothing plays. */
 export function roll(seconds: number, down: boolean): { from: V3; to: V3; stands: ReturnType<NonNullable<Moment['stands']>> | null } | null {
   const f = own.film
@@ -54,13 +71,13 @@ export function roll(seconds: number, down: boolean): { from: V3; to: V3; stands
   const { m } = f
   f.step = seconds
   if (seconds > 0) {
-    f.held = holding(f.held, down, seconds)
+    f.held = m.asks ? 0 : holding(f.held, down, seconds)
     const next = f.held >= HOLD ? m.seconds : Math.min(m.seconds, f.at + seconds)
     const due = cuesIn(m, f.at, next)
     f.at = next
     for (const what of due) what()
     // one of them may have ended all of it
-    if (own.film !== f) return null
+    if (own.film !== f) return own.film ? { ...own.film.eyes(shown(own.film)), stands: null } : null
     if (next >= m.seconds) { quit(); own.host?.put(endOf(m, f.from)); return null }
     tell(f)
     setHud({ film: f.held / HOLD })
@@ -80,5 +97,5 @@ export function quit() {
   const f = own.film
   if (!f) return
   own.film = null
-  setHud({ film: null, ...(f.talk && hud().talk === f.talk && { talk: null }) })
+  setHud({ film: null, asks: null, ...(f.talk && hud().talk === f.talk && { talk: null }) })
 }

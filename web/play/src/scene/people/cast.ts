@@ -8,7 +8,7 @@ import type { Corner } from '@/engine/paint/solid'
 
 type Over = (y: number, off?: number) => Ring
 export type Role = {
-  id: string; looks: Looks; skull: 'sharp' | 'wedge'
+  id: string; looks: Looks; /** What a long coat is made of, where it is not that of a laboratory. */ cloth?: string; skull: 'sharp' | 'wedge'
   /** What they feel about most things, and what is different about their face while they feel it. */
   mood: Feeling; face?: Partial<Face>
   habit?: Habit

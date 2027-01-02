@@ -55,6 +55,18 @@ const van: Look = {
     mesh([], DARK, { lines: [[at.pane(-0.92, 0.82, 0.02, true), at.pane(0.92, 0.82, 0.02, true)]] }),
   ],
 }
+/** The one piece of a van's side with nothing on it: behind the sliding door and its window, above the rail that the door hangs on, and short of the back. From the nose, and from the ground. */
+export const SIGNED = { from: 13.25, to: 18.05, low: 4.75, high: 7.75 } as const
+/** Where a sign goes there, in a van with its nose towards +z: its middle on the right side, its size, and how far the wall leans in, as an angle. */
+export function signOn() {
+  const [[w, d, h], [foot, roof], level] = [van.size, van.cabin, 4.28]
+  const half = (y: number) => (w / 2) * (foot + ((roof - foot) * (y - level)) / (h - level))
+  const { from, to, low, high } = SIGNED
+  const y = (low + high) / 2
+  return { at: [half(y), y, d / 2 - (from + to) / 2] as [number, number, number], wide: to - from, high: high - low, lean: Math.atan2(half(low) - half(high), high - low) }
+}
+/** Where the doors and the panes on the side of a van are, from its nose. */
+export const sideOf = () => ({ doors: van.doors, side: van.side, rear: van.glass[2], slides: [8.75, 12.8] as const })
 // ---------- those on the street ----------
 const hatch: Look = {
   size: [6, 14.2, 4.85], fore: 2.75, base: 8.7, wheel: 1.05, tire: 0.7, rim: 'five',

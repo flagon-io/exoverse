@@ -35,7 +35,7 @@ import { TILDA as COVERED } from '@/scene/people/cast'
 import { someone } from '@/rules/people/looks'
 import { buildPerson, type Person } from '@/scene/people/person'
 import type { Where } from '@/rules/base/answers'
-import { covered } from '@/game/portal'
+import { covered, shutEyes } from '@/game/portal'
 import { pen, type Solid } from '@/engine/paint/solid'
 import type { startSound } from '@/engine/sound/sound'
 import { wishes } from '@/engine/base/wishes'
@@ -45,6 +45,8 @@ import { type Belted, belted } from '@/game/hands/guns/belted'
 import { metal } from '@/scene/things/guns/kit'
 import { rimInk, rimmed } from '@/engine/render/rim'
 import { WARE } from '@/scene/things/yardware'
+import { type Kerb, startTaken, type Taken } from './taken'
+import { lookout, type Pane } from '@/rules/story/taken'
 import { free, passing, play, timeOf, unseen } from '@/game/moments'
 import { take, tools } from '@/game/hands/tools'
 import { board } from '@/game/places/towns'
@@ -91,11 +93,15 @@ const DRAW: Record<string, (s: Solid) => void> = {
   nothing() {},
   can: (s) => ashcan(s),
   /** A bit of fence at the front of the yard, and on its post a hat out of kitchen foil. */
-  hat(s) {
-    const [wood, foil] = [paint('#a9713f'), ['#aebcc9', '#8fa0b0', '#dbe5ee'].map(paint)]
+  hat(s) { DRAW.fence(s); DRAW.foil(s) },
+  fence(s) {
+    const wood = paint('#a9713f')
     for (const x of [-3, 0, 3]) s.add(new T.BoxGeometry(0.34, 3.5, 0.34).translate(x, 1.75, 0), wood, 30)
     for (const y of [1.1, 2.6]) s.add(new T.BoxGeometry(6.2, 0.3, 0.16).translate(0, y, 0), wood, 30)
     for (let i = 0; i < 6; i++) s.add(new T.BoxGeometry(0.42, 2.9, 0.12).translate(-2.5 + i, 1.65, 0.14), wood, 30)
+  },
+  foil(s) {
+    const foil = ['#aebcc9', '#8fa0b0', '#dbe5ee'].map(paint)
     // hers, as she wears it: pressed on by hand, no two dents alike, and twisted to a point that leans over
     const sides = 11
     const rough = (i: number, n: number) => { const v = Math.sin((i % sides) * 127.1 + n * 311.7) * 43758.5; return v - Math.floor(v) - 0.5 }
@@ -315,8 +321,91 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     if (which && pair) addGround('cans', [...(which.includes('first') ? [pair.first] : []), ...(which.includes('other') && pair.other ? [pair.other] : [])].map(canSolid), { x: 0, z: 0, turn: 0 })
     else dropLot('cans')
   }
+  /** Where a bit of fence stands, for her hat: in front of the house, and the same the morning after. */
+  function fenceAt(): At & { turn: number } {
+    const [x, z] = front()
+    const { at: [fx, fz], turn } = frontOf(hood)
+    const a = (turn * Math.PI) / 180
+    // on the grass next to the walk, along the street: across the walk nobody would get to the door
+    const ways = paths()
+    for (const out of [11, 14, 8, 18, 22]) for (const side of [6.5, -6.5, 9, -9, 12, -12, 16, -16]) {
+      const spot = (by: number): Point => [fx - Math.sin(a) * out + Math.cos(a) * (side + by), fz + Math.cos(a) * out + Math.sin(a) * (side + by)]
+      if ([-3.4, 0, 3.4].every((by) => { const p = spot(by); return !paved(p, ways) && !hood.within(...p) && clear(p[0], 0, p[1], 1.2) })) { const [u, v] = spot(0); return { x: u, y: 0, z: v, turn: -a } }
+    }
+    const door: Thing = { kind: '', x, y: 0, z, w: 6, d: 6, h: 0, turn: 0 }
+    const at = beside(door, 3.4, 5) ?? beside(door, 1.6, 3) ?? { x: x + 7, y: 0, z }
+    return { ...at, turn: Math.atan2(at.x - x, at.z - z) }
+  }
+  // ---------- the night they come ----------
+  /** One has lain down. falls: the eyes are shut, and it is being made night. wakes: it is, and waits for its turn. on: it plays. ends: the eyes are shut again. late: whether it is night out there. */
+  let night: { is: 'falls' | 'wakes' | 'on' | 'ends'; time: number; late: boolean; lids: { open: () => void } | null; scene: Taken | null } | null = null
+  const shut_ = () => shutEyes(matchMedia('(prefers-reduced-motion: reduce)').matches)
+  /** All the glass of one's own house, in the scene. */
+  function panes(): Pane[] {
+    const own = nest()
+    const there = own ? hood.dwelt(own.at) : { house: HOME, spot: hood.home() }
+    if (!there) return []
+    const { spot, house } = there
+    return house.BLOCKS.filter((b) => b.kind === 'glass' && !b.pane && !b.movable && b.outline.length === 4).map((b) => {
+      const [a, c, d] = b.outline.map((o) => turned(spot.x, spot.z, spot.turn, o))
+      const [one_, two] = [[c[0] - a[0], c[1] - a[1]], [d[0] - c[0], d[1] - c[1]]]
+      const [l, m] = [Math.hypot(...(one_ as Point)), Math.hypot(...(two as Point))]
+      const [thin, far] = l > m ? [two, m] : [one_, l]
+      return { at: [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2], low: b.low, high: b.high, wide: Math.max(l, m), out: [thin[0] / (far || 1), thin[1] / (far || 1)] }
+    })
+  }
+  function nightFalls() {
+    const fence = fenceAt()
+    const first = curb([fence.x, fence.z])
+    const { at: [fx, fz], turn: way } = frontOf(hood)
+    const a = (way * Math.PI) / 180
+    // without a street in front of the house they stand where one would be
+    const main: Kerb = first ?? { at: { x: fx - Math.sin(a) * 34, y: 0, z: fz + Math.cos(a) * 34 }, turn: a + Math.PI / 2 }
+    const kerb = (along: number): Kerb => {
+      const p: Point = [main.at.x + Math.sin(main.turn) * along, main.at.z + Math.cos(main.turn) * along]
+      const found = first && along ? curb(p) : null
+      // around a corner it is another street
+      return found && Math.hypot(found.at.x - p[0], found.at.z - p[1]) < 9 ? found : { at: { x: p[0], y: 0, z: p[1] }, turn: main.turn }
+    }
+    // not into what is parked there already
+    const room = (along: number) => { const o = kerb(along).at; return [...hood.cars.values()].every(({ car }) => Math.hypot(car.x - o.x, car.z - o.z) > 10.5 + car.d / 2) }
+    // nor behind the crown of a tree, as far as that goes
+    const hidden = (by: number) => { const o = kerb(by).at; let n = 0; for (let k = 0.3; k < 0.95; k += 0.05) if (!clear(fx + (o.x - fx) * k, 5, fz + (o.z - fz) * k, 5)) n++; return n }
+    const by = [0, 9, -9, 18, -18, 30, -30].map((k) => ({ k, bad: ([-12.6, 12.6].every((e) => room(k + e)) ? 0 : 99) + hidden(k) + Math.abs(k) / 30 })).sort((p, q) => p.bad - q.bad)[0].k
+    const next = (way: number) => way * ([26, 32, 40, 48, 56, 66].find((k) => room(by + way * (12.6 + k))) ?? 26) + way * 12.6
+    const at = kerb(by).at
+    const free = (p: [number, number, number], q: [number, number, number]) => { const d = q.map((o, i) => o - p[i]); const l = Math.hypot(...d); for (let k = 0; k < l - 1; k += 0.5) if (!air(p[0] + (d[0] * k) / l, p[1] + (d[1] * k) / l, p[2] + (d[2] * k) / l, isOpen)) return false; return true }
+    const tall = 5.4
+    const seat = lookout(panes(), [[at.x, 3, at.z], [at.x, 5, at.z], [fence.x, 4, fence.z]], tall, (x, y, z) => { const on = support(x, z, y, 0.4); return Number.isFinite(on) && clear(x, on, z, 0.6) ? on : null }, free) ?? { stand: [fx, 0, fz] as [number, number, number], pane: [fx, tall, fz] as [number, number, number] }
+    const scene_ = startTaken({ root, hood, paper, sound, kerb: (along) => kerb(by + along), others: [next(-1), next(1)], fence, seat, bare: drawn('fence'), hat: drawn('foil'), over: () => { if (night) night.is = 'ends', night.time = 0, night.lids = shut_() } })
+    const [x, y, z] = seat.stand
+    return { scene: scene_, up: rise({ x, y, z }, Math.atan2(x - at.x, z - at.z)) }
+  }
+  function sleeps(seconds: number) {
+    if (!night) return
+    const n = night
+    n.time += seconds
+    n.scene?.tick(seconds)
+    if (n.is === 'falls' && n.time > 0.9) {
+      const { scene, up } = nightFalls()
+      Object.assign(n, { scene, is: up ? 'wakes' : 'ends', late: true, time: 0 })
+    } else if (n.is === 'wakes' && n.time > 1) {
+      // whoever can't be shown any of it has slept through it
+      if (n.scene!.begin()) n.is = 'on', n.lids?.open(), n.lids = null
+      else if (n.time > 6) n.is = 'ends', n.time = 0
+    } else if (n.is === 'ends' && n.time > 0.9 && n.late) {
+      n.scene?.dispose()
+      n.scene = null
+      n.late = false
+      const bed = bedside()
+      if (bed) rise(bed.at, bed.turn)
+      did('gone:night')
+      shown = ''
+    } else if (n.is === 'ends' && n.time > 2) n.lids?.open(), night = null
+  }
   /** Puts out what is asked for right now. */
   function lay() {
+    if (night) return
     const s = story()
     const steps = open(s).map((q) => ({ q, ...stepOf(s, q) }))
     const now = steps.map(({ q, i, now }) => `${q.id} ${i} ${now}`).join() + (host ? ' host' : '') + (waitsFor(s, TILDA).length ? ' tells' : '') + (wishes().sides ? '' : ' plain')
@@ -511,25 +600,32 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     if (host && !props.some((p) => p.id === 'tilda')) put('tilda', 'nothing', host.at, 'Tilda', tells ? 'E: she has something to say' : 'E to talk', () => void (hearFrom(TILDA) || speak(TILDA, ['Go on. I will be around. That is what neighbors are for.'])), 4.5)
     // the morning after: what is left of her hangs on a fence, and stays there until the gate in the lab runs
     const missing = steps.find(({ q }) => q.id === 'gone')
-    if (missing || (past(s, 'gone') && !gated(s))) {
+    if (missing?.i === 0) {
+      asks = 'gone'
+      const [bed] = beds(all)
+      const lies = () => { night ??= { is: 'falls', time: 0, late: false, lids: shut_(), scene: null } }
+      if (bed) put('bed', 'nothing', { x: bed.x, y: bed.y, z: bed.z }, bed.kind === 'bed' ? 'Your bed' : 'Your sofa', 'E to lie down. Only for a moment', lies, Math.min(2.2, bed.h))
+      else put('bed', 'nothing', beside({ kind: '', x: front()[0], y: 0, z: front()[1], w: 4, d: 4, h: 0, turn: 0 }, 1, 2), 'Your doorstep', 'E to sit down. Only for a moment', lies, 1)
+    } else if (missing || (past(s, 'gone') && !gated(s))) {
+      asks = missing ? 'gone' : ''
       const [x, z] = front()
       const door: Thing = { kind: '', x, y: 0, z, w: 6, d: 6, h: 0, turn: 0 }
-      const at = beside(door, 3.4, 5) ?? beside(door, 1.6, 3) ?? { x: x + 7, y: 0, z }
-      const i = missing?.i ?? 3
-      put('hat', 'hat', at, i === 2 ? 'Tilda’s hat. There is something under it' : 'Tilda’s hat', i === 0 ? 'E to look at it' : i === 2 ? 'E to lift it' : 'it stays where she left it', () => {
+      const at = fenceAt()
+      const i = missing?.i ?? 4
+      put('hat', 'hat', at, i === 3 ? 'Tilda’s hat. There is something under it' : 'Tilda’s hat', i === 1 ? 'E to look at it' : i === 3 ? 'E to lift it' : 'it stays where she left it', () => {
         sound.tock(0.3)
-        if (i === 0) did('gone:hat')
-        else if (i === 2) { sound.click(); did('gone:book') }
-      }, 3.6, Math.atan2(at.x - x, at.z - z))
-      const road = i < 3 ? curb([at.x, at.z]) : null
+        if (i === 1) did('gone:hat')
+        else if (i === 3) { sound.click(); did('gone:book') }
+      }, 3.6, at.turn)
+      const road = i < 4 ? curb([at.x, at.z]) : null
       if (road) put('tires', 'tires', road.at, 'Tire marks', 'something heavy stood here, and left in a hurry', () => sound.tock(0.2), 0.2, road.turn)
-      if (i === 1 && !officer) {
+      if (i === 2 && !officer) {
         const spot = beside(door, 1.6, 8, 0, [at]) ?? { x: at.x + 4, y: 0, z: at.z + 3 }
         officer = { p: buildPerson(paper, { ...someone(4177), top: 'shirt', topColor: '#2b3348', bottom: 'trousers', bottomColor: '#2b3348', shoes: '#1d1526', cut: 'short', hat: 'none', eyewear: 'shades' }), at: spot, off: 0 }
         officer.p.root.position.set(spot.x, spot.y + lift(spot.x, spot.z), spot.z)
         root.add(officer.p.root)
       }
-      if (i === 1 && officer) put('officer', 'nothing', officer.at, 'A man from the government', 'E to ask where Tilda is', () => {
+      if (i === 2 && officer) put('officer', 'nothing', officer.at, 'A man from the government', 'E to ask where Tilda is', () => {
         sound.mumble(true)
         speak('A man from the government', ['Good morning. There is nothing to see here.', 'Tilda? There is no Tilda. We have looked into it.', 'Nobody of that name has ever lived here. Have a nice day.'], () => { did('gone:ask'); if (officer) officer.off = 0.01 })
       }, 4.5)
@@ -885,7 +981,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     meets: (): Aim[] => { if (!waitsFor(story(), TILDA).length) return []; const at = host?.at ?? steady(); return at ? [[at.x, at.z, at.y]] : [[...front()]] },
     /** Where the next thing to do is, for whoever can't find it. */
     can,
-    where: (): Aim[] => [...guides, ...props.filter((p) => !(p.of && quiet(p.of)) && !(about && p.id === 'tilda') && p.id !== 'tires' && (p.id !== 'hat' || open(story()).some((q) => q.id === 'gone' && stepOf(story(), q).i !== 1)) && (p.id !== 'bin' || !props.some((o) => o.id === 'trash')) && (p.id !== 'fern' || open(story()).some((q) => q.id === 'plant')) && (p.id !== 'blower' || open(story()).some((q) => { const { i } = stepOf(story(), q); return (q.id === 'blower' && i < 2) || (q.id === 'plug' && i === 1) })) && (p.id !== 'rake' || open(story()).some((q) => q.id === 'leaves'))).map((p): Aim => [p.x, p.z, p.y, !!p.of && waits(p.of)]), ...(!act_ && calls ? [calls] : []), ...(act_?.door && wanted() ? [[act_.at.x, act_.at.z, act_.at.y] as Aim] : [])],
+    where: (): Aim[] => [...guides, ...props.filter((p) => !(p.of && quiet(p.of)) && !(about && p.id === 'tilda') && p.id !== 'tires' && (p.id !== 'hat' || open(story()).some((q) => q.id === 'gone' && stepOf(story(), q).i !== 2)) && (p.id !== 'bin' || !props.some((o) => o.id === 'trash')) && (p.id !== 'fern' || open(story()).some((q) => q.id === 'plant')) && (p.id !== 'blower' || open(story()).some((q) => { const { i } = stepOf(story(), q); return (q.id === 'blower' && i < 2) || (q.id === 'plug' && i === 1) })) && (p.id !== 'rake' || open(story()).some((q) => q.id === 'leaves'))).map((p): Aim => [p.x, p.z, p.y, !!p.of && waits(p.of)]), ...(!act_ && calls ? [calls] : []), ...(act_?.door && wanted() ? [[act_.at.x, act_.at.z, act_.at.y] as Aim] : [])],
     bedside,
     /** Whether one looks at something for the rake. */
     heap: () => !!aim?.id.startsWith('leaves'),
@@ -920,7 +1016,8 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
         }
       }
       if (cough) { cough.tick(seconds, eyes); if (cough.over()) { cough.dispose(); cough = null; did('listen') } }
-      scene_(seconds)
+      if (!night) scene_(seconds)
+      sleeps(seconds)
       guarded(seconds)
       aim = null
       const way = [-Math.sin(eyes.yaw) * Math.cos(eyes.pitch), Math.sin(eyes.pitch), -Math.cos(eyes.yaw) * Math.cos(eyes.pitch)]
@@ -946,8 +1043,11 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       }
       swooping = swooping.filter((g) => g.time < SWOOP)
     },
+    /** Whether it is night out there for somebody who was asleep a moment ago, whatever the clock says. */
+    night: () => !!night?.late,
     shift([x, z]: Point) {
       cough?.shift([x, z])
+      night?.scene?.shift([x, z])
       guides = guides.map(([a, b, y, side]): Aim => [a - x, b - z, y, side])
       if (calls) calls = [calls[0] - x, calls[1] - z, calls[2]]
       for (const g of swooping) { g.from.x -= x; g.from.z -= z }
@@ -961,6 +1061,9 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       hosting(false)
       hard('')
       cough?.dispose()
+      night?.scene?.dispose()
+      night?.lids?.open()
+      night = null
       officer?.p.dispose()
       act_?.door?.dispose()
       herGun?.dispose()

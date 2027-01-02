@@ -37,11 +37,17 @@ export type Moment = {
   stills?: [from: number, shows: number][]
   /** What one holds stays in one's hand, and in view. */
   armed?: boolean
+  /** It may play again for as long as the story still waits for it: whoever closed the browser in the middle of it hasn't had it. */
+  again?: boolean
+  /** How much one sees, in degrees from the top of the picture to the bottom, or null for what one always sees. */
+  lens?: (at: number) => number | null
+  /** What one can do meanwhile, by which key. Then it can't be skipped: whoever holds Space a moment too long would have decided something. */
+  asks?: { of: { code: string; name: string }[]; press: (code: string) => void }
 }
 /** What the story remembers it by, so that it only plays once. */
 export const seenAs = (id: string) => `moment/${id}`
-/** All that there are: whoever adds one adds it here, and `make content` tells the server. */
-export const MOMENTS = ['first-door', 'layover', 'own-green', 'crossing', 'channel-twelve', 'lab-wakes', 'your-gun', 'door-greenhouse', 'door-mother', 'door-range', 'door-seat', 'door-dock'] as const
+/** All that there are, and what somebody did in the one that asks: whoever adds one adds it here, and `make content` tells the server. */
+export const MOMENTS = ['first-door', 'layover', 'own-green', 'crossing', 'channel-twelve', 'lab-wakes', 'your-gun', 'door-greenhouse', 'door-mother', 'door-range', 'door-seat', 'door-dock', 'the-window', 'window-door', 'window-lowered'] as const
 
 /** How long Space is held to skip one, in seconds. */
 export const HOLD = 0.5

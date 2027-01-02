@@ -48,7 +48,7 @@ export const NEEDS: Need[] = [
   { id: 'kitchen', what: 'a fridge, stove or sink', kinds: ['fridge', 'range', 'sink', 'faucet'], how: 'stops', steps: [['up', 'use:fridge']], add: 'Fridge' },
   { id: 'table', what: 'a table or desk', kinds: TOPS, how: 'stops', steps: [['dishes', 'dish'], ['leaves', 'rake'], ['leaves', 'rack'], ['blower', 'met'], ['yard', `land:${FIRST.site}`]], add: 'Dining table' },
   { id: 'dishes', what: 'a dishwasher or sink', kinds: ['dishwasher', 'sink', 'faucet', 'vanity'], how: 'stops', steps: [['dishes', 'use:dishwasher']], add: 'Dishwasher' },
-  { id: 'bed', what: 'a bed or sofa', kinds: ['bed', 'sofa'], how: 'stops', steps: [['laundry', 'laundry']], add: 'Queen bed' },
+  { id: 'bed', what: 'a bed or sofa', kinds: ['bed', 'sofa'], how: 'stops', steps: [['laundry', 'laundry'], ['gone', 'gone:night']], add: 'Queen bed' },
   { id: 'washer', what: 'a washer, sink or bathtub', kinds: ['washer', 'sink', 'faucet', 'vanity', 'tub'], how: 'stops', steps: [['laundry', 'use:washer'], ['dryer', 'wet']], add: 'Washer' },
   { id: 'bag', what: 'a fridge, stove or sink', kinds: COOKING, how: 'stops', steps: [['trash', 'trash']], add: 'Fridge' },
   { id: 'dryer', what: 'a dryer, fireplace, stove or bathtub', kinds: ['dryer', 'fireplace', 'range', 'tub'], how: 'stops', steps: [['dryer', 'use:dryer']], add: 'Dryer' },
