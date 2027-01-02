@@ -5,7 +5,7 @@
   "scenes": [
     {
       "pages": 20,
-      "get": {"evening": "told"},
+      "get": {"quest": "lamp"},
       "say": "Somebody has drawn it on the backs of receipts.",
       "from": "2026-12-29",
       "leaves": [

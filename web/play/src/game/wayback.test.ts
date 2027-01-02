@@ -4,7 +4,7 @@ import { POCKET_SITES, siteNamed } from '@/rules/space/planets'
 import type { Around } from '@/game/places/towns'
 import { doorSpot, WAY_OUT } from './wayback'
 
-const POCKETS = ['layover', 'weekend', 'lab', 'lostfound', 'downstairs', 'eighty', 'ward', 'capitol US-UT', 'bureau 0123456789ab']
+const POCKETS = ['layover', 'weekend', 'lab', 'lostfound', 'downstairs', 'eighty', 'ward', 'sameroom', 'river', 'capitol US-UT', 'bureau 0123456789ab']
 
 it('stands behind one, and somewhere else where there is no room for that', () => {
   const [x, z] = doorSpot(10, 20, 0, () => true)

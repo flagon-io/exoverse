@@ -6,7 +6,6 @@ import { expect, it } from 'vitest'
 import type { Berth } from '../space/calling'
 import { content } from './content'
 import { after, type Deed } from '../story/deeds'
-import { AFTER, ENOUGH, HOURS, places, TONIGHT } from '../story/evening'
 import { schemas, world } from './exported'
 import { ALL_FLUIDS, REACHES } from '../things/fluids'
 import { CROPS } from '../things/garden'
@@ -204,38 +203,10 @@ function achieved() {
     return { from, steps }
   })
 }
-/** The last evening: the same few places again and again, and new ones, around the number that it takes, and then all of it in the wrong order. */
-function evenings() {
-  const known = Object.keys(LEARN).filter((k) => !k.startsWith('moment/') && !k.startsWith('who/'))
-  return Array.from({ length: 8 }, (_, n) => {
-    const roll = dice(n * 577 + 13)
-    // some have not been far enough, some are still on their way through, and some lack only a few
-    const done = QUESTS.filter((q) => !q.soon && (n % 4 !== 1 || q.id !== AFTER)).map((q) => q.id)
-    const bare: Story = { ...NEW, begun: true, kit: ['cutter', 'portalgun'], done, at: { downstairs: [1, 1, 1] }, taps: n % 2 ? { loud: { spot: '0123456789ab', level: 1, at: 0 } } : {}, stamps: ['0123456789ab', 'ba9876543210'] }
-    const lacks = ENOUGH - places(bare).size - (n % 4 === 2 ? 60 : 6)
-    const from: Story = { ...bare, lore: Object.fromEntries(known.filter((k) => !places(bare).has(k)).slice(0, lacks).map((k) => [k, 1])) }
-    let s = from
-    const steps = Array.from({ length: 90 }, (_, i) => {
-      const r = roll()
-      const next = HOURS.find((h) => !s.evening.includes(h))
-      const deed: Deed = r < 0.3 ? { do: 'learn', what: known[Math.floor(roll() ** 2 * known.length)] } : r < 0.4 ? { do: 'tell', what: `stamp:${['0123456789ab', 'cafecafecafe', 'feedfeedfeed'][Math.floor(roll() * 3)]}`, many: 1 } : r < 0.46 ? { do: 'blue', to: ['0123456789ab', 'cafecafecafe', 'badbadbadbad'][Math.floor(roll() * 3)] } : { do: 'home', what: next && r < 0.75 ? next : HOURS[Math.floor(roll() * HOURS.length)] }
-      const at = 1_800_000_000 + i
-      const out = after(s, deed, at)
-      if (!out) return { deed, at }
-      s = out.story
-      return { deed, at, story: s, finished: out.finished.map((q) => q.id), begun: out.begun.map((q) => q.id), said: out.said, got: out.got }
-    })
-    return { from, steps }
-  })
-}
 it('records what comes of what, for the server to do the same', async () => {
-  // the last evening is compared even while it is switched off
-  const now = TONIGHT.on
-  TONIGHT.on = true
-  const all = [...runs(), ...called(), ...learned(), ...achieved(), ...evenings()]
-  TONIGHT.on = now
+  const all = [...runs(), ...called(), ...learned(), ...achieved()]
   const done = new Set(all.flatMap((r) => r.steps.flatMap((t) => (t.story ? [t.deed.do] : []))))
-  expect([...done].sort().length, [...done].join()).toBe(56) // each kind of deed worked at least once
+  expect([...done].sort().length, [...done].join()).toBe(55) // each kind of deed worked at least once
   await expect(`${JSON.stringify(all)}\n`).toMatchFileSnapshot('../../../../../internal/story/testdata/runs.json')
 })
 it('plays the main line for the server', async () => {

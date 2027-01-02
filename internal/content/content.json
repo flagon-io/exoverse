@@ -471,6 +471,18 @@
    ]
   },
   {
+   "id": "ferren",
+   "after": "chair",
+   "from": "Ferren, at the Layover",
+   "title": "I wanted you to hear it from me",
+   "text": [
+    "I have thought about what you told us. It was wrong, what was done to your neighbor. I have said so, and it is in writing.",
+    "But you have a door that no one can hold shut, and you made it in a basement. If you could, then somebody else will.",
+    "When we all meet in your hall there will be one item: to close every gate there is, everywhere, for good. It was done before, and it ended a war. I am the one who is going to ask for it.",
+    "I hope that you are eating properly."
+   ]
+  },
+  {
    "id": "lawn",
    "after": "trash",
    "from": "Your neighborhood association",
@@ -4040,23 +4052,6 @@
    "downstairs"
   ]
  },
- "evening": {
-  "on": true,
-  "hours": {
-   "song": null,
-   "bowl": "song",
-   "bowls": "bowl",
-   "back": "bowls",
-   "door": "back",
-   "sock": "door",
-   "chair": "sock",
-   "told": "chair",
-   "rota": "chair",
-   "visit": "chair"
-  },
-  "after": "chair",
-  "enough": 150
- },
  "achievements": {
   "list": [
    {
@@ -4236,6 +4231,26 @@
      12
     ],
     "until": "fold"
+   },
+   {
+    "id": "act-next-door",
+    "name": "Any other business",
+    "say": "Finish every quest of “Next door”",
+    "group": "story",
+    "icon": "door",
+    "of": [
+     "quest:chair",
+     "quest:gold"
+    ],
+    "steps": [
+     2
+    ],
+    "pays": [
+     {
+      "title": "On behalf of Earth"
+     }
+    ],
+    "until": "chair"
    },
    {
     "id": "act-on-the-side",
@@ -10108,6 +10123,411 @@
    "pays": {
     "cash": 500
    }
+  },
+  {
+   "id": "gold",
+   "chapter": "Do not descale",
+   "name": "The last page",
+   "after": [
+    "chair",
+    "edge",
+    "blend"
+   ],
+   "from": "Tilda’s notebook",
+   "say": "Tilda is behind a fence, and no color that you have gets through it. There is one that nobody has made since the bridge.",
+   "hello": [
+    "The last page of her book is a recipe. “All six, as much of each as of the others. That’s what the bridge was. I only ever had the one.”",
+    "“Not in a clean pot. They have to have got along in there before.”",
+    "And at the bottom, smaller: “Sit up with it. It gets lonely around three.”"
+   ],
+   "steps": [
+    {
+     "say": "You never did descale the machine with the note on it. Open it, and look inside",
+     "on": [
+      "gold:look"
+     ],
+     "then": "Inside is a crust of everything that you have ever cooked in there, red and green, baked into each other until neither of them wins. So that is why"
+    },
+    {
+     "say": "At the taps: let the machine drink from all six, until each of them stands level with the brass ring. Then shut them",
+     "on": [
+      "gold:pour"
+     ],
+     "then": "As much of each as of the others. For a moment all of them get along, and nobody sneezes"
+    },
+    {
+     "say": "It has to cook for two nights, and it shouldn’t be by itself. Pull up the chair",
+     "on": [
+      "gold:night"
+     ],
+     "many": 2,
+     "then": "Toward morning the last of them stops pushing. The light in the room changes"
+    },
+    {
+     "say": "Hold your portal gun under the tap",
+     "on": [
+      "gold:fill"
+     ],
+     "then": "Your gun has always rattled a little. Now it lies still in your hand. There is enough in it for one door, and it will have to be a large one"
+    }
+   ]
+  },
+  {
+   "id": "exo",
+   "chapter": "Allhours",
+   "name": "It opens outward",
+   "after": [
+    "gold"
+   ],
+   "from": "Tilda’s notebook",
+   "say": "You have gold for one door. There is one fence, and you know where it is.",
+   "steps": [
+    {
+     "say": "Fly to the end of everything once more, straight ahead, and shoot at the fence from the nose of the ship",
+     "on": [
+      "fence:gold"
+     ],
+     "then": "This one doesn’t open by itself. It stands there, gold, and shines through to the other side, and waits. After a while somebody opens it"
+    },
+    {
+     "say": "Go in",
+     "on": [
+      "land:exo"
+     ],
+     "then": "A city. ALLHOURS, it says over the roofs. It has never closed, and every street has its own time of day"
+    },
+    {
+     "say": "Where midnight meets morning is a bar, the Half Past. Look who is sitting in it",
+     "on": [
+      "exo:tilda"
+     ],
+     "then": "Nobody says anything. One of the guards pushes the peanuts over"
+    },
+    {
+     "say": "Tilda is looking at her hands. Hear what she has to say",
+     "on": [
+      "exo:nearly"
+     ],
+     "then": "She asks whether anybody would like more peanuts. Nobody does, and she gets some"
+    },
+    {
+     "say": "The largest of the guards is looking into his glass. Sit with him for a moment",
+     "on": [
+      "exo:guard"
+     ],
+     "then": "He moves his stool a little, so that there is room for yours"
+    },
+    {
+     "say": "Tilda would like to know what is in the gun",
+     "on": [
+      "exo:gun"
+     ],
+     "then": "All four of them are quiet for a moment. “There,” says Tilda. “Salt”"
+    },
+    {
+     "say": "You could all be home before the glasses are empty. Tell her so",
+     "on": [
+      "exo:up"
+     ],
+     "then": "High over the great stage is one small window, with its light on. There is no stair"
+    }
+   ]
+  },
+  {
+   "id": "encore",
+   "chapter": "Everybody knows this one",
+   "name": "The whole song",
+   "after": [
+    "exo"
+   ],
+   "say": "Somebody does the lights up there, and people say that it takes the whole song to get up to them. Everybody here knows it.",
+   "steps": [
+    {
+     "say": "Ask around how it goes on. Three people, in three hours of the city",
+     "on": [
+      "song:ask"
+     ],
+     "many": 3,
+     "then": "They all stop at the same place, and laugh. There has to be more of it"
+    },
+    {
+     "say": "At the end of the pier the sun has been going down since they built it. One can think there. Sit down",
+     "on": [
+      "song:pier"
+     ],
+     "then": "It is the note that you put into a leaf blower. It is what every blue door hums. You have known it all along"
+    },
+    {
+     "say": "Tilda is waiting at the great stage. Sing it, as far as anybody can",
+     "on": [
+      "song:sing"
+     ],
+     "then": "The street joins in, and then the sky. It gets to the place where everybody stops. This time nobody laughs"
+    },
+    {
+     "say": "From high up, hoarse, as if it hadn’t been used in a long time, one voice hums two notes, and waits. You know how one does that",
+     "on": [
+      "song:back"
+     ],
+     "then": "A ladder comes down"
+    }
+   ]
+  },
+  {
+   "id": "booth",
+   "chapter": "After you",
+   "name": "It takes two",
+   "after": [
+    "encore"
+   ],
+   "say": "There is a light on up there, and somebody who knows what two notes are for.",
+   "steps": [
+    {
+     "say": "Climb up. Tilda is right behind you",
+     "on": [
+      "booth:up"
+     ],
+     "then": "One chair, one flask, and no particular time. A handle comes out of the wall, and there is a hand on it. The handle has worn down to fit"
+    },
+    {
+     "say": "Somebody has been up here for a long while. Listen to them",
+     "on": [
+      "booth:lull"
+     ],
+     "then": "Until after supper, it was supposed to be"
+    },
+    {
+     "say": "You have held one of those yourself. Tell them",
+     "on": [
+      "booth:let"
+     ],
+     "then": "They have wanted to open it for a long time. It takes two"
+    },
+    {
+     "say": "Put your hand next to theirs",
+     "on": [
+      "booth:open"
+     ],
+     "then": "You walk the handle around, slowly, so that nobody gets a fright. All along the edge of everything the fence folds up, and lies down flat. It doesn’t need holding like that"
+    },
+    {
+     "say": "From the front row one sees the whole stage. Lull has never sat there",
+     "on": [
+      "booth:row"
+     ],
+     "then": "“Oh,” says Lull. “It goes all the way to the back”"
+    }
+   ]
+  },
+  {
+   "id": "river",
+   "chapter": "After you",
+   "name": "The long way home",
+   "after": [
+    "booth"
+   ],
+   "say": "The gold went out behind you. It doesn’t matter, because there is no fence.",
+   "steps": [
+    {
+     "say": "There are six of you, and one ship. Tilda is counting seats, in front of the stage",
+     "on": [
+      "land:river"
+     ],
+     "then": "Somebody has to sit on the trash can. Tilda has asked you for one thing, and it is on the way"
+    },
+    {
+     "say": "Walk with her, to the last house by the river",
+     "on": [
+      "river:gate"
+     ],
+     "then": "It used to be an inn. There is a lamp on in the window, and somebody moves about behind it, with a ladle"
+    },
+    {
+     "say": "Stand with her",
+     "on": [
+      "river:lamp"
+     ],
+     "then": "The lamp goes out"
+    },
+    {
+     "say": "It is getting cold. Go back to the ship with her",
+     "on": [
+      "river:back"
+     ],
+     "then": "She doesn’t say anything until you are back at the ship. Then she says that it was a nice garden"
+    }
+   ]
+  },
+  {
+   "id": "lamp",
+   "chapter": "The same room",
+   "name": "Item one",
+   "after": [
+    "river"
+   ],
+   "from": "Hark",
+   "say": "There is one item on the agenda, and everybody has come for it.",
+   "hello": [
+    "“Dear all concerned.” That one is yours. I have only borrowed it.",
+    "They have all come, in ships, since no gate goes to your hall. I’m told that parking is a problem.",
+    "Your neighbor is back. How she got over that fence is a long story, and I’d rather that she told it. Bring her, and what she has built. They’ll ask for it."
+   ],
+   "steps": [
+    {
+     "say": "Take the tour to Antarctica",
+     "on": [
+      "visit:concern"
+     ],
+     "then": "A line of ships is standing on the ice, parked terribly. Next to the house is a sled with something tall on it, under a sheet that says WET PAINT. The Office has carried its gate up out of the cellar, so that it can be the first one to be shut"
+    },
+    {
+     "say": "Go into the hall",
+     "on": [
+      "lamp:in"
+     ],
+     "then": "On the front step Tilda stops, tuts, takes something gray out of your bag, and salts the ice"
+    },
+    {
+     "say": "Everybody has brought a chair, and no two are alike. Go around the table with the large pot",
+     "on": [
+      "lamp:soup"
+     ],
+     "many": 6,
+     "then": "Nobody is asked who they are. The one who wants all of it shut says thank you, and is annoyed about it"
+    },
+    {
+     "say": "Sit down. There is one item",
+     "on": [
+      "lamp:item"
+     ],
+     "then": "Every gate, on every world, tonight. But first everybody is to say what they have done with theirs"
+    },
+    {
+     "say": "They begin with us. Listen to it",
+     "on": [
+      "lamp:us"
+     ],
+     "then": "All nine of them are standing. Nobody has asked them to"
+    },
+    {
+     "say": "Somebody is standing in the door, with snow on his hat and a book under his arm. See what becomes of that",
+     "on": [
+      "lamp:book"
+     ],
+     "then": "It was only a village. He reads the name, and his voice isn’t charming when he does it. She lets him sit down"
+    },
+    {
+     "say": "The clerk has taken off the sunglasses, and has a list as well. It is about you",
+     "on": [
+      "lamp:you"
+     ],
+     "then": "The clerk writes down both"
+    },
+    {
+     "say": "Tilda asks you with her eyebrows, and waits. Put your portal gun on the table",
+     "on": [
+      "lamp:gun"
+     ],
+     "then": "Nobody picks it up. Ferren is looking at you"
+    },
+    {
+     "say": "Ferren would like to ask you something",
+     "on": [
+      "lamp:chairs"
+     ],
+     "then": "They like you. That is what makes it so bad"
+    },
+    {
+     "say": "It is a good argument, and nobody has a better one. Hear what the others say",
+     "on": [
+      "lamp:paper"
+     ],
+     "then": "Near midnight it is on one sheet of paper, with a lot crossed out. The pen has come around to you, and there is some room left at the bottom"
+    },
+    {
+     "say": "Write one more line on the sheet",
+     "on": [
+      "lamp:line"
+     ],
+     "then": "The worlds vote. Two hundred and eleven for the paper, eighty-four for shutting them. Ferren was one of the eighty-four. There is a gap between the names now, about as wide as a name"
+    },
+    {
+     "say": "The lamp has been in the window since you built the place. Light it",
+     "on": [
+      "lamp:light"
+     ],
+     "then": "It is lit. Somebody is home"
+    },
+    {
+     "say": "Tilda holds out a shard from an old window, blue, to look through",
+     "on": [
+      "lamp:glass"
+     ],
+     "then": "Through it the sky is black, and far out in it is a thread of light, straight up, where a whole world has its lamps on. Then there is another. Somebody knocks"
+    },
+    {
+     "say": "“It’s lit,” calls Tilda. “You can come in!” Open the door for them",
+     "on": [
+      "lamp:knock"
+     ],
+     "then": "It is a child with one shoe, and behind it two tired people with a map. They were told to look for the lamp, and until just now there wasn’t one"
+    },
+    {
+     "say": "You have had a sock in your pocket since the Layover. It is small, and has three heels",
+     "on": [
+      "lamp:sock"
+     ],
+     "then": "It fits"
+    },
+    {
+     "say": "You are left with the piece of paper that was around its foot. You have one of those as well. You never turned it over",
+     "on": [
+      "lamp:song"
+     ],
+     "then": "It gets to the end, and it sounds like putting something down. Outside, the gate stops humming. You had long ago stopped hearing it"
+    },
+    {
+     "say": "A small old one has gone straight to the stove, and it wants salt. Empty your pockets",
+     "on": [
+      "lamp:salt"
+     ],
+     "then": "“That’s salt,” she says. Tilda doesn’t say anything. It is the loudest that you have ever heard anybody not say anything"
+    },
+    {
+     "say": "It gets late, and then it gets early. Go around and put out the small lamps, and leave the one in the window",
+     "on": [
+      "lamp:dark"
+     ],
+     "many": 4,
+     "then": "It is four. Ferren is sitting by the stove, very straight, with their hands in their lap. “Would you mind,” they say, “waking me for breakfast?”"
+    },
+    {
+     "say": "There is one line left on the sheet by the door",
+     "on": [
+      "lamp:name"
+     ],
+     "then": "You write your name on it"
+    }
+   ]
+  },
+  {
+   "id": "neighbors",
+   "chapter": "The same room",
+   "name": "From next door",
+   "after": [
+    "lamp"
+   ],
+   "hush": true,
+   "say": "Somebody has practiced this.",
+   "steps": [
+    {
+     "say": "Say good morning",
+     "on": [
+      "neighbors:morning"
+     ],
+     "then": "There is one name on the list. It gets a tick"
+    }
+   ]
   },
   {
    "id": "spire",

@@ -3,13 +3,11 @@ package comics
 import (
 	"encoding/json/jsontext"
 	"encoding/json/v2"
-	"maps"
 	"os"
 	"slices"
 	"strings"
 	"testing"
 
-	"github.com/flagon-io/exoverse/internal/content"
 	"github.com/flagon-io/exoverse/internal/story"
 )
 
@@ -85,43 +83,5 @@ func TestNothingLeaks(t *testing.T) {
 	s.Lore["place/vesper"] = 1
 	if scenes, _ := all[0].Read(s, "2026-03-01"); len(scenes) != 3 || len(scenes[1]) != 1 || len(scenes[2]) != 1 {
 		t.Errorf("not all of what is theirs: %s", scenes)
-	}
-}
-
-// The one that belongs to the last evening is never spoken of: whoever has everything else hears no number of it, and no reason to look for one.
-func TestTheLastOneIsSecret(t *testing.T) {
-	all, err := Load(box)
-	if err != nil {
-		t.Fatal(err)
-	}
-	s := story.New()
-	for _, q := range content.Get().Quests {
-		s.Done = append(s.Done, q.ID)
-	}
-	maps.Copy(s.Lore, content.Get().Lore)
-	secret := slices.DeleteFunc(slices.Clone(all), func(is Issue) bool {
-		return !slices.ContainsFunc(is.Scenes, func(sc Scene) bool { return sc.Get.Evening != "" })
-	})
-	if len(secret) != 1 || secret[0].No != 9 {
-		t.Fatalf("not the one that it should be: %d", len(secret))
-	}
-	is := secret[0]
-	for _, who := range []story.Story{story.New(), s} {
-		raw, err := json.Marshal(Shelf(all, who, "2030-01-01"))
-		if err != nil {
-			t.Fatal(err)
-		}
-		for _, word := range []string{is.ID, is.Name, is.Scenes[0].Say, `"no":9`} {
-			if strings.Contains(string(raw), word) {
-				t.Errorf("the shelf says %q", word)
-			}
-		}
-		if scenes, _ := is.Read(who, "2030-01-01"); scenes != nil {
-			t.Error("the pages are out")
-		}
-	}
-	s.Evening = []string{"told"}
-	if shelf := Shelf(all, s, "2030-01-01"); !slices.ContainsFunc(shelf, func(o Shown) bool { return o.ID == is.ID && o.Scenes[0].Have }) {
-		t.Error("whoever was told it doesn't have it")
 	}
 }

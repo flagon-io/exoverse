@@ -94,8 +94,9 @@ test('no quest asks for the cutter or the gun before somebody has it', () => {
 test('it can be played to the end, on what its quests pay and ask for', () => {
   let s = armed
   for (const q of QUESTS.filter((q) => !s.done.includes(q.id) && !q.soon)) {
-    // in the order they are written down there is always the next one, and never a long list next to it
-    expect(ids(s)[0]).toBe(q.id)
+    // in the order they are written down there is always the next one, and never a long list next to it. What can't be seen coming is in no list
+    if (q.hush) expect(ids(s)).not.toContain(q.id)
+    else expect(ids(s)[0]).toBe(q.id)
     expect(onward(s).length, ids(s).join()).toBeLessThanOrEqual(5)
     for (const step of q.steps) s = tell(s, step.on[0], step.many ?? 1).story
   }

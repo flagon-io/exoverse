@@ -12,7 +12,7 @@ Nine issues tell one story, from the first portal to the day on which Tilda buil
 | 6 | [Half a Scarf](the-nine.md#6-half-a-scarf) | `half-a-scarf` | Everybody. It is on the site |
 | 7 | [The Last Portal](the-nine.md#7-the-last-portal) | `after-you` | Orlind on Linger, and then Merrit on Hollin |
 | 8 | [Anybody Home?](the-nine.md#8-anybody-home) | `anybody-home` | Tilda's notebook, after quest 29. Drawn, whole |
-| 9 | [I Like the Walk](the-nine.md#9-i-like-the-walk) | `i-like-the-walk` | Whoever comes in at [the back door](../progression.md#when-they-come-home). Nobody hears of it before that |
+| 9 | [I Like the Walk](the-nine.md#9-i-like-the-walk) | `i-like-the-walk` | Whoever knocks on [the last evening](../progression.md#when-they-come-home). Nobody hears of it before that |
 
 **Beside them,** in a series of their own, *More from out there*: [Still Lit](still-lit.md), [Table Four](table-four.md) and [Directions](directions.md). Nobody needs them to understand anything. Kept for later: [Teaspoon](teaspoon.md).
 

@@ -22,21 +22,16 @@ import (
 	"github.com/flagon-io/exoverse/internal/web"
 )
 
-// Get is what somebody has to have done for a scene: a quest, or something they have found out, and how often, or a part of the last evening.
-// Nobody is told that there is such an evening, so an issue that asks for it isn't on the shelf before somebody has it, not even by its number.
+// Get is what somebody has to have done for a scene: a quest, or something they have found out, and how often.
 type Get struct {
-	Quest   string `json:"quest"`
-	Learn   string `json:"learn"`
-	Many    int    `json:"many"`
-	Evening string `json:"evening"`
+	Quest string `json:"quest"`
+	Learn string `json:"learn"`
+	Many  int    `json:"many"`
 }
 
 func (g Get) done(s story.Story) bool {
 	if g.Quest != "" {
 		return s.Past(g.Quest)
-	}
-	if g.Evening != "" {
-		return s.Been(g.Evening)
 	}
 	return s.Lore[g.Learn] >= max(1, g.Many)
 }
@@ -121,10 +116,7 @@ func Load(dir fs.FS) ([]Issue, error) {
 			if s.Get.Quest != "" && !slices.ContainsFunc(rules.Quests, func(q content.Quest) bool { return q.ID == s.Get.Quest && !q.Soon }) {
 				return nil, wrong("there is no such quest")
 			}
-			if _, ok := rules.Evening.Hours[s.Get.Evening]; s.Get.Evening != "" && !ok {
-				return nil, wrong("there is no such part of an evening")
-			}
-			if !s.Public && s.Get.Quest == "" && s.Get.Evening == "" && rules.Lore[s.Get.Learn] < max(1, s.Get.Many) {
+			if !s.Public && s.Get.Quest == "" && rules.Lore[s.Get.Learn] < max(1, s.Get.Many) {
 				return nil, wrong("nobody can find that out")
 			}
 			if _, err := time.Parse(time.DateOnly, s.From); s.From != "" && err != nil {
@@ -191,7 +183,7 @@ type Shown struct {
 func Shelf(all []Issue, s story.Story, today string) []Shown {
 	shelf, met := []Shown{}, map[string]bool{}
 	for _, is := range all {
-		one, known, secret := Shown{No: is.No, Series: is.of}, false, false
+		one, known := Shown{No: is.No, Series: is.of}, false
 		for _, sc := range is.Scenes {
 			if !sc.out(today) {
 				one.More = true
@@ -201,9 +193,6 @@ func Shelf(all []Issue, s story.Story, today string) []Shown {
 				continue
 			}
 			p := Part{Pages: sc.Pages, Have: sc.had(s), Free: sc.Public}
-			if secret = secret || sc.Get.Evening != "" && !p.Have; secret {
-				break
-			}
 			if !p.Have {
 				p.Say = sc.Say
 			}
@@ -211,7 +200,7 @@ func Shelf(all []Issue, s story.Story, today string) []Shown {
 		}
 		met[is.of.ID] = met[is.of.ID] || known
 		switch {
-		case secret || len(one.Scenes) == 0:
+		case len(one.Scenes) == 0:
 			continue
 		case !known:
 			one.Say, one.Scenes, one.Next, one.More = one.Scenes[0].Say, nil, "", false

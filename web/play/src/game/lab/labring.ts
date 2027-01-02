@@ -23,6 +23,7 @@ import { ASK, type Dial } from '@/game/dial'
 import { RED, startFunnel } from './funnel'
 import { buildHooks, buildRack, HOOKS, LINES } from './lines'
 import { buildToys } from './splash'
+import { startGold } from './gold'
 import { buildTubes, riser } from './tubes'
 import { fill, glass } from '@/state/palette'
 import { DOWN } from '@/rules/places/downstairs'
@@ -205,8 +206,10 @@ export function startMachine(s: Stage, item: Item, bank: Item, { go, eyes, sound
   still_.add(paper)
   for (const [i, line] of ['DO NOT', 'DESCALE'].entries()) { const words = board(line, 1.02, '#26357c', null, true); words.position.set(0, 3.55 - i * 0.86, 6.66); still_.add(words) }
   const behind = [] as (typeof s.acts)[number][]
+  const gold = startGold(s, { still: still_, put, spot: [SX, SZ + 4.6], pot: [SX, SZ], floor: item.y + 0.55, sound })
   let read = !reads() && opened() > 0
-  behind.push(act(SX, SZ + 4.6, 4, () => (reads() ? 'E: read the note' : 'The Still. It hums to itself'), () => {
+  behind.push(act(SX, SZ + 4.6, 4, () => (reads() ? 'E: read the note' : gold.hint() ?? 'The Still. It hums to itself'), () => {
+    if (gold.press()) return
     if (reads()) { read = true; sound.tock(0.3); return void did('still:note') }
     say(opened() < 3 ? 'It would like its three lines connected. It can not say so' : pick(['It purrs when you lean on it', 'Warm. It smells of pennies, and a little of Thursday', 'You do not descale it', 'One of the needles waves at you. It is meant to do that']))
   }))
@@ -411,12 +414,14 @@ export function startMachine(s: Stage, item: Item, bank: Item, { go, eyes, sound
     },
     /** How warm the Still is, and whether the ring is open: for the light in here. */
     warm: () => warm,
+    dim: gold.dim,
     tick(dt: number, t: number, lamps_: number) {
       const lively = wide.size === 3 || opened() === 3
       warm = ease(warm, lively ? 1 : 0, 1.6, dt)
       lines.tick(t, has, lamps_ > 0.5, (k) => (has(k) ? Math.min(1, brought(story(), k, clock()) / 8) : 0))
       hooks.tick(dt)
       taps.tick(dt, t)
+      gold.tick(dt, t)
       awake.visible = warm > 0.5
       dim.visible = !awake.visible
       pot.scale.set(1 + Math.sin(t * 2.1) * 0.006, 1 + Math.sin(t * 2.1 + 1) * 0.008, 1 + Math.sin(t * 2.1) * 0.006)

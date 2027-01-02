@@ -339,14 +339,6 @@ type Level struct {
 	Holds int   `json:"holds"`
 }
 
-// Evening says what has to have happened before each part of the last evening, which quest comes before all of it, and how many places it takes.
-type Evening struct {
-	On     bool               `json:"on"` // or none of it is there yet
-	Hours  map[string]*string `json:"hours"`
-	After  string             `json:"after"`
-	Enough int                `json:"enough"`
-}
-
 // Achievements is the list, everything that is written down when somebody has been there, how a capital is written down, how many of those are
 // kept, and which parts one is handed and does not make.
 type Achievements struct {
@@ -400,16 +392,14 @@ type Rules struct {
 	// Lore is what there is to find out about everybody else, and how often it counts.
 	Lore map[string]int `json:"lore"`
 	// Tellers are who tells a comic, as in Lore, and the quest that has to be behind one for each of its chapters.
-	Tellers map[string][]string `json:"tellers"`
-	// Evening is the last one of all, which nobody is told about before it is there.
-	Evening  Evening   `json:"evening"`
-	Orders   []Order   `json:"orders"`
-	Mine     Mine      `json:"mine"`
-	Ring     []Segment `json:"ring"`
-	Garden   Garden    `json:"garden"`
-	Mother   Mother    `json:"mother"`
-	Notebook Notebook  `json:"notebook"`
-	Taps     []Tap     `json:"taps"`
+	Tellers  map[string][]string `json:"tellers"`
+	Orders   []Order             `json:"orders"`
+	Mine     Mine                `json:"mine"`
+	Ring     []Segment           `json:"ring"`
+	Garden   Garden              `json:"garden"`
+	Mother   Mother              `json:"mother"`
+	Notebook Notebook            `json:"notebook"`
+	Taps     []Tap               `json:"taps"`
 
 	Work  map[string]int `json:"work"`  // the most that a single piece of each kind pays
 	Wares map[string]int `json:"wares"` // what one can buy once and then has, and its price

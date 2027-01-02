@@ -5,7 +5,7 @@
  * with a well, and the castle, where somebody very large is asleep. The lever is there as well, and a stair to the watch: see watchroom.ts.
  */
 import * as T from 'three'
-import { been, RELIEF } from '@/rules/story/evening'
+import { RELIEF } from '@/rules/story/sameroom'
 import type { Point } from '@/rules/home/plan'
 import { rect } from '@/rules/home/house'
 import { made } from '@/engine/paint/finishes'
@@ -17,7 +17,7 @@ import type { Solid } from '@/engine/paint/solid'
 import { pose } from '@/scene/people/species/knight'
 import { board, buy, lit, type Maker, pick } from './towns'
 import { note } from '@/state/game'
-import { wants } from '@/rules/story/story'
+import { past, wants } from '@/rules/story/story'
 import { ask, did, speak, story } from '@/state/story'
 import { moat } from './moat'
 import { outskirts } from './outskirts'
@@ -429,7 +429,7 @@ export const umbra: Maker = (s, around) => {
   }
   const read_ = () => {
     const now = story()
-    if (been(now, 'chair') && !lately) { lately = true; return says(['“Relieved.”', '“Small wet world. Still lit. I think I’ll stay a bit.”']) }
+    if (past(now, 'lamp') && !lately) { lately = true; return says(['“Relieved.”', '“Small wet world. Still lit. I think I’ll stay a bit.”']) }
     if (wants(now, 'watch:read')) return look()
     if (wants(now, 'watch:line')) return says(['Small. One shoe. That is under O, for “out”.', '“One visitor, small, one shoe. Came out where there was no door. Walked on.” I remember it, because we have a rule about people who come out where there is no door. We could not find it.', 'Outward. Past the big striped one. They were in no hurry.'], () => did('watch:line'))
     if (wants(now, 'watch:last')) return says(['That is today. I am not finished.', '“Small wet world. Still lit. One of them has come up to the wall, and asked. We are not allowed to cheer.”'], () => { did('watch:last'); ;[0, 0.15, 0.3, 0.5, 0.75, 1].forEach((t) => s.later(t, () => sound.clang(8 + t * 6))); s.later(1.2, () => sound.chime(true)); s.later(6, () => note('New comic pages: Still Lit. They are under Comics in the menu', 'comics')); awake = 7; cheer(7) })
@@ -467,7 +467,7 @@ export const umbra: Maker = (s, around) => {
     ['Dame Solstice', 10, KEEP + 24, 10, 0, ['The king sleeps with the curtains open. He is a madman, and we love him', 'I am here for the pension']],
   ]
   const guard = knights.map(([name, x, z, roam, face, lines]) => s.someone(name, 'knight', '#c3b8a8', name.startsWith('Dame') ? '#6b3a5c' : '#b8401f', x, z, roam, lines, face))
-  if (been(story(), 'chair')) guard[0].lines = ['I have put it down. Over there. Very carefully. It had been in the same place for a while', 'Halt, who… No. Go on in. There is soup', 'A hundred million days on duty, and I never once sat down. I might, later']
+  if (past(story(), 'lamp')) guard[0].lines = ['I have put it down. Over there. Very carefully. It had been in the same place for a while', 'Halt, who… No. Go on in. There is soup', 'A hundred million days on duty, and I never once sat down. I might, later']
   // none shall pass, and nobody has asked. Then somebody does
   s.turns.push(() => { guard[0].sells = wants(story(), 'watch:ask') ? { hint: 'E: ask about somebody small, with one shoe', do: () => speak('Sir Noon', ['Halt! Who goes… You are asking something?', 'In three hundred thousand years nobody has asked us anything. A tall gentleman with a wheel used to come, and wanted the gate opened. That is not the same. We said no. He was so nice about it.', 'Somebody small, with one shoe. Of course we have seen them. We see everybody. It is in the log. Dame Audley writes it. She is at the lever, behind the square.'], () => did('watch:ask')) } : undefined })
   const folk: [string, string, string][] = [['Old Tallow', '#f0c09a', '#7d6a3a'], ['Marigold', '#c98b6a', '#d98a3c'], ['The night watchman', '#8a5a40', '#3a3550'], ['A child with a kite', '#e8b088', '#4a8fa8'], ['Goodwife Ember', '#f0c09a', '#8a3c24']]

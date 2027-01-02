@@ -16,6 +16,8 @@ import type { ENGINES } from '../space/warp'
 import type { Bought, Homely } from '../things/boutiques'
 import { ASIDE } from './aside'
 import { chair, type Seat, tune } from './assembly'
+import { ENCORE } from './encore'
+import { lamp, neighbors } from './sameroom'
 import { BEYOND, BELOW, BUILT, CLERK, CLOSER, FARTHER, GIANTS, LAUNCH, MOON, NOTEBOOK, OUTSIDE, PLANETS, WARD, WORLD } from './journey'
 import type { Decor, Parcel, Trinket } from '../things/shop'
 import type { ArticleId } from '../things/stock'
@@ -185,7 +187,7 @@ export const QUESTS: Quest[] = [
   ...OUTSIDE,
   // once, and nobody is told before
   ...(BUILT.ward ? [WARD] : []),
-  ...(BUILT.fallow ? [chair(['door', 'gone'])] : []),
+  ...(BUILT.fallow ? [chair(['door', 'gone']), ...ENCORE, lamp(['river']), neighbors] : []),
   // and what nothing waits for, always last
   ...ASIDE,
 ]
@@ -262,8 +264,6 @@ export type Story = {
   lore: Record<string, number>
   /** When they first opened a green door, in seconds, and 0 for whoever has not. */
   green: number
-  /** What has happened of the last evening: see evening.ts. */
-  evening: string[]
   /** Where somebody has been, apart from the Bureaus; how often they did what is only counted; and what came of it: when each step of an achievement was reached, in seconds. See achievements.ts. */
   been: string[]
   tally: Record<string, number>
@@ -276,7 +276,7 @@ export type Drawn = { x: number; y: number; z: number; turn: number }
 export type Placed = Drawn & { up?: true }
 /** What everybody begins with. */
 export const START_CASH = 200
-export const NEW: Story = { been: [], tally: {}, won: {}, title: '', green: 0, left: '', seat: '', lore: {}, evening: [], begun: false, done: [], at: {}, kit: [], goods: {}, tank: {}, stash: {}, read: [], drawers: 0, stamps: [], errands: 0, ship: null, cash: START_CASH, rides: [], pets: [], jetpack: false, hour: { since: 0, sum: 0 }, worn: {}, orders: { day: 0, done: [] }, bowled: { day: 0, done: [] }, season: { of: '', all: 0, day: 0, spots: [] }, spied: { day: 0, spots: [] }, mine: { built: 0, at: 0 }, garden: {}, basket: {}, mother: { here: false, given: [], ate: '', at: 0 }, hatch: {}, ideas: [], taps: {}, ring: 0, parcels: [], things: {}, bag: {}, decor: [], bought: [], on: [] }
+export const NEW: Story = { been: [], tally: {}, won: {}, title: '', green: 0, left: '', seat: '', lore: {}, begun: false, done: [], at: {}, kit: [], goods: {}, tank: {}, stash: {}, read: [], drawers: 0, stamps: [], errands: 0, ship: null, cash: START_CASH, rides: [], pets: [], jetpack: false, hour: { since: 0, sum: 0 }, worn: {}, orders: { day: 0, done: [] }, bowled: { day: 0, done: [] }, season: { of: '', all: 0, day: 0, spots: [] }, spied: { day: 0, spots: [] }, mine: { built: 0, at: 0 }, garden: {}, basket: {}, mother: { here: false, given: [], ate: '', at: 0 }, hatch: {}, ideas: [], taps: {}, ring: 0, parcels: [], things: {}, bag: {}, decor: [], bought: [], on: [] }
 /** How many repairs it takes until the mine runs by itself. */
 export const MINED = 4
 /** How much fits into one's pockets. */
@@ -411,13 +411,15 @@ function close(s: Story, q: Quest): Story {
   return story
 }
 /** Something happened. Returns how the story goes on, and what is finished by it. */
+/** What begins without anybody having seen it coming: with its own first step, once it can. */
+const sudden = (s: Story, what: string) => QUESTS.filter((q) => s.begun && q.hush && !q.soon && !s.at[q.id] && !past(s, q.id) && q.steps[0].on.includes(what) && (q.after ?? []).every((id) => past(s, id)))
 export function tell(s: Story, what: string, many = 1): { story: Story; moved: boolean; finished: Quest[]; begun: Quest[]; /** What there is to say about it. */ said: string[] } {
   const before = open(s)
   let moved = false
   const at = { ...s.at }
   const finished: Quest[] = []
   const said: string[] = []
-  for (const q of before) {
+  for (const q of [...before, ...sudden(s, what)]) {
     const { i, step } = stepOf(s, q)
     if (!step?.on.includes(what)) continue
     const now = [...(at[q.id] ?? [])]

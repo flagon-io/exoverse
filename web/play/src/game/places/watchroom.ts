@@ -13,7 +13,7 @@ import { globeOf } from '@/scene/earth/globe'
 import { still } from '@/scene/earth/land'
 import { wedges } from '@/engine/paint/masonry'
 import { pose, type Pose } from '@/scene/people/species/knight'
-import { been } from '@/rules/story/evening'
+import { past } from '@/rules/story/story'
 import { relieved } from './relieved'
 import { speak, story } from '@/state/story'
 import { bar, ring, thing } from '@/scene/space/surface'
@@ -140,7 +140,7 @@ export function watchRoom(s: Stage, { sound, eyes }: Around, { KEEP, H, book }: 
   // as it has been since the war. The guard have their backs to it, which is not what it says on the paper
   const [ARCH, R, ON] = [H + 8.2, 7, IN - 4]
   /** Whether it has been opened, from the other side. */
-  const free = been(story(), 'chair')
+  const free = past(story(), 'lamp')
   /** So that one can still read the order, next to a gate that stands open. */
   const aside = free ? -4.4 : 0
   s.put(thing((q) => {

@@ -76,13 +76,13 @@ export const ACTS: { name: string; say: string; side?: true; /** How long what c
     { name: 'A fair contest', say: 'A hammer, a hall of ice, and a cat that weighs too much.', soon: true },
     { name: 'Two doors that should have stayed shut', say: 'You had a perfectly good reason, each time.', soon: true },
     { name: 'Next, please', say: 'A chair has been kept free.', ...(BUILT.fallow ? {} : { soon: true }) },
-    { name: 'Do not descale', say: 'There is a note on the machine, in your own handwriting. You have never written it.', soon: true },
+    { name: 'Do not descale', say: 'There is a note on the machine, in your own handwriting. You have never written it.', ...(BUILT.fallow ? {} : { soon: true }) },
   ] },
   { name: 'Exo', say: 'Whatever you brought, it will not help. Come in.', episodes: [
-    { name: 'Allhours', say: 'It is on no chart. That is how you know you are there.', soon: true },
-    { name: 'Everybody knows this one', say: 'One song, a whole city, and nobody who goes home.', soon: true },
-    { name: 'After you', say: 'It is only polite.', soon: true },
-    { name: 'The same room', say: 'More chairs this time.', soon: true },
+    { name: 'Allhours', say: 'It is on no chart. That is how you know you are there.', ...(BUILT.fallow ? {} : { soon: true }) },
+    { name: 'Everybody knows this one', say: 'One song, a whole city, and nobody who goes home.', ...(BUILT.fallow ? {} : { soon: true }) },
+    { name: 'After you', say: 'It is only polite.', ...(BUILT.fallow ? {} : { soon: true }) },
+    { name: 'The same room', say: 'More chairs this time.' },
   ] },
   { name: 'On the side', side: true, time: 'a few minutes each', say: 'Nobody needs any of this. That is the best thing about it.', episodes: [
     { name: 'The pointy bit', say: 'How to win a race with something up your sleeve.' },

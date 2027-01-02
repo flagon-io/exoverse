@@ -344,8 +344,7 @@
    },
    {
     "name": "Do not descale",
-    "say": "There is a note on the machine, in your own handwriting. You have never written it.",
-    "soon": true
+    "say": "There is a note on the machine, in your own handwriting. You have never written it."
    }
   ]
  },
@@ -355,23 +354,19 @@
   "episodes": [
    {
     "name": "Allhours",
-    "say": "It is on no chart. That is how you know you are there.",
-    "soon": true
+    "say": "It is on no chart. That is how you know you are there."
    },
    {
     "name": "Everybody knows this one",
-    "say": "One song, a whole city, and nobody who goes home.",
-    "soon": true
+    "say": "One song, a whole city, and nobody who goes home."
    },
    {
     "name": "After you",
-    "say": "It is only polite.",
-    "soon": true
+    "say": "It is only polite."
    },
    {
     "name": "The same room",
-    "say": "More chairs this time.",
-    "soon": true
+    "say": "More chairs this time."
    }
   ]
  },

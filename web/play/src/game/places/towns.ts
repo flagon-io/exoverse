@@ -25,6 +25,8 @@ import { ward } from './ward'
 import { bureau } from './bureau'
 import { capitol } from './capitol'
 import { bureauOf } from '@/rules/places/bureau'
+import { river } from './river'
+import { sameroom } from './sameroom'
 import { regionOf } from '@/rules/places/capitol'
 import { draft } from '@/universes/draft/inside'
 import { dunes } from './dunes'
@@ -58,10 +60,10 @@ import type { Bound } from '@/game/voyage'
 import { wishes } from '@/engine/base/wishes'
 
 type Thing = { o: T.Group; kind: string; x: number; z: number; r: number }
-type Act = { x: number; z: number; r: number; hint: string | (() => string); do: () => void; /** On which floor, where there are several. */ y?: number; /** Only small talk, see attention.ts. */ idle?: true }
+type Act = { x: number; z: number; r: number; hint: string | (() => string); do: () => void; /** On which floor, where there are several. */ y?: number; /** Only small talk, or what the story waits for: see attention.ts. */ idle?: true; due?: true }
 type Folk = { alien: Alien; /** Of which people, by its id in peoples.ts. */ who?: string; name: string; lines: string[]; x: number; z: number; home: Point; roam: number; to: Point; wait: number; said: number; talk: number; pace: number; /** Behind a counter: what E does there, right after they said something. */ sells?: { hint: string; do: () => void } }
 type Wall = { x: number; z: number; w: number; d: number; turn: number; high: number; /** Where it begins, over a door. */ low?: number }
-export type Around = { /** Somebody only looks at it, from game/outlook.ts, and is not there. */ watched?: true; /** how: what one goes through, which is a portal unless it says so. */ go: (to: Bound, how?: How) => void; home: (how?: How) => void; /** Out of a place inside of something, to where that is. */ leave: () => void; /** To wherever the portal gun is set to, or home: whoever opens it does so for nothing. */ wanted?: (tint: string, d?: Dial) => void; /** Back to where on the earth one was. */ back?: (how?: How) => void; /** Out at some spot on the earth, looking that way. */ out?: (at: Where, yaw: number, name: string, how?: How) => void; /** Whether one's own ship waits right outside. */ docked?: () => boolean; /** Puts the player somewhere else in here. */ to: (x: number, z: number, yaw: number) => void; sound: ReturnType<typeof startSound>; /** Where one looks from, and which way. */ eyes: () => Eyes; /** A number that is always the same for the same player. */ who: number }
+export type Around = { /** Somebody only looks at it, from game/outlook.ts, and is not there. */ watched?: true; /** how: what one goes through, which is a portal unless it says so. */ go: (to: Bound, how?: How) => void; home: (how?: How) => void; /** Out of a place inside of something, to where that is. */ leave: () => void; /** To wherever the portal gun is set to, or home: whoever opens it does so for nothing. */ wanted?: (tint: string, d?: Dial) => void; /** Back to where on the earth one was. */ back?: (how?: How) => void; /** Out at some spot on the earth, looking that way. */ out?: (at: Where, yaw: number, name: string, how?: How) => void; /** Whether one's own ship waits right outside. */ docked?: () => boolean; /** Puts the player somewhere else in here. */ to: (x: number, z: number, yaw: number, /** On which floor, where that isn't the ground. */ y?: number) => void; sound: ReturnType<typeof startSound>; /** Where one looks from, and which way. */ eyes: () => Eyes; /** A number that is always the same for the same player. */ who: number }
 /** How far around the middle the ground is level, where `WIDE` in surface.ts doesn't say more. */
 export const LEVEL = 210
 /** What one gets up onto without jumping. */
@@ -183,6 +185,8 @@ function stage(land: Land, seed: number) {
     },
     wall: (x: number, z: number, w: number, d: number, high: number, turn = 0, low = 0) => void walls.push({ x, z, w, d, high, turn, low }),
     act: (x: number, z: number, r: number, hint: Act['hint'], what: () => void, y?: number) => void acts.push({ x, z, r, hint, do: what, y }),
+    /** The same for something that the story waits for. It has to have no hint at any other time. */
+    due: (x: number, z: number, r: number, hint: Act['hint'], what: () => void, y?: number) => void acts.push({ x, z, r, hint, do: what, y, due: true }),
     /** Something to sit or lie on, the way one does at home. y: from where its foot is. hips: how high one sits, where it isn't built like the one at home. */
     sits(i: Size & { x: number; y: number; z: number; turn: number }, hips?: number) {
       const lie = useOf(i.kind) === 'lie'
@@ -252,7 +256,7 @@ const door: Maker = (s, { sound }) => {
   s.act(0, -46, 8, 'E: knock', () => { ;[0, 0.3, 0.6].forEach((t) => s.later(t, () => sound.tock(1))); s.later(2, () => { sound.chime(true); say(pick(['From the other side, faintly: “Wrong planet”', 'Somebody knocks back. You both wait', 'A slip of paper comes out below: SORRY WE MISSED YOU'])) }) })
 }
 
-const MAKERS: Record<string, Maker> = { plaza, offkey, checkout, onfoot, yours, exo: exo, sugarfall, draft, dunes, laststop, thursday, eighty, tycho: door, umbra, downstairs, ward, lostfound: lost, layover, weekend, lab: under, ...Object.fromEntries(HOMES.filter((h) => h.spot).map((h) => [h.id, abroad(h.id)])), fallow }
+const MAKERS: Record<string, Maker> = { plaza, offkey, checkout, onfoot, yours, exo: exo, sugarfall, draft, dunes, laststop, thursday, eighty, tycho: door, umbra, downstairs, ward, sameroom, river, lostfound: lost, layover, weekend, lab: under, ...Object.fromEntries(HOMES.filter((h) => h.spot).map((h) => [h.id, abroad(h.id)])), fallow }
 export type Town = NonNullable<ReturnType<typeof startTown>>
 export const startTown = (scene: T.Object3D, site: Site, land: Land, around: Around) => rush(layTown(scene, site, land, around))
 /** The same, a little at a time. */

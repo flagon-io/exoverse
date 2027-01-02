@@ -13,10 +13,6 @@ import (
 
 // What the browser makes of a few thousand deeds, sensible and not, has to be what comes of them here. "npm run content" records it.
 func TestSameAsInTheBrowser(t *testing.T) {
-	// the last evening is compared even while it is switched off
-	evening := &content.Get().Evening
-	defer func(was bool) { evening.On = was }(evening.On)
-	evening.On = true
 	raw, err := os.ReadFile("testdata/runs.json")
 	if err != nil {
 		t.Fatal(err)

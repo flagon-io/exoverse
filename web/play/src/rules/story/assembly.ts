@@ -210,10 +210,9 @@ export const ROWS = {
   cart: 'Somebody is coming down the row. One after the other they stop talking', off: 'Nine pieces, a kettle, and a note: “Until lunch.”',
   early: ['Somebody was still chewing', 'Six pushed, and one held a speech', 'It stands. It doesn’t. Everybody looks at somebody else'],
   late: 'It gets late. Nobody goes home',
-  // as long as there is no next session in the game, it says so
-  more: 'To be continued. The next session is about us, and it is still being written',
+  more: 'The next session is about us. They have put out a chair for somebody who is behind a fence',
   sit: 'It is the right height. Somebody has thought about that',
-  next: ['There is soup', 'The next one is in your hall. The invitation is still being written', 'I have written it down twice'],
+  next: ['There is soup', 'The next one is in your hall. Bring a chair', 'I have written it down twice'],
   again: ['There is soup', 'We are at the minutes of last time. It is going very well', 'Somebody has asked for the salt, and somebody has passed it. It is in the minutes'],
 }
 /** The letter that Gus's round has missed. Somebody wrote it on the evening before their people disappeared, and there was no stamp on it. */

@@ -418,7 +418,7 @@ Then she counted the pages out loud, so that somebody would hear that there were
 
 ### How does it end?
 
-**They come in.** After the [second summit](story.md#two-summits-one-room) every world has one portal, next to its inn, with a lamp that says whether somebody is home. So people can look after their own doors, and the Pells can be told that they are relieved. [How it goes](progression.md#when-they-come-home) is in the game.
+**They come in.** At the end of the [second summit](story.md#two-summits-one-room) every world has one portal, next to its inn, with a lamp that says whether somebody is home. So people can look after their own doors, and the Pells can be told that they are relieved. [How it goes](progression.md#when-they-come-home) is in the game.
 
 ### What is behind the gate of Umbra?
 
@@ -468,7 +468,7 @@ It took them a while to mend the ship. When it flew again they thanked everybody
 
 - *What it changes:* the slip wasn't lost on earth. It was given to somebody, to keep. So everybody who copied it did what they had been asked to, and couldn't know.
 - *Rule about earth:* it holds. The family taught nobody anything, and was taught what it is like.
-- *Open:* the sock has three heels, and so do the Pells. The small foot on [the last evening](progression.md#when-they-come-home), which the sock fits, has to be somebody. Our proposal is that the family were the last Pells who weren't called in, since they were out in a ship, and that they went looking for the others and stood in a doorway in the end. The game says none of it and only shows the foot.
+- *Open:* the sock has three heels, and so do the Pells. The small foot on [the last evening](progression.md#the-second-summit), which the sock fits, is that of a child who came to the fence with two tired people. Our proposal is that the family were the last Pells who weren't called in, since they were out in a ship, and that they went looking for the others and stood in a doorway in the end. The game says none of it and only shows the foot.
 
 ### Who was the relief?
 

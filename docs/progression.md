@@ -119,9 +119,9 @@ Tilda puts the gun in the middle of the table, where everybody can reach it. Nob
 | 16 | 48 | In a hospital for gates | A green one that came out ill. You didn't rinse the glass | A scab. It is worth more than it sounds | What gold needs | Written, not switched on |
 | 17 | 49, 50 | In other galaxies, and at the edge | On **oddium** | The news that there is a fence, and that she must be behind it | A color for that | Built |
 | 18 | 51 to 56 | With the neighbors: candy, paper, sand, gods, giants, and the government of all the worlds | Any way you like | A word that keeps, an hour in a bottle. And a motion about earth on the agenda. At the end of it **gold,** out of all six | The way past the edge | Fallow is built |
-| 19 | 57 to 60 | **Exo** | **Gold** | Tilda, and three guards in tinfoil | The way home for her, and [everything else](#once-it-is-over) | The place is built, the way there isn't |
+| 19 | 57 to 60 | **Exo** | **Gold** | Tilda, and three guards in tinfoil | The way home for her, and [everything else](#once-it-is-over) | Built |
 | 20 | None yet | In the hall in the snow | A gold door, with her | **The second summit.** The lamp | A game that goes on, with a chair for us | Being written |
-| 21 | None | At the Layover, some evening after that | On foot, through the kitchen | [They come home](#when-they-come-home) | Nothing. It is the end | Built. It waits for row 20 |
+| 21 | None | At the Layover, some evening after that | On foot, through the kitchen | [They come home](#when-they-come-home) | Nothing. It is the end | Built, as a part of row 20 |
 
 ```mermaid
 flowchart TB
@@ -368,7 +368,7 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 | 53 | A fair contest | [Valhalla](#valhalla), and [a giant's hall, in the ice](#four-contests-beat-by-beat) | Ask Odin who has the hammer, over supper. Then four contests for it. All of them are rigged, and one only has to see how | Thor, Loki, perhaps, a hall full of heroes, one of whom isn't, and a giant whom nobody has ever asked for his side. And a wedding: he marries his hammer | 540 doors that open at once. A long table in a hall of blue ice, and a cat whose tail goes out of the door | 1½ h | new |
 | 54 | [Two doors that should have stayed shut](#two-doors-written-out) | The Fine Print, the Slow Room | Read what you sign; plant something and come back a minute later | A dragon who is a notary; a town that has your grocery list | A castle written in one sentence; a day that goes by in a minute | 1½ h | new |
 | 55 | Next, please | [Fallow](#one-more-chair) | Hear three stories about who began it, find the sentence again, put two broken tables together, sign for a letter | The government of all the worlds. Hark, in their own words for the first time, with a point for the next session: us | One long table in two kinds of wood, between machines that sit in flowers | 45 min | plays |
-| 56 | [Do not descale](#gold) | Your lab | **Gold.** All six colors, exactly as much of each | The note on the Still was right | A glow that one has seen before | some days | new |
+| 56 | [Do not descale](#gold-and-exo-written-out) | Your lab | **Gold.** All six colors, exactly as much of each | The note on the Still was right | A glow that one has seen before | 20 min | plays |
 
 ### Act seven: Exo
 
@@ -376,36 +376,31 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 
 | | Episode | Where | What one does | Who, and what one learns | The picture | About | |
 |---|---|---|---|---|---|---|---|
-| 57 | [Allhours](#exo) | Past the edge | Go through, and look for a tinfoil hat | She is fine. The three guards wear tinfoil. "You took your time." The site only ever shows the title | Letters as tall as houses, and the rest of the sign has moved away | 1 h | the place is built, the way there is new |
-| 58 | Everybody knows this one | Every part of the city | All the shenanigans: five doors, five notes, one song on the great stage | Somebody is up there | The lights go down, and one doesn't | 1½ h, and as long as one likes | new |
-| 59 | After you | The Booth, then home | Say hello to whoever does the lights. Take Tilda home | It wants two | The front row | 30 min | new |
-| 60 | **The second summit** | The hall in Antarctica | Bring Tilda home. Sit at the table while everybody out there decides about us | [What happens there](story.md#two-summits-one-room). It ends with a lamp in a window | A line of ships on the ice, and one lamp | 40 min | being written |
+| 57 | [Allhours](#exo) | Past the edge | Go through, and look for a tinfoil hat | She is fine. The three guards wear tinfoil. "You took your time." The site only ever shows the title | Letters as tall as houses, and the rest of the sign has moved away | 30 min | plays |
+| 58 | Everybody knows this one | Every part of the city | Ask three people how the song goes on, sit on the pier, sing it with Tilda | Somebody is up there | The lights go down, and one doesn't | 20 min, and as long as one likes | plays |
+| 59 | After you | The Booth, then home, by way of a river | Let go of a handle together. Walk with Tilda to a house and back | Lull, who had a hand free | The front row | 30 min | plays |
+| 60 | **The second summit** | The hall in Antarctica | Bring Tilda home. Sit at the table while everybody out there decides about us | [What happens there](story.md#two-summits-one-room). It ends with a lamp in a window | A line of ships on the ice, and one lamp | 30 min | plays |
 
 **In all** about 56 hours, of which about 28 can be played today: 54 of the 69 episodes that the game shows ([what is missing](#what-is-missing-and-in-which-order)). That is all of the first three acts but one episode of the tour, nine of the ten neighbors, all of the stars, and next door only the table at Fallow.
 
 ### What is missing, and in which order
 
-Counted on 2027-01-02 against `episodes.ts` and `BUILT`: **54 of the 69 episodes can be played, 15 can't,** with the second summit among them. Nine of the 69 lie [beside the road](#beside-the-road), and nobody needs them for the end. Salisbury is missing as a stop of episode 13, and the house and the gate as the second half of 41.
+Counted on 2027-01-02 against `episodes.ts` and `BUILT`: **59 of the 69 episodes can be played, 10 can't.** Nine of the 69 lie [beside the road](#beside-the-road), and nobody needs them for the end. Salisbury is missing as a stop of episode 13, and the house and the gate as the second half of 41.
 
-The order goes by what somebody notices who plays all the way through. **Today the story stops after Next, please, and nobody says so.** Tilda is gone, and one never gets to her. That is worse than a stop of the tour that comes by mail. So the way to her and home again comes first, then the best of the tour, then what is beautiful on the way.
+**The road from the first morning to the last evening is whole,** and waits for none of the ten. So the order goes by what is beautiful on the way.
 
 | | Episode | Place | Models | The moment | Text | Size |
 |---|---|---|---|---|---|---|
-| 1 | **The second summit** (60) | the hall in Antarctica, stands | ships on the ice, everybody out there around one table, a lamp | nobody takes the gun | [what happens](story.md#two-summits-one-room). The words are next | medium, as the place is there |
-| 2 | **The wrong door** (51) | the Ward: one long hall, three side rooms, one low corridor | a door in a bed (five kinds of door exist), a Brogg as a nurse, a Tuffin as the doctor | nine hundred doors in beds, breathing in time | [finished](#the-ward-written-out) | medium |
-| 3 | **Exo** (57) | Allhours stands. Missing: the Booth, the Still from the inside, a door in each district | Tilda and three guards in tinfoil, the one who does the lights, a handle, a chair | “You took your time” | [finished](#gold-and-exo-written-out) | medium, as the place is there |
-| 4 | **Two doors that should have stayed shut** (54) | the Fine Print: a castle that is one sentence. The Slow Room: a field, a hill, a town | the notary, who is a dragon; three townspeople, eleven hens | a day goes by in a minute, seen from the doorstep | [finished](#two-doors-written-out) | large, two worlds |
-| 5 | **The other universes** (46–50) | Zorbo Plaza, Sugarfall and Draft stand, Earth on foot is a building site, Phillip is only on the site | nothing but what each task needs | the first look at all of them from outside | table only | medium, five short ones |
-| 6 | **Upstairs** (52) | [the Acropolis, today and whole; the stairwell, the river](#the-house-upstairs) | the Parthenon as a ruin and as new, the Propylaea, the tree, the Guest in four steps, Hera, Zeus, Hermes, Charon, Hephaestus | the temple puts itself back together around you, and the stairs keep going up | beat by beat, no lines yet | large |
-| 7 | **Under the ice** (36) | Titan: a shore, a black lake, orange haze. Enceladus: a hole, an ocean lit from below, two rooms of it | wings for one's arms, something large that surfaces and waves; one creature as large as a street | the light at the bottom opens an eye | table only | medium. Swimming with a breath to hold is there, [from Alexandria](#3-alexandria-the-harbor) |
-| 8 | **A fair contest** (53) | [Valhalla](#valhalla): one hall, 540 doors, a roof of shields. [The giants' hall](#four-contests-beat-by-beat): ice, one long table | Ketil, a cook, a goat, a boar, a crowd that falls over and gets up; Thor, Thrym and his sister, the thin man, the small one, a cat, two goats, dishes that get empty | the cat's tail goes out of the door, over the hill, and on | beat by beat, no lines yet | large. Wants the wings from 7 |
+| 1 | **The wrong door** (51) | the Ward: one long hall, three side rooms, one low corridor | a door in a bed (five kinds of door exist), a Brogg as a nurse, a Tuffin as the doctor | nine hundred doors in beds, breathing in time | [finished](#the-ward-written-out) | medium |
+| 2 | **Two doors that should have stayed shut** (54) | the Fine Print: a castle that is one sentence. The Slow Room: a field, a hill, a town | the notary, who is a dragon; three townspeople, eleven hens | a day goes by in a minute, seen from the doorstep | [finished](#two-doors-written-out) | large, two worlds |
+| 3 | **The other universes** (46–50) | Zorbo Plaza, Sugarfall and Draft stand, Earth on foot is a building site, Phillip is only on the site | nothing but what each task needs | the first look at all of them from outside | table only | medium, five short ones |
+| 4 | **Upstairs** (52) | [the Acropolis, today and whole; the stairwell, the river](#the-house-upstairs) | the Parthenon as a ruin and as new, the Propylaea, the tree, the Guest in four steps, Hera, Zeus, Hermes, Charon, Hephaestus | the temple puts itself back together around you, and the stairs keep going up | beat by beat, no lines yet | large |
+| 5 | **Under the ice** (36) | Titan: a shore, a black lake, orange haze. Enceladus: a hole, an ocean lit from below, two rooms of it | wings for one's arms, something large that surfaces and waves; one creature as large as a street | the light at the bottom opens an eye | table only | medium. Swimming with a breath to hold is there, [from Alexandria](#3-alexandria-the-harbor) |
+| 6 | **A fair contest** (53) | [Valhalla](#valhalla): one hall, 540 doors, a roof of shields. [The giants' hall](#four-contests-beat-by-beat): ice, one long table | Ketil, a cook, a goat, a boar, a crowd that falls over and gets up; Thor, Thrym and his sister, the thin man, the small one, a cat, two goats, dishes that get empty | the cat's tail goes out of the door, over the hill, and on | beat by beat, no lines yet | large. Wants the wings from 7 |
 
-- **1 is written before 3 and played after it.** The hall stands already, and the evening decides what Exo has to lead up to.
 - **Taken out to stay at 69** (2026-12-30): *The newest old bridge*, *The lighthouse* and *Three neighbors*. *What is left of a star* is part of *The pillars* now, and *A beach in the dark* of *Under the ice*. The bridge at [Q'eswachaka](#4-qeswachaka-the-newest-old-bridge) is finished as text and can still become a stop of *The souvenir*; until then its villages have only written.
-- **Exo needn't wait for number 4.** The recipe for gold only asks for what comes from doors that are made, the way the trail leaves out stops that aren't. Whoever made gold without the word and the hour keeps it.
-- **7 before 8:** it brings the wings.
+- **5 before 6:** it brings the wings.
 - **Uruk is no episode any more** (2027-01-02), and its place went to Alexandria. Its keeper writes, and the letter has the best joke of the trail in it: this is a form, and nobody makes up a form. The quest is finished as text (`receipt` in `trail.ts`) and can become a second stop of *The souvenir*.
-- **[When they come home](#when-they-come-home) waits for the second summit** once `AFTER` in `evening.ts` names its quest, `lamp`. Whoever had the evening before keeps it.
 
 ### Every place of the story is made
 
@@ -627,123 +622,36 @@ Until there is a next session the game says so: "To be continued", and the clerk
 
 #### The second summit
 
-**Its end was changed by the user on 2027-01-01,** and [what happens now](story.md#two-summits-one-room) is settled there. Where the words below say otherwise, they are out of date. What has to be rewritten before it is built:
+**Built** on 2027-01-02. Quest `lamp`, chapter *The same room*, name **Item one**, after `river`, from Hark. About 30 minutes, for everybody, and the end of the main story. [How it is meant](story.md#two-summits-one-room) is the user's; the words are in `rules/story/sameroom.ts`, and the room is `game/places/sameroom.ts`. *How it gets there was decided by the session, under the user's “go with your recommendations”.*
 
-- **Step 3, item one:** every portal on every world is to be shut, and not only ours.
-- **Step 4:** each of the six reads out what their own people have done, and ours is one page of several. Then a new step, `lamp:ledger`: Lorrimer puts his ledger on the table.
-- **Step 8, the board:** it isn't one sentence but four short ones: where a portal stands, when it is open, what happens behind one, and who keeps the inn. Each wrong answer still has somebody who says no.
-- **Step 9:** what each of them gives up for it.
-- **Step 11:** the hall becomes the inn of the earth, and its lamp is the last thing one does.
-- **Step 12, `lamp:bridge`, goes.** The bridge stays down. Instead one looks through old blue glass: one pillar of light after the other.
+**Outside** stands the hall that one has built, with a curtain in its door, everybody's ships around it, and the Office's gate on a sled, under a sheet that says WET PAINT (`game/places/assembly/parked.ts`). Behind the door the same hall is twice as large and has some forty people in it.
 
-Quest `lamp`, chapter *The next session*, name **Item one**. After `encore`, from Hark. 30 to 40 minutes, in the hall that stands in Antarctica, with Tilda. [What happens there](story.md#two-summits-one-room) is the user's wish and `story.md`; the words and rules below are complete, and **not built yet.** It gets its own switch, `BUILT.lamp`, which is turned on together with Exo. *Decided by the session on 2026-12-29, under the user's “Go with your recommendations”. The user has not seen it yet, and may overrule.*
-
-The line in the list of episodes, after *Exo:* "It is about you. Bring somebody." Its `say`: "There is one point on the agenda, and everybody has come for it."
-
-**Hello, from Hark:**
-
-1. "“Dear all concerned.” That one is yours, I have only borrowed it."
-2. "They have all come. In ships, since no gate goes to your hall. I'm told that parking is a problem."
-3. "Bring her. And bring what she has built. They'll ask for it, and I'd rather that you had it with you than that they had to ask."
-
-| | Step | What it says | Then |
-|---|---|---|---|
-| 1 | `visit:concern` | Take Tilda to the room in the snow | A line of ships on the ice, and none of them is parked straight. The same hall and the same table. The lamp in the window isn't lit |
-| 2 | `lamp:chair` ×6 | For the first time there aren't enough chairs. Everybody has brought one. Help them carry six in | None of them fits the table, and all of them fit around it |
-| 2b | `lamp:soup` ×9 | The cook has sent the large pot. Hand out the bowls, one to each | Nobody is asked who they are. The one who wants us shut in says thank you, and is annoyed about it. (Asked for by the user on 2026-12-29: soup has to be good for something in the end, [and here it is](story.md#what-the-soup-and-the-lamp-are-for)) |
-| 3 | `lamp:item` | Sit down. Somebody reads out item one | Nobody has asked you anything. It takes you a moment to notice that |
-| 4 | `lamp:us` | They read out what people have done. Listen to it | It takes a while. Nobody on your side says that it isn't true |
-| 5 | `lamp:you` | The clerk has another list. It is about you | Every door that you have opened. Not once did anybody march |
-| 6 | `lamp:gun` | Tilda holds out her hand. Give her the gun | It lies in the middle, where everybody can reach it. Nobody does |
-| 7 | `lamp:ask` ×3 | Ask three of them what they had at home, next to the door | Each of them says it in another way, and all of them had the same |
-| 8 | `lamp:rule` | There is a sentence with three gaps again. Fill them in so that nobody has to say no | "If the lamp is lit, come in. If it isn't, knock, and wait." It goes for every door, whatever its color |
-| 9 | `lamp:sign` | Everybody signs. The nine go first this time | Item one has been withdrawn. Hark lays both copies next to each other, and they say the same |
-| 10 | `chair:map` or `chair:blank` | One chair is left over. It has been yours since the first evening. What does it say on the back? | Then somebody unfolds one more |
-| 11 | `lamp:light` | It is getting late, and nobody has thought of the lamp in the window. You do it. It's your house | It is lit. Somebody is home |
-| 12 | `lamp:bridge` | Tilda gives you the gun back, and points out of the window. There is something pale in the sky, with a gap in it. Hold the gun on the gap | Blue runs along it, away from you, faster than one can look. [The bridge](story.md#the-bridge) is whole. Far away on it a small lamp goes on |
-
-**Step 2, what they have brought.** Brogg: "It's a crate. It has carried four pianos. It will carry me." · Vesperine: "A perch. We would like the end away from the lamp. Or next to it. We can't decide." · Scorian: "A stone. It is still warm. Please don't all sit on it." · Mycel: "We have brought nothing. We thought that we would stand. We have been standing since Tuesday." · Chins: "It is on loan. Here is the bill. You needn't pay it now." · Elf: "It was labeled as a throne. We have turned the label around."
-
-**Step 3, somebody from the Layover,** the one who asked you to stop looking:
-
-1. "We have met. I asked you to stop looking. You didn't. I'm not cross about it."
-2. "Item one. The gate on earth is shut, for good, and so is everything else there that opens."
-3. "It isn't a punishment. We have done it once before, everywhere, on one night. It cost a great deal, and it worked."
-4. "You are heard. You aren't asked. I'm sorry. That is how it is written."
-
-**Step 4. No jokes here:**
-
-1. "1951. Found a gate. Told nobody."
-2. "Eleven soldiers went through it before lunch, into a place where nobody expected them. They were back for coffee. It was called a success."
-3. "It was done again."
-4. "In this room they signed that nobody walks through a door with a weapon. One of them has broken it. We don't know which. They don't either, or they say so."
-5. "A woman was taken from a fence. Nobody rang."
-6. Hark: "The next day she was taken from them. That was us. It's on our page. I thought that it should be read out in the same voice."
-7. "And before there was a gate they did all of it on foot. We have stopped copying that. It is in the crates outside."
-
-Then it is quiet. Giza: "That's right. All of it." The only answer that one can give, on E: "Yes."
-
-**Step 5, the clerk, without sunglasses:**
-
-1. "I've had one question to answer since 1951. *Is that the next one?* I have put down 'not yet', every year. I'd like to correct that."
-2. A list, and **only of what everybody has really done by then:** each line belongs to a deed of the main story.
-
-| If | The clerk reads |
-|---|---|
-| `row` is done | "Rome. Went to see the show, and came back to tell the line how it was." |
-| `lost` is done | "The Lost and Found. It was about a sock. Took both of them home." |
-| `census` is done | "Pluto. Asked who lives there, and wrote it down." |
-| `downstairs` is done | "Hell. Handed in a complaint, politely. Stamped it as well." |
-| `slow` is done | "A table next to a black hole. Brought back a spoon." |
-| `layover` is done | "The Layover. Asked for the mechanic, and listened." |
-| `dust` is done (`look:opportunity`) | "Mars. Wiped the dust off a machine that had been asleep for years." |
-| `dust` is done (`viking:dish`) | "Mars again. Something there had been saying hello to the ground. Turned its dish around, toward home." |
-| `encore` is done | "Past the edge. To fetch a neighbor." |
-| always | "They have a door that nobody can guard. I've looked for the day on which somebody marched through it. There isn't one." |
-
-3. "It isn't in my reports that I like it there. Somebody asked me to leave that out. It was me."
-
-**Step 6.** Tilda lays it down and pushes it to the middle: "I built that at my kitchen table. It took me eleven years. It opens any room there is." "I have hidden it from everybody, and it didn't help. So there it is. Whoever wants it can take it." For eight seconds nobody says anything. People look at their hands, the ones who have some. The kettle boils. Tilda: "Well. Somebody take the tea, at least." The gun is off the belt only as long as one is at the table; nothing in the save changes.
-
-**Step 7, "What did you have at home, next to the door?"** Brogg: "A lamp. If it was on, one could bring the wardrobe in." · Vesperine: "Nine of them. One doesn't fly past a light like that. One asks whether there is a bed." · Scorian: "A lamp. When it was out, somebody was asleep. We knocked softly, and waited in the warm spot." · Mycel: "We glowed. When we didn't, we were busy." · Chins: "A lamp. I have the bill for the oil." · Elf: "It hangs in our museum. It says 'purpose unknown'. I think I know the purpose."
-
-**Step 8, the board:** *If ___ , ___ . If not, ___ .* Right is: the lamp is lit / come in / knock, and wait. Every wrong word has somebody who says no:
-
-| Word | Who | Why not |
+| | Step | What happens |
 |---|---|---|
-| there is a guard | Brogg | "Then the guard needs a guard. We tried that." |
-| one has a gate | Chins | "Then only those come who can afford one." |
-| show your papers | Rome | "I have been in line since the year 80." |
-| run | Scorian | "We did. It was winter." |
-| come in anyway | Tilda | "They did. I was at the fence." |
-| go home | Vesperine | "It is dark, and it is far. One can at least knock." |
+| 1 | `visit:concern`, `lamp:in` | On the front step Tilda salts the ice, out of your bag |
+| 2 | `lamp:soup` ×6 | You go around with the large pot. Nobody is asked who they are |
+| 3 | `lamp:item` | Three come in and fetch Lull: supper is over, and the plate is still in the oven. Then **Ferren,** from the Layover: every gate, on every world, tonight |
+| 4 | `lamp:us` | They begin with us. All nine asked at home who had sent for Tilda, and all nine got the same answer: “We kept our word. We came by road.” How they knew which road is on Hark's own page |
+| 5 | `lamp:book` | Lorrimer stands in the door with his ledger, and has to read one name aloud |
+| 6 | `lamp:you` | The clerk reads what you have done, four lines at most, only of what you really did. Then Ferren asks about the fence, and whether anybody on this side was asked |
+| 7 | `lamp:gun` | Your gun on the table, and Tilda's. Nobody picks them up |
+| 8 | `lamp:chairs` | Ferren asks whether you remember where the chairs are, whether you could go there now, and even if the lock were changed. There is only one answer to each |
+| 9 | `lamp:paper`, `lamp:line` | The five sentences on the sheet. You write the sixth: into somebody's home you go when you are invited, and an invitation is good for one visit. 211 to 84. Ferren doesn't sign, and there is a gap between the names |
+| 10 | `lamp:light`, `lamp:glass` | London has no inn, since the bridge never came to us. “Look around.” You light the lamp in the window, and look at the other lamps through a shard of blue glass |
+| 11 | `lamp:knock`, `lamp:sock`, `lamp:song`, `lamp:salt` | A family that was told to look for the lamp. The sock fits. The receipt around it has a back, and you hum it to the end: the hum of the gate stops. A small old one wants salt, and only one of the five in your pockets is |
+| 12 | `lamp:dark` ×4, `lamp:name` | You put out the small lamps, and leave the one in the window. There is one line left on the sheet of who sits up |
 
-**Step 9.** London: "After you." Out of habit. Then London picks up the pen and goes first; then the other eight, then the six, then somebody from the Layover: "Item one is withdrawn. I'd have to look up how one writes that. It has never happened." Hark: "This one was for you, and that one was for them. I've never had both of them on one table."
+**Afterward:** one morning between 7 and 12 somebody with gloves and a list knocks at one's own front door (`neighbors`, `scene/people/caller.ts`). Nothing says that they will.
 
-**Step 10.** EARTH comes first.
+**What holds for all of it:** nobody is wrong who is afraid, nobody is shown to be the one who broke the promise, nothing can be lost, and nobody gives a speech. Nobody says who the family are.
 
-- **"Write EARTH on it."** You write it on the back, in large letters. The R comes out a little crooked. Nobody mentions it. *Afterward:* "Visitors come without sunglasses. They ring first."
-- **"Leave it blank."** "Very sensible," says somebody. "Everybody knows whose it is." *Afterward:* "Everybody writes before they come. Gus has never been happier."
-- **"Ask the nine",** as often as one likes. "Four are for it. Four are against it. Uruk would like to know what it costs. 'You have been everywhere,' they say in the end. 'You write it.'"
+**The window keeps the real calendar:** from November to January it is light outside all night, with a low sun, and in winter there are stars. Through the blue glass it is dark at any time of the year, or there would be nothing to see.
 
-**Step 11.** You light the lamp in the window. It is quiet, and then somebody knocks, although it is lit. Tilda: "It's on! Come in!" The penguin comes in, looks at everybody, puts a pebble down next to your shoe, and stays. In summer somebody has hung a coat over the window, "for the evening". It pays nothing. There is soup.
-
-**What holds for all of it:** no clock, nothing can be lost, nobody feels guilty for having used a portal, nobody gives a speech, and nobody is shown to be the one who broke the promise.
-
-**What is there already:** the hall, the nine, Hark, the board, the penguin. **What has to be drawn:** ships on the ice, six chairs, the clerk without sunglasses, the lamp in the window, the gun on the table.
-
-**The rules, for the server and the browser alike:**
-
-- The steps count like everywhere, and need no new kind of deed.
-- `chair:map` and `chair:blank` only count in `lamp`, only while `seat` is empty, and set it once.
-- `chair:sit`, the last step of `chair`, leaves `seat` alone. *Built.*
-- `lamp:gun` takes nothing out of the gun or its tank.
-- The list of step 5 is made in the browser, out of the save. The server knows nothing of it.
-- To test: the kept choice can't be changed; each wrong word has exactly somebody who says no; every line of the list is left out where its deed is missing; and the words of `lamp` appear nowhere in `web/www`.
+**How it runs:** whatever the story waits for wins over small talk with whoever sits next to it (`due` in `rules/people/attention.ts`). A reload comes back to the step that one was at.
 
 #### What has to be saved
 
-**One field: `seat`,** either empty, `map` or `blank`, in `Story` on both sides (`story.ts`, `internal/story/rules.go`). It was set on Fallow once, and is going to be set in `lamp`. A step doesn't remember which of its two ways counted it, so it is set when `chair:map` or `chair:blank` counts, and never changes afterwards. Nothing in the game asks for either of them today. Tested in `fallow.test.ts` and `seat_test.go`.
+**One field: `seat`,** either empty, `map` or `blank`, in `Story` on both sides (`story.ts`, `internal/story/rules.go`). It was set on Fallow once. The last evening doesn't ask for it. A step doesn't remember which of its two ways counted it, so it is set when `chair:map` or `chair:blank` counts, and never changes afterwards. Nothing in the game asks for either of them today. Tested in `fallow.test.ts` and `seat_test.go`.
 
 Everything else is worked out from the quests that are done: who has a chair (`seated()`), how many chairs there are (`chairs()`), what stands in the room, and what the letters say. The state of the hall while it is being built belongs to whoever is there, and may be forgotten.
 
@@ -1851,107 +1759,22 @@ A day in there is a minute out here, and it only goes forward. So an hour at hom
 
 #### Gold and Exo, written out
 
-Finished text, 2026-12-29. Quests `gold` and `encore`, after `chair` and `ward` (and `print` and `milk`, once they are made). Gold takes a few days, as the Still has to be looked after. The way through Allhours is about two hours, and everything else there is in the city can wait or be done on the side. *Decided on 2026-12-29 by the session, under the user's “Go with your recommendations”. The user has not seen it yet, and may overrule.*
+**Built** on 2027-01-02, as a short road: about an hour and a half, all of it in one go. Words and rules are in `rules/story/encore.ts`. *An earlier draft had nine ingredients, five doors and days of looking after the Still. It went, since the road to the end is to be short and about people.*
 
-**One finds two people there.** Tilda is the one you came for. The other one nobody has come for, in all that time, and it is Tilda who has noticed.
-
-**Lull,** a Nadirim. They are the people who bring a light of their own, and *a face is lit only for friends.* On the night of the peace a fence was to be put around everything, since nobody knew who else was out there. One can't shut a gate like that from the inside. Somebody had to stay out and hold it, just until after supper. Lull had a hand free. Nobody came back out, since everybody took it that somebody else had gone to say so. In the Booth it is no hour at all, so nobody gets older there. Since they had to be there anyway, they have done the lights.
-
-- **The note on the Still.** DO NOT DESCALE, in your own handwriting. “People don't listen to a stranger. Now and then they listen to themselves. So I write it the way they would.” It is no time travel, and nobody meets themselves.
-- **What it was for:** what is cooked in one pot and never scraped out ends up in one crust. There are red and green in it, and they have had to get along. Without that there is no gold. It is also why you never rinsed, and woke up in the Ward. “I'm sorry about the floor,” says Lull.
-- **What Lull doesn't know:** who hums, and why. They think that it is the lamps. Nobody asks, and nothing in here points to [the last evening](#when-they-come-home).
-
-##### Gold
-
-**Quest** `gold`, from the notebook, chapter *Do not descale*, the last one of act five, name **Do not descale**
-
-> Green goes as far as the sun does, and she isn't there. There is a note on the Still that you have never written.
-
-*The notebook, a page near the back:*
-
-1. “For later. Every one of these goes from somewhere to somewhere. I'd like one that only has to go *out.*”
-2. “It would take two things that can't stand each other, and have stopped arguing. I never got two such things to hold still.”
-3. “If you have, then don't wait for me.”
-
-| Step | On | Then |
+| Quest | Where | What happens |
 |---|---|---|
-| Open the Still, and look inside with a light | `gold:look` | There is a crust, all the way around. You have cooked red in here, and green, and scraped nothing out, as it says. Now neither of them is winning |
-| Put the scab in | `gold:scab` | It settles down on the crust as if it had only been out for a while |
-| Put the ember in | `gold:ember` | It doesn't go out in there, either. The whole lab smells of toner, and then of toast |
-| Put the word in | `gold:word` | STILL, it says on the plate now. It always did. Now it is certified |
-| Pour the hour in. Take your time | `gold:hour` | Nobody wants anything. Even the pipes stop |
-| Dig up some oddium, with your own hands | `cut:oddium` ×2 | It is heavy, and it hums. You carry it the last bit home on foot. It seems to like that |
-| There are six taps on it that have never done anything. Pour red, orange, yellow, green, blue, violet. As much of each as of the others | `gold:pour` | *A game of the hands:* six glass tubes, six taps, and each tap sticks in its own way: red spurts, orange climbs up the glass and has to be talked down, yellow only runs as long as you hold it, green overshoots, blue is exact, violet boils off while you look at it. When all six stand level the whole house holds on to something. If they don't: brown. “Rinse the glass,” says the plate, and you begin again. Nothing is lost by it |
-| Look after it. One of them always wants to be more than the others. Once a day, take a little out of that one | `gold:tend` ×3 | It isn't red any more, and it isn't green, and all six have stopped arguing. There is a glow around the Still. You have seen that before |
-| Fill your portal gun | `gold:fill` | It doesn't hum, and it doesn't hiss. The gun has always rattled a bit in your hand. It has stopped |
+| `gold` | The lab (`game/lab/gold.ts`, `tubes.ts`) | The last page of Tilda's book. The crust in the machine is why one never descales it. Six taps, each of which runs in its own way, until all six stand level with the brass ring. Two nights on a chair next to it: in the first one of them pushes, in the second nothing is wrong, and it is only lonely. Then the gun is filled, and stops rattling |
+| `exo` | The edge (`game/fence.ts`), then the Half Past (`universes/exo/encore.ts`) | One shoots from the nose of the ship. The door stands there and waits, since it opens from the other side. Tilda sits at the bar with three guards, and says what she nearly did that night in the street. The largest guard says what he didn't do. “All six.” “Did you bring salt?” |
+| `encore` | The city | Three people in three hours know the song up to the same place. The pier, where it is quiet enough to remember the rest. Tilda and you on the great stage. From high up somebody hums two notes, and waits |
+| `booth` | The Booth, above the stage, where there is no hour at all | **Lull,** who had a hand free on the night of the peace and has held the fence since. “We know. We're some of them.” Two hands on the handle, and the fence folds down, all around. Then the front row: “It goes all the way to the back” |
+| `river` | On the way home (`game/places/river.ts`) | Six people, four seats and a trash can. Tilda walks to the last house by a river. It was an inn when the eleven soldiers came out of the ring in its hallway, through the gate that she had got to work. She has been writing to them for thirty years, and it is only one page. The lamp goes out, and she doesn't knock |
 
-*The word and the hour are only asked for once their doors are made.* *Between the days it says:* “Too much orange. It is on the ceiling.” “The yellow is sulking.” “It has settled. It looks at you as if it had been waiting for you.”
-
-##### Exo
-
-**Quest** `encore`, name **Everybody knows this one**
-
-> It opens outward.
-
-| Step | On | Then |
-|---|---|---|
-| Open it in your yard, where it has room | `exo:open` | It is quiet, as yours always are. This one is listening |
-| Go through | `land:exo` | Nine in the morning, and a line. Over all of it, in letters as tall as houses: ALLHOURS. WE NEVER. The rest of the sign has moved away |
-| Look for a tinfoil hat | `exo:tilda` | There are four of them, at the bar on the corner where midnight meets morning. One is on Tilda. “You took your time,” she says, and holds out her hand for the gun. She turns it over twice, and doesn’t say anything for quite a while |
-| Take her home | `exo:stay` | “In a minute,” she says. “There is somebody up there. When I say good night, the lights go down. Nobody has noticed. One has to sing to get up to them, and I only ever had the one note.” The three guards want to know whether there is room for three more |
-| **The Lobby.** There is a blue door at the end of the line. It needs a charge, and it knows exactly where it goes | `exo:blue` | It hums, and stays on it. That is the first note. You had it in your lab |
-| **The Late Mile.** Midnight, and raining. There is a red door in an alley. It wants something that you'd rather have kept | `exo:red` | It looks at what you are holding out. “Keep it,” says the door. “I only wanted to see whether you would.” The second note |
-| **Backstage.** All the rooms that anybody ever needed for one scene. One of them has a door that isn't finished. The painter left the brush | `exo:white` | It is your kitchen, on the first morning. The mug is in the sink. The plant is dry. Nothing has happened yet. The third note is the refrigerator |
-| **The Pit.** It is too loud to get through. Open a green one that has turned, and mean it | `exo:green` | You come out in the wrong place, up on the stage, in front of everybody. It was the right one. Yours has no note. The crowd has the fourth one |
-| **Endless August.** There is no door here. Sit down at the end of the pier | `exo:pier` | The sun is low, and stays there. Nothing comes. After a while you notice that you have been humming, and that whoever sits next to you has gone on with it |
-| You have all of it. Sing it on the great stage | `exo:song` | The whole sky hums it with you, up to the last note, and stays there. Then all the lights over the stage go out, one long one, slowly |
-| That wasn't in the show. Somebody is up there. Climb to the Booth | `exo:booth` | It is gold, and it isn't locked. Inside it is no hour at all. One chair, one flask, a great many switches. A handle comes out of the wall, and there is a hand on it. The handle has worn down to fit |
-| Say hello | `exo:hello` | They have talked to you for quite some time. It is the first time that you have answered |
-| It wants two. Open it together, or make it fast | `exo:out`, `exo:fast` | The hand comes off the handle. They look at it. They don't seem to know where one puts it |
-| Take them down to the front row. They have never seen it from there | `exo:seat` | (below) |
-| Now take Tilda home | `exo:home` | Four tinfoil hats go through a gold door, one after the other. “After you,” says Tilda. “No, really. I’d like to see it work” |
-
-**In the Booth.** One sees a shape, a coat, a lamp on a stalk that points at the desk. The face is in the dark, and nobody mentions it.
-
-1. “You're early. No, you aren't. I always say that.”
-2. “I do the lights. And this.” They mean the handle.
-3. “There was to be a fence, that night. One can't shut a gate like that from the inside. Somebody has to stay out, and hold it. I had a hand free.”
-4. “They said, until after supper.”
-
-*Then one can ask, in any order, and leave out what one likes:*
-
-- **It was my handwriting.** “People don't listen to a stranger. Now and then they listen to themselves. I can do everybody's. I have had time.”
-- **What was the note for?** “It takes both in one pot. For a long time. And nobody can help cleaning a pot.” They think about it. “I'm supposed to keep everybody in. I wanted somebody to come. One can want both, for a while. You have it in a jar, it's the yellow one.”
-- **I woke up in a hospital.** “Yes. I'm sorry about the floor.”
-- **Did you see Tilda come?** “I put the lights on for her. She said thank you. Nobody had.”
-- **Didn't anybody come?** “They went in to eat. I could see the window until it was shut. It was a very good light.” And then: “I did that one.”
-- **Why didn't you let go?** “There were people behind it.”
-
-**Two good answers.** Lull has no opinion, and says so twice.
-
-- **Open it.** Hand over hand, the two of you, slowly, so that nobody gets a fright. *“Now it only goes straight,” they say. “One can get lost out there, you know.” “Yes.” “Good,” they say.* Somewhere a very long way off, a captain with a long neck looks at a line on a chart, and then out of the window, and then at the chart. “Ladies and gentlemen,” says the captain, and has to begin again.
-- **Make it fast.** It wants something that doesn't give. You have tape. It took a fender across the moon. *“That's all?” they say. “We could have just –” They look at the tape for a while. “It's good tape,” they say.* The fence stays shut, and nobody has to stand there for it. On a ship a very long way off the edge will be reached in the morning, and everybody dresses for dinner.
-
-**The front row.** The last picture of Exo, and it plays while one sits. Thousands of seats, all empty. The two of you are in the middle of the first one. Nobody is at the lights. They come on all the same, a little late, one after the other, all the way around, over a stage with nobody on it.
-
-> “Oh,” they say. “It goes all the way to the back.”
-
-A small lamp comes on. It is the one that they have had with them the whole time, and it is turned around. It is the first time that you see their face.
-
-> “Again,” they say.
-
-*Pays:* $2,000, gold in the tank, and **the flask.** *It says LULL on the bottom. It was only meant for one evening.* From then on the Booth is empty and open, whoever likes may do the lights, and Lull sits somewhere in the front row, on a different seat each time. “It's better from here,” they say. “Nobody told me.”
-
-**Rules**
-
-- **No blame.** Nobody says that Lull was forgotten, and nobody apologizes for anybody. The window and the supper are enough.
+- **Who fetched whom:** the family with the child with one shoe got as far as the fence behind Tilda. She has given them an address for when it opens: your hall. That is who knocks on [the last evening](#the-second-summit).
+- **The handwriting** on DO NOT DESCALE was Lull's: “One doesn't listen to a stranger, so I do it in their own hand.” It is no time travel, and nobody meets themselves.
+- **No blame.** Nobody says that Lull was forgotten, and nobody apologizes for anybody. Three from Nadir come for them in the hall.
 - **No speech, no thanks, no applause.** Nobody in the city knows what has happened.
-- **Tilda is fine.** Nobody has hurt her, and she has got on well with the three guards. They flew along although they knew that the ship only goes one way. She is the one who leaves last.
-- **The face:** a kind one, not a surprise. Teeth and all, as the Nadirim have them. No music when the lamp comes on.
-- **The two answers are worth the same.** No text, trophy or person says which one is better, or how many took which.
-- **Nothing here says that there is more to come.** The last note stays open, as it does today.
-
-**What has to be made:** the crust inside the Still, and its colors over the days; Tilda and three guards at the bar; five doors at five spots that stand already; the kitchen of the first morning as a set, out of the starter home (never somebody's real one); the Booth, one small room at the top of a ladder; Lull, sitting, standing and walking; two short things to do with the handle; the front row at night. **Saved:** one field, `loop`, either empty, `out` or `fast`, set like `seat` when the quest is finished. **What it changes at first** is only what one sees at the edge: with `out` the way goes on, into suns that nobody has a name for, and with `fast` the ship turns around there as before. **The name:** the fluid for other galaxies is silver, and has the id `gold` in what is saved, so the gold of Exo gets one of its own.
+- **Each of the answers is worth the same,** everywhere on this road. None of them changes anything, and somebody has a reply to each.
+- **Nothing here says that there is more to come,** or who hums.
 
 ## How long it takes
 
@@ -2317,7 +2140,7 @@ Built: all 50 of them, the counter with a turntable where one tries things on, a
 
 **Things to do:** the great stage and its song, an arcade of games that were cancelled for good reasons, a race over the roofs, fishing off the pier into nothing, an auction every hour of something that ended, stages and rooms to rent, and doors to wherever comes next.
 
-**What happens there:** you find Tilda, learn a tune with her, and [meet whoever does the lights](#gold-and-exo-written-out). Each blue door has hummed one note, from the one under your hatch on. In order they are the song that the great stage has been waiting for. You step up to the microphone, and you know it already.
+**What happens there:** you find Tilda, sing the whole song with her, and [meet whoever does the lights](#gold-and-exo-written-out).
 
 **And then it goes on.** Allhours stays as the place where everybody meets who has made it.
 
@@ -2337,7 +2160,7 @@ Decided by the user on 2026-12-28: *"Ensure comics develop as we play the game s
 | 6 | [Half a Scarf](comics/the-nine.md#6-half-a-scarf) | | On the site, and there from the start | What the peace cost one family |
 | 7 | [The Last Portal](comics/the-nine.md#7-the-last-portal) | **Orlind,** who writes the list. The rest of it **Merrit,** who keeps bees | On Linger, after *Your own green*. Then on Hollin, after *The end of the road* | Bette finds him, and he has to say what he did |
 | 8 | [Anybody Home?](comics/the-nine.md#8-anybody-home) | **Tilda's notebook** (our proposal) | Under the hat on the fence, after *The lab* | Our government finds a gate, soldiers walk through it, and she quits with the only one that a person can carry |
-| 9 | [I Like the Walk](comics/the-nine.md#9-i-like-the-walk) | Whoever comes in at the back door | At the Layover, [after everything](#when-they-come-home) | Who has been standing in the doorways |
+| 9 | [I Like the Walk](comics/the-nine.md#9-i-like-the-walk) | Whoever comes in at the back door | In the hall, on [the last evening](#the-second-summit) | Who has been standing in the doorways |
 
 All nine are drawn, and tell [the new story](story.md). Beside them stand the side stories: *Directions*, told by **Number One** on Fallow, *Still Lit*, the log of Umbra, and *Table Four*, told by Dolores.
 
@@ -2355,101 +2178,13 @@ Somebody read the comics, the site and all quest texts in one go. What came of i
 
 ## When they come home
 
-**Built, and in the game** (2026-12-29). `TONIGHT.on` in `web/play/src/rules/story/evening.ts` can still turn all of it off, then `make content`: the server refuses it then as well, and remembers only the song. [How it is built, and how much is enough](#how-it-is-built), is below. All of this is secret: it is on no page of the site, in no comic and in no text before it happens. What is behind it stands in the [mysteries](lore.md#where-did-the-pells-go).
+**It is a part of [the second summit](#the-second-summit) now,** and so everybody gets it. It used to be a secret evening in the kitchen of the Layover, for whoever had been to 150 places. Changed on 2027-01-01, as the user wants the last evening for everybody. What it rests on stands in the [mysteries](lore.md#where-did-the-pells-go).
 
-**What it rests on.** Portals hum, and it is the Pells. Since the night of the peace one of them stands in every doorway, and sings to stay awake. They don't stop anybody. If an army comes through, they wake up the house. They will come in when people can look after their own doors, and since [the second summit](story.md#how-it-ends) that is the case: there is a rule again, and a lamp at each door. On the back of the claim ticket, which has been in the player's bag since the Layover, is page nine of the peace, in Pim's hand: *When you can do without us, sing this, and we will come in. Until then keep a light on, and watch your door.*
-
-**When.** After the second summit, as the real last thing, and only then (`AFTER` in `evening.ts`; as long as there is no summit in the game, after the last quest there is). At Allhours one has sung the whole tune once, and it ended on a note that stayed open. Nothing asks for this, and nothing waits for it. It isn't in the list of episodes, and no quest, book, hint, trophy or person says that there is a number, or that anything is counted.
-
-**What the server counts,** all of it saved already, each once and none ever less: the stamps, the stops of the journey that one has arrived at, the thin spots, the worlds one has stood on, and what one has found out about others (`stamps`, `at`, `taps`, `lore`, and the finds). It counts *different places,* never steps, hours or money, so nobody can walk in a circle for it. **It never subtracts anything for a portal.** [It takes 150 of them.](#how-much-is-enough) Nobody is told how far they are.
-
-**How one notices.** The next time one comes by the Layover, the cook has set out one bowl too many and is annoyed about it. The time after that, two. The pot is on low, although nobody has touched it. Whoever takes the slip out of the bag finds that it can be turned over. It could always be turned over.
-
-**What happens,** in the kitchen of the Layover, about four minutes, and one can walk around in it:
-
-1. The player reads the back, and the tune is on it, the one from the stage. `E`: hum it. That is all there is to do.
-2. Nothing. The cook says that it is a nice tune, and that they're out of bread.
-3. The hum in the hall stops. It is the first time in the whole game that it is quiet. Nobody has ever heard that, and everybody looks up.
-4. A knock, at the back door that is always blocked by crates. The player opens it. There is the old landing behind it, with what is left of the bridge dark over it, and next to the steps the new portal, humming. Then it stops humming. Somebody is wiping their feet: many people, with sticks, in good shoes. They have come from wherever they stood. (Changed with the ending on 2027-01-01. `late.ts` still shows the bridge whole, and has to follow.) We see coats, hats, hands, backs. **Nobody is ever shown whole here either.**
-5. A small cook goes straight to the stove, tastes the soup, and looks at the cook who has the kitchen now. She takes her own ladle off the hook. **Pim:** It wants salt.
-6. In the hall they sit down on the chairs that wobble. **One of them:** Is it still Thursday? For them it has been one long night shift.
-7. A very small one has one shoe on, and holds up a foot. The player has had the sock since episode 27. `E`. It fits.
-8. Through the open door: one light after the other goes *out,* all along the paths, since everybody is in. Then somebody notices that the player isn't sitting yet, and there is one more chair.
-
-**And afterward.** By the door hangs a rota for the week, on the back of a menu: a line for each evening, and whoever sits up. The Movers' Union has Tuesday. Two of the Pells have Wednesday, as they'd miss it. Moths, knights, a goldfish. One line is empty, and whoever wants to writes their name on it: then there is a lamp to light that evening, and somebody to sit up with. It pays nothing, and nothing happens if one forgets. The doors hum as before, some evenings a little out of tune, depending on who is on. (Built today with a stretch of path to walk. The words change with the summit.) **The earth gets its visit:** one morning there is a knock at the player's own front door. Somebody in gloves has a list with one name on it, and has practiced. "Good day. We are from next door."
-
-**Rules**
-
-- **No guilt.** Nobody asks the player to use fewer portals, and nothing in the game changes for whoever does. If somebody thanks somebody, it is for the soup.
-- **No speech.** Nobody explains the hum. One can work it out from the silence, and from the rota.
-- **Nobody is chosen.** It may have been enough for a long time. What was missing is somebody who turned a piece of paper over. In company each player has their own evening, like every other part of the story.
-- **They answer nothing about who put up the fence,** and nothing about the handwriting on the Still. One of them begins to, and is asked to pass the bread.
-- **It isn't the seventh [moment that plays by itself](#moments-that-play-by-themselves).** One stands in the kitchen, and could go and sit down.
-- **It holds for both answers on Exo,** with the fence open or shut.
-
-**And on the sun.** The back door of the Layover isn't the only one. The gate of Umbra opens from the inside, for the first time since the war. The whole guard stands there, and nobody knows what to do with their hands. Many people come out, with sticks, in good shoes, and wipe their feet. The first one looks along the line and says: *You are relieved.* Nobody moves. Then Sir Noon puts down the lance, very carefully, since it has been in the same place for 300,000 years, and somebody brings soup. Dame Audley writes it down. It is the only day on which there are two lines: *Relieved.* And below it: *Small wet world. Still lit. I think I'll stay a bit.* The player only sees this by going there afterward, or by being there; no hint sends anybody.
-
-### What the second summit changes about it
-
-*Decided by the session on 2026-12-29, under the user's “Go with your recommendations”. The user has not seen it yet, and may overrule. Not built: it comes with `lamp`.* Nothing here clashes with what Hark says on Fallow. They come in because there is a lamp at each door now, so that is what they talk about.
-
-1. **At the back door** the first of them stays on the mat. "Is there a lamp on?" E: "There is." Only then do they wipe their feet. The word "relieved" stays with Umbra.
-2. **At the table,** instead of the line about the footprints: "There were lamps, all the way here. I could see my feet." Another: "Whose idea was that?" Somebody: "Pass the butter."
-3. **The rota** (`ROTA`) is about the lamp. Monday: "The moths. They would have come anyway." Tuesday: "The Movers' Union. They bring their own ladder." The rest stays, and so does the empty Thursday.
-4. The first two only show up once `lamp` is done. Whoever is in the middle of the evening goes on as before.
-5. `AFTER` becomes `lamp` as soon as `BUILT.lamp` is on. The server reads it out of `content.json`.
-
-### How it is built
-
-| What | Where |
-|---|---|
-| The rule: what counts, what comes after what, how many it takes, the switch | `web/play/src/rules/story/evening.ts` and `internal/story/evening.go`. The deed is `home` |
-| The kitchen: bowls, hum, door, everybody who comes in, table, rota, the path | `web/play/src/game/places/late.ts`, and the coats in `worlds/coats.ts` |
-| Slip and sock in the bag | `ui/hud/Kept.tsx` |
-| Umbra's gate, open | `game/places/relieved.ts` |
-| Whoever knocks at one's own front door, between 7 and 12 in the morning at that home. They never appear or go in front of one's eyes, walk around whoever is in the way, and leave along the street | `scene/people/caller.ts` |
-| The tune, sung back | `universes/exo/exoshow.ts` |
-| That it stays a secret | `web/play/src/rules/tests/secret.test.ts`, and `TestTheLastOneIsSecret` in `internal/comics` |
-
-What came out different from the design above:
-
-- **Pim keeps her ladle.** The cook of today walks on stilts, and no hand of hers would reach his. She tastes, says her line, and he looks for the salt.
-- **The tune has one more note at the table.** On the stage, on the slip and when one hums it, it stops one short. The ones who sit there sing it to its end, and with that the hum comes back.
-- **Pim draws.** The receipts are next to her at the stove, afterward. Whoever looks at them gets the comic.
-- **The slip has the printed line** *The Layover. Kitchen, back door* on it, or nobody would know where to hum.
-- **Whoever leaves in the middle** finds it as they left it, from the last thing that has happened.
-- **Without a hat or a coat nobody has a face.** Backs, hands, coats, and one small foot, for as long as it takes to put a sock on it.
-
-### How much is enough
-
-**150 different places.** Counted on 2026-12-29 with the rules as they are (`evening.test.ts` prints it):
-
-| Who | Has at the end of the story | Is short of | Which takes |
-|---|---|---|---|
-| Runs through, and looks at nothing | 38 to 50 | About 100 | Nine or ten evenings, so some weeks |
-| Looks around: talks to people, reads what lies about, goes to see some ten worlds and ten sights of the earth that no quest asks for | 118 to 125 | 25 to 32 | Two or three evenings |
-
-- **Where the numbers come from.** The story alone has 38. Everything off the earth that can be found is 265 (77 peoples, 69 places, 81 notes, and so on), and the sights of the earth come on top, without an end. A world that is somebody's home gives three or four in ten minutes, so an evening of strolling is good for ten to twelve.
-- **Why not less:** at 100 whoever looks around would have had it for a long time already, and the first bowl would stand there right after the last quest, as if it were the next one.
-- **Why not more:** at 200 one would have to look for things in order to have them. Nobody is to finish a list for this. 150 is a little more than half of what there is.
-- **Look at it again** once the episodes that are missing are there. They bring about 12 more places to everybody, and then 160 is the same thing.
-
-### What a fresh reader made of it (2026-12-29)
-
-One reader got all of it as text, knowing only what a player would by then. **It works as the end:** "ends on a chore, with company". They felt no guilt, and neither counted nor tested.
-
-- **Understood:** that it is the Pells, that the tune brought them, that they had been out there the whole time, whose sock it was, and what the rota is for. **Guessed, and right:** that this is page nine. **Not understood:** why now, who put the bowls out, and how old the small one is. None of that is explained, on purpose.
-- **What got them:** the hum that stops, "It fits" and "It's dry", "You're standing" (the strongest line), "I think I'll stay a bit", and the empty Thursday.
-- **What didn't:** the knock at one's own door comes when they were already done. A line in which everybody looked at each other was a push, and a light that goes out read like a threat.
-- **Changed for it:** the light now goes out because "everybody is in"; the cook answers who kept the soup warm ("Not me. I do not do low"); and two dry sentences at the table say what they were doing out there: "I'd forgotten about sitting", and "There were footprints out there. Not ours".
-
-**Where it creaks,** and what we say to it:
-
-- *Why does nobody out there know who hums?* Because they were asked, and gave their word: the knights, and whoever makes the soup. Everybody else takes it for the machine, as Tilda did.
-- *Green doesn't hum. So who looks after that one?* Nobody. That is what the lamp is for, and why the second summit has to come first.
-- *Why now?* Because nobody knew that one had to call them. That is the reason for the back of the slip, and it is a kinder one than a hero.
-- *The hum stops, and the great stage's song is made of the hum.* It is sung before, on Exo, and it stays sung.
-- *A last thing that nobody is told about* will be missed by some. The bowls on the counter are the only hint, and they stay until somebody has seen them.
+- **Portals hum, and it is the Pells.** Since the night of the peace one of them stands in every doorway and sings to stay awake. They come in when people look after their own doors again, and since that evening there is a lamp at each.
+- **Nobody says so.** One can work it out: from two notes that are hummed and waited for wherever a watch is handed over, from the back of the receipt, and from the hum that stops.
+- **No guilt.** Nobody asks the player to use fewer portals, and nothing changes for whoever does.
+- **Umbra's gate** opens from the inside afterward (`game/places/relieved.ts`): *You are relieved.*
+- **The comic** [I Like the Walk](comics/the-nine.md#9-i-like-the-walk) opens with it, and no page of the site speaks of it before.
 
 ## Nobody expects aliens
 
@@ -2856,10 +2591,9 @@ The chain that is there now stays playable until each new piece takes its place.
 
 1. **The four fuels** and their ranges ([how](#how-far-the-ship-goes-and-on-what)). Being built.
 2. **The landing on the moon** with a site of the crew's own, a rover and a plug ([how](story.md#the-first-time-on-the-moon)). Being built.
-3. **What the nine sign** at the first summit, and then **the second summit** in the same hall. The last evening waits for it.
-4. **The Ward,** then **gold and Exo:** the way to Tilda.
-5. **What else is missing,** in [the order above](#what-is-missing-and-in-which-order).
-6. **The first four [doors that go wrong at random](#tainted-green),** [the rooms under the lab](#the-levels-under-the-lab-new-next), and the rest of [the Field Guide](#the-long-tail).
+3. **The Ward.** Gold, Exo and the second summit are there.
+4. **What else is missing,** in [the order above](#what-is-missing-and-in-which-order).
+5. **The first four [doors that go wrong at random](#tainted-green),** [the rooms under the lab](#the-levels-under-the-lab-new-next), and the rest of [the Field Guide](#the-long-tail).
 
 **Side episodes run beside this.** The first ones, *The Other Cat* and *Return to Sender*, need hardly anything that isn't there.
 

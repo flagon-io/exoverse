@@ -24,7 +24,8 @@ const FACES: Record<string, [Picture, string]> = { 'An ordinary day': ['home', '
   'Somebody else’s rocket': ['rocket', '#ff8f45'], 'The ship': ['ship', '#c9d2e2'], 'Miles and miles': ['ball', '#ffffff'], 'Something alive': ['trowel', '#8dfc5a'], 'The car nobody could find': ['garage', '#8fb8e0'], 'The wrong side': ['sound', '#7f86c0'],
   'Full of robots': ['junk', '#e0784a'], 'The oven': ['sun', '#ffb04d'], 'A smaller trash can': ['trash', '#ff7a4a'], 'Walking with the evening': ['sun', '#ff8a5a'], 'All the way down': ['moon', '#e0b48a'], 'Still a planet': ['moon', '#c9b8a0'], 'Fifty-five hellos': ['sound', '#ffd16b'],
   Creases: ['stars', '#b98cff'], 'The pillars': ['stars', '#d99a5a'], 'The slow table': ['turn', '#ffb469'], 'The wheel': ['stars', '#8fb8ff'], 'The end of the road': ['turn', '#c9d2e2'],
-  'The pointy bit': ['map', '#c9d2e2'], 'Size 879': ['box', '#7ce0d0'], 'Bus number 78': ['garage', '#ff5a4a'], 'Still wet': ['palette', '#ff7a4a'], 'The family photo': ['friend', '#f3f0e6'], 'At the same time': ['moon', '#c9d2e2'], 'Many happy returns': ['sound', '#ffd16b'], 'Sorry again': ['friend', '#ff9ac0'], Nice: ['sun', '#7cc8ff'] }
+  'The pointy bit': ['map', '#c9d2e2'], 'Size 879': ['box', '#7ce0d0'], 'Bus number 78': ['garage', '#ff5a4a'], 'Still wet': ['palette', '#ff7a4a'], 'The family photo': ['friend', '#f3f0e6'], 'At the same time': ['moon', '#c9d2e2'], 'Many happy returns': ['sound', '#ffd16b'], 'Sorry again': ['friend', '#ff9ac0'], Nice: ['sun', '#7cc8ff'],
+  'Do not descale': ['mug', '#ffc83d'], Allhours: ['portal', '#ffc83d'], 'Everybody knows this one': ['sound', '#ffc83d'], 'After you': ['door', '#ffc83d'], 'The same room': ['friend', '#ffc83d'] }
 /** What one is after, and the story so far in plain sentences: the last three, or all of it. */
 function SoFar({ s }: { s: Story }) {
   const [all, setAll] = useState(false)

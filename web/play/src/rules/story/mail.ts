@@ -1,5 +1,6 @@
 /** What comes in the mail. A letter waits in the box from the day there is a reason for it, until it is read. */
 import { DENIES, GUEST_LETTERS } from './assembly'
+import { SORRY } from './encore'
 import { BUILT } from './journey'
 import type { Load } from '../things/goods'
 import type { Story } from './story'
@@ -21,6 +22,7 @@ export const GUS = 'Gus'
 export const LETTERS: Letter[] = [
   // whoever has got a chair at the table (assembly.ts)
   ...(BUILT.concern ? [...GUEST_LETTERS, DENIES] : []),
+  ...(BUILT.fallow ? [SORRY] : []),
   { id: 'lawn', after: 'trash', from: 'Your neighborhood association', title: 'About your leaves', text: ['Dear neighbor, your leaves have been on your lawn since they were on your trees.', 'We would also like to know what the blue light on your property is. It is a nice blue. It is not one of the approved blues.'] },
   { id: 'thursday', after: 'leaves', from: 'T., no return address', title: 'Postmarked next Thursday', text: ['You do not know me yet. You will like me, or at least you will not throw me out.', 'Your leaf blower is not broken. It is a hair flat. Most people never notice. I hope that you are not most people.', 'Then step back, and leave some room outside. About as much as a door needs.'] },
   { id: 'coupon', after: 'blower', from: 'Bargain Barn', title: 'We noticed a hole in the air above your house', text: ['Dear neighbor, holes in the air are not covered by your lawn plan.', 'To say sorry for telling you in writing, here is store credit. It is good anywhere, because it is money.'], cash: 60 },

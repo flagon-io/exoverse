@@ -1,6 +1,5 @@
 /** What stands about in the Layover (layover.ts): each is drawn by itself, around its own foot, with its front to +z. */
 import * as T from 'three'
-import { TONIGHT } from '@/rules/story/evening'
 import { rect } from '@/rules/home/house'
 import type { Point } from '@/rules/home/plan'
 import { dice } from '@/rules/base/rough'
@@ -119,9 +118,7 @@ export const lamp: { body: Draw; lamps: Draw } = {
 /** Behind the counter: ovens, pots, pipes, a shelf for every mouth, and a hatch. Its front is open, 84 feet wide and 18 deep. */
 export const kitchen: Draw = (q, f) => {
   q.flat(rect(-42, -18, 84, 18), () => 0.04, made('checker', '#cfc3aa', { size: 1.5, wear: 2 }))
-  // the wall at the back, around a door that is behind some crates: see late.ts
-  if (!TONIGHT.on) box(q, -42, 0, -18.6, 84, 19, 0.7, made('tile', '#e8dcc0', { size: 1, wear: 2 }), false)
-  else { const c = made('tile', '#e8dcc0', { size: 1, wear: 2 }); box(q, -42, 0, -18.6, 4, 19, 0.7, c, false); box(q, -33, 0, -18.6, 75, 19, 0.7, c, false); box(q, -38, 8, -18.6, 5, 11, 0.7, c, false) }
+  box(q, -42, 0, -18.6, 84, 19, 0.7, made('tile', '#e8dcc0', { size: 1, wear: 2 }), false)
   for (const x of [-42.6, 42]) box(q, x, 0, -18, 0.6, 19, 18, made('tile', TEAL, { size: 2, wear: 2 }), false); q.flat(rect(-42, -18, 84, 18), () => 18.8, NIGHT, true)
   // three stoves, a hood over all of them, and it goes somewhere
   for (const x of [-24, -15, -6]) { box(q, x - 3.6, 0.8, -17, 7.2, 3.2, 5, INK); box(q, x - 3.8, 4, -17.2, 7.6, 0.3, 5.4, STEEL); sheet(q, x - 2.6, 1.3, -11.96, 5.2, 1.9, paint('#5a2f2a')); frame(q, x - 2.6, 1.3, -11.94, 5.2, 1.9); can(q, x - 1.6, 4.3, x === -15 ? -13.4 : -14.6, 1.5, 2.1, [STEEL, RED, BRASS][Math.abs(x) % 3], 14); can(q, x + 1.9, 4.3, -14.2, 1.1, 1.3, STEEL, 12); bar(q, [x - 0.4, 6.2, -14.4], [x + 0.8, 8, -13.6], 0.16, WOOD) }
@@ -134,7 +131,7 @@ export const kitchen: Draw = (q, f) => {
   box(q, 25, 3.8, -18.2, 10, 7.6, 1, BRASS); sheet(q, 26, 4.6, -17.1, 8, 6, paint('#120c18')); box(q, 24.6, 3.4, -18, 10.8, 0.5, 2.6, STEEL); for (let i = 0; i < 6; i++) { bar(q, [25.8 + i * 1.6, 11.4, -16.9], [25.8 + i * 1.6, 10.2, -16.7], 0.1, INK); sheet(q, 25.4 + i * 1.6, 9.2, -16.7, 0.9, 1.1, i % 2 ? CREAM : paint('#ffd0c0')) }
   // what hangs from the ceiling, and three hams that were somebody
   bar(q, [-40, 14, -8], [40, 14, -8], 0.3, INK); for (let i = 0; i < 17; i++) { const x = -38 + i * 4.7; const k = i % 5; bar(q, [x, 14, -8], [x, 12.6, -8], 0.12, INK); if (k === 0) { q.add(new T.SphereGeometry(1, 9, 7).scale(0.9, 1.5, 0.9).translate(x, 11.2, -8), paint('#c96a5a'), 60); can(q, x, 12.3, -8, 0.24, 0.6, CREAM, 6) } else if (k === 1) { can(q, x, 11.2, -8, 1.2, 1.2, BRASS, 12, 0.9) } else if (k === 2) { for (let n = 0; n < 4; n++) orb(q, x + (n % 2 ? 0.2 : -0.2), 12.2 - n * 0.7, -8, 0.42, n % 2 ? CREAM : paint('#d9b8d0'), 7) } else if (k === 3) { bar(q, [x, 12.6, -8], [x, 10.4, -8], 0.2, STEEL); orb(q, x, 10, -8, 0.6, STEEL, 8) } else { q.add(new T.ConeGeometry(0.6, 2, 7).rotateX(Math.PI).translate(x, 11.6, -8), LEAF, 40) } }
-  for (let i = 0; i < 5; i++) { f.line([i < 2 && TONIGHT.on ? -33 : -42, 4 + i * 3, -17.86], [42, 4 + i * 3, -17.86]); if (i < 2 && TONIGHT.on) f.line([-42, 4 + i * 3, -17.86], [-38, 4 + i * 3, -17.86]) }
+  for (let i = 0; i < 5; i++) f.line([-42, 4 + i * 3, -17.86], [42, 4 + i * 3, -17.86])
 }
 /** What it takes to put a ship together again, and some of what was left over the last times. deep: along z, wide: along x, and as high as that. */
 export const workshop = (deep: number, wide: number, high: number): Draw => (q, f) => {

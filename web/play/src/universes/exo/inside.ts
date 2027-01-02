@@ -13,6 +13,7 @@ import { made } from '@/engine/paint/finishes'
 import type { Corner, Solid } from '@/engine/paint/solid'
 import { bar, ring } from '@/scene/space/surface'
 import { type Maker, pick } from '@/game/places/towns'
+import { encores } from './encore'
 import { halfPast } from './exobar'
 import { august } from './exofair'
 import { HANDS } from './exohand'
@@ -237,6 +238,7 @@ export const exo: Maker = function* (s, around) {
   large(s, 'exo')
   yield* live.ready()
   live.build()
+  yield* encores(s, around)
   // whoever has a name is lit by where they are as well, and only there if there is somebody to see it
   const copies = new Map<T.Material, T.Material>()
   for (const f of s.folk) dressAll(f.alien.root, copies)

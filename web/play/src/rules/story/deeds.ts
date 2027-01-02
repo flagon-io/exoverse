@@ -17,7 +17,6 @@ import { type Page, PAGES, pin } from './notebook'
 import { adopt, ALL_PETS, type Pet } from '../people/pets'
 import { LEARN, learn } from '../lore/learnt'
 import { TOLD } from '../lore/tellers'
-import { due, type Hour, HOURS } from './evening'
 import { digs, DRAWERS, errand, errandNeeds, falls, flies, knows, make, move, NEW, open, owned, PARTS, past, POCKETS, LOST, type Quest, shut, spend, stepOf, type Story, tell, wants } from './story'
 import { reached, sails } from '../space/range'
 import { dial, fit, RING, type Segment } from '../lab/ring'
@@ -90,8 +89,6 @@ export const DEED = z.discriminatedUnion('do', [
   z.strictObject({ do: z.literal('pin'), a: page, b: page }),
   /** Somebody met, a place seen, something read: see lore/learnt.ts. */
   z.strictObject({ do: z.literal('learn'), what: z.string().max(60).refine((w) => w in LEARN) }),
-  /** Something of the last evening: see evening.ts. */
-  z.strictObject({ do: z.literal('home'), what: z.enum(HOURS as [Hour, ...Hour[]]) }),
   /** A tap on a thin spot, or a better one; and what the lines have brought home. */
   z.strictObject({ do: z.literal('tap'), kind: z.enum(THIN as [Thin, ...Thin[]]), spot: z.string().regex(SPOT_ID) }),
   z.strictObject({ do: z.literal('drain') }),
@@ -382,7 +379,6 @@ function doing(s: Story, d: Deed, now: number): Outcome | null {
       const lore = (knows(s) || d.what.startsWith('moment/')) && (!next || past(s, next)) ? learn(s.lore, d.what) : null
       return lore && { ...out, story: { ...s, lore } }
     }
-    case 'home': return due(s, d.what) ? { ...out, story: { ...s, evening: [...s.evening, d.what] } } : null
     case 'pin': {
       const idea = pin(s, d.a, d.b)
       if (!idea) return null

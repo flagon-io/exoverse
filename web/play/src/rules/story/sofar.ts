@@ -42,6 +42,12 @@ export const BEATS: Beat[] = [
   { after: 'slow', say: 'At the diner by the black hole they had seen the child: half an hour ago there, a few months ago for everybody else. The child took the long way. Tilda and her guards had been in for coffee.' },
   { after: 'edge', say: 'There is a fence around everything, and whoever flies at it is turned around. The ship with the three guards got through, and so did one small bare foot. They are both on the other side. It would take another color.' },
   { after: 'chair', say: 'On Fallow, where the war stopped, you put your table next to theirs, and sat down on the empty chair. Next time they meet, it is about earth. They have put out a chair for Tilda.' },
+  { after: 'gold', say: 'The machine with the note on it has cooked gold for you: all six colors, as much of each as of the others. Nobody has made any since the bridge. It is enough for one door.' },
+  { after: 'exo', say: 'The fence opened, and behind it is a city that never closes. Tilda was sitting in a bar, with her three guards. The child’s family was there too, and waits at the fence to go home.' },
+  { after: 'encore', say: 'The note that every blue door hums is the beginning of a song that everybody knows, and nobody to the end. You sang it with Tilda, and somebody high up over the stage hummed back.' },
+  { after: 'booth', say: 'It was Lull. On the night of the peace everybody put up a fence, and one had to stay outside and hold it, until after supper. You told them that they could let go, and opened it together.' },
+  { after: 'river', say: 'On the way home Tilda stood in front of a house by a river. She had a paper in her hand, and then the lamp went out. She is at home again, and so is everybody else.' },
+  { after: 'lamp', say: 'In your hall every world there is voted on whether to close all gates for good. They are open.' },
 ]
 
 /** What one is after, until something is behind one. The first that still holds counts. */
@@ -74,8 +80,14 @@ export const AIMS: { until: string; say: string }[] = [
   { until: 'slow', say: 'The ship with the guards went on, and so did the child. Stay behind them.' },
   { until: 'edge', say: 'Take the long way, to the end of everything.' },
   { until: 'chair', say: 'Tilda is behind the fence, and no color you have goes there. Hear what the ones out there have to say about it.' },
+  { until: 'gold', say: 'One color is missing. The last page of Tilda’s notebook is a recipe for it.' },
+  { until: 'exo', say: 'You have gold for one door. Fly to the fence, and bring Tilda home.' },
+  { until: 'encore', say: 'Somebody up there can open the fence for everybody. It takes the whole song to get to them.' },
+  { until: 'booth', say: 'A ladder has come down. Go up, and see who it is.' },
+  { until: 'river', say: 'Home. Tilda has asked for one stop on the way.' },
+  { until: 'lamp', say: 'Everybody meets in your hall in Antarctica, and there is one item: to close every gate for good.' },
 ]
 export const soFar = (s: Pick<Story, 'done'>) => BEATS.filter((b) => past(s, b.after)).map((b) => b.say)
-/** Once there is nothing left to be after: what is still to come. */
-export const LAST = 'Tilda is past the edge, and one color is missing. That part is still being written.'
+/** Once there is nothing left to be after: nothing at all. */
+export const LAST = 'Nothing. The gates are open, and everybody is home. Go wherever you like.'
 export const aim = (s: Pick<Story, 'done'>) => AIMS.find((a) => !past(s, a.until))?.say ?? LAST

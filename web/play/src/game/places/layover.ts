@@ -17,7 +17,6 @@ import { veiled } from '@/rules/base/tongues'
 import { made } from '@/engine/paint/finishes'
 import { giant } from '@/scene/people/giants'
 import { still } from '@/scene/earth/land'
-import { late } from './late'
 import { deed, did, speak, story } from '@/state/story'
 import { chairs } from '@/game/places/layover/chairs'
 import { startAirlock } from '@/game/places/layover/airlock'
@@ -344,10 +343,8 @@ export const layover: Maker = function* (s, around) {
   const free = () => { const first = !story().lore['soup/layover']; soup(); say(first ? 'You put the round piece of metal on the counter. The cook looks at it for a long time, and says nothing. Then there is soup. It is the good one' : 'The cook only nods. That is what people had who came in on foot, and they never paid here') }
   const paid = buy(9, () => { soup(); say(pick(['It tastes like the day it is named after', 'Something in it says thank you', 'You will remember this soup for longer than you want to', 'It is really good. You decide not to ask'])) })
   s.act(BX + 4.6, BZ + 9, 5, () => (token() ? 'E: soup of the day, for a round piece of metal' : 'E: soup of the day, $9'), () => (token() ? free() : paid()), 0)
-  // the staff table and the back door, which are nobody's business but the cook's
-  const kept = late(s, around, dress)
-  const menu = cook.lines
-  s.turns.push(() => (cook.lines = kept.lines() ?? menu))
+  // the wall behind the kitchen
+  s.wall(-94.6, -88, 1.2, 86, 20); s.wall(-90.6, -73, 5.6, 27.4, 4.4); s.wall(-91.8, -100, 4.8, 20.6, 4.2)
   s.act(BX + 3.6, BZ + 1.5, 5, 'E: talk to the cook', () => { cook.said = (cook.said + 1) % cook.lines.length; cook.talk = 2.4; sound.mumble(false); say(`The cook: “${cook.lines[cook.said]}”`) }, 0)
   yield
 
@@ -458,7 +455,7 @@ export const layover: Maker = function* (s, around) {
     // the first voice up here that one understands, from the middle of a sentence on
     if (now?.[0] === 'tune:dial') { for (const t of [0, 0.5, 0.9]) s.later(t, () => sound.mumble(false)); s.later(1.5, () => sound.chime(true)); plain(); speak(HARK, [`${veiled(TUNING.odd)} ${TUNING.clear}`, ...TUNING.then.slice(0, BUILT.concern ? 2 : 1)]) }
     if (now) did(now[0])
-    else say(kept.info() ?? (past(story(), 'claim') ? 'Nobody is behind it. Ferren is standing next to it, and would rather that you asked there' : 'Nobody. But you hear somebody down there hold their breath'))
+    else say(past(story(), 'claim') ? 'Nobody is behind it. Ferren is standing next to it, and would rather that you asked there' : 'Nobody. But you hear somebody down there hold their breath')
   })
   yield
   chairs(s, around, dress, INFO)
@@ -539,9 +536,7 @@ export const layover: Maker = function* (s, around) {
 
   // ---------- everybody ----------
   const live = troupe(s.root, 330, { dress: vivid(0.22) })
-  const first = s.turns.length
   const all = crowd(s, live, { seed: 41, many: 30, keeps: gate.keeps })
-  s.turns.push(...s.turns.splice(first).map(kept.held))
   LINE.forEach(([x, z], i) => { if (i !== 7 && i !== 8 && i !== 9) all.stand(x, 0, z, (Math.floor((20 - i) / 7) % 2 ? 1 : -1) * Math.PI / 2, 3.6 + ((i * 7) % 5) * 0.8) })
   for (let i = 0; i < 14; i++) if (i % 4 !== 2 && Math.abs(-28 + i * 4.3 + 6) > 3 && Math.abs(-28 + i * 4.3 - 9) > 3 && Math.abs(-28 + i * 4.3 - 1.5) > 3) all.stand(BX + 5, 2.6, BZ - 28 + i * 4.3, Math.PI / 2, 4.4)
   for (let i = 0; i < 15; i++) if (i !== 7) all.stand(-66 + i * 9.4 + (i % 3), FIRST, N + 3.4 + (i % 2) * 2.4, i % 5 === 4 ? Math.PI : 0)
@@ -582,7 +577,7 @@ export const layover: Maker = function* (s, around) {
   const beat = { z: -128, to: 1, wait: 3 }
   lamps.root.position.set(0, 0, beat.z)
   s.root.add(lamps.root); s.pushes.push(lamps.push)
-  s.turns.push(kept.held((dt) => {
+  s.turns.push((dt) => {
     talks = Math.max(0, talks - dt)
     deputy.tick(dt, 0, talks > 0)
     const facing = beat.to > 0 ? Math.PI : 0
@@ -594,7 +589,7 @@ export const layover: Maker = function* (s, around) {
     }
     lamps.root.position.z = beat.z
     lamps.tick(dt, speed, false)
-  }))
+  })
   s.hints.push(() => (Math.hypot(s.me.x - lamps.root.position.x, s.me.z - lamps.root.position.z) < 14 ? heard(`“${lamps.says[0]}”`) : null))
   atDistance(s, live, 70)
   yield* live.ready()

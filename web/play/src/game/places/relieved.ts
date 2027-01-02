@@ -1,4 +1,4 @@
-/** The gate of Umbra, on the day after: it stands open, a path goes on behind it, and those who came out of it sit among the watch. See rules/story/evening.ts. */
+/** The gate of Umbra, on the day after: it stands open, a path goes on behind it, and those who came out of it sit among the watch. See rules/story/sameroom.ts. */
 import * as T from 'three'
 import type { startSound } from '@/engine/sound/sound'
 import { bar, thing } from '@/scene/space/surface'

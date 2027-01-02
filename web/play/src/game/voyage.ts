@@ -48,6 +48,7 @@ import { padded, rumble, stick } from '@/engine/input/pad'
 import { type Find, startGather } from '@/game/hands/gather'
 import { BUILT } from '@/rules/story/journey'
 import { FIRST, knows, WRECK } from '@/rules/story/story'
+import { fenced, GOLD, TURNED } from '@/rules/story/encore'
 import { news } from '@/rules/story/passing'
 import { AU, DARK, type End, endOf, ENDS, push as pushes, reachOf, reached, RIM, type Ring, ringOf, sunAt, sunlight, tooFar } from '@/rules/space/range'
 import { stopOn } from '@/rules/story/stops'
@@ -76,6 +77,7 @@ import { BOWL, buildPerson } from '@/scene/people/person'
 import type { View } from '@/ui/Stack'
 import { cameBy, heardBy, type How, travel, travelling } from './portal'
 import { calm as shot, dial, eager, later, onward, through } from './dial'
+import { startFence } from './fence'
 import { startGate } from './gate'
 import { startOpener } from './opener'
 import { startPuddles } from './hands/puddles'
@@ -738,6 +740,9 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
   /** How far one has sunk into a door that opened under one. */
   let sinks = 0
   const gate = startGate(sound)
+  const fence = startFence(sound)
+  /** What is behind the fence, for whoever is under way by themselves. */
+  const shut_ = (on: string) => fenced(story(), on) && !god() && !guest
   /** Where the ship is landing by itself. */
   let down_: { x: number; z: number } | null = null
   let ready_ = 0 // seconds the portal gun has been in the hand, since the dial was set
@@ -802,7 +807,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     ground.root.visible = prints.mesh.visible = !inside && !body(site.on).hollow
     const { made: left } = furnishSite(site, raw, ground.root, RELICS)
     yield
-    town = yield* layTown(scene, site, raw, { go, home: (how) => goHome(undefined, false, how), back: (how) => today(how), leave: () => leave(), out: (at, turn, name, how) => surface(at, turn, name, how), wanted: (tint, d = onward()) => void through(d, tint, again, (to, _, by) => go(to, { tint: by, inside: true })), docked: () => docked(), to: (x, z, turn) => { Object.assign(me, { x, z, y: lay.height(x, z), vx: 0, vy: 0, vz: 0, grounded: true }); [yaw, pitch] = [turn, 0] }, sound, eyes: campEyes, who: [...(myself()?.id ?? '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99_991, 7) })
+    town = yield* layTown(scene, site, raw, { go, home: (how) => goHome(undefined, false, how), back: (how) => today(how), leave: () => leave(), out: (at, turn, name, how) => surface(at, turn, name, how), wanted: (tint, d = onward()) => void through(d, tint, again, (to, _, by) => go(to, { tint: by, inside: true })), docked: () => docked(), to: (x, z, turn, y) => { Object.assign(me, { x, z, y: y ?? lay.height(x, z), vx: 0, vy: 0, vz: 0, grounded: true }); [yaw, pitch] = [turn, 0] }, sound, eyes: campEyes, who: [...(myself()?.id ?? '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99_991, 7) })
     if (town) left.push(...town.things)
     const scrap = knows(story()) && !SITES.includes(site) && !indoors(site.on) && !body(site.on).star ? startScrap(ground.root, site, raw) : null
     if (scrap) left.push(scrap)
@@ -1313,6 +1318,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
 
   /** Swirls through the portal to somewhere else out here. */
   function go(to: Bound, how: How = {}) {
+    if (shut_(to.space)) return sound.thump(5), note(TURNED, 'space')
     // on foot one comes out where there is something to stand on
     const site = siteNamed(to.site ?? (on && !aboard && !to.wheel && !to.above ? (groundOf(to.space) ?? undefined) : undefined))
     // whoever has the wheel takes the ship along, and leaves it next to where they get out
@@ -1435,7 +1441,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     // whoever sits in the ship has it with them, unless they were thrown out of it
     const flown = running() && !guest && (!!helm || (aboard && !!on))
     const yard_ = yard?.()
-    if (flown && dazed && yard_) parks(yard_)
+    if (((flown && dazed) || (how.ship && running())) && yard_) parks(yard_)
     const start = async () => {
       const at = earth && (await call<Where>('POST', '/api/world', earth))
       startAt(at ?? 'home', undefined, flown && !dazed)
@@ -1516,6 +1522,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
   /** Sets out for something, wherever that is. */
   function setCourse(id: BodyId) {
     if (!helm) return
+    if (shut_(id)) return sound.beep(false), note(TURNED, 'space')
     bring(id)
     homing = false
     const [km, mine] = [size(minus(minus(where.get(id)!, where.get(anchor)!), own)), engine()]
@@ -1689,6 +1696,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     }
     if (helm) {
       if (code !== 'KeyE') return
+      if (!guest && fence.holds()) return fence.shoot()
       if (port_()) return dock(port_()!)
       if (helm.course) {
         helm.course = null
@@ -2068,11 +2076,18 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
         if (ahead.angleTo(to) < 0.5) forward = 1
       }
     }
+    // at the fence it stays, until it has turned around or gone in
+    if (fence.holds()) {
+      const out__ = new T.Vector3(zero[0] + here[0] + own[0], zero[1] + here[1] + own[1], zero[2] + here[2] + own[2])
+      if (!fence.runs() && (forward > 0 || homing) && ahead.dot(out__) < 0) fence.leaves()
+      else [forward, right, up] = [0, 0, 0], h.pace.set(0, 0, 0)
+    }
     // out between the universes every way leads into one of them
     if (!homing && forward > 0 && !right && !up) {
       const from: V3 = [zero[0] + here[0] + own[0], zero[1] + here[1] + own[1], zero[2] + here[2] + own[2]]
       const round = size(from) > EDGE * 0.5 ? bend(from, ahead.toArray() as V3) : null
-      if (round) {
+      if (round && !guest && !h.course && fence.meets()) h.pace.set(0, 0, 0)
+      else if (round) {
         own = minus(minus(round.at, zero), here)
         h.course = round.to.id
         sound.warp('drop')
@@ -2081,7 +2096,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
         note(`The end of the cul-de-sac. The road bends back on itself, and ${round.to.id === 'earth' ? 'our own universe' : round.to.name} comes up on the other side. There has to be a way out of here, but it isn’t speed`, 'space')
       } else if (!h.course && size(from) > EDGE * 0.5) {
         const to = taken(from, ahead.toArray() as V3)
-        if (to) h.course = to.id, note(to.id === 'earth' ? 'That one is ours. It has hold of you' : `${to.name} has hold of you`, 'space')
+        if (to && !shut_(to.id)) h.course = to.id, note(to.id === 'earth' ? 'That one is ours. It has hold of you' : `${to.name} has hold of you`, 'space')
       }
     }
     const from_: V3 = [zero[0] + here[0] + own[0], zero[1] + here[1] + own[1], zero[2] + here[2] + own[2]]
@@ -2673,7 +2688,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
         title: jump.phase === 'on' ? 'Warp' : beside ? beside.name : body(anchor).name,
         sure: beside && jump.phase !== 'on' ? certain(beside) : isSight(anchor) && jump.phase !== 'on' && size(own) < body(anchor).radius * 12 ? real && sights.front(anchor, from) ? `The real picture: ${SIGHTS[anchor].credit}. O: back to your own eyes. Shift O: its page` : `${EYES[eye].name}. O: as the telescope saw it` : undefined,
         say: beside && jump.phase !== 'on' ? `${long(size(minus(minus(where.get(beside.id)!, here), own)))} away, ${long(gap)} ${gap > body(anchor).radius * 60 ? 'from' : 'over'} ${called(anchor)}. ${beside.say}` : body(anchor).mist && size(own) < body(anchor).radius * 1.1 && !(helm.course && helm.course !== anchor) ? `In the middle of it, ${swift(helm.fast)}` : body(anchor).dark && gap < body(anchor).radius * 60 ? `${long(gap)} from where nothing comes back, ${swift(helm.fast)}. Time goes by ${slowed(size(own) / body(anchor).radius).toFixed(2)} times slower here than at home` : body(anchor).gas && size(own) < body(anchor).radius ? `${long(body(anchor).radius - size(own))} under the tops of the clouds, ${swift(helm.fast)}. ${Math.round(pressure(body(anchor).radius - size(own))).toLocaleString('en-US')} times the weight of the air at home` : helm.course && helm.course !== anchor ? `${long(size(minus(minus(where.get(helm.course)!, here), own)))} to go, ${swift(helm.fast)}` : `${long(gap)} ${body(anchor).mist || gap > body(anchor).radius * 12 ? 'away' : 'up'}, ${swift(helm.fast)}${whose_}`,
-        hint: guest ? `Riding along with ${company?.lead()?.name ?? 'a friend'}. Look around as you like` : port_() ? `E: dock at ${called(port_()!.id)}` : jump.phase !== 'on' && jump.stage ? `Afterburner, stage ${['one', 'two', 'three'][jump.stage - 1]}${jump.phase === 'charge' ? '. Hold on to something' : ''}` : homing && heading ? `On the way to ${heading.name}. Steer to take over` : homing ? `On the way ${nestName?.() ? `to ${nestName()}` : 'home'}. Steer to take over` : helm.course ? `On the way to ${body(helm.course).name.replace('The', 'the')}. S to stop` : anchor === 'sun' && aimed === 'sun' && size(own) < body('sun').radius * 12 ? 'E: land in Umbra, the town on the dark spot. Or steer for it yourself' : pointed ? `E: fly to ${pointed.name}, ${long(between(anchor, pointed, fromGlobe(new T.Vector3(...own).applyQuaternion(lean(anchor).invert()).toArray() as V3)))} from here${siteNamed(pointed.id) && SITES.some((s) => s.id === pointed!.id) ? `. ${siteNamed(pointed.id)!.say}` : ''}` : !t && !sight && distant ? 'A point of light, and out of reach. E: ask the ship what it is' : !t && sight ? `E: set course for ${body(sight).name}, ${long(size(minus(body(sight).at!, from)))} from here. ${body(sight).say}` : t ? `E: set course for ${called(t.id)}. ${out && t.id === 'sun' ? 'Mostly empty, but home is in there' : t.say}` : body(anchor).gravity && gap < body(anchor).radius * 3 ? 'Fly down to land. H takes you home' : size(from) > LIGHT_YEAR * 4e5 && size(from) < EDGE * 0.5 && !body(anchor).mist && size(own) > LIGHT_YEAR * 4e5 ? 'Each of those smudges is a galaxy, too far off for any chart you have. G: the places you do have a chart of' : 'Point the nose at a planet or a star, and press E to go there. G: star chart',
+        hint: guest ? `Riding along with ${company?.lead()?.name ?? 'a friend'}. Look around as you like` : fence.holds() ? fence.hint() : port_() ? `E: dock at ${called(port_()!.id)}` : jump.phase !== 'on' && jump.stage ? `Afterburner, stage ${['one', 'two', 'three'][jump.stage - 1]}${jump.phase === 'charge' ? '. Hold on to something' : ''}` : homing && heading ? `On the way to ${heading.name}. Steer to take over` : homing ? `On the way ${nestName?.() ? `to ${nestName()}` : 'home'}. Steer to take over` : helm.course ? `On the way to ${body(helm.course).name.replace('The', 'the')}. S to stop` : anchor === 'sun' && aimed === 'sun' && size(own) < body('sun').radius * 12 ? 'E: land in Umbra, the town on the dark spot. Or steer for it yourself' : pointed ? `E: fly to ${pointed.name}, ${long(between(anchor, pointed, fromGlobe(new T.Vector3(...own).applyQuaternion(lean(anchor).invert()).toArray() as V3)))} from here${siteNamed(pointed.id) && SITES.some((s) => s.id === pointed!.id) ? `. ${siteNamed(pointed.id)!.say}` : ''}` : !t && !sight && distant ? 'A point of light, and out of reach. E: ask the ship what it is' : !t && sight ? `E: set course for ${body(sight).name}, ${long(size(minus(body(sight).at!, from)))} from here. ${body(sight).say}` : t ? `E: set course for ${called(t.id)}. ${out && t.id === 'sun' ? 'Mostly empty, but home is in there' : t.say}` : body(anchor).gravity && gap < body(anchor).radius * 3 ? 'Fly down to land. H takes you home' : size(from) > LIGHT_YEAR * 4e5 && size(from) < EDGE * 0.5 && !body(anchor).mist && size(own) > LIGHT_YEAR * 4e5 ? 'Each of those smudges is a galaxy, too far off for any chart you have. G: the places you do have a chart of' : 'Point the nose at a planet or a star, and press E to go there. G: star chart',
       } })
       else setHud({ space: {
         title: body(anchor).name,
@@ -3110,6 +3125,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     if (on) drawGround(on, seconds, halt)
     else if (!frozen) drawSpace(seconds, halt)
     if (!begun) return
+    if (fence.tick(halt || frozen ? 0 : seconds, helm && !guest ? ship.root : null)) go({ space: 'exo', site: 'exo' }, { tint: GOLD, inside: true })
     const flown = gate.tick(halt || frozen ? 0 : seconds, (aboard || helm) && !guest ? ship.root : null, gap_())
     if (flown) through(flown.dial, flown.color, again, (to, _, tint) => go(to, { tint, inside: true }), true)
   }
@@ -3256,6 +3272,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     blaster.dispose()
     golf.dispose()
     gate.dispose()
+    fence.dispose()
     scrap(wave.o)
     for (const b of all) if (isMade(b.id)) globes.get(b.id)?.dispose()
     person.root.removeFromParent()

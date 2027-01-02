@@ -202,6 +202,26 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
     { name: 'Next, please', all: [
       { ask: 'Three gaps again', hints: ['You have written that sentence before.', 'Only the beginning is another one. Not who began it, and not that you are sorry. What does one say when one owes something?'] },
     ] },
+    { name: 'Do not descale', all: [
+      { ask: 'The tubes never stay where I leave them', hints: ['No two of them run alike. The note on each tap says how.', 'Shut the orange one a little late, as it climbs back up, and the green one a little early. Look at the yellow one, or it stops.', 'The purple one boils off by itself. Do it last. And whoever took too much gets it back.'] },
+      { ask: 'Which one do I let out?', hints: ['One of them wants to be more than the others. Look into the round window.', 'It is red. It usually is.'] },
+    ] },
+    { name: 'Allhours', all: [
+      { ask: 'The fence still turns me around', hints: ['You don’t have to fly through it. Something in your gun has stopped rattling.', 'Fly at it as before. When the ship stops in front of it, press E.'] },
+    ] },
+    { name: 'Everybody knows this one', all: [
+      { ask: 'Whom do I ask?', hints: ['Not three people in the same street. They all know the same.', 'The city has three hours: midnight, morning, and the end of August. One in each.'] },
+      { ask: 'Two notes, and nobody says which', hints: ['You have hummed them before, at a gate that somebody had been watching for a very long time.', 'The first one is high, and the second is low. They are the first two of the song.'] },
+    ] },
+    { name: 'After you', all: [
+      { ask: 'The handle doesn’t turn', hints: ['It is an old handle, and there is somebody on the other side of it.', 'Press E, and wait until it has come to rest before you do it again. Whoever hurries gives somebody a fright.'] },
+      { ask: 'Can one knock?', hints: ['One can say so.', 'It comes to the same. It isn’t your door.'] },
+    ] },
+    { name: 'The same room', all: [
+      { ask: 'Everybody is talking, and nothing happens', hints: ['It is your turn. Somebody is looking at you.', 'Sit down at the table. Your chair is the free one, and most of it goes on from there.'] },
+      { ask: 'The stove isn’t happy with my salt', hints: ['There is more than one kind in your pockets. Keep emptying them.', 'The plainest one, last.'] },
+      { ask: 'There is still a small lamp on', hints: ['There are four: on both tables, and at two walls.', 'The large one in the window isn’t one of them. Leave that.'] },
+    ] },
   ] },
   { act: 'On the side', episodes: [
     { name: 'The pointy bit', all: [

@@ -31,11 +31,11 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 **Being worked on:**
 
 - **Real buildings:** the shapes are there, out of public laser scans, for every city in the United States. Roofs have their real color, read from public pictures from the air. Next they get faces: landmark by landmark from open photos, starting with some 50 in downtown Salt Lake City (18 are done) ([the plan](docs/real-buildings.md))
-- **The last chapters get more drama.** The main story is told in quests, and nothing in it may feel like an achievement: "fly there, look, tick it off" goes, or moves to the achievements. The order, chosen by the user on 2027-01-01: play through what there is and mend it, then the ending (gold, Exo, the second summit, [with its new end](docs/story.md#two-summits-one-room): the bridge stays down, and every world gets one portal, next to its inn), then [a chase through chapters four and five](docs/progression.md#act-four-the-neighbors), then the other universes
+- **The last chapters get more drama.** The main story is told in quests, and nothing in it may feel like an achievement: "fly there, look, tick it off" goes, or moves to the achievements. The order, chosen by the user on 2027-01-01: the ending, which is there; play through all of it from the first morning on and mend what is found, then [a chase through chapters four and five](docs/progression.md#act-four-the-neighbors), then the other universes
 - **The chapters after the first.** [Chapter one](docs/progression.md#act-one-home) is played through and finished; the others can be played as far as they go, and say that they are being worked on. Then come the [five episodes in the other universes](docs/progression.md#act-six-next-door), more easter eggs (own jokes only), and little surprises between the chores of the first morning, which is the slowest part of the game
-- **The game follows [the story](docs/story.md) of 2026-12-29.** Lore, site and plan do. So do the quests, up to your own green, the edge, and what the nine sign at the first summit. Next is the second summit, whose end changed on 2027-01-01 and needs [new words](docs/progression.md#the-second-summit): quest `lamp`, together with Exo
+- **The game follows [the story](docs/story.md) of 2026-12-29.** Lore, site and plan do. So do the quests of the main road, to its end. What is off it may still say otherwise
 - **Comics:** all eleven are redrawn to the same story, open like a book, and can be read on the site and in the game. Next: somebody who has never heard of any of it reads them
-- **What each door does differently,** in the game as it is [written](docs/progression.md#what-the-colors-mean): mud spits one out of the nearest damp thing, brown until washed, with footprints. Gold is poured from six taps, all level
+- **What each door does differently,** in the game as it is [written](docs/progression.md#what-the-colors-mean): mud spits one out of the nearest damp thing, brown until washed, with footprints
 - **Gold in the ring.** The ring already runs on [what you mix](docs/progression.md#the-tubes), and asks where to as you walk in. With gold in it, it stays gold and goes to everywhere you have been.
 - **Phillip, the black hole:** the only one that is outside of every universe ([what it is](docs/worlds.md#the-black-hole)). The site has it, the game not yet. It needs a dark body past the edge (`rules/space/beyond.ts`), drawn only between the universes (`game/voyage.ts` picks the nearest of the two there are), a place on the star chart, and a fall that ends somewhere else than the others
 - **Things one did coming back later:** the sound left on Voyager 1 is heard again out at the edge, which needs one saved answer. And Tilda's watch showing the way to an evening
@@ -71,15 +71,14 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 [Progression](docs/progression.md) is the whole plan, and says what each part needs.
 
 - [ ] **Somebody who has never seen the game plays chapter one,** and we watch the clock: it is meant to take about 25 minutes, and has to have been played on a phone as well. Played through on a keyboard on 2027-01-01
-- [ ] **The episodes that are left,** 15 of 69, with the second summit, [in this order](docs/progression.md#what-is-missing-and-in-which-order), where it also says what each needs. Those marked * are finished as text:
-  1. [The second summit](docs/story.md#two-summits-one-room)
-  2. The wrong door\*
-  3. Exo, and the way there\*
-  4. Two doors that should have stayed shut\*
-  5. **The other universes,** an episode each: Phillip and the dark in between, Zorbo Plaza, Sugarfall, the First Draft, and an earth without the wheel
-  6. Upstairs
-  7. Under the ice (Titan and Enceladus)
-  8. A fair contest
+- [ ] **The episodes that are left,** 10 of 69, [in this order](docs/progression.md#what-is-missing-and-in-which-order), where it also says what each needs. The main road doesn't wait for any of them. Those marked * are finished as text:
+  1. The wrong door\*
+  2. Two doors that should have stayed shut\*
+  3. **The other universes,** an episode each: Phillip and the dark in between, Zorbo Plaza, Sugarfall, the First Draft, and an earth without the wheel
+  4. Upstairs
+  5. Under the ice (Titan and Enceladus)
+  6. A fair contest
+- [ ] **Play the main road from end to end,** as a player and not in pieces. Each quest has been looked at by itself. To listen for: the song on the stage, the hum that stops, and how long the flight to the fence feels the second time
 - [ ] [Three places that hold a copy](docs/progression.md#places-to-build-in-order-of-worth): Q'eswachaka, Salisbury, Uruk. Their quests are written (`src/rules/story/trail.ts`), and until a place stands its keeper has only written. Nothing waits for them: each would be one more visit
 - [ ] **Alexandria** stands. To do: listen to it under water, and play it with a friend: each has mirrors of their own so far, and a friend under water stands upright instead of swimming
 - [ ] **The cave on Sulawesi** stands. To do: listen to the drops, and let a friend in the dark room be as dark as the room is
@@ -98,7 +97,6 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 - [ ] **More [achievements](docs/progression.md#the-long-tail):** a title over your head and in the list of people (it is on your page already). Then what needs facts from other parts of the server: friends, finds, claims and outposts. Then those of the plan that nothing counts yet, such as the longest golf shot by world, and home from Pluto without steering
 - [ ] **Players' pages, what is left:** what somebody wears and flies, how they did this week and not only ever, and only friends on a list of the best. Before sign-ups open, somebody may want a page that only friends can see
 - [ ] [Every place of the story is made](docs/progression.md#every-place-of-the-story-is-made): map data on the server, a centerpiece, an inside, one moment
-- [ ] The other [moment that plays by itself](docs/progression.md#moments-that-play-by-themselves): the last door, once there is a way to Exo
 - [ ] More in the Lost and Found: what one loses turns up there, and inviting somebody in
 - [ ] Rusty and wrong thin spots, and the three lines moved along when somebody moves house
 - [ ] The jetpack where others can see it: friends don't see the pack on one's back or its flame yet. And a key that opens Gear
@@ -109,8 +107,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 - [ ] **[The Ollum](docs/story.md#who-made-the-bridge): the first six of thousands, as large as hills, whose colors the bridge has.** One quest for each: Eventually comes first and gives purple, then Presently for yellow and By and By for orange. Soon, the blue one, is the last step of the bridge. They have to be seen from miles away and walk one step a month, by the clock of the server
 - [ ] **More of the old landings:** a scrap of the bridge along the way of every quest that needs a color, an inn at the foot of Eventually, and a sixth keeper's story. What is there is in [docs/features.md](docs/features.md)
 - [ ] **[Lamps as pillars of light](docs/story.md#a-lamp-across-a-planet)** over other worlds, seen through glasses of old blue glass: warm, none, or red and blinking for help
-- [ ] **[The bridge between the worlds](docs/story.md#the-bridge) in the game.** The comics and the lore have it. In the game the landings and the broken stretches over them are there. It stays broken, also at the end. Missing: what is left of it in space, between the worlds. In the last evening (`game/places/late.ts`) it still stands whole behind the Layover's back door, and has to go
-- [ ] **[When they come home](docs/progression.md#when-they-come-home)** is in the game. It has to come after the second summit: name its quest in `AFTER` in `web/play/src/rules/story/evening.ts`, and let the rota say who sits up at a door instead of who walks. Once the missing episodes are there, look again at how many places it takes (`ENOUGH`)
+- [ ] **[The bridge between the worlds](docs/story.md#the-bridge) in the game.** The comics and the lore have it. In the game the landings and the broken stretches over them are there. It stays broken, also at the end. Missing: what is left of it in space, between the worlds.
 - [ ] **More series,** as files and without code. One for each universe we have, told by somebody there: Sugarfall, the First Draft, the Long Dunes, and *Short Distances* by the Office ([ideas](docs/lore.md#which-there-are))
 - [ ] A complete issue brings its cover as a poster for the wall, and a complete series a second cover. What one has opened is kept by the server, not in the browser
 - [ ] **What became of Lorrimer Fairway.** His signature with a small wheel turns up on things in the game, and nobody follows it yet. One meets him in chapter five, and learns that [the gate on earth was his](docs/story.md#how-the-gate-got-here) ([what is behind it](docs/lore.md#what-became-of-lorrimer-fairway))
@@ -161,7 +158,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 
 ## Space and universes
 
-- [ ] **Exo,** the planet past the edge: its city Allhours, [its stores and its bar](docs/progression.md#exo) are there. Still to come: the way there, its episode, and the **Field Guide** for everything after it
+- [ ] **Exo,** the planet past the edge: its city Allhours, [its stores and its bar](docs/progression.md#exo) and the way there are in the game. Still to come: the **Field Guide** for everything after it
 - [ ] **Universes that are games of their own:** first karaoke, with public, group and invited rooms and real voices, through [real microphones](docs/worlds.md); then a hunt in the dark, one against the others, of our own design. Before them: rounds, lobbies and voice, built once for all of them. Needs friends and groups
 - [ ] **Six homeworlds get a real town,** to the measure of [what a town should be](docs/worlds.md#what-a-town-should-be), in this order:
   1. *Fallow.* A town in and on four hundred war machines that sat down in the flowers and stayed. Streets run along their legs, there is a bakery in a hand, and washing between two gun barrels. The large one is Number One, who can be climbed up to the ear and talks slowly. To do: pick the daisy, get an engine to hum, carry somebody's shopping up a knee, sit through the minute of silence that has been going on for a while, mail a letter to the other side.

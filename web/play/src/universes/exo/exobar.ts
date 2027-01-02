@@ -110,7 +110,7 @@ const REGULARS: [name: string, shape: Parameters<Stage['someone']>[1], skin: str
   ['Half, who keeps the bar', 'keeper', '#7ac8b8', '#3a2430', 0, Z - 53, Math.PI, ['On that side it is last call. On this side we aren’t open yet. So sit down', 'I have been about to close since before there were clocks', 'You look like somebody who came a long way for a sandwich']],
   ['Captain Lunch', 'block', '#ffb4a2', '#2f7f9a', -17.6, Z - 40.6, 0, ['I had breakfast over there, and then I came here for the night before', 'The plaza is fine. The plaza has no peanuts']],
   ['Dr. Mollusk', 'squid', '#7ad3c4', '#f2e6cf', -8.2, Z - 40.4, 0, ['I am a doctor. Of what is between me and the university', 'I have eight arms, and still only get served one at a time']],
-  ['Untitled', 'stilt', '#fbf6e8', '#f1ead6', 5.8, Z - 40.6, 0, ['They finally colored in my drink. Look at it. Look at that', 'I am thinking of getting a face']],
+  ['Untitled', 'stilt', '#fbf6e8', '#f1ead6', 10.4, Z - 40.6, 0, ['They finally colored in my drink. Look at it. Look at that', 'I am thinking of getting a face']],
   ['Marrow, on a day off', 'bowl', '#d7a05c', '#8a4a34', -19, Z - 30, 1.2, ['I pour tea for a living. In here somebody else has to', 'It is wet out there. On Twin Dunes they would frame it']],
   ['Wick, off duty', 'hood', '#e8a05c', '#46182a', -4.6, Z - 26, 1.4, ['I do nights. This half of the room is my idea of a holiday', 'Do not play against the one with the hat. There is a second one in it']],
   ['Dolores, for one coffee', 'waiter', '#c9a5e8', '#d95a43', 14.6, Z - 40.6, 0, ['Nobody here needs a refill. I can’t switch it off, though', 'At the Last Stop we also have a hole. This has more legroom']],

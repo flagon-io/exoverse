@@ -16,7 +16,7 @@ const MOST = 45_000 // and nobody waits forever
 export type Arrival = { share: number; say: string; safe: boolean }
 type Trip = { name: string; go: () => void; arrival: () => Arrival | null; /** Says so when it is one's own eyes that open, and not the goo. */ land: () => 'eyes' | void; /** One is on the way already: it begins with nothing to be seen but the goo. */ under?: boolean; /** What it is that one goes through. Goo, unless it says so. */ kind?: Kind; /** The color of the goo. */ tint?: string; /** One stands in a door of it already, so that it only closes over them. */ inside?: boolean }
 /** What a way somewhere looks like, for whoever only passes it on. */
-export type How = Pick<Trip, 'kind' | 'tint' | 'inside'>
+export type How = Pick<Trip, 'kind' | 'tint' | 'inside'> & { /** One came in one's own ship, and it stands in the yard afterwards. */ ship?: true }
 
 let busy = false
 let through = false

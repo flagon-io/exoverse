@@ -8,6 +8,8 @@ import { ASIDE_STOPS } from './asidestops'
 import { HALL } from './assemblystop'
 import { DOWNSTOP } from './downstop'
 import { eightyStops } from './eightystop'
+import { ENCORE_STOPS } from './encore'
+import { SAME_STOPS } from './sameroom'
 import { WARD_STOP } from './wardstop'
 import { HUNT } from './huntstops'
 import { CASTLE_STOP } from './officestop'
@@ -317,6 +319,9 @@ export const STOPS: Stop[] = [
   FUNNEL_RED, GLASS_MIX, GUARD,
   // where the nine meet: see assemblystop.ts
   HALL,
+  // and there again, on the last evening: see sameroom.ts
+  ...SAME_STOPS,
+  ...ENCORE_STOPS,
   // and beside the road: see asidestops.ts
   ...ASIDE_STOPS,
 ]

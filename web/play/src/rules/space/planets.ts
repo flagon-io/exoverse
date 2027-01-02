@@ -13,7 +13,7 @@ import { isMade, madeBody, type MadeId, type World } from './systems'
 import { VISITED } from '../universes/works'
 
 export type V3 = [x: number, y: number, z: number]
-export type BodyId = 'sun' | 'mercury' | 'venus' | 'earth' | 'moon' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto' | 'hole' | 'lost' | 'stopover' | 'adrift' | 'under' | 'below' | 'eighty' | 'ward' | 'capitol' | 'bureau' | FarId | CraftId | MadeId
+export type BodyId = 'sun' | 'mercury' | 'venus' | 'earth' | 'moon' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto' | 'hole' | 'lost' | 'stopover' | 'adrift' | 'under' | 'below' | 'eighty' | 'ward' | 'capitol' | 'bureau' | 'sameroom' | 'river' | FarId | CraftId | MadeId
 export type Body = {
   id: BodyId
   name: string
@@ -93,6 +93,10 @@ export const POCKET_BODIES: Body[] = [
   { id: 'ward', name: 'The Ward', say: 'A bed for every door there is', radius: 1, tilt: 0, day: 24, gravity: 1, sky: '#7683b6', pocket: true, hollow: true, at: [0, 0, 0] },
   // one for each state and country, by the name of its site: rules/places/capitol.ts
   { id: 'capitol', name: 'The capitol', say: 'Every closet leads here', radius: 1, tilt: 0, day: 24, gravity: 1, sky: '#2b2a33', pocket: true, hollow: true, shared: true, at: [0, 0, 0] },
+  // the hall in Antarctica, on the last evening: rules/story/sameroom.ts
+  { id: 'sameroom', name: 'The same room', say: 'More chairs this time', radius: 1, tilt: 0, day: 24, gravity: 1, sky: '#131a3a', pocket: true, hollow: true, at: [0, 0, 0] },
+  // where she said she came from, and was only brought up: rules/story/encore.ts
+  { id: 'river', name: 'By the river', say: 'The last house used to be an inn', radius: 1, tilt: 0, day: 24, gravity: 1, sky: '#4a4a86', pocket: true, at: [0, 0, 0] },
   // one under each gas station, by its number: rules/places/bureau.ts
   { id: 'bureau', name: 'A Visitors’ Bureau', say: 'Behind the door that says STAFF ONLY, and down the stairs', radius: 1, tilt: 0, day: 24, gravity: 1, sky: '#241f2b', pocket: true, hollow: true, shared: true, at: [0, 0, 0] },
 ]
@@ -265,6 +269,8 @@ export const indoors = (id: BodyId) => { const b = body(id); return !!b.out || !
 /** Where one comes out in each of the pockets. */
 export const POCKET_SITES: Site[] = [
   { id: 'ward', on: 'ward', name: 'The Ward', say: 'Nine hundred beds, and a door in each. Please keep warm', lat: 0, lon: 0, town: true },
+  { id: 'sameroom', on: 'sameroom', name: 'The same room', say: 'The hall in Antarctica. Everybody has brought a chair', lat: 0, lon: 0, town: true },
+  { id: 'river', on: 'river', name: 'By the river', say: 'The last house used to be an inn', lat: 0, lon: 0, town: true },
   { id: 'eighty', on: 'eighty', name: 'Rome, in the year 80', say: 'The morning it opened. Nobody is in favor of this', lat: 0, lon: 0, town: true },
   { id: 'downstairs', on: 'below', name: 'Downstairs', say: 'It smells of sulphur and toner. Please take a number', lat: 0, lon: 0, town: true },
   { id: 'lostfound', on: 'lost', name: 'The Lost and Found', say: 'Everything ends up here that was ever lost', lat: 0, lon: 0, town: true },
