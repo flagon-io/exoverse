@@ -62,6 +62,11 @@ function town(seed: number): Element[] {
   way([[1200, 1500], [1440, 1530], [1433, 1590], [1193, 1560], [1200, 1500]], { building: 'retail' })
   for (const [x, z, tags] of [[1220, 1530, { amenity: 'cafe' }], [1290, 1545, { shop: 'pet' }], [1295, 1545, { shop: 'clothes' }], [1400, 1560, { amenity: 'bank' }]] as [number, number, Record<string, string>][]) out.push({ type: 'node', id: id++, tags, ...g([[x, z]])[0] })
   way([[1190, 1640], [1430, 1670]], { highway: 'service', service: 'parking_aisle' })
+  // strip malls: with one shop that is known, with some of them, with too many, and one that is too long to be one
+  for (const [x, z, w, d, at] of [[200, 1950, 190, 50, [30]], [460, 1950, 330, 60, [20, 150, 310]], [860, 1950, 300, 60, [10, 45, 80, 120, 160, 200, 235, 270, 290]], [1230, 1950, 600, 90, [100, 420]], [200, 2050, 240, 50, [120]]] as [number, number, number, number, number[]][]) {
+    way(box(x, z, w, d), { building: of(['yes', 'retail', 'commercial']) })
+    for (const u of at) out.push({ type: 'node', id: id++, tags: of<Record<string, string>>([{ shop: 'supermarket' }, { shop: 'hairdresser' }, { amenity: 'cafe' }, { shop: 'laundry' }, { amenity: 'fast_food', cuisine: 'pizza' }]), ...g([[x + u, z + 20]])[0] })
+  }
   // shops that are only a point: in a building that says nothing, in a small one that may be a home, and in one with a trade of its own
   for (const [x, w, tags] of [[200, 120, { building: 'yes' }], [500, 50, { building: 'yes' }], [700, 60, { building: 'retail' }], [900, 90, { building: 'retail', shop: 'supermarket' }]] as [number, number, Record<string, string>][]) {
     way(box(x, 1250, w, 60), tags)

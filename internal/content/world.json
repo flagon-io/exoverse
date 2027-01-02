@@ -700,7 +700,8 @@
    "lasertag": "Laser tag",
    "rink": "Skating rink",
    "escape": "Escape room",
-   "art": "Gallery"
+   "art": "Gallery",
+   "vacant": "For lease"
   },
   "names": {
    "corner": "Cornerlight",
@@ -773,7 +774,8 @@
    "lasertag": "Some Laser Tag",
    "rink": "Some Rink",
    "escape": "Some Locked Room",
-   "art": "Some Gallery"
+   "art": "Some Gallery",
+   "vacant": "For Lease"
   },
   "front": [
    "Golden",
@@ -1045,6 +1047,9 @@
    ],
    "art": [
     "Some Gallery"
+   ],
+   "vacant": [
+    "For Lease"
    ]
   },
   "eats": [
@@ -1085,6 +1090,36 @@
    "tea",
    "furniture",
    "wash"
+  ],
+  "anchors": [
+   "groceries",
+   "furniture",
+   "cinema",
+   "bowling",
+   "gym",
+   "hardware",
+   "clothes",
+   "sports",
+   "rink",
+   "lasertag",
+   "arcade",
+   "dealer"
+  ],
+  "fillers": [
+   "salon",
+   "laundry",
+   "phones",
+   "optician",
+   "beauty",
+   "office",
+   "books",
+   "shoes",
+   "toys",
+   "jewelry",
+   "florist",
+   "sweets",
+   "stuff",
+   "antiques"
   ],
   "shop": {
    "supermarket": "groceries",

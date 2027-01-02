@@ -31,6 +31,8 @@ type Building struct {
 	Sign   int    `json:"sign,omitzero"`
 	Look   string `json:"look,omitzero"`
 	Joined bool   `json:"joined,omitzero"`
+	// Row is all of the shops in its building, if it is one of several.
+	Row *Row `json:"row,omitzero"`
 	// Is is what it really is, and Sure how sure that is, from 1 to 3 (what.go).
 	Is   string `json:"is,omitzero"`
 	Sure int    `json:"sure,omitzero"`
@@ -434,18 +436,41 @@ func tenants(elements []Element, at func(LatLon) Point, sold map[int64]station, 
 	return out
 }
 
+// Row is all of the shops in one building: the ends of the line through the middle of it, and how deep it is.
+type Row struct {
+	From Point   `json:"from"`
+	To   Point   `json:"to"`
+	Deep float64 `json:"deep"`
+}
 type unit struct {
 	outline []Point
 	trade   Trade
 	sign    int
+	row     *Row
 }
 
 // isRow says whether it can be a row of shops at all. A tower with a bank and a café at its foot is one building.
 func isRow(high, levels float64) bool { return high <= 45 && levels <= 3 }
 
+// isStrip says whether it may be a strip mall, which has more shops in it than the map knows: low, and built for shops or for nobody
+// knows what.
+func isStrip(building, look string, levels float64) bool {
+	return oneOf(look, "", "american") && oneOf(building, "yes", "retail", "commercial", "shop") && levels <= 1
+}
+
+// How wide a shop in a strip mall is at most, by what it sells, the narrowest one that is there for nobody's sake, and how long the
+// whole may be. In feet.
+const (
+	usualUnit  = 50.0
+	anchorUnit = 140.0
+	gapUnit    = 18.0
+	longest    = 480.0
+)
+
 // units is a row of shops: a building cut up along its longest side, halfway between one shop and the next. At most eight, as that is
-// how many numbers a building has.
-func units(q []Point, shops []tenant) []unit {
+// how many numbers a building has. In a strip mall none is wider than such a shop is, and what is left over is for lease, or some other
+// shop.
+func units(q []Point, shops []tenant, id int64, strip bool) []unit {
 	dx, dz, long := 1.0, 0.0, 0.0
 	for i, a := range q {
 		b := q[(i+1)%len(q)]
@@ -458,45 +483,144 @@ func units(q []Point, shops []tenant) []unit {
 		u, v := p[0]*dx+p[1]*dz, p[1]*dx-p[0]*dz
 		u0, u1, v0, v1 = min(u0, u), max(u1, u), min(v0, v-9), max(v1, v+9)
 	}
+	wide, deep := u1-u0, v1-v0-18
 	type spot struct {
 		u     float64
 		trade Trade
 		sign  int
 	}
-	all := make([]spot, len(shops))
+	sorted := make([]spot, len(shops))
 	for i, s := range shops {
-		all[i] = spot{s.p[0]*dx + s.p[1]*dz, s.trade, s.sign}
+		sorted[i] = spot{s.p[0]*dx + s.p[1]*dz, s.trade, s.sign}
 	}
-	slices.SortStableFunc(all, func(a, b spot) int { return cmp.Compare(a.u, b.u) })
-	least := max(24, (u1-u0)/8.01)
+	slices.SortStableFunc(sorted, func(a, b spot) int { return cmp.Compare(a.u, b.u) })
+	least := max(24, wide/8.01)
 	var row []spot
-	for _, s := range all {
+	for _, s := range sorted {
 		if len(row) == 0 || s.u-row[len(row)-1].u >= least {
 			row = append(row, s)
 		}
 	}
-	if len(row) < 2 {
-		return []unit{{q, shops[0].trade, shops[0].sign}}
+	brands := content.Earth().Brands
+	most := func(t Trade) float64 {
+		if slices.Contains(brands.Anchors, string(t)) {
+			return anchorUnit
+		}
+		return usualUnit
 	}
-	var out []unit
+	strip = strip && wide <= longest
+	// one shop alone is only part of a building that is long and shallow
+	if len(row) < 2 && !(strip && wide >= 110 && wide >= deep*2 && wide > most(shops[0].trade)*1.8) {
+		return []unit{{q, shops[0].trade, shops[0].sign, nil}}
+	}
+	type span struct {
+		a, b  float64
+		trade Trade
+		sign  int
+	}
+	spans := make([]*span, len(row))
+	used := map[Trade]bool{}
 	for i, s := range row {
-		lo, hi := u0-9, u1+9
+		lo, hi := u0, u1
 		if i > 0 {
 			lo = (row[i-1].u + s.u) / 2
 		}
 		if i+1 < len(row) {
 			hi = (s.u + row[i+1].u) / 2
 		}
-		box := []Point{{lo, v0}, {hi, v0}, {hi, v1}, {lo, v1}}
-		for k, p := range box {
-			box[k] = Point{dx*p[0] - dz*p[1], dz*p[0] + dx*p[1]}
+		w := hi - lo
+		if strip {
+			w = min(w, most(s.trade))
 		}
-		cut := geo.Clip(q, box)
+		a := max(lo, min(hi-w, s.u-w/2))
+		spans[i] = &span{a, a + w, s.trade, s.sign}
+		used[s.trade] = true
+	}
+	gaps, room, left := make([]float64, len(spans)+1), 8-len(spans), 0
+	for i := range gaps {
+		from, to := u0, u1
+		if i > 0 {
+			from = spans[i-1].b
+		}
+		if i < len(spans) {
+			to = spans[i].a
+		}
+		if gaps[i] = to - from; gaps[i] >= gapUnit {
+			left++
+		}
+	}
+	var all []*span
+	roll := Dice(id)
+	for i, g := range gaps {
+		var before, after *span
+		from, n := u0, 0
+		if i > 0 {
+			before = spans[i-1]
+			from = before.b
+		}
+		if i < len(spans) {
+			after = spans[i]
+		}
+		if g >= gapUnit {
+			n = min(int(math.Ceil(g/60)), max(1, room-left+1), room)
+			left--
+		}
+		room -= n
+		for k := range n {
+			s := &span{from + g*float64(k)/float64(n), from + g*float64(k+1)/float64(n), "vacant", 0}
+			free, which, name := roll(), roll(), roll()
+			if free >= 0.35 || (len(all) > 0 && all[len(all)-1].trade == "vacant") {
+				at := int(which * float64(len(brands.Fillers)))
+				for used[Trade(brands.Fillers[at])] {
+					at = (at + 1) % len(brands.Fillers)
+				}
+				s.trade = Trade(brands.Fillers[at])
+				used[s.trade] = true
+				s.sign = 1 + int(name*float64(manyOf(brands.Own[string(s.trade)])))
+			}
+			all = append(all, s)
+		}
+		if n == 0 {
+			// too narrow for anybody: the ones beside it have it
+			mid := from + g/2
+			if before == nil {
+				mid = u0
+			} else if after == nil {
+				mid = u1
+			}
+			if before != nil {
+				before.b = mid
+			}
+			if after != nil {
+				after.a = mid
+			}
+		}
+		if after != nil {
+			all = append(all, after)
+		}
+	}
+	at := func(a, b float64) Point { return Point{dx*a - dz*b, dz*a + dx*b} }
+	var out []unit
+	for i, s := range all {
+		lo, hi := s.a, s.b
+		if i == 0 {
+			lo -= 9
+		}
+		if i+1 == len(all) {
+			hi += 9
+		}
+		cut := geo.Clip(q, []Point{at(lo, v0), at(hi, v0), at(hi, v1), at(lo, v1)})
 		for k := range cut {
 			cut[k] = geo.Tenths(cut[k])
 		}
 		if len(cut) > 2 && geo.Area(cut) > 300 {
-			out = append(out, unit{cut, s.trade, s.sign})
+			out = append(out, unit{cut, s.trade, s.sign, nil})
+		}
+	}
+	if len(out) > 1 {
+		whole := &Row{geo.Tenths(at(u0, (v0+v1)/2)), geo.Tenths(at(u1, (v0+v1)/2)), geo.Round(deep*10) / 10}
+		for i := range out {
+			out[i].row = whole
 		}
 	}
 	return out
@@ -793,9 +917,9 @@ func Read(elements []Element, place func(LatLon) Point, here func(Point) bool, a
 				same := Building{Outline: outline, Look: LookAt(g[0].Lat, g[0].Lon), Looks: looksOf(t), Holes: holes}
 				same.Is, same.Sure = whatOf(t, shape, on)
 				if shops := rented[e.ID*8+int64(k)]; shops != nil {
-					row := []unit{{outline, shops[0].trade, shops[0].sign}}
+					row := []unit{{outline, shops[0].trade, shops[0].sign, nil}}
 					if len(outer) == 1 && isRow(same.High, whole(t["building:levels"])) {
-						row = units(outline, shops)
+						row = units(outline, shops, e.ID, isStrip(t["building"], string(same.Look), whole(t["building:levels"])))
 					}
 					for i, u := range row {
 						i += k
@@ -805,7 +929,7 @@ func Read(elements []Element, place func(LatLon) Point, here func(Point) bool, a
 						} else {
 							b.Parts = piecesOn(pieces, t, outline, len(outer) == 1, ring, b.High)
 						}
-						b.ID, b.Outline, b.Trade, b.Sign, b.Kind, b.Levels = e.ID*8+int64(i), u.outline, u.trade, u.sign, "hall", whole(t["building:levels"])
+						b.ID, b.Outline, b.Trade, b.Sign, b.Row, b.Kind, b.Levels = e.ID*8+int64(i), u.outline, u.trade, u.sign, u.row, "hall", whole(t["building:levels"])
 						out.Buildings = append(out.Buildings, b)
 					}
 					continue

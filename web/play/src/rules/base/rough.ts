@@ -266,10 +266,13 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
   const sells = !!(b.trade && BRANDS[b.trade])
   let ranked: Side[] = []
   if (sells || (town && b.kind === 'hall' && STYLES[town.look].lots)) {
-    const [mx, mz] = middle(b.outline)
+    // the shops of one building all look the same way, and so it is asked once for the whole row
+    const { row } = b
+    const [mx, mz] = row ? [(row.from[0] + row.to[0]) / 2, (row.from[1] + row.to[1]) / 2] : middle(b.outline)
+    const with_ = (o: Building) => o === b || (!!row && Math.floor(o.id / 8) === Math.floor(b.id / 8))
     const SEEN = 900
     const by = <X>(list: X[], line: (o: X) => Point[]) => list.filter((o) => line(o).some(([x, z], i, q) => { const [u, v] = q[i - 1] ?? [x, z]; return Math.min(x, u) < mx + SEEN && Math.max(x, u) > mx - SEEN && Math.min(z, v) < mz + SEEN && Math.max(z, v) > mz - SEEN }))
-    const near = by((town_?.solid ?? []).filter((o) => o !== b && o.kind !== 'roof'), (o) => o.outline)
+    const near = by((town_?.solid ?? []).filter((o) => !with_(o) && o.kind !== 'roof'), (o) => o.outline)
     const ways = by(roads.filter((r) => r.kind !== 'walk'), (r) => r.line)
     const streets = ways.filter((r) => r.kind !== 'lane')
     const lanes = ways.filter((r) => r.kind === 'lane')
@@ -293,10 +296,18 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
         const street = Math.max(0, ...streets.map((r) => { const v = ahead(r.line, from, s.out); return v < end ? (r.kind === 'main' ? 1 : 0.6) * (1 - v / SEEN / 1.4) : 0 }))
         sum += (wall < 5 ? 0.02 : wall < 12 ? 0.04 : wall < 20 ? 0.1 : wall < 29 ? 0.4 : 1) * (0.3 + cars * 2.4 + street + (lane ? 0.15 : 0) + (to ? facing(s, to.x, to.z) * 0.25 : 0))
       }
-      return Math.min(s.long, 70) * (sum + (ledTo(s) ? 2 : 0))
+      return Math.min(s.long, 70) * (sum + (!row && ledTo(s) ? 2 : 0))
     }
     // whoever fills up walks from the pumps to the door
     ranked = sides.filter((s) => s.long > (town ? 7 : 12)).map((s) => ({ s, good: b.pumps ? Math.min(s.long, 70) * (0.35 + facing(s, ...b.pumps)) : good(s) })).sort((p, q) => q.good - p.good).map((o) => o.s)
+    if (row) {
+      const long = Math.hypot(row.to[0] - row.from[0], row.to[1] - row.from[1]) || 1
+      const along: Point = [(row.to[0] - row.from[0]) / long, (row.to[1] - row.from[1]) / long]
+      const faces = ([[along[1], -along[0]], [-along[1], along[0]]] as Point[]).map((out) => ({ out, good: good({ x: mx + (out[0] * row.deep) / 2, z: mz + (out[1] * row.deep) / 2, out, along, long, eave: 0, turn: 0 }) }))
+      const { out: to_ } = faces[0].good >= faces[1].good ? faces[0] : faces[1]
+      const turned_ = (s: Side) => (s.out[0] * to_[0] + s.out[1] * to_[1] > 0.9 ? 1 : 0)
+      ranked.sort((p, q) => turned_(q) - turned_(p) || (turned_(p) ? q.long - p.long : 0))
+    }
     const best = sells ? ranked[0] : undefined
     if (best) {
       out.shop = onSide(best, 0, 0, Math.min(best.long, town ? STYLES[town.look].front : Infinity), best.eave)

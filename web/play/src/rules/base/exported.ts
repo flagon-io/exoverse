@@ -6,7 +6,7 @@ import { z } from './zod'
 import { FROM } from '../space/basekit'
 import { BEYOND } from '../space/beyond'
 import { BLUEPRINT } from '../home/blueprint.schema'
-import { AMENITY, BRANDS, CHAINS, CUISINE, EATS, HOMELY, KNOWN as KNOWN_CHAINS, LEISURE, LOCAL, SHOP, TOURISM, TRADES, WORKSHOP } from '../earth/brands'
+import { AMENITY, ANCHORS, BRANDS, CHAINS, CUISINE, EATS, FILLERS, HOMELY, KNOWN as KNOWN_CHAINS, LEISURE, LOCAL, SHOP, TOURISM, TRADES, WORKSHOP } from '../earth/brands'
 import { CAPITAL } from '../earth/capitals'
 import { MODELED } from '../earth/modeled'
 import { CARRIED } from '../story/carried'
@@ -44,7 +44,7 @@ export const world = () => ({
     ...HOMES.map((h) => { const b = body(bodyIdOf(h.id)!); return { id: b.id, name: b.name, radius: b.radius, gravity: b.gravity, kind: h.kind, green: b.world!.green } }),
   ],
   brands: { trades: TRADES, names: Object.fromEntries(Object.entries(BRANDS).map(([t, b]) => [t, b.name])), front: FRONT,
-    ours: Object.fromEntries(Object.entries(CHAINS).map(([t, all]) => [t, all.map((b) => b.name)])), eats: EATS, homely: HOMELY, shop: SHOP, amenity: AMENITY, tourism: TOURISM, leisure: LEISURE, local: LOCAL, found: FOUND, sorts: SORTS,
+    ours: Object.fromEntries(Object.entries(CHAINS).map(([t, all]) => [t, all.map((b) => b.name)])), eats: EATS, homely: HOMELY, anchors: ANCHORS, fillers: FILLERS, shop: SHOP, amenity: AMENITY, tourism: TOURISM, leisure: LEISURE, local: LOCAL, found: FOUND, sorts: SORTS,
     chains: KNOWN_CHAINS.map(({ trade, no, is }) => ({ trade, no, is: is.source })), cuisine: CUISINE.map(([trade, is]) => ({ trade, is: is.source })),
     workshop: WORKSHOP.map(([trade, is]) => ({ trade, is: is.source })), pools: NAMES, own: Object.fromEntries(Object.entries(OWN).map(([t, o]) => [t, { hand: o.hand.map(([name]) => name), forms: formsOf(t as keyof typeof OWN) }])),
     regions: REGIONS.map(([look, boxes]) => ({ look, boxes })),

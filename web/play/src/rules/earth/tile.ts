@@ -2,14 +2,18 @@
 import { ShapeUtils, Vector2 } from 'three'
 import { inside } from '../home/house'
 import { type Over, spans, type Way } from './bridges'
-import { BRANDS, HOMELY, isBar, type Trade, tradeOf } from './brands'
+import { dice } from '../base/dice'
+import { ANCHORS, BRANDS, FILLERS, HOMELY, isBar, type Trade, tradeOf } from './brands'
 import type { Point } from '../home/plan'
 import type { Modeled } from './modeled'
+import { manyOf } from './names'
 import { type Look, lookAt } from './regions'
 import { type Barrier, barrierOf, type Cover, coverOf, feetOf, GATE, type Gate, HOMELY as LIVED, isWall, type Looks, looksOf, shapeOf, type Sure, type Thing, thingOf, usesOf, type What, whatOf } from './what'
 import { signsOf, spotOf, tradeAt } from './whose'
 
-export type Building = { /** Where the pumps of its gas station are: that is where its door is. */ pumps?: Point; id: number; outline: Point[]; kind: 'house' | 'shed' | 'roof' | 'hall'; levels?: number; /** Where the street of its address runs past it. */ front?: Point; /** Where its driveway ends, if the map has it. */ drive?: Point; /** What is sold there. */ trade?: Trade; /** What it says over the door: see whose.ts. */ sign?: number; /** The number of the Bureau under it, for a gas station. Only the server knows it. */ bureau?: string; /** How people build around there. */ look?: Look; /** It shares a corner with another one. */ joined?: true; /** What it really is, and how sure that is: see what.ts. */ is?: What; sure?: Sure; /** Courtyards. */ holes?: Point[][]; /** What stands there, where the outline is only the ground all of it covers. */ parts?: Part[]; /** The real one, from its file: see modeled.ts. */ made?: Modeled } & Looks
+export type Building = { /** Where the pumps of its gas station are: that is where its door is. */ pumps?: Point; id: number; outline: Point[]; kind: 'house' | 'shed' | 'roof' | 'hall'; levels?: number; /** Where the street of its address runs past it. */ front?: Point; /** Where its driveway ends, if the map has it. */ drive?: Point; /** What is sold there. */ trade?: Trade; /** What it says over the door: see whose.ts. */ sign?: number; /** The number of the Bureau under it, for a gas station. Only the server knows it. */ bureau?: string; /** How people build around there. */ look?: Look; /** It shares a corner with another one. */ joined?: true; /** It is one of several shops in a building. */ row?: Row; /** What it really is, and how sure that is: see what.ts. */ is?: What; sure?: Sure; /** Courtyards. */ holes?: Point[][]; /** What stands there, where the outline is only the ground all of it covers. */ parts?: Part[]; /** The real one, from its file: see modeled.ts. */ made?: Modeled } & Looks
+/** The whole row of shops that one is part of: the ends of the line through the middle of it, and how deep it is. */
+export type Row = { from: Point; to: Point; deep: number }
 /** A piece of a building with a height of its own. */
 export type Part = Looks & { outline: Point[]; holes?: Point[][]; high: number }
 export type Road = { line: Point[]; width: number; kind: 'street' | 'main' | 'lane' | 'walk'; /** On a bridge. */ over?: Over; /** Gravel or bare earth. */ soft?: true; /** What it is called. */ name?: string; /** For cars only one way: 1 along its line, -1 against it. */ one?: 1 | -1; /** Between the stalls of a parking lot. */ aisle?: true; steps?: true; /** How long each of them is, where the map has counted. */ tread?: number; /** Whether they have a handrail: 1 if the map says so, -1 if it says no. */ rail?: 1 | -1; /** A ramp beside them. */ slide?: true; /** For bicycles or wheelchairs: never stairs, however steep it is. */ rolls?: true }
@@ -225,25 +229,79 @@ function tenants(elements: Element[], at: (p: { lat: number; lon: number }) => P
   for (const o of shops) if (!o.in && o.id) add(o.id, o.s)
   return out
 }
-/** A row of shops: a building cut up along its longest side, halfway between one shop and the next. At most eight, as that is how many numbers a building has. */
 /** Whether it can be a row of shops at all. A tower with a bank and a café at its foot is one building. */
 const isRow = (high = 0, levels?: string) => high <= 45 && !(parseInt(levels ?? '') > 3)
-function units(q: Point[], shops: Tenant[]): { outline: Point[]; trade: Trade; sign?: number }[] {
+/** Whether it may be a strip mall, which has more shops in it than the map knows: low, and built for shops or for nobody knows what. */
+const isStrip = (building: string, look: string, levels?: string) => (look === '' || look === 'american') && /^(yes|retail|commercial|shop)$/.test(building) && !(parseInt(levels ?? '') > 1)
+/** How wide a shop in a strip mall is at most, by what it sells, and the narrowest one that is there for nobody's sake. In feet. */
+const [UNIT, ANCHOR, GAP, LONGEST] = [50, 140, 18, 480]
+type Unit = { outline: Point[]; trade: Trade; sign?: number; row?: Row }
+/**
+ * A row of shops: a building cut up along its longest side, halfway between one shop and the next. At most eight, as that is how many
+ * numbers a building has. In a strip mall none is wider than such a shop is, and what is left over is for lease, or some other shop.
+ */
+function units(q: Point[], shops: Tenant[], id: number, strip: boolean): Unit[] {
   let [dx, dz, long] = [1, 0, 0]
   q.forEach(([x, z], i) => { const [u, v] = q[(i + 1) % q.length]; const l = Math.hypot(u - x, v - z); if (l > long + 0.05) [dx, dz, long] = [(u - x) / l, (v - z) / l, l] })
   const along_ = ([x, z]: Point) => x * dx + z * dz
   const across = ([x, z]: Point) => z * dx - x * dz
   const [us, vs] = [q.map(along_), q.map(across)]
   const [u0, u1, v0, v1] = [Math.min(...us), Math.max(...us), Math.min(...vs) - 9, Math.max(...vs) + 9]
-  const least = Math.max(24, (u1 - u0) / 8.01)
+  const [wide, deep] = [u1 - u0, v1 - v0 - 18]
+  const least = Math.max(24, wide / 8.01)
   const row: { u: number; trade: Trade; sign?: number }[] = []
   for (const s of shops.map(({ p, trade, sign }) => ({ u: along_(p), trade, sign })).sort((a, b) => a.u - b.u)) if (!row.length || s.u - row.at(-1)!.u >= least) row.push(s)
-  if (row.length < 2) return [{ outline: q, trade: shops[0].trade, sign: shops[0].sign }]
-  return row.flatMap(({ u, trade, sign }, i) => {
-    const [lo, hi] = [i ? (row[i - 1].u + u) / 2 : u0 - 9, i + 1 < row.length ? (u + row[i + 1].u) / 2 : u1 + 9]
-    const cut = clip(q, ([[lo, v0], [hi, v0], [hi, v1], [lo, v1]] as Point[]).map(([a, b]) => [dx * a - dz * b, dz * a + dx * b])).map((p) => p.map((v) => Math.round(v * 10) / 10) as Point)
+  const most = (t: Trade) => (ANCHORS.includes(t) ? ANCHOR : UNIT)
+  strip &&= wide <= LONGEST
+  // one shop alone is only part of a building that is long and shallow
+  if (row.length < 2 && !(strip && wide >= 110 && wide >= deep * 2 && wide > most(shops[0].trade) * 1.8)) return [{ outline: q, trade: shops[0].trade, sign: shops[0].sign }]
+  const spans = row.map(({ u, trade, sign }, i) => {
+    const [lo, hi] = [i ? (row[i - 1].u + u) / 2 : u0, i + 1 < row.length ? (u + row[i + 1].u) / 2 : u1]
+    const w = strip ? Math.min(hi - lo, most(trade)) : hi - lo
+    const a = Math.max(lo, Math.min(hi - w, u - w / 2))
+    return { a, b: a + w, trade, sign }
+  })
+  const all: typeof spans = []
+  const roll = dice(id)
+  const used = new Set(row.map((s) => s.trade))
+  const gaps = Array.from({ length: spans.length + 1 }, (_, i) => (spans[i]?.a ?? u1) - (spans[i - 1]?.b ?? u0))
+  let [room, left] = [8 - spans.length, gaps.filter((g) => g >= GAP).length]
+  gaps.forEach((g, i) => {
+    const [before, after] = [spans[i - 1], spans[i]]
+    const from = before?.b ?? u0
+    const n = g < GAP ? 0 : Math.min(Math.ceil(g / 60), Math.max(1, room - left + 1), room)
+    if (g >= GAP) left--
+    room -= n
+    for (let k = 0; k < n; k++) {
+      let trade: Trade = 'vacant'
+      let sign = 0
+      const [free, which, name] = [roll(), roll(), roll()]
+      if (free >= 0.35 || all.at(-1)?.trade === 'vacant') {
+        let at = Math.floor(which * FILLERS.length)
+        while (used.has(FILLERS[at])) at = (at + 1) % FILLERS.length
+        trade = FILLERS[at]
+        used.add(trade)
+        sign = 1 + Math.floor(name * manyOf(trade))
+      }
+      all.push({ a: from + (g * k) / n, b: from + (g * (k + 1)) / n, trade, sign })
+    }
+    if (!n) {
+      // too narrow for anybody: the ones beside it have it
+      const mid = !before ? u0 : !after ? u1 : from + g / 2
+      if (before) before.b = mid
+      if (after) after.a = mid
+    }
+    if (after) all.push(after)
+  })
+  const at = (a: number, b: number): Point => [dx * a - dz * b, dz * a + dx * b]
+  const tenths = (p: Point) => p.map((v) => Math.round(v * 10) / 10) as Point
+  const out = all.flatMap(({ a, b, trade, sign }, i): Unit[] => {
+    const [lo, hi] = [i ? a : a - 9, i + 1 < all.length ? b : b + 9]
+    const cut = clip(q, [at(lo, v0), at(hi, v0), at(hi, v1), at(lo, v1)]).map(tenths)
     return cut.length > 2 && area(cut) > 300 ? [{ outline: cut, trade, sign }] : []
   })
+  if (out.length > 1) for (const u of out) u.row = { from: tenths(at(u0, (v0 + v1) / 2)), to: tenths(at(u1, (v0 + v1) / 2)), deep: Math.round(deep * 10) / 10 }
+  return out
 }
 /**
  * The gas stations, by the number of whatever is part of one. The map often has no more than a roof there, and says nothing about it:
@@ -431,9 +489,9 @@ export function readTile(elements: Element[], place: (p: { lat: number; lon: num
           const [is, look, shops] = [whatOf(t, shape, on), lookAt(lat, lon), rented.get(e.id * 8 + i)]
           const same = { ...(look && { look }), ...is, ...looksOf(t), ...(holes.length && { holes }) }
           if (shops) {
-            const row = outer.length === 1 && isRow(same.high, t['building:levels']) ? units(outline, shops) : [{ outline, trade: shops[0].trade, sign: shops[0].sign }]
+            const row: Unit[] = outer.length === 1 && isRow(same.high, t['building:levels']) ? units(outline, shops, e.id, isStrip(t.building, look ?? '', t['building:levels'])) : [{ outline, trade: shops[0].trade, sign: shops[0].sign }]
             const stands = row.length > 1 ? [] : piecesOn(pieces, t, outline, ring, same.high)
-            for (const [k, u] of row.entries()) out.buildings.push({ ...same, ...(row.length > 1 ? { holes: undefined } : stands.length && { parts: stands }), id: e.id * 8 + i + k, outline: u.outline, trade: u.trade, ...(u.sign && { sign: u.sign }), kind: 'hall', ...(parseInt(t['building:levels']) > 0 && { levels: parseInt(t['building:levels']) }) })
+            for (const [k, u] of row.entries()) out.buildings.push({ ...same, ...(row.length > 1 ? { holes: undefined } : stands.length && { parts: stands }), id: e.id * 8 + i + k, outline: u.outline, trade: u.trade, ...(u.sign && { sign: u.sign }), ...(u.row && { row: u.row }), kind: 'hall', ...(parseInt(t['building:levels']) > 0 && { levels: parseInt(t['building:levels']) }) })
             continue
           }
           const size = area(outline)

@@ -58,7 +58,9 @@ type Brands struct {
 		Look  string       `json:"look"`
 		Boxes [][4]float64 `json:"boxes"`
 	} `json:"regions"`
-	Homely []string `json:"homely"` // trades that somebody may have at home
+	Homely  []string `json:"homely"`  // trades that somebody may have at home
+	Anchors []string `json:"anchors"` // what takes half a strip mall
+	Fillers []string `json:"fillers"` // what is next door in one, where the map doesn't say
 }
 
 // Landmark is something famous: where it stands, how it is turned, and the room it needs. See src/rules/earth/landmarks.ts.

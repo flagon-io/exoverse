@@ -17,5 +17,6 @@ const WHY = [
   'BACK IN 5 MINUTES', 'GONE FISHING', 'OUT TO LUNCH. SINCE TUESDAY', 'COUNTING EVERYTHING. AGAIN', 'LOOKING FOR THE KEY', 'THE FLOOR IS WET', 'AT A WEDDING. NOT MINE', 'OPEN TOMORROW. PROBABLY', 'IT IS QUIET IN HERE. NICE',
   'RING THE BELL. THERE IS NO BELL', 'MOVED NEXT DOOR. SO DID THEY', 'HE SAID FIVE MINUTES', 'MY BACK', 'BACK WHEN THE RAIN STOPS', 'TRAINING DAY. NOBODY CAME', 'THE CAT WON', 'SEE YOU MONDAY. ANY MONDAY', 'WE SAW YOU COMING', 'SOLD THE LAST ONE',
 ]
+const TO_LET = ['YOUR SHOP HERE', 'ASK ABOUT THE SMELL', 'FIRST MONTH FREE. THE REST IS NOT', 'IT WAS A YOGURT PLACE. TWICE', 'GREAT LOCATION. HE SAID']
 const NOT_YOU = ['PRIVATE PARTY', 'FULL. OF MY FAMILY', 'NOT TONIGHT', 'OUT OF ICE']
-export const whyShut = (trade: Trade, id: number) => { const all = isBar(trade) ? NOT_YOU : WHY; return all[Math.floor(dice(id + 77)() * all.length)] }
+export const whyShut = (trade: Trade, id: number) => { const all = trade === 'vacant' ? TO_LET : isBar(trade) ? NOT_YOU : WHY; return all[Math.floor(dice(id + 77)() * all.length)] }

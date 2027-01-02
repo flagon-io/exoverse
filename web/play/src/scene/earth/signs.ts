@@ -164,15 +164,25 @@ const ICONS: Record<Trade, Tube[]> = {
   rink: [[MILK, [-0.6, 0.85], [-0.6, -0.35], [0.75, -0.35], [0.7, 0], [0, 0.2], [-0.05, 0.85], [-0.6, 0.85]], [SKY, [-0.8, -0.75], [0.75, -0.75], [0.95, -0.55]], [SKY, [-0.4, -0.35], [-0.4, -0.75]], [SKY, [0.45, -0.35], [0.45, -0.75]]],
   escape: [[SUN, [-0.6, -0.9], [-0.6, 0.1], [0.6, 0.1], [0.6, -0.9], [-0.6, -0.9]], round(MILK, 0, 0.1, 0.42, 0, 180), round(FIRE, 0, -0.3, 0.14), [FIRE, [0, -0.44], [0, -0.7]]],
   art: [[SUN, [-0.9, -0.7], [-0.9, 0.7], [0.9, 0.7], [0.9, -0.7], [-0.9, -0.7]], [MINT, [-0.65, -0.45], [-0.2, 0.2], [0.15, -0.2], [0.4, 0.05], [0.65, -0.45]], round(FIRE, 0.4, 0.38, 0.14)],
+  vacant: [round(SUN, -0.45, 0, 0.36), [SUN, [-0.08, 0], [0.9, 0]], [SUN, [0.55, 0], [0.55, -0.32]], [SUN, [0.82, 0], [0.82, -0.32]]],
   office: [[SKY, [-0.85, -0.6], [-0.85, 0.35], [0.85, 0.35], [0.85, -0.6], [-0.85, -0.6]], [SKY, [-0.3, 0.35], [-0.3, 0.68], [0.3, 0.68], [0.3, 0.35]], [SUN, [-0.85, -0.05], [0.85, -0.05]]],
   post: [[SUN, [-0.9, -0.55], [-0.9, 0.55], [0.9, 0.55], [0.9, -0.55], [-0.9, -0.55]], [FIRE, [-0.9, 0.55], [0, -0.1], [0.9, 0.55]]],
 }
 /** The sign over a door: a picture and the name in neon on a dark board, in a frame that depends on what they sell. */
-const signHigh = (brand: Brand, room: number) => Math.min(3.8, (room * 0.56) / lengthOf(brand.sign))
+const signHigh = (brand: Brand, room: number, most: number) => Math.min(most, (room * 0.56) / lengthOf(brand.sign))
 /** How far a sign goes up and down from its middle. */
-export const signHalf = (brand: Brand, room: number) => signHigh(brand, room) * 0.98 + 0.35
-export function shopSign(s: Solid, trade: Trade, brand: Brand, place: Place, room: number) {
-  const high = signHigh(brand, room)
+export const signHalf = (brand: Brand, room: number, most = 3.8) => signHigh(brand, room, most) * 0.98 + 0.35
+export function shopSign(s: Solid, trade: Trade, brand: Brand, place: Place, room: number, most = 3.8) {
+  if (trade === 'vacant') {
+    // a cloth tied over where the last one's name was
+    const high = signHigh(brand, room, 1.5)
+    const [w, h] = [lengthOf(brand.sign) * high * 0.5 + high, high * 0.95]
+    slab(s, [[-w, -h * 0.94], [w, -h], [w * 0.99, h], [-w, h * 0.92]], 0.12, new T.Color('#f4ecd8'), place)
+    for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) s.line(place(u * w, v * h, 0), place(u * (w + 1.1), v * (h + 0.35), -0.3))
+    write(s, brand.sign, high, new T.Color('#c2402f'), (u, v) => place(u, v, 0.15), 0.95)
+    return
+  }
+  const high = signHigh(brand, room, most)
   // letters that are dark on their board would be lost at night: then the two change places
   const ink = new T.Color(brand.ink).getHSL({ h: 0, s: 0, l: 0 }, T.SRGBColorSpace).l < 0.5 ? brand.band : brand.ink
   const [text, pic] = [lengthOf(brand.sign) * high, high * 0.95]

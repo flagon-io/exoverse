@@ -18,13 +18,17 @@ export const TRADES = {
   trattoria: 'Trattoria', bistro: 'Bistro', sushi: 'Sushi', curry: 'Curry', steak: 'Steakhouse', seafood: 'Fish', chicken: 'Chicken', kebab: 'Kebab', sandwiches: 'Sandwiches', tea: 'Tea',
   bakery: 'Bakery', sweets: 'Sweets', butcher: 'Butcher', greens: 'Fruit and vegetables', corner: 'Corner shop', wine: 'Wine', florist: 'Flowers', books: 'Books', optician: 'Glasses', laundry: 'Laundry',
   hotel: 'Hotel', souvenirs: 'Souvenirs', jewelry: 'Jewelry', furniture: 'Furniture', phones: 'Phones and gadgets', toys: 'Toys', shoes: 'Shoes', beauty: 'Beauty', bikes: 'Bicycles', antiques: 'Antiques', kiosk: 'Newsstand', office: 'Office', post: 'Post office',
-  bowling: 'Bowling', pool: 'Pool hall', arcade: 'Arcade', lasertag: 'Laser tag', rink: 'Skating rink', escape: 'Escape room', art: 'Gallery',
+  bowling: 'Bowling', pool: 'Pool hall', arcade: 'Arcade', lasertag: 'Laser tag', rink: 'Skating rink', escape: 'Escape room', art: 'Gallery', vacant: 'For lease',
 } as const
 export type Trade = keyof typeof TRADES
 /** Where one gets something to eat: whoever orders in has it brought from one of these. */
 export const EATS: Trade[] = ['food', 'burgers', 'pizza', 'tacos', 'noodles', 'ice', 'donuts', 'trattoria', 'bistro', 'sushi', 'curry', 'steak', 'seafood', 'chicken', 'kebab', 'sandwiches']
 /** What somebody may well sell at home, so that the map has it in a house. Everything else is in no small building that says nothing of itself. */
 export const HOMELY: Trade[] = ['salon', 'beauty', 'office', 'doctor', 'pets', 'garage', 'gym', 'antiques', 'stuff', 'phones', 'bikes', 'toys', 'sports', 'clothes', 'florist', 'sweets', 'tea', 'furniture', 'wash']
+/** What takes half a strip mall, where every other shop has a door and a window. */
+export const ANCHORS: Trade[] = ['groceries', 'furniture', 'cinema', 'bowling', 'gym', 'hardware', 'clothes', 'sports', 'rink', 'lasertag', 'arcade', 'dealer']
+/** What is next door in a strip mall, where the map doesn't say. */
+export const FILLERS: Trade[] = ['salon', 'laundry', 'phones', 'optician', 'beauty', 'office', 'books', 'shoes', 'toys', 'jewelry', 'florist', 'sweets', 'stuff', 'antiques']
 /** sign: what the letters over the door say. band: the color the shop is known by, and that of the letters on it. chain: one of ours, and not a single shop. */
 export type Brand = { name: string; sign: string; say: string; band: `#${string}`; ink: `#${string}`; chain?: true }
 
@@ -129,6 +133,8 @@ const OURS: [trade: Trade, name: string, say: string, band: Brand['band'], ink: 
 export const CHAINS = {} as Partial<Record<Trade, Brand[]>>
 /** What makes a chain one of ours: a trade, a number in it, and what is in its name. */
 export const KNOWN: { trade: Trade; no: number; is: RegExp }[] = []
+// nobody's shop, and so the same one everywhere
+OURS.push(['vacant', 'For Lease', 'It has potential', '#8d9096', '#ffffff'])
 for (const [trade, name, say, band, ink, is] of OURS) {
   const all = (CHAINS[trade] ??= [])
   if (is) KNOWN.push({ trade, no: all.length, is })

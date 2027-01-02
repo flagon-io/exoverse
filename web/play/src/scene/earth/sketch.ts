@@ -297,6 +297,11 @@ function islands(w: Rough['wings'][number]): { at: Point; turn: number }[] {
   return rows.flatMap((v) => Array.from({ length: n }, (_, i) => ({ at: turned(w.x, w.z, w.turn, [((i + 0.5) / n - 0.5) * w.w, v * w.d]), turn: w.turn })))
 }
 
+/** What the band around a strip mall is painted in. */
+const STRIP = ['#c9a27a', '#8f9c86', '#b5765c', '#7f93a3', '#cdb98f'] as const
+/** The list of shops by the street before one. low: where it starts, each: how high a board is, w: how wide. In feet. */
+const LIST = { low: 5, each: 2.6, w: 14 }
+type Listed = { at: Point; turn: number; brands: Brand[]; band: string }
 /** The pens for one theme. */
 function pens(theme: Theme) {
   const palette = WORLD[theme]
@@ -365,7 +370,9 @@ function pens(theme: Theme) {
     const f = r.shop!
     const shut = roomIn(b.trade, r) ? null : whyShut(b.trade!, b.id)
     if (isBar(b.trade)) return barFront(s, b.trade, brand, f, seedOf(b.id), shut)
-    const [band, bright] = [brand.band, brand.ink].map((c) => new T.Color(c))
+    // a strip mall has one band around all of it, and each shop its own board on that
+    const shared = b.row && STRIP[Math.floor(b.id / 8) % STRIP.length]
+    const [band, bright] = [shared ?? brand.band, brand.ink].map((c) => new T.Color(c))
     const tall = Math.min(3.4, f.h * 0.24)
     // in a street where every shop has a board of its own over the window. Large neon is for whoever drives by
     const { sign } = STYLES[b.look ?? '']
@@ -402,19 +409,32 @@ function pens(theme: Theme) {
       if (way_in) for (const k of [-1, 1]) pane(u + (k * wide) / n / 4, 0.1, wide / n / 2 - 0.25, glass + 0.9, 0.3, DIM)
       else pane(u, 2, wide / n - 0.35, glass - 0.9, 0.24, shut ? DIM : windowPaint(0.35 + ((b.id + i) % 5) * 0.02))
     }
-    // a roof over the door that keeps off the rain
-    const over = [[-wide / 2, 0.1], [wide / 2, 0.1], [wide / 2, 3], [-wide / 2, 3]].map((p) => turned(f.x, f.z, f.turn, p as Point))
-    s.prism(over, glass + 1.7, glass + 2.1, bright, bright)
+    // a roof over the door that keeps off the rain. In a strip mall one walks under it from door to door
+    const [half, deep, thick] = shared ? [f.w / 2, 6.5, 1.1] : [wide / 2, 3, 0.4]
+    const over = [[-half, 0.1], [half, 0.1], [half, deep], [-half, deep]].map((p) => turned(f.x, f.z, f.turn, p as Point))
+    s.prism(over, glass + 1.7, glass + 1.7 + thick, shared ? band : bright, shared ? band : bright)
     const on = (u: number, v: number, off = 0): Corner => { const [p, q] = turned(f.x, f.z, f.turn, [u, off]); return [p, v, q] }
+    // in a row nobody's sign is twice as large as that of the next one
+    const most = shared ? 2.5 : 3.8
     // on a low building it stands on the edge of the roof, and not behind the one over the door
-    const mid = Math.max(f.h - tall * 0.42, glass + 2.5 + signHalf(brand, f.w))
-    shopSign(s, b.trade!, brand, (u, v, off) => on(u, mid + v, 0.8 + (off ?? 0)), f.w)
+    const mid = Math.max(f.h - tall * 0.42, glass + 2.1 + thick + signHalf(brand, f.w, most))
+    shopSign(s, b.trade!, brand, (u, v, off) => on(u, mid + v, 0.8 + (off ?? 0)), f.w, most)
     // something in the window to say so
     const door = Math.floor(n / 2)
     if (shut) closedCard(s, shut, wide / n - 0.8, (u, v, off = 0) => on(way.u + u, 5.2 + v, 0.4 + off))
     else if (n > 2) windowText(s, OPEN[b.id % OPEN.length], Math.min(1.1, (wide / n) * 0.72 / lengthOf(OPEN[b.id % OPEN.length])), b.id % 2 ? '#ff5a7a' : '#6dffb0', (u, v, off = 0) => on(((door - 0.5) / n - 0.5) * wide + u, Math.min(6.4, glass) + v, 0.36 + off))
     // and something on the roof, where it is flat enough to stand on
     if (r.wings.some((w) => w.roof === 'flat' && w.w * w.d > 700)) topper(s, b.trade!, brand, on(Math.min(f.w * 0.3, 26) * (b.id % 2 ? 1 : -1), f.h, -4.5), f.turn, Math.max(5.5, Math.min(12, f.w * 0.16)))
+  }
+  /** What stands by the street before a strip mall: who is in there, one under the other, and the ones who left. */
+  function list(s: Solid, { at: [x, z], turn, brands, band }: Listed) {
+    s.stand([x, z])
+    const high = LIST.low + brands.length * LIST.each
+    for (const u of [-1, 1]) { const [p, q] = turned(x, z, turn, [u * (LIST.w / 2 + 0.45), 0]); s.prism(rect(-0.45, -0.7, 0.9, 1.4).map((o) => turned(p, q, turn, o)), -2, high + 0.5, steel) }
+    s.prism(rect(-LIST.w / 2 - 0.9, -0.8, LIST.w + 1.8, 1.6).map((o) => turned(x, z, turn, o)), high + 0.5, high + 2, new T.Color(band))
+    s.prism(rect(-LIST.w / 2 - 2, -1.5, LIST.w + 4, 3).map((o) => turned(x, z, turn, o)), -2, 1.2, grey)
+    for (const k of [0, 180]) brands.forEach((brand, i) => board_(s, brand, turned(x, z, turn + k, [0, 0.55]), turn + k, high - (i + 0.5) * LIST.each + 0.25, LIST.w, LIST.each - 0.25, 0.54))
+    s.stand(null)
   }
   /** The sign on a pole that can be seen from down the road. */
   function pole(s: Solid, brand: Brand, [x, z]: Point, turn: number) {
@@ -871,11 +891,11 @@ function pens(theme: Theme) {
     }
     s.stand(null)
   }
-  return { sketch, doors, tree, island, carts, lamp, fence, thing, shrub, curb, pole, streetSign, signal, retaining }
+  return { sketch, doors, tree, island, carts, lamp, fence, thing, shrub, curb, pole, list, streetSign, signal, retaining }
 }
 
 export function drawTile({ e, s, map, theme, yard: corner, mine, lattice, land: plain }: Order): Drawn {
-  const { sketch, doors: entries, tree, island, carts, lamp, fence, thing, shrub, curb, pole, streetSign, signal, retaining } = pens(theme)
+  const { sketch, doors: entries, tree, island, carts, lamp, fence, thing, shrub, curb, pole, list, streetSign, signal, retaining } = pens(theme)
   const at_ = (q: Point[]) => q.map(([x, z]): Point => [x + corner![0] - DRAWING.x, z + corner![1] - DRAWING.y])
   const own = corner && at_(HOME_PLAN.site.lot ?? (HOME_PLAN.site.grounds ? rect(DRAWING.x, DRAWING.y, DRAWING.width, DRAWING.width) : HOME_PLAN.site.house))
   const yard = (x: number, z: number, by = 0) => !!corner && !!own && x > corner[0] - by && x < corner[0] + DRAWING.width + by && z > corner[1] - by && z < corner[1] + DRAWING.width + by && (inside(own, x, z) || (by > 0 && edge(own, x, z) < by))
@@ -1180,6 +1200,32 @@ export function drawTile({ e, s, map, theme, yard: corner, mine, lattice, land: 
     // read by whoever comes along the street
     return [{ at, turn: (Math.atan2(-dx, dz) * 180) / Math.PI + 90, brand: brandOf('fuel', signOf(b)) ?? BRANDS.fuel! }]
   })
+  // and a strip mall has a list of who is in there
+  const rows = new Map<number, number[]>()
+  map.buildings.forEach((b, i) => { if (b.row && built[i].shop) { const k = Math.floor(b.id / 8); rows.set(k, [...(rows.get(k) ?? []), i]) } })
+  const lists = [...rows].flatMap(([k, all]): Listed[] => {
+    const [{ row, look }, f] = [map.buildings[all[0]], built[all[0]].shop!]
+    if (!row || all.length < 3 || !STYLES[look ?? ''].lots) return []
+    const [dx, dz] = turned(0, 0, f.turn, [0, 1])
+    const [x, z] = [(row.from[0] + row.to[0]) / 2 + (dx * row.deep) / 2, (row.from[1] + row.to[1]) / 2 + (dz * row.deep) / 2]
+    const road = nearestRoad(ways.filter((r) => r.kind === 'main' || r.kind === 'street'), x + dx * 60, z + dz * 60)
+    if (!road) return []
+    const far = Math.hypot(road.x - x, road.z - z) || 1
+    const [ux, uz] = [(road.x - x) / far, (road.z - z) / far]
+    const reach = far - road.width / 2 - 12
+    // only before it: what has its back to the street has no list there either
+    if (reach < 30 || reach > 420 || ux * dx + uz * dz < 0.3) return []
+    const water = map.areas.filter((a) => a.kind === 'water')
+    for (const u of [0, 24, -24, 48, -48, 80, -80]) {
+      const at: Point = [x + ux * reach - uz * u, z + uz * reach + ux * u]
+      const clear = (r: number, q: Point[]) => !inside(q, ...at) && edge(q, ...at) > r
+      if (yard(...at, 6) || ways.some((r) => edge0(r.line, ...at) < r.width / 2 + 4) || !map.buildings.every((o) => clear(4, o.outline)) || stalls.some((s) => Math.hypot(s.x - at[0], s.z - at[1]) < 13) || !water.every((a) => clear(4, a.outline))) continue
+      // on the other bank of a creek nobody would know whose it is
+      if (Array.from({ length: 20 }, (_, k) => k / 20).some((k) => water.some((a) => inside(a.outline, x + (at[0] - x) * k, z + (at[1] - z) * k)))) continue
+      return [{ at, turn: (Math.atan2(-ux, uz) * 180) / Math.PI + 90, band: STRIP[k % STRIP.length], brands: all.map((i) => brandOf(map.buildings[i].trade!, signOf(map.buildings[i]))!) }]
+    }
+    return []
+  })
   const open = (x: number, z: number) => !yard(x, z, 3) && !map.lots.some((l) => inside(l.outline, x, z) || edge(l.outline, x, z) < 3)
   const walled = standing(map, ways, open, !!land && !land.guess)
   const about = [...(map.things ?? []).filter((t) => t.kind !== 'lamp'), ...poled].filter(({ at: [x, z] }) => open(x, z) && !wet(x, z) && !served(x, z))
@@ -1189,6 +1235,7 @@ export function drawTile({ e, s, map, theme, yard: corner, mine, lattice, land: 
     ...wares.flatMap(({ f, out }) => outsideSolids(f, out)),
     ...poles.flatMap(({ at, turn }) => [-2.6, 2.6].map((u) => { const [x, z] = turned(...at, turn, [u, 0]); return { kind: 'post', outline: rect(x - 0.4, z - 0.4, 0.8, 0.8), low: 0, high: 13 } })),
     ...map.buildings.flatMap((b, i) => (b.kind === 'roof' && b.trade === 'fuel' ? built[i].wings.flatMap(islands).flatMap(({ at, turn }) => [{ kind: 'furniture', outline: rect(-0.9, -5.7, 1.8, 11.4).map((p) => turned(...at, turn, p)), low: 0, high: 7.4 }]) : [])),
+    ...lists.map(({ at, turn, brands }) => ({ kind: 'furniture', outline: rect(-LIST.w / 2 - 2, -1.5, LIST.w + 4, 3).map((p) => turned(...at, turn, p)), low: 0, high: LIST.low + brands.length * LIST.each + 2 })),
     ...names.map(({ at: [x, z] }) => ({ kind: 'post', outline: rect(x - 0.12, z - 0.12, 0.24, 0.24), low: 0, high: 10.6 })),
     ...arms.map(({ kind, pole: [x, z] }) => ({ kind: 'post', outline: kind === 'stop' ? rect(x - 0.12, z - 0.12, 0.24, 0.24) : rect(x - 0.4, z - 0.4, 0.8, 0.8), low: 0, high: kind === 'stop' ? 8.6 : 20 })),
     ...posts.map(({ x, z }) => ({ kind: 'post', outline: rect(x - 0.25, z - 0.25, 0.5, 0.5), low: 0, high: LAMP })),
@@ -1275,6 +1322,7 @@ export function drawTile({ e, s, map, theme, yard: corner, mine, lattice, land: 
   for (const c of names) streetSign(at(...c.at), c)
   for (const a of arms) signal(at(...a.pole), a)
   for (const p of poles) pole(at(...p.at), p.brand, p.at, p.turn)
+  for (const l of lists) list(at(...l.at), l)
   const apron = corner && HOME_PLAN.site.apron ? at_(HOME_PLAN.site.apron) : null
   const ramps = built.flatMap((r) => (r.drive ? [r.drive] : []))
   const rampsAt = around(ramps, (q) => q)
