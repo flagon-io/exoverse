@@ -20,7 +20,7 @@ export const FOUND = words<Trade | 'none'>({
   phones: 'electronics_store it_service_and_computer_repair', beauty: 'personal_care_and_beauty_store spa skin_care_and_makeup massage_therapy eyelash_service hair_removal', sports: 'sporting_goods_store', bikes: 'bike_store bike_rental', toys: 'toys_and_games_store hobby_shop video_game_store',
   antiques: 'second_hand_store musical_instrument_and_pro_audio_store vinyl_record_store', stuff: 'specialty_store discount_store', pets: 'animal_and_pet_store veterinary_care pet_care_service', salon: 'hair_salon beauty_salon nail_salon barber body_modification', gym: 'gym fitness_studio martial_arts_club dance_studio',
   doctor: 'dental_clinic doctors_office primary_care_or_general_clinic walk_in_clinic urgent_care_clinic emergency_or_urgent_care_facility', bank: 'bank_or_credit_union', post: 'post_office', laundry: 'laundry_service', office: 'travel_agent real_estate_agent printing_service insurance_agency',
-  hotel: 'hotel hostel resort inn', cinema: 'movie_theater', theater: 'theatre_venue', garage: 'automotive_service vehicle_parts_store vehicle_dealer', wash: 'car_wash', fuel: 'gas_station', library: 'library',
+  hotel: 'hotel hostel resort inn', cinema: 'movie_theater', theater: 'theatre_venue', garage: 'automotive_service', parts: 'vehicle_parts_store', dealer: 'vehicle_dealer', wash: 'car_wash', fuel: 'gas_station', library: 'library',
   bowling: 'bowling_alley', pool: 'pool_billiards', arcade: 'arcade', lasertag: 'laser_tag', rink: 'skating_rink', escape: 'escape_room', art: 'art_gallery',
   none: 'food_truck_stand holiday_rental_home atm adult_entertainment_venue food_delivery_service rental_kiosk pop_up_store fitness_trainer casino farmers_market',
 })

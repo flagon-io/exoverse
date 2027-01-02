@@ -1417,7 +1417,7 @@ An episode is a small story of its own, ten to thirty minutes long, that begins 
 | **The Other Cat** | Your cat is in the kitchen. Your cat is also on the fence | One of them is from next door, seen from a universe over. Find out which one is yours: only one of them hates you properly | The second cat, on Thursdays | The workbench |
 | **Return to Sender** | Gus asks you to take one parcel, just this once | It is ticking, it is addressed to each place that you bring it to, and it gets heavier | A bag with more room, and a deputy badge of the mail | The Bureau |
 | **Lawn of the Year** | A neighbor's lawn wins every time | The lawn is one animal. It is a very nice one, and it is lonely | A square of it. It purrs when you walk on it | The scanner |
-| **Employee of the Month** | A job at Plenty-ish for an afternoon | Aisle 14 has no end. A search party went in last year, and has opened a shop there | Staff discount, and a name badge that opens odd doors | The Bureau |
+| **Employee of the Month** | A job at Plenty Foods for an afternoon | Aisle 14 has no end. A search party went in last year, and has opened a shop there | Staff discount, and a name badge that opens odd doors | The Bureau |
 | **A Hole in One** | The mini golf course's 19th hole | The ball comes out on the moon. The score still counts | A club that hits things a little too far | The ship |
 | **Low Batteries** | Every remote on the street is empty | A very small power station is hidden in your toaster, with a very small strike | A lamp that never needs a plug | A hot tap |
 | **The Understudy** | You come home, and you are there already | It does your chores better than you do. Everybody likes it more | It takes over a chore for good | Green |
@@ -1427,7 +1427,7 @@ An episode is a small story of its own, ten to thirty minutes long, that begins 
 
 - **They come one at a time.** A new one turns up every hour or two of play, never in the middle of something, and it waits as long as you like. In between, the world is quiet, or nothing would be odd.
 - **Nothing is missed.** Whoever starts late gets the first season from the beginning.
-- **Running jokes** hold it together: Plenty-ish, the number 84, the printer, Gus and Thursdays.
+- **Running jokes** hold it together: Plenty Foods, the number 84, the printer, Gus and Thursdays.
 - **With friends** an episode belongs to whoever began it, and all who took part keep what it gives.
 - **Made of the same parts as the main line:** steps, places, people and rewards as data. An episode is a content folder that anyone can send in with a pull request, and that a player's AI can write. The server checks what it may pay.
 
@@ -2443,7 +2443,7 @@ Decided on 2026-12-28: **the first door is shown to you by a person, and it is s
 
 - **One can work it out.** Two pages of the notebook belong together and make the idea *Whose visitors*. It is there before the Layover, and nothing waits for it.
 - **Gus may say it, nobody else.** Decided on 2026-12-28: "it'd be nice if we have someone we know show up to be like... Oh shit.. and help us understand things". That it is Gus, and what he says, is our proposal. He says that somebody is out there, and that he doesn't know who. The word, a face and a name still wait for the Layover, and so does everything about a war.
-- **Afterwards** it is all in the open, for whoever has been there: the clerk takes the glasses off, the logo has eyes, the sign looks back (built). By the time one has a green door they shop at Plenty-ish, and at Allhours nobody remembers that it was ever a secret.
+- **Afterwards** it is all in the open, for whoever has been there: the clerk takes the glasses off, the logo has eyes, the sign looks back (built). By the time one has a green door they shop at Plenty Foods, and at Allhours nobody remembers that it was ever a secret.
 - **How it works.** `knows(story)` in `story.ts` says whether somebody has set foot in the Layover. The Bureau, its clerk, the keeper of the Lost and Found and everybody at a stop ask it before they show what they are (built). Each player sees this by their own progress; it is the same place for all, dressed for whoever looks.
 - **For whoever writes:** in an episode before the Layover, the word "alien" does not appear, in no text, title or picture. Not even as a joke. Neither does "your planet". "Your people" is as far as anybody goes, and only the clerk.
 - Ordinary shops are silly, and never alien. The joke of the Bureau only works if the street around it is a street.
@@ -2714,7 +2714,7 @@ What is there now: a start of $200, quests that pay $5 to $600, deliveries, taxi
 ### How it is introduced
 
 1. **Earning.** Episode 1: the chores pay, and there is a job on the computer. By the leaf blower there is enough, or nearly.
-2. **Spending.** Episode 3: the leaf blower needs a spark plug. It costs $60 at the counter of Nails & Fails, which stands wherever the map has the closest real hardware store, or of another shop that would have one. The computer at home orders it for $75, for whoever would rather wait for the mail. That is the first purchase, and the first drive to a shop (built).
+2. **Spending.** Episode 3: the leaf blower needs a spark plug. It costs $60 at the counter of Nail & Timber, which stands wherever the map has the closest real hardware store, or of another shop that would have one. The computer at home orders it for $75, for whoever would rather wait for the mail. That is the first purchase, and the first drive to a shop (built).
 3. **Selling.** Episode 4: the clerk at the Bureau buys anything that is not from here. You sell a handful, and it pays more than all of the chores together. From then on it is clear why one goes out there.
 4. **Choosing.** Episode 22: the ship's rebuild needs one thing that is only for sale, about $800. Selling, orders, jobs or a lucky find all get you there, so everybody finds the way they like.
 

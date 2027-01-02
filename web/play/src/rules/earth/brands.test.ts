@@ -20,6 +20,10 @@ it('makes one of ours of every chain, and not the same one of two that compete',
   expect(tradeOf({ amenity: 'place_of_worship', name: 'Chapel on Chase' })).toBe(null)
   expect(tradeOf({ building: 'house' })).toBe(null)
 })
+it('knows what a shop for cars is for, by its name', () => {
+  const at = (shop: string, name: string) => tradeOf({ shop, name })
+  expect([at('car_repair', 'Somebody’s Garage'), at('car_repair', 'Somebody’s Tire & Lube'), at('car_repair', 'Somebody Tires'), at('car_repair', 'AutoZone'), at('car', 'Somebody'), at('car_parts', 'Somebody'), at('car_repair', 'Jiffy Lube')]).toEqual(['garage', 'oil', 'tires', 'parts', 'dealer', 'parts', 'oil'])
+})
 it('tells one kitchen from the next', () => {
   const at = (cuisine: string, name = 'Somebody and Daughters', amenity = 'restaurant') => tradeOf({ amenity, cuisine, name })
   expect([at('burger'), at('pizza;pasta'), at('mexican'), at('vietnamese'), at('')]).toEqual(['burgers', 'pizza', 'tacos', 'noodles', 'food'])

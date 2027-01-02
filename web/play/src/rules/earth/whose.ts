@@ -11,7 +11,7 @@
  * The server does the same: internal/land/whose.go, and land_test.go compares the two.
  */
 import { tileOf } from '../base/geo'
-import { BRANDS, chainAt, LOCAL, type Trade, tradeOf } from './brands'
+import { BRANDS, chainAt, isBar, LOCAL, type Trade, tradeOf } from './brands'
 import { manyOf, OWN } from './names'
 import type { Point } from '../home/plan'
 import { lookAt } from './regions'
@@ -20,6 +20,8 @@ import type { Element } from './tile'
 
 /** How far apart two shops of the same chain are at least, in feet. */
 export const SIGHT = 700
+/** How many shops in twenty get a name that is a joke, where there is one to be had. Only every fourth tile has any for most trades. In bars it is every other one. */
+const JOKES = 6
 type Spot = { lat: number; lon: number }
 /** Where it is: a point, or the middle of its corners' box. */
 export function spotOf(e: Element): Spot | null {
@@ -67,24 +69,21 @@ export function signsOf(elements: Element[], place: (p: Spot) => Point): Map<Ele
     const mine = (i: number) => ((i >> 2) & 3) === (x & 1) + 2 * (y & 1) && (i & 3) === 3 !== dot
     const slots = Array.from({ length: all }, (_, i) => i).filter(mine)
     const hand = slots.filter((i) => i < OWN[trade]!.hand.length).length
+    const many = slots.length - hand
     const taken = new Set<number>()
-    g.forEach((o, i) => {
-      let at = i
-      if (i >= hand && slots.length > hand) {
-        const many = slots.length - hand
-        const round = Math.floor((i - hand) / many)
-        // once they are all gone they come around again, with a number
-        if ((i - hand) % many === 0) for (let k = hand; k < slots.length; k++) taken.delete(k)
-        let k = o.hash % many
-        while (taken.has(hand + k)) k = (k + 1) % many
-        taken.add(hand + k)
-        out.set(o.e, 1 + slots[hand + k] + round * all)
-        return
-      }
-      if (slots.length) at = slots[i % slots.length] + Math.floor(i / slots.length) * all
-      else at = i * all
-      out.set(o.e, 1 + at)
-    })
+    /** The next that is free, from some place in a row of slots on. */
+    const free = (from: number, n: number, hash: number) => {
+      for (let i = 0; i < n; i++) { const k = from + ((hash + i) % n); if (!taken.has(k)) { taken.add(k); return k } }
+      return -1
+    }
+    let dealt = 0
+    for (const o of g) {
+      const joke = Math.floor(o.hash / 64) % 20 < (isBar(trade) ? 10 : JOKES) ? free(0, hand, o.hash) : -1
+      if (joke >= 0) { out.set(o.e, 1 + slots[joke]); continue }
+      // once they are all gone they come around again, with a number
+      if (dealt && dealt % many === 0) for (let k = hand; k < slots.length; k++) taken.delete(k)
+      out.set(o.e, 1 + slots[free(hand, many, o.hash)] + Math.floor(dealt++ / many) * all)
+    }
   }
   const chains = new Map<string, One[]>()
   for (const o of all) if (o.no >= 0) {

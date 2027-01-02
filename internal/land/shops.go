@@ -42,6 +42,18 @@ func kitchen(trade Trade, t Tags) Trade {
 	return trade
 }
 
+// workshop is what a garage really does, by its name.
+func workshop(trade Trade, name string) Trade {
+	if trade == "garage" {
+		for _, c := range workshops() {
+			if c.is.MatchString(strings.ToLower(name)) {
+				return c.trade
+			}
+		}
+	}
+	return trade
+}
+
 // TradeOf is what a thing on the map is to somebody with errands, or nothing for everything else.
 func TradeOf(t Tags) Trade {
 	b := &content.Earth().Brands
@@ -64,7 +76,7 @@ func TradeOf(t Tags) Trade {
 	}
 	if s := t["shop"]; s != "" {
 		if kind := b.Shop[s]; kind != "" {
-			return Trade(kind)
+			return workshop(Trade(kind), t["name"])
 		}
 		if oneOf(s, "no", "vacant") {
 			return ""
@@ -145,14 +157,14 @@ func SoldAt(trade Trade, name, brand string) (Trade, string) {
 	if ok && Akin(c.trade, trade) {
 		return c.trade, strconv.Itoa(c.no)
 	}
-	return kitchen(trade, Tags{"amenity": "restaurant", "name": name}), ""
+	return kitchen(workshop(trade, name), Tags{"amenity": "restaurant", "name": name}), ""
 }
 
 // families are trades that people mix up, or that one shop can be all of.
 var families = [][]Trade{
 	{"food", "noodles", "sushi", "trattoria", "pizza", "burgers", "steak", "tacos", "bistro", "seafood", "curry", "chicken", "kebab", "sandwiches", "bakery", "ice", "donuts", "sweets", "coffee", "tea", "bar", "pub", "club", "garden", "wine", "groceries"},
 	{"clothes", "shoes", "jewelry", "sports", "antiques", "art", "souvenirs", "stuff", "furniture", "books", "toys", "florist", "kiosk", "corner", "groceries", "greens", "butcher", "pharmacy", "beauty", "salon", "phones", "hardware", "bikes"},
-	{"garage", "wash", "fuel", "corner"},
+	{"garage", "oil", "tires", "parts", "dealer", "wash", "fuel", "corner"},
 	{"gym", "beauty", "salon", "doctor", "pharmacy", "optician"},
 	{"office", "bank", "post", "stuff", "books"},
 	{"bowling", "pool", "arcade", "lasertag", "rink", "bar", "gym"},

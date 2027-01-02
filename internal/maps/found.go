@@ -41,7 +41,7 @@ const (
 	parade   = 3      // so many shops next to each other are a row of shops, whatever they are in
 
 	// sorting is the number of these rules: what was sorted by older ones is sorted again.
-	sorting = 2
+	sorting = 3
 )
 
 // found is what is kept of the places on a block. No name of anybody, no phone and no address: a trade, a chain of ours, and a number.
@@ -221,7 +221,7 @@ func (g *grid[V]) near(p point, reach float64, each func(V) bool) bool {
 }
 
 // alone are those who have a building to themselves, however much else is sold in there: a counter for coffee doesn't cut a supermarket in two.
-var alone = []string{"groceries", "hardware", "furniture", "cinema", "theater", "bowling", "garage", "library", "fuel"}
+var alone = []string{"groceries", "hardware", "furniture", "cinema", "theater", "bowling", "garage", "oil", "tires", "parts", "dealer", "library", "fuel"}
 
 // rare are those of which there are never two next to each other: it is one with two names.
 var rare = []string{"bowling", "pool", "arcade", "lasertag", "rink", "escape"}

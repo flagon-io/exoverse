@@ -137,7 +137,7 @@ Everything is an environment variable, read once and checked when it starts (`in
 | `HOMES_IN` | Where homes may stand: `us`, the default, or `anywhere`. Homes that stand already stay, and everybody may travel everywhere ([the rule](homes.md#where-homes-may-stand)) |
 | `SMTP_URL`, `MAIL_FROM` | `smtp://name:password@host:587`, and who letters are from: without a word about it, `noreply` at the host of `PUBLIC_URL`. Without a mail server they are printed where the server runs |
 | `CLIENT_IP_HEADER` | Where the proxy in front says who asks, like `Fly-Client-IP`. Only one that the proxy always writes itself. Cloudflare in front of it needs no setting: what comes from its addresses is counted by who it says asked (`internal/web/cloudflare.go`) |
-| `DEV_ACCOUNT` | `name:email:password`, with commas in between: accounts that are always there. The first is the host. Only with `EXOVERSE_DEV`, and refused with `PUBLIC_URL` |
+| `DEV_ACCOUNT` | `name:email:password`, with commas in between: accounts that are always there, and never asked when they were born. The first is the host. Only with `EXOVERSE_DEV`, and refused with `PUBLIC_URL` |
 | `EXOVERSE_DEV` | `true` lets everybody use `/god`, and shows every quest with its steps on the page of quests. Only for working on the game |
 | `EXOVERSE_ROLES`, `EXOVERSE_CLUSTER_*` | See above. `EXOVERSE_CLUSTER_HOST` is the address the servers talk to each other on; `127.0.0.1` keeps it to one computer |
 | `SUDO_URL` | The address that admins open [the console](sudo.md) at, for the button in the letters they get. Without one there is no button |

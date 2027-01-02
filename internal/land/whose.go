@@ -2,7 +2,7 @@ package land
 
 import (
 	"cmp"
-	"fmt"
+	"maps"
 	"math"
 	"regexp"
 	"slices"
@@ -43,8 +43,9 @@ func compiled(all []content.Known) (out []chain) {
 }
 
 var (
-	chains   = sync.OnceValue(func() []chain { return compiled(content.Earth().Brands.Chains) })
-	cuisines = sync.OnceValue(func() []chain { return compiled(content.Earth().Brands.Cuisine) })
+	chains    = sync.OnceValue(func() []chain { return compiled(content.Earth().Brands.Chains) })
+	cuisines  = sync.OnceValue(func() []chain { return compiled(content.Earth().Brands.Cuisine) })
+	workshops = sync.OnceValue(func() []chain { return compiled(content.Earth().Brands.Workshop) })
 )
 
 // chainOf is which of ours a chain is, by its name. First: only if the name begins with it.
@@ -120,7 +121,16 @@ type key struct {
 
 func (e *Element) key() key { return key{e.Type, e.ID} }
 
-func manyOf(o *content.Own) int { return len(o.Hand) + len(o.Nouns)*len(content.Earth().Brands.First) }
+// jokes is how many shops in twenty get a name that is a joke, where there is one to be had.
+const jokes = 6
+
+func manyOf(o *content.Own) int {
+	n := len(o.Hand)
+	for _, f := range o.Forms {
+		n += len(content.Earth().Brands.Pools[f[1]])
+	}
+	return n
+}
 
 // signsOf is the sign of everything on a piece of map that sells something: below 0 a chain of ours, from 1 on a name of its own.
 // How the names are dealt out, so that no two in sight of each other have the same one, is told in src/rules/earth/whose.ts.
@@ -181,24 +191,38 @@ func signsOf(elements []Element, place func(LatLon) Point) map[key]int {
 			}
 		}
 		rest := len(slots) - hand
+		if rest == 0 {
+			continue
+		}
 		taken := map[int]bool{}
-		for i, o := range list {
-			switch {
-			case i >= hand && rest > 0:
-				if (i-hand)%rest == 0 {
-					clear(taken)
+		// the next that is free, from some place in a row of slots on
+		free := func(from, n, hash int) int {
+			for i := range n {
+				if k := from + (hash+i)%n; !taken[k] {
+					taken[k] = true
+					return k
 				}
-				k := o.hash % rest
-				for taken[k] {
-					k = (k + 1) % rest
-				}
-				taken[k] = true
-				out[o.of] = 1 + slots[hand+k] + (i-hand)/rest*many
-			case len(slots) > 0:
-				out[o.of] = 1 + slots[i%len(slots)] + i/len(slots)*many
-			default:
-				out[o.of] = 1 + i*many
 			}
+			return -1
+		}
+		share := jokes
+		if oneOf(string(g.trade), "bar", "pub", "club", "garden") {
+			share = 10
+		}
+		dealt := 0
+		for _, o := range list {
+			if o.hash/64%20 < share {
+				if k := free(0, hand, o.hash); k >= 0 {
+					out[o.of] = 1 + slots[k]
+					continue
+				}
+			}
+			// once they are all gone they come around again, with a number
+			if dealt > 0 && dealt%rest == 0 {
+				maps.DeleteFunc(taken, func(k int, _ bool) bool { return k >= hand })
+			}
+			out[o.of] = 1 + slots[free(hand, rest, o.hash)] + dealt/rest*many
+			dealt++
 		}
 	}
 	type which struct {
@@ -240,13 +264,24 @@ func named(trade Trade, n int) string {
 		return o.Hand[i] + again
 	}
 	k := i - len(o.Hand)
-	w := k % len(o.Nouns)
-	f := (k/len(o.Nouns) + w*11) % len(b.First)
-	the := ""
-	if o.The {
-		the = "The "
+	for _, form := range o.Forms {
+		if many := len(b.Pools[form[1]]); k >= many {
+			k -= many
+			continue
+		}
+		var out strings.Builder
+		for at, w := range form {
+			if at%2 == 0 {
+				out.WriteString(w)
+				continue
+			}
+			// a second name in it is never the first one again, and neither is a third
+			pool := b.Pools[w]
+			out.WriteString(pool[(k+(at-1)/2*(1+(k*7+3)%((len(pool)-1)/2)))%len(pool)])
+		}
+		return out.String() + again
 	}
-	return fmt.Sprintf("%s%s %s%s", the, b.First[f], o.Nouns[w], again)
+	return ""
 }
 
 // nameOf is what it says over the door of a shop with some sign, or nothing where none of ours is in that trade.

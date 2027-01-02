@@ -6,7 +6,7 @@ import { z } from './zod'
 import { FROM } from '../space/basekit'
 import { BEYOND } from '../space/beyond'
 import { BLUEPRINT } from '../home/blueprint.schema'
-import { AMENITY, BRANDS, CHAINS, CUISINE, EATS, HOMELY, KNOWN as KNOWN_CHAINS, LEISURE, LOCAL, SHOP, TOURISM, TRADES } from '../earth/brands'
+import { AMENITY, BRANDS, CHAINS, CUISINE, EATS, HOMELY, KNOWN as KNOWN_CHAINS, LEISURE, LOCAL, SHOP, TOURISM, TRADES, WORKSHOP } from '../earth/brands'
 import { CAPITAL } from '../earth/capitals'
 import { MODELED } from '../earth/modeled'
 import { CARRIED } from '../story/carried'
@@ -21,7 +21,7 @@ import { labRules } from '../lab/labwork'
 import { LANDMARKS, stays } from '../earth/landmarks'
 import { LAYOUT } from '../home/layout.schema'
 import { LOOKS } from '../people/looks'
-import { FIRST as FIRST_WORDS, nounsOf, OWN } from '../earth/names'
+import { formsOf, NAMES, OWN } from '../earth/names'
 import { KINDS, MODULES, SPOT } from '../space/outposts'
 import { bodyIdOf, FIRST, HOMES, STARS } from '../lore/homes'
 import { BODIES, body, SITES } from '../space/planets'
@@ -46,7 +46,7 @@ export const world = () => ({
   brands: { trades: TRADES, names: Object.fromEntries(Object.entries(BRANDS).map(([t, b]) => [t, b.name])), front: FRONT,
     ours: Object.fromEntries(Object.entries(CHAINS).map(([t, all]) => [t, all.map((b) => b.name)])), eats: EATS, homely: HOMELY, shop: SHOP, amenity: AMENITY, tourism: TOURISM, leisure: LEISURE, local: LOCAL, found: FOUND, sorts: SORTS,
     chains: KNOWN_CHAINS.map(({ trade, no, is }) => ({ trade, no, is: is.source })), cuisine: CUISINE.map(([trade, is]) => ({ trade, is: is.source })),
-    first: FIRST_WORDS.map((w) => w.replaceAll('-', ' ')), own: Object.fromEntries(Object.entries(OWN).map(([t, o]) => [t, { hand: o.hand.map(([name]) => name), nouns: nounsOf(t as keyof typeof OWN), ...(o.the && { the: true }) }])),
+    workshop: WORKSHOP.map(([trade, is]) => ({ trade, is: is.source })), pools: NAMES, own: Object.fromEntries(Object.entries(OWN).map(([t, o]) => [t, { hand: o.hand.map(([name]) => name), forms: formsOf(t as keyof typeof OWN) }])),
     regions: REGIONS.map(([look, boxes]) => ({ look, boxes })),
   },
   landmarks: LANDMARKS.map((l) => ({ ...l, stays: stays(l) || undefined })),

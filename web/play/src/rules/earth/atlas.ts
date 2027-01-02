@@ -55,7 +55,7 @@ const OF: [Kind, readonly Trade[]][] = [
   ['cafe', ['coffee', 'tea', 'bakery', 'donuts', 'ice']],
   ['food', EATS],
   ['bed', ['hotel']],
-  ['tools', ['hardware', 'garage', 'fuel', 'wash', 'bikes']],
+  ['tools', ['hardware', 'garage', 'oil', 'tires', 'parts', 'dealer', 'fuel', 'wash', 'bikes']],
   ['service', ['bank', 'library', 'doctor', 'office', 'school', 'gym', 'salon', 'laundry', 'post', 'optician']],
 ]
 const BY = new Map(OF.toReversed().flatMap(([kind, all]) => all.map((t) => [t, kind] as const)))

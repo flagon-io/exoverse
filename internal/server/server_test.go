@@ -758,11 +758,18 @@ func TestTheAccountForWorkingOnTheGame(t *testing.T) {
 			if r.StatusCode != http.StatusNoContent {
 				t.Fatal(name, r.StatusCode)
 			}
-			var me struct{ Host bool }
+			var me struct{ Host, Ask, Minor bool }
 			(&somebody{p, r.Cookies()[0].Value, ""}).ask(http.StatusOK, "GET", "/api/me", nil, &me)
 			if me.Host != (name == "ada") {
 				t.Errorf("%s is the host: %v", name, me.Host)
 			}
+			if me.Ask || me.Minor {
+				t.Errorf("%s is asked when they were born: %v, and is a minor: %v", name, me.Ask, me.Minor)
+			}
+		}
+		// as if they were there from before it was asked
+		if _, err := p.app.db.Q(t.Context()).Exec(t.Context(), "UPDATE accounts.accounts SET aged = false"); err != nil {
+			t.Fatal(err)
 		}
 	}
 	c.PublicURL = "https://example.com"

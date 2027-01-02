@@ -2260,6 +2260,59 @@
     ]
    },
    {
+    "trade": "oil",
+    "always": [
+     "streets",
+     "water"
+    ],
+    "some": [
+     "can",
+     "coffee",
+     "daily",
+     "glossy"
+    ]
+   },
+   {
+    "trade": "tires",
+    "always": [
+     "streets",
+     "water"
+    ],
+    "some": [
+     "can",
+     "jerky",
+     "daily",
+     "coffee"
+    ]
+   },
+   {
+    "trade": "parts",
+    "always": [
+     "streets",
+     "water"
+    ],
+    "some": [
+     "can",
+     "jerky",
+     "chips",
+     "shades",
+     "popper"
+    ]
+   },
+   {
+    "trade": "dealer",
+    "always": [
+     "coffee",
+     "streets"
+    ],
+    "some": [
+     "water",
+     "glossy",
+     "shades",
+     "popper"
+    ]
+   },
+   {
     "trade": "gym",
     "always": [
      "water",

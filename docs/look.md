@@ -221,14 +221,15 @@ A town looks like that town, and no two neighbors are the same shop. All of it i
 | To add | Where |
 |---|---|
 | A chain of ours, or real ones that become it | A line in `OURS`, `brands.ts`. Every trade with many chains has more than one |
-| Names for single shops | `names.ts`: by hand, or a second word, which makes as many names as `FIRST` is long. Look it up first: nobody who has a real shop should find their sign |
+| Names for single shops | `names.ts`: a form for the trade (`{S} & Sons Garage`), or a name in one of the pools, which makes one more for every form that begins with it. Surnames are rare or made up: nobody who has a real shop should find their sign. A joke by hand goes in `hand` |
 | A trade | `TRADES` and `SHOP` or `AMENITY` in `brands.ts`, names in `names.ts`, a picture in `ICONS` (`scene/earth/signs.ts`), its front in `FRONTS`, and what is on its shelves in `stores.ts` |
 | A shop front | A line in `FRONTS`, `fronts.ts`: what lies in the window, what stands outside, what keeps the rain off. How each is drawn is in `scene/earth/shopfront.ts` |
 | A style of building | `LOOKS` and a box of degrees in `regions.ts`, a line in `STYLES` and one in `PAINTS` (`styles.ts`), and what people cook there in `LOCAL` (`brands.ts`) |
 | A stand-in | A line in `STANDINS`, `standins.ts`: what for, a name, what is built onto the plain house, and where it fits. A new part is drawn in `scene/homes/standin.ts` |
 
 - **A chain stays a chain,** one of ours for each real one. Everything else is a single shop with a name of its own, and none comes twice within 700 feet (`whose.ts`). The same shop has the same name for everybody, always.
-- **Ordinary shops are silly, never alien,** and no name or sign is anybody's.
+- **The sign is serious, the joke is in what they say.** "Fairly Good Auto. It was fine before, you say." One shop in ten or so has a name that is a joke all through, and among bars it is more. Ordinary shops are never alien, and no name or sign is anybody's.
+- **Only a real chain becomes a chain of ours.** A word like "donuts" or "motel" in a name doesn't make it one, or every such shop in the world would have the same sign.
 - **Styles there are:** New York, American, Dutch, London, Rome, central Europe, Paris, the south, Tokyo, and a plain one for the rest. A few good ones beat many weak ones.
 - **A building looks the same from afar as up close:** both take their paint from `PAINTS`.
 - **What people believe in is no joke.** A place of worship has a shape, and no sign and no emblem.

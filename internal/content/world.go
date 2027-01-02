@@ -29,32 +29,32 @@ type Known struct {
 	Is    string `json:"is"`
 }
 
-// Own is what the shops of a trade are called that are nobody's chain: names by hand, and the second words of all the others.
+// Own is what the shops of a trade are called that are nobody's chain: names by hand, and the forms of all the others, which are words and names of a pool by turns.
 type Own struct {
-	Hand  []string `json:"hand"`
-	Nouns []string `json:"nouns"`
-	The   bool     `json:"the"`
+	Hand  []string   `json:"hand"`
+	Forms [][]string `json:"forms"`
 }
 
 // Brands is whose shop is whose: ours for every trade, and how a real chain is known.
 type Brands struct {
-	Trades  map[string]string   `json:"trades"`
-	Names   map[string]string   `json:"names"` // the one for lists
-	Ours    map[string][]string `json:"ours"`  // all chains of a trade
-	Front   []string            `json:"front"`
-	Eats    []string            `json:"eats"`
-	Chains  []Known             `json:"chains"`
-	Cuisine []Known             `json:"cuisine"` // what a kitchen is known for
-	Shop    map[string]string   `json:"shop"`
-	Amenity map[string]string   `json:"amenity"`
-	Tourism map[string]string   `json:"tourism"`
-	Leisure map[string]string   `json:"leisure"`
-	Found   map[string]string   `json:"found"` // a word of Overture's for a place, and the trade it is, or none
-	Sorts   map[string]string   `json:"sorts"` // and what it says about the building it is in
-	Local   map[string][]string `json:"local"` // what people eat, by the look of a region
-	First   []string            `json:"first"`
-	Own     map[string]*Own     `json:"own"`
-	Regions []struct {
+	Trades   map[string]string   `json:"trades"`
+	Names    map[string]string   `json:"names"` // the one for lists
+	Ours     map[string][]string `json:"ours"`  // all chains of a trade
+	Front    []string            `json:"front"`
+	Eats     []string            `json:"eats"`
+	Chains   []Known             `json:"chains"`
+	Cuisine  []Known             `json:"cuisine"` // what a kitchen is known for
+	Shop     map[string]string   `json:"shop"`
+	Amenity  map[string]string   `json:"amenity"`
+	Tourism  map[string]string   `json:"tourism"`
+	Leisure  map[string]string   `json:"leisure"`
+	Found    map[string]string   `json:"found"`    // a word of Overture's for a place, and the trade it is, or none
+	Sorts    map[string]string   `json:"sorts"`    // and what it says about the building it is in
+	Local    map[string][]string `json:"local"`    // what people eat, by the look of a region
+	Workshop []Known             `json:"workshop"` // what a garage really does, by its name
+	Pools    map[string][]string `json:"pools"`    // what the forms are filled from
+	Own      map[string]*Own     `json:"own"`
+	Regions  []struct {
 		Look  string       `json:"look"`
 		Boxes [][4]float64 `json:"boxes"`
 	} `json:"regions"`

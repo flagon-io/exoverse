@@ -39,7 +39,7 @@ describe('looking for something', () => {
     expect(fits('quiet pizza', barstool)).toBe(0)
   })
   it('goes by the trade and by what one can do, and minds no accents', () => {
-    expect(fits('bowling', pin('b', 'fun', 0, 0, 'Mostly Gutter', { say: 'Bowling' }))).toBeGreaterThan(6)
+    expect(fits('bowling', pin('b', 'fun', 0, 0, 'Gutterball Lanes', { say: 'Bowling' }))).toBeGreaterThan(6)
     expect(fits('darts', pin('b', 'bar', 0, 0, 'X', { can: 'Throw three darts' }))).toBeGreaterThan(0)
     expect(fits('cafe', pin('c', 'cafe', 0, 0, 'X'))).toBeGreaterThan(0)
   })

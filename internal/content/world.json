@@ -641,6 +641,10 @@
    "gym": "Gym",
    "park": "Park",
    "garage": "Garage",
+   "oil": "Oil change",
+   "tires": "Tires",
+   "parts": "Car parts",
+   "dealer": "Car dealer",
    "wash": "Car wash",
    "salon": "Hair and nails",
    "pets": "Pets",
@@ -699,46 +703,50 @@
    "art": "Gallery"
   },
   "names": {
-   "corner": "Always Ajar",
+   "corner": "Cornerlight",
    "fuel": "Glug",
-   "groceries": "Plenty-ish",
-   "hardware": "Nails & Fails",
-   "donuts": "Holes",
+   "groceries": "Plenty Foods",
+   "hardware": "Nail & Timber",
+   "donuts": "The Hole Dozen",
    "ice": "Cold Snap",
    "coffee": "Moonbean",
    "tea": "Steep",
-   "pharmacy": "Feel Better",
+   "pharmacy": "Wellby",
    "garage": "Clunk",
+   "oil": "Dipstick Oil & Lube",
+   "tires": "Roundabout Tire",
+   "parts": "Spares & Co.",
+   "dealer": "Mileage Motors",
    "wash": "Sudsy",
-   "burgers": "Flip & Flop",
-   "chicken": "Some of the Bird",
-   "pizza": "Slice of Life",
-   "tacos": "Folded",
-   "noodles": "Slurp",
-   "sushi": "Round and Raw",
-   "sandwiches": "Two Breads",
-   "food": "Grubble",
-   "bank": "Totally a Bank",
-   "cinema": "Pop & Plot",
+   "burgers": "Flame & Bun",
+   "chicken": "Cluckworth’s",
+   "pizza": "Crustworthy",
+   "tacos": "Taco Union",
+   "noodles": "Slurp House",
+   "sushi": "Round Sushi",
+   "sandwiches": "Breadline Subs",
+   "food": "Grubb’s Diner",
+   "bank": "First Certain Bank",
+   "cinema": "Grand Nine Cinemas",
    "gym": "Grunt",
-   "pets": "Good Boys",
+   "pets": "Good Boys Pet Supply",
    "shoes": "Left & Right",
    "clothes": "Sleeves",
-   "sports": "Out of Breath",
-   "furniture": "One Screw Left",
-   "phones": "Low Battery",
-   "toys": "Some Assembly",
-   "beauty": "Smells Expensive",
-   "books": "Mostly Spines",
-   "optician": "Better or Worse",
-   "bakery": "Crust Issues",
-   "wine": "Second Bottle",
+   "sports": "Long Stride Sports",
+   "furniture": "Flat & Square",
+   "phones": "Fullbars",
+   "toys": "Some Assembly Toys",
+   "beauty": "Veloura",
+   "books": "Spine & Page",
+   "optician": "Lens & Line",
+   "bakery": "Oven & Daughter",
+   "wine": "Second Bottle Wine & Spirits",
    "hotel": "Adequate Suites",
-   "post": "Sorry We Missed You",
-   "office": "Reply All",
-   "stuff": "Things",
-   "bowling": "Mostly Gutter",
-   "arcade": "It Ate My Quarter",
+   "post": "Parcel & Post",
+   "office": "Deskworks",
+   "stuff": "Things & More",
+   "bowling": "Gutterball Lanes",
+   "arcade": "Quarterland",
    "theater": "Mostly Standing",
    "bar": "Some Bar",
    "pub": "Some Pub",
@@ -785,157 +793,177 @@
   ],
   "ours": {
    "corner": [
-    "Always Ajar",
-    "Night Milk",
-    "Round the Clock-ish"
+    "Cornerlight",
+    "Milk & Matches",
+    "Quarter Past"
    ],
    "fuel": [
     "Glug",
-    "Full-ish",
-    "Fumes"
+    "Fullwell",
+    "Longhaul",
+    "Sunmile"
    ],
    "groceries": [
-    "Plenty-ish",
-    "Aisle or Two",
-    "Basket and Regret",
-    "Good for You"
+    "Plenty Foods",
+    "Broadcart",
+    "Basket & Co.",
+    "Bulkhead Wholesale",
+    "Thistle & Oat"
    ],
    "hardware": [
-    "Nails & Fails",
-    "The Wrong Screw"
+    "Nail & Timber",
+    "Board & Bolt"
    ],
    "donuts": [
-    "Holes"
+    "The Hole Dozen"
    ],
    "ice": [
     "Cold Snap"
    ],
    "coffee": [
     "Moonbean",
-    "Wrong Name, Right Cup",
-    "Mild Panic"
+    "Daybreak Coffee",
+    "Brisk"
    ],
    "tea": [
     "Steep"
    ],
    "pharmacy": [
-    "Feel Better",
-    "Twice a Day",
-    "May Cause Drowsiness"
+    "Wellby",
+    "Carrow Drugs",
+    "Mendwell"
    ],
    "garage": [
     "Clunk",
-    "It Was Fine Before"
+    "Fairly Good Auto"
+   ],
+   "oil": [
+    "Dipstick Oil & Lube",
+    "Quick Quart"
+   ],
+   "tires": [
+    "Roundabout Tire",
+    "Tread Co."
+   ],
+   "parts": [
+    "Spares & Co.",
+    "Spark & Bracket"
+   ],
+   "dealer": [
+    "Mileage Motors",
+    "Second Owner"
    ],
    "wash": [
     "Sudsy"
    ],
    "burgers": [
-    "Flip & Flop",
-    "Stack Overdo",
-    "Bun and Done"
+    "Flame & Bun",
+    "Big Stack",
+    "Rollerskate Drive-In",
+    "Bun & Done"
    ],
    "chicken": [
-    "Some of the Bird",
-    "Mostly Drumsticks"
+    "Cluckworth’s",
+    "Drum & Thigh"
    ],
    "pizza": [
-    "Slice of Life",
-    "Thirty Minutes-ish"
+    "Crustworthy",
+    "Pronto Pie",
+    "Big Wheel Pizza"
    ],
    "tacos": [
-    "Folded",
-    "Extra Guac"
+    "Taco Union",
+    "Casa Verdina"
    ],
    "noodles": [
-    "Slurp"
+    "Slurp House"
    ],
    "sushi": [
-    "Round and Raw"
+    "Round Sushi"
    ],
    "sandwiches": [
-    "Two Breads",
-    "The Middle Bit"
+    "Breadline Subs",
+    "Heel & Crust"
    ],
    "food": [
-    "Grubble",
-    "Laminated Menu"
+    "Grubb’s Diner",
+    "Booth & Skillet"
    ],
    "bank": [
-    "Totally a Bank",
-    "Small Print",
-    "Mostly Yours"
+    "First Certain Bank",
+    "Fine Print Savings",
+    "Yours & Mine Credit Union"
    ],
    "cinema": [
-    "Pop & Plot",
-    "Row Q"
+    "Grand Nine Cinemas",
+    "Row Q Theatres"
    ],
    "gym": [
     "Grunt",
-    "Leg Day, Again"
+    "Ironwell Fitness"
    ],
    "pets": [
-    "Good Boys"
+    "Good Boys Pet Supply"
    ],
    "shoes": [
     "Left & Right"
    ],
    "clothes": [
     "Sleeves",
-    "Same But Beige",
-    "It Shrank",
-    "Four Floors of It"
+    "Sandstone",
+    "Thread Bin",
+    "Pell & Marrow"
    ],
    "sports": [
-    "Out of Breath",
-    "Personal Worst"
+    "Long Stride Sports",
+    "Summit & Stream"
    ],
    "furniture": [
-    "One Screw Left"
+    "Flat & Square"
    ],
    "phones": [
-    "Low Battery",
-    "No Signal"
+    "Fullbars",
+    "Signal Hill Wireless"
    ],
    "toys": [
-    "Some Assembly"
+    "Some Assembly Toys"
    ],
    "beauty": [
-    "Smells Expensive"
+    "Veloura"
    ],
    "books": [
-    "Mostly Spines"
+    "Spine & Page"
    ],
    "optician": [
-    "Better or Worse"
+    "Lens & Line"
    ],
    "bakery": [
-    "Crust Issues"
+    "Oven & Daughter"
    ],
    "wine": [
-    "Second Bottle"
+    "Second Bottle Wine & Spirits"
    ],
    "hotel": [
     "Adequate Suites",
-    "The Late Checkout",
-    "Two Queens and a Kettle",
-    "Top Bunk"
+    "The Larkmoor Grand",
+    "Roadlight Motel",
+    "Top Bunk Hostel"
    ],
    "post": [
-    "Sorry We Missed You"
+    "Parcel & Post"
    ],
    "office": [
-    "Reply All"
+    "Deskworks"
    ],
    "stuff": [
-    "Things",
-    "Bins of It"
+    "Things & More",
+    "Dollar Drawer"
    ],
    "bowling": [
-    "Mostly Gutter"
+    "Gutterball Lanes"
    ],
    "arcade": [
-    "It Ate My Quarter"
+    "Quarterland"
    ],
    "theater": [
     "Mostly Standing"
@@ -1113,10 +1141,10 @@
    "jewelry": "jewelry",
    "watches": "jewelry",
    "car_repair": "garage",
-   "car_parts": "garage",
-   "tyres": "garage",
-   "car": "garage",
-   "motorcycle": "garage",
+   "car_parts": "parts",
+   "tyres": "tires",
+   "car": "dealer",
+   "motorcycle": "dealer",
    "bicycle": "bikes",
    "pet": "pets",
    "pet_grooming": "pets",
@@ -1414,8 +1442,8 @@
    "movie_theater": "cinema",
    "theatre_venue": "theater",
    "automotive_service": "garage",
-   "vehicle_parts_store": "garage",
-   "vehicle_dealer": "garage",
+   "vehicle_parts_store": "parts",
+   "vehicle_dealer": "dealer",
    "car_wash": "wash",
    "gas_station": "fuel",
    "library": "library",
@@ -1483,17 +1511,22 @@
    {
     "trade": "fuel",
     "no": 0,
-    "is": "maveri[ck]k?\\b|chevron|\\bshell\\b|phillips 66|conoco|holiday (oil|station)|\\barco\\b|gasoline|fuel (cent|stat)|\\beni\\b|\\baral\\b"
+    "is": "maveri[ck]k?\\b|chevron|\\bshell\\b|phillips 66|conoco|holiday (oil|station)|\\barco\\b|\\beni\\b|\\baral\\b"
    },
    {
     "trade": "fuel",
     "no": 1,
-    "is": "exxon|\\bmobil\\b|sinclair|speedway|\\besso\\b|total ?energies|\\brepsol\\b|\\bavia\\b|love'?s travel|common cents"
+    "is": "exxon|\\bmobil\\b|sinclair|speedway|\\besso\\b|total ?energies|\\brepsol\\b|\\bavia\\b|common cents"
    },
    {
     "trade": "fuel",
     "no": 2,
-    "is": "texaco|valero|\\bbp\\b|flying j|pilot travel|top stop|\\bq8\\b|\\beneos\\b|\\bidemitsu\\b|\\btamoil\\b"
+    "is": "love'?s travel|flying j|pilot travel|ta travel|petro stopping|kwik trip|\\bbuc.?ee"
+   },
+   {
+    "trade": "fuel",
+    "no": 3,
+    "is": "texaco|valero|\\bbp\\b|top stop|\\bq8\\b|\\beneos\\b|\\bidemitsu\\b|\\btamoil\\b"
    },
    {
     "trade": "groceries",
@@ -1503,16 +1536,21 @@
    {
     "trade": "groceries",
     "no": 1,
-    "is": "\\btarget\\b|costco|albertsons|macey'?s|winco|lee'?s market|sainsbury|auchan|\\brewe\\b|\\bcoop\\b|\\bseiyu\\b|\\bjumbo\\b|\\besselunga\\b"
+    "is": "\\btarget\\b|albertsons|macey'?s|winco|lee'?s market|sainsbury|auchan|\\brewe\\b|\\bcoop\\b|\\bseiyu\\b|\\bjumbo\\b|\\besselunga\\b"
    },
    {
     "trade": "groceries",
     "no": 2,
-    "is": "\\baldi\\b|\\blidl\\b|sam'?s club|\\bnetto\\b|\\bpenny\\b|\\beurospin\\b|leader price|\\bcasino\\b|\\bdirk\\b|\\biceland\\b|\\basda\\b"
+    "is": "\\baldi\\b|\\blidl\\b|\\bnetto\\b|\\bpenny\\b|\\beurospin\\b|leader price|\\bcasino\\b|\\bdirk\\b|\\biceland\\b|\\basda\\b"
    },
    {
     "trade": "groceries",
     "no": 3,
+    "is": "costco|sam'?s club|bj'?s wholesale|\\bmakro\\b|\\bmetro cash|restaurant depot"
+   },
+   {
+    "trade": "groceries",
+    "no": 4,
     "is": "whole foods|trader joe|sprouts|fresh market|waitrose|marks (&|and) spencer|m&s (food|simply)|monoprix|bio ?c('| )?bon|naturalia|biocoop"
    },
    {
@@ -1528,12 +1566,12 @@
    {
     "trade": "donuts",
     "no": 0,
-    "is": "dunkin|krispy kreme|do(ugh)?nut|crumbl"
+    "is": "dunkin|krispy kreme|crumbl|daylight donuts|insomnia cookies"
    },
    {
     "trade": "ice",
     "no": 0,
-    "is": "baskin|dairy queen|cold stone|ben (&|and) jerry|h(ä|a)agen|frozen yogurt|froyo|creamery|ice cream|custard|nielsen'?s"
+    "is": "baskin|dairy queen|cold stone|ben (&|and) jerry|h(ä|a)agen|nielsen'?s|menchie'?s|yogurtland"
    },
    {
     "trade": "coffee",
@@ -1553,12 +1591,12 @@
    {
     "trade": "tea",
     "no": 0,
-    "is": "\\bgong cha\\b|\\bpalais des th|mariage fr|\\bwhittard\\b|kusmi|bubble tea|\\bt2 tea\\b"
+    "is": "\\bgong cha\\b|\\bpalais des th|mariage fr|\\bwhittard\\b|kusmi|kung fu tea|\\bt2 tea\\b"
    },
    {
     "trade": "pharmacy",
     "no": 0,
-    "is": "walgreens|\\bboots\\b|\\bfarmacie comunali|citypharma|matsumoto ?kiyoshi|マツモトキヨシ"
+    "is": "walgreens|^boots( (the chemist|pharmacy))?$|\\bfarmacie comunali|citypharma|matsumoto ?kiyoshi|マツモトキヨシ"
    },
    {
     "trade": "pharmacy",
@@ -1573,37 +1611,82 @@
    {
     "trade": "garage",
     "no": 0,
-    "is": "autozone|jiffy|valvoline|big o tires|discount tire|napa auto|midas|goodyear|\\bnorauto\\b|kwik.?fit"
+    "is": "\\bmidas\\b|meineke|\\bnorauto\\b|christian brothers auto"
    },
    {
     "trade": "garage",
     "no": 1,
-    "is": "o'?reilly|take 5|les schwab|grease monkey|firestone|pep boys|feu vert|\\bspeedy\\b|\\bhalfords\\b"
+    "is": "aamco|maaco|caliber collision|feu vert|\\bspeedy\\b"
+   },
+   {
+    "trade": "oil",
+    "no": 0,
+    "is": "jiffy|valvoline|grease monkey"
+   },
+   {
+    "trade": "oil",
+    "no": 1,
+    "is": "take 5|express oil|oil can henry|mister? lube"
+   },
+   {
+    "trade": "tires",
+    "no": 0,
+    "is": "big o tires|discount tire|goodyear|kwik.?fit|mavis (discount )?tire"
+   },
+   {
+    "trade": "tires",
+    "no": 1,
+    "is": "les schwab|firestone|bridgestone|michelin\\b|euromaster|america'?s tire"
+   },
+   {
+    "trade": "parts",
+    "no": 0,
+    "is": "auto ?zone|napa auto|advance auto|euro car parts"
+   },
+   {
+    "trade": "parts",
+    "no": 1,
+    "is": "o'?reilly|pep boys|carquest|\\bhalfords\\b"
+   },
+   {
+    "trade": "dealer",
+    "no": 0,
+    "is": "\\b(toyota|honda|nissan|hyundai|subaru|mazda|volkswagen|renault|peugeot|citro(e|ë)n)\\b|^kia\\b"
+   },
+   {
+    "trade": "dealer",
+    "no": 1,
+    "is": "carmax|carvana|\\b(chevrolet|cadillac|chrysler|jeep|buick|lexus|mercedes|audi|bmw|tesla|volvo)\\b|^ford$|^dodge$"
    },
    {
     "trade": "wash",
     "no": 0,
-    "is": "car ?wash|auto spa|quick quack"
+    "is": "quick quack|mister car ?wash|zips car ?wash|tommy'?s express|tagg.?n.?go"
    },
    {
     "trade": "burgers",
     "no": 0,
-    "is": "mcdonald|マクドナルド|culver'?s|arctic circle|hardee'?s|in.?n.?out|jack in the box|hires big h|\\bquick\\b"
+    "is": "mcdonald|マクドナルド|culver'?s|arctic circle|hardee'?s|in.?n.?out|jack in the box|hires big h|^quick$"
    },
    {
     "trade": "burgers",
     "no": 1,
-    "is": "burger king|wendy'?s|carl'?s jr|\\bsonic\\b|freddy'?s|whataburger|white castle|\\bmos ?burger|モスバーガー|\\bwimpy\\b"
+    "is": "burger king|wendy'?s|carl'?s jr|freddy'?s|whataburger|white castle|\\bmos ?burger|モスバーガー|\\bwimpy\\b"
    },
    {
     "trade": "burgers",
     "no": 2,
-    "is": "five guys|shake shack|smashburger|\\bbyron\\b|honest burgers|big fernand|\\bburger"
+    "is": "\\bsonic\\b|\\ba ?&(amp;)? ?w\\b|checkers|rally'?s"
+   },
+   {
+    "trade": "burgers",
+    "no": 3,
+    "is": "five guys|shake shack|smashburger|\\bbyron\\b|honest burgers|big fernand|habit burger|fatburger|red robin"
    },
    {
     "trade": "chicken",
     "no": 0,
-    "is": "chick.?fil|\\bkfc\\b|ケンタッキー|kentucky fried|church'?s chicken|\\bnando"
+    "is": "chick.?fil|\\bkfc\\b|ケンタッキー|kentucky fried|\\bchurch'?s chicken|\\bnando"
    },
    {
     "trade": "chicken",
@@ -1613,12 +1696,17 @@
    {
     "trade": "pizza",
     "no": 0,
-    "is": "pizza hut|papa john|marco'?s pizza|round table|pizza ?express|\\bsbarro\\b"
+    "is": "pizza hut|papa john|marco'?s pizza|pizza ?express"
    },
    {
     "trade": "pizza",
     "no": 1,
-    "is": "domino|papa murphy|little caesar|pizza ?pilgrims|pizza[- ]?la\\b"
+    "is": "domino|papa murphy|pizza ?pilgrims|pizza[- ]?la\\b"
+   },
+   {
+    "trade": "pizza",
+    "no": 2,
+    "is": "round table|little caesar|sbarro|\\bmod pizza|blaze pizza|cici'?s"
    },
    {
     "trade": "tacos",
@@ -1673,7 +1761,7 @@
    {
     "trade": "bank",
     "no": 2,
-    "is": "credit union|\\btd bank\\b|\\blloyds\\b|cr(é|e)dit agricole|\\brabobank\\b|\\bmps\\b|三井住友|\\bcitibank\\b"
+    "is": "america first credit|mountain america|navy federal|\\btd bank\\b|\\blloyds\\b|cr(é|e)dit agricole|\\brabobank\\b|\\bmps\\b|三井住友|\\bcitibank\\b"
    },
    {
     "trade": "cinema",
@@ -1698,7 +1786,7 @@
    {
     "trade": "pets",
     "no": 0,
-    "is": "petsmart|petco|\\bvet\\b|veterinary|maxi ?zoo|pets at home"
+    "is": "petsmart|petco|banfield|petsense|maxi ?zoo|pets at home"
    },
    {
     "trade": "shoes",
@@ -1723,7 +1811,7 @@
    {
     "trade": "clothes",
     "no": 3,
-    "is": "kohl'?s|macy'?s|galeries lafayette|printemps|selfridges|john lewis|\\brinascente\\b|isetan|伊勢丹|bloomingdale|\\bcoin\\b"
+    "is": "kohl'?s|macy'?s|galeries lafayette|printemps|selfridges|john lewis|\\brinascente\\b|isetan|伊勢丹|bloomingdale|^coin$"
    },
    {
     "trade": "sports",
@@ -1793,12 +1881,12 @@
    {
     "trade": "hotel",
     "no": 2,
-    "is": "motel|super 8|days inn|la quinta|econo ?lodge|comfort inn|red roof|quality inn|knights inn|rodeway"
+    "is": "motel 6|super 8|days inn|la quinta|econo ?lodge|comfort inn|red roof|quality inn|knights inn|rodeway"
    },
    {
     "trade": "hotel",
     "no": 3,
-    "is": "hostel|generator\\b|\\bmeininger|\\byha\\b|st\\.? christopher'?s|\\ba&o\\b|auberge de jeunesse"
+    "is": "hostelling international|generator\\b|\\bmeininger|\\byha\\b|st\\.? christopher'?s|\\ba&o\\b|auberge de jeunesse"
    },
    {
     "trade": "post",
@@ -1906,56 +1994,504 @@
     "is": "bakery|pastry|boulangerie|p(â|a)tisserie|cr(ê|e)pe|cake"
    }
   ],
-  "first": [
-   "Polite",
-   "Crooked",
-   "Third",
-   "Borrowed",
-   "Quiet",
-   "Reluctant",
-   "Sudden",
-   "Leftover",
-   "Honest",
-   "Damp",
-   "Spare",
-   "Patient",
-   "Tilted",
-   "Unlikely",
-   "Second Best",
-   "Other",
-   "Modest",
-   "Late",
-   "Nervous",
-   "Wobbly",
-   "Sleepy",
-   "Missing",
-   "Ordinary",
-   "Lopsided",
-   "Cautious",
-   "Upstairs",
-   "Stubborn",
-   "Accidental",
-   "Humble",
-   "Early",
-   "Forgetful",
-   "Grumpy",
-   "Unfinished",
-   "Hopeful",
-   "Narrow",
-   "Wandering",
-   "Blunt",
-   "Surprised",
-   "Folding",
-   "Portable",
-   "Suspicious",
-   "Tired",
-   "Unsupervised",
-   "Punctual",
-   "Slightly Used",
-   "Overdue",
-   "Backup",
-   "Regional"
+  "workshop": [
+   {
+    "trade": "oil",
+    "is": "\\blube\\b|oil change|quick oil"
+   },
+   {
+    "trade": "tires",
+    "is": "\\bt(i|y)res?\\b|\\bpneus?\\b|reifen"
+   },
+   {
+    "trade": "parts",
+    "is": "\\bparts\\b|auto supply|salvage"
+   },
+   {
+    "trade": "dealer",
+    "is": "auto sales|used cars|pre.?owned|car sales"
+   },
+   {
+    "trade": "wash",
+    "is": "car ?wash|detailing|auto spa"
+   }
   ],
+  "pools": {
+   "S": [
+    "Pemberwick",
+    "Tolgrave",
+    "Hasselby",
+    "Quillan",
+    "Aldermoor",
+    "Brackett",
+    "Cottesmore",
+    "Dunvale",
+    "Everleigh",
+    "Farnstead",
+    "Grindlay",
+    "Holloman",
+    "Ivershaw",
+    "Jessop",
+    "Kettlewell",
+    "Larkmoor",
+    "Marchbank",
+    "Northcutt",
+    "Ockley",
+    "Pridgen",
+    "Quarles",
+    "Rudgate",
+    "Stavely",
+    "Thackery",
+    "Underhill",
+    "Vanterpool",
+    "Whitlatch",
+    "Yarbrough",
+    "Zeller",
+    "Ashlock",
+    "Birdsong",
+    "Culpepper",
+    "Dragomir",
+    "Eskridge",
+    "Fenwright",
+    "Galloway",
+    "Hathcock",
+    "Isbell",
+    "Jankowitz",
+    "Kowalczyk",
+    "Lindqvist",
+    "Mazurek",
+    "Nakagami",
+    "Okonjo",
+    "Pasternack",
+    "Quintero",
+    "Rasmussen",
+    "Sandoval",
+    "Tavares",
+    "Umansky",
+    "Villanova",
+    "Wojtek",
+    "Abernook",
+    "Bramhall",
+    "Crabtree",
+    "Dillingham",
+    "Entwistle",
+    "Fothergill",
+    "Gunderson",
+    "Huckabee",
+    "Ibanez",
+    "Jorgensen",
+    "Kirkbride",
+    "Lovelady",
+    "Mossburg",
+    "Nettleton",
+    "Oglesby",
+    "Petrakis",
+    "Ravenhill",
+    "Skaggs",
+    "Tillinghast",
+    "Upshaw",
+    "Vickery",
+    "Wigglesworth",
+    "Yoder",
+    "Zimmer",
+    "Ambrose",
+    "Bellweather",
+    "Copperthwaite",
+    "Drinkwater",
+    "Eberhardt",
+    "Fairbrother",
+    "Goforth",
+    "Hollingsworth",
+    "Ingersoll",
+    "Kinnaird",
+    "Lightfoot",
+    "Merriweather",
+    "Newbold",
+    "Oberholt",
+    "Pettibone",
+    "Rosencrantz",
+    "Shufflebotham",
+    "Tidewell",
+    "Von Hagen",
+    "Winterbourne",
+    "Applegarth",
+    "Barnacle",
+    "Cardwell",
+    "Doolittle",
+    "Featherstone",
+    "Gotobed",
+    "Honeycutt",
+    "Kilpack",
+    "Littlejohn",
+    "Mudge",
+    "Nighswonger",
+    "Outlaw",
+    "Poindexter",
+    "Rumbold",
+    "Sidebottom",
+    "Twelvetrees"
+   ],
+   "G": [
+    "Marta",
+    "Dell",
+    "Ruthie",
+    "Arlo",
+    "Bernice",
+    "Clyde",
+    "Dottie",
+    "Earl",
+    "Faye",
+    "Gilbert",
+    "Hattie",
+    "Irma",
+    "Jolene",
+    "Kip",
+    "Lorna",
+    "Mavis",
+    "Ned",
+    "Opal",
+    "Percy",
+    "Queenie",
+    "Rhonda",
+    "Sal",
+    "Thelma",
+    "Ursula",
+    "Vern",
+    "Wanda",
+    "Yolanda",
+    "Zeke",
+    "Agnes",
+    "Burt",
+    "Connie",
+    "Dale",
+    "Edna",
+    "Floyd",
+    "Gladys",
+    "Hank",
+    "Inez",
+    "Junior",
+    "Lucille",
+    "Merle",
+    "Norma",
+    "Otis",
+    "Pearl",
+    "Ramona",
+    "Stan",
+    "Trudy",
+    "Vince",
+    "Wilma",
+    "Big Ron",
+    "Little Joe",
+    "Aunt Bea",
+    "Uncle Lou",
+    "Mama Lin",
+    "Cousin Ed"
+   ],
+   "P": [
+    "Cedar",
+    "Alder",
+    "Quarry Road",
+    "Millrace",
+    "Long Meadow",
+    "Copper Hill",
+    "Old Mill",
+    "Three Pines",
+    "Upper Bend",
+    "North Fork",
+    "Second Street",
+    "Sixth Street",
+    "Birchwood",
+    "Canyon",
+    "Stonebridge",
+    "Clover Lane",
+    "Station Road",
+    "East Gate",
+    "Foxglove",
+    "Granite",
+    "Harvest Hill",
+    "Ironwood",
+    "Juniper",
+    "Kestrel Hill",
+    "Lakeview",
+    "Mockingbird",
+    "Mulberry",
+    "Nine Mile",
+    "Overlook",
+    "Orchard",
+    "Prairie",
+    "Quail Run",
+    "Red Barn",
+    "Ridgeline",
+    "Riverbend",
+    "Sagebrush",
+    "Silver Creek",
+    "Sunnyside",
+    "Sycamore",
+    "Twin Forks",
+    "Turnpike",
+    "Union",
+    "Valley",
+    "Walnut",
+    "West End",
+    "Willow",
+    "Windmill",
+    "Wagon Wheel",
+    "Crossroads",
+    "Cottonwood",
+    "Blue Heron",
+    "Bluebird",
+    "Blackberry",
+    "Aspen",
+    "Badger Creek",
+    "Beacon",
+    "Bell Tower",
+    "Big Sky",
+    "Buttermilk",
+    "Chestnut",
+    "County Line",
+    "Dogwood",
+    "Elk Ridge",
+    "Ferry Landing",
+    "Five Points",
+    "Goldenrod",
+    "Hawthorn",
+    "Hilltop",
+    "Larkspur",
+    "Lower Falls",
+    "Maple Leaf",
+    "Milltown",
+    "Old Town",
+    "Parkside",
+    "Pine Hollow",
+    "Plum Creek",
+    "Rosewood",
+    "Seven Oaks",
+    "South Fork",
+    "Sunset",
+    "Tamarack",
+    "Thistle",
+    "Timberline",
+    "Uptown",
+    "Whistle Stop",
+    "Wildflower"
+   ],
+   "H": [
+    "Heron",
+    "Otter",
+    "Blacksmith",
+    "Admiral",
+    "Ploughman",
+    "Weasel",
+    "Fox",
+    "Stag",
+    "White Hart",
+    "Red Lion",
+    "Bell",
+    "Anchor",
+    "Plough",
+    "Greyhound",
+    "Black Swan",
+    "Falcon",
+    "Old Oak",
+    "Lantern",
+    "Wheatsheaf",
+    "Golden Fleece",
+    "Three Keys",
+    "Pheasant",
+    "Ram",
+    "Silver Spur",
+    "Copper Kettle",
+    "Blue Door",
+    "Lamplighter",
+    "Magpie",
+    "Moon",
+    "Salmon"
+   ],
+   "I": [
+    "Beppe",
+    "Carmela",
+    "Ennio",
+    "Fausto",
+    "Ilaria",
+    "Lidia",
+    "Nunzio",
+    "Oreste",
+    "Piera",
+    "Renzo",
+    "Silvana",
+    "Tullio",
+    "Ugo",
+    "Zita",
+    "Bruna",
+    "Dario",
+    "Elvira",
+    "Gaspare",
+    "Loredana",
+    "Mimmo",
+    "Ornella",
+    "Pasquale",
+    "Rosetta",
+    "Sandrina",
+    "Teresina",
+    "Vito",
+    "Amedeo",
+    "Fiorella",
+    "Gennaro",
+    "Nonna Pia"
+   ],
+   "F": [
+    "Margot",
+    "Lucien",
+    "Odile",
+    "Armand",
+    "Blanche",
+    "Cecile",
+    "Didier",
+    "Eloise",
+    "Fernand",
+    "Gisele",
+    "Honore",
+    "Isabeau",
+    "Josette",
+    "Leopold",
+    "Mireille",
+    "Nicolette",
+    "Octave",
+    "Pascal",
+    "Quentin",
+    "Romy",
+    "Solange",
+    "Thibault",
+    "Ursule",
+    "Violette",
+    "Yvette",
+    "Zelie",
+    "Bastien",
+    "Colette"
+   ],
+   "E": [
+    "La Paloma",
+    "El Mezquite",
+    "Los Primos",
+    "El Nopal",
+    "Dos Hermanas",
+    "La Abuela",
+    "El Farolito",
+    "Don Chuy",
+    "La Esquina",
+    "El Gallo Rojo",
+    "La Estrella",
+    "Las Comadres",
+    "El Sol",
+    "La Mariposa",
+    "El Toro Manso",
+    "Tres Amigos",
+    "Mi Tierra",
+    "El Rincon",
+    "La Cazuela",
+    "Los Arcos",
+    "El Burrito Feliz",
+    "La Sirena",
+    "El Vaquero",
+    "La Fuente",
+    "Dona Lupe",
+    "El Jardin"
+   ],
+   "J": [
+    "Hanabi",
+    "Kotori",
+    "Matsuya Lane",
+    "Sora",
+    "Umineko",
+    "Tanuki",
+    "Kaze",
+    "Yuzu",
+    "Hoshizora",
+    "Momiji",
+    "Kawara",
+    "Tsubame",
+    "Akatombo",
+    "Shiosai",
+    "Nagomi",
+    "Kitsune",
+    "Hotaru",
+    "Inari",
+    "Mikan",
+    "Suzume",
+    "Fuji View",
+    "Tsukimi",
+    "Aoba",
+    "Koi Pond"
+   ],
+   "C": [
+    "Golden Lantern",
+    "Jade River",
+    "Red Bridge",
+    "Lucky Carp",
+    "Silver Crane",
+    "Bamboo Gate",
+    "Nine Rivers",
+    "Paper Lantern",
+    "Plum Blossom",
+    "Stone Drum",
+    "Two Cranes",
+    "Morning Market",
+    "Happy Garden",
+    "Great Wall Street",
+    "Pearl Delta",
+    "Little Canton",
+    "Hong Far",
+    "Double Happiness",
+    "Green Dragon",
+    "Moon Gate",
+    "Lotus Leaf",
+    "Mekong",
+    "Saigon Corner",
+    "Golden Ox"
+   ],
+   "N": [
+    "Saffron",
+    "Tamarind",
+    "Marigold",
+    "Monsoon",
+    "Banyan",
+    "Cardamom",
+    "Peacock",
+    "Jasmine",
+    "Malabar",
+    "Punjab",
+    "Bombay Lane",
+    "Ganges",
+    "Mangrove",
+    "Royal Bengal",
+    "Coriander",
+    "Silk Road",
+    "Star of India",
+    "Kashmir",
+    "Old Delhi",
+    "Himalaya"
+   ],
+   "K": [
+    "Anatolia",
+    "Bosphorus",
+    "Cedars of Lebanon",
+    "Levant",
+    "Golden Horn",
+    "Olive Tree",
+    "Old Damascus",
+    "Istanbul",
+    "Byblos",
+    "Aegean",
+    "Athena",
+    "Cappadocia",
+    "Sahara",
+    "Petra",
+    "Ali Baba",
+    "Pomegranate",
+    "Sultan",
+    "Galata"
+   ]
+  },
   "own": {
    "food": {
     "hand": [
@@ -1964,17 +2500,49 @@
      "No Substitutions",
      "Table for Nobody"
     ],
-    "nouns": [
-     "Spoon",
-     "Ladle",
-     "Plate",
-     "Napkin",
-     "Saucepan",
-     "Tablecloth",
-     "Kitchen",
-     "Apron",
-     "Casserole",
-     "Pantry"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Family Restaurant"
+     ],
+     [
+      "",
+      "G",
+      "’s Kitchen"
+     ],
+     [
+      "",
+      "P",
+      " Diner"
+     ],
+     [
+      "",
+      "P",
+      " Grill & Bar"
+     ],
+     [
+      "The ",
+      "P",
+      " Table"
+     ],
+     [
+      "",
+      "G",
+      " & ",
+      "G",
+      "’s Diner"
+     ],
+     [
+      "",
+      "S",
+      " House Restaurant"
+     ],
+     [
+      "",
+      "P",
+      " Skillet"
+     ]
     ]
    },
    "trattoria": {
@@ -1985,17 +2553,37 @@
      "The Same Uncle",
      "Two Forks, One Plate"
     ],
-    "nouns": [
-     "Fork",
-     "Meatball",
-     "Tomato",
-     "Artichoke",
-     "Colander",
-     "Ravioli",
-     "Olive",
-     "Basil",
-     "Aubergine",
-     "Carafe"
+    "forms": [
+     [
+      "Trattoria ",
+      "I",
+      ""
+     ],
+     [
+      "Osteria ",
+      "I",
+      ""
+     ],
+     [
+      "Da ",
+      "I",
+      ""
+     ],
+     [
+      "Ristorante ",
+      "I",
+      ""
+     ],
+     [
+      "",
+      "I",
+      " & Figli"
+     ],
+     [
+      "Casa ",
+      "I",
+      ""
+     ]
     ]
    },
    "bistro": {
@@ -2006,19 +2594,37 @@
      "Under the Awning",
      "Three Hours for Lunch"
     ],
-    "nouns": [
-     "Snail",
-     "Corkscrew",
-     "Onion",
-     "Cutlet",
-     "Leek",
-     "Decanter",
-     "Mustard",
-     "Radish",
-     "Parasol",
-     "Omelette",
-     "Shallot",
-     "Terrine"
+    "forms": [
+     [
+      "Chez ",
+      "F",
+      ""
+     ],
+     [
+      "Bistro ",
+      "F",
+      ""
+     ],
+     [
+      "Brasserie ",
+      "F",
+      ""
+     ],
+     [
+      "",
+      "F",
+      " et Fils"
+     ],
+     [
+      "La Table de ",
+      "F",
+      ""
+     ],
+     [
+      "Au Petit ",
+      "F",
+      ""
+     ]
     ]
    },
    "burgers": {
@@ -2026,13 +2632,32 @@
      "Napkins Required",
      "Too Tall to Bite"
     ],
-    "nouns": [
-     "Bun",
-     "Patty",
-     "Gherkin",
-     "Griddle",
-     "Milkshake",
-     "Ketchup"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Burgers"
+     ],
+     [
+      "",
+      "P",
+      " Burger Co."
+     ],
+     [
+      "",
+      "G",
+      "’s Drive-In"
+     ],
+     [
+      "",
+      "P",
+      " Burger Bar"
+     ],
+     [
+      "",
+      "S",
+      " Bros. Hamburgers"
+     ]
     ]
    },
    "pizza": {
@@ -2040,13 +2665,37 @@
      "Corner Piece",
      "Carry It Flat"
     ],
-    "nouns": [
-     "Crust",
-     "Oven",
-     "Anchovy",
-     "Peel",
-     "Topping",
-     "Mozzarella"
+    "forms": [
+     [
+      "",
+      "G",
+      "’s Pizza"
+     ],
+     [
+      "",
+      "I",
+      "’s Pizzeria"
+     ],
+     [
+      "",
+      "P",
+      " Pizza Co."
+     ],
+     [
+      "",
+      "S",
+      " Street Pizza"
+     ],
+     [
+      "Pizzeria ",
+      "I",
+      ""
+     ],
+     [
+      "",
+      "P",
+      " Pie House"
+     ]
     ]
    },
    "tacos": {
@@ -2054,13 +2703,32 @@
      "Lean Forward",
      "The Green One Is Hot"
     ],
-    "nouns": [
-     "Tortilla",
-     "Salsa",
-     "Avocado",
-     "Chili",
-     "Lime",
-     "Coriander"
+    "forms": [
+     [
+      "Taqueria ",
+      "E",
+      ""
+     ],
+     [
+      "Tacos ",
+      "E",
+      ""
+     ],
+     [
+      "",
+      "E",
+      " Mexican Grill"
+     ],
+     [
+      "",
+      "E",
+      " Cantina"
+     ],
+     [
+      "Antojitos ",
+      "E",
+      ""
+     ]
     ]
    },
    "noodles": {
@@ -2069,15 +2737,42 @@
      "Long Life, Short Lunch",
      "Broth First"
     ],
-    "nouns": [
-     "Broth",
-     "Noodle",
-     "Chopstick",
-     "Dumpling",
-     "Wok",
-     "Steamer",
-     "Scallion",
-     "Bowl"
+    "forms": [
+     [
+      "",
+      "J",
+      " Ramen"
+     ],
+     [
+      "",
+      "C",
+      " Noodle House"
+     ],
+     [
+      "",
+      "C",
+      " Kitchen"
+     ],
+     [
+      "",
+      "J",
+      " Udon"
+     ],
+     [
+      "",
+      "C",
+      " Chinese Restaurant"
+     ],
+     [
+      "",
+      "C",
+      " Pho"
+     ],
+     [
+      "",
+      "G",
+      " Wok"
+     ]
     ]
    },
    "sushi": {
@@ -2085,13 +2780,27 @@
      "Mind the Belt",
      "Yesterday, the Sea"
     ],
-    "nouns": [
-     "Mackerel",
-     "Cucumber",
-     "Seaweed",
-     "Wasabi",
-     "Tuna",
-     "Urchin"
+    "forms": [
+     [
+      "",
+      "J",
+      " Sushi"
+     ],
+     [
+      "Sushi ",
+      "J",
+      ""
+     ],
+     [
+      "",
+      "J",
+      " Sushi & Grill"
+     ],
+     [
+      "",
+      "J",
+      " Kaiten"
+     ]
     ]
    },
    "curry": {
@@ -2099,13 +2808,32 @@
      "Medium, He Said",
      "Bring Milk"
     ],
-    "nouns": [
-     "Cardamom",
-     "Tandoor",
-     "Chutney",
-     "Lentil",
-     "Turmeric",
-     "Samosa"
+    "forms": [
+     [
+      "",
+      "N",
+      " Indian Kitchen"
+     ],
+     [
+      "",
+      "N",
+      " Tandoor"
+     ],
+     [
+      "Taste of ",
+      "N",
+      ""
+     ],
+     [
+      "The ",
+      "N",
+      " Curry House"
+     ],
+     [
+      "",
+      "N",
+      " Palace"
+     ]
     ]
    },
    "steak": {
@@ -2113,12 +2841,34 @@
      "Well Done, You",
      "Sharp Knives"
     ],
-    "nouns": [
-     "Sirloin",
-     "Cleaver",
-     "Ember",
-     "Cowbell",
-     "Skewer"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Steakhouse"
+     ],
+     [
+      "",
+      "P",
+      " Chop House"
+     ],
+     [
+      "",
+      "P",
+      " Smokehouse"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Steaks"
+     ],
+     [
+      "",
+      "G",
+      "’s Barbecue"
+     ]
     ]
    },
    "seafood": {
@@ -2126,25 +2876,59 @@
      "It Was Alive",
      "Bones in It"
     ],
-    "nouns": [
-     "Haddock",
-     "Oyster",
-     "Lobster",
-     "Barnacle",
-     "Sardine",
-     "Shrimp"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Fish House"
+     ],
+     [
+      "",
+      "P",
+      " Oyster Bar"
+     ],
+     [
+      "",
+      "G",
+      "’s Seafood"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Fish Market"
+     ],
+     [
+      "",
+      "P",
+      " Crab Shack"
+     ]
     ]
    },
    "chicken": {
     "hand": [
      "The Other Drumstick"
     ],
-    "nouns": [
-     "Drumstick",
-     "Rooster",
-     "Henhouse",
-     "Gravy",
-     "Feather"
+    "forms": [
+     [
+      "",
+      "G",
+      "’s Fried Chicken"
+     ],
+     [
+      "",
+      "S",
+      "’s Chicken & Biscuits"
+     ],
+     [
+      "",
+      "P",
+      " Wings"
+     ],
+     [
+      "",
+      "P",
+      " Chicken Co."
+     ]
     ]
    },
    "kebab": {
@@ -2152,12 +2936,27 @@
      "It Turns",
      "Two in the Morning"
     ],
-    "nouns": [
-     "Spit",
-     "Pita",
-     "Falafel",
-     "Hummus",
-     "Flatbread"
+    "forms": [
+     [
+      "",
+      "K",
+      " Kebab"
+     ],
+     [
+      "",
+      "K",
+      " Grill"
+     ],
+     [
+      "",
+      "K",
+      " Shawarma"
+     ],
+     [
+      "",
+      "K",
+      " Gyros"
+     ]
     ]
    },
    "sandwiches": {
@@ -2165,13 +2964,34 @@
      "Something Between Bread",
      "Crusts Cost Extra"
     ],
-    "nouns": [
-     "Pickle",
-     "Baguette",
-     "Mayonnaise",
-     "Toastie",
-     "Pastrami",
-     "Rye"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Deli"
+     ],
+     [
+      "",
+      "G",
+      "’s Subs"
+     ],
+     [
+      "",
+      "P",
+      " Sandwich Co."
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Delicatessen"
+     ],
+     [
+      "",
+      "P",
+      " Bagels"
+     ]
     ]
    },
    "ice": {
@@ -2179,24 +2999,49 @@
      "Two Scoops of Regret",
      "It Is Dripping"
     ],
-    "nouns": [
-     "Scoop",
-     "Cone",
-     "Sorbet",
-     "Wafer",
-     "Pistachio",
-     "Sprinkle"
+    "forms": [
+     [
+      "",
+      "G",
+      "’s Ice Cream"
+     ],
+     [
+      "",
+      "P",
+      " Creamery"
+     ],
+     [
+      "",
+      "S",
+      "’s Frozen Custard"
+     ],
+     [
+      "",
+      "P",
+      " Scoop Shop"
+     ]
     ]
    },
    "donuts": {
     "hand": [
      "Eleven in a Dozen"
     ],
-    "nouns": [
-     "Cruller",
-     "Glaze",
-     "Fritter",
-     "Sugarcoat"
+    "forms": [
+     [
+      "",
+      "G",
+      "’s Donuts"
+     ],
+     [
+      "",
+      "S",
+      "’s Donut Shop"
+     ],
+     [
+      "",
+      "P",
+      " Donuts"
+     ]
     ]
    },
    "coffee": {
@@ -2207,16 +3052,44 @@
      "Lukewarm Reception",
      "The Table Wobbles"
     ],
-    "nouns": [
-     "Mug",
-     "Teaspoon",
-     "Saucer",
-     "Kettle",
-     "Biscuit",
-     "Percolator",
-     "Crumb",
-     "Foam",
-     "Barista"
+    "forms": [
+     [
+      "",
+      "P",
+      " Coffee"
+     ],
+     [
+      "",
+      "P",
+      " Coffee Roasters"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Coffee"
+     ],
+     [
+      "",
+      "G",
+      "’s Cafe"
+     ],
+     [
+      "The ",
+      "P",
+      " Cafe"
+     ],
+     [
+      "",
+      "S",
+      " Espresso"
+     ],
+     [
+      "Cafe ",
+      "F",
+      ""
+     ]
     ]
    },
    "tea": {
@@ -2224,11 +3097,27 @@
      "Milk in First",
      "Leaves on the Bottom"
     ],
-    "nouns": [
-     "Teapot",
-     "Teabag",
-     "Doily",
-     "Scone"
+    "forms": [
+     [
+      "",
+      "P",
+      " Tea Room"
+     ],
+     [
+      "",
+      "S",
+      " & Co. Tea"
+     ],
+     [
+      "",
+      "G",
+      "’s Tea House"
+     ],
+     [
+      "",
+      "J",
+      " Bubble Tea"
+     ]
     ]
    },
    "bakery": {
@@ -2238,14 +3127,37 @@
      "Still Warm",
      "Crumbs Everywhere"
     ],
-    "nouns": [
-     "Loaf",
-     "Crumpet",
-     "Rolling Pin",
-     "Brioche",
-     "Croissant",
-     "Yeast",
-     "Bun Tin"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Bakery"
+     ],
+     [
+      "",
+      "P",
+      " Bread Co."
+     ],
+     [
+      "",
+      "G",
+      "’s Bakehouse"
+     ],
+     [
+      "",
+      "S",
+      " & Daughters Bakery"
+     ],
+     [
+      "Boulangerie ",
+      "F",
+      ""
+     ],
+     [
+      "",
+      "P",
+      " Pastry Shop"
+     ]
     ]
    },
    "sweets": {
@@ -2253,14 +3165,27 @@
      "One for the Road",
      "Before Dinner"
     ],
-    "nouns": [
-     "Truffle",
-     "Nougat",
-     "Toffee",
-     "Bonbon",
-     "Praline",
-     "Marzipan",
-     "Licorice"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Candies"
+     ],
+     [
+      "",
+      "P",
+      " Chocolates"
+     ],
+     [
+      "",
+      "G",
+      "’s Candy Counter"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Confectioners"
+     ]
     ]
    },
    "butcher": {
@@ -2268,11 +3193,22 @@
      "Ask About the Sausage",
      "The Good Knife"
     ],
-    "nouns": [
-     "Sausage",
-     "Hambone",
-     "Chop",
-     "Meathook"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Meats"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Butchers"
+     ],
+     [
+      "",
+      "P",
+      " Meat Market"
+     ]
     ]
    },
    "greens": {
@@ -2280,13 +3216,27 @@
      "Do Not Squeeze",
      "Mostly Ripe"
     ],
-    "nouns": [
-     "Turnip",
-     "Peach",
-     "Cabbage",
-     "Lettuce",
-     "Pear",
-     "Marrow"
+    "forms": [
+     [
+      "",
+      "S",
+      " Farms Produce"
+     ],
+     [
+      "",
+      "P",
+      " Farm Stand"
+     ],
+     [
+      "",
+      "G",
+      "’s Greengrocer"
+     ],
+     [
+      "",
+      "P",
+      " Fruit & Vegetables"
+     ]
     ]
    },
    "groceries": {
@@ -2294,12 +3244,37 @@
      "The Other Aisle",
      "The Bag Is Extra"
     ],
-    "nouns": [
-     "Basket",
-     "Trolley",
-     "Receipt",
-     "Coupon",
-     "Barcode"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Market"
+     ],
+     [
+      "",
+      "P",
+      " Foods"
+     ],
+     [
+      "",
+      "S",
+      " Bros. Grocery"
+     ],
+     [
+      "",
+      "P",
+      " Market"
+     ],
+     [
+      "",
+      "P",
+      " Food Co-op"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Supermarket"
+     ]
     ]
    },
    "corner": {
@@ -2308,12 +3283,37 @@
      "Open Late, Sorry",
      "Batteries and Bananas"
     ],
-    "nouns": [
-     "Milk Carton",
-     "Lightbulb",
-     "Matchbox",
-     "Doorbell",
-     "Shoelace"
+    "forms": [
+     [
+      "",
+      "P",
+      " Mini Mart"
+     ],
+     [
+      "",
+      "S",
+      "’s Corner Store"
+     ],
+     [
+      "",
+      "G",
+      "’s Quick Stop"
+     ],
+     [
+      "",
+      "P",
+      " Convenience"
+     ],
+     [
+      "",
+      "S",
+      " Variety"
+     ],
+     [
+      "",
+      "P",
+      " Food Mart"
+     ]
     ]
    },
    "wine": {
@@ -2321,12 +3321,34 @@
      "Notes of Grape",
      "For Cooking"
     ],
-    "nouns": [
-     "Cork",
-     "Vineyard",
-     "Grape",
-     "Cellar",
-     "Bottleneck"
+    "forms": [
+     [
+      "",
+      "P",
+      " Wine & Spirits"
+     ],
+     [
+      "",
+      "S",
+      "’s Liquors"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Wine Merchants"
+     ],
+     [
+      "",
+      "P",
+      " Cellars"
+     ],
+     [
+      "",
+      "P",
+      " Bottle Shop"
+     ]
     ]
    },
    "florist": {
@@ -2335,13 +3357,27 @@
      "Mostly Stems",
      "She Said Tulips"
     ],
-    "nouns": [
-     "Tulip",
-     "Petal",
-     "Thistle",
-     "Daffodil",
-     "Vase",
-     "Peony"
+    "forms": [
+     [
+      "",
+      "G",
+      "’s Flowers"
+     ],
+     [
+      "",
+      "P",
+      " Florist"
+     ],
+     [
+      "",
+      "S",
+      " Floral Design"
+     ],
+     [
+      "",
+      "P",
+      " Blooms"
+     ]
     ]
    },
    "books": {
@@ -2350,13 +3386,34 @@
      "Unread",
      "No, There Is No Film"
     ],
-    "nouns": [
-     "Bookmark",
-     "Chapter",
-     "Footnote",
-     "Paperback",
-     "Appendix",
-     "Epilogue"
+    "forms": [
+     [
+      "",
+      "S",
+      " Books"
+     ],
+     [
+      "",
+      "P",
+      " Books"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Booksellers"
+     ],
+     [
+      "",
+      "P",
+      " Used Books"
+     ],
+     [
+      "The ",
+      "P",
+      " Bookshop"
+     ]
     ]
    },
    "optician": {
@@ -2364,11 +3421,29 @@
      "One or Two",
      "Is That a Door"
     ],
-    "nouns": [
-     "Monocle",
-     "Lens",
-     "Eyebrow",
-     "Squint"
+    "forms": [
+     [
+      "",
+      "S",
+      " Eye Care"
+     ],
+     [
+      "",
+      "P",
+      " Optical"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Opticians"
+     ],
+     [
+      "",
+      "P",
+      " Vision Center"
+     ]
     ]
    },
    "laundry": {
@@ -2376,11 +3451,27 @@
      "One Sock Short",
      "It Was White"
     ],
-    "nouns": [
-     "Sock",
-     "Clothesline",
-     "Lint",
-     "Peg"
+    "forms": [
+     [
+      "",
+      "P",
+      " Laundromat"
+     ],
+     [
+      "",
+      "P",
+      " Dry Cleaners"
+     ],
+     [
+      "",
+      "S",
+      "’s Cleaners"
+     ],
+     [
+      "",
+      "P",
+      " Coin Laundry"
+     ]
     ]
    },
    "hotel": {
@@ -2390,15 +3481,43 @@
      "Ice Down the Hall",
      "View of a Wall"
     ],
-    "nouns": [
-     "Pillow",
-     "Keycard",
-     "Bathrobe",
-     "Elevator",
-     "Wake up Call",
-     "Minibar"
-    ],
-    "the": true
+    "forms": [
+     [
+      "The ",
+      "S",
+      ""
+     ],
+     [
+      "",
+      "P",
+      " Inn"
+     ],
+     [
+      "",
+      "P",
+      " Lodge"
+     ],
+     [
+      "Hotel ",
+      "F",
+      ""
+     ],
+     [
+      "",
+      "P",
+      " Motel"
+     ],
+     [
+      "",
+      "S",
+      " House Hotel"
+     ],
+     [
+      "The ",
+      "P",
+      " Hotel"
+     ]
+    ]
    },
    "souvenirs": {
     "hand": [
@@ -2406,12 +3525,27 @@
      "Made Elsewhere",
      "Magnets"
     ],
-    "nouns": [
-     "Magnet",
-     "Keyring",
-     "Postcard",
-     "Snow Globe",
-     "Thimble"
+    "forms": [
+     [
+      "",
+      "P",
+      " Gifts"
+     ],
+     [
+      "",
+      "S",
+      "’s Gift Shop"
+     ],
+     [
+      "",
+      "P",
+      " Trading Post"
+     ],
+     [
+      "",
+      "G",
+      "’s Cards & Gifts"
+     ]
     ]
    },
    "jewelry": {
@@ -2419,12 +3553,29 @@
      "He Panicked",
      "It Is Real"
     ],
-    "nouns": [
-     "Locket",
-     "Cufflink",
-     "Pebble",
-     "Pocketwatch",
-     "Brooch"
+    "forms": [
+     [
+      "",
+      "S",
+      " Jewelers"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Jewelers"
+     ],
+     [
+      "",
+      "P",
+      " Gold & Silver"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Watchmakers"
+     ]
     ]
    },
    "furniture": {
@@ -2432,36 +3583,91 @@
      "It Will Not Fit",
      "Do Not Sit on That"
     ],
-    "nouns": [
-     "Footstool",
-     "Lampshade",
-     "Cushion",
-     "Wardrobe",
-     "Doorstop",
-     "Rug"
+    "forms": [
+     [
+      "",
+      "S",
+      " Furniture"
+     ],
+     [
+      "",
+      "P",
+      " Home Furnishings"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Furniture"
+     ],
+     [
+      "",
+      "P",
+      " Mattress & Sofa"
+     ],
+     [
+      "",
+      "P",
+      " Interiors"
+     ]
     ]
    },
    "phones": {
     "hand": [
      "One Per Cent"
     ],
-    "nouns": [
-     "Charger",
-     "Antenna",
-     "Dial Tone",
-     "Screenshot"
+    "forms": [
+     [
+      "",
+      "P",
+      " Wireless"
+     ],
+     [
+      "",
+      "S",
+      " Electronics"
+     ],
+     [
+      "",
+      "P",
+      " Phone Repair"
+     ],
+     [
+      "",
+      "S",
+      " Computer Service"
+     ],
+     [
+      "",
+      "P",
+      " Cellular"
+     ]
     ]
    },
    "toys": {
     "hand": [
      "It Had Three Hundred Pieces"
     ],
-    "nouns": [
-     "Yo-yo",
-     "Kite",
-     "Marble",
-     "Teddy",
-     "Spinning Top"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Toys"
+     ],
+     [
+      "",
+      "P",
+      " Toys & Games"
+     ],
+     [
+      "",
+      "G",
+      "’s Toy Box"
+     ],
+     [
+      "",
+      "P",
+      " Hobby Shop"
+     ]
     ]
    },
    "shoes": {
@@ -2469,12 +3675,27 @@
      "They Will Stretch",
      "Only the Left One"
     ],
-    "nouns": [
-     "Loafer",
-     "Bootstrap",
-     "Slipper",
-     "Insole",
-     "Heel"
+    "forms": [
+     [
+      "",
+      "S",
+      " Shoes"
+     ],
+     [
+      "",
+      "S",
+      "’s Boots & Shoes"
+     ],
+     [
+      "",
+      "P",
+      " Footwear"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Shoemakers"
+     ]
     ]
    },
    "clothes": {
@@ -2484,40 +3705,110 @@
      "Who Wears That",
      "Beige, but Expensive"
     ],
-    "nouns": [
-     "Button",
-     "Collar",
-     "Buttonhole",
-     "Cardigan",
-     "Lapel",
-     "Waistcoat",
-     "Zipper",
-     "Mitten",
-     "Hatstand",
-     "Hemline",
-     "Scarf"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Clothiers"
+     ],
+     [
+      "",
+      "P",
+      " Outfitters"
+     ],
+     [
+      "",
+      "G",
+      "’s Boutique"
+     ],
+     [
+      "",
+      "P",
+      " Dry Goods"
+     ],
+     [
+      "",
+      "S",
+      " Menswear"
+     ],
+     [
+      "",
+      "P",
+      " Thrift"
+     ],
+     [
+      "",
+      "G",
+      " & ",
+      "G",
+      ""
+     ]
     ]
    },
    "sports": {
     "hand": [
      "Next Monday"
     ],
-    "nouns": [
-     "Whistle",
-     "Shuttlecock",
-     "Dumbbell",
-     "Snorkel"
+    "forms": [
+     [
+      "",
+      "S",
+      " Sporting Goods"
+     ],
+     [
+      "",
+      "P",
+      " Outdoors"
+     ],
+     [
+      "",
+      "P",
+      " Ski & Sport"
+     ],
+     [
+      "",
+      "S",
+      "’s Sports"
+     ],
+     [
+      "",
+      "P",
+      " Golf & Tennis"
+     ]
     ]
    },
    "bikes": {
     "hand": [
      "It Was Locked"
     ],
-    "nouns": [
-     "Puncture",
-     "Bicycle",
-     "Spoke",
-     "Handlebar"
+    "forms": [
+     [
+      "",
+      "P",
+      " Cycles"
+     ],
+     [
+      "",
+      "S",
+      " Bicycle Works"
+     ],
+     [
+      "",
+      "G",
+      "’s Bike Shop"
+     ],
+     [
+      "",
+      "P",
+      " Bike Repair"
+     ]
     ]
    },
    "antiques": {
@@ -2525,34 +3816,98 @@
      "Older Than You",
      "Somebody’s Grandmother"
     ],
-    "nouns": [
-     "Candlestick",
-     "Gramophone",
-     "Clock",
-     "Porcelain",
-     "Armoire"
+    "forms": [
+     [
+      "",
+      "S",
+      " Antiques"
+     ],
+     [
+      "",
+      "P",
+      " Antique Mall"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Auctions"
+     ],
+     [
+      "",
+      "G",
+      "’s Attic"
+     ],
+     [
+      "",
+      "P",
+      " Records"
+     ]
     ]
    },
    "kiosk": {
     "hand": [
      "Gum and Headlines"
     ],
-    "nouns": [
-     "Headline",
-     "Crossword",
-     "Chewing Gum"
+    "forms": [
+     [
+      "",
+      "P",
+      " News"
+     ],
+     [
+      "",
+      "S",
+      "’s Newsstand"
+     ],
+     [
+      "",
+      "P",
+      " Smoke Shop"
+     ],
+     [
+      "",
+      "G",
+      "’s Magazines"
+     ]
     ]
    },
    "hardware": {
     "hand": [
      "It Takes a Different Screw"
     ],
-    "nouns": [
-     "Hammer",
-     "Hinge",
-     "Washer",
-     "Spanner",
-     "Doorknob"
+    "forms": [
+     [
+      "",
+      "S",
+      " Hardware"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Hardware"
+     ],
+     [
+      "",
+      "P",
+      " Lumber"
+     ],
+     [
+      "",
+      "P",
+      " Home Center"
+     ],
+     [
+      "",
+      "P",
+      " Paint & Supply"
+     ],
+     [
+      "",
+      "S",
+      " Tool Co."
+     ]
     ]
    },
    "stuff": {
@@ -2560,13 +3915,37 @@
      "Odds, No Ends",
      "You Do Not Need It"
     ],
-    "nouns": [
-     "Trinket",
-     "Gadget",
-     "Gizmo",
-     "Widget",
-     "Knick Knack",
-     "Oddment"
+    "forms": [
+     [
+      "",
+      "P",
+      " General Store"
+     ],
+     [
+      "",
+      "S",
+      "’s Variety"
+     ],
+     [
+      "",
+      "P",
+      " Surplus"
+     ],
+     [
+      "",
+      "P",
+      " Discount"
+     ],
+     [
+      "",
+      "S",
+      " Supply Co."
+     ],
+     [
+      "",
+      "G",
+      "’s Odds & Ends"
+     ]
     ]
    },
    "salon": {
@@ -2574,13 +3953,42 @@
      "He Heard Half",
      "Holiday Plans"
     ],
-    "nouns": [
-     "Comb",
-     "Fringe",
-     "Hairpin",
-     "Curl",
-     "Moustache",
-     "Hairdryer"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Barbershop"
+     ],
+     [
+      "",
+      "G",
+      "’s Hair Studio"
+     ],
+     [
+      "",
+      "P",
+      " Barbers"
+     ],
+     [
+      "Salon ",
+      "F",
+      ""
+     ],
+     [
+      "",
+      "P",
+      " Nails"
+     ],
+     [
+      "",
+      "G",
+      " & Co. Hair"
+     ],
+     [
+      "",
+      "P",
+      " Hair Design"
+     ]
     ]
    },
    "beauty": {
@@ -2588,34 +3996,93 @@
      "Two Hours, Same Face",
      "Smells of Something"
     ],
-    "nouns": [
-     "Lotion",
-     "Powder Puff",
-     "Eyelash",
-     "Soapdish",
-     "Perfume"
+    "forms": [
+     [
+      "",
+      "P",
+      " Day Spa"
+     ],
+     [
+      "",
+      "G",
+      "’s Skin Care"
+     ],
+     [
+      "",
+      "F",
+      " Beauty"
+     ],
+     [
+      "",
+      "P",
+      " Massage"
+     ],
+     [
+      "",
+      "P",
+      " Lash & Brow"
+     ]
     ]
    },
    "pharmacy": {
     "hand": [
      "Probably Not Contagious"
     ],
-    "nouns": [
-     "Thermometer",
-     "Bandage",
-     "Aspirin",
-     "Cough Drop"
+    "forms": [
+     [
+      "",
+      "S",
+      " Drug"
+     ],
+     [
+      "",
+      "P",
+      " Pharmacy"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Pharmacy"
+     ],
+     [
+      "",
+      "S",
+      " Apothecary"
+     ]
     ]
    },
    "bank": {
     "hand": [
      "Mostly Fees"
     ],
-    "nouns": [
-     "Ledger",
-     "Sixpence",
-     "Vault",
-     "Overdraft"
+    "forms": [
+     [
+      "",
+      "S",
+      " Savings Bank"
+     ],
+     [
+      "First Bank of ",
+      "P",
+      ""
+     ],
+     [
+      "",
+      "P",
+      " Credit Union"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Trust"
+     ],
+     [
+      "",
+      "P",
+      " Community Bank"
+     ]
     ]
    },
    "office": {
@@ -2624,95 +4091,415 @@
      "Meetings About Meetings",
      "Somebody & Somebody"
     ],
-    "nouns": [
-     "Stapler",
-     "Paperclip",
-     "Photocopier",
-     "Spreadsheet",
-     "Clipboard",
-     "Agenda"
+    "forms": [
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      ""
+     ],
+     [
+      "",
+      "S",
+      " Insurance"
+     ],
+     [
+      "",
+      "P",
+      " Realty"
+     ],
+     [
+      "",
+      "S",
+      " Tax Service"
+     ],
+     [
+      "",
+      "S",
+      ", ",
+      "S",
+      " & Partners"
+     ],
+     [
+      "",
+      "P",
+      " Travel"
+     ],
+     [
+      "",
+      "S",
+      " Printing"
+     ]
     ]
    },
    "post": {
     "hand": [
      "It Is on Its Way"
     ],
-    "nouns": [
-     "Stamp",
-     "Envelope",
-     "Parcel"
+    "forms": [
+     [
+      "",
+      "P",
+      " Mail Center"
+     ],
+     [
+      "",
+      "P",
+      " Pack & Ship"
+     ],
+     [
+      "",
+      "S",
+      " Parcel Service"
+     ]
     ]
    },
    "gym": {
     "hand": [
      "See You in February"
     ],
-    "nouns": [
-     "Treadmill",
-     "Kneepad",
-     "Sweatband"
+    "forms": [
+     [
+      "",
+      "P",
+      " Fitness"
+     ],
+     [
+      "",
+      "S",
+      "’s Gym"
+     ],
+     [
+      "",
+      "P",
+      " Yoga"
+     ],
+     [
+      "",
+      "S",
+      " Martial Arts"
+     ],
+     [
+      "",
+      "P",
+      " Strength Club"
+     ],
+     [
+      "",
+      "G",
+      "’s Dance Studio"
+     ]
     ]
    },
    "garage": {
     "hand": [
      "That Will Cost You"
     ],
-    "nouns": [
-     "Gasket",
-     "Dipstick",
-     "Hubcap",
-     "Crankshaft"
+    "forms": [
+     [
+      "",
+      "S",
+      " Auto Repair"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Garage"
+     ],
+     [
+      "",
+      "P",
+      " Automotive"
+     ],
+     [
+      "",
+      "G",
+      "’s Auto Service"
+     ],
+     [
+      "",
+      "S",
+      " Transmission"
+     ],
+     [
+      "",
+      "P",
+      " Collision Center"
+     ],
+     [
+      "",
+      "P",
+      " Motor Works"
+     ],
+     [
+      "",
+      "S",
+      " Auto Body"
+     ]
     ]
    },
    "wash": {
     "hand": [
      "The Birds Know"
     ],
-    "nouns": [
-     "Sponge",
-     "Bucket",
-     "Bubble"
+    "forms": [
+     [
+      "",
+      "P",
+      " Car Wash"
+     ],
+     [
+      "",
+      "S",
+      " Auto Spa"
+     ],
+     [
+      "",
+      "P",
+      " Express Wash"
+     ]
     ]
    },
    "pets": {
     "hand": [
      "He Never Bites"
     ],
-    "nouns": [
-     "Hamster",
-     "Goldfish",
-     "Parrot",
-     "Tortoise"
+    "forms": [
+     [
+      "",
+      "P",
+      " Pet Supply"
+     ],
+     [
+      "",
+      "G",
+      "’s Pets"
+     ],
+     [
+      "",
+      "P",
+      " Animal Clinic"
+     ],
+     [
+      "",
+      "S",
+      " Veterinary"
+     ],
+     [
+      "",
+      "P",
+      " Dog Grooming"
+     ]
     ]
    },
    "cinema": {
     "hand": [
      "Behind Somebody Tall"
     ],
-    "nouns": [
-     "Matinee",
-     "Projector",
-     "Popcorn"
+    "forms": [
+     [
+      "The ",
+      "S",
+      " Cinema"
+     ],
+     [
+      "",
+      "P",
+      " Theatres"
+     ],
+     [
+      "",
+      "P",
+      " Cinema 6"
+     ],
+     [
+      "The ",
+      "P",
+      " Picture House"
+     ]
     ]
    },
    "theater": {
     "hand": [
      "They Die at the End"
     ],
-    "nouns": [
-     "Understudy",
-     "Curtain",
-     "Prompter"
+    "forms": [
+     [
+      "",
+      "S",
+      " Playhouse"
+     ],
+     [
+      "",
+      "P",
+      " Repertory Theater"
+     ],
+     [
+      "The ",
+      "S",
+      " Theater"
+     ],
+     [
+      "",
+      "P",
+      " Stage Company"
+     ]
     ]
    },
    "fuel": {
     "hand": [
      "The Other Side"
     ],
-    "nouns": [
-     "Jerrycan",
-     "Nozzle",
-     "Dashboard"
+    "forms": [
+     [
+      "",
+      "P",
+      " Fuel"
+     ],
+     [
+      "",
+      "S",
+      " Oil"
+     ],
+     [
+      "",
+      "P",
+      " Gas & Go"
+     ],
+     [
+      "",
+      "S",
+      "’s Service Station"
+     ],
+     [
+      "",
+      "P",
+      " Travel Center"
+     ],
+     [
+      "",
+      "G",
+      "’s Gas"
+     ]
+    ]
+   },
+   "oil": {
+    "hand": [
+     "Every Three Thousand"
+    ],
+    "forms": [
+     [
+      "",
+      "P",
+      " Lube & Oil"
+     ],
+     [
+      "",
+      "S",
+      "’s Quick Lube"
+     ],
+     [
+      "",
+      "P",
+      " Oil Change"
+     ],
+     [
+      "",
+      "G",
+      "’s Ten Minute Oil"
+     ]
+    ]
+   },
+   "tires": {
+    "hand": [
+     "Kick It First"
+    ],
+    "forms": [
+     [
+      "",
+      "S",
+      " Tire"
+     ],
+     [
+      "",
+      "P",
+      " Tire & Wheel"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Tire Center"
+     ],
+     [
+      "",
+      "P",
+      " Tire Service"
+     ],
+     [
+      "",
+      "G",
+      "’s Used Tires"
+     ]
+    ]
+   },
+   "parts": {
+    "hand": [
+     "It Fits the Other Year"
+    ],
+    "forms": [
+     [
+      "",
+      "P",
+      " Auto Parts"
+     ],
+     [
+      "",
+      "S",
+      " Auto Supply"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Auto Parts"
+     ],
+     [
+      "",
+      "P",
+      " Salvage & Parts"
+     ]
+    ]
+   },
+   "dealer": {
+    "hand": [
+     "One Careful Owner"
+    ],
+    "forms": [
+     [
+      "",
+      "S",
+      " Motors"
+     ],
+     [
+      "",
+      "P",
+      " Auto Sales"
+     ],
+     [
+      "",
+      "S",
+      " & Sons Used Cars"
+     ],
+     [
+      "",
+      "P",
+      " Pre-Owned"
+     ],
+     [
+      "",
+      "G",
+      "’s Car Lot"
+     ]
     ]
    },
    "bowling": {
@@ -2721,11 +4508,22 @@
      "Rented Shoes",
      "It Curves"
     ],
-    "nouns": [
-     "Gutter",
-     "Bowling Pin",
-     "Bumper",
-     "Split"
+    "forms": [
+     [
+      "",
+      "P",
+      " Lanes"
+     ],
+     [
+      "",
+      "S",
+      "’s Bowl"
+     ],
+     [
+      "",
+      "P",
+      " Bowling Center"
+     ]
     ]
    },
    "pool": {
@@ -2733,10 +4531,22 @@
      "Wrong Pocket",
      "He Calls It"
     ],
-    "nouns": [
-     "Chalk",
-     "Cue Ball",
-     "Side Pocket"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Billiards"
+     ],
+     [
+      "",
+      "P",
+      " Pool Hall"
+     ],
+     [
+      "",
+      "P",
+      " Cue Club"
+     ]
     ]
    },
    "arcade": {
@@ -2744,21 +4554,39 @@
      "The Claw Lets Go",
      "High Score, Mum"
     ],
-    "nouns": [
-     "Joystick",
-     "Token",
-     "Pinball",
-     "Claw Machine"
+    "forms": [
+     [
+      "",
+      "P",
+      " Arcade"
+     ],
+     [
+      "",
+      "S",
+      "’s Amusements"
+     ],
+     [
+      "",
+      "P",
+      " Family Fun"
+     ]
     ]
    },
    "lasertag": {
     "hand": [
      "I Got You First"
     ],
-    "nouns": [
-     "Fog Machine",
-     "Laser Beam",
-     "Hiding Place"
+    "forms": [
+     [
+      "",
+      "P",
+      " Laser Tag"
+     ],
+     [
+      "",
+      "S",
+      " Laser Arena"
+     ]
     ]
    },
    "rink": {
@@ -2766,11 +4594,22 @@
      "Bend Your Knees",
      "Everybody Falls"
     ],
-    "nouns": [
-     "Skate",
-     "Snowplow",
-     "Penguin",
-     "Handrail"
+    "forms": [
+     [
+      "",
+      "P",
+      " Ice Rink"
+     ],
+     [
+      "",
+      "S",
+      " Skating Center"
+     ],
+     [
+      "",
+      "P",
+      " Roller Rink"
+     ]
     ]
    },
    "escape": {
@@ -2778,10 +4617,17 @@
      "Try the Bookshelf",
      "Fifty-Nine Minutes"
     ],
-    "nouns": [
-     "Padlock",
-     "Secret Door",
-     "Riddle"
+    "forms": [
+     [
+      "",
+      "P",
+      " Escape Rooms"
+     ],
+     [
+      "The ",
+      "S",
+      " Locked Room"
+     ]
     ]
    },
    "art": {
@@ -2790,11 +4636,29 @@
      "Mostly White Walls",
      "A Nail and a Price"
     ],
-    "nouns": [
-     "Easel",
-     "Picture Frame",
-     "Inkblot",
-     "Canvas"
+    "forms": [
+     [
+      "",
+      "S",
+      " Gallery"
+     ],
+     [
+      "Gallery ",
+      "F",
+      ""
+     ],
+     [
+      "",
+      "P",
+      " Fine Art"
+     ],
+     [
+      "",
+      "S",
+      " & ",
+      "S",
+      " Framing"
+     ]
     ]
    },
    "bar": {
@@ -2812,15 +4676,47 @@
      "The Spare Coat",
      "Mostly Ice"
     ],
-    "nouns": [
-     "Barstool",
-     "Coaster",
-     "Cocktail",
-     "Tumbler",
-     "Ashtray",
-     "Hangover",
-     "Swizzle Stick",
-     "Ice Cube"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Tavern"
+     ],
+     [
+      "",
+      "G",
+      "’s Bar"
+     ],
+     [
+      "The ",
+      "P",
+      " Room"
+     ],
+     [
+      "",
+      "P",
+      " Taproom"
+     ],
+     [
+      "The ",
+      "H",
+      " Lounge"
+     ],
+     [
+      "",
+      "P",
+      " Brewing Co."
+     ],
+     [
+      "",
+      "G",
+      "’s Place"
+     ],
+     [
+      "The ",
+      "H",
+      " Saloon"
+     ]
     ]
    },
    "pub": {
@@ -2838,19 +4734,33 @@
      "The Late Vicar",
      "The Loud Turnip"
     ],
-    "nouns": [
-     "Heron",
-     "Ferret",
-     "Bishop",
-     "Otter",
-     "Haystack",
-     "Blacksmith",
-     "Hedgehog",
-     "Admiral",
-     "Ploughman",
-     "Weasel"
-    ],
-    "the": true
+    "forms": [
+     [
+      "The ",
+      "H",
+      " Arms"
+     ],
+     [
+      "The ",
+      "H",
+      " & Crown"
+     ],
+     [
+      "The ",
+      "H",
+      " & Barrel"
+     ],
+     [
+      "The Old ",
+      "H",
+      ""
+     ],
+     [
+      "The ",
+      "S",
+      " Arms"
+     ]
+    ]
    },
    "club": {
     "hand": [
@@ -2863,11 +4773,27 @@
      "Too Late Now",
      "Same Song"
     ],
-    "nouns": [
-     "Bassline",
-     "Earplug",
-     "Smoke Machine",
-     "Cloakroom"
+    "forms": [
+     [
+      "Club ",
+      "F",
+      ""
+     ],
+     [
+      "The ",
+      "H",
+      " Club"
+     ],
+     [
+      "",
+      "P",
+      " Ballroom"
+     ],
+     [
+      "Studio ",
+      "S",
+      ""
+     ]
     ]
    },
    "garden": {
@@ -2881,11 +4807,22 @@
      "Bring a Sweater",
      "Elbows & Pretzels"
     ],
-    "nouns": [
-     "Pretzel",
-     "Picnic",
-     "Bench",
-     "Tankard"
+    "forms": [
+     [
+      "",
+      "S",
+      "’s Beer Garden"
+     ],
+     [
+      "The ",
+      "P",
+      " Garden"
+     ],
+     [
+      "",
+      "P",
+      " Biergarten"
+     ]
     ]
    }
   },

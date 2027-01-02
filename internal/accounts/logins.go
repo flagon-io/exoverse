@@ -310,7 +310,7 @@ func (s *Service) expect(ctx context.Context, name string) (a *Account, err erro
 }
 
 // Seed has an account that is always there while somebody works on the game: name:email:password. How good the password is doesn't matter,
-// which is why the settings refuse this anywhere else.
+// which is why the settings refuse this anywhere else. It is grown up, and never asked when it was born, also one that was there before.
 func (s *Service) Seed(ctx context.Context, all string) error {
 	name, rest, _ := strings.Cut(all, ":")
 	email, word, _ := strings.Cut(rest, ":")
@@ -332,7 +332,7 @@ func (s *Service) Seed(ctx context.Context, all string) error {
 			SET email = excluded.email, password = excluded.password, confirmed_at = now()`, a.ID, email, word); err != nil {
 			return err
 		}
-		if _, err := s.db.Q(ctx).Exec(ctx, "UPDATE accounts.accounts SET renew = false WHERE id = $1", a.ID); err != nil {
+		if _, err := s.db.Q(ctx).Exec(ctx, "UPDATE accounts.accounts SET renew = false, aged = true WHERE id = $1", a.ID); err != nil {
 			return err
 		}
 		if host, err := s.Host(ctx); err != nil || host == nil && s.cfg.Admin == "" {
