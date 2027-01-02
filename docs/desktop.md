@@ -22,14 +22,27 @@ What is missing: an installer, a signature, updates, and a try on a Mac and on L
 
 ## Whether to draw it without a browser
 
-The app uses the engine of a browser, so by itself it is no quicker than one. The question is what a renderer of our own in Rust ([wgpu](https://wgpu.rs)) would save. It can save what three.js does on the processor, and most of what Direct3D and the browser's translation to it take in the browser's process for graphics. It can't save the work of the chip, nor what the game itself does.
+**No** (the user, January 1, 2027), after measuring how much a renderer of our own in Rust ([wgpu](https://wgpu.rs)) could save at most. It was never written: what it could win is too little on the small chip, and the same time spent on our own code helps the browser as well.
 
-**How much that is hasn't been measured properly yet.** A first try on January 1, 2027 ran while another session had the processor at its limit, and its numbers differed by a factor of two from one minute to the next, so they aren't here. To do, on the UHD 770 and a computer that does nothing else:
+Measured on January 1, 2027 in a dense street of San Francisco, outdoors by day, with vsync off, in a Chrome without a window. The page said which chip it was. Milliseconds for a picture, one number for each round:
 
-1. What the page, the process for graphics and the chip each take for a picture, in a room and in a dense street.
-2. The same block with the same ink and shadows in both renderers. Twice as quick, the slowest one in a hundred pictures as well, and it is worth keeping two of them for good; less than half again as quick, and it isn't.
+| | UHD 770, 1210 by 684, step 3 of the ladder | RTX 4090, 1424 by 805, step 0 |
+|---|---|---|
+| The whole game | 14.2, 16.0, 13.2; later 15.7, 17.4, 17.7 | 20.7, 19.7, 12.6 |
+| The same picture again and again, without the game | 12.8, 12.9, 12.9; later 12.8, 13.7, 13.7 | 10.6, 13.6, 10.6 |
+| The chip is busy in the whole game | 13.1 to 15.4 | 2.1 to 2.7 |
+| three.js and our pen on the processor, the usual picture | 3.7 to 4.2; later 5.1 to 6.4 | 8.2, 7.9, 4.3 |
 
-**Three.js stays** until there is a compelling reason against it (the user, January 1, 2027), also if the app gets a renderer of its own.
+- **On the small chip the chip is the limit.** It needs some 13 ms for the picture alone, all of that time busy, and the whole game hardly takes longer. A renderer that gives it the same work can't be quicker than that. Even the slowest round would become 1.4 times as quick, and we wanted at least 1.5.
+- **What the browser adds on the chip is next to nothing:** two pictures at a time take twice as long as one.
+- **On the large card the page is the limit.** In the quietest round three.js and the pen took 4.3 of 12.6 ms, so without them it would be 1.5 times as quick at most.
+- **More than half of what the page does is our own code.** In a profile on the small chip: drawing 42%, finding out which houses are hidden 23%, traffic 11%.
+
+How far to trust it: other programs were running, and the rounds of the whole game differ by more than a tenth. Only those of the picture alone on the small chip agree. That wgpu gives the chip the same work is assumed and wasn't tried. The slowest one in a hundred pictures took 31 to 63 ms on the small chip. The picture alone has such stops too, and why wasn't found out.
+
+It was measured with what is in `desktop/street-test/measure`: a build with `hook.patch`, `serve.mjs` for a server of its own, `series.sh` for the rounds, `table.mjs` and `who.mjs` to read them.
+
+**Three.js stays** until there is a compelling reason against it (the user, January 1, 2027).
 
 ## On Steam
 

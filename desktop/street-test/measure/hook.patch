@@ -1,0 +1,35 @@
+diff --git a/web/play/src/engine/render/pace.ts b/web/play/src/engine/render/pace.ts
+index 112b810..7d79387 100644
+--- a/web/play/src/engine/render/pace.ts
++++ b/web/play/src/engine/render/pace.ts
+@@ -28,6 +28,8 @@ export function startPace({ worth, at = 0, go }: Pace) {
+   let climbed = false
+   let left = false // to itself, as nothing helps
+   const move = (to: number) => { step = to; bad = good = 0; settling = SETTLE; go(step) }
++  const pinned = (globalThis as { pin_?: number }).pin_
++  if (pinned !== undefined) { go(pinned); return () => {} }
+   return (ms: number) => {
+     if (settling > 0) return void (settling -= ms)
+     all.push(ms)
+diff --git a/web/play/src/engine/render/pen.ts b/web/play/src/engine/render/pen.ts
+index a4f309d..52a506e 100644
+--- a/web/play/src/engine/render/pen.ts
++++ b/web/play/src/engine/render/pen.ts
+@@ -386,6 +386,9 @@ export function startPen(renderer: T.WebGLRenderer, { whole = false } = {}) {
+     arrival: (say: string): Arrival => (good > 1 && !programs.waiting() ? { share: 1, say, safe: true } : { share: 0.8, say, safe: false }),
+     /** Says whether all of it was there. air: 1 under a sky that can be printed. dark: from 0 by day to 1. reach: how far things are, in feet, where the ink starts to fade. */
+     draw(world: T.Scene, camera: T.PerspectiveCamera, dark: number, reach: number, rush = 0, inside = 0, air = 0) {
++      const probe = (globalThis as { probe_?: { pen(ms: number): void; last: unknown } }).probe_
++      if (probe) probe.last = { renderer, world, camera, again: () => this.draw(world, camera, dark, reach, rush, inside, air) }
++      const began_ = performance.now()
+       renderer.getDrawingBufferSize(size)
+       if (target.samples !== quality.samples) { target.samples = quality.samples; target.dispose() }
+       if (target.width !== size.x || target.height !== size.y) for (const t of [target, ways, edges, inked]) t.setSize(size.x, size.y)
+@@ -424,6 +427,7 @@ export function startPen(renderer: T.WebGLRenderer, { whole = false } = {}) {
+         if (programs.lacks() && (whole || (!good && performance.now() - since < STAYS))) return void renderer.compile(scene, flat)
+         renderer.render(scene, flat)
+       })
++      probe?.pen(performance.now() - began_)
+       if (all && !good++ && whole) renderer.domElement.style.opacity = ''
+       return all
+     },

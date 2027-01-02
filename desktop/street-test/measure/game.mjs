@@ -1,0 +1,137 @@
+// Measures the game itself in a street. node game.mjs <intel|nvidia> <step of the ladder> <lat,lon> <lat,lon to look at> <folder> [walk]
+// Needs a server of a build with hook.patch on GAME (http://127.0.0.1:3700). Nothing of where it stood is written down.
+import { execFileSync, spawn } from 'node:child_process'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { createInterface } from 'node:readline'
+const [card, step, from, to, out, how] = process.argv.slice(2)
+const GAME = process.env.GAME ?? 'http://127.0.0.1:3700', PORT = 9555, SECONDS = +(process.env.MEASURE ?? 10)
+process.loadEnvFile(process.env.ENV_FILE)
+mkdirSync(out, { recursive: true })
+const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000))
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${process.env.PROFILE ?? mkdtempSync(join(out, 'profile-'))}`, '--mute-audio', '--no-first-run', '--enable-automation', '--enable-gpu', '--use-angle=d3d11', '--window-size=1424,805', '--disable-frame-rate-limit', '--disable-gpu-vsync', '--enable-precise-memory-info', card === 'intel' ? '--force_low_power_gpu' : '--force_high_performance_gpu', 'about:blank'], { stdio: 'ignore' })
+const ps = spawn('powershell', ['-NoProfile', '-File', join(import.meta.dirname, 'snap.ps1')], { stdio: ['pipe', 'pipe', 'inherit'] })
+const lines = createInterface({ input: ps.stdout })[Symbol.asyncIterator]()
+const snap = async (pids) => { ps.stdin.write(pids.join(' ') + '\n'); return JSON.parse((await lines.next()).value) }
+async function line(url) {
+  const ws = new WebSocket(url); await new Promise((r) => (ws.onopen = r))
+  let n = 0; const waits = new Map(), on = new Map()
+  ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { waits.get(d.id)?.(d); waits.delete(d.id) } else on.get(d.method)?.(d.params) }
+  const cdp = (method, params = {}, ms = 60000) => new Promise((ok, no) => { const id = ++n; const t = setTimeout(() => no(new Error(method + ' timed out')), ms); waits.set(id, (d) => { clearTimeout(t); d.error ? no(new Error(d.error.message)) : ok(d.result) }); ws.send(JSON.stringify({ id, method, params })) })
+  return { cdp, on }
+}
+const answer = { card, step: +step, how }
+try {
+  let list
+  for (let i = 0; i < 40 && !list; i++) { await sleep(0.25); list = await fetch(`http://127.0.0.1:${PORT}/json`).then((r) => r.json()).catch(() => null) }
+  const { cdp, on } = await line(list.find((t) => t.type === 'page').webSocketDebuggerUrl)
+  const whole = await line((await fetch(`http://127.0.0.1:${PORT}/json/version`).then((r) => r.json())).webSocketDebuggerUrl)
+  const js = async (e) => { const r = await cdp('Runtime.evaluate', { expression: `(async()=>{${e}})()`, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? 'js'); return r.result.value }
+  const logs = []
+  on.set('Runtime.exceptionThrown', (p) => logs.push(p.exceptionDetails.exception?.description?.slice(0, 300) ?? p.exceptionDetails.text))
+  on.set('Runtime.consoleAPICalled', (p) => p.type === 'error' && logs.push(p.args.map((a) => a.value ?? a.description).join(' ').slice(0, 300)))
+  await cdp('Page.enable'); await cdp('Runtime.enable')
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1424, height: 805, deviceScaleFactor: 1, mobile: false })
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `globalThis.pin_=${step};` + (await import('node:fs')).readFileSync(join(import.meta.dirname, 'probe.js'), 'utf8') })
+  const go = async (p) => { await cdp('Page.navigate', { url: GAME + p }); await sleep(1.5) }
+  const [who, , password] = process.env.DEV_ACCOUNT.split(',')[0].split(':')
+  await go('/credits')
+  const signed = await js(`const r = await fetch('/api/signin',{method:'POST',headers:{'content-type':'application/json'},body:${JSON.stringify(JSON.stringify({ who, password }))}}); return r.status`)
+  if (signed >= 300) throw new Error('sign in: ' + signed)
+  // where one's own home is stays in here: a walker stands so many squares of the map away from it
+  const id = await js(`const m = await (await fetch('/api/me')).json(); return m.id ?? m.account?.id`)
+  const [tile, turn] = execFileSync('docker', ['exec', 'exoverse-dev-db', 'psql', '-U', 'exoverse', '-d', 'exoverse', '-Atc', `select tile, turn from world.blueprints b join world.homes h on h.blueprint=b.id where h.account='${id}'`]).toString().trim().split('|')
+  const home = tile.split(/[^0-9]+/).filter(Boolean).slice(-2).map(Number)
+  const RAD = Math.PI / 180, N = 65536
+  const turned = (d, [u, v]) => { const [c, s] = [Math.cos(d * RAD), Math.sin(d * RAD)]; return [u * c - v * s, u * s + v * c] }
+  const scale = (lat) => { const [e2, a] = [0.00669438, 20925646.3]; const w = 1 - e2 * Math.sin(lat * RAD) ** 2; return [((a * Math.cos(lat * RAD)) / Math.sqrt(w)) * RAD, ((a * (1 - e2)) / w ** 1.5) * RAD] }
+  const [p, q] = [from, to].map((t) => { const [lat, lon] = t.split(',').map(Number); return { lat, lon } })
+  const t = [Math.floor(((p.lon + 180) / 360) * N), Math.floor(((1 - Math.asinh(Math.tan(p.lat * RAD)) / Math.PI) / 2) * N)]
+  const f = { lat: Math.atan(Math.sinh(Math.PI * (1 - (2 * t[1]) / N))) / RAD, lon: (t[0] / N) * 360 - 180 }
+  const plan = (at) => { const [kx, ky] = scale(f.lat); return turned(-turn, [(at.lon - f.lon) * kx, (f.lat - at.lat) * ky]) }
+  const [a, c] = [plan(p), plan(q)]
+  const w = { at: { e: t[0] - home[0], s: t[1] - home[1], x: a[0], z: a[1] }, w: { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, spare: 0, grounded: true }, yaw: Math.atan2(-(c[0] - a[0]), -(c[1] - a[1])), pitch: 0 }
+  await js(`localStorage['house:walker']=${JSON.stringify(JSON.stringify(w))}; localStorage['house:times']=JSON.stringify({'house:walker':Date.now()+1e7}); localStorage['house:wishes']=JSON.stringify({...JSON.parse(localStorage['house:wishes']??'{}'),hours:'day',weather:'clear',sharp:true}); sessionStorage['house:mode']='"walk"'`)
+  await go('/')
+  for (let i = 0; i < 60; i++) { await sleep(1); if (await js(`return !!(probe_.last && probe_.count > 100)`)) break }
+  answer.chip = await js(`const gl=probe_.last.renderer.getContext(); const x=gl.getExtension('WEBGL_debug_renderer_info'); return gl.getParameter(x.UNMASKED_RENDERER_WEBGL)`)
+  const info = (await whole.cdp('SystemInfo.getProcessInfo')).processInfo
+  const gpu = info.find((i) => i.type === 'GPU').id, pages = info.filter((i) => i.type === 'renderer').sort((x, y) => y.cpuTime - x.cpuTime)[0].id
+  // until all of the street is there, and nobody else fills the processor
+  answer.runs = []
+  const mine = (b, a) => Object.entries(b.threads).reduce((n, [k, v]) => n + v - (a.threads[k] ?? 0), 0)
+  let quiet = 0, before = await snap([gpu, pages]), waited = 0
+  while (quiet < 3 && waited < +(process.env.PATIENCE ?? 60)) {
+    await sleep(3); waited += 3
+    const now = await snap([gpu, pages]), ms = now.at - before.at
+    const own = Object.entries(now.threads).filter(([k]) => k.startsWith(pages + '/')).map(([k, v]) => (v - (before.threads[k] ?? 0)) / ms).sort((x, y) => y - x)
+    const workers = own.slice(1).reduce((x, y) => x + y, 0), others = (now.others - before.others) / (now.at3 - before.at3) - mine(now, before) / ms
+    quiet = workers < 0.35 ? quiet + 1 : 0; before = now
+    if (process.env.SAY) console.log('waiting', waited, 'workers', workers.toFixed(2), 'others', others.toFixed(2))
+  }
+  answer.calm = quiet >= 3
+  const shot = await cdp('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(out, `${card}-${step}.png`), Buffer.from(shot.data, 'base64'))
+  const at = (s, k) => s[Math.min(s.length - 1, Math.floor(s.length * k))]
+  // Only while nobody else fills the processor: waits for that, and does it again if somebody began in the middle of it
+  const MOST = +(process.env.MOST ?? 6), until = Date.now() + 1000 * +(process.env.LONGEST ?? 240)
+  const busy = async () => { const a = await snap([gpu, pages]); await sleep(1.5); const b = await snap([gpu, pages]); return (b.others - a.others) / (b.at3 - a.at3) - mine(b, a) / (b.at - a.at) }
+  const measure = async (name, setup, undo) => {
+    for (;;) {
+      while (Date.now() < until && await busy() > MOST) await sleep(2)
+      const o = await once(name, setup, undo)
+      o.quiet = o.othersCores <= MOST
+      if (o.quiet || Date.now() > until) { answer.runs.push(o); console.log(JSON.stringify(o)); return }
+      console.log(JSON.stringify({ thrown: o.name, others: o.othersCores }))
+    }
+  }
+  const once = async (name, setup, undo = '') => {
+    await js(setup); await sleep(1.5)
+    await js(`probe_.frames=[]; probe_.chip=[]; probe_.shades=0; probe_.on=true`)
+    const n0 = js(`return probe_.count`), s0 = await snap([gpu, pages]); const c0 = await n0
+    await sleep(SECONDS)
+    const n1 = js(`return probe_.count`), s1 = await snap([gpu, pages]); const c1 = await n1
+    const r = await js(`probe_.on=false; const i=probe_.last.renderer; return {frames:probe_.frames,shades:probe_.shades,chip:probe_.chip,size:[i.domElement.width,i.domElement.height],samples:null,heap:performance.memory.usedJSHeapSize/1048576}`)
+    await js(undo || 'return 0')
+    const n = c1 - c0, ms = s1.at - s0.at
+    const d = Object.entries(s1.threads).map(([k, v]) => [k, (v - (s0.threads[k] ?? 0)) / n]).filter(([, v]) => v > 0.02).sort((x, y) => y[1] - x[1])
+    const of = (pid) => d.filter(([k]) => k.startsWith(pid + '/')).map(([, v]) => +v.toFixed(2))
+    const engines = {}
+    for (const [k, v] of Object.entries(s1.chip)) { const gone = v - (s0.chip[k] ?? 0); if (gone > 5) { const [, pid, luid, type] = /pid_(\d+)_luid_0x\w+_0x(\w+)_.*engtype_(.*)/.exec(k); const e = `${+pid === gpu ? 'chrome' : 'others'} ${type} ${luid}`; engines[e] = +((engines[e] ?? 0) + gone / (s1.at3 - s0.at3) * ms / n).toFixed(2) } }
+    const col = (i) => r.frames.map((x) => x[i]).sort((x, y) => x - y)
+    const say = (s) => ({ mean: +(s.reduce((x, y) => x + y, 0) / s.length).toFixed(2), median: +at(s, 0.5).toFixed(2), p99: +at(s, 0.99).toFixed(2) })
+    const g = [...r.chip].sort((x, y) => x - y)
+    const o = { name, pictures: n, ms: +(ms / n).toFixed(2), frame: say(col(0)), page: say(col(1)), pen: say(col(2)), timer: g.length ? say(g) : null, mainThread: of(pages)[0], otherPage: +of(pages).slice(1).reduce((x, y) => x + y, 0).toFixed(2), gpuProcess: of(gpu), engines, othersCores: +((s1.others - s0.others) / (s1.at3 - s0.at3) - mine(s1, s0) / ms).toFixed(2), size: r.size, shadows: +(r.shades / r.frames.length).toFixed(2), heap: Math.round(r.heap), memory: s1.memory, video: Object.values(s1.video) }
+    return o
+  }
+  const want = (w) => (process.env.ONLY ?? 'game,bare,timed,alone,alonetimed').split(',').includes(w)
+  const rounds = +(process.env.ROUNDS ?? 1)
+  const shade = [2, 2, 4, 4, 4, 6][step]
+  for (let i = 0; i < rounds; i++) {
+    const hud = `const s=document.createElement('style'); s.id='bare_'; s.textContent='body *{visibility:hidden!important} canvas[data-engine]{visibility:visible!important}'; document.head.append(s);`
+    if (want('game')) await measure('game', 'probe_.time=false')
+    if (want('bare')) await measure('game without the HTML', hud, `document.getElementById('bare_').remove()`)
+    if (want('timed')) await measure('game without the HTML, timed', hud + 'probe_.time=true', `probe_.time=false; document.getElementById('bare_').remove()`)
+    if (want('alone')) await measure('picture alone', hud + `probe_.alone=${shade}`, `probe_.alone=0; document.getElementById('bare_').remove()`)
+    if (want('twice')) await measure('two pictures alone', hud + `probe_.times=2; probe_.alone=${shade}`, `probe_.times=1; probe_.alone=0; document.getElementById('bare_').remove()`)
+    if (want('alonetimed')) await measure('picture alone, timed', hud + `probe_.time=true; probe_.alone=${shade}`, `probe_.time=false; probe_.alone=0; document.getElementById('bare_').remove()`)
+    if (want('paced')) await measure('picture alone, after 9 ms of work', hud + `probe_.time=true; probe_.spin=9; probe_.alone=${shade}`, `probe_.time=false; probe_.spin=0; probe_.alone=0; document.getElementById('bare_').remove()`)
+    // hardly any dots: what is left is the processor, and the corners
+    if (want('tiny')) await measure('picture alone, 1% of the dots', hud + `probe_.alone=${shade}; probe_.was=probe_.last.renderer.getPixelRatio(); probe_.last.renderer.setPixelRatio(0.1)`, `probe_.alone=0; probe_.last.renderer.setPixelRatio(probe_.was); document.getElementById('bare_').remove()`)
+  }
+  if (how === 'walk') {
+    const press = (type) => cdp('Input.dispatchKeyEvent', { type, code: 'KeyW', key: 'w', windowsVirtualKeyCode: 87 })
+    await press('keyDown'); await measure('walking', 'return 0'); await press('keyUp')
+  }
+  if (process.env.PROFILE_CPU) {
+    await cdp('Profiler.enable'); await cdp('Profiler.setSamplingInterval', { interval: 200 }); await cdp('Profiler.start'); await sleep(8)
+    const { profile } = await cdp('Profiler.stop'); writeFileSync(join(out, `${card}-${step}.cpuprofile`), JSON.stringify(profile))
+  }
+  answer.info = await js(`const i=probe_.last.renderer.info; i.autoReset=false; probe_.alone=1e9; await new Promise((r)=>setTimeout(r,300)); i.reset(); const n=probe_.count; await new Promise((r)=>setTimeout(r,500)); const same=probe_.count-n; probe_.alone=0; i.autoReset=true; return {timer:[!!probe_.x,probe_.asked,probe_.broken],calls:Math.round(i.render.calls/same),triangles:Math.round(i.render.triangles/same),geometries:i.memory.geometries,textures:i.memory.textures,programs:i.programs.length}`)
+  // what it drew alone has to be what the game drew
+  const look = async (n) => { const { data } = await cdp('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(out, `${card}-${step}-${n}.png`), Buffer.from(data, 'base64')) }
+  await js(`probe_.alone=4`); await sleep(0.5); await look('alone'); await js(`probe_.alone=0`); await sleep(0.5); await look('game')
+  answer.logs = logs
+  console.log(JSON.stringify({ calm: answer.calm, chip: answer.chip, info: answer.info, logs }))
+  await whole.cdp('Browser.close').catch(() => {})
+} catch (e) { console.error(e) } finally { ps.stdin.end(); setTimeout(() => { try { execFileSync('taskkill', ['/PID', String(chrome.pid), '/T', '/F'], { stdio: 'ignore' }) } catch {} process.exit() }, 800) }
+writeFileSync(join(out, `${card}-${step}-${Date.now()}.json`), JSON.stringify(answer, null, 1))
