@@ -1068,7 +1068,7 @@ main:has(.hud[data-film]) :is(.aim, .sees) { display: none; }
 .pinboard footer li > button:hover, .pinboard footer li > button[aria-pressed='true'] { background: var(--field); translate: none; }
 @media (max-width: 760px) { .pinboard footer { flex-direction: column; } }
 /* ---------- comics: the shelf, and one in one's hands ---------- */
-:root { --comic-ink: #0d0a1c; --comic-key: #f1f2ff; --comic-on: var(--goo); --comic-dim: var(--dim); --comic-line: var(--rule); --comic-hand: var(--hand), 'Comic Sans MS', sans-serif; --comic-loud: var(--display); --comic-room: 330px; }
+:root { --comic-ink: #0d0a1c; --comic-key: #f1f2ff; --comic-on: var(--goo); --comic-dim: var(--dim); --comic-line: var(--rule); --comic-hand: var(--hand), 'Comic Sans MS', sans-serif; --comic-loud: var(--display); }
 em.new { padding: 3px 8px; font: italic 700 15px/1 var(--display); color: #14240c; background: var(--goo); border: 2px solid var(--line); rotate: -4deg; }
 .issues { display: grid; gap: 34px; }
 .issues h2 { margin: 0 0 18px; font-size: 40px; font-style: italic; }
@@ -1084,11 +1084,14 @@ em.new { padding: 3px 8px; font: italic 700 15px/1 var(--display); color: #14240
 .issues li li { padding: 8px 12px; color: #2b2540; background: #fbf3dd; border: 2px dashed #cbbf9f; }
 .issues li > p b { color: var(--ink); }
 .issues li li b { display: block; }
-.reading { display: grid; gap: 14px; }
+/* the book is as large as its window has room for, with its buttons, and not as large as the screen has */
+.window > section:has(> .reading) { container-type: size; padding-block: 20px; }
+.reading { --comic-room: 212px; display: grid; gap: 14px; }
+@media (width >= 48rem) { .reading > .comic { max-width: calc((100cqh - var(--comic-room)) * 1.6); } }
 .reading > * { justify-self: center; }
 .reading > .shelved { justify-self: start; background: none; border-color: transparent; }
 /* on a wide screen the way back stands next to the book and not above it, so that the book is as large as it can be */
-@media (min-width: 1000px) and (min-aspect-ratio: 3/2) { :root { --comic-room: 270px; } .reading { position: relative; } .reading > .shelved { position: absolute; left: 0; top: 0; z-index: 1; } }
+@media (min-width: 1000px) and (min-aspect-ratio: 3/2) { .reading { --comic-room: 152px; position: relative; } .reading > .shelved { position: absolute; left: 0; top: 0; z-index: 1; } }
 .reading .comic-text { justify-self: start; max-width: 100%; margin-top: 18px; font-size: 18px; }
 .reading .comic-text p { color: inherit; }
 .comic-told, .comic-said, .comic-block, .comic-tag, .comic-before, .comic-blank p { margin: 0; color: var(--comic-ink); }
@@ -2127,6 +2130,10 @@ canvas[data-grip] { cursor: grab; touch-action: none; }
 canvas[data-held] { cursor: grabbing; }
 .full:has(.explore) .credit { right: 184px; }
 .full:has(.explore[data-off]) .credit { display: none; }
+/* past the earth it goes on in the chart */
+.explore .chart { position: absolute; inset: 0 0 0 320px; display: block; }
+.explore .chart .bigmap { position: absolute; inset: 0; }
+.explore .chart .aimed { bottom: 92px; }
 .explore .dial { position: absolute; right: 16px; bottom: 24px; display: grid; grid-template: repeat(3, 40px) / 40px 64px 40px; place-items: center; padding: 6px; background: var(--veil); border: 1px solid var(--rule); border-radius: 50%; }
 .explore .dial button { width: 40px; height: 40px; min-width: 0; min-height: 0; padding: 0; font: 700 21px/1 var(--display); background: none; border: 0; border-radius: 50%; }
 .explore .dial button:hover { background: var(--field); }
@@ -2197,6 +2204,7 @@ canvas[data-held] { cursor: grabbing; }
   .explore .dial .n { grid-area: auto; }
   .explore .tour, .explore .drawing { left: calc(50% + 95px); }
   .explore .coming { padding-left: 270px; }
+  .explore .chart { left: 270px; }
   .explore .about { top: 70px; bottom: 90px; width: 290px; overflow-y: auto; }
   .explore .bringing { top: 10px; bottom: 10px; max-height: none; z-index: 1; }
   .full:has(.explore) .credit { right: 16px; bottom: 3px; }
@@ -2209,6 +2217,9 @@ canvas[data-held] { cursor: grabbing; }
   .full:has(.explore) .credit { right: auto; left: 0; width: 100%; bottom: 4px; text-align: center; }
   .explore .tour { left: 50%; bottom: 30px; grid-template-columns: 48px min(210px, 100vw - 130px) 48px; }
   .explore .coming { padding-left: 0; }
+  .explore .chart { left: 0; }
+  .explore .chart .zooms { top: 150px; }
+  .explore .chart .ladder { display: none; }
   .explore .set { top: auto; bottom: 94px; right: auto; left: 12px; padding: 0; }
   /* two fingers turn and tilt it: only north is left */
   .explore .dial { right: 12px; bottom: 90px; grid-template: 60px / 60px; padding: 0; }

@@ -123,6 +123,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 
 ## Towns and shops
 
+- [ ] **Shops in buildings that only bridge the ground:** their fronts go on a wall that stands on it now. Still to find is the one where it was seen, *Quintero & Oberholt Coffee*, and to look at the gift shop at the foot of a tower up close
 - [ ] **Bowling, what is left** (one can play since December 2026, [how it works](docs/progression.md#bowling)):
   1. **The place:** a snack bar out of `barroom.ts`, hours of its own, and league night on one evening of the week. Your own ball can be bought, and the shoes are never quite your size
   2. **Together:** friends share a lane and take turns. It is the smallest round there is, so it is a good first test of rounds and lobbies before the universes that are games. Whoever is near sees your game already, each on a lane of their own
@@ -137,6 +138,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 
 ## Famous places
 
+- [ ] **The rest of Washington by hand:** the White House is only what the map says of it, box by box, and so is the museum next to the Library of Congress. They are on the way of the story, and everybody looks at them
 - [ ] **Every sight after dark.** The world runs on real time, so half of all visits are at night: each needs floodlights, lamps along its paths and lit rooms, looked at by eye at midnight
 - [ ] **Ten more wonders by hand, and then no more** (asked for by the user on 2026-12-28: "a reasonable amount", "Taj Mahal, that kinda shit"). One at a time, each to walk into, each with one thing that only it has, and each leaving parts for the kit below. The first five complete the "new seven wonders", of which the Colosseum and Christ the Redeemer are there:
   1. **Taj Mahal:** the long water with the building in it, and the light that changes over the day. Leaves domes and minarets
@@ -158,6 +160,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 
 ## Space and universes
 
+- [ ] **The Last Stop, what is left:** the railway, the swings and the cups of its fair to ride on and not only to look at, as the wheel already is. And an edge: one can walk off its map (`rules/places/bounds.ts` has what it takes)
 - [ ] **Exo,** the planet past the edge: its city Allhours, [its stores and its bar](docs/progression.md#exo) and the way there are in the game. Still to come: the **Field Guide** for everything after it
 - [ ] **Universes that are games of their own:** first karaoke, with public, group and invited rooms and real voices, through [real microphones](docs/worlds.md); then a hunt in the dark, one against the others, of our own design. Before them: rounds, lobbies and voice, built once for all of them. Needs friends and groups
 - [ ] **Six homeworlds get a real town,** to the measure of [what a town should be](docs/worlds.md#what-a-town-should-be), in this order:
