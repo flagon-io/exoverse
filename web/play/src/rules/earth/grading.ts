@@ -294,12 +294,15 @@ export function onFlat(f: Flat, a: number, b: number) {
 }
 /** How far around it the land is another one. */
 export const wayTo = (f: Flat) => Math.max(f.soft, f.up ?? 0, f.easy ?? 0)
+/** Whether any of them has a say about the land at a spot. Most of it lies far from all of them. */
+export function reaches(flat: Flat[], a: number, b: number): boolean {
+  for (const f of flat) { const r = wayTo(f) + f.half + f.deep; if (Math.abs(a - f.x) < r && Math.abs(b - f.z) < r) return true }
+  return false
+}
 const BANK = 7 // feet along for each foot up
 /** Levels the land for some of them. sure: whether it is one of those itself there. much: how far they may go next to one. firm: what the land is level under already, which none of them may touch. */
 export function flatten(h: number, flat: Flat[], a: number, b: number, much = 1, firm: Flat[] = []): { h: number; sure: boolean } {
-  let some = false
-  for (const f of flat) { const r = wayTo(f) + f.half + f.deep; if (Math.abs(a - f.x) < r && Math.abs(b - f.z) < r) { some = true; break } }
-  if (!some) return { h, sure: false }
+  if (!reaches(flat, a, b)) return { h, sure: false }
   const from = (f: Flat) => {
     const [u, v] = f.turn ? turned(0, 0, -f.turn, [a - f.x, b - f.z]) : [a - f.x, b - f.z]
     return Math.hypot(Math.max(0, Math.abs(u) - f.half), Math.max(0, Math.abs(v) - f.deep))

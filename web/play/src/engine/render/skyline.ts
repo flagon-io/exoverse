@@ -3,6 +3,8 @@
  * below that can't be seen and needn't be drawn. It only ever errs by drawing too much: a wall counts where it takes the whole of a slice of
  * the view, or shares it with the one next to it.
  *
+ * It is asked thousands of times in a picture, so no pairs of numbers are made in here that would be thrown away at once.
+ *
  * Walls have to be given the closest first, and each thing is asked about after everything closer than it, and before the rest (`hiding`).
  */
 /** Slices of the whole view around. One is some three dots wide. */
@@ -71,8 +73,8 @@ export function startSkyline() {
     wall(q: ArrayLike<number>, high: number, dx: number, dz: number) {
       const n = q.length / 2
       if (n > xs.length) [xs, zs, ss] = [0, 1, 2].map(() => new Float64Array(n * 2))
-      const [ox, oz] = [dx - ex, dz - ez]
-      let [a, b, atA, atB, at] = [0, 0, 0, 0, 0]
+      const ox = dx - ex, oz = dz - ez
+      let a = 0, b = 0, atA = 0, atB = 0, at = 0
       for (let i = 0; i < n; i++) {
         const x = (xs[i] = q[i * 2] + ox)
         const z = (zs[i] = q[i * 2 + 1] + oz)
@@ -86,16 +88,16 @@ export function startSkyline() {
       }
       // all around somebody, or too narrow to hide anything
       if (b - a > SLICES / 2 || b - a < 0.5) return
-      const [lo, hi] = [Math.ceil(a), Math.floor(b)]
+      const lo = Math.ceil(a), hi = Math.floor(b)
       if (lo > hi) return
       const up = high - ey
       // most of a city stands behind something that is higher already, and then none of it counts
       if (up > 0) {
         let near = Infinity
         for (let i = 0, j = n - 1; i < n; j = i++) {
-          const [ux, uz] = [xs[i] - xs[j], zs[i] - zs[j]]
+          const ux = xs[i] - xs[j], uz = zs[i] - zs[j]
           const k = Math.max(0, Math.min(1, -(xs[j] * ux + zs[j] * uz) / (ux * ux + uz * uz || 1)))
-          const [x, z] = [xs[j] + ux * k, zs[j] + uz * k]
+          const x = xs[j] + ux * k, z = zs[j] + uz * k
           near = Math.min(near, x * x + z * z)
         }
         const most = up / Math.sqrt(near)
@@ -106,8 +108,8 @@ export function startSkyline() {
       for (let i = lo; i <= hi; i++) hit[mod(i)] = Infinity
       for (let i = 0; i < n; i++) {
         const j = i + 1 < n ? i + 1 : 0
-        const [x0, z0, x1, z1] = [xs[i], zs[i], xs[j], zs[j]]
-        let [s, t] = [ss[i], ss[j]]
+        const x0 = xs[i], z0 = zs[i], x1 = xs[j], z1 = zs[j]
+        let s = ss[i], t = ss[j]
         s += Math.round((a + b - 2 * s) / (2 * SLICES)) * SLICES
         t += Math.round((s - t) / SLICES) * SLICES
         const cross = x0 * (z1 - z0) - z0 * (x1 - x0)
@@ -118,26 +120,26 @@ export function startSkyline() {
         }
       }
       for (let i = lo; i < hi; i++) {
-        const [k, l] = [mod(i), mod(i + 1)]
+        const k = mod(i), l = mod(i + 1)
         const h = Math.min(up / hit[k], up / hit[l])
         if (h > over[k]) over[k] = h
       }
       // what it takes of the slices that it doesn't fill
-      const [farA, farB] = [Math.sqrt(xs[atA] * xs[atA] + zs[atA] * zs[atA]), Math.sqrt(xs[atB] * xs[atB] + zs[atB] * zs[atB])]
+      const farA = Math.sqrt(xs[atA] * xs[atA] + zs[atA] * zs[atA]), farB = Math.sqrt(xs[atB] * xs[atB] + zs[atB] * zs[atB])
       if (lo > a) { const k = mod(lo - 1); const from = a - Math.floor(a); if (from <= right[k]) { right[k] = from; rightHigh[k] = Math.min(up / farA, up / hit[mod(lo)]); join(k) } }
       if (hi < b) { const k = mod(hi); const to = b - hi; if (to >= left[k]) { left[k] = to; leftHigh[k] = Math.min(up / farB, up / hit[k]); join(k) } }
     },
     /** Whether all of a box is behind what was put up so far. */
     hides({ x0, z0, x1, z1, high }: Box, dx: number, dz: number): boolean {
-      const [ax, az, bx, bz] = [x0 + dx - ex, z0 + dz - ez, x1 + dx - ex, z1 + dz - ez]
+      const ax = x0 + dx - ex, az = z0 + dz - ez, bx = x1 + dx - ex, bz = z1 + dz - ez
       if (ax <= 0 && bx >= 0 && az <= 0 && bz >= 0) return false
       const up = high - ey
-      const [u, v] = up > 0 ? [Math.max(ax, 0, -bx), Math.max(az, 0, -bz)] : [Math.max(-ax, bx), Math.max(-az, bz)]
+      const u = up > 0 ? Math.max(ax, 0, -bx) : Math.max(-ax, bx), v = up > 0 ? Math.max(az, 0, -bz) : Math.max(-az, bz)
       const steep = up / Math.sqrt(u * u + v * v) + 0.002
       const first = sliceOf(ax, az)
       // what can be seen mostly shows at its first corner
       if (over[mod(Math.floor(first))] < steep) return false
-      let [a, b] = [first, first]
+      let a = first, b = first
       for (let i = 1; i < 4; i++) {
         let s = sliceOf(i < 3 ? bx : ax, i > 1 ? bz : az)
         s += Math.round((first - s) / SLICES) * SLICES

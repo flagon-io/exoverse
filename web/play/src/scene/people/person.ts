@@ -771,23 +771,25 @@ function flowing(o: T.Object3D) {
     last.set(now)
     const turns = legs.map(({ a, b }) => [Math.cos(a), Math.sin(a), Math.cos(a + b), Math.sin(a + b)])
     for (const { at, turn, which, was, faced } of all) {
-      const [p, n] = [at.array, turn?.array]
+      const p = at.array, n = turn?.array
+      // no pairs of numbers for each corner: a street full of people has tens of thousands
       for (const i of which) {
-        const [x, y, z] = [was[i * 3], was[i * 3 + 1], was[i * 3 + 2]]
+        const x = was[i * 3], y = was[i * 3 + 1], z = was[i * 3 + 2]
         const right = smooth(x / 0.5 + 0.5)
         const deep = HIP - y
         const much = smooth(deep / 0.4)
         const low = smooth((deep - KNEE + 0.15) / 0.3)
-        let [q, r, tilt] = [0, 0, 0]
-        for (const [k, l] of legs.entries()) {
+        let q = 0, r = 0, tilt = 0
+        for (let k = 0; k < legs.length; k++) {
+          const l = legs[k]
           const by = k ? right : 1 - right
           if (!by) continue
-          const [ca, sa, cb, sb] = turns[k]
+          const way = turns[k], ca = way[0], sa = way[1], cb = way[2], sb = way[3]
           // around the hip, and what is under the knee around that as well. What stands off the leg lies down on it as it comes up
           const off = z * (1 - 0.4 * Math.min(1, Math.abs(l.a) / 1.4))
-          const [y1, z1] = [HIP + l.up - deep * ca - off * sa, l.z - deep * sa + off * ca]
+          const y1 = HIP + l.up - deep * ca - off * sa, z1 = l.z - deep * sa + off * ca
           const past = deep - KNEE
-          const [y2, z2] = [HIP + l.up - KNEE * ca - past * cb - off * sb, l.z - KNEE * sa - past * sb + off * cb]
+          const y2 = HIP + l.up - KNEE * ca - past * cb - off * sb, z2 = l.z - KNEE * sa - past * sb + off * cb
           q += by * (y1 + (y2 - y1) * low)
           r += by * (z1 + (z2 - z1) * low)
           tilt += by * (l.a + l.b * low)
@@ -795,8 +797,8 @@ function flowing(o: T.Object3D) {
         p[i * 3 + 1] = y + (q - y) * much
         p[i * 3 + 2] = z + (r - z) * much
         if (!n || !faced) continue
-        const [c, s] = [Math.cos(tilt * much), Math.sin(tilt * much)]
-        const [ny, nz] = [faced[i * 3 + 1], faced[i * 3 + 2]]
+        const c = Math.cos(tilt * much), s = Math.sin(tilt * much)
+        const ny = faced[i * 3 + 1], nz = faced[i * 3 + 2]
         n[i * 3 + 1] = ny * c - nz * s
         n[i * 3 + 2] = ny * s + nz * c
       }

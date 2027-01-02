@@ -200,7 +200,9 @@ In milliseconds, before and after, two runs each in turns, at 3440 by 1440 with 
 | Walking, the usual picture | 8.9, 8.0 | 7.0 |
 | The slowest one in a hundred | 23, 20 | 15 |
 
-**What still takes long:** the garbage collector high over a city (up to 29 ms), a drawing that comes back from the worker and is put up (about 10 each), new squares of the far land (4 to 9), and a shop (6). Ships and other indoors have not been measured.
+**Nothing is thrown away in what runs thousands of times a picture.** `const [x, z] = [a, b]` makes a pair, and here the browser really does make it. Twelve seconds of driving or of flying high made 6 GB of that, and now 2.2. So in `joined.ts`, `skyline.ts`, `walk.ts` and the like each number has a name of its own; anywhere else a pair is fine. `GARBAGE=1` with `game.mjs`, and then `garbage.mjs`, says who makes it. One run each on a busy computer, the usual picture: walking 6.9 before and 5.6 after, driving 7.7 and 6.4, high over a city 12.5 and 10.9.
+
+**What still takes long:** the garbage collector high over a city (two pauses of 20 ms in half a minute), a drawing that comes back from the worker and is put up (about 10 each), new squares of the far land (4 to 9), and a shop (6). Ships and other indoors have not been measured.
 
 To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. `AT_HOME=1` begins at home, and `FLY=150,14` goes 150 feet a second, 14 feet up, which only a host may do. `DRIVE=22` goes by car, 22 feet to the left of the line. `FILM=0.25` takes a picture of the page every quarter of a second instead, to look at. Each run says how many processors other programs kept busy (`others`) and how long the same sum took before and after it (`yard`): with more than 7 of them busy, a picture takes a quarter longer and more. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
 

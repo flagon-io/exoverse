@@ -44,7 +44,7 @@ const solid = ({ kind, outline, low, high, device, leaf, own }: Pick<Block, 'kin
 /** open: where there is no ground at all. under: what is dug out beneath the ground, which is still there over it. */
 export type Pits = { open: Point[]; under: Point[][] }
 /** A piece of the world with its own plan: a house on its lot, or a tile of the map. around: what may be in the way near a spot of it. */
-type Lot = { spot: Spot; house?: House; pits?: Pits; near: (x: number, z: number) => boolean; /** wide: for something larger than a car. */ around: (x: number, z: number, wide?: boolean) => Iterable<Solid> }
+type Lot = { spot: Spot; /** Which way it is turned, worked out once. */ way?: { turn: number; c: number; s: number }; house?: House; pits?: Pits; near: (x: number, z: number) => boolean; /** wide: for something larger than a car. */ around: (x: number, z: number, wide?: boolean) => Iterable<Solid> }
 const CELL = 48
 const ROOM = 5
 /** Looks things up by the piece of ground they are on, since nobody bumps into what is in another room. */
@@ -148,9 +148,9 @@ export const landBy = (height: typeof land) => void (land = height)
 function decksAt(x: number, z: number, room = 0, stairs = false) {
   const out: { deck: Deck; spot: Spot; high: number }[] = []
   for (const [name, all] of decks) {
-    const spot = lots.get(name)?.spot
-    if (!spot) continue
-    const [u, v] = local(spot, x, z)
+    const l = lots.get(name)
+    if (!l) continue
+    const { spot } = l, { u, v } = within(l, x, z)
     for (const { deck, x0, x1, z0, z1 } of all) {
       if ((stairs && !deck.stairs) || x0 - room > u || x1 + room < u || z0 - room > v || z1 + room < v) continue
       const { line, over, half } = deck
@@ -169,12 +169,23 @@ export const deckOver = (x: number, z: number) => Math.max(0, ...decksAt(x, z).m
 export const stairsOver = (x: number, z: number) => Math.max(0, ...decksAt(x, z, 0, true).map((d) => d.high))
 
 const local = ({ x, z, turn }: Spot, u: number, v: number): Point => (turn ? turned(0, 0, -turn, [u - x, v - z]) : [u - x, v - z])
+/** The same for one of the lots, without a pair made for it: it is asked about every lot hundreds of times in a picture. Read it before asking again. */
+const found = { u: 0, v: 0 }
+function within(l: Lot, x: number, z: number) {
+  const { spot } = l, a = x - spot.x, b = z - spot.z
+  if (!spot.turn) { found.u = a; found.v = b; return found }
+  if (l.way?.turn !== spot.turn) { const r = (-spot.turn * Math.PI) / 180; l.way = { turn: spot.turn, c: Math.cos(r), s: Math.sin(r) } }
+  const { c, s } = l.way!
+  found.u = a * c - b * s
+  found.v = a * s + b * c
+  return found
+}
 /** The lots around a spot, with the spot as each one's own plan has it. */
 const here = (x: number, z: number) => {
   const out: { l: Lot; p: Point }[] = []
   for (const l of lots.values()) {
-    const p = local(l.spot, x, z)
-    if (l.near(...p)) out.push({ l, p })
+    const { u, v } = within(l, x, z)
+    if (l.near(u, v)) out.push({ l, p: [u, v] })
   }
   return out
 }

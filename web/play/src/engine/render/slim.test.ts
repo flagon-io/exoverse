@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { expect, test } from 'vitest'
 import { FINISHES, finishOf, made, SIZES } from '@/engine/paint/finishes'
-import { slim } from './slim'
+import { around, slim } from './slim'
 import { rect } from '@/rules/home/house'
 import { Solid } from '@/engine/paint/solid'
 
@@ -30,4 +30,17 @@ test('every finish fits into half a number', () => {
     const code = finishOf(name, { size, wear, moss }).code + 2
     expect(T.DataUtils.fromHalfFloat(T.DataUtils.toHalfFloat(code))).toBe(code)
   }
+})
+
+test('puts the same ball around a shape as three.js does', () => {
+  let seed = 5
+  const roll = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 900
+  for (const many of [1, 2, 3, 400]) {
+    const g = new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(Float32Array.from({ length: many * 3 }, roll), 3))
+    const own = around(g)
+    g.computeBoundingSphere()
+    expect(own).toEqual(g.boundingSphere)
+  }
+  const none = new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(new Float32Array(0), 3))
+  expect(around(none)).toEqual(none.boundingSphere)
 })

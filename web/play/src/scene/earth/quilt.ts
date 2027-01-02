@@ -531,9 +531,9 @@ export function startQuilt() {
     soils: () => soils,
     /** What color the bare ground has there. Says whether it is known. */
     soil(lat: number, lon: number, out: Uint8Array, k: number): boolean {
-      for (const z of [14, 13]) {
-        const n = 2 ** z
-        const [u, w] = [((lon + 180) / 360) * n, ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * n]
+      const east = (lon + 180) / 360, south = (1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2
+      for (let z = 14; z > 12; z--) {
+        const n = 2 ** z, u = east * n, w = south * n
         const soil = patches.get(keyOf(z, Math.floor(u), Math.floor(w)))?.soil
         if (!soil) continue
         const i = (Math.floor((w % 1) * SOIL) * SOIL + Math.floor((u % 1) * SOIL)) * 4

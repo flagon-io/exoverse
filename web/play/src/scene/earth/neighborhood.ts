@@ -24,7 +24,7 @@ import { HOME, type House, inside, raise, rect, turned } from '@/rules/home/hous
 import { isBed } from '@/rules/things/garden'
 import { EMPTY, furnish, original, stood } from '@/rules/home/layout'
 import { DRAWING, type Plan, type Point } from '@/rules/home/plan'
-import { agreed, AROUND, type Flat, flatten, type Grade, type Lattice, margin, onFlat, plotOf, terraced, wayTo } from '@/rules/earth/grading'
+import { agreed, AROUND, type Flat, flatten, reaches, type Grade, type Lattice, margin, onFlat, plotOf, terraced, wayTo } from '@/rules/earth/grading'
 import type { Square } from '@/engine/paint/squares'
 import { made } from '@/engine/paint/finishes'
 import { boxesOf, footingOf, propped } from '@/rules/earth/footing'
@@ -349,7 +349,12 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   /** Those that are there, by number: a hill asks for them some hundred thousand times. */
   const quick = new Map<number, Float32Array>()
   const quickly = (i: number, j: number) => (i + 32768) * 65536 + j + 32768
-  const pieceAt = (i: number, j: number) => quick.get(quickly(i, j)) ?? null
+  /** The one that was asked for last, as it mostly is the next one as well. */
+  const latest = { i: NaN, j: NaN, all: null as Float32Array | null }
+  const pieceAt = (i: number, j: number) => {
+    if (i !== latest.i || j !== latest.j) { latest.all = quick.get(quickly(i, j)) ?? null; latest.i = i; latest.j = j }
+    return latest.all
+  }
   /** What the map of the world has, by piece, and how far in it is looked at: as deep as there is something all around, or a square that came sooner would stand out as a block. */
   const [COARSE, coarse_] = [32, new Map<number, Float32Array>()]
   let deep = 0
@@ -377,13 +382,13 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   }
   function coarse(u: number, v: number) {
     guessed = true
-    const [i, j] = [Math.floor(u / PIECE), Math.floor(v / PIECE)]
+    const i = Math.floor(u / PIECE), j = Math.floor(v / PIECE)
     const piece = quickly(i, j)
     let all = coarse_.get(piece)
     if (!all) coarse_.set(piece, (all = new Float32Array((COARSE + 1) ** 2).fill(NaN)))
-    const [a, b] = [(u / PIECE - i) * COARSE, (v / PIECE - j) * COARSE]
-    const [m, n] = [Math.min(COARSE - 1, Math.floor(a)), Math.min(COARSE - 1, Math.floor(b))]
-    const [p, q] = [a - m, b - n]
+    const a = (u / PIECE - i) * COARSE, b = (v / PIECE - j) * COARSE
+    const m = Math.min(COARSE - 1, Math.floor(a)), n = Math.min(COARSE - 1, Math.floor(b))
+    const p = a - m, q = b - n
     const k = n * (COARSE + 1) + m
     return (coarseAt(all, i, j, k) * (1 - p) + coarseAt(all, i, j, k + 1) * p) * (1 - q) + (coarseAt(all, i, j, k + COARSE + 1) * (1 - p) + coarseAt(all, i, j, k + COARSE + 2) * p) * q
   }
@@ -418,13 +423,19 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       coloring = { name, where, x, z, row: 0, soils: new Uint8Array(soil.length), stone: stoneAt(lat, lon), lived: new Map(loaded().map((t) => [nameOf(t.e, t.s), Math.min(1, t.buildings.length / 14)])) }
     }
     const { soils, lived } = coloring
+    const k_ = 1 / (east[0] * south[1] - east[1] * south[0])
+    // how lived in the tile is that the last one was on, as the next one mostly is as well
+    let te = NaN, ts = NaN, much = 0
     for (; coloring.row < SOILS && performance.now() < until; coloring.row++)
       for (let i = 0, k = coloring.row * SOILS * 4; i < SOILS; i++, k += 4) {
-        const [u, v] = over(x + (i + 0.5) * wide, z + (coloring.row + 0.5) * wide)
+        const dx = x + (i + 0.5) * wide - corner[0], dz = z + (coloring.row + 0.5) * wide - corner[1]
+        const u = oe + (dx * south[1] - dz * south[0]) * k_, v = os + (dz * east[0] - dx * east[1]) * k_
         const { lat, lon } = earthAt(earth, u, v)
         if (!theQuilt().soil(lat, lon, soils, k)) { soils[k + 3] = 0; continue }
         // around houses someone waters it
-        soils[k + 3] = 255 * (1 - (lived.get(nameOf(Math.floor(u), Math.floor(v))) ?? 0))
+        const e = Math.floor(u), s = Math.floor(v)
+        if (e !== te || s !== ts) { much = lived.get(nameOf(e, s)) ?? 0; te = e; ts = s }
+        soils[k + 3] = 255 * (1 - much)
       }
     return coloring.row === SOILS
   }
@@ -517,32 +528,40 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   /** The height of the land at any spot before there were streets. */
   const plainOver = (flat: Flat[]) => {
     const per = 1 / (east[0] * south[1] - east[1] * south[0])
+    // the same one each time, so it has to be read before the next is asked for
+    const said = { h: 0, sure: false }
     return (a: number, b: number) => {
-      const [dx, dz] = [a - corner[0], b - corner[1]]
-      return flatten(bare(oe + (dx * south[1] - dz * south[0]) * per, os + (dz * east[0] - dx * east[1]) * per), flat, a, b)
+      const dx = a - corner[0], dz = b - corner[1]
+      const h = bare(oe + (dx * south[1] - dz * south[0]) * per, os + (dz * east[0] - dx * east[1]) * per)
+      if (reaches(flat, a, b)) return flatten(h, flat, a, b)
+      said.h = h
+      return said
     }
   }
   /** And with all that people did to it. */
   const landOver = (flat: Flat[], houses: Flat[], /** A tile whose land is known already, where nothing has changed since. */ by?: Loaded) => {
     const own_ = plainOver(flat)
     const w = by?.worked && by.by === groundOf(by.e, by.s) ? by.worked : null
+    const known = { h: 0, sure: false }, per = 1 / (east[0] * south[1] - east[1] * south[0])
     const plain = (a: number, b: number) => {
       if (!w) return own_(a, b)
       const i = Math.round((a - lattice.x) / CELL) - w.i, j = Math.round((b - lattice.z) / CELL) - w.j
       if (i < 0 || j < 0 || i >= w.across || j >= w.down) return own_(a, b)
       const k = j * w.across + i
-      return { h: w.high[k], sure: !!w.held[k] }
+      known.h = w.high[k]; known.sure = !!w.held[k]
+      return known
     }
     let last: Worked | null = null
     let [le, ls] = [NaN, NaN]
     return (a: number, b: number) => {
       const own = plain(a, b)
-      let [h, much] = [own.h, 0]
+      let h = own.h, much = 0
       if (!own.sure) {
-        const [e, s] = over(a, b).map(Math.floor)
-        if (e !== le || s !== ls) { const t = tiles.get(nameOf(e, s)); last = t && t !== 'coming' ? t.worked : null; [le, ls] = [e, s] }
+        const dx = a - corner[0], dz = b - corner[1]
+        const e = Math.floor(oe + (dx * south[1] - dz * south[0]) * per), s = Math.floor(os + (dz * east[0] - dx * east[1]) * per)
+        if (e !== le || s !== ls) { const t = tiles.get(nameOf(e, s)); last = t && t !== 'coming' ? t.worked : null; le = e; ls = s }
         if (last) {
-          const [i, j] = [Math.round((a - lattice.x) / CELL) - last.i, Math.round((b - lattice.z) / CELL) - last.j]
+          const i = Math.round((a - lattice.x) / CELL) - last.i, j = Math.round((b - lattice.z) / CELL) - last.j
           if (i >= 0 && j >= 0 && i < last.across && j < last.down) {
             const k = j * last.across + i
             much = last.much[k]
@@ -550,7 +569,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
           }
         }
       }
-      return flatten(h, houses, a, b, 1 - much, flat).h
+      return reaches(houses, a, b) ? flatten(h, houses, a, b, 1 - much, flat).h : h
     }
   }
   /** The corners of the land that a tile lies on, with some around it. */
@@ -700,7 +719,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if ([...pieces.values()].some((p) => p !== 'coming')) fresh_ = false
     for (const name of [...pieces.keys()]) {
       const [i, j] = name.split(' ').map(Number)
-      if (Math.abs(i * PIECE - u) > 14 || Math.abs(j * PIECE - v) > 14) { pieces.delete(name); quick.delete(quickly(i, j)) }
+      if (Math.abs(i * PIECE - u) > 14 || Math.abs(j * PIECE - v) > 14) { pieces.delete(name); quick.delete(quickly(i, j)); latest.i = NaN }
     }
     changed()
   }
@@ -750,6 +769,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       if (same && !r.headers.get('X-Rough')) rough_.delete(all)
       pieces.set(name, all)
       quick.set(quickly(i, j), all)
+      latest.i = NaN
       if (r.headers.get('X-From') === 'space') fromSpace.add(all)
       if (r.headers.get('X-Rough')) rough_.add(all)
       // the survey takes its time; until it is here the land is a little coarse
@@ -1180,6 +1200,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   const walls: Loaded['hulls'][number][] = []
   const byFar = (a: { far: number }, b: { far: number }) => a.far - b.far
   const byNear = (a: Asked, b: Asked) => a.near - b.near
+  /** What is asked about just now. Neither this nor any pair of numbers is made anew for each of those thousands. */
+  const box = { x0: 0, z0: 0, x1: 0, z1: 0, high: 0 }
   const root_ = Math.sqrt // a hypot takes many times as long, and there are thousands of them in a picture
   /** Finds out how high everything on a tile ends. The land under it is laid anew now and then, so each tile is asked again after that, one in a picture. */
   function measure(t: Loaded) {
@@ -1216,14 +1238,14 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       const [dx, dz] = [t.root.position.x - x, t.root.position.z - z]
       const gone = left.get(t)
       for (const h of t.hulls) {
-        const [u, v] = [h.mid[0] + dx, h.mid[1] + dz]
+        const u = h.mid[0] + dx, v = h.mid[1] + dz
         if (u * u + v * v > HIDES_TO * HIDES_TO || !within(view, u, v, h.wide)) continue
         const q = h.outline
         let far = 0
         // beyond the same side of the view with every corner
-        let [l, r] = [true, true]
+        let l = true, r = true
         for (let k = 0; k < q.length; k += 2) {
-          const [a, b] = [q[k] + dx, q[k + 1] + dz]
+          const a = q[k] + dx, b = q[k + 1] + dz
           far = Math.max(far, a * a + b * b)
           if (view) { l &&= a * view.lx + b * view.lz < 0; r &&= a * view.rx + b * view.rz < 0 }
         }
@@ -1235,17 +1257,17 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       }
       for (let i = 0; i < t.boxes.length; i++) {
         const b = t.boxes[i]
-        const [hx, hz] = [(b.x1 - b.x0) / 2, (b.z1 - b.z0) / 2]
+        const hx = (b.x1 - b.x0) / 2, hz = (b.z1 - b.z0) / 2
         if (!within(view, b.x0 + hx + dx, b.z0 + hz + dz, hx + hz)) { for (const o of t.pairs[i]) o.userData.hidden = false; continue }
-        const [u, v] = [Math.max(b.x0 + dx, 0, -b.x1 - dx), Math.max(b.z0 + dz, 0, -b.z1 - dz)]
+        const u = Math.max(b.x0 + dx, 0, -b.x1 - dx), v = Math.max(b.z0 + dz, 0, -b.z1 - dz)
         ask(t, i, root_(u * u + v * v), null, 0)
       }
       for (const { squares, high } of t.paint) for (let i = 0; i < squares.length; i++) {
         const s = squares[i]
         if (s.off) continue
-        const [u, v] = [s.at[0] + dx, s.at[1] + dz]
+        const u = s.at[0] + dx, v = s.at[1] + dz
         if (!within(view, u, v, s.far)) continue
-        const [p, q] = [Math.max(0, Math.abs(u) - s.half[0]), Math.max(0, Math.abs(v) - s.half[1])]
+        const p = Math.max(0, Math.abs(u) - s.half[0]), q = Math.max(0, Math.abs(v) - s.half[1])
         if (p > 0 || q > 0) ask(t, i, root_(p * p + q * q), s, high[i])
       }
     }
@@ -1260,7 +1282,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       }
       if (square) {
         const { at, half } = square
-        square.behind = skyline.hides({ x0: at[0] - half[0], z0: at[1] - half[1], x1: at[0] + half[0], z1: at[1] + half[1], high }, t.root.position.x, t.root.position.z)
+        box.x0 = at[0] - half[0]; box.z0 = at[1] - half[1]; box.x1 = at[0] + half[0]; box.z1 = at[1] + half[1]; box.high = high
+        square.behind = skyline.hides(box, t.root.position.x, t.root.position.z)
         continue
       }
       const hidden = near > 0 && skyline.hides(t.boxes[i], t.root.position.x, t.root.position.z)
@@ -1763,7 +1786,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
           mesh.visible = false
           for (const s of squares) {
             s.behind = false
-            const [u, v, until] = [root.position.x + s.at[0] - x, root.position.z + s.at[1] - z, most + s.far]
+            const u = root.position.x + s.at[0] - x, v = root.position.z + s.at[1] - z, until = most + s.far
             s.off = u * u + v * v >= until * until
             if (!s.off) mesh.visible = true
           }
@@ -1777,7 +1800,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
         }
         for (const [m] of t.pairs) {
           const { center, radius } = (m as T.Mesh).geometry.boundingSphere!
-          const [u, w, v] = [cx - hx + center.x - x, bulk.center.y + center.y - eyes.position.y, cz - hz + center.z - z]
+          const u = cx - hx + center.x - x, w = bulk.center.y + center.y - eyes.position.y, v = cz - hz + center.z - z
           const off = Math.sqrt(u * u + w * w + v * v) - radius
           m.userData.far = off > quality.sparse - (m.userData.far ? 20 : 0)
         }
@@ -1925,6 +1948,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       laid.x = laid.z = NaN
       pieces.clear()
       quick.clear()
+      latest.i = NaN
       coarse_.clear()
       levelLand()
       unpin()

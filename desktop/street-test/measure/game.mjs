@@ -145,6 +145,8 @@ try {
     while (Date.now() < until && await busy() > MOST) await sleep(2)
     answer.yard = [await yard()]; const s0 = await snap([gpu, pages])
     const at = await js(`const t = performance.now(); (function marker_() { while (performance.now() - t < 20); })(); probe_.frames = []; probe_.ends = []; probe_.on = true; return t`)
+    // GARBAGE=1: who asks for memory, and how much, that which is thrown away again as well: see garbage.mjs
+    if (process.env.GARBAGE) await cdp('HeapProfiler.startSampling', { samplingInterval: 16384, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true })
     // on foot it looks much the same in the numbers
     if (fast && await js(`return probe_.last.camera.position.y`) < up) throw new Error('it does not fly: is the account a host?')
     if (!fast && !cars) await press('keyDown', 'ShiftLeft', 'Shift', 16); await press('keyDown', 'KeyW', 'w', 87)
@@ -152,6 +154,7 @@ try {
     if (!process.env.FILM) await sleep(+process.env.HITCHES)
     else for (let n = 0; n < +process.env.HITCHES; n++) { const { data } = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); writeFileSync(join(out, `film-${String(n).padStart(2, '0')}.jpg`), Buffer.from(data, 'base64')); await sleep(+process.env.FILM) }
     await press('keyUp', 'KeyW', 'w', 87); await press('keyUp', 'ShiftLeft', 'Shift', 16)
+    if (process.env.GARBAGE) writeFileSync(join(out, `${card}-${step}.garbage.json`), JSON.stringify((await cdp('HeapProfiler.stopSampling', {}, 180000)).profile))
     const pictures = await js(`probe_.on = false; return probe_.frames.map((f) => [f[3], f[0], f[1], f[2]])`)
     const s1 = await snap([gpu, pages]); answer.others = +((s1.others - s0.others) / (s1.at3 - s0.at3) - mine(s1, s0) / (s1.at - s0.at)).toFixed(1)
     answer.yard.push(await yard())
