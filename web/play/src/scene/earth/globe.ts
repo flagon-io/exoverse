@@ -1,7 +1,7 @@
 /** Globes with a drawing on them: flat colors with an ink line around every shore, and bands, spots and craters in the same hand. */
 import { ARC, flames, SPIN, SUNFIRE, TONGUE, TURN } from '@/scene/space/sunfire'
 import * as T from 'three'
-import { air, EARTH, landColor, seaColor } from '@/rules/earth/climate'
+import { HIGH, WIDE } from '@/rules/earth/dots'
 import { type Body, body, type BodyId, onGlobe, SITES } from '@/rules/space/planets'
 import { dice } from '@/rules/base/rough'
 import { still } from './land'
@@ -21,49 +21,16 @@ const textureOf = (c: HTMLCanvasElement) => {
 }
 const INK = '#1d1526'
 
-/** The earth from its real heights: a second of work, done a few milliseconds at a time so that nobody notices. */
-export async function paintEarth(heights: Int16Array, W = 1024, H = 512): Promise<HTMLCanvasElement> {
-  let since = performance.now()
-  const breathe = async () => {
-    if (performance.now() - since < 4) return
-    await new Promise((r) => setTimeout(r, 8))
-    since = performance.now()
-  }
-  const [w, h] = [2048, 1024]
-  const [c, p] = sheet(w, h)
-  const picture = p.createImageData(w, h)
-  const ink = [29, 21, 38]
-  const at = (x: number, y: number) => heights[Math.max(0, Math.min(H - 1, y)) * W + (((x % W) + W) % W)]
-  const high = (x: number, y: number) => {
-    const [u, v] = [(x + 0.5) / 2 - 0.5, (y + 0.5) / 2 - 0.5]
-    const [i, j] = [Math.floor(u), Math.floor(v)]
-    const [a, b] = [u - i, v - j]
-    return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b
-  }
-  const row = Array.from({ length: h }, () => new Float32Array(w))
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) row[y][x] = high(x, y)
-    await breathe()
-  }
-  for (let y = 0; y < h; y++) {
-    const lat = 90 - ((y + 0.5) / h) * 180
-    for (let x = 0; x < w; x++) {
-      const lon = ((x + 0.5) / w) * 360 - 180
-      const m = row[y][x]
-      const here = air(lat, lon)
-      const land = m > 0 || (lat < -78 && m > -500)
-      const color = land ? landColor(here, m) : seaColor(m)
-      const [right, down] = [row[y][(x + 1) % w], row[Math.min(h - 1, y + 1)][x]]
-      const line = Math.abs(lat) < 84 && (m > 0 !== right > 0 || m > 0 !== down > 0)
-      const near = land && m < 24 && here.desert > 1 && here.cold < 60 && !here.ice ? EARTH.shore : color
-      const k = (y * w + x) * 4
-      const paint = line ? ink : near
-      for (let i = 0; i < 3; i++) picture.data[k + i] = paint[i]
-      picture.data[k + 3] = 255
-    }
-    await breathe()
-  }
-  p.putImageData(picture, 0, 0)
+/** The earth from its real heights: a second of work, so somebody else does it (dots.worker.ts). */
+export async function paintEarth(heights: Int16Array<ArrayBuffer>): Promise<HTMLCanvasElement> {
+  const w = new Worker(new URL('./dots.worker.ts', import.meta.url), { type: 'module' })
+  const dots = await new Promise<Uint8ClampedArray<ArrayBuffer>>((done, fail) => {
+    w.onmessage = ({ data }: MessageEvent<Uint8ClampedArray<ArrayBuffer>>) => done(data)
+    w.onerror = (e) => fail(new Error(e.message || 'its worker did not start'))
+    w.postMessage(heights, [heights.buffer])
+  }).finally(() => w.terminate())
+  const [c, p] = sheet(WIDE, HIGH)
+  p.putImageData(new ImageData(dots, WIDE, HIGH), 0, 0)
   return c
 }
 

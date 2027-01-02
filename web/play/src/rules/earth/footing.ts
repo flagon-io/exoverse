@@ -94,11 +94,14 @@ export const boxesOf = (house: House, at: { x: number; z: number; turn: number }
 export const [EDGE, EAVES, OVERHEAD] = [0.5, 4.5, 7]
 /** How high something stands on any of them, or null where it stands on the land. y: how high above the floor it is. */
 export function proppedAt(all: Propped[], x: number, z: number, y = 0): number | null {
-  let [best, high] = [y > OVERHEAD ? EAVES : EDGE, null as number | null]
+  let best = y > OVERHEAD ? EAVES : EDGE, high: number | null = null
+  // asked thousands of times a picture, and nearly always about something far away: no sine for that, and nothing for the garbage
   for (const p of all) {
-    const [u, v] = turned(0, 0, -p.turn, [x - p.x, z - p.z])
-    const far = Math.max(Math.abs(u) - p.half, Math.abs(v) - p.deep)
-    if (far < best) [best, high] = [far, p.high]
+    const a = x - p.x, b = z - p.z, i = p.half + best, j = p.deep + best
+    if (a * a + b * b >= i * i + j * j) continue
+    const turn = (-p.turn * Math.PI) / 180, c = Math.cos(turn), s = Math.sin(turn)
+    const far = Math.max(Math.abs(a * c - b * s) - p.half, Math.abs(a * s + b * c) - p.deep)
+    if (far < best) { best = far; high = p.high }
   }
   return high
 }

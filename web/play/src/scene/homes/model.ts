@@ -18,9 +18,11 @@ import { daylight } from '@/scene/light/daylight'
 import type { Lamp } from '@/rules/home/lamplight'
 import { type Lamplight, lamplight } from '@/scene/light/lamplight'
 import { weldAside } from './welder'
+import '@/engine/paint/chunks'
 import { made } from '@/engine/paint/finishes'
 import { detailed, snowy, stands as onLand } from '@/scene/earth/land'
 import { buildPc, opensUp } from './pc'
+import { Glows } from './glows'
 import { riders, rises } from '@/rules/home/desks'
 import { type Device, DRAWING, type Floor, FLOORS, type Layer, LAYERS, type Plan, type Point } from '@/rules/home/plan'
 import { GROUND } from '@/scene/earth/grass'
@@ -29,7 +31,7 @@ import { besideHome } from './aside'
 import { dressed, drawOuter } from './outer'
 import { bush, spruce, tree } from './foliage'
 import { goOn, rush, type Steps } from '@/engine/render/warm'
-import { type Corner, finePen, hatch, mix, pen, Solid, type Theme, WORLD } from '@/engine/paint/solid'
+import { type Corner, facesOf, finePen, hatch, mix, pen, Solid, type Theme, WORLD } from '@/engine/paint/solid'
 import { sidesOf, facedAlong, framedAt } from '@/rules/home/facings'
 import { skinAt } from '@/rules/home/skins'
 import { coversOf, creases, framed, laidWith, skinned } from './covering'
@@ -1475,7 +1477,9 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
 
   // ---------- devices ----------
   const gear = Object.fromEntries(FLOORS.map((k) => [k, { solid: new Solid(), ends: [] as [last: number, id: string][] }])) as Record<Floor, { solid: Solid; ends: [number, string][] }>
-  const bulbs = new Map<string, T.MeshLambertMaterial>()
+  const glows = Object.fromEntries(FLOORS.map((k) => [k, new Glows()])) as Record<Floor, Glows>
+  /** What a lamp makes of the color it is set to. */
+  const bulbs = new Map<string, { floor: Floor; warm?: T.Color }>()
   /** The glass of a light that hangs somewhere, all of its pieces in one. */
   const glassOf = (d: Device, list: Part[]) => {
     const glass_ = list.filter((p) => p.tone === 'glow')
@@ -1483,22 +1487,15 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     const s = new Solid()
     const color = new T.Color(d.kind === 'bowl' ? '#e0a45c' : '#e9e6dc')
     for (const [x, z] of d.spots ?? [d.at]) for (const p of glass_) s.part(p, x, d.y, z, d.turn, color)
-    const material = new T.MeshLambertMaterial({ vertexColors: true })
-    const [mesh, ink_] = s.build(material, lines) as [T.Mesh, T.LineSegments]
-    mesh.castShadow = false
-    mesh.add(ink_)
-    named(mesh, d.id)
-    if (d.kind === 'bowl') material.userData.warm = new T.Color('#ffb25e')
-    bulbs.set(d.id, material)
-    layers[d.floor].add(mesh)
+    const { points, normals, colors, edges } = s.arrays()
+    glows[d.floor].add(d.id, facesOf({ points, normals, colors }))
+    glows[d.floor].line(edges)
+    bulbs.set(d.id, { floor: d.floor, ...(d.kind === 'bowl' && { warm: new T.Color('#ffb25e') }) })
   }
   const bulb = (d: Device, x: number, y: number, z: number, radius: number, pane = false) => {
-    const material = new T.MeshLambertMaterial({ color: tone(0.4) }) // frosted, so that it shows when it is off
-    const mesh = new T.Mesh(pane ? new T.BoxGeometry(radius * 2, radius * 2, 0.26).rotateY((-d.turn * Math.PI) / 180) : new T.SphereGeometry(radius, 14, 10), material)
-    mesh.position.set(x, y, z)
-    named(mesh, d.id)
-    bulbs.set(d.id, material)
-    layers[d.floor].add(mesh)
+    const shape = pane ? new T.BoxGeometry(radius * 2, radius * 2, 0.26).rotateY((-d.turn * Math.PI) / 180) : new T.SphereGeometry(radius, 14, 10)
+    glows[d.floor].add(d.id, shape.translate(x, y, z), new T.Color(tone(0.4))) // frosted, so that it shows when it is off
+    bulbs.set(d.id, { floor: d.floor })
   }
   /** A screen that is on: a small canvas over the dark glass of something. */
   const panels = new Map<string, { d: Device; c: CanvasRenderingContext2D; map: T.CanvasTexture; shown: string }>()
@@ -1600,7 +1597,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
   for (const k of FLOORS) {
     const [mesh, ink_] = gear[k].solid.build(faces, lines) as [T.Mesh, T.LineSegments]
     mesh.userData.ends = gear[k].ends
-    layers[k].add(mesh, ink_)
+    layers[k].add(mesh, ink_, ...glows[k].build(lines))
   }
   // ---------- what the lamps shine on ----------
   const lamps: Lamp[] = (plain ? [] : DEVICES).filter((d) => d.kind === 'fan' || d.kind === 'light' || (FIXTURES as readonly string[]).includes(d.kind)).map((d) => ({
@@ -1623,10 +1620,10 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
     })), (id) => openDoors()[id] ?? !!states[id]?.on)
   }
   function devices(states: States) {
-    for (const [id, material] of bulbs) {
+    for (const [id, { floor, warm }] of bulbs) {
       const s = states[id]
-      material.emissive.set(css(s?.color)).multiplyScalar(s?.on ? 0.45 + 0.0055 * (s.level ?? 100) : 0)
-      if (material.userData.warm) material.emissive.multiply(material.userData.warm)
+      const light = new T.Color(css(s?.color)).multiplyScalar(s?.on ? 0.45 + 0.0055 * (s.level ?? 100) : 0)
+      glows[floor].set(id, warm ? light.multiply(warm) : light)
     }
     shine(states)
     for (const d of DEVICES) if (moving.has(d.id)) moving.get(d.id)!.to = states[d.id]?.on ? 1 : 0

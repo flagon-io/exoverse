@@ -14,6 +14,7 @@ import { ask, rush } from './warm'
 import { wishes } from '@/engine/base/wishes'
 import { GHOSTS } from './fade'
 import { quality } from './quality'
+import { seenBy } from './specks'
 
 const VERTEX = 'varying vec2 page; void main() { page = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }'
 /** How far away what is in the picture is, and where. */
@@ -406,7 +407,7 @@ export function startPen(renderer: T.WebGLRenderer, { whole = false } = {}) {
       u.gain.value.set(1 + 0.16 * inside, 1 + 0.1 * inside, 1)
       const all = programs.draw(() => {
         renderer.setRenderTarget(target)
-        renderer.render(world, camera)
+        seenBy(camera, size.y, () => renderer.render(world, camera))
         page.material = faces
         renderer.setRenderTarget(ways)
         renderer.render(scene, flat)

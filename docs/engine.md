@@ -150,7 +150,28 @@ Other programs were running, so the numbers of before differ by far more than a 
 - **Better land is worked out a few rows in a picture** (`coming` in `neighborhood.ts`) and put down when all of it is there. It took up to 140 ms at once. While one walks it is laid on every 128 ft instead of every 500, in thinner strips, and while it glides into place how steep it is, which only colors it, is worked out in every fourth picture.
 - **Shops are worked out for 2 ms in a picture** (`roomOf` in `stores.ts`), and what a spot is inside of is asked of the boxes around lots and houses first (`rules/base/under.ts`).
 
-To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
+**At home** it was the number of things that are handed to the card, some 970 in a picture, and now 700. One costs the page about a hundredth of a millisecond, whatever it is.
+
+- **All the lamps of a floor are one shape** (`scene/homes/glows.ts`). How bright each of them is stands next to its corners, so switching one on writes a few numbers. Each had a shape, ink and a paint of its own.
+- **What is smaller than a dot is left out, and so is what has nothing in it** (`engine/render/specks.ts`, asked in `land.ts`). Only the pen says from where it looks, so mirrors and screens have all of it.
+- **What one points at is looked for in rows of triangles** (`engine/paint/chunks.ts`), each with a box around it. A house is one shape of many thousands, and all of them were asked: 10 ms in every sixth picture.
+- **How high something stands** is asked thousands of times in a picture, and now only costs something next to a house with a foundation (`proppedAt`).
+- **The hatch stays in the shed or the garage it is in** (`around.ts`). It was looked for again every six seconds, 20 to 40 ms each time, because a shed counts as built on. Out in the yard it is looked for less and less often while the same spot comes out.
+- **The globe is drawn by a worker** (`dots.worker.ts`). It was a second and a half of work for the page, in the first moments of every game.
+- **A new house, or a famous place, gets its own ground at once,** and the land around it follows a few rows at a time. All of it at once was 77 ms.
+
+Measured on January 2, 2027, on the same card and screen, under a profiler, twice each and in turns, while other programs kept 4 to 6 processors busy. Before already had the rows of triangles in it. Milliseconds for a picture:
+
+| | Before | Now |
+|---|---|---|
+| At home, the usual picture | 9.9, 10.3 | 8.0, 8.0 |
+| At home, the slowest one in a hundred | 29, 33 | 21, 22 |
+| Walking down a street, the usual one | 7.7, 7.3 | 7.1, 7.0 |
+| Walking, the slowest one in a hundred | 23, 21 | 17, 16 |
+
+**Flying is still slow,** and nothing above changed that much: 10 to 16 ms at 150 feet a second down a street and 17 to 21 at 1,000 feet a second over a city, with the slowest one in a hundred at 35 to 95. All of it is work of the page.
+
+To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. `AT_HOME=1` begins at home, and `FLY=150,14` goes 150 feet a second, 14 feet up, which only a host may do. Each run says how many processors other programs kept busy (`others`) and how long the same sum took before and after it (`yard`): with more than 7 of them busy, a picture takes a quarter longer and more. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
 
 **The ladder.** `LADDER` in `quality.ts` has six steps. A machine that is slow goes down one or two at a time until it is quick enough, remembers where that was, and tries the next one up now and then. Where nothing on it
 helps, the picture is not what is slow, and it goes back up. What goes first is what one sees least. Ink, paint and doors are on every step, and so are people, only fewer strangers of a crowd on the last three ([a crowd](#a-crowd)).

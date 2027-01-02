@@ -9,7 +9,7 @@ const GAME = process.env.GAME ?? 'http://127.0.0.1:3700', PORT = 9555, SECONDS =
 process.loadEnvFile(process.env.ENV_FILE)
 mkdirSync(out, { recursive: true })
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000))
-const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${process.env.PROFILE ?? mkdtempSync(join(out, 'profile-'))}`, '--mute-audio', '--no-first-run', '--enable-automation', '--enable-gpu', '--use-angle=d3d11', `--window-size=${WIDE},${HIGH}`, ...(process.env.PACED ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']), '--enable-precise-memory-info', card === 'intel' ? '--force_low_power_gpu' : '--force_high_performance_gpu', 'about:blank'], { stdio: 'ignore' })
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${process.env.PROFILE ?? mkdtempSync(join(out, 'profile-'))}`, '--mute-audio', '--no-first-run', ...(process.env.THROTTLED ? [] : ['--disable-features=UseEcoQoSForBackgroundProcess,CalculateNativeWinOcclusion', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows']), '--enable-automation', '--enable-gpu', '--use-angle=d3d11', `--window-size=${WIDE},${HIGH}`, ...(process.env.PACED ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']), '--enable-precise-memory-info', card === 'intel' ? '--force_low_power_gpu' : '--force_high_performance_gpu', 'about:blank'], { stdio: 'ignore' })
 const ps = spawn('powershell', ['-NoProfile', '-File', join(import.meta.dirname, 'snap.ps1')], { stdio: ['pipe', 'pipe', 'inherit'] })
 const lines = createInterface({ input: ps.stdout })[Symbol.asyncIterator]()
 const snap = async (pids) => { ps.stdin.write(pids.join(' ') + '\n'); return JSON.parse((await lines.next()).value) }
@@ -27,6 +27,8 @@ try {
   const { cdp, on } = await line(list.find((t) => t.type === 'page').webSocketDebuggerUrl)
   const whole = await line((await fetch(`http://127.0.0.1:${PORT}/json/version`).then((r) => r.json())).webSocketDebuggerUrl)
   const js = async (e) => { const r = await cdp('Runtime.evaluate', { expression: `(async()=>{${e}})()`, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? 'js'); return r.result.value }
+  // the same sum every time: two runs say nothing of each other where it took one of them longer
+  const yard = () => js(`const t = performance.now(); let n = 0; for (let i = 0; i < 2e7; i++) n = (n * 31 + i) | 0; return [+(performance.now() - t).toFixed(1), n][0]`)
   const logs = []
   on.set('Runtime.exceptionThrown', (p) => logs.push(p.exceptionDetails.exception?.description?.slice(0, 300) ?? p.exceptionDetails.text))
   on.set('Runtime.consoleAPICalled', (p) => p.type === 'error' && logs.push(p.args.map((a) => a.value ?? a.description).join(' ').slice(0, 300)))
@@ -36,7 +38,7 @@ try {
   const go = async (p) => { await cdp('Page.navigate', { url: GAME + p }); await sleep(1.5) }
   const [who, , password] = process.env.DEV_ACCOUNT.split(',')[0].split(':')
   await go('/credits')
-  const signed = await js(`const r = await fetch('/api/signin',{method:'POST',headers:{'content-type':'application/json'},body:${JSON.stringify(JSON.stringify({ who, password }))}}); return r.status`)
+  const signed = await js(`if ((await fetch('/api/me')).ok) return 200; const r = await fetch('/api/signin',{method:'POST',headers:{'content-type':'application/json'},body:${JSON.stringify(JSON.stringify({ who, password }))}}); return r.status`)
   if (signed >= 300) throw new Error('sign in: ' + signed)
   // where one's own home is stays in here: a walker stands so many squares of the map away from it
   const id = await js(`const m = await (await fetch('/api/me')).json(); return m.id ?? m.account?.id`)
@@ -51,7 +53,11 @@ try {
   const plan = (at) => { const [kx, ky] = scale(f.lat); return turned(-turn, [(at.lon - f.lon) * kx, (f.lat - at.lat) * ky]) }
   const [a, c] = [plan(p), plan(q)]
   const w = { at: { e: t[0] - home[0], s: t[1] - home[1], x: a[0], z: a[1] }, w: { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, spare: 0, grounded: true }, yaw: Math.atan2(-(c[0] - a[0]), -(c[1] - a[1])), pitch: 0 }
-  await js(`localStorage['house:walker']=${JSON.stringify(JSON.stringify(w))}; localStorage['house:times']=JSON.stringify({'house:walker':Date.now()+1e7}); localStorage['house:wishes']=JSON.stringify({...JSON.parse(localStorage['house:wishes']??'{}'),hours:'day',weather:'clear',sharp:true}); sessionStorage['house:mode']='"walk"'`)
+  // FLY=<feet a second>,<feet up>: without a ship, which is for hosts only. AT_HOME=1: where the account begins
+  const [fast, up] = (process.env.FLY ?? '').split(',').map(Number)
+  if (fast) { w.ghost = fast; w.w.y = up }
+  const begin = process.env.AT_HOME ? `delete localStorage['house:walker'];` : `localStorage['house:walker']=${JSON.stringify(JSON.stringify(w))};`
+  await js(`${begin} localStorage['house:times']=JSON.stringify({'house:walker':Date.now()+1e7}); localStorage['house:wishes']=JSON.stringify({...JSON.parse(localStorage['house:wishes']??'{}'),hours:'day',weather:'clear',sharp:true,god:${!!fast}}); sessionStorage['house:mode']='"walk"'`)
   await go('/')
   for (let i = 0; i < 60; i++) { await sleep(1); if (await js(`return !!(probe_.last && probe_.count > 100)`)) break }
   answer.chip = await js(`const gl=probe_.last.renderer.getContext(); const x=gl.getExtension('WEBGL_debug_renderer_info'); return gl.getParameter(x.UNMASKED_RENDERER_WEBGL)`)
@@ -132,11 +138,19 @@ try {
   if (process.env.HITCHES) {
     const press = (type, code, key, n) => cdp('Input.dispatchKeyEvent', { type, code, key, windowsVirtualKeyCode: n })
     await cdp('Profiler.enable'); await cdp('Profiler.setSamplingInterval', { interval: 250 }); await cdp('Profiler.start')
+    while (Date.now() < until && await busy() > MOST) await sleep(2)
+    answer.yard = [await yard()]; const s0 = await snap([gpu, pages])
     const at = await js(`const t = performance.now(); (function marker_() { while (performance.now() - t < 20); })(); probe_.frames = []; probe_.ends = []; probe_.on = true; return t`)
-    await press('keyDown', 'ShiftLeft', 'Shift', 16); await press('keyDown', 'KeyW', 'w', 87)
-    await sleep(+process.env.HITCHES)
+    // on foot it looks much the same in the numbers
+    if (fast && await js(`return probe_.last.camera.position.y`) < up) throw new Error('it does not fly: is the account a host?')
+    if (!fast) await press('keyDown', 'ShiftLeft', 'Shift', 16); await press('keyDown', 'KeyW', 'w', 87)
+    // FILM=1: a picture of the page every second as well, to look at. That takes time of its own, so nothing is measured then
+    if (!process.env.FILM) await sleep(+process.env.HITCHES)
+    else for (let n = 0; n < +process.env.HITCHES; n++) { const { data } = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); writeFileSync(join(out, `film-${String(n).padStart(2, '0')}.jpg`), Buffer.from(data, 'base64')); await sleep(1) }
     await press('keyUp', 'KeyW', 'w', 87); await press('keyUp', 'ShiftLeft', 'Shift', 16)
     const pictures = await js(`probe_.on = false; return probe_.frames.map((f) => [f[3], f[0], f[1], f[2]])`)
+    const s1 = await snap([gpu, pages]); answer.others = +((s1.others - s0.others) / (s1.at3 - s0.at3) - mine(s1, s0) / (s1.at - s0.at)).toFixed(1)
+    answer.yard.push(await yard())
     const { profile } = await cdp('Profiler.stop', {}, 180000)
     writeFileSync(join(out, `${card}-${step}.hitches.json`), JSON.stringify({ at, pictures, profile }))
   }
@@ -153,7 +167,7 @@ try {
   const look = async (n) => { const { data } = await cdp('Page.captureScreenshot', { format: 'png' }); writeFileSync(join(out, `${card}-${step}-${n}.png`), Buffer.from(data, 'base64')) }
   await js(`probe_.alone=4`); await sleep(0.5); await look('alone'); await js(`probe_.alone=0`); await sleep(0.5); await look('game')
   answer.logs = logs
-  console.log(JSON.stringify({ calm: answer.calm, chip: answer.chip, info: answer.info, logs }))
+  console.log(JSON.stringify({ calm: answer.calm, yard: answer.yard, others: answer.others, chip: answer.chip, info: answer.info, logs }))
   await whole.cdp('Browser.close').catch(() => {})
 } catch (e) { console.error(e) } finally { ps.stdin.end(); setTimeout(() => { try { execFileSync('taskkill', ['/PID', String(chrome.pid), '/T', '/F'], { stdio: 'ignore' }) } catch {} process.exit() }, 800) }
 writeFileSync(join(out, `${card}-${step}-${Date.now()}.json`), JSON.stringify(answer, null, 1))

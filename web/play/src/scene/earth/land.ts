@@ -11,6 +11,7 @@ import { EAVES, EDGE, OVERHEAD, type Propped, proppedAt } from '@/rules/earth/fo
 import { AMBER, GREEN } from '@/rules/earth/signals'
 import { finish } from '@/engine/paint/finishes'
 import { folded } from '@/engine/paint/soil'
+import { speck } from '@/engine/render/specks'
 import { flow, shiftWater } from './water'
 
 export { CELL }
@@ -163,7 +164,8 @@ export function offEarth(draw: () => void) {
 const most = ACROSS - 1.001
 /** How high whoever is there stands: on the land, or on what holds a house above it. The graphics card reckons the same way. y: how far above the floor. */
 export const lift = (x: number, z: number, y = 0) => (props.length ? proppedAt(props, x, z, y) : null) ?? landAt(x, z)
-function landAt(x: number, z: number) {
+/** The land alone, without what holds a house above it. */
+export function landAt(x: number, z: number) {
   const u = Math.max(0, Math.min(most, (x - start.x) / CELL)), v = Math.max(0, Math.min(most, (z - start.y) / CELL))
   const i = Math.floor(u), j = Math.floor(v), p = u - i, q = v - j
   const k = j * ACROSS + i
@@ -658,6 +660,7 @@ T.Frustum.prototype.intersectsObject = function (object) {
     ball.copy(o.geometry.boundingSphere!)
   }
   ball.applyMatrix4(o.matrixWorld)
+  if (speck(ball)) return false
   if (!level && !(o.material as T.Material)?.userData?.still) {
     ball.center.y += lift(ball.center.x, ball.center.z, ball.center.y)
     ball.radius *= 1.25

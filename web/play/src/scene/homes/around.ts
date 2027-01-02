@@ -48,7 +48,7 @@ const outside_ = (s: Spot, d: Placed): Placed => { const [x, z] = turned(s.x, s.
 const SIZE = { w: 3.1, d: 3.1, h: 0.09 }
 /** The way to the lab, wherever it was put in this home (rules/home/dig.ts), in the scene. moved: something stands where it was, so it has gone where there is room. */
 export type Down = Stuff & { key: string; moved: boolean; up?: true }
-type Laid = { x: number; y: number; z: number; w: number; d: number; h: number; turn: number; key: string; where: Where; yard: boolean; /** Whether the lot was known by then. */ lot: boolean; seen: number; /** Since when something else stands there. */ taken: number | null }
+type Laid = { x: number; y: number; z: number; w: number; d: number; h: number; turn: number; key: string; where: Where; yard: boolean; /** Whether the lot was known by then. */ lot: boolean; seen: number; /** How often it was looked for in vain. */ vain: number; /** Since when something else stands there. */ taken: number | null }
 const laid = new WeakMap<Item[], Laid>()
 /** Where the hatch would go by itself: what the lockers keep clear of, and what is suggested. It knows nothing of where somebody has put it. */
 function guessed(hood: Neighborhood, items: Item[]): (Drawn & { where: Where }) | null {
@@ -65,14 +65,17 @@ function guessed(hood: Neighborhood, items: Item[]): (Drawn & { where: Where }) 
   }
   const now = performance.now()
   let l = laid.get(items)
-  if (!l || (l.yard && now - l.seen > 1000)) {
+  // in a shed or a garage it stays: nothing out in the yard has a say in that, and it takes a while to find the same spot again
+  if (!l || (l.yard && l.where === 'yard' && now - l.seen > 1000)) {
     const mid = HOME.SITE.house.reduce(([x, z], [u, v], _, q): Point => [x + u / q.length, z + v / q.length], [0, 0] as Point)
     const lot = l && !l.yard ? undefined : hood.plot(...turned(h.x, h.z, h.turn, mid))?.outline.map(([x, z]) => turned(0, 0, -h.turn, [x - h.x, z - h.z]))
     // what has just been parked there may leave again, and nobody moves a hatch over a passing car
     const taken = l && lot && !clear(l.x, l.z) ? (l.taken ?? now) : null
-    if (!l || (lot && !l.lot) || (taken !== null && now - taken > 6000)) {
+    if (!l || (lot && !l.lot) || (taken !== null && now - taken > 6000 * 2 ** l.vain)) {
       const { where, item, own } = wayDown(HOME, wishing(items), { lot, clear })
-      l = { ...item, where, yard: !own, lot: !!lot, seen: now, taken: null }
+      // where there is no better spot the same one comes out again, and it takes a while to find that out
+      const vain = l && l.lot === !!lot && l.x === item.x && l.z === item.z ? Math.min(6, l.vain + 1) : 0
+      l = { ...item, where, yard: !own, lot: !!lot, seen: now, taken: null, vain }
     } else l = { ...l, seen: now, taken }
     laid.set(items, l)
   }

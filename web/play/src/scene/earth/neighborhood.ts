@@ -59,7 +59,7 @@ import { buildGround } from './ground'
 import { type Plot, tones } from '@/rules/home/plots'
 import { me, nest } from '@/state/me'
 import { keep, recall } from '@/state/seen'
-import { ACROSS, CELL, showTile, stage, SOILS, detailed, footShadow, grounded, landFrom, layer, layLand, levelLand, patchLand, lift, prop, shiftLand, snowLies, snowy, stands, yields, TRAFFIC, soil, soilMap, stoneTint, standing } from './land'
+import { ACROSS, CELL, showTile, stage, SOILS, detailed, footShadow, grounded, landAt, landFrom, layer, layLand, levelLand, patchLand, lift, prop, shiftLand, snowLies, snowy, stands, yields, TRAFFIC, soil, soilMap, stoneTint, standing } from './land'
 import { quality } from '@/engine/render/quality'
 import { type Corner, meshOf, finePen, mix, neon, pen, WORLD, Solid, type Theme } from '@/engine/paint/solid'
 import { COVERED, SNOWED } from '@/scene/homes/pieces'
@@ -396,8 +396,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   const lattice = home()
   const laid = { x: NaN, z: NaN, home: '' }
   let stale = true
-  /** Whether that is because something stands there now that wants its ground at once, and not only because somebody measured it better. */
-  let sudden = true
+  /** Whether that is because all of it has moved, or something new stands there and wants its own ground at once, and not only because somebody measured it better. */
+  let sudden: boolean | 'new' = true
   /** Land that is being worked out a few rows at a time, while the old one still lies there: all of it at once takes as long as ten pictures. */
   let coming: { x: number; z: number; x0: number; z0: number; flat: Flat[]; houses: Flat[]; height: (x: number, z: number) => number; high: Float32Array; row: number; /** Whose streets came in the meantime. */ paved: Loaded[] } | null = null
   let turns = 0
@@ -631,11 +631,18 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if (stale) guessed = false
     deep = now
     const same = !stale
-    const slowly = !same && !sudden && !fresh_ && !travelling() && Number.isFinite(laid.x)
+    const some = sudden === 'new'
+    const slowly = !same && (!sudden || some) && !fresh_ && !travelling() && Number.isFinite(laid.x)
     stale = sudden = false
     const close = (f: Flat) => Math.hypot(f.x - x, f.z - z) < (CELL * ACROSS) / 1.2
     const [flat, houses] = [grounds().filter(close), lots().filter(close)]
     const [x0, z0, height] = [base.x + mx - (CELL * ACROSS) / 2, base.z + mz - (CELL * ACROSS) / 2, landOver(flat, houses)]
+    if (slowly && some) {
+      // what is new has its own ground at once. The rest waits for all of it, or half of a lawn next door would go first
+      const all = [...flat, ...houses], added = all.filter((f) => f.key && !settled.has(f.key)), once = newly(all, true)
+      for (const f of added) { const r = f.half + f.deep; patchLand([f.x - r, f.z - r, f.x + r, f.z + r], (a, b) => (once!(a, b) ? height(a, b) : landAt(a, b)), false, once) }
+      if (added.length) underpin(x, z)
+    }
     if (slowly) { coming = { x, z, x0, z0, flat, houses, height, high: new Float32Array(ACROSS * ACROSS), row: 0, paved: [] }; return }
     putDown(x, z, x0, z0, height, same, flat, houses)
   }
@@ -1416,7 +1423,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       t.yards.push(y)
       relieve(t)
       addLot(id, house, spotOf(t, y))
-      stale = sudden = true
+      stale = true
+      sudden ||= 'new'
       cover()
       changed()
       void build()
@@ -1908,7 +1916,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     level(all) {
       if (JSON.stringify(all) === JSON.stringify(pads)) return
       pads = all
-      stale = sudden = true
+      stale = true
+      sudden ||= 'new'
     },
     tellLots(on) {
       for (const k of ['line', 'lot0', 'lot1', 'lot2', 'lot3', 'lot4'] as const) PAINT[k].material.visible = on
