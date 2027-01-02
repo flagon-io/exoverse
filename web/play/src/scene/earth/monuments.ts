@@ -15,6 +15,7 @@ import { addGround, dropLot, moveLot } from '@/rules/play/walk'
 import { drawCapitol } from './capitols'
 import { call } from '@/state/live'
 import { startAlive } from '@/scene/earth/famous/alive'
+import { calm } from '@/scene/earth/famous/calm'
 import { lit, startColosseum } from '@/scene/earth/famous/colosseum-live'
 import type { Alive } from '@/scene/earth/famous/rushmore'
 import { startPieces } from '@/scene/earth/grand/pieces'
@@ -27,7 +28,7 @@ import type { Neighborhood, Pad } from './neighborhood'
 import type { Clay } from '@/engine/paint/clay'
 import { meshOf, pen, Solid } from '@/engine/paint/solid'
 
-type Up = Standing & { /** How high it stands on the land that is drawn, once that was known. */ stood?: number; group: T.Group; made: T.BufferGeometry[]; spot: Point; /** The same with less to it, for far away. */ plain: { near: T.Object3D[]; far: T.Object3D[] } | null; alive: ReturnType<typeof startAlive> | null; /** The one that has something under it. */ deep: ReturnType<typeof startColosseum> | null; /** What it is made of, if that is more than one building. */ parts: ReturnType<typeof startPieces> | null }
+type Up = Standing & { /** Its water, if that is as still as a mirror. */ calm: ReturnType<typeof calm> | null; /** How high it stands on the land that is drawn, once that was known. */ stood?: number; group: T.Group; made: T.BufferGeometry[]; spot: Point; /** The same with less to it, for far away. */ plain: { near: T.Object3D[]; far: T.Object3D[] } | null; alive: ReturnType<typeof startAlive> | null; /** The one that has something under it. */ deep: ReturnType<typeof startColosseum> | null; /** What it is made of, if that is more than one building. */ parts: ReturnType<typeof startPieces> | null }
 /** What there is to know about one, whether it is in the list or came out of a file. */
 const ours = (o: Standing): Omit<Landmark, 'id'> | undefined => (o.capital ? markOf({ ...o.capital, name: '', city: '', at: [0, 0] })! : landmark(o.id as Mark))
 function about(o: Standing): Omit<Landmark, 'id'> {
@@ -143,7 +144,7 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
         group.rotation.y = (-o.turn * Math.PI) / 180
         // where it belongs from the start: until it was moved for the first time, the capitol stood on top of the house
         addGround(`mark ${o.id}`, solids, at, deep?.pits ?? (OPEN[o.id] && { open: OPEN[o.id]!, under: [] }))
-        const one: Up = { ...o, ...(ground !== null && { stood: ground }), group, made: [...made, ...far].map((m) => m.geometry), spot: [NaN, NaN], plain: less && { near: made, far }, alive, deep, parts }
+        const one: Up = { ...o, ...(ground !== null && { stood: ground }), group, made: [...made, ...far].map((m) => m.geometry), spot: [NaN, NaN], plain: less && { near: made, far }, alive, deep, parts, calm: o.id === 'pool' && !o.gone && !o.work ? calm(group) : null }
         // and it is seen only once it has its place: until then it would stand on the house, for seconds on a slow computer
         place(one, ...last)
         up.set(o.id, one)
@@ -203,6 +204,7 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
     bare(id)
     m.deep?.dispose()
     m.parts?.dispose()
+    m.calm?.dispose()
     m.group.removeFromParent()
     m.made.forEach((g) => g.dispose())
     dropLot(`mark ${id}`)
@@ -262,6 +264,7 @@ export function startMonuments(root: T.Object3D, hood: Neighborhood, say?: (text
         if (near) m.alive?.tick(seconds)
         m.deep?.tick(x, y, z, seconds, near)
         m.parts?.seen(x, z)
+        m.calm?.tick(lift(...m.spot))
         lamps(m, d < LAMPS)
       }
     },

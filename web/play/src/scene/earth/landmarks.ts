@@ -16,6 +16,7 @@ import { pharos, pharosFar } from '@/scene/earth/famous/pharos'
 import { colosseum, colosseumFar, lidded } from '@/scene/earth/famous/colosseum'
 import { independence } from '@/scene/earth/famous/independence'
 import { library } from '@/scene/earth/famous/library'
+import { lincoln, obelisk, pool } from '@/scene/earth/famous/mall'
 import { type Alive, rushmore, rushmoreFar } from '@/scene/earth/famous/rushmore'
 import { launchpad, launchpadFar } from '@/game/places/launch/site'
 import { PLACES } from '@/scene/earth/grand/places'
@@ -211,6 +212,9 @@ const DRAW: Record<Mark, (k: Kit) => void | Promise<void>> = {
     }
   },
   archives,
+  obelisk,
+  lincoln,
+  pool,
   castle,
   independence,
   library,

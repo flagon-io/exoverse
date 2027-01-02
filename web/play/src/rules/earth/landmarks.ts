@@ -4,10 +4,11 @@
  */
 import { SPOT } from '../story/assembly'
 import { AROUND_CLEAR } from '../places/colosseum'
+import { LINE } from '../places/mall'
 import type { Point } from '../home/plan'
 
 export type Mark =
-  | 'opera' | 'harbour' | 'eiffel' | 'tokyo' | 'colosseum' | 'bigben' | 'wheel' | 'towerbridge' | 'empire' | 'chrysler' | 'liberty' | 'goldengate' | 'transamerica' | 'coit' | 'christ' | 'pyramids' | 'henge' | 'temple' | 'capitol' | 'statehouse' | 'shuttle' | 'archives' | 'rushmore' | 'maros' | 'pharos' | 'independence' | 'library' | 'launchpad' | 'peters' | 'angelo' | 'milan' | 'florence' | 'concern' | 'chair' | 'castle'
+  | 'obelisk' | 'lincoln' | 'pool' | 'opera' | 'harbour' | 'eiffel' | 'tokyo' | 'colosseum' | 'bigben' | 'wheel' | 'towerbridge' | 'empire' | 'chrysler' | 'liberty' | 'goldengate' | 'transamerica' | 'coit' | 'christ' | 'pyramids' | 'henge' | 'temple' | 'capitol' | 'statehouse' | 'shuttle' | 'archives' | 'rushmore' | 'maros' | 'pharos' | 'independence' | 'library' | 'launchpad' | 'peters' | 'angelo' | 'milan' | 'florence' | 'concern' | 'chair' | 'castle'
 export type Landmark = {
   id: Mark
   name: string
@@ -59,6 +60,10 @@ export const LANDMARKS: Landmark[] = [
   { id: 'henge', name: 'Stonehenge', lat: 51.17889, lon: -1.82617, turn: 49, clear: [[0, 0, 90]], pad: [70, 70] },
   { id: 'shuttle', name: 'Space Shuttle', lat: 28.5247154, lon: -80.6804878, turn: 0, clear: [[0, 0, 75], [0, 110, 120], [0, -150, 170]], pad: [60, 60] },
   { id: 'archives', name: 'National Archives', lat: 38.8929, lon: -77.023, turn: 0, clear: [[-90, 0, 125], [90, 0, 125], [0, 170, 150]], pad: [175, 215] },
+  // these three are on one line, and look along it, to the east
+  { id: 'obelisk', name: 'Washington Monument', lat: 38.889475, lon: -77.0352425, turn: LINE, clear: [[0, 0, 165]], bare: true, pad: [165, 165] },
+  { id: 'lincoln', name: 'Lincoln Memorial', lat: 38.889271, lon: -77.0501715, turn: LINE, clear: [[-70, 0, 110], [70, 0, 110], [0, 90, 130], [0, 200, 80], [0, 300, 80], [0, 400, 80]], bare: true, pad: [165, 430] },
+  { id: 'pool', name: 'The Reflecting Pool', lat: 38.889358, lon: -77.044665, turn: LINE, clear: Array.from({ length: 13 }, (_, i) => [0, -960 + i * 160, 205]), bare: true, pad: [200, 1040] },
   // the front of it looks at the Mall, which is to the north. Its name is ours: what is under it is made up
   { id: 'castle', name: 'The red castle on the Mall', lat: 38.8888, lon: -77.026, turn: 180, clear: [[-150, 0, 100], [-50, 0, 95], [0, 0, 100], [50, 0, 95], [150, 0, 95], [-5, 110, 60]], pad: [245, 130] },
   // its front looks at the lawn, which is to the north
@@ -110,6 +115,7 @@ export const LANDS: Record<Mark, [country: string, near: string]> = {
   tokyo: ['Japan', 'Tokyo'],
   concern: ['Nobody’s land', 'Antarctica'],
   bigben: ['United Kingdom', 'London'], henge: ['United Kingdom', 'Wiltshire'], towerbridge: ['United Kingdom', 'London'], wheel: ['United Kingdom', 'London'],
+  obelisk: ['United States', 'Washington, D.C.'], lincoln: ['United States', 'Washington, D.C.'], pool: ['United States', 'Washington, D.C.'],
   archives: ['United States', 'Washington, D.C.'], capitol: ['United States', 'Salt Lake City'], castle: ['United States', 'Washington, D.C.'], chrysler: ['United States', 'New York'], coit: ['United States', 'San Francisco'], empire: ['United States', 'New York'], goldengate: ['United States', 'San Francisco'], independence: ['United States', 'Philadelphia'], launchpad: ['United States', 'Florida'], liberty: ['United States', 'New York'], library: ['United States', 'Washington, D.C.'], rushmore: ['United States', 'South Dakota'], shuttle: ['United States', 'Florida'], statehouse: ['United States', 'Boston'], temple: ['United States', 'Salt Lake City'], transamerica: ['United States', 'San Francisco'],
   peters: ['Vatican City', 'Rome'],
 }

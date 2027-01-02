@@ -28,7 +28,7 @@ import { nest, useMe } from '@/state/me'
 
 type Found = { name: string; at: { lat: number; lon: number }; near?: string; exact?: boolean }
 /** From how far one looks at the great ones: some of them don't fit into a picture of a house. */
-const FAR: Partial<Record<string, number>> = { goldengate: 3300, harbour: 2600, pyramids: 2900, peters: 2200, eiffel: 2300, empire: 3300, chrysler: 2700, bigben: 1700, towerbridge: 1700, transamerica: 1900, rushmore: 1500, launchpad: 2200, christ: 700, shuttle: 600, henge: 420 }
+const FAR: Partial<Record<string, number>> = { obelisk: 1900, lincoln: 800, pool: 2000, goldengate: 3300, harbour: 2600, pyramids: 2900, peters: 2200, eiffel: 2300, empire: 3300, chrysler: 2700, bigben: 1700, towerbridge: 1700, transamerica: 1900, rushmore: 1500, launchpad: 2200, christ: 700, shuttle: 600, henge: 420 }
 /** Where the story hasn't sent anybody yet, or what nobody should find in a list. */
 const SECRET = new Set(['chair', 'concern', 'maros', 'pharos', 'launchpad'])
 /** By country, and the tour goes the same way: one country after the other. */
