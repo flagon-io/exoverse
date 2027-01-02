@@ -7,6 +7,7 @@ import { markOf } from '@/rules/earth/capitals'
 import { landmark, type Landmark, type Mark } from '@/rules/earth/landmarks'
 import { PIT as FIELD } from '@/rules/places/cave'
 import { PIT as HARBOR } from '@/rules/places/pharos'
+import { CELLARS } from '@/rules/places/sites'
 import { HALL, type Kept } from '@/rules/places/galleria'
 import type { Point } from '@/rules/home/plan'
 import type { Store } from '@/rules/things/stores'
@@ -67,8 +68,8 @@ export type Monuments = {
   spot: (id: string) => { x: number; z: number; turn: number; /** How much higher it stands than the land that is laid out there: further off than that goes. */ over: number } | null
   dispose: () => void
 }
-/** Where there is no lawn, although nobody has dug: a field under water, and the sea next to a fort. */
-const OPEN: Partial<Record<string, Point[]>> = { maros: FIELD, pharos: HARBOR }
+/** Where there is no lawn, although nobody has dug: a field under water, the sea next to a fort, and cellars. */
+const OPEN: Partial<Record<string, Point[]>> = { maros: FIELD, pharos: HARBOR, castle: CELLARS }
 /** From here on the plain one will do. */
 const PLAIN = 1500
 /** And from here on nobody sees whether its lamps are on: there are only so many rooms that can have them on at once. */

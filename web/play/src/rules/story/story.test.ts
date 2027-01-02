@@ -119,7 +119,7 @@ test('nobody flies before their ship is home, whole and started', () => {
   s = run(s, `land:${FIRST.site}`, ...Array(12).fill('cut:rock'), ...Array(8).fill('cut:fiber'), 'home', 'store')
   expect(doorTo(s)).toEqual(FIRST)
   s = run(s, 'capital', 'capital:ask')
-  expect(onward(s)).toEqual(['pages', 'burglary'])
+  expect(onward(s)).toEqual(['pages', 'office'])
   // once around the world, and it turns to the moon
   s = { ...s, done: [...s.done, ...WORLD.map((q) => q.id), 'launch'] }
   expect(onward(s)).toEqual(['pages', 'wreck'])

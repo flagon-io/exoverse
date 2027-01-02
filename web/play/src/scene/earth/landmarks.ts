@@ -10,6 +10,7 @@ import type { Bare } from '@/rules/play/walk'
 import { type Finish, type How, made } from '@/engine/paint/finishes'
 import { modelOf } from './models'
 import { archives } from '@/scene/earth/famous/archives'
+import { castle } from '@/scene/earth/famous/castle'
 import { maros, marosFar } from '@/scene/earth/famous/cave'
 import { pharos, pharosFar } from '@/scene/earth/famous/pharos'
 import { colosseum, colosseumFar, lidded } from '@/scene/earth/famous/colosseum'
@@ -210,6 +211,7 @@ const DRAW: Record<Mark, (k: Kit) => void | Promise<void>> = {
     }
   },
   archives,
+  castle,
   independence,
   library,
   launchpad,

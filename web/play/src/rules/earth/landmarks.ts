@@ -7,7 +7,7 @@ import { AROUND_CLEAR } from '../places/colosseum'
 import type { Point } from '../home/plan'
 
 export type Mark =
-  | 'opera' | 'harbour' | 'eiffel' | 'tokyo' | 'colosseum' | 'bigben' | 'wheel' | 'towerbridge' | 'empire' | 'chrysler' | 'liberty' | 'goldengate' | 'transamerica' | 'coit' | 'christ' | 'pyramids' | 'henge' | 'temple' | 'capitol' | 'statehouse' | 'shuttle' | 'archives' | 'rushmore' | 'maros' | 'pharos' | 'independence' | 'library' | 'launchpad' | 'peters' | 'angelo' | 'milan' | 'florence' | 'concern' | 'chair'
+  | 'opera' | 'harbour' | 'eiffel' | 'tokyo' | 'colosseum' | 'bigben' | 'wheel' | 'towerbridge' | 'empire' | 'chrysler' | 'liberty' | 'goldengate' | 'transamerica' | 'coit' | 'christ' | 'pyramids' | 'henge' | 'temple' | 'capitol' | 'statehouse' | 'shuttle' | 'archives' | 'rushmore' | 'maros' | 'pharos' | 'independence' | 'library' | 'launchpad' | 'peters' | 'angelo' | 'milan' | 'florence' | 'concern' | 'chair' | 'castle'
 export type Landmark = {
   id: Mark
   name: string
@@ -59,6 +59,8 @@ export const LANDMARKS: Landmark[] = [
   { id: 'henge', name: 'Stonehenge', lat: 51.17889, lon: -1.82617, turn: 49, clear: [[0, 0, 90]], pad: [70, 70] },
   { id: 'shuttle', name: 'Space Shuttle', lat: 28.5247154, lon: -80.6804878, turn: 0, clear: [[0, 0, 75], [0, 110, 120], [0, -150, 170]], pad: [60, 60] },
   { id: 'archives', name: 'National Archives', lat: 38.8929, lon: -77.023, turn: 0, clear: [[-90, 0, 125], [90, 0, 125], [0, 170, 150]], pad: [175, 215] },
+  // the front of it looks at the Mall, which is to the north. Its name is ours: what is under it is made up
+  { id: 'castle', name: 'The red castle on the Mall', lat: 38.8888, lon: -77.026, turn: 180, clear: [[-150, 0, 100], [-50, 0, 95], [0, 0, 100], [50, 0, 95], [150, 0, 95], [-5, 110, 60]], pad: [245, 130] },
   // its front looks at the lawn, which is to the north
   { id: 'independence', name: 'Independence Hall', lat: 39.94889, lon: -75.15003, turn: 189.5, clear: [[-90, 0, 70], [0, 0, 80], [90, 0, 70], [-60, 120, 110], [60, 120, 110]], bare: true, pad: [150, 225] },
   // that one looks west, at the Capitol
@@ -81,7 +83,7 @@ export const LANDMARKS: Landmark[] = [
   { id: 'capitol', name: 'Utah State Capitol', lat: 40.777397, lon: -111.888219, turn: 0, clear: [[-130, 0, 110], [0, 0, 130], [130, 0, 110]], pad: [240, 190] },
 ]
 /** Those that stay as they are, whoever runs the world: the story goes inside of them, or the road itself goes over them. */
-const INSIDE = new Set<Mark>(['colosseum', 'peters', 'angelo', 'milan', 'florence', 'rushmore', 'archives', 'independence', 'library', 'launchpad', 'maros', 'pharos', 'concern', 'chair'])
+const INSIDE = new Set<Mark>(['colosseum', 'peters', 'angelo', 'milan', 'florence', 'rushmore', 'archives', 'independence', 'library', 'launchpad', 'maros', 'pharos', 'concern', 'chair', 'castle'])
 export const stays = (l: Landmark): boolean => INSIDE.has(l.id) || !!l.span
 /** Where one of them takes another room than here, or none, and where one is that was added to them. The server knows: internal/world/works.go. */
 export type Room = Pick<Landmark, 'lat' | 'lon' | 'turn' | 'clear'> & { id: string }
@@ -108,7 +110,7 @@ export const LANDS: Record<Mark, [country: string, near: string]> = {
   tokyo: ['Japan', 'Tokyo'],
   concern: ['Nobody’s land', 'Antarctica'],
   bigben: ['United Kingdom', 'London'], henge: ['United Kingdom', 'Wiltshire'], towerbridge: ['United Kingdom', 'London'], wheel: ['United Kingdom', 'London'],
-  archives: ['United States', 'Washington, D.C.'], capitol: ['United States', 'Salt Lake City'], chrysler: ['United States', 'New York'], coit: ['United States', 'San Francisco'], empire: ['United States', 'New York'], goldengate: ['United States', 'San Francisco'], independence: ['United States', 'Philadelphia'], launchpad: ['United States', 'Florida'], liberty: ['United States', 'New York'], library: ['United States', 'Washington, D.C.'], rushmore: ['United States', 'South Dakota'], shuttle: ['United States', 'Florida'], statehouse: ['United States', 'Boston'], temple: ['United States', 'Salt Lake City'], transamerica: ['United States', 'San Francisco'],
+  archives: ['United States', 'Washington, D.C.'], capitol: ['United States', 'Salt Lake City'], castle: ['United States', 'Washington, D.C.'], chrysler: ['United States', 'New York'], coit: ['United States', 'San Francisco'], empire: ['United States', 'New York'], goldengate: ['United States', 'San Francisco'], independence: ['United States', 'Philadelphia'], launchpad: ['United States', 'Florida'], liberty: ['United States', 'New York'], library: ['United States', 'Washington, D.C.'], rushmore: ['United States', 'South Dakota'], shuttle: ['United States', 'Florida'], statehouse: ['United States', 'Boston'], temple: ['United States', 'Salt Lake City'], transamerica: ['United States', 'San Francisco'],
   peters: ['Vatican City', 'Rome'],
 }
 export const landmark = (id: Mark) => LANDMARKS.find((l) => l.id === id)!

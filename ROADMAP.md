@@ -71,7 +71,6 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 [Progression](docs/progression.md) is the whole plan, and says what each part needs.
 
 - [ ] **Somebody who has never seen the game plays chapter one,** and we watch the clock: it is meant to take about 25 minutes, and has to have been played on a phone as well. Played through on a keyboard on 2027-01-01
-- [ ] **[The Office in Washington](docs/progression.md#the-office-in-washington),** in the red castle on the Mall: a new second half of episode 8, so that one goes from the local Bureau to the state, then to head office, and then around the world
 - [ ] **The episodes that are left,** 16 of 69, with the second summit, [in this order](docs/progression.md#what-is-missing-and-in-which-order), where it also says what each needs. Those marked * are finished as text:
   1. [The second summit](docs/story.md#two-summits-one-room)
   2. The wrong door\*
