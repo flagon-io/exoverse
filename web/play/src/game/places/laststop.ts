@@ -2,6 +2,8 @@
  * The Last Stop: a diner at the edge of the hole in the middle of everything. Whatever isn't bolted down leaves, slowly, that way: napkins,
  * chairs, the road, and the coffee out of the sign. So the building is on chains, and so is everybody's ship.
  *
+ *   Next to it is a fair, and across the road a lot for everybody who was expected: see lastlaugh.ts.
+ *
  *   x: across. z: from the lot in the south (+) to the hole in the north (-). The room is from A to B along z, with its counter in the middle
  *   and all of its glass to the north, a round end in the west, and the kitchen in the east.
  */
@@ -18,6 +20,7 @@ import { still } from '@/scene/earth/land'
 import type { Corner, Solid } from '@/engine/paint/solid'
 import { bar, ring, thing } from '@/scene/space/surface'
 import { did, story } from '@/state/story'
+import { lastLaugh, MORE_LAMPS, taken } from './lastlaugh'
 import { buy, type Maker, pick } from './towns'
 import { can, orb } from '@/scene/kit/exoparts'
 import { hull, type Kind, lathe } from '@/scene/kit/hulls'
@@ -239,6 +242,9 @@ export const laststop: Maker = function* (s, around) {
   signs.push({ text: 'NO DIVING', high: 2, ink: '#fff6d8', under: '#a82a3c', at: [-41, 6, -126.4], turn: -0.23, both: true })
   yield
 
+  yield* lastLaugh(s, around, lot, neon, signs)
+  yield
+
   // ---------- ships, each on its chain ----------
   for (const [kind, c, x, z, , turn, d, y] of SHIPS) {
     const h = hull(kind, c, d)
@@ -381,7 +387,7 @@ export const laststop: Maker = function* (s, around) {
   lot.put((q) => {
     const some = dice(31)
     const lean = (x: number, z: number, h: number, w: number, c: T.Color, n = 5) => q.add(new T.ConeGeometry(w, h, n).translate(0, h / 2, 0).applyMatrix4(new T.Matrix4().makeShear(0, 0, 0.1, -0.62, 0, 0)).translate(x, 0, z), c, 25)
-    const free = (x: number, z: number) => Math.hypot(x / 1.35, z + 10) > 104 && !(x > 20 && x < 160 && z < -20 && z > -130) && !(Math.abs(x) < 80 && z > -134 && z < 60) && Math.abs(z - 77) > 16
+    const free = (x: number, z: number) => !taken(x, z) && Math.hypot(x / 1.35, z + 10) > 104 && !(x > 20 && x < 160 && z < -20 && z > -130) && !(Math.abs(x) < 80 && z > -134 && z < 60) && Math.abs(z - 77) > 16
     for (let i = 0; i < 90; i++) { const [a, r] = [some() * 6.28, 96 + some() * 104]; const [x, z] = [Math.cos(a) * r * 1.1, -40 + Math.sin(a) * r]; if (!free(x, z)) continue; const h = 5 + some() ** 2 * 26; for (let k = 0; k < 3; k++) lean(x + (some() - 0.5) * h * 0.7, z + (some() - 0.5) * h * 0.7, h * (1 - k * 0.27), h * 0.17, [paint('#7a5a86'), paint('#5e4674'), paint('#94688a')][(i + k) % 3], 5 + (i % 3)) }
     for (let i = 0; i < 520; i++) { const [a, r] = [some() * 6.28, 60 + some() * 140]; const [x, z] = [Math.cos(a) * r * 1.2, -40 + Math.sin(a) * r]; if (!free(x, z)) continue; for (let k = 0; k < 3; k++) { const [u, w, h] = [x + (some() - 0.5) * 2.4, z + (some() - 0.5) * 2.4, 1.6 + some() * 2.2]; q.triangles([[u - 0.24, 0, w], [u + 0.24, 0, w], [u + 0.1, h * 0.75, w - h * 0.95]], [paint('#c9708a'), paint('#e08a7a'), paint('#a85a86')][k]) } }
     // lamps in the lot, bent over like grass
@@ -435,11 +441,14 @@ const COUNTED = [
 const JUKE = [-62, M] as const
 const GAS = [38, -34] as const
 const BUS = [74, -22] as const
-const LAMPS: Point[] = [[-28, 17], [21, 8], [-66, 14], [70, 12]]
+const LAMPS: Point[] = [[-28, 17], [21, 8], [-66, 14], [70, 12], ...MORE_LAMPS]
 const BOARDS: [y: number, w: number, h: number, c: T.Color, turn: number][] = [[78, 19, 9, GOLD, 0.08], [64, 34, 15, RED, -0.03], [47, 38, 15, paint('#2f7f86'), 0.05]]
 const SHIPS: [Kind, string, x: number, z: number, 'round' | 'long', turn: number, string, y?: number, tip?: number][] = [
   ['boot', '#c9553c', -40, -8, 'long', 2.7, '#ffc24a'], ['whale', '#5a86b0', -76, -12, 'long', 2.6, '#cfe0e6'], ['crystal', '#8fd8d0', -104, 8, 'round', 0, '#d8fff4'], ['cottage', '#e9c37a', -42, 38, 'round', 0.5, '#a8483a'], ['hauler', '#d5402f', -84, 40, 'long', 2.5, '#e0a23c'],
   ['saucer', '#7a6ac0', 40, 4, 'round', 0.4, '#ffc24a'], ['rocket', '#e0413c', 96, -4, 'round', 0, '#2f8f8c'], ['shell', '#e8b08a', 42, 40, 'long', -2.6, '#c9705a'], ['galleon', '#b8653c', 82, 38, 'long', -2.4, '#e0a23c'],
+  // across the road, where there is room
+  ['hauler', '#4f8fd0', -132, 112, 'long', 0, '#ffc24a'], ['saucer', '#5fae7a', -36, 112, 'round', 0.9, '#f6e8cc'], ['cottage', '#8fb0d8', 68, 112, 'round', -0.3, '#7a4ac0'], ['boot', '#6a8a4a', 100, 144, 'long', Math.PI, '#e0413c'], ['whale', '#c97a9a', -68, 180, 'long', 0.1, '#f6e8cc'],
+  ['rocket', '#ffc24a', 36, 180, 'round', 0, '#a82a3c'], ['crystal', '#d8a0e8', 164, 212, 'round', 0, '#fff4ff'], ['shell', '#9ad0c0', -164, 248, 'long', Math.PI, '#3f8f88'], ['galleon', '#5a6a9a', -36, 280, 'long', 0, '#e0a23c'],
   ['trailer', '#3fb3a6', -88, -60, 'long', 0.6, '#e0413c', 19, 0.5], ['carton', '#c99a5c', 70, -132, 'round', 0.5, '#e0413c', 30, 0.4],
 ]
 

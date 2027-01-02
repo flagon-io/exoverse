@@ -154,7 +154,7 @@ function hall(p: T.Vector3) {
 type View = [from: V3, to: V3, most?: number, more?: Pick<Outlook, 'side' | 'lean' | 'room'> & { /** How far one can wander from there, in feet. */ far?: number }]
 const VIEWS: Record<string, View> = {
   umbra: [[240, 150, 330], [0, 10, -120]], plaza: [[4, 46, 62], [0, 34, -112], 150, { side: 0.24, lean: 1.45, far: 50 }], dunes: [[150, 90, 60], [-10, 14, -110], 520, { lean: 1.36 }], thursday: [[14, 34, -34], [0, 20, -160], 620, { lean: 1.38, far: 330 }],
-  laststop: [[-14, 13, 44], [4, 26, -72], 420, { lean: 1.5 }], sugarfall: [[-190, 120, 40], [20, 14, -150], 620, { lean: 1.36, far: 360 }], draft: [[6, 40, 34], [0, 26, -130], 520, { lean: 1.38 }], exo: [[6, 50, 50], [0, 34, -120]],
+  laststop: [[30, 66, 206], [-26, 30, -60], 620, { lean: 1.5, far: 460 }], sugarfall: [[-190, 120, 40], [20, 14, -150], 620, { lean: 1.36, far: 360 }], draft: [[6, 40, 34], [0, 26, -130], 520, { lean: 1.38 }], exo: [[6, 50, 50], [0, 34, -120]],
   layover: [[0, 30, 6], [2, 18, -96], 150, { room: hall, lean: 1.75 }], lostfound: [[90, 74, 120], [-20, 14, -110], 760, { lean: 1.42, far: 760 }], downstairs: [[0, 14, 30], [0, -24, -130], 190, { side: 0.34, lean: 1.5, far: 40 }], weekend: [[20, 40, 60], [0, 10, -60]],
   tycho: [[-34, 20, 6], [0, 5, -46]], apollo11: [[34, 18, 30], [4, 4, -14]], trappiste: [[-62, 30, 34], [0, 12, -62]],
 }

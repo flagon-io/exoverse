@@ -109,7 +109,7 @@ function crags(x: number, z: number, off: number, seed: number) {
 export const HEAPS = { z: -80, edge: 1050, /** The mountains further off: where, how wide, how high, and of what. */ far: [[-420, -300, 120, 62, 0], [390, -420, 140, 84, 1], [-250, 420, 110, 55, 2], [330, 480, 130, 70, 3], [-20, -640, 170, 104, 4], [640, -20, 120, 66, 5], [-740, 60, 150, 92, 1], [-560, 620, 120, 60, 3], [700, 620, 130, 74, 0], [660, -700, 150, 88, 2], [-330, -850, 110, 58, 5], [130, 830, 100, 48, 4]] as const, hills: [[-90, -56, 40, 20], [-146, -98, 48, 28], [-92, -132, 32, 13], [-178, -40, 34, 16], [-44, -154, 22, 8]] as const, lake: { x: 112, z: -34, r: 44 } }
 const ease = (v: number) => { const k = Math.max(0, Math.min(1, v)); return k * k * (3 - 2 * k) }
 /** Worlds with more in them than a town needs: how far around the middle their ground is level, in feet. */
-export const WIDE: Partial<Record<BodyId, number>> = { draft: 760, exo: 2600, plaza: 520, twindunes: 700, thursday: 620, candy: 620, /* a row that goes on for a mile */ ...(BUILT.fallow ? { [bodyIdOf('fallow')!]: 420 } : {}) }
+export const WIDE: Partial<Record<BodyId, number>> = { draft: 760, exo: 2600, plaza: 520, twindunes: 700, thursday: 620, candy: 620, /* the fair next to it, and the lot for both */ diner: 460, /* a row that goes on for a mile */ ...(BUILT.fallow ? { [bodyIdOf('fallow')!]: 420 } : {}) }
 /** calm: feet around the middle where things stand, and the ground is nearly level. */
 export function landOf(on: BodyId, seed: number, calm = 60): Land & { level: (pads: Pad[]) => void } {
   const look = lookOf(on)
