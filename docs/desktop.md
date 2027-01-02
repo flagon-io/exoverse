@@ -27,10 +27,14 @@ The app uses the engine of a browser, so by itself it is no quicker than one. Th
 **How much that is hasn't been measured properly yet.** A first try on January 1, 2027 ran while another session had the processor at its limit, and its numbers differed by a factor of two from one minute to the next, so they aren't here. To do, on the UHD 770 and a computer that does nothing else:
 
 1. What the page, the process for graphics and the chip each take for a picture, in a room and in a dense street.
-2. The same block with the same ink and shadows in both renderers. Twice as quick, the slowest one in a hundred pictures as well, and it is worth keeping two of them for good; less than half again as quick, and it isn't.
+2. The same block with the same ink and shadows in both renderers. It no longer decides whether, only how soon and how much.
+
+**Both stay** (the user, January 1, 2027): three.js in the browser and wgpu in the app, until there is a compelling reason against three.js.
 
 ## On Steam
 
 **Not with Electron** (decided January 1, 2027). The way there is the renderer of our own. Steam draws its overlay into a window that uses Direct3D, Vulkan, OpenGL or Metal by itself, and reportedly can't do so with WebView2, which the app uses now.
 
 To find out first, as it decides how the menus are made: whether the overlay still shows, and takes the mouse, when the menus are a WebView2 that lies on top of a wgpu window. If it ends up behind them, the page has to be drawn into the picture of the game instead of over it.
+
+`desktop/overlay-test` is that try: `cargo build --release` in there, and add the program to Steam as a game that isn't from Steam. With *Vulkan* in the name of its file it draws with Vulkan, else with Direct3D 12. Without Steam both show the page over the picture, see-through as well.
