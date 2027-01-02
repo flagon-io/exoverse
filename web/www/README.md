@@ -10,7 +10,7 @@ pnpm typecheck && pnpm build
 
 | | |
 |---|---|
-| `app/` | The pages: `/`, `/worlds`, `/guide` (doors, fuels, and hints for whoever is stuck), `/cast`, `/story`, `/make`, `/lore`, `/donate`, `/credits` |
+| `app/` | The pages: `/`, `/worlds`, `/guide` (doors, fuels, and hints for whoever is stuck), `/cast`, `/story`, `/make`, `/host`, `/lore`, `/donate`, `/credits` |
 | `lib/` | What they say: `places.ts`, `doors.ts`, `cast.ts`, `story.ts`, `fuels.ts`, `stuck.ts` |
 | `ui/spoil.tsx`, `lib/safe.ts` | **Nothing gives the game away until somebody asks.** Every text that would has a safe one, which is what the server sends and what search engines and link previews get. `Says` swaps a text and `Either` anything else, both by an id, and `Spoil` is the button. What is safe stands at the top of `lib/safe.ts`. What somebody opened stays in their browser |
 | `test/` | `pnpm test` builds the site, reads every page as the server sends it, and fails on a word that belongs behind a button. With a Chrome it also presses them |

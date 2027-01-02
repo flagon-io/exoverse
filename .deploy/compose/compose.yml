@@ -1,4 +1,4 @@
-# The whole game on one computer: docker compose -f .deploy/compose/compose.yml up -d --build, then docker logs exoverse for the first link.
+# The whole game on one computer: docker compose -f .deploy/compose/compose.yml up -d --build, then docker exec exoverse exoverse account <name> --email <address> --host.
 # docs/guide/hosting.md goes through it step by step. The settings can stand in a file: --env-file my.env.
 # DATA is where everything is remembered, /mnt/user/appdata/exoverse on Unraid, where 99:100 owns it. Behind a reverse proxy, PUBLIC_URL is
 # the address in links and QR codes. Every other setting is in docs/guide/settings.md.

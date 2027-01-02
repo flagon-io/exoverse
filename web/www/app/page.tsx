@@ -24,10 +24,10 @@ const STEPS: Step[] = [
   { id: 'trappiste', film: true, far: '40 light years', title: 'Other people’s suns', words: '120 billion in this galaxy, and a trillion galaxies after that. You can fly to every one.' },
   { id: 'laststop-edge', film: false, far: '26,000 light years', title: 'The middle of it', words: 'A black hole, four million times as heavy as the sun. Bring an appetite.', real: { at: ch(5), id: 'laststop', film: true, title: 'Breakfast', words: 'At the black hole in the middle of our galaxy. The coffee is the last pot. It is always the last pot.' } },
 ]
-const WIDE = { 5: 'lg:col-span-5', 7: 'lg:col-span-7' }
+const WIDE = { 5: 'lg:col-span-5', 7: 'lg:col-span-7', 12: 'lg:col-span-12' }
 type Told = { title: string; say: string; pic: ReactNode }
 /** One thing that there is, in one picture and one line. All of it is on its own page. real: what it says and shows once it is spoiled, and from when on one knows it anyway. */
-const Panel = ({ href, wide, ground = 'bg-ink', real, ...safe }: Told & { href: string; wide: 5 | 7; ground?: string; real?: Partial<Told> & { at: string } }) => {
+const Panel = ({ href, wide, ground = 'bg-ink', real, ...safe }: Told & { href: string; wide: keyof typeof WIDE; ground?: string; real?: Partial<Told> & { at: string } }) => {
   const id = `home${href}`
   const told = { ...safe, ...real }
   return (
@@ -109,6 +109,7 @@ export default async function Home() {
           <Panel href="/story" wide={7} title="Far is something you earn" say="You start with a rake. It gets better from there." pic={<img src="/film/neptune.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />}
             real={{ at: ch(3), say: 'Somebody parked a ship on the moon, badly. A trash can and some tape, and it flies.' }} />
           <Panel href="/make" wide={5} title="Put your house in it" say="Your own address, if you like. In the United States for now, and you can travel the rest already." pic={<img src="/film/home.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-top" />} />
+          <Panel href="/host" wide={12} title="Have the street to yourselves" say="Run your own server, on an old computer or a rented one. Your friends, your rules." pic={<img src="/film/street.webp" alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[30%_40%]" />} />
         </ul>
       </section>
 

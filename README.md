@@ -17,7 +17,7 @@ make setup
 make dev       # the game on http://localhost:3000
 ```
 
-The server prints a link that lets your browser in as the host. It brings its own Postgres; `make up` starts one in Docker instead, for `DATABASE_URL` in `.env.local`. `make help` lists the rest.
+To be the host, name an account of yours as `DEV_ACCOUNT` in `.env.local` ([`.env.example`](.env.example) shows how). The server brings its own Postgres; `make up` starts one in Docker instead, for `DATABASE_URL` in `.env.local`. `make help` lists the rest.
 
 - [What is in the game](docs/features.md)
 - [How to play](web/play/README.md)

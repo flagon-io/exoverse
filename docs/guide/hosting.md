@@ -12,6 +12,20 @@ You need no knowledge of the code. How the server works inside is in [server.md]
 
 The commands are for a terminal on Linux or a Mac. On Windows use the one in WSL.
 
+### An old computer, or a rented one
+
+**An old computer at home** costs you its electricity. Friends in the same house can play right away. For those elsewhere your router has to let them in, and [that takes a name and https](#on-the-internet). Turn off its sleep mode, and use a cable rather than Wi-Fi if you can.
+
+**A rented one,** a small virtual machine with Linux from any hosting company, has an address that everybody can reach, and doesn't mind when your power goes out. You pay for it every month. Log in with `ssh`, install Docker and Git there, and go on below. Everybody can knock at it, so set up [https](#on-the-internet) before you ask anybody in.
+
+If the rented one has too little memory to build, build on your own computer and send it over. Both need the same kind of processor.
+
+```sh
+docker save exoverse | ssh you@your-server docker load
+```
+
+Then start it there as below, but without `--build`.
+
 ## Start it
 
 ```sh

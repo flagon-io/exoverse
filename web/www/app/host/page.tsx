@@ -2,16 +2,24 @@ import type { ReactNode } from 'react'
 import { shared } from '@/lib/share'
 import { SOURCE } from '@/lib/site'
 import { More, Slant } from '@/ui/bits'
+import Copy from '@/ui/Copy'
 import Top from '@/ui/Top'
 
 export const metadata = shared('/host', 'card', 'A small patched-up spaceship passes the rings of Saturn', 'Run your own server', 'Exoverse can run on a computer of yours, for you and your friends, with your own rules. It goes on without us.')
 
-const START = `git clone ${SOURCE}
-cd exoverse
-docker compose -f .deploy/compose/compose.yml up -d --build
-docker logs exoverse     # your link in`
+const COMPOSE = 'docker compose -f .deploy/compose/compose.yml up -d --build'
+/** Where it can stand. What each of them takes is in the guide. */
+const WHERE: [string, string, string][] = [
+  ['An old computer', 'bungalow', 'The one in the closet will do, as long as it stays on. Friends in the same house can play right away. For everybody else, your router has to let them in.'],
+  ['A rented one', 'town', 'A small Linux machine at any hosting company, paid by the month. Everybody can reach it, and it doesn’t mind when your power goes out.'],
+]
+const STEPS: [string, string, string][] = [
+  ['Start it', 'The first time it builds the whole game, which takes some minutes.', `git clone ${SOURCE}\ncd exoverse\n${COMPOSE}`],
+  ['Make yourself the host', 'It prints a password. Open http://localhost:3000, or the address of that computer, and sign in.', 'docker exec exoverse exoverse account <your name> --email <your address> --host'],
+  ['Let a friend in', 'It prints a link that works once, for 15 minutes. Later you make them in the game.', 'docker exec exoverse exoverse pair friend'],
+]
 const ASKED: [string, ReactNode][] = [
-  ['What do I need?', 'A computer that stays on, and Docker. You don’t need to know how to code. Your friends need a browser.'],
+  ['What do I need?', 'A computer that stays on, Docker, and an evening. You type a few commands, and don’t need to know how to code. Your friends need nothing but your address.'],
   ['How do friends join?', 'They open your address. From another server, they press “Change” above the sign-in, add your address, and see who you are and how many play.'],
   ['Does my home come along?', 'No. Accounts, homes and stories stay on the server where they were made. On yours, everybody wakes up on an ordinary day again.'],
   ['Who can come in?', 'Whoever you invite, until you open the door to everybody. You decide who else looks after the place, and who has to leave.'],
@@ -25,14 +33,32 @@ export default function Host() {
       <Top film="home" moves={false} title="Run your own server"><p>Your computer, your friends, your rules. The whole game fits on a server of yours, and if ours is ever switched off, yours goes on.</p></Top>
       <section className="relative bg-deep pt-[calc(6*var(--vw))] pb-[calc(9*var(--vw))]">
         <Slant color="var(--color-deep)" />
-        <div className="pad grid items-center gap-x-[calc(5*var(--vw))] gap-y-10 lg:grid-cols-2">
-          <div className="grid gap-5">
-            <h2 className="h-huge">It goes on without us</h2>
-            <p className="text-[1.1em]">Games that live on somebody’s server end when that somebody does. This one doesn’t have to. All of it is open source, the server too, and nothing in it asks us for permission.</p>
-            <p className="text-dim">The guide takes you from an empty computer to friends at the door: https, invitations, backups, and moving out.</p>
-            <p className="mt-2 flex flex-wrap gap-x-9 gap-y-3"><More href="/docs/hosting">Read the guide</More><More href="/docs/settings">All settings</More><More href={SOURCE}>Source on GitHub</More></p>
-          </div>
-          <figure className="min-w-0 border-4 border-ink bg-ink"><figcaption className="border-b-4 border-ink bg-deep px-5 py-2 font-mono text-[14px] text-dim">terminal</figcaption><pre className="overflow-x-auto p-5 font-mono text-[clamp(12px,0.85*var(--vw),17px)] leading-relaxed text-pale">{START}</pre></figure>
+        <div className="pad">
+          <h2 className="h-big">Two places to put it</h2>
+          <ul className="mt-10 grid gap-[clamp(20px,3*var(--vw),52px)] md:grid-cols-2">
+            {WHERE.map(([name, pic, say]) => (
+              <li key={name} className="border-4 border-ink bg-night shadow-block">
+                <img src={`/film/${pic}.webp`} alt="" loading="lazy" className="aspect-[2.2] w-full border-b-4 border-ink object-cover" />
+                <div className="p-[clamp(20px,2.2*var(--vw),38px)]"><h3 className="h-mid">{name}</h3><p className="mt-3 max-w-[34em] text-dim">{say}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="relative bg-[#241a3e] pt-[calc(5*var(--vw))] pb-[calc(9*var(--vw))]">
+        <Slant color="#241a3e" flip />
+        <div className="pad">
+          <h2 className="h-big">Then three steps</h2>
+          <ol className="mt-10 grid gap-10">
+            {STEPS.map(([name, say, code], i) => (
+              <li key={name} className="grid items-start gap-x-[calc(5*var(--vw))] gap-y-4 lg:grid-cols-[1fr_1.5fr]">
+                <div><h3 className="h-mid"><span className="text-goo">{i + 1}.</span> {name}</h3><p className="mt-2 max-w-[30em] text-dim">{say}</p></div>
+                <Copy text={code} wrap />
+              </li>
+            ))}
+          </ol>
+          <p className="mt-12 max-w-[34em] text-[1.1em]">That is enough for your own house. The guide has the rest: https for friends elsewhere, backups, updates, and moving out.</p>
+          <p className="mt-5 flex flex-wrap gap-x-9 gap-y-3"><More href="/docs/hosting">Read the guide</More><More href="/docs/settings">All settings</More><More href={SOURCE}>Source on GitHub</More></p>
         </div>
       </section>
       <section className="relative bg-night pt-[calc(5*var(--vw))] pb-[calc(9*var(--vw))]">
