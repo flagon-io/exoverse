@@ -5,6 +5,7 @@ type Kit = { /** What they look like with nothing going on. */ face: Feeling; /*
 export const NAMED: Record<string, Kit> = {
   'The mechanic': { face: 'annoyed', thing: 'wrench' },
   'Somebody at the pot': { face: 'happy', kind: 'elder', thing: 'ladle' },
+  Ferren: { face: 'worried' },
   'The cook': { face: 'happy', hat: 'chef', thing: 'ladle' },
   Dolores: { face: 'bored', thing: 'coffee', hat: 'ribbon', colors: ['#e8384f', '#fff'] },
   'Marrow, who pours': { face: 'smug', thing: 'bottle', hat: 'bowler', colors: ['#2f2a3c', '#d5402f'] },
