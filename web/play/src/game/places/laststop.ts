@@ -245,6 +245,20 @@ export const laststop: Maker = function* (s, around) {
   yield* lastLaugh(s, around, lot, neon, signs)
   yield
 
+  // where it ends: a chain on posts all the way around, for whoever isn't on one. It hangs towards the hole, like everything
+  s.bound(ENDS, pick(['The chain is there for you. Everybody else has one of their own', 'Past the chain it is only downhill, in every direction']))
+  const posts = ENDS.flatMap((a, i): Point[] => { const b = ENDS[(i + 1) % ENDS.length]; const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 26)); return Array.from({ length: n }, (_, k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]) })
+  lot.put((q) => posts.forEach(([x, z], i) => {
+    const [u, w] = posts[(i + 1) % posts.length]
+    can(q, x, 0, z, 1.5, 0.5, INK, 8); bar(q, [x, 0, z], [x, 5, z - 0.9], 0.8, i % 2 ? RED : CREAM)
+    const at = (k: number) => new T.Vector3(x + (u - x) * k, 4.2 + Math.sin(k * Math.PI) * 0.4, z + (w - z) * k - 0.75 - Math.sin(k * Math.PI) * 2.2)
+    for (let k = 0; k < 11; k++) { const [a, b] = [at(k / 11), at((k + 1) / 11)]; q.add(new T.TorusGeometry(0.62, 0.2, 4, 7).scale(1.75, 1, 1).rotateX(k % 2 ? Math.PI / 2 : 0).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(1, 0, 0), b.clone().sub(a).normalize())).translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2), STEEL, 60) }
+  }))
+  lot.put((q) => { for (const [x, z, half, high] of [[56, ENDS[0][1] + 0.6, 5.7, 9.4], [0, 331.4, 8.5, 8.8]]) for (const k of [-1, 1]) bar(q, [x + k * half, 0, z], [x + k * half, high, z], 0.6, WOOD) })
+  neon.put((q) => posts.forEach(([x, z], i) => { if (i % 4 === 0) orb(q, x, 5.7, z - 1, 0.8, AMBER, 8) }))
+  signs.push({ text: 'END OF THE CHAIN', high: 1.8, ink: '#241d30', under: '#ffc24a', at: [56, 8, ENDS[0][1] + 1], most: 22, both: true }, { text: 'NOT RESPONSIBLE FOR WHAT LEAVES', high: 1.4, ink: '#fff6d8', under: '#a82a3c', at: [0, 7.6, 331], turn: Math.PI, most: 26, both: true })
+  yield
+
   // ---------- ships, each on its chain ----------
   for (const [kind, c, x, z, , turn, d, y] of SHIPS) {
     const h = hull(kind, c, d)
@@ -441,6 +455,8 @@ const COUNTED = [
 const JUKE = [-62, M] as const
 const GAS = [38, -34] as const
 const BUS = [74, -22] as const
+/** How far one gets: around the fair, the lot across the road and the ships, with its corners cut. */
+const ENDS: Point[] = [[-318, -276], [176, -276], [236, -216], [236, 272], [178, 330], [-230, 330], [-380, 180], [-380, -214]]
 const LAMPS: Point[] = [[-28, 17], [21, 8], [-66, 14], [70, 12], ...MORE_LAMPS]
 const BOARDS: [y: number, w: number, h: number, c: T.Color, turn: number][] = [[78, 19, 9, GOLD, 0.08], [64, 34, 15, RED, -0.03], [47, 38, 15, paint('#2f7f86'), 0.05]]
 const SHIPS: [Kind, string, x: number, z: number, 'round' | 'long', turn: number, string, y?: number, tip?: number][] = [

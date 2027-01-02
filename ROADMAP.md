@@ -161,7 +161,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 
 ## Space and universes
 
-- [ ] **The Last Stop, what is left:** the railway, the swings and the cups of its fair to ride on and not only to look at, as the wheel already is. And an edge: one can walk off its map (`rules/places/bounds.ts` has what it takes)
+- [ ] **The Last Stop, what is left:** the railway, the swings and the cups of its fair to ride on and not only to look at, as the wheel already is
 - [ ] **No place ends in nothing** (asked for by the user on 2027-01-02: *"if we're going to use illusions to create depth, we have to make cutoff points"*). Allhours, Zorbo Plaza, Sugarfall, the First Draft and the places under construction have [an edge](docs/worlds.md#where-a-place-ends). Twin Dunes and Next Thursday still have to be looked at for where one can walk out of the picture
 - [ ] **More to see and do on every map** (asked for by the user in the same breath). The four towns above got things around them, and they are mostly to look at. Next: rides and errands in them (the train around Sugarfall, the ring road at Zorbo Plaza), then Twin Dunes, Next Thursday and the moon bases
 - [ ] **Exo,** the planet past the edge: its city Allhours, [its stores and its bar](docs/progression.md#exo) and the way there are in the game. Still to come: the **Field Guide** for everything after it
