@@ -14,7 +14,8 @@ import { ALL_PETS, PETS } from '@/rules/people/pets'
 import { hallOf } from '@/rules/play/bowling'
 import type { Point } from '@/rules/home/plan'
 import { aroundOf, dice, doorOf, rough } from '@/rules/base/rough'
-import { type Fixture, furnish, type Store, storeOf } from '@/rules/things/stores'
+import { type Fixture, furnish, type Store } from '@/rules/things/stores'
+import { roomIn, whyShut } from '@/rules/things/closed'
 import { staffDoor } from '@/rules/things/station'
 import { type Article, type ArticleId, articleOf, roomFor, shopNumber, STOCK, stockNow } from '@/rules/things/stock'
 import type { Building } from '@/rules/earth/tile'
@@ -75,6 +76,8 @@ type Till = { person: Person; made: T.BufferGeometry[]; till: Fixture; aim: { x:
 /** Every one of them has a till, or is a bar and looks after itself: see bars.ts. */
 type Up = { id: number; trade: Trade; brand: Brand; s: Store; /** It is a room in something larger, which has its own walls and lamps. */ kept?: true; /** The number of the Bureau under it, for a gas station. */ below?: string; at: Where; group: T.Group; live: T.Group; spot: Point } & ({ desk: Till; /** Lanes at the back, if there is room for them. */ alley?: AlleyRoom; bar?: undefined } | { bar: BarRoom; desk?: undefined; alley?: undefined })
 
+/** What the note on a door says, as somebody would read it to you. */
+const whySaid = ({ trade, id }: { trade: Trade; id: number }) => whyShut(trade, id).toLowerCase().replace(/(^|\. )(.)/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/\btuesday|\bmonday/g, (d) => d[0].toUpperCase() + d.slice(1))
 const said = ({ say }: Brand) => (/[.!?…]$/.test(say) ? say : `${say}.`)
 /** Where there is a machine on the counter. */
 const BREWS: Trade[] = ['coffee', 'bakery', 'donuts', 'tea']
@@ -240,8 +243,20 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   let [asked, wait, look, asks, gone] = ['', 0, 0, 0, false]
 
   const roomOf = (b: Building, c: ReturnType<Neighborhood['charts']>[number]) => {
-    if (!rooms.has(b.id)) rooms.set(b.id, b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) ? storeOf(rough(b, c.ways, aroundOf(c.buildings, c.areas))) : null)
+    if (!rooms.has(b.id)) rooms.set(b.id, b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) ? roomIn(b.trade, rough(b, c.ways, aroundOf(c.buildings, c.areas))) : null)
     return rooms.get(b.id)!
+  }
+  /** The doors of those that are closed, in the feet of their tile, once somebody has been close to them. */
+  const shuts = new Map<number, Point | null>()
+  /** The one that is right in front of somebody, if any. */
+  function shutBy(x: number, z: number): { trade: Trade; id: number; name: string } | null {
+    for (const c of hood.charts()) for (const b of c.buildings) {
+      if (!b.trade || b.kind === 'roof' || Math.abs(b.outline[0][0] + c.at[0] - x) > 500 || Math.abs(b.outline[0][1] + c.at[1] - z) > 500 || roomOf(b, c)) continue
+      if (!shuts.has(b.id)) { const f = brandOf(b.trade, signOf(b)) && rough(b, c.ways, aroundOf(c.buildings, c.areas)).shop; shuts.set(b.id, f ? turned(f.x, f.z, f.turn, [doorOf(f).u, 1]) : null) }
+      const at = shuts.get(b.id)
+      if (at && Math.hypot(at[0] + c.at[0] - x, at[1] + c.at[1] - z) < 6.5) return { trade: b.trade, id: b.id, name: brandOf(b.trade, signOf(b))!.name }
+    }
+    return null
   }
   /** Those around a spot, with where their door is. */
   function around(x: number, z: number, most: number) {
@@ -446,12 +461,14 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     return null
   }
   let door: Point | null = null
+  let shut: ReturnType<typeof shutBy> = null
   let heard: { near: number; open: number; tune: number; crowd: number } | null = null
   return {
     tick(eyes: Eyes, seconds: number, streams: boolean) {
       if ((look -= seconds) < 0) {
         look = 0.5
         errand(eyes)
+        shut = streams && !host ? shutBy(eyes.x, eyes.z) : null
         door = doorTo()
         const near = streams ? around(eyes.x, eyes.z, LEAVE) : []
         let moved = false
@@ -581,7 +598,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
       if (made) return { say: made.name, hint: 'On its way. E to have it now' }
       if (waits) return { say: waits.name, hint: 'E to pick it up' }
       if (chair) return { say: 'A chair', hint: 'E to sit down. They bring it to you' }
-      if (!aim) return null
+      if (!aim) return shut && { say: shut.name, hint: `Closed. ${whySaid(shut)}` }
       if (seat?.table) return { say: aim.brand.name, hint: 'E to order' }
       if (aim.bar) return aim.bar.hint()
       const need = item && ITEMS[item].trades.includes(aim.trade as never) ? ITEMS[item] : null
@@ -598,6 +615,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
       }
       if (host?.desk?.serving.busy()) return host.desk.serving.finish(), true
       if (chair && host) return (seat = { of: host, at: chair, table: chair }), sound.click(), true
+      if (!aim && shut) return sound.rattle(), true
       if (!aim) return false
       if (aim.bar) { const done = aim.bar.key(code); if (!seat && aim.bar.seat()) seat = { of: aim, at: aim.bar.seat()! }; return done }
       const [o, d] = [aim, aim.desk]
@@ -637,6 +655,8 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     },
     /** Where the doors around here are, for looking after them while this is being built. */
     doors: (x: number, z: number, most = 3000) => around(x, z, most).map(({ b, door, s }) => ({ id: b.id, trade: b.trade, door, turn: s.turn, w: Math.round(s.w), d: Math.round(s.d) })),
+    /** And every front there is, open or not. */
+    fronts: (x: number, z: number, most = 1500) => hood.charts().flatMap((c) => c.buildings.flatMap((b) => { const f = b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) && rough(b, c.ways, aroundOf(c.buildings, c.areas)).shop; if (!f) return []; const [p, q] = turned(f.x, f.z, f.turn, [doorOf(f).u, 0]); const door: Point = [p + c.at[0], q + c.at[1]]; return [{ id: b.id, trade: b.trade, door, turn: f.turn, w: Math.round(f.w), d: 0, open: !!roomOf(b, c), far: Math.hypot(door[0] - x, door[1] - z) }] })).filter((o) => o.far < most).sort((p, q) => p.far - q.far),
     /** Those that are drawn right now, for the same. */
     rooms: () => [...up.values()],
     shift([x, z]: Point) { if (door) door = [door[0] - x, door[1] - z]; for (const o of up.values()) o.spot = [NaN, NaN] },

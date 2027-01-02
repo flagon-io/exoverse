@@ -602,8 +602,6 @@
    "post": 15,
    "trades": [
     "hardware",
-    "garage",
-    "stuff",
     "fuel",
     "corner",
     "groceries"
@@ -1571,7 +1569,12 @@
      "posies",
      "can",
      "biscuit",
-     "fishy"
+     "fishy",
+     "roses",
+     "bottle",
+     "vase",
+     "fern",
+     "dumplings"
     ]
    },
    {
@@ -1591,7 +1594,11 @@
      "glowstick",
      "biscuit",
      "tablets",
-     "juice"
+     "juice",
+     "postcard",
+     "popper",
+     "partyhat",
+     "gum"
     ]
    },
    {
@@ -1610,7 +1617,12 @@
      "shades",
      "glowstick",
      "tooter",
-     "daily"
+     "daily",
+     "postcard",
+     "snowglobe",
+     "beanie",
+     "strawhat",
+     "tone"
     ]
    },
    {
@@ -1943,7 +1955,8 @@
      "candle",
      "juice",
      "glossy",
-     "glowstick"
+     "glowstick",
+     "headphones"
     ]
    },
    {
@@ -1961,7 +1974,12 @@
      "helmet",
      "candle",
      "jerky",
-     "rock"
+     "rock",
+     "rug",
+     "disco",
+     "globe",
+     "ringer",
+     "backpack"
     ]
    },
    {

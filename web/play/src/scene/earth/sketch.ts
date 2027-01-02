@@ -3,7 +3,7 @@
  * Only numbers go in and come out, so all of it happens in a worker while the page goes on.
  */
 import { type Corner as Crossing, corners } from '@/rules/earth/streets'
-import { arrow, bulbs, neonText, OPEN, shopSign, topper, windowText } from './signs'
+import { arrow, bulbs, closedCard, DIM, neonText, OPEN, shopSign, signHalf, topper, windowText } from './signs'
 import * as T from 'three'
 import { shared } from '@/engine/paint/share'
 import { type Square, squared } from '@/engine/paint/squares'
@@ -22,7 +22,7 @@ import { type Fun, funOf } from '@/rules/earth/fun'
 import { type Guess, guess, lay, outsideOf, type Stall, stripe, taken } from '@/rules/earth/parking'
 import { around, pieces } from '@/rules/base/spots'
 import { type Standin, STONY, kindOf, standins } from '@/rules/earth/standins'
-import { storeOf } from '@/rules/things/stores'
+import { roomIn, whyShut } from '@/rules/things/closed'
 import { isPlain, onPaper, STYLES } from '@/rules/earth/styles'
 import type { Bare } from '@/rules/play/walk'
 import type { Deck } from '@/rules/earth/bridges'
@@ -76,7 +76,7 @@ export type Drawn = { flat: Record<Paint, { points: Float32Array; index: Uint16A
 
 /** The walls of a building that go around it without a gap. Those one can walk into have a way through, and what is a model or a ruin may have anything. */
 function hullsOf(b: Building, r: Rough): Hull[] {
-  if (b.kind === 'roof' || b.is === 'ruin' || b.made || b.parts || storeOf(r)) return []
+  if (b.kind === 'roof' || b.is === 'ruin' || b.made || b.parts || roomIn(b.trade, r)) return []
   const door = r.shop ?? r.garage ?? r.door // where `sketch` puts its foot
   const foot: Point = door ? [door.x, door.z] : middle(b.outline)
   // the roof of a church begins lower than the map's height for it, see `shape`
@@ -356,20 +356,21 @@ function pens(theme: Theme) {
   const doors = new Map<number, Pick<Share, 'faces' | 'lines'>>()
   function front(s: Solid, b: Building, r: Rough, brand: Brand) {
     frontage(s, b, r, brand)
-    if (!storeOf(r)) return
+    if (!roomIn(b.trade, r)) return
     const [f, l] = s.ends
     shutDoors(s, brand, r.shop!)
     doors.set(b.id, { faces: [f, s.ends[0]], lines: [l, s.ends[1]] })
   }
   function frontage(s: Solid, b: Building, r: Rough, brand: Brand) {
     const f = r.shop!
-    if (isBar(b.trade)) return barFront(s, b.trade, brand, f, seedOf(b.id), !!storeOf(r))
+    const shut = roomIn(b.trade, r) ? null : whyShut(b.trade!, b.id)
+    if (isBar(b.trade)) return barFront(s, b.trade, brand, f, seedOf(b.id), shut)
     const [band, bright] = [brand.band, brand.ink].map((c) => new T.Color(c))
     const tall = Math.min(3.4, f.h * 0.24)
     // in a street where every shop has a board of its own over the window. Large neon is for whoever drives by
     const { sign } = STYLES[b.look ?? '']
     const low_ = !r.town || r.town.floors < 2
-    if (sign !== 'neon' || !low_) return shopFront(s, b.trade!, brand, f, seedOf(b.id), !!storeOf(r), sign === 'stack' && r.town ? r.town.eave : 0)
+    if (sign !== 'neon' || !low_) return shopFront(s, b.trade!, brand, f, seedOf(b.id), shut, sign === 'stack' && r.town ? r.town.eave : 0)
     if (r.town) for (const w of r.town.walls) {
       if (w.low > r.town.eave - tall) continue
       const [p, n] = [w.a, w.b].map(([x, z]): Point => [x + w.out[0] * 0.2, z + w.out[1] * 0.2])
@@ -383,7 +384,7 @@ function pens(theme: Theme) {
     const wide = f.w - 3
     const way = doorOf(f)
     const { glass, panes: n } = way
-    const open = !!storeOf(r)
+    const open = !shut
     const pane = (u: number, y: number, w: number, h: number, off: number, color: T.Color) => { const [x, z] = turned(f.x, f.z, f.turn, [u, 0]); face(s, { x, z, turn: f.turn, y, w, h }, off, color, 0) }
     if (!open) pane(0, 0.9, wide + 0.5, glass + 0.4, 0.12, dark_)
     else {
@@ -398,17 +399,20 @@ function pens(theme: Theme) {
       const u = ((i + 0.5) / n - 0.5) * wide
       const way_in = i === way.at
       if (way_in && open) continue
-      if (way_in) for (const k of [-1, 1]) pane(u + (k * wide) / n / 4, 0.1, wide / n / 2 - 0.25, glass + 0.9, 0.3, windowPaint(0.35))
-      else pane(u, 2, wide / n - 0.35, glass - 0.9, 0.24, windowPaint(0.35 + ((b.id + i) % 5) * 0.02))
+      if (way_in) for (const k of [-1, 1]) pane(u + (k * wide) / n / 4, 0.1, wide / n / 2 - 0.25, glass + 0.9, 0.3, DIM)
+      else pane(u, 2, wide / n - 0.35, glass - 0.9, 0.24, shut ? DIM : windowPaint(0.35 + ((b.id + i) % 5) * 0.02))
     }
     // a roof over the door that keeps off the rain
     const over = [[-wide / 2, 0.1], [wide / 2, 0.1], [wide / 2, 3], [-wide / 2, 3]].map((p) => turned(f.x, f.z, f.turn, p as Point))
     s.prism(over, glass + 1.7, glass + 2.1, bright, bright)
     const on = (u: number, v: number, off = 0): Corner => { const [p, q] = turned(f.x, f.z, f.turn, [u, off]); return [p, v, q] }
-    shopSign(s, b.trade!, brand, (u, v, off) => on(u, f.h - tall * 0.42 + v, 0.8 + (off ?? 0)), f.w)
+    // on a low building it stands on the edge of the roof, and not behind the one over the door
+    const mid = Math.max(f.h - tall * 0.42, glass + 2.5 + signHalf(brand, f.w))
+    shopSign(s, b.trade!, brand, (u, v, off) => on(u, mid + v, 0.8 + (off ?? 0)), f.w)
     // something in the window to say so
     const door = Math.floor(n / 2)
-    if (n > 2) windowText(s, OPEN[b.id % OPEN.length], Math.min(1.1, (wide / n) * 0.72 / lengthOf(OPEN[b.id % OPEN.length])), b.id % 2 ? '#ff5a7a' : '#6dffb0', (u, v, off = 0) => on(((door - 0.5) / n - 0.5) * wide + u, Math.min(6.4, glass) + v, 0.36 + off))
+    if (shut) closedCard(s, shut, wide / n - 0.8, (u, v, off = 0) => on(way.u + u, 5.2 + v, 0.4 + off))
+    else if (n > 2) windowText(s, OPEN[b.id % OPEN.length], Math.min(1.1, (wide / n) * 0.72 / lengthOf(OPEN[b.id % OPEN.length])), b.id % 2 ? '#ff5a7a' : '#6dffb0', (u, v, off = 0) => on(((door - 0.5) / n - 0.5) * wide + u, Math.min(6.4, glass) + v, 0.36 + off))
     // and something on the roof, where it is flat enough to stand on
     if (r.wings.some((w) => w.roof === 'flat' && w.w * w.d > 700)) topper(s, b.trade!, brand, on(Math.min(f.w * 0.3, 26) * (b.id % 2 ? 1 : -1), f.h, -4.5), f.turn, Math.max(5.5, Math.min(12, f.w * 0.16)))
   }
@@ -562,7 +566,7 @@ function pens(theme: Theme) {
     const wall = own.wall
     // it stands level, by the land where one goes in, and its foundation goes down as far as it has to
     const door = r.shop ?? r.garage ?? r.door
-    const hole = b.kind !== 'roof' && storeOf(r) ? r.shop! : null
+    const hole = b.kind !== 'roof' && roomIn(b.trade, r) ? r.shop! : null
     s.stand(door ? [door.x, door.z] : middle(b.outline))
     if (brand && b.kind === 'roof' && b.trade === 'fuel') {
       station(s, r, brand)

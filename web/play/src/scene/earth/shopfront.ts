@@ -13,7 +13,7 @@ import type { Bare } from '@/rules/play/walk'
 import { easel, type Pen, penAt } from '@/scene/homes/barroom'
 import { made } from '@/engine/paint/finishes'
 import { lengthOf, write } from '@/engine/paint/letters'
-import { OPEN, wallIcon, windowText } from './signs'
+import { closedCard, DIM, OPEN, wallIcon, windowText } from './signs'
 import { mix, neon, roomPaint, type Solid, windowPaint } from '@/engine/paint/solid'
 
 const lit = (c: string) => roomPaint(c)
@@ -104,8 +104,8 @@ export function shutDoors(s: Solid, brand: Brand, f: Face) {
     p.box(u + (many === 2 ? (i ? -1 : 1) : 1) * (wide / 2 - 0.27), 0.24, 0.14, 0.24, 2.9, 4.5, brass)
   }
 }
-/** roomy: whether there is a room behind the door. tall: signs one above the other on the wall, up to so high. */
-export function shopFront(s: Solid, trade: Trade, brand: Brand, f: Face, id: number, roomy: boolean, tall = 0) {
+/** shut: what the note on the door says, where nobody gets in. tall: signs one above the other on the wall, up to so high. */
+export function shopFront(s: Solid, trade: Trade, brand: Brand, f: Face, id: number, shut: string | null, tall = 0) {
   const roll = dice(id + 19)
   const p = penAt(easel(s), f.x, f.z, f.turn, 0)
   const own = FRONTS[trade] ?? { show: 'boxes' as const }
@@ -120,17 +120,17 @@ export function shopFront(s: Solid, trade: Trade, brand: Brand, f: Face, id: num
   p.box((r + end) / 2, 0.15, end - r, 0.3, 0, head, wood)
   p.box(way.u, 0.15, way.w, 0.3, way.h, head, wood)
   for (const u of [-end + 0.35, l, r, end - 0.35]) p.box(u, 0.35, 0.7, 0.7, 0, head, dark)
-  if (!roomy) { p.pane(way.u, 0, way.w - 0.4, way.h, 0.2, dark); p.pane(way.u, 2.6, way.w - 1.6, way.h - 3.4, 0.32, windowPaint(0.35)) }
+  if (shut) { p.pane(way.u, 0, way.w - 0.4, way.h, 0.2, dark); p.pane(way.u, 2.6, way.w - 1.6, way.h - 3.4, 0.32, DIM); closedCard(s, shut, way.w - 1.8, (a, b, off = 0) => p.at(way.u + a, 0.42 + off, 5.2 + b)) }
   // ---------- the windows ----------
   const low = trade === 'greens' || trade === 'phones' || trade === 'clothes' ? 1.1 : 2.1
-  let word = false
+  let word = !!shut
   for (const [a, b] of [[-end + 0.8, l - 0.6], [r + 0.6, end - 0.8]]) {
     if (b - a < 2) continue
     const n = Math.max(1, Math.round((b - a) / 7.5))
     for (let i = 0; i < n; i++) {
       const [w, u] = [(b - a) / n - 0.4, a + ((i + 0.5) * (b - a)) / n]
       const high = way.h - low - 0.4
-      p.pane(u, low, w, high, 0.34, windowPaint(0.04 + roll() * 0.1))
+      p.pane(u, low, w, high, 0.34, shut ? DIM : windowPaint(0.04 + roll() * 0.1))
       show(penAt(p.k, ...((q) => [q[0], q[2]] as [number, number])(p.at(0, 0.06, 0)), f.turn, 0), own.show, u, low, w, high, id + i * 31 + (a > 0 ? 7 : 0))
       // a word on one of them
       if (!word && w > 3.4 && i === (a > 0 ? 0 : n - 1)) { word = true; const t = OPEN[id % OPEN.length]; windowText(s, t, Math.min(0.8, (w * 0.5) / lengthOf(t)), id % 2 ? '#ff5a7a' : '#6dffb0', (x, y, off = 0) => p.at(u + x, 0.48 + off, low + high - 1.3 + y)) }

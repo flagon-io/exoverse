@@ -28,7 +28,7 @@ export const forSale = (s: Story, what: Ware) => !owns(s, what) && (!isReady(wha
 
 // ---------- what a quest needs from a shop ----------
 /** Things that are for sale while a quest asks for them. post: how much more it is by mail, for whoever has no such shop, or no car. */
-export const ITEMS = { plug: { name: 'Spark plug', price: 60, post: 15, trades: ['hardware', 'garage', 'stuff', 'fuel', 'corner', 'groceries'] } } satisfies Record<string, { name: string; price: number; post: number; trades: Trade[] }>
+export const ITEMS = { plug: { name: 'Spark plug', price: 60, post: 15, trades: ['hardware', 'fuel', 'corner', 'groceries'] } } satisfies Record<string, { name: string; price: number; post: number; trades: Trade[] }>
 export type ItemId = keyof typeof ITEMS
 /** Whether the house has internet: not before the router has been turned off, and on again. */
 export const connected = (s: Pick<Story, 'done'>) => s.done.includes('wifi')

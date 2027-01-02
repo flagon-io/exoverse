@@ -117,9 +117,9 @@ export const articleOf = (id: ArticleId): Article => ARTICLES[id]
 
 /** What each trade has: the first ones on any day, and the others when it is their turn. A trade that isn't here sells nothing one could carry out. */
 export const STOCK: Partial<Record<Trade, [always: ArticleId[], some: ArticleId[]]>> = {
-  groceries: [['apple', 'loaf', 'water', 'chips'], ['banana', 'pear', 'cheese', 'juice', 'bar', 'nuts', 'candle', 'posies', 'can', 'biscuit', 'fishy']],
-  corner: [['bar', 'chips', 'can'], ['water', 'banana', 'nuts', 'candy', 'daily', 'comic', 'glowstick', 'biscuit', 'tablets', 'juice']],
-  fuel: [['chips', 'can', 'streets'], ['coffee', 'jerky', 'nuts', 'bar', 'water', 'shades', 'glowstick', 'tooter', 'daily']],
+  groceries: [['apple', 'loaf', 'water', 'chips'], ['banana', 'pear', 'cheese', 'juice', 'bar', 'nuts', 'candle', 'posies', 'can', 'biscuit', 'fishy', 'roses', 'bottle', 'vase', 'fern', 'dumplings']],
+  corner: [['bar', 'chips', 'can'], ['water', 'banana', 'nuts', 'candy', 'daily', 'comic', 'glowstick', 'biscuit', 'tablets', 'juice', 'postcard', 'popper', 'partyhat', 'gum']],
+  fuel: [['chips', 'can', 'streets'], ['coffee', 'jerky', 'nuts', 'bar', 'water', 'shades', 'glowstick', 'tooter', 'daily', 'postcard', 'snowglobe', 'beanie', 'strawhat', 'tone']],
   greens: [['apple', 'pear', 'banana'], ['juice', 'nuts', 'fern', 'cactus', 'posies']],
   butcher: [['jerky', 'sandwich', 'biscuit'], ['cheese', 'wingsy', 'fishy', 'soup']],
   coffee: [['coffee', 'espresso', 'latte'], ['cocoa', 'iced', 'tea', 'croissant', 'roll', 'novel']],
@@ -142,8 +142,8 @@ export const STOCK: Partial<Record<Trade, [always: ArticleId[], some: ArticleId[
   chicken: [['wingsy', 'fries', 'soda'], ['burger', 'lemonade', 'shake', 'soup']],
   kebab: [['kebab', 'fries', 'soda'], ['mint', 'lemonade', 'soup', 'tart']],
   sandwiches: [['sandwich', 'chips', 'soda'], ['soup', 'coffee', 'apple', 'lemonade', 'roll']],
-  pharmacy: [['tablets', 'water'], ['candy', 'shades', 'bubbles', 'candle', 'juice', 'glossy', 'glowstick']],
-  hardware: [['glowstick', 'lamp', 'gnome'], ['flamingo', 'wavy', 'clock', 'cactus', 'helmet', 'candle', 'jerky', 'rock']],
+  pharmacy: [['tablets', 'water'], ['candy', 'shades', 'bubbles', 'candle', 'juice', 'glossy', 'glowstick', 'headphones']],
+  hardware: [['glowstick', 'lamp', 'gnome'], ['flamingo', 'wavy', 'clock', 'cactus', 'helmet', 'candle', 'jerky', 'rock', 'rug', 'disco', 'globe', 'ringer', 'backpack']],
   clothes: [['beanie', 'shades', 'backpack'], ['strawhat', 'partyhat', 'rug', 'candle']],
   shoes: [['shades', 'backpack'], ['beanie', 'strawhat', 'rug', 'glossy']],
   sports: [['club', 'water', 'helmet'], ['backpack', 'beanie', 'shades', 'bar', 'tooter', 'nuts']],

@@ -11,7 +11,7 @@ import type { Point } from '@/rules/home/plan'
 import { dice, doorOf, type Face } from '@/rules/base/rough'
 import { barrel, easel, grain, longTable, type Pen, penAt, slate, strings } from '@/scene/homes/barroom'
 import { lengthOf } from '@/engine/paint/letters'
-import { arrow, bulbs, neonText, type Place, slab, topper, tube, wallIcon, windowText } from './signs'
+import { arrow, bulbs, closedCard, neonText, type Place, slab, topper, tube, wallIcon, windowText } from './signs'
 import { mix, neon, roomPaint, type Solid, windowPaint } from '@/engine/paint/solid'
 
 const NIGHT = new T.Color('#1a1428')
@@ -29,8 +29,8 @@ const lit = (c: T.Color | string) => roomPaint(typeof c === 'string' ? c : c.get
 /** How far to either side of the door a bar goes: a long house has other things in it. */
 const reachOf = (f: Face) => Math.min(f.w / 2 - 0.35, 34)
 
-/** roomy: whether there is a room behind the door. */
-export function barFront(s: Solid, kind: Bar, brand: Brand, f: Face, seed: number, roomy: boolean) {
+/** shut: what the note on the door says, where nobody gets in. Somebody is in there all the same. */
+export function barFront(s: Solid, kind: Bar, brand: Brand, f: Face, seed: number, shut: string | null) {
   const roll = dice(seed + 41)
   const p = penAt(easel(s), f.x, f.z, f.turn, 0)
   const way = doorOf(f)
@@ -49,7 +49,8 @@ export function barFront(s: Solid, kind: Bar, brand: Brand, f: Face, seed: numbe
   p.box((r + end) / 2, 0.2, end - r, 0.4, 0, head, own)
   p.box(way.u, 0.2, way.w, 0.4, way.h, head, own)
   for (const u of [l, r]) p.box(u, 0.25, 0.4, 0.9, 0, way.h, dark)
-  if (!roomy) for (const k of [-1, 1]) {
+  if (shut) closedCard(s, shut, way.w - 0.9, (a, b, off = 0) => p.at(way.u + a, 0.6 + off, 5.4 + b))
+  if (shut) for (const k of [-1, 1]) {
     p.box(way.u + (k * way.w) / 4, 0.3, way.w / 2 - 0.2, 0.3, 0.1, way.h, dark)
     p.pane(way.u + (k * way.w) / 4, 3.4, way.w / 2 - 1.1, way.h - 4.2, 0.48, windowPaint(0.08))
   }

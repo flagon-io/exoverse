@@ -37,6 +37,22 @@ export function windowText(s: Solid, text: string, high: number, color: string, 
   slab(s, [[-w, -h], [w, -h], [w, h], [-w, h]], 0.08, NIGHT, place)
   neonText(s, text, high, color, (u, v, off = 0) => place(u, v, off + 0.06))
 }
+/** The glass of a shop with the lights off. */
+export const DIM = new T.Color('#33435a')
+/** The card on a door that is locked: that it is, and why. place: around the middle of it. wide: how much room there is. */
+export function closedCard(s: Solid, why: string, wide: number, place: Place) {
+  const w = Math.min(3.6, wide)
+  // as short a line as the words allow, and never more than three
+  const words = why.split(' ')
+  const rows = [1, 2, 3].map((n) => { const most = Math.max(...words.map(lengthOf), lengthOf(why) / n + (n > 1 ? 1.2 : 0)); return words.reduce<string[]>((all, o) => { const last = all.at(-1); if (last !== undefined && lengthOf(`${last} ${o}`) <= most) all[all.length - 1] += ` ${o}`; else all.push(o); return all }, []) })
+  const of = rows.map((r) => ({ r, high: Math.min(0.42, (w - 0.4) / Math.max(...r.map(lengthOf))) })).sort((a, b) => b.high - a.high)[0]
+  const big = Math.min(0.62, (w - 0.5) / lengthOf('CLOSED'))
+  const tall = big * 1.9 + of.r.length * of.high * 1.5 + 0.35
+  slab(s, [[-w / 2, -tall / 2], [w / 2, -tall / 2], [w / 2, tall / 2], [-w / 2, tall / 2]], 0.06, roomPaint('#f4ecd8'), place)
+  for (const k of [-1, 1]) s.line(place((k * w) / 2, tall / 2, 0.01), place(0, tall / 2 + w * 0.22, 0.01))
+  write(s, 'CLOSED', big, roomPaint('#c2402f'), (u, v) => place(u, tall / 2 - big * 1.05 + v, 0.03), 0.9)
+  of.r.forEach((r, i) => write(s, r, of.high, roomPaint('#2a2438'), (u, v) => place(u, tall / 2 - big * 1.9 - of.high * (0.75 + i * 1.5) + v, 0.03), 0.6))
+}
 /** Light bulbs along a line, about every so many feet. */
 export function bulbs(s: Solid, line: Point[], every: number, color: string, place: Place) {
   const lit = neon(color)
@@ -152,8 +168,13 @@ const ICONS: Record<Trade, Tube[]> = {
   post: [[SUN, [-0.9, -0.55], [-0.9, 0.55], [0.9, 0.55], [0.9, -0.55], [-0.9, -0.55]], [FIRE, [-0.9, 0.55], [0, -0.1], [0.9, 0.55]]],
 }
 /** The sign over a door: a picture and the name in neon on a dark board, in a frame that depends on what they sell. */
+const signHigh = (brand: Brand, room: number) => Math.min(3.8, (room * 0.56) / lengthOf(brand.sign))
+/** How far a sign goes up and down from its middle. */
+export const signHalf = (brand: Brand, room: number) => signHigh(brand, room) * 0.98 + 0.35
 export function shopSign(s: Solid, trade: Trade, brand: Brand, place: Place, room: number) {
-  const high = Math.min(3.8, (room * 0.56) / lengthOf(brand.sign))
+  const high = signHigh(brand, room)
+  // letters that are dark on their board would be lost at night: then the two change places
+  const ink = new T.Color(brand.ink).getHSL({ h: 0, s: 0, l: 0 }, T.SRGBColorSpace).l < 0.5 ? brand.band : brand.ink
   const [text, pic] = [lengthOf(brand.sign) * high, high * 0.95]
   const [w, h] = [(text + pic * 3 + high * 1.1) / 2, high * 0.98]
   const shape = [...brand.sign].length % 3
@@ -166,7 +187,7 @@ export function shopSign(s: Solid, trade: Trade, brand: Brand, place: Place, roo
   else tube(s, [brand.band, ...border.map(([u, v]): Point => [u * 0.985, v * 0.92])], high * 0.05, (u, v, off = 0) => place(u, v, off + 0.03))
   const left = -w + pic * 1.55
   for (const t of ICONS[trade]) tube(s, [t[0], ...(t.slice(1) as Point[]).map(([u, v]): Point => [left + u * pic, v * pic * 0.88])], high * 0.075, (u, v, off = 0) => place(u, v, off + 0.06))
-  neonText(s, brand.sign, high, brand.ink, (u, v, off = 0) => place(u + pic * 1.15, v, off + 0.06))
+  neonText(s, brand.sign, high, ink, (u, v, off = 0) => place(u + pic * 1.15, v, off + 0.06))
 }
 
 type Lay = (g: T.BufferGeometry, color: string | T.Color, creases?: number) => void
