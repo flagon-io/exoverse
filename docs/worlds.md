@@ -203,6 +203,11 @@ so that no map, course or random door leads there. No ship, no bases, no suit an
 stand behind the windows. Its ceiling must not cast a shadow, or it is dark in there. `shared: true` makes it one place where everybody sees the others. To make a ship dock there, `port` on something in space (`src/rules/space/orbiters.ts`)
 names the site. The Layover (`layover.ts`) and The Long Weekend (`weekend.ts`) are made this way.
 
+<a id="where-a-place-ends"></a>**Where a place ends:** whatever is painted, flat or only there to be seen from afar must never be reached. A place whose view goes on has an edge, `s.bound(outline, say)`: a closed line on the ground that holds whoever walks, flies or lands, and a line to say about it (`rules/places/bounds.ts`).
+An edge has a cause one can see, a fence, a railway, a road with cars, and things behind it that go on for a while. Never a wall out of nothing. `exoedge.ts`, `plazaedge.ts`, `sugaredge.ts` and `draftedge.ts` in `src/universes/` are the examples.
+
+**Gates in a town** that lead to other places are all blue. What tells them apart is the sign, with a color and an emblem (`scene/kit/emblems.ts`).
+
 **The two stops on the way** are the measure for a small place: one thing one sees first, and everything else leads to it. In the Layover that is the moon, which doesn't fit into the window at the end of the hall; one comes in on top of the
 stairs, and three lines on the floor lead to the gates, the food and the repairs. Its floors are at 0, 14, 20 and 38 feet (`HALL`). Its hall casts no shadows, since they would end 90 feet from the player: shade under the galleries and light from the
 roof are painted on the floor. At the Last Stop (`worlds/laststop.ts`) it is the hole: all light comes from there, everything leans that way, and whatever isn't on a chain leaves, the road and the coffee out of the sign included. So its back is

@@ -139,6 +139,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 ## Famous places
 
 - [ ] **The rest of Washington by hand:** the White House is only what the map says of it, box by box, and so is the museum next to the Library of Congress. They are on the way of the story, and everybody looks at them
+- [ ] **The Mall, what is left:** the Washington Monument, the Lincoln Memorial and the Reflecting Pool are made by hand. Still to come: the elevator up to the windows of the monument, its flags moving with the wind, the pool showing whoever stands at it, ice on it in a cold winter, and the war memorials around it, which are only what the map says
 - [ ] **Every sight after dark.** The world runs on real time, so half of all visits are at night: each needs floodlights, lamps along its paths and lit rooms, looked at by eye at midnight
 - [ ] **Ten more wonders by hand, and then no more** (asked for by the user on 2026-12-28: "a reasonable amount", "Taj Mahal, that kinda shit"). One at a time, each to walk into, each with one thing that only it has, and each leaving parts for the kit below. The first five complete the "new seven wonders", of which the Colosseum and Christ the Redeemer are there:
   1. **Taj Mahal:** the long water with the building in it, and the light that changes over the day. Leaves domes and minarets
@@ -161,6 +162,8 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 ## Space and universes
 
 - [ ] **The Last Stop, what is left:** the railway, the swings and the cups of its fair to ride on and not only to look at, as the wheel already is. And an edge: one can walk off its map (`rules/places/bounds.ts` has what it takes)
+- [ ] **No place ends in nothing** (asked for by the user on 2027-01-02: *"if we're going to use illusions to create depth, we have to make cutoff points"*). Allhours, Zorbo Plaza, Sugarfall, the First Draft and the places under construction have [an edge](docs/worlds.md#where-a-place-ends). Twin Dunes and Next Thursday still have to be looked at for where one can walk out of the picture
+- [ ] **More to see and do on every map** (asked for by the user in the same breath). The four towns above got things around them, and they are mostly to look at. Next: rides and errands in them (the train around Sugarfall, the ring road at Zorbo Plaza), then Twin Dunes, Next Thursday and the moon bases
 - [ ] **Exo,** the planet past the edge: its city Allhours, [its stores and its bar](docs/progression.md#exo) and the way there are in the game. Still to come: the **Field Guide** for everything after it
 - [ ] **Universes that are games of their own:** first karaoke, with public, group and invited rooms and real voices, through [real microphones](docs/worlds.md); then a hunt in the dark, one against the others, of our own design. Before them: rounds, lobbies and voice, built once for all of them. Needs friends and groups
 - [ ] **Six homeworlds get a real town,** to the measure of [what a town should be](docs/worlds.md#what-a-town-should-be), in this order:

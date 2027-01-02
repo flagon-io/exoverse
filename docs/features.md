@@ -179,6 +179,7 @@ All of them can be walked into, unless it says otherwise.
 | **Florence** | The cathedral, with the stairs between the two shells of its dome up to the lantern, and the baptistery. The bell tower only from outside ([how](progression.md#florence)) |
 | **A cave on Sulawesi** | Made up, among rice fields and towers of limestone near Maros: ladders up to it, a room with daylight, and a dark one where the hands on the wall only show by the small light. F puts out the large one ([how](progression.md#1-the-cave-hands), `rules/places/cave.ts`) |
 | **Alexandria** | The fort where the lighthouse stood, with its gate and yard. Stairs into the sea, and the stones of the lighthouse on its floor: blocks, a column, a sphinx. Behind a door in the rock, which is made up, a passage with three mirrors to turn, and a room of jars ([how](progression.md#3-alexandria-the-harbor), `rules/places/pharos.ts`) |
+| **The National Mall** | The Washington Monument with its two colors of stone and its ring of flags, the Lincoln Memorial, up whose stairs one walks to the man in the chair, and the Reflecting Pool between them, which is still and holds the sky, the elms and both of the others (`scene/earth/famous/mall.ts`, `calm.ts`, `rules/places/mall.ts`) |
 | **The United States** | The Archives, Independence Hall, the Library of Congress, Mount Rushmore, and Utah's capitol |
 | **New York** | The Statue of Liberty, the Chrysler Building, and the skyline behind the title ([how](look.md#behind-the-title)) |
 | **Florida** | The launch site, and a Space Shuttle at the visitor center |
@@ -212,6 +213,9 @@ Each is a sight of its own from outside, in a void with threads and motes. You f
 
 - **The Pells who stayed:** one at the pot of the inn on Mars, and three on the pier of Endless August on Exo, down for an afternoon: one with a ladle, one who counts boards, and one who looks at the sun. Neither they nor the site say who they are (`scene/people/species/pell.ts`, `universes/exo/exofair.ts`).
 - **Real towns** with crowds and things to do: the First Draft, Zorbo Plaza, Twin Dunes, Sugarfall, Next Thursday, and Exo at the end of the story (`universes/`, [what a town should be](worlds.md#what-a-town-should-be)).
+- **Places end somewhere,** and one sees why: a fence, a railway, a ring road, the edge of the desk. Nobody gets past it on foot, by jetpack or by ship ([how](worlds.md#where-a-place-ends)). Around Zorbo Plaza cars go by, around Sugarfall a train, and pencils as large as towers lie around the First Draft.
+- **The gates at Zorbo Plaza** are all blue. Where one goes is on the sign over it: a color and a small emblem for each place (`scene/kit/emblems.ts`).
+- **The Long Weekend in Explore** is the ship from outside, with its deck chairs adrift around it (`game/places/weekend.ts`).
 - **Next Thursday,** a world around Barnard's Star that has celebrated its own end every week for four hundred years ([how it goes](worlds.md#next-thursday)). One gives something away, is forgiven, dances with Wendeline, reads the timetable and stays until midnight: all five make the achievement *Still here*.
 - **Under construction,** each with a sign, a crew at lunch, one small thing to do and a mailbox for ideas: Offkey for karaoke, Late Checkout for a hunt in the dark, Earth, on Foot, and Your Idea Here ([how](worlds.md#under-construction)).
 

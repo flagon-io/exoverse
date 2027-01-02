@@ -1984,7 +1984,7 @@ Settled by the user on 2027-01-01, and built:
 **How a place is chosen.** The server looks through open map data around a home for what is marked as a monument, an attraction, a seat of government, a tower and so on. It counts how well known
 each one is, for example by whether an encyclopedia has a page about it, and weighs that against the distance. The answer is kept, so neighbors get the same one.
 
-**What is there today (built):** twenty-five landmarks at their real places, among them the Eiffel Tower, the Colosseum, the pyramids, Big Ben, the National Archives, Mount Rushmore and one state capitol. They can be seen for miles; one can walk into the Archives, the reading room of the Library of Congress and the hall behind Rushmore. The capitols of the American states are put together from a kit, by the sizes on the map, and the other countries have their place but no building yet. Bureaus are under the gas stations that the map knows.
+**What is there today (built):** landmarks at their real places, among them the Eiffel Tower, the Colosseum, the pyramids, Big Ben, the National Archives, Mount Rushmore and one state capitol. They can be seen for miles; one can walk into the Archives, the reading room of the Library of Congress and the hall behind Rushmore. The capitols of the American states are put together from a kit, by the sizes on the map, and the other countries have their place but no building yet. Bureaus are under the gas stations that the map knows.
 
 **What it takes:**
 
