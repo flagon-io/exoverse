@@ -27,18 +27,20 @@ The app uses the engine of a browser, so by itself it is no quicker than one. Th
 **How much that is hasn't been measured properly yet.** A first try on January 1, 2027 ran while another session had the processor at its limit, and its numbers differed by a factor of two from one minute to the next, so they aren't here. To do, on the UHD 770 and a computer that does nothing else:
 
 1. What the page, the process for graphics and the chip each take for a picture, in a room and in a dense street.
-2. The same block with the same ink and shadows in both renderers. It no longer decides whether, only how soon and how much.
+2. The same block with the same ink and shadows in both renderers. Twice as quick, the slowest one in a hundred pictures as well, and it is worth keeping two of them for good; less than half again as quick, and it isn't.
 
-**Both stay** (the user, January 1, 2027): three.js in the browser and wgpu in the app, until there is a compelling reason against three.js.
+**Three.js stays** until there is a compelling reason against it (the user, January 1, 2027), also if the app gets a renderer of its own.
 
 ## On Steam
 
-**Not with Electron** (decided January 1, 2027). The way there is the renderer of our own. Steam draws its overlay into a window that uses Direct3D, Vulkan, OpenGL or Metal by itself, and reportedly can't do so with WebView2, which the app uses now.
+**Not with Electron** (decided January 1, 2027). Nothing we found in Valve's rules keeps the app as it is off Steam. What it would most likely lack is Steam's overlay, which reportedly doesn't attach to WebView2; with this app that hasn't been tried. Steam draws it by itself into a window that uses Direct3D, Vulkan, OpenGL or Metal, so a renderer of our own would have it.
+
+Before a release there, whatever draws it: sign-ups that are open and a world that is kept, an official server and maps for that many people, somebody who looks after what strangers upload, an installer tried on an empty computer, and a try on the Steam Deck.
 
 **Tried with Steam on January 1, 2027,** with an HTML menu in a WebView2 on top of a wgpu window:
 
 - Steam's overlay opens over wgpu by itself, with Direct3D 12 and with Vulkan.
-- It lies under the menu, which covers it, and clicks on the menu go to the menu while the overlay is open.
+- It lies under the menu, which covers it, and clicks on the menu go to the menu while the overlay is open. Steam takes all the others, even those on the X of the window.
 - **While the menu has the keyboard, Steam doesn't hear Shift+Tab,** as the page is a process of its own.
 
 So a page that simply lies on top isn't enough. Two ways on, neither of them tried:
