@@ -7,10 +7,36 @@ import type { Point } from './plan'
 import type { Look } from '../earth/regions'
 import { isBar } from '../earth/brands'
 import { floorsOf, GROUND, isTown, STYLES } from '../earth/styles'
-import type { Building, Road } from '../earth/tile'
+import type { Building, Part, Road } from '../earth/tile'
 
 export type Wall = { a: Point; b: Point; /** The middle of its foot, away from the house, and along it to the right of whoever looks at it. */ x: number; z: number; out: Point; along: Point; turn: number; long: number
   /** Up to where another house is right against it. */ low: number; /** Whether one sees it from a street. */ street: boolean }
+/**
+ * The walls of a building that is mapped piece by piece, as far as they stand on the ground. Its outline runs on where it only bridges something, and
+ * a shop would stand there by itself, like a front on a stage.
+ */
+export function onGround(walls: Wall[], parts: Part[]): Wall[] {
+  const low = parts.filter((p) => (p.from ?? 0) < 6 && p.high > 8)
+  const solid = (x: number, z: number) => low.some((p) => inside(p.outline, x, z) && !p.holes?.some((h) => inside(h, x, z)))
+  const firm = walls.flatMap((w) => {
+    const n = Math.max(1, Math.round(w.long / 2))
+    const at = (k: number): Point => [w.x + w.along[0] * (k / n - 0.5) * w.long, w.z + w.along[1] * (k / n - 0.5) * w.long]
+    const on = Array.from({ length: n }, (_, i) => { const [x, z] = at(i + 0.5); return solid(x - w.out[0] * 1.5, z - w.out[1] * 1.5) && !solid(x + w.out[0] * 1.5, z + w.out[1] * 1.5) })
+    if (on.every(Boolean)) return [w]
+    const swapped = (w.a[0] - w.x) * w.along[0] + (w.a[1] - w.z) * w.along[1] > 0
+    const out: Wall[] = []
+    for (let i = 0; i < n; i++) {
+      if (!on[i]) continue
+      let j = i
+      while (j < n && on[j]) j++
+      const [l, r, [x, z]] = [at(i), at(j), at((i + j) / 2)]
+      out.push({ ...w, x, z, long: ((j - i) / n) * w.long, a: swapped ? r : l, b: swapped ? l : r })
+      i = j
+    }
+    return out
+  })
+  return firm.filter((w) => w.long > 7)
+}
 export type Town = { look: Look | ''; floors: number; eave: number; /** To the top of the shops. */ ground: number; outline: Point[]; walls: Wall[]; /** One great room behind blank walls, as along any road with parking lots. */ box?: true; /** What it is all of, if the map knows. */ is?: string }
 
 /** The corners that matter: a bend of a few inches is a slip of the pen. */

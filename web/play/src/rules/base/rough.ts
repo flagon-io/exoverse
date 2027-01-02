@@ -9,7 +9,7 @@ import type { Point } from '../home/plan'
 import { around as sorted, pieces } from './spots'
 import { STYLES } from '../earth/styles'
 import { type Area, area, type Building, middle, type Road } from '../earth/tile'
-import { deepAt, type Town, townOf } from '../home/townhouse'
+import { deepAt, onGround, type Town, townOf } from '../home/townhouse'
 
 export { dice } from './dice'
 
@@ -193,7 +193,8 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
 
   // sides of the wings that are really outside, each facing away from its wing
   type Side = { x: number; z: number; out: Point; along: Point; long: number; eave: number; turn: number }
-  const sides: Side[] = town ? town.walls.map((w) => ({ ...w, eave: town.ground })) : wings.flatMap((w) =>
+  const walls = town && (b.parts ? onGround(town.walls, b.parts) : town.walls)
+  const sides: Side[] = walls ? walls.map((w) => ({ ...w, eave: town.ground })) : wings.flatMap((w) =>
     [0, 90, 180, 270].map((k): Side => {
       const [long, deep] = k % 180 ? [w.d, w.w] : [w.w, w.d]
       const t = w.turn + k
@@ -336,7 +337,7 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
   }
   if (town) {
     // whoever lives over the shops has a door as well
-    const front = town.walls.filter((w) => w.low < 9 && w.long > 7).sort((p, q) => +q.street - +p.street || q.long - p.long)
+    const front = walls!.filter((w) => w.low < 9 && w.long > 7).sort((p, q) => +q.street - +p.street || q.long - p.long)
     // nobody lives over a school or an office out of town: there is one way in, and it looks at those who come
     const at = (w: Town['walls'][number]) => ranked.findIndex((s) => s.x === w.x && s.z === w.z)
     const rank = (w: Town['walls'][number]) => (ledTo({ ...w, eave: 0 }) ? 0 : 100) + (at(w) + 1 || 99)

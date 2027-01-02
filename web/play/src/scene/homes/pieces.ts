@@ -9,6 +9,7 @@ import { along, inside, rect, turned } from '@/rules/home/house'
 import type { Point } from '@/rules/home/plan'
 import { around, pieces } from '@/rules/base/spots'
 import { type Area, area as square, type Building, middle, type Part, type Rail, type Road, type MapTile } from '@/rules/earth/tile'
+import { tops } from '@/rules/earth/tops'
 import type { Barrier, Cover, Matter, Thing } from '@/rules/earth/what'
 import type { Bare } from '@/rules/play/walk'
 import { made } from '@/engine/paint/finishes'
@@ -263,9 +264,11 @@ export function drawParts(s: Solid, b: Building, paints: Paints): boolean {
   if (!all.length) return false
   // a few of them carry the floors, and hundreds are ornaments
   const plain = all.length > 60
-  for (const p of all) part(s, p, b, paints, plain)
+  const high = tops(all.map((p) => ({ ...p, pointed: pointed(p) })))
+  all.forEach((p, i) => part(s, p.high === high[i] ? p : { ...p, high: high[i] }, b, paints, plain))
   return true
 }
+const pointed = (p: Part) => !!p.roof && p.roof !== 'flat' && !p.holes?.length
 const COVER: Partial<Record<NonNullable<Building['wall']>, (c: string) => T.Color>> = {
   brick: (c) => made('brick', c, { wear: 1 }), stone: (c) => made('ashlar', c, { wear: 1 }), wood: (c) => made('planks', c, { wear: 1 }), concrete: (c) => made('concrete', c), plaster: (c) => made('plaster', c), glass: (c) => new T.Color(c), metal: (c) => made('plates', c),
 }
@@ -284,8 +287,8 @@ function part(s: Solid, p: Part, b: Building, paints: Paints, plain: boolean) {
   const from = p.from ?? 0
   const [xs, zs] = [q.map((c) => c[0]), q.map((c) => c[1])]
   const across = Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs))
-  const pointed = !!p.roof && p.roof !== 'flat' && !p.holes?.length
-  const rise = !pointed ? 0 : Math.min((p.high - from) * 0.8, p.roof === 'dome' || p.roof === 'onion' ? across / 2 : p.roof === 'pyramidal' ? across : Math.min(across * 0.4, (p.high - from) * 0.4, 32))
+  const peaked = pointed(p)
+  const rise = !peaked ? 0 : Math.min((p.high - from) * 0.8, p.roof === 'dome' || p.roof === 'onion' ? across / 2 : p.roof === 'pyramidal' ? across : Math.min(across * 0.4, (p.high - from) * 0.4, 32))
   const eave = p.high - rise
   const low = from || -48
   for (const ring of [q, ...(p.holes ?? [])]) ring.forEach((a, i) => {
@@ -297,7 +300,7 @@ function part(s: Solid, p: Part, b: Building, paints: Paints, plain: boolean) {
     if (!plain && long > 9 && eave - from > 9) windows(s, a, c, Math.max(0, from), eave, ring === q ? 1 : -1, panes, of === 'glass' ? null : mix(new T.Color(paint), new T.Color('#fff6e2'), 0.45))
   })
   if (from) s.flat(q, () => from, wall, true)
-  if (!pointed) {
+  if (!peaked) {
     if (p.holes?.length) {
       const [o, ...rest] = [q, ...p.holes].map((r) => r.map(([x, z]) => new T.Vector2(x, z)))
       const corners = [q, ...p.holes].flat()

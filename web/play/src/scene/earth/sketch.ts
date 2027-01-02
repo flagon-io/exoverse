@@ -17,6 +17,7 @@ import { dice, doorOf, type Face, nearestOf, nearestRoad, offWalks, pavedBefore,
 import { EARTHY, fitted, type Grade, grade, heightOn, type Lattice, steepOn, type Wall, walls, worked } from '@/rules/earth/grading'
 import { edge, type Fence, tones, yardsOf } from '@/rules/home/plots'
 import { area as square, type Building, EDGE, middle, type Road } from '@/rules/earth/tile'
+import { sunken } from '@/rules/earth/tops'
 import { type Outside, pavement, pavementOf, seedOf } from '@/rules/things/bars'
 import { baysAt, officeOf, type Workshop } from '@/rules/earth/bays'
 import { type Bar, type Brand, brandOf, BRANDS, isBar, signOf } from '@/rules/earth/brands'
@@ -934,6 +935,8 @@ export function drawTile({ e, s, map, theme, yard: corner, mine, lattice, land: 
     if (walk) paths.push(walk)
     return { ...r, drive: b.drive ? r.drive : drive }
   })
+  const flats = built.flatMap((r, i) => (r.town && !map.buildings[i].parts && !map.buildings[i].made ? [{ r, town: r.town, outline: map.buildings[i].outline, high: r.town.eave }] : []))
+  sunken(flats).forEach((less, i) => { const { r, town } = flats[i]; if (!less) return; town.eave -= less; r.wings = r.wings.map((w) => ({ ...w, eave: town.eave, ridge: town.eave })) })
   const stands = standins(map.buildings, built.map((r) => r.town), (b) => Math.abs(square(b.outline)))
   // what the bars have put out on the pavement
   const bars = map.buildings.flatMap((b, i): { kind: Bar; id: number; f: Face; out: Outside[] }[] => { const f = built[i].shop; return isBar(b.trade) && f && b.kind !== 'roof' ? [{ kind: b.trade, id: b.id, f, out: pavementOf(b.trade, b.id, f, { ways, buildings: map.buildings, areas: map.areas }) }] : [] })
