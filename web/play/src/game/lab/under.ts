@@ -137,7 +137,7 @@ export const under: Maker = function* (s, { go, home, to, eyes, sound, wanted })
     sound.tock(0.3)
     say(`From ${pick(finds.slice(-18)).name}. You did not pack that. It was in your pocket all the same`)
   })
-  s.acts.push(Object.assign(robot.at, { hint: 'E: say that it is very clean in here', do: () => { robot.praise(); sound.chime(false); say(pick(ROBOT)) } }))
+  s.acts.push(Object.assign(robot.at, { idle: true as const, hint: 'E: say that it is very clean in here', do: () => { robot.praise(); sound.chime(false); say(pick(ROBOT)) } }))
 
   // ---------- the gate ----------
   const gate = at('gate')!

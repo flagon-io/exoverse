@@ -23,3 +23,5 @@ export function ashcan(s: Solid, [x, y, z]: [x: number, y: number, z: number] = 
   s.add(put(new T.CylinderGeometry(FOOT, FOOT, 0.08, 20).translate(0, 0.04 - TALL / 2, 0)), DARK, 40)
   for (const [g, color, creases] of lidParts()) s.add(put(g.rotateZ(-0.07).rotateY(0.5).translate(0.06, TALL / 2 + 0.12, 0)), color, creases)
 }
+/** What of one at the house is in the way. */
+export const canSolid = ({ x, y, z }: { x: number; y: number; z: number }) => ({ kind: 'wall' as const, outline: Array.from({ length: 8 }, (_, i): [number, number] => [x + Math.sin((i / 4) * Math.PI) * RIM * AT_HOME, z + Math.cos((i / 4) * Math.PI) * RIM * AT_HOME]), low: y - 1, high: y + (TALL + 0.4) * AT_HOME })

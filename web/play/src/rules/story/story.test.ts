@@ -116,7 +116,7 @@ test('nobody flies before their ship is home, whole and started', () => {
   s = run(s, 'blue')
   // her door is there for what the gun can't find, and stays as long as one is on foot, since a tap takes rock and fiber
   expect([onward(s), doorTo(s)]).toEqual([['yard', 'capital'], FIRST])
-  s = run(s, 'out', ...Array(12).fill('cut:rock'), ...Array(8).fill('cut:fiber'), 'home', 'store')
+  s = run(s, `land:${FIRST.site}`, ...Array(12).fill('cut:rock'), ...Array(8).fill('cut:fiber'), 'home', 'store')
   expect(doorTo(s)).toEqual(FIRST)
   s = run(s, 'capital', 'capital:ask')
   expect(onward(s)).toEqual(['pages', 'burglary'])

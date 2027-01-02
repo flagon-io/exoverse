@@ -66,7 +66,7 @@ export function HudView(ways: Ways) {
             {coming && <span className="coming">Your ship: {tellTime(coming.left)} out{coming.feet ? `, ${away(coming.feet, metric)}` : ''}</span>}
           </div>
           {!job && !space && <Tracker out={false} />}
-          <TitleCard />
+          <TitleCard wait={!!place || !!big} />
           {job && (
             <output className="job">
               <b>{job.title}</b>
@@ -194,6 +194,9 @@ function Compass() {
         // behind one, it waits at the edge on the side that is quicker
         const side = Math.sin(a - facing) > 0 ? w - 12 : 12
         const x = Math.max(12, Math.min(w - 12, on(a) ?? side))
+        // behind one they all wait at the same edge, and there the first one wins
+        if (tips.some((t) => Math.abs(t - x) < 12)) return
+        tips.push(x)
         const tip = new Path2D(`M${x} 27L${x + 8} 40H${x - 8}Z`)
         inked(tip, 0.5, color)
         c.fillStyle = color
@@ -206,16 +209,18 @@ function Compass() {
         if (name && !taken.some((t) => Math.abs(t - x) < 130)) write(name, x < 40 ? 2 : x > w - 40 ? w - 2 : x, 73, 15, ink), taken.push(x)
         c.textAlign = 'center'
       }
-      const [taken, told]: [number[], number[]] = [[], []]
-      for (const m of me.marks) if (Math.hypot(m.at[0] - me.x, m.at[1] - me.z) > (m.least ?? 0)) mark(m.at, m.color, m.name)
-      if (!game) return
+      const [taken, told, tips]: [number[], number[], number[]] = [[], [], []]
+      const others = () => { for (const m of me.marks) if (Math.hypot(m.at[0] - me.x, m.at[1] - me.z) > (m.least ?? 0)) mark(m.at, m.color, m.name) }
+      if (!game) return others()
       // on another floor is further away than it looks from above
       const over = (o: Aim) => (o[2] === undefined || me.y === undefined ? 0 : o[2] - me.y)
       const far = (o: Aim) => Math.hypot(o[0] - me.x, o[1] - me.z) + (Math.abs(over(o)) > 5 ? 15 : 0)
-      const near = game.wants().sort((a, b) => far(a) - far(b))[0]
-      if (near && far(near) > 9) mark([near[0], near[1]], '#8dfc5a', far(near) < 100 && over(near) > 5 ? 'Upstairs' : far(near) < 100 && over(near) < -5 ? 'Downstairs' : '')
+      // the closest of the main story, and the closest of what can wait, in the colors that the list has
+      const wants = game.wants().sort((a, b) => far(a) - far(b))
+      for (const [near, color] of [[wants.find((o) => !o[3]), '#8dfc5a'], [wants.find((o) => o[3]), '#7cc8ff']] as const) if (near && far(near) > 9) mark([near[0], near[1]], color, far(near) < 100 && over(near) > 5 ? 'Upstairs' : far(near) < 100 && over(near) < -5 ? 'Downstairs' : '')
       mark(game.pin(), up)
       mark(game.target(), main)
+      others()
     })
     return () => cancelAnimationFrame(id)
   }, [metric])

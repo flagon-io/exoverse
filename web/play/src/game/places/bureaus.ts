@@ -387,7 +387,7 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
     },
     hint() {
       if (!aim) return null
-      if (aim.id === 'clerk') return { say: 'The clerk', hint: waitsFor(story(), CLERK).length ? 'E: they have been waiting for you' : closed() ? 'E to ask for directions' : 'E to ask for directions, Q to sell something or take an order' }
+      if (aim.id === 'clerk') return { say: 'The clerk', hint: waitsFor(story(), CLERK).length ? 'E: they have been waiting for you' : step('bureau') === 1 ? 'E to show them the sock' : closed() ? 'E to ask for directions' : 'E to ask for directions, Q to sell something or take an order' }
       if (aim.id === 'frame') return { say: 'A blue door', hint: 'E to see where it goes' }
       return { say: 'Staff only', hint: past(story(), 'bureau') ? 'E to go in. The clerk looks the other way' : 'locked. Something hums behind it' }
     },
@@ -402,14 +402,12 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
       return true
     },
     where() {
-      const all = [...up.values()]
-      const through = step('lost') === 0 || step('capital') >= 0
-      const to = step('bureau') > 0 ? all[0] : through || waitsFor(story(), CLERK).length ? all.filter((u) => !Number.isNaN(u.spot[0])).sort((a, b) => far_(a) - far_(b))[0] : null
-      if (!to || Number.isNaN(to.spot[0])) return []
+      const [counter, through] = [step('bureau') >= 0 || waitsFor(story(), CLERK).length > 0, step('lost') === 0 || step('capital') >= 0]
+      // the closest one that is known
+      const to = counter || through ? [...up.values()].filter((u) => !Number.isNaN(u.spot[0])).sort((a, b) => far_(a) - far_(b))[0] : null
+      if (!to) return []
       // in there it is one of two things: whoever stands at the counter, or the door behind them
-      const i = step('bureau')
-      if (i < 1 && !through) return [to.spot]
-      const [a, b] = i >= 0 ? [-3, -1.4] : to.open ? [FRAME.x, FRAME.z] : [(DOOR.from + DOOR.to) / 2, PART]
+      const [a, b] = counter ? [-3, -1.4] : to.open ? [FRAME.x, FRAME.z] : [(DOOR.from + DOOR.to) / 2, PART]
       const t = (to.turn * Math.PI) / 180
       return [[to.spot[0] + a * Math.cos(t) - b * Math.sin(t), to.spot[1] + a * Math.sin(t) + b * Math.cos(t)]]
     },

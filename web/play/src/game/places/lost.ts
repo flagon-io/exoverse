@@ -63,7 +63,8 @@ export const lost: Maker = function* (s, { back, sound, eyes, who }) {
   s.talk.ours = true
   const roll = dice(who + 11)
   const high = s.high
-  const at = () => { const q = doing().find((o) => o.id === 'lost'); return q ? stepOf(story(), q) : { i: past(story(), 'lost') ? 9 : -1, now: 0 } }
+  /** What is asked for right now, by its name and never by its number: a step more or less in the quest changes nothing in here. */
+  const at = () => { const q = doing().find((o) => o.id === 'lost'); const { step, now } = q ? stepOf(story(), q) : { step: null, now: 0 }; return { on: step?.on[0] ?? '', now } }
 
   // ---------- the way in, which is the way out ----------
   s.put(thing((q) => {
@@ -144,7 +145,7 @@ export const lost: Maker = function* (s, { back, sound, eyes, who }) {
   const glow = new T.PointLight('#ffd27a', 0, 150, 0.35)
   glow.position.set(0, 36, Z - 6)
   s.root.add(glow)
-  let shining = at().i > 4 ? 9 : 0
+  let shining = past(story(), 'lost') ? 9 : 0
   s.turns.push((dt) => {
     if (shining) shining += dt
     // it takes a moment to remember how
@@ -178,11 +179,12 @@ export const lost: Maker = function* (s, { back, sound, eyes, who }) {
     : feel(n ? 'Everybody writes that down. Feel again.' : 'Then it is not the twin of ours. Feel again.')))
   const heels = (first: string) => asks([first], ['One', 'Two', 'Three'], (n) => (n === 2 ? feel('Three. And how does it feel?') : heels(n ? 'That one was picked up on Tuesday. Look at yours again.' : 'That would be all of them. Look at yours.')))
   const item = (first: string) => asks([first], ['A sock', 'It is hard to describe', 'My youth'], (n) => (n ? item(n === 1 ? 'They all are. Try anyway.' : 'Second hill, on the left. Nobody ever picks those up. And what else?') : heels('A sock. We have a few of those. How many heels?')))
-  s.act(0, Z + 9, 13, () => ({ 2: 'E: ask for your sock', 3: 'E: ask about your sock', 4: 'E: show them the pair' })[at().i as 2] ?? 'E: ask what came in today', () => {
-    const { i } = at()
-    if (i === 2) return asks(['Next.', 'There is nobody else here. There is still an order to things. Lost, or found?'], ['Lost', 'Found', 'Both'], (n) => item(`${['Everybody says that.', 'Then you would not be here.', 'Honest. We have a drawer for that.'][n]} What is it?`))
-    if (i === 3) return says(['It is not in here. It is out there, and it is not standing still.', 'Yours knows the way. Go where it pulls.'])
-    if (i === 4) return says(['Both of them. Thirty-one years, and nobody has ever brought me both.', 'Hold them together. Closer.'], () => {
+  s.own.marks = () => (['lost:ask', 'lost:sign'].includes(at().on) ? [{ at: [0, Z + 4], name: 'The counter' }] : [])
+  s.act(0, Z + 9, 13, () => ({ 'lost:ask': 'E: ask for your sock', sock: 'E: ask about your sock', 'lost:sign': 'E: show them the pair' } as Record<string, string>)[at().on] ?? 'E: ask what came in today', () => {
+    const { on } = at()
+    if (on === 'lost:ask') return asks(['Next.', 'There is nobody else here. There is still an order to things. Lost, or found?'], ['Lost', 'Found', 'Both'], (n) => item(`${['Everybody says that.', 'Then you would not be here.', 'Honest. We have a drawer for that.'][n]} What is it?`))
+    if (on === 'sock') return says(['It is not in here. It is out there, and it is not standing still.', 'Yours knows the way. Go where it pulls.'])
+    if (on === 'lost:sign') return says(['Both of them. Thirty-one years, and nobody has ever brought me both.', 'Hold them together. Closer.'], () => {
       shining = 0.01
       sound.clang(9)
       sound.warp('charge')
@@ -385,8 +387,8 @@ export const lost: Maker = function* (s, { back, sound, eyes, who }) {
   const held = { x: 0, z: 0, r: 0, hint: '', do: () => {} }
   s.acts.push(held)
   const grab = () => {
-    const { i, now } = at()
-    if (i !== 3 || hop || caught) return
+    const { on, now } = at()
+    if (on !== 'sock' || hop || caught) return
     if (now < 2) {
       sound.warp('drop')
       hop = { from: spot(now), to: spot(now + 1), time: 0, long: Math.hypot(spot(now + 1)[0] - spot(now)[0], spot(now + 1)[1] - spot(now)[1]) / 40 }
@@ -398,18 +400,18 @@ export const lost: Maker = function* (s, { back, sound, eyes, who }) {
   }
   let beat = 0
   s.turns.push((dt, t) => {
-    const { i, now } = at()
+    const { on, now } = at()
     const e = eyes()
-    const seek = i === 3
-    mine.visible = seek || i === 4
-    other.visible = seek || i === 4
+    const seek = on === 'sock'
+    mine.visible = seek || on === 'lost:sign'
+    other.visible = seek || on === 'lost:sign'
     held.r = 0
     if (!mine.visible) return
     // in one's own left hand, with the toe to where it wants to go
     const [fx, fz, sx, sz] = [-Math.sin(e.yaw), -Math.cos(e.yaw), Math.cos(e.yaw), -Math.sin(e.yaw)]
     const inHand = (o: T.Object3D, side: number) => { const [c, p] = [Math.cos(e.pitch), Math.sin(e.pitch)]; o.position.set(e.x + fx * (0.95 * c + 0.38 * p) + sx * side, e.y + 0.95 * p - 0.38 * c, e.z + fz * (0.95 * c + 0.38 * p) + sz * side) }
-    inHand(mine, i === 4 ? -0.2 : -0.36)
-    if (i === 4) {
+    inHand(mine, on === 'lost:sign' ? -0.2 : -0.36)
+    if (on === 'lost:sign') {
       inHand(other, 0.02)
       const close = 0.02 * Math.sin(t * 17)
       for (const [o, k] of [[mine, 1], [other, -1]] as const) { o.scale.setScalar(0.085); o.rotation.set(0, e.yaw + (k > 0 ? 0 : Math.PI), close * k) }
@@ -453,8 +455,8 @@ export const lost: Maker = function* (s, { back, sound, eyes, who }) {
     if (!hop && !caught) Object.assign(held, { x: now === 2 ? WX - 1 : x, z: now === 2 ? WZ + 5 : z, r: 8.5, hint: now === 2 ? 'E: hold your sock against the wall' : 'E: grab it', do: grab })
   })
   s.hints.push(() => {
-    const { i, now } = at()
-    if (i !== 3) return null
+    const { on, now } = at()
+    if (on !== 'sock') return null
     if (hop) return 'There it goes'
     const e = eyes()
     const [x, z] = spot(now)

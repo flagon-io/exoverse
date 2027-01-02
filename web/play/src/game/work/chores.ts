@@ -17,11 +17,11 @@ import { doorNeeds, doorTo, FIRST, flies, gated, open, owned, PARTS, past, plugg
 import { waitsFor } from '@/rules/people/voices'
 import { BLUE } from '@/rules/things/fluids'
 import { inside } from '@/rules/home/house'
-import { air, support, type Open } from '@/rules/play/walk'
+import { addGround, air, dropLot, support, type Open } from '@/rules/play/walk'
 import { dice } from '@/rules/base/rough'
 import { frontOf, lockersIn, stuffOf } from '@/scene/homes/around'
 import { buildDoor, type Door } from '@/scene/things/door'
-import { ashcan, AT_HOME } from '@/scene/things/ashcan'
+import { ashcan, AT_HOME, canSolid } from '@/scene/things/ashcan'
 import { housing } from '@/scene/things/bluestone'
 import { bar, scrap, thing } from '@/scene/space/surface'
 import { startCough } from './cough'
@@ -48,7 +48,7 @@ import { WARE } from '@/scene/things/yardware'
 import { free, passing, play, timeOf, unseen } from '@/game/moments'
 import { take, tools } from '@/game/hands/tools'
 import { board } from '@/game/places/towns'
-import { quiet } from '@/state/track'
+import { quiet, waits } from '@/state/track'
 import { deed, did, hearFrom, sleeping, speak, story, wakeUp } from '@/state/story'
 
 /** She never takes the hat off. It hangs on a fence, one morning. */
@@ -293,6 +293,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     if (!stuff().length) return null
     pair?.o.removeFromParent()
     pair = null
+    hard('')
     // to the side, where nobody walks out of the door into them
     const turn = frontOf(hood).turn + 90
     const own = can()
@@ -305,6 +306,14 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     if (!own) stand(first, 0.4)
     root.add(o)
     return (pair = { from, first, other, spare: other && stand(other, SPARE), o })
+  }
+  /** Which of the two can be walked into: a can of the plan is solid already, and the spare one only for as long as it stands there. */
+  let firm = ''
+  function hard(which: string) {
+    if (which === firm) return
+    firm = which
+    if (which && pair) addGround('cans', [...(which.includes('first') ? [pair.first] : []), ...(which.includes('other') && pair.other ? [pair.other] : [])].map(canSolid), { x: 0, z: 0, turn: 0 })
+    else dropLot('cans')
   }
   /** Puts out what is asked for right now. */
   function lay() {
@@ -526,12 +535,12 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       }, 4.5)
     }
     want = props.length
-    guides = steps.filter(({ q }) => !quiet(q.id)).flatMap(({ step }) => {
+    guides = steps.filter(({ q }) => !quiet(q.id)).flatMap(({ q, step }) => {
       const kinds = (step?.on ?? []).flatMap((o) => (o === 'desk' || (o === 'bought:plug' && !story().parcels.some((p) => p.what === 'plug')) ? ['monitor'] : o.startsWith('use:') ? [o.slice(4)] : []))
       // a screen nobody can sit in front of is no use
       const good = (o: Thing) => o.kind !== 'monitor' || all.some((c) => ['chair', 'gamer', 'greenchair', 'redchair', 'stool'].includes(c.kind) && Math.hypot(c.x - o.x, c.z - o.z) < 5 && Math.abs(c.y - o.y) < 4)
       const t = [...new Set(kinds)].map((k) => all.filter((o) => o.kind === k && good(o)).sort((a, b) => Math.hypot(a.x - eyes.x, a.z - eyes.z) - Math.hypot(b.x - eyes.x, b.z - eyes.z))[0]).find(Boolean)
-      return t ? [[t.x, t.z, t.y] as Aim] : []
+      return t ? [[t.x, t.z, t.y, waits(q.id)] as Aim] : []
     })
   }
   let want = -1
@@ -876,7 +885,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     meets: (): Aim[] => { if (!waitsFor(story(), TILDA).length) return []; const at = host?.at ?? steady(); return at ? [[at.x, at.z, at.y]] : [[...front()]] },
     /** Where the next thing to do is, for whoever can't find it. */
     can,
-    where: (): Aim[] => [...guides, ...props.filter((p) => !(p.of && quiet(p.of)) && !(about && p.id === 'tilda') && p.id !== 'tires' && (p.id !== 'hat' || open(story()).some((q) => q.id === 'gone' && stepOf(story(), q).i !== 1)) && (p.id !== 'bin' || !props.some((o) => o.id === 'trash')) && (p.id !== 'fern' || open(story()).some((q) => q.id === 'plant')) && (p.id !== 'blower' || open(story()).some((q) => { const { i } = stepOf(story(), q); return (q.id === 'blower' && i < 2) || (q.id === 'plug' && i === 1) })) && (p.id !== 'rake' || open(story()).some((q) => q.id === 'leaves'))).map((p): Aim => [p.x, p.z, p.y]), ...(!act_ && calls ? [calls] : []), ...(act_?.door && wanted() ? [[act_.at.x, act_.at.z, act_.at.y] as Aim] : [])],
+    where: (): Aim[] => [...guides, ...props.filter((p) => !(p.of && quiet(p.of)) && !(about && p.id === 'tilda') && p.id !== 'tires' && (p.id !== 'hat' || open(story()).some((q) => q.id === 'gone' && stepOf(story(), q).i !== 1)) && (p.id !== 'bin' || !props.some((o) => o.id === 'trash')) && (p.id !== 'fern' || open(story()).some((q) => q.id === 'plant')) && (p.id !== 'blower' || open(story()).some((q) => { const { i } = stepOf(story(), q); return (q.id === 'blower' && i < 2) || (q.id === 'plug' && i === 1) })) && (p.id !== 'rake' || open(story()).some((q) => q.id === 'leaves'))).map((p): Aim => [p.x, p.z, p.y, !!p.of && waits(p.of)]), ...(!act_ && calls ? [calls] : []), ...(act_?.door && wanted() ? [[act_.at.x, act_.at.z, act_.at.y] as Aim] : [])],
     bedside,
     /** Whether one looks at something for the rake. */
     heap: () => !!aim?.id.startsWith('leaves'),
@@ -900,7 +909,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       if ((look -= seconds) < 0) {
         look = 0.4
         for (const [id, o] of online) if (o.until < begin) { online.delete(id); shown = '' }
-        if (story().begun && begin > 1) { lay(); strew(); const both = cans(); if (both?.spare) both.spare.visible = !past(story(), 'scrap') && !open(story()).some((q) => q.id === 'scrap') }
+        if (story().begun && begin > 1) { lay(); strew(); const both = cans(); if (both?.spare) both.spare.visible = !past(story(), 'scrap') && !open(story()).some((q) => q.id === 'scrap'); hard(both ? `${can() ? '' : 'first'} ${both.spare?.visible ? 'other' : ''}`.trim() : '') }
         out = eyes.afoot && !cough && props.some((p) => p.id === 'listen') && hood.arrival(...front()).share === 1 && !covered() && !hood.within(eyes.x, eyes.z) && Math.hypot(eyes.x - front()[0], eyes.z - front()[1]) < 150 ? out + 1 : 0
         // from the shed, or around a corner, one would only hear it
         if (out > 1) { const [x, z] = overLawn(); if (sees(x, eyes.y + 2, z)) cough = startCough(root, [x, z], heaps(), sound) }
@@ -939,7 +948,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     },
     shift([x, z]: Point) {
       cough?.shift([x, z])
-      guides = guides.map(([a, b, y]): Aim => [a - x, b - z, y])
+      guides = guides.map(([a, b, y, side]): Aim => [a - x, b - z, y, side])
       if (calls) calls = [calls[0] - x, calls[1] - z, calls[2]]
       for (const g of swooping) { g.from.x -= x; g.from.z -= z }
       for (const p of props) { p.x -= x; p.z -= z; p.o.position.x -= x; p.o.position.z -= z }
@@ -950,6 +959,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     },
     dispose() {
       hosting(false)
+      hard('')
       cough?.dispose()
       officer?.p.dispose()
       act_?.door?.dispose()

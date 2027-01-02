@@ -10,7 +10,7 @@ export type Got = { id: string; name: string; say: string }
 export type Episode = { name: string; /** What it is about, without giving anything away. */ say: string; /** What one has once it is over. */ gets?: Got[]; /** Still being written. */ soon?: true }
 /** The seven acts, and what lies beside them: side is what nobody needs for the end, and it has the last numbers. */
 export const ACTS: { name: string; say: string; side?: true; /** How long what can be played of it takes, for somebody who looks around a little. */ time?: string; /** Played from beginning to end, and found good. The others can be played, and say that they are still being worked on. */ ready?: true; episodes: Episode[] }[] = [
-  { name: 'Home', ready: true, time: 'about 2 hours', say: 'It is only a house. It has always been only a house.', episodes: [
+  { name: 'Home', ready: true, time: 'about half an hour', say: 'It is only a house. It has always been only a house.', episodes: [
     { name: 'An ordinary day', say: 'Dishes, laundry, trash. Nothing happens. That is how it starts.' },
     { name: 'Unstable connection', say: 'One sock too many, and a router with manners.' },
     { name: 'The leaf blower', say: 'Something has emptied itself onto your lawn. You still have to rake it.', gets: [{ id: 'cutter', name: 'The cutter', say: 'Takes stones and plants apart, for everything you build' }, { id: 'lab', name: 'A lab of your own', say: 'Larger than your house, and not under it' }] },

@@ -16,3 +16,11 @@ it('does not talk through a wall, or from across the hall', () => {
 it('still finds somebody close by without a look at them', () => {
   expect(meant({ x: -3, z: -5, yaw: Math.PI }, [], [cook], yes)).toEqual({ folk: cook })
 })
+it('takes the thing one looks at over one that is closer by, and never small talk over something useful', () => {
+  const [bench, shelf] = [{ x: 0, z: -5, r: 6 }, { x: 3, z: 1, r: 6 }]
+  expect(meant(at(bench), [bench, shelf], [], yes)).toEqual({ act: bench })
+  expect(meant(at(shelf), [bench, shelf], [], yes)).toEqual({ act: shelf })
+  const robot = { x: 0, z: -2.5, r: 5, idle: true as const }
+  expect(meant(at(bench), [robot, bench], [], yes)).toEqual({ act: bench })
+  expect(meant(at(robot), [robot], [], yes)).toEqual({ act: robot })
+})

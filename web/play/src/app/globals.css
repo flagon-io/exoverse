@@ -790,7 +790,7 @@ button.shot:hover:not(:disabled) { background: #cfe3a4; }
 .portal-say.jar span { min-height: 0; max-width: none; padding: 5px 20px 6px 16px; color: var(--night); background: #fff6dc; border: 3px solid var(--line); box-shadow: 4px 4px 0 var(--line); transform: skewX(-10deg); font: 700 clamp(17px, 2.5vh, 24px)/1.15 var(--display); letter-spacing: 0.03em; }
 .portal-say.jar.done { visibility: hidden; }
 /* where the place shows its own name, large, the small one of the door steps aside */
-body:has(.place, .titlecard) .portal-say.done { visibility: hidden; }
+body:has(.place, .titlecard, .big) .portal-say.done { visibility: hidden; }
 .portal-say.done b { color: var(--of, var(--pale)); animation: arrived 2.2s ease forwards; }
 /* one's own eyelids: the way out is an almond that opens, falls shut and opens again, and everything is a blur at first */
 .lids { position: fixed; inset: 0; z-index: 12; overflow: hidden; pointer-events: none; animation: shut 0.3s ease-in; backdrop-filter: blur(0); }

@@ -1,7 +1,7 @@
 /** What the story looks for in somebody's home. Without one of these a chore has nowhere to happen, and the next one never comes. */
 import { original } from './layout'
 import type { Plan, Point } from './plan'
-import { QUESTS } from '../story/story'
+import { FIRST, QUESTS } from '../story/story'
 
 /** Where something can be put down. */
 export const TOPS = ['garagedesk', 'workbench', 'table', 'worktable', 'desktop', 'island', 'dresser', 'sideboard', 'darkdesk', 'desk', 'ottoman', 'bench']
@@ -46,7 +46,7 @@ export type Need = {
 /** Everything that a quest at home needs, one entry each. needs.test.ts goes through all the quests, so that a new one can't be forgotten. */
 export const NEEDS: Need[] = [
   { id: 'kitchen', what: 'a fridge, stove or sink', kinds: ['fridge', 'range', 'sink', 'faucet'], how: 'stops', steps: [['up', 'use:fridge']], add: 'Fridge' },
-  { id: 'table', what: 'a table or desk', kinds: TOPS, how: 'stops', steps: [['dishes', 'dish'], ['leaves', 'rake'], ['leaves', 'rack'], ['blower', 'met'], ['yard', 'out']], add: 'Dining table' },
+  { id: 'table', what: 'a table or desk', kinds: TOPS, how: 'stops', steps: [['dishes', 'dish'], ['leaves', 'rake'], ['leaves', 'rack'], ['blower', 'met'], ['yard', `land:${FIRST.site}`]], add: 'Dining table' },
   { id: 'dishes', what: 'a dishwasher or sink', kinds: ['dishwasher', 'sink', 'faucet', 'vanity'], how: 'stops', steps: [['dishes', 'use:dishwasher']], add: 'Dishwasher' },
   { id: 'bed', what: 'a bed or sofa', kinds: ['bed', 'sofa'], how: 'stops', steps: [['laundry', 'laundry']], add: 'Queen bed' },
   { id: 'washer', what: 'a washer, sink or bathtub', kinds: ['washer', 'sink', 'faucet', 'vanity', 'tub'], how: 'stops', steps: [['laundry', 'use:washer'], ['dryer', 'wet']], add: 'Washer' },

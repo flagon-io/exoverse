@@ -1093,7 +1093,6 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
   }
   /** One is there, and hears of it. */
   function arrived(site: Site, camp: Camp, /** On the pad of the crew's site, and not at the spot itself. */ pad = false) {
-    did('out')
     if (pad) did('land:base')
     // whoever is on the way there gets there by driving, however often they load the page
     else if (!on?.base?.start()) did(`land:${site.id}`)
@@ -3188,7 +3187,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
       const out = on.town?.acts.find((a) => WAY_OUT.test(typeof a.hint === 'string' ? a.hint : a.hint()))
       // and in one with floors and corners, which way what one is after is
       const [next] = on.town?.own.lead && on.stop ? on.stop.goals() : []
-      return out ? { x: me.x, z: me.z, yaw, north: 0, marks: [...(next ? [{ at: next, name: 'This way', color: '#ffd84a', least: 9 }] : []), { at: [out.x, out.z], name: 'The way out', color: '#3fd98a', least: 16 }] } : null
+      return out ? { x: me.x, z: me.z, yaw, north: 0, marks: [...(next ? [{ at: next, name: 'This way', color: '#ffd84a', least: 9 }] : []), ...(on.town?.own.marks?.() ?? []).map((m) => ({ ...m, color: '#ffd84a', least: 9 })), { at: [out.x, out.z], name: 'The way out', color: '#3fd98a', least: 16 }] } : null
     }
     const post = outpostAt(on.site.id)
     const [x, z] = post ? [post.x, post.z] : [0, 0]

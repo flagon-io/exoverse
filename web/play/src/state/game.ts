@@ -123,7 +123,7 @@ export type Game = {
 }
 /** What the strip of the horizon tells: which way one looks, which way north is, and what lies where. */
 /** A spot, and the height of it for whoever has more than one floor. */
-export type Aim = [x: number, z: number, y?: number]
+export type Aim = [x: number, z: number, y?: number, /** For a quest that can wait: it never leads away from the main story. */ side?: boolean]
 export type Strip = { x: number; z: number; y?: number; yaw: number; north: number; marks: { at: Point; name?: string; color: string; /** Not from closer than that, in feet. */ least?: number }[] }
 /** The trip through space that is on, which takes the place of the game. */
 export type Voyage = { /** What the strip of the horizon shows there, if there is one. */ strip: () => Strip | null; /** Where one is, in kilometers from the sun, and where one is going. wheel: whether one has the wheel in space. */ at: () => { from: V3; on: BodyId; course: BodyId | null; wheel: boolean }; setCourse: (id: BodyId) => void; /** The ground one is on, if any. */ site: () => string | null; go: (to: Bound, how?: How) => void; goHome: () => void; /** Has one's own ship come. */ call: () => void; arrival: () => Arrival; resume: () => void }

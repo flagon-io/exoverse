@@ -6393,7 +6393,7 @@
     {
      "say": "Go through the door outside. Tilda is beside it",
      "on": [
-      "out"
+      "land:x25b 10 20"
      ],
      "then": "There are two moons up there. Nevada has one. You have looked it up"
     },
@@ -10285,7 +10285,7 @@
     ],
     [
      "yard",
-     "out"
+     "land:x25b 10 20"
     ]
    ],
    "add": "Dining table"

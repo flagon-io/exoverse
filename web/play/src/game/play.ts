@@ -101,9 +101,11 @@ import { BLUE, cameOut, comingOut, startHatch } from '@/game/lab/hatchgate'
 import { loadLab } from '@/state/labstore'
 import { startMail } from '@/game/work/mail'
 import { answer, cheeredBy, closed, dawn, dead, deed, did, fixing, hush, running, shipThere, sleeping, story, wakeUp } from '@/state/story'
+import { waits as canWait } from '@/state/track'
+import { below as asksBelow } from '@/rules/lab/labplan'
 import { inSight } from '@/rules/home/placing'
 import { filmTwelve } from '@/game/places/assembly/twelve'
-import { backyard, downOf, lookedAt } from '@/scene/homes/around'
+import { backyard, downOf, frontOf, lookedAt } from '@/scene/homes/around'
 import { god } from '@/state/god'
 import { splash, tickWater } from '@/scene/earth/water'
 import { ask, goOn, type Steps } from '@/engine/render/warm'
@@ -224,19 +226,25 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   /** Those that stay behind when somebody goes home. They come after them, and until then nobody sees them. */
   const behind_: Car[] = []
   const own = (kind: Ride): Car => ({ ...parked(`own ${kind}`, 0, 0, 0, 0, rideOf(kind).size), kind })
+  /** Where their door is, for a car at the curb in front of it. */
+  const frontDoor = (): Point => (dwelling ? hood.scene(dwelling.at) : frontOf(hood).at)
+  /** A car that waits for its street to come in from the map. */
+  let uncurbed: Car | null = null
+  // everybody has one to begin with: a home without one in its garage has it at the curb
+  const garaged = mine.some((c) => !c.kind || c.kind === FIRST_CAR)
   for (const kind of [FIRST_CAR, ...purse().rides]) {
     const at = left[`own ${kind}`]
-    // whoever lives elsewhere finds their first one at the curb in front of their door
-    if (!at && !(dwelling && kind === FIRST_CAR)) continue
+    if (!at && (kind !== FIRST_CAR || garaged)) continue
     const car = own(kind)
     if (at) {
       ;[car.x, car.z] = hood.scene(at.at)
       Object.assign(car, { y: at.y, yaw: at.yaw })
     } else {
-      const [x, z] = hood.scene(dwelling!.at)
-      if (!curb(car, [x, z], 400)) Object.assign(car, { x: x + 16, z: z + 16 })
+      const [x, z] = frontDoor()
+      if (!curb(car, [x, z], 400)) Object.assign(uncurbed = car, { x: x + 16, z: z + 16 })
     }
     mine.push(car)
+    if (uncurbed === car) continue
     if (at && dwelling && asked === 'home') {
       const [x, z] = hood.scene(dwelling.at)
       if (Math.hypot(car.x - x, car.z - z) > 250) {
@@ -472,10 +480,22 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const jetted = startLift(true)
   const season = startSeason(v.scene, hood, monuments, sound, model.root)
   const skulks = startSkulks(v.scene, hood, sound)
-  if (process.env.NODE_ENV !== 'production') Object.assign(window, { capitol_: toCapitol, walk_: { lift, push, support, walk, isOpen, air }, scene_: v.scene, chores_: () => chores, opener_: opener, puddles_: { ...puddles, at: () => w, back: () => Object.assign(w, { x: 0, z: 75, y: 0 }) }, gate_: gate, taps_: () => taps, stops_: () => stops, stores_: () => stores, monuments_: () => monuments, bureaus_: () => bureaus, mail_: () => mail, lab_: () => lab, decor_: () => decor, perks_: () => perks, season_: season, skulks_: skulks, things_: () => home_.around(), ball_: () => toys.ball, did_: did, off_: leaveEarth, sail, daylight, go: (x: number, y: number, z: number, a = 0, b = 0) => ([w.x, w.y, w.z, w.vy, height, yaw, pitch] = [x, y, z, 0, y, a, b]), hood, HOME, traffic, jobs, toys, home_, at: () => ({ w, yaw, pitch }), pets, way: () => way, wants_: () => wants(), bring, sitIn: (kind: Ride) => (bring(kind), sit(hood.cars.get(`own ${kind}`)!)) })
+  if (process.env.NODE_ENV !== 'production') Object.assign(window, { capitol_: toCapitol, mine_: () => mine, walk_: { lift, push, support, walk, isOpen, air }, scene_: v.scene, chores_: () => chores, opener_: opener, puddles_: { ...puddles, at: () => w, back: () => Object.assign(w, { x: 0, z: 75, y: 0 }) }, gate_: gate, taps_: () => taps, stops_: () => stops, stores_: () => stores, monuments_: () => monuments, bureaus_: () => bureaus, mail_: () => mail, lab_: () => lab, decor_: () => decor, perks_: () => perks, season_: season, skulks_: skulks, things_: () => home_.around(), ball_: () => toys.ball, did_: did, off_: leaveEarth, sail, daylight, go: (x: number, y: number, z: number, a = 0, b = 0) => ([w.x, w.y, w.z, w.vy, height, yaw, pitch] = [x, y, z, 0, y, a, b]), hood, HOME, traffic, jobs, toys, home_, at: () => ({ w, yaw, pitch }), pets, way: () => way, wants_: () => wants(), bring, sitIn: (kind: Ride) => (bring(kind), sit(hood.cars.get(`own ${kind}`)!)) })
 
   /** What the quests want one to go to next, and has a mark. */
-  const wants = (): Spot[] => (!story().begun ? [] : !driving && chores.meets().length ? chores.meets() : [...stops.where(), ...bureaus.where(), ...stores.where(), ...taps.where(), ...(driving ? [] : [...mail.where(), ...doorstep.where(), ...chores.where(), ...lab.where(), ...(fixing() ? [[sail.where().x, sail.where().z] as Spot] : [])])])
+  const wants = (): Spot[] => {
+    if (!story().begun) return []
+    const home = hood.home()
+    const away = Math.hypot(home.x - w.x, home.z - w.z) > 250
+    // from a car, what is at home only counts as long as home is somewhere else
+    const meets = driving && !away ? [] : chores.meets()
+    if (meets.length) return meets
+    const of = (all: Spot[], quest: string | null) => all.map((o): Spot => [o[0], o[1], o[2], !!quest && canWait(quest)])
+    const here = driving && !away ? [] : [...of(mail.where(), 'mail'), ...of(doorstep.where(), 'plug'), ...chores.where(), ...lab.where(), ...(fixing() ? [[sail.where().x, sail.where().z] as Spot] : [])]
+    // the lab is only found by whoever is close to its hatch: from anywhere else it is at home
+    const below_ = away && asksBelow(story()) && !lab.where().length ? [[home.x, home.z] as Spot] : []
+    return [...of(stops.where(), stops.quest()), ...bureaus.where(), ...taps.where(), ...of(stores.where(), 'plug'), ...here, ...below_].sort((a, b) => +!!a[3] - +!!b[3])
+  }
 
   // ---------- a pin on the map, and the weather ----------
   let pin: Where | null = null
@@ -1549,8 +1569,9 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     }
     if ((recount -= seconds) < 0) {
       recount = 1
+      if (uncurbed && hood.arrival(...frontDoor()).share === 1) { if (!hood.cars.has(uncurbed.key)) { curb(uncurbed, frontDoor(), 400); hood.park(uncurbed) } uncurbed = null }
       // somewhere to drive to for the story, unless one has chosen something else
-      const end = to ?? p ?? (driving ? (stores.where()[0] ?? bureaus.where()[0] ?? taps.where()[0]) : null)
+      const end = to ?? p ?? (driving ? wants()[0]?.slice(0, 2) as Point | undefined : null)
       way = !to && p ? toPin([x, z], p) : end ? route(hood.charts().map((c) => c.roads), [x, z], end) : []
       trail.show(way)
     }
@@ -1945,7 +1966,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     mine: () => mine.filter((c) => c !== driving?.car).map((c) => ({ name: c.kind && c.kind !== 'car' ? rideOf(c.kind).name : 'Your car', x: c.x, z: c.z })),
     pin: () => pin && hood.scene(pin),
     drive: () => (pin && way.length > 1 ? longOf(way) : null),
-    errand: (id) => (waitsFor(story(), TILDA).some((q) => q.id === id) ? (chores.meets()[0]?.slice(0, 2) as Point | undefined) : waitsFor(story(), CLERK).some((q) => q.id === id) ? bureaus.where()[0] : id === 'plug' ? stores.where()[0] : id === 'bureau' || id === 'lost' || id === 'capital' ? bureaus.where()[0] : ['loud', 'wet', 'hot'].includes(id) ? taps.where()[0] : stops.quest() === id ? stops.where()[0] : null) ?? null,
+    errand: (id) => (waitsFor(story(), TILDA).some((q) => q.id === id) ? (chores.meets()[0]?.slice(0, 2) as Point | undefined) : waitsFor(story(), CLERK).some((q) => q.id === id) ? bureaus.where()[0] : id === 'plug' ? stores.where()[0] : id === 'bureau' || id === 'lost' || id === 'capital' ? bureaus.where()[0] : ['loud', 'wet', 'hot'].includes(id) ? taps.where()[0] : stops.quest() === id ? stops.where()[0] : ['gun', 'bench'].includes(id) ? (wants().find((o) => !o[3])?.slice(0, 2) as Point | undefined) : null) ?? null,
     setPin(at, near = 16) {
       pin = at
       pinNear = near

@@ -194,8 +194,8 @@ export function LetterCard() {
   )
 }
 
-/** The title of an episode, for a moment, when one gets to it. */
-export function TitleCard() {
+/** The title of an episode, for a moment, when one gets to it. wait: the title of a place is there, and two of them at once nobody can read. */
+export function TitleCard({ wait }: { wait: boolean }) {
   const at = episodeOf(useStory())
   const [was, set] = useState(at)
   const [card, show] = useState<number | null>(null)
@@ -203,8 +203,8 @@ export function TitleCard() {
     set(at)
     if (at > was) show(at)
   }
-  useEffect(() => { if (!card) return; const t = setTimeout(() => show(null), rough(card) && !rough(card - 1) ? 9000 : 5200); return () => clearTimeout(t) }, [card])
-  if (!card) return null
+  useEffect(() => { if (!card || wait) return; const t = setTimeout(() => show(null), rough(card) && !rough(card - 1) ? 9000 : 5200); return () => clearTimeout(t) }, [card, wait])
+  if (!card || wait) return null
   return <div className={rough(card) && !rough(card - 1) ? 'titlecard long' : 'titlecard'} role="status" key={card}><small>Episode {card}</small><b>{EPISODES[card - 1].name}</b><span>{EPISODES[card - 1].say}</span>{rough(card) && <em>{rough(card - 1) ? 'Still being worked on' : 'That was chapter one. From here on it is still being worked on, so expect a few rough edges'}</em>}</div>
 }
 

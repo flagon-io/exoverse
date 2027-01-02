@@ -18,9 +18,10 @@ export function putFirst(id: string | null) {
 }
 const subscribe = (l: () => void) => (own.listeners.add(l), () => void own.listeners.delete(l))
 export const useFirst = () => useSyncExternalStore(subscribe, () => own.id, () => null)
-/** Whether a quest stays off the screen: it can wait, and whoever plays would rather not see those. What they have put first always shows. */
-export function quiet(id: string) {
-  if (wishes().sides) return false
+/** Whether a quest can wait for the main story, and is not the one that whoever plays has put first. */
+export function waits(id: string) {
   const q = QUESTS.find((o) => o.id === id)
   return !!q && isSide(q) && !(own.id && wayTo(story(), own.id)?.id === id)
 }
+/** Whether a quest stays off the screen: it can wait, and whoever plays would rather not see those. What they have put first always shows. */
+export const quiet = (id: string) => !wishes().sides && waits(id)
