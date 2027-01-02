@@ -23,7 +23,8 @@ const AT_ONCE = 40
 const HOUSES = 5200
 const SHARP = 2.1 // widths of a square from which it is drawn in four smaller ones
 export type V3 = [x: number, y: number, z: number]
-type Key = string
+/** Which square it is, in one number: thousands are looked up in every picture. */
+type Key = number
 type Patch = { /** When smaller squares were last drawn in its place. */ stoodFor?: number;
   z: number; x: number; y: number
   state: 'none' | 'coming' | 'here' | 'failed'
@@ -267,7 +268,7 @@ export function startQuilt() {
     waiting.set(id, { with: one, done })
     one.w.postMessage({ ...order, id }, [order.bytes])
   }
-  const keyOf = (z: number, x: number, y: number): Key => `${z} ${x} ${y}`
+  const keyOf = (z: number, x: number, y: number): Key => (x * 2 ** 22 + y) * 32 + z
   const patch = (z: number, x: number, y: number): Patch => {
     const key = keyOf(z, x, y)
     let p = patches.get(key)

@@ -17,8 +17,14 @@ const GONE = 1350
 // people are small: from here on they are a few dots, and nobody sees one come or go
 const DOT = 1300
 const LOST = 2400 // that far off they go, whether somebody looks that way or not
+/** Feet within which something in the way matters to a driver, to either side. */
+const ROUND = 120
+/** Feet within which a walker moves in every picture, and twice as far off in every second one, and so on: a step is smaller than a dot there. */
+const LIVELY = 110
+/** Out of sight only the shadow of somebody close by can be seen. */
+const SHADOW = 60
 type Driver = { g: Goer; car: Car; rig: Rig }
-type Walker = { g: Goer; person: Person; /** What it says, and for how much longer; or how long it keeps quiet. */ says?: Balloon; loud?: boolean; left: number; age: number; yaw: number; high: number; /** Seconds until it may turn back again. */ back: number }
+type Walker = { g: Goer; person: Person; /** What it says, and for how much longer; or how long it keeps quiet. */ says?: Balloon; loud?: boolean; left: number; age: number; yaw: number; high: number; /** Seconds until it may turn back again. */ back: number; /** Seconds that its arms and legs haven't moved for, and the pictures since. */ owed: number; still: number }
 export type Player = { x: number; y: number; z: number; car: Car | null }
 export type Traffic = {
   tick: (me: Player, seconds: number) => void
@@ -52,10 +58,20 @@ export function startTraffic(scene: Scene, hood: Neighborhood, paper: string, in
   let wait = 0
   const ends = (x: number, z: number, yaw: number, player: boolean, patient = false, long = 15): Thing[] => [3.5 - long / 2, long / 2 - 3.5].map((k) => ({ x: x - Math.sin(yaw) * k, z: z - Math.cos(yaw) * k, r: 3.3, player, patient }))
   const out = (d: { g: Goer }, me: Player) => Math.hypot(d.g.x - me.x, d.g.z - me.z)
+  /** Where cars have to stop around a spot. It hardly ever changes, and there are hundreds. */
+  let halts: Halt[] = []
+  let haltsFor = { x: NaN, z: NaN, of: [] as unknown[] }
+  function stops(charts: ReturnType<Neighborhood['charts']>, me: Player) {
+    const { x, z, of } = haltsFor
+    if (Math.abs(me.x - x) < 100 && Math.abs(me.z - z) < 100 && of.length === charts.length * 3 && charts.every((c, i) => of[i * 3] === c.crossings && of[i * 3 + 1] === c.at[0] && of[i * 3 + 2] === c.at[1])) return halts
+    haltsFor = { x: me.x, z: me.z, of: charts.flatMap((c) => [c.crossings, c.at[0], c.at[1]]) }
+    const near = (at: Point, c: { at: Point }) => Math.abs(at[0] + c.at[0] - me.x) < GONE + 300 && Math.abs(at[1] + c.at[1] - me.z) < GONE + 300
+    return (halts = charts.flatMap((c) => c.crossings.flatMap((o, i) => (near(o.at, c) ? o.arms.map((a, k): Halt => ({ ...a, id: `${c.name} ${Math.round(o.at[0])} ${i} ${k}`, at: [a.at[0] + c.at[0], a.at[1] + c.at[1]], mid: [o.at[0] + c.at[0], o.at[1] + c.at[1]] })) : []))))
+  }
   function join(g: Goer) {
     const person = buildPerson(paper, roll())
     scene.add(person.root)
-    walkers.push({ g, person, left: 2, age: 0, yaw: g.yaw, high: 0, back: 0 })
+    walkers.push({ g, person, left: 2, age: 0, yaw: g.yaw, high: 0, back: 0, owed: 0, still: 99 })
   }
   const eyes = new Vector3()
   function say(w: Walker, loud: boolean) {
@@ -105,23 +121,28 @@ export function startTraffic(scene: Scene, hood: Neighborhood, paper: string, in
         if (hood.charts().length > 5 || since > 6) for (let i = first > 0 ? 3 : 1; i; i--) fill(me, first-- > 0)
         wait = 0.4
       }
-      const pieces = hood.charts().map((c) => c.roads)
+      const charts = hood.charts()
+      const pieces = charts.map((c) => c.roads)
       const mine = me.car ? ends(me.car.x, me.car.z, me.car.yaw, true, false, me.car.d) : [{ x: me.x, z: me.z, r: 1.4, player: true }]
       const speed = me.car ? Math.hypot(me.car.vx, me.car.vz) : 0
-      const standing = [...hood.cars.values()].filter((p) => p.car !== me.car && Math.abs(p.car.x - me.x) < GONE).flatMap((p) => ends(p.car.x, p.car.z, p.car.yaw, false, false, p.car.d))
       const people = walkers.map(({ g }) => ({ x: g.x, z: g.z, r: 1 }))
       const each = drivers.map((d) => ends(d.g.x, d.g.z, d.g.yaw, false, !!d.g.queued && d.g.queued < 60, d.car.d))
-      const halts = hood.charts().flatMap((c) => c.crossings.filter((o) => Math.abs(o.at[0] + c.at[0] - me.x) < GONE + 200 && Math.abs(o.at[1] + c.at[1] - me.z) < GONE + 200).flatMap((o, i) => o.arms.map((a, k): Halt => ({ ...a, id: `${c.name} ${Math.round(o.at[0])} ${i} ${k}`, at: [a.at[0] + c.at[0], a.at[1] + c.at[1]], mid: [o.at[0] + c.at[0], o.at[1] + c.at[1]] }))))
+      const all = stops(charts, me)
       const clock = lightTime()
       close = null
       drivers = drivers.filter((d, i) => {
         const far = out(d, me)
-        const others = [...mine, ...standing, ...people, ...each.filter((_, k) => k !== i).flat()].filter((t) => Math.abs(t.x - d.g.x) < 120 && Math.abs(t.z - d.g.z) < 120)
         if (far > LOST || (far > GONE && !seen(d.g.x, d.g.z))) {
           d.rig.root.removeFromParent()
           return false
         }
-        go(d.g, pieces, others, seconds, roll, halts.filter((h) => Math.abs(h.at[0] - d.g.x) < 160 && Math.abs(h.at[1] - d.g.z) < 160), clock)
+        const others: Thing[] = []
+        const add = (t: Thing) => { if (Math.abs(t.x - d.g.x) < ROUND && Math.abs(t.z - d.g.z) < ROUND) others.push(t) }
+        mine.forEach(add)
+        for (const { car } of hood.cars.values()) if (car !== me.car && Math.abs(car.x - d.g.x) < ROUND + car.d && Math.abs(car.z - d.g.z) < ROUND + car.d) ends(car.x, car.z, car.yaw, false, false, car.d).forEach(add)
+        people.forEach(add)
+        each.forEach((e, k) => { if (k !== i) e.forEach(add) })
+        go(d.g, pieces, others, seconds, roll, all.filter((h) => Math.abs(h.at[0] - d.g.x) < 160 && Math.abs(h.at[1] - d.g.z) < 160), clock)
         const { x, z, yaw, speed: v, steer } = d.g
         Object.assign(d.car, { x, z, y: d.g.way.over ? deckOver(x, z) : 0, yaw, steer: Math.max(-0.6, Math.min(0.6, steer)), vx: -Math.sin(yaw) * v, vz: -Math.cos(yaw) * v })
         d.rig.pose(d.car, seconds, v)
@@ -176,9 +197,15 @@ export function startTraffic(scene: Scene, hood: Neighborhood, paper: string, in
         const turn = (stands ? Math.atan2(dx, dz) : g.yaw) - w.yaw
         w.yaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-8 * seconds))
         person.root.rotation.y = w.yaw
-        person.look(!me.car && far < 14 ? eyes.set(me.x, me.y + 5.2, me.z) : null)
-        person.stride(seconds, quick, true)
-        person.talk(!!w.says)
+        w.owed += seconds
+        // what its arms and legs do is most of the work, so far away it is done less often, and hardly at all where nobody looks
+        const every = far < SHADOW ? 1 : !seen(g.x, g.z) ? 30 : Math.min(8, 1 << Math.floor(Math.max(0, Math.log2(far / LIVELY) + 1)))
+        if (++w.still >= every) {
+          person.look(!me.car && far < 14 ? eyes.set(me.x, me.y + 5.2, me.z) : null)
+          person.stride(Math.min(w.owed, 0.1), quick, true)
+          person.talk(!!w.says)
+          w.owed = w.still = 0
+        }
         if (w.says) {
           w.says.o.position.set(g.x, high + 6.9, g.z)
           w.says.grow(Math.min(w.age / 0.16, w.left / 0.12))

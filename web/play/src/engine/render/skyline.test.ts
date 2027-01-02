@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
-import { startSkyline } from './skyline'
+import { PerspectiveCamera, Vector3 } from 'three'
+import { startSkyline, wedgeOf, within } from './skyline'
 
 const box = (x0: number, z0: number, x1: number, z1: number, high: number) => ({ x0, z0, x1, z1, high })
 const ring = (x0: number, z0: number, x1: number, z1: number) => [x0, z0, x1, z0, x1, z1, x0, z1]
@@ -51,3 +52,25 @@ it('never hides what a look from corner to corner can see', () => {
   }
   expect(hidden).toBeGreaterThan(20)
 }, 60_000)
+it('knows from above what a camera may see, wherever it looks', () => {
+  let seed = 5
+  const roll = (a: number, b: number) => { seed = (seed * 16807) % 2147483647; return a + (seed / 2147483647) * (b - a) }
+  let [seen, out, all] = [0, 0, 0]
+  for (let n = 0; n < 300; n++) {
+    const camera = new PerspectiveCamera(roll(30, 90), roll(0.5, 2.6), 0.2, 4000)
+    camera.rotation.set(roll(-1.5, 1.5), roll(-4, 4), roll(-0.3, 0.3), 'YXZ')
+    camera.updateMatrixWorld()
+    const p = camera.projectionMatrix.elements
+    const view = wedgeOf([-1 / p[0], 1 / p[0]], [-1 / p[5], 1 / p[5]], camera.matrixWorld.elements)
+    if (!view) { all++; continue }
+    for (let i = 0; i < 200; i++) {
+      const at = new Vector3(roll(-500, 500), roll(-200, 200), roll(-500, 500))
+      const there = at.clone().project(camera)
+      const visible = Math.abs(there.x) <= 1 && Math.abs(there.y) <= 1 && at.clone().applyMatrix4(camera.matrixWorldInverse).z < 0
+      if (visible) { seen++; expect(within(view, at.x, at.z, 0)).toBe(true) } else if (!within(view, at.x, at.z, 0)) out++
+    }
+  }
+  expect(seen).toBeGreaterThan(1000)
+  expect(out).toBeGreaterThan(10_000)
+  expect(all).toBeGreaterThan(20) // it looks far up or down
+})

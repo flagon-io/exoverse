@@ -54,7 +54,7 @@
     const b = performance.now()
     if (q) { gl.endQuery(x.TIME_ELAPSED_EXT); open.push(q) }
     if (x) poll(gl, x)
-    if (p.on) p.frames.push([a - before, b - a, p.penMs])
+    if (p.on) p.frames.push([a - before, b - a, p.penMs, a])
     before = a
     if (waiting.size || p.alone) plan()
   }

@@ -37,3 +37,13 @@ for (const [id, t] of own) {
 }
 const show = (name, o, n) => { console.log('\n' + name + ', % of the work'); for (const [k, t] of Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n)) console.log((t / all * 100).toFixed(1).padStart(5), k) }
 console.log('work', (all / 1000).toFixed(0), 'ms'); show('layers', layers, 14); show('what a step calls', calls, +rows); show('own time', selfs, +rows)
+// a fourth word: what lies under a function, all it takes and what it takes itself. node who.mjs <profile> <client> 30 "traffic.ts:100"
+if (process.argv[5]) {
+  const under = {}, self = {}
+  for (const [id, t] of own) {
+    const stack = []; for (let m = of.get(id); m; m = m.up) stack.push(source(m).say)
+    const i = stack.findIndex((s) => s.includes(process.argv[5])); if (i < 0) continue
+    add(self, stack[0], t); for (const s of new Set(stack.slice(0, i + 1))) add(under, s, t)
+  }
+  show('under it, with all it calls', under, +rows); show('under it, by itself', self, +rows)
+}

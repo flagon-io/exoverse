@@ -5,11 +5,11 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 const [card, step, from, to, out, how] = process.argv.slice(2)
-const GAME = process.env.GAME ?? 'http://127.0.0.1:3700', PORT = 9555, SECONDS = +(process.env.MEASURE ?? 10)
+const GAME = process.env.GAME ?? 'http://127.0.0.1:3700', PORT = 9555, SECONDS = +(process.env.MEASURE ?? 10), [WIDE, HIGH] = (process.env.SIZE ?? '1424x805').split('x').map(Number)
 process.loadEnvFile(process.env.ENV_FILE)
 mkdirSync(out, { recursive: true })
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000))
-const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${process.env.PROFILE ?? mkdtempSync(join(out, 'profile-'))}`, '--mute-audio', '--no-first-run', '--enable-automation', '--enable-gpu', '--use-angle=d3d11', '--window-size=1424,805', '--disable-frame-rate-limit', '--disable-gpu-vsync', '--enable-precise-memory-info', card === 'intel' ? '--force_low_power_gpu' : '--force_high_performance_gpu', 'about:blank'], { stdio: 'ignore' })
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${process.env.PROFILE ?? mkdtempSync(join(out, 'profile-'))}`, '--mute-audio', '--no-first-run', '--enable-automation', '--enable-gpu', '--use-angle=d3d11', `--window-size=${WIDE},${HIGH}`, ...(process.env.PACED ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync']), '--enable-precise-memory-info', card === 'intel' ? '--force_low_power_gpu' : '--force_high_performance_gpu', 'about:blank'], { stdio: 'ignore' })
 const ps = spawn('powershell', ['-NoProfile', '-File', join(import.meta.dirname, 'snap.ps1')], { stdio: ['pipe', 'pipe', 'inherit'] })
 const lines = createInterface({ input: ps.stdout })[Symbol.asyncIterator]()
 const snap = async (pids) => { ps.stdin.write(pids.join(' ') + '\n'); return JSON.parse((await lines.next()).value) }
@@ -31,7 +31,7 @@ try {
   on.set('Runtime.exceptionThrown', (p) => logs.push(p.exceptionDetails.exception?.description?.slice(0, 300) ?? p.exceptionDetails.text))
   on.set('Runtime.consoleAPICalled', (p) => p.type === 'error' && logs.push(p.args.map((a) => a.value ?? a.description).join(' ').slice(0, 300)))
   await cdp('Page.enable'); await cdp('Runtime.enable')
-  await cdp('Emulation.setDeviceMetricsOverride', { width: 1424, height: 805, deviceScaleFactor: 1, mobile: false })
+  await cdp('Emulation.setDeviceMetricsOverride', { width: WIDE, height: HIGH, deviceScaleFactor: 1, mobile: false })
   await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `globalThis.pin_=${step};` + (await import('node:fs')).readFileSync(join(import.meta.dirname, 'probe.js'), 'utf8') })
   const go = async (p) => { await cdp('Page.navigate', { url: GAME + p }); await sleep(1.5) }
   const [who, , password] = process.env.DEV_ACCOUNT.split(',')[0].split(':')
@@ -103,6 +103,8 @@ try {
     const o = { name, pictures: n, ms: +(ms / n).toFixed(2), frame: say(col(0)), page: say(col(1)), pen: say(col(2)), timer: g.length ? say(g) : null, mainThread: of(pages)[0], otherPage: +of(pages).slice(1).reduce((x, y) => x + y, 0).toFixed(2), gpuProcess: of(gpu), engines, othersCores: +((s1.others - s0.others) / (s1.at3 - s0.at3) - mine(s1, s0) / ms).toFixed(2), size: r.size, shadows: +(r.shades / r.frames.length).toFixed(2), heap: Math.round(r.heap), memory: s1.memory, video: Object.values(s1.video) }
     return o
   }
+  // anything else one would like to know: a file with a function's body
+  if (process.env.ASK) console.log(JSON.stringify(await js((await import('node:fs')).readFileSync(process.env.ASK, 'utf8')), null, 1))
   const want = (w) => (process.env.ONLY ?? 'game,bare,timed,alone,alonetimed').split(',').includes(w)
   const rounds = +(process.env.ROUNDS ?? 1)
   const shade = [2, 2, 4, 4, 4, 6][step]
@@ -125,6 +127,26 @@ try {
   if (process.env.PROFILE_CPU) {
     await cdp('Profiler.enable'); await cdp('Profiler.setSamplingInterval', { interval: 200 }); await cdp('Profiler.start'); await sleep(8)
     const { profile } = await cdp('Profiler.stop'); writeFileSync(join(out, `${card}-${step}.cpuprofile`), JSON.stringify(profile))
+  }
+  // runs down the street for so many seconds, and keeps what every picture took next to a profile: see hitches.mjs
+  if (process.env.HITCHES) {
+    const press = (type, code, key, n) => cdp('Input.dispatchKeyEvent', { type, code, key, windowsVirtualKeyCode: n })
+    await cdp('Profiler.enable'); await cdp('Profiler.setSamplingInterval', { interval: 250 }); await cdp('Profiler.start')
+    const at = await js(`const t = performance.now(); (function marker_() { while (performance.now() - t < 20); })(); probe_.frames = []; probe_.ends = []; probe_.on = true; return t`)
+    await press('keyDown', 'ShiftLeft', 'Shift', 16); await press('keyDown', 'KeyW', 'w', 87)
+    await sleep(+process.env.HITCHES)
+    await press('keyUp', 'KeyW', 'w', 87); await press('keyUp', 'ShiftLeft', 'Shift', 16)
+    const pictures = await js(`probe_.on = false; return probe_.frames.map((f) => [f[3], f[0], f[1], f[2]])`)
+    const { profile } = await cdp('Profiler.stop', {}, 180000)
+    writeFileSync(join(out, `${card}-${step}.hitches.json`), JSON.stringify({ at, pictures, profile }))
+  }
+  // what Chrome itself does meanwhile, on every thread of its own: a file for chrome://tracing
+  if (process.env.TRACE) {
+    const all = []; let done; const end = new Promise((r) => (done = r))
+    whole.on.set('Tracing.dataCollected', (p) => all.push(...p.value)); whole.on.set('Tracing.tracingComplete', () => done())
+    await whole.cdp('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['gpu', 'viz', 'cc', 'toplevel', 'gpu.angle', 'disabled-by-default-gpu.service', 'disabled-by-default-gpu.decoder'] } })
+    await sleep(2); await whole.cdp('Tracing.end'); await end
+    writeFileSync(join(out, `${card}-${step}.trace.json`), JSON.stringify({ traceEvents: all }))
   }
   answer.info = await js(`const i=probe_.last.renderer.info; i.autoReset=false; probe_.alone=1e9; await new Promise((r)=>setTimeout(r,300)); i.reset(); const n=probe_.count; await new Promise((r)=>setTimeout(r,500)); const same=probe_.count-n; probe_.alone=0; i.autoReset=true; return {timer:[!!probe_.x,probe_.asked,probe_.broken],calls:Math.round(i.render.calls/same),triangles:Math.round(i.render.triangles/same),geometries:i.memory.geometries,textures:i.memory.textures,programs:i.programs.length}`)
   // what it drew alone has to be what the game drew

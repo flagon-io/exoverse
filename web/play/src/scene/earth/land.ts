@@ -6,7 +6,7 @@
  */
 import * as T from 'three'
 import { FIELD } from '@/rules/home/lamplight'
-import { CELL, EARTHY, ROCKY, steepAt } from '@/rules/earth/grading'
+import { CELL, EARTHY, ROCKY, steepsIn } from '@/rules/earth/grading'
 import { EAVES, EDGE, OVERHEAD, type Propped, proppedAt } from '@/rules/earth/footing'
 import { AMBER, GREEN } from '@/rules/earth/signals'
 import { finish } from '@/engine/paint/finishes'
@@ -22,14 +22,18 @@ map.needsUpdate = true
 const steeps = new Uint8Array(ACROSS * ACROSS)
 const steepMap = new T.DataTexture(steeps, ACROSS, ACROSS, T.RedFormat)
 Object.assign(steepMap, { magFilter: T.LinearFilter, minFilter: T.LinearFilter, needsUpdate: true })
+/** Goes up whenever the land, or what stands in for it under a home, is laid anew: whoever keeps a height asks for it again then. */
+let layers = 0
+export const layer = () => layers
 type Box = [i0: number, j0: number, i1: number, j1: number]
 const ALL: Box = [0, 0, ACROSS - 1, ACROSS - 1]
 /** Hands the graphics card what has changed, and no more than that. */
 const sent = [map, steepMap].map((t) => { const o = { t, whole: true }; t.onUpdate = () => void (o.whole = false); return o })
-function send([i0, j0, i1, j1]: Box) {
+function send([i0, j0, i1, j1]: Box, /** Whether to look at how steep it is as well. */ steep = true) {
+  layers++
   const [a, b, c, d] = [Math.max(0, i0 - 1), Math.max(0, j0 - 1), Math.min(ACROSS - 1, i1 + 1), Math.min(ACROSS - 1, j1 + 1)]
-  for (let j = b; j <= d; j++) for (let i = a; i <= c; i++) steeps[j * ACROSS + i] = Math.min(255, steepAt(heights, ACROSS, ACROSS, i, j) * 127.5)
-  for (const o of sent) {
+  if (steep) steepsIn(steeps, heights, ACROSS, ACROSS, [a, b, c, d], 2)
+  for (const o of steep ? sent : sent.slice(0, 1)) {
     if ((d - b) * 2 > ACROSS) o.whole = true
     if (o.whole) o.t.clearUpdateRanges()
     else for (let j = b; j <= d; j++) o.t.addUpdateRange(j * ACROSS + a, c - a + 1)
@@ -87,6 +91,7 @@ let props: Propped[] = []
 export const LAND = { land: { value: map }, landStart: { value: start }, risen: { value: risen }, propAt: { value: new Float32Array(PROPS * 4) }, propBy: { value: new Float32Array(PROPS * 3) }, props: { value: 0 } }
 /** Has whatever is on these stand as high as they do, whatever the land does there. */
 export function prop(all: Propped[]) {
+  layers++
   props = all.slice(0, PROPS)
   LAND.props.value = props.length
   props.forEach((p, i) => {
@@ -159,9 +164,8 @@ const most = ACROSS - 1.001
 /** How high whoever is there stands: on the land, or on what holds a house above it. The graphics card reckons the same way. y: how far above the floor. */
 export const lift = (x: number, z: number, y = 0) => (props.length ? proppedAt(props, x, z, y) : null) ?? landAt(x, z)
 function landAt(x: number, z: number) {
-  const [u, v] = [Math.max(0, Math.min(most, (x - start.x) / CELL)), Math.max(0, Math.min(most, (z - start.y) / CELL))]
-  const [i, j] = [Math.floor(u), Math.floor(v)]
-  const [p, q] = [u - i, v - j]
+  const u = Math.max(0, Math.min(most, (x - start.x) / CELL)), v = Math.max(0, Math.min(most, (z - start.y) / CELL))
+  const i = Math.floor(u), j = Math.floor(v), p = u - i, q = v - j
   const k = j * ACROSS + i
   // over the same two triangles as the ground is drawn with, or a road would cut into it
   return p + q <= 1 ? heights[k] * (1 - p - q) + heights[k + 1] * p + heights[k + ACROSS] * q : heights[k + ACROSS + 1] * (p + q - 1) + heights[k + 1] * (1 - q) + heights[k + ACROSS] * (1 - p)
@@ -184,23 +188,26 @@ export function layLand(x: number, z: number, height: (x: number, z: number) => 
   start.set(x, z)
   for (let j = 0; j < ACROSS; j++)
     for (let i = 0; i < ACROSS; i++) {
-      const [a, b] = [i + di, j + dj]
+      const a = i + di, b = j + dj
       heights[j * ACROSS + i] = keep && a >= 0 && b >= 0 && a < ACROSS && b < ACROSS ? keep[b * ACROSS + a] : height(x + i * CELL, z + j * CELL)
     }
   if (seen) {
     const to = heights.slice()
     let most = 0
+    // only where it changes, which mostly is a street or two
+    const box: Box = [ACROSS, ACROSS, 0, 0]
     for (let j = 0; j < ACROSS; j++)
       for (let i = 0; i < ACROSS; i++) {
-        const [a, b] = [i + di, j + dj]
+        const a = i + di, b = j + dj
         if (a < 0 || b < 0 || a >= ACROSS || b >= ACROSS) continue
         const k = j * ACROSS + i
         const was = seen[b * ACROSS + a]
         if (Math.abs(was - to[k]) < 0.02 || once?.(x + i * CELL, z + j * CELL)) continue
         most = Math.max(most, Math.abs(was - to[k]))
         heights[k] = was
+        box[0] = Math.min(box[0], i); box[1] = Math.min(box[1], j); box[2] = Math.max(box[2], i); box[3] = Math.max(box[3], j)
       }
-    if (most > 0.02) gliding = { from: heights.slice(), to, at: 0, box: ALL }
+    if (most > 0.02) gliding = { from: heights.slice(), to, at: 0, box }
     else heights.set(to)
   }
   send(ALL)
@@ -229,6 +236,7 @@ export function patchLand([x0, z0, x1, z1]: [number, number, number, number], he
   gliding = { from: heights.slice(), to, at: 0, box: box ? [Math.min(i0, box[0]), Math.min(j0, box[1]), Math.max(i1, box[2]), Math.max(j1, box[3])] : [i0, j0, i1, j1] }
 }
 let gliding: { from: Float32Array; to: Float32Array; at: number; /** Only here. */ box: Box } | null = null
+let glides = 0
 /** Moves the land on to where better heights have it. */
 export function tickLand(seconds: number) {
   if (!gliding) return
@@ -237,7 +245,8 @@ export function tickLand(seconds: number) {
   const { from, to, box } = gliding
   for (let j = box[1]; j <= box[3]; j++) for (let i = j * ACROSS + box[0], end = j * ACROSS + box[2]; i <= end; i++) heights[i] = from[i] + (to[i] - from[i]) * k
   if (gliding.at >= 1) gliding = null
-  send(box)
+  // how steep it is only colors it, and takes longer than all the rest
+  send(box, !gliding || ++glides % 4 === 0)
 }
 export function shiftLand(x: number, z: number) {
   shiftWater(x, z)

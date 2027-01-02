@@ -36,6 +36,7 @@ Measured on January 1, 2027 in a dense street of San Francisco, outdoors by day,
 - **On the small chip the chip is the limit.** It needs some 13 ms for the picture alone, all of that time busy, and the whole game hardly takes longer. A renderer that gives it the same work can't be quicker than that. Even the slowest round would become 1.4 times as quick, and we wanted at least 1.5.
 - **What the browser adds on the chip is next to nothing:** two pictures at a time take twice as long as one.
 - **On the large card the page is the limit.** In the quietest round three.js and the pen took 4.3 of 12.6 ms, so without them it would be 1.5 times as quick at most.
+- **In a large window it was neither.** At 3440 by 1440 the large card needed 20 to 37 ms for a picture, as the browser copied a part of it by way of the processor that nobody needs. Without that, and with our own code tidied up, it is 6 ms ([what it may cost](engine.md#what-it-may-cost)). So the numbers of the large card above are from before.
 - **More than half of what the page does is our own code.** In a profile on the small chip: drawing 42%, finding out which houses are hidden 23%, traffic 11%.
 
 How far to trust it: other programs were running, and the rounds of the whole game differ by more than a tenth. Only those of the picture alone on the small chip agree. That wgpu gives the chip the same work is assumed and wasn't tried. The slowest one in a hundred pictures took 31 to 63 ms on the small chip. The picture alone has such stops too, and why wasn't found out.
