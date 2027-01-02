@@ -1386,7 +1386,7 @@ Decided on 2026-12-27: more people than Tilda, more and more of them, each onto 
 - **The notebook.** What somebody has noticed goes into it, in their words. When two pages belong together, the player pins them to each other, and that is an idea: a new recipe, a new address, a way to do something. That is how one discovers things here, instead of being told.
 - It never blocks: a wrong pair gets a dry remark, and a page glows after a while.
 - **It goes up.** At first you ask people. By the Ring they ask you. By green they would rather not know.
-- **The quest list** always shows the next step of the main line first, in its own color. [Side episodes](#side-episodes) are listed below it, and are never mistaken for it.
+- **The quest list** always shows the next step of the main line first, in its own color. [Side episodes](#side-episodes) are listed below it, and are never mistaken for it. The page *Quests* shows all of it as a tree (the user, 2027-01-01: *"not a literal tree, but a data one"*): the main story is the trunk, and what can wait branches off where one comes across it. One switch there takes side quests off the screen and the compass; whatever somebody has put first always shows.
 - **The title.** Everybody has a certificate that says *Smartest in the Everything*, and all of them were made by the same printer. Yours is printed in the last chapter, and there is a typing error in it.
 - **Tilda is a friend, and no fool.** She is right about machines and about you, and wrong about who invented them. When it counts, she says “Mine”.
 - A person is a content folder: what they look like, what they say at which point of the story, what they have noticed, and which episodes begin with them.

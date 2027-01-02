@@ -36,10 +36,12 @@ export type Wishes = {
   metric: boolean
   /** What the season has left lying around, on the compass. */
   finds: boolean
+  /** Quests that can wait, on the list at the edge of the screen and on the compass. */
+  sides: boolean
   /** Fewer pixels for slower graphics. */
   sharp: boolean
 }
-export const USUAL: Wishes = { spot: true, look: 'auto', sound: true, volume: 0.7, music: 0.55, station: 0, mouse: 1, upside: false, view: 58, tall: 5.8, nod: false, boil: false, dots: true, god: false, belt: null, off: [], metric: false, finds: false, sharp: true }
+export const USUAL: Wishes = { spot: true, look: 'auto', sound: true, volume: 0.7, music: 0.55, station: 0, mouse: 1, upside: false, view: 58, tall: 5.8, nod: false, boil: false, dots: true, god: false, belt: null, off: [], metric: false, finds: false, sides: true, sharp: true }
 export const WISHES = 'house:wishes'
 const read = (): Wishes => ({ ...USUAL, ...load<Partial<Wishes>>(WISHES, localStorage) })
 let state = read()

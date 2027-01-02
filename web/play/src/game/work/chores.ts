@@ -38,6 +38,7 @@ import type { Where } from '@/rules/base/answers'
 import { covered } from '@/game/portal'
 import { pen, type Solid } from '@/engine/paint/solid'
 import type { startSound } from '@/engine/sound/sound'
+import { wishes } from '@/engine/base/wishes'
 import { type Aim, hud, note } from '@/state/game'
 import { type Arm, arm } from '@/game/hands/guns/armed'
 import { type Belted, belted } from '@/game/hands/guns/belted'
@@ -47,6 +48,7 @@ import { WARE } from '@/scene/things/yardware'
 import { free, passing, play, timeOf, unseen } from '@/game/moments'
 import { take, tools } from '@/game/hands/tools'
 import { board } from '@/game/places/towns'
+import { quiet } from '@/state/track'
 import { deed, did, hearFrom, sleeping, speak, story, wakeUp } from '@/state/story'
 
 /** She never takes the hat off. It hangs on a fence, one morning. */
@@ -54,7 +56,7 @@ const HER = () => COVERED
 export type { At }
 type Eyes = { x: number; y: number; z: number; yaw: number; pitch: number; afoot: boolean }
 type Bagged = 'dish' | 'laundry' | 'wet' | 'trash' | 'junk' | 'hubcap'
-type Prop = At & { id: string; o: T.Group; say: string; hint: string | (() => string); act: () => void; /** How high its middle is. */ mid: number; /** It only stands there, and there is nothing to do with it. */ idle?: boolean }
+type Prop = At & { id: string; /** The quest that put it there. */ of?: string; o: T.Group; say: string; hint: string | (() => string); act: () => void; /** How high its middle is. */ mid: number; /** It only stands there, and there is nothing to do with it. */ idle?: boolean }
 
 /** Our own: a retired saleswoman of kitchen appliances, dressed for the weather of some other place. */
 const paint = (c: string) => new T.Color(c)
@@ -308,7 +310,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
   function lay() {
     const s = story()
     const steps = open(s).map((q) => ({ q, ...stepOf(s, q) }))
-    const now = steps.map(({ q, i, now }) => `${q.id} ${i} ${now}`).join() + (host ? ' host' : '') + (waitsFor(s, TILDA).length ? ' tells' : '')
+    const now = steps.map(({ q, i, now }) => `${q.id} ${i} ${now}`).join() + (host ? ' host' : '') + (waitsFor(s, TILDA).length ? ' tells' : '') + (wishes().sides ? '' : ' plain')
     if (now === shown && props.length === want) return
     for (const p of props) p.o.removeFromParent()
     props = []
@@ -317,13 +319,14 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     const all = stuff()
     if (!all.length) return
     shown = now
+    let asks = ''
     const put = (id: string, draw: string, at: At | null, say: string, hint: Prop['hint'], act: () => void, mid = 0.3, turn = 0, idle = false) => {
       if (!at) return
       const o = drawn(draw)
       o.position.set(at.x, at.y, at.z)
       o.rotation.y = turn
       root.add(o)
-      props.push({ ...at, id, o, say, hint, act, mid, idle })
+      props.push({ ...at, id, ...(asks && { of: asks }), o, say, hint, act, mid, idle })
     }
     /** It lies along what it is on, at the same spot from the first morning until it runs, and its nose is over nobody's toes. */
     const blower = (say: string, hint: string, act: () => void, idle = false) => {
@@ -359,6 +362,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       put('fern', `${top_ ? 'pot' : 'fern'}${dying ? 0 : 1}`, at ?? beside(door, 0.8), 'The fern', dying ? 'E to water it' : 'It is fine. Leave it alone, or it will notice', () => { if (!dying) return sound.tock(0.2); sound.pour(); did('plant') }, top_ ? 0.5 : 1.9, 0, !dying)
     }
     for (const { q, i, now } of steps) {
+      asks = q.id
       if (q.id === 'dishes' && i === 0) {
         dishes(all, [0, 1, 2].filter((n) => !picked.has(`dish${n}`)).slice(0, 3 - now)).forEach(({ n, at }) => put(`dish${n}`, `dish${n}`, at, DISHES[n], 'E to pick them up', () => { picked.add(`dish${n}`); sound.tock(0.5); did('dish') }, 0.2))
       }
@@ -522,7 +526,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       }, 4.5)
     }
     want = props.length
-    guides = steps.flatMap(({ step }) => {
+    guides = steps.filter(({ q }) => !quiet(q.id)).flatMap(({ step }) => {
       const kinds = (step?.on ?? []).flatMap((o) => (o === 'desk' || (o === 'bought:plug' && !story().parcels.some((p) => p.what === 'plug')) ? ['monitor'] : o.startsWith('use:') ? [o.slice(4)] : []))
       // a screen nobody can sit in front of is no use
       const good = (o: Thing) => o.kind !== 'monitor' || all.some((c) => ['chair', 'gamer', 'greenchair', 'redchair', 'stool'].includes(c.kind) && Math.hypot(c.x - o.x, c.z - o.z) < 5 && Math.abs(c.y - o.y) < 4)
@@ -872,7 +876,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     meets: (): Aim[] => { if (!waitsFor(story(), TILDA).length) return []; const at = host?.at ?? steady(); return at ? [[at.x, at.z, at.y]] : [[...front()]] },
     /** Where the next thing to do is, for whoever can't find it. */
     can,
-    where: (): Aim[] => [...guides, ...props.filter((p) => !(about && p.id === 'tilda') && p.id !== 'tires' && (p.id !== 'hat' || open(story()).some((q) => q.id === 'gone' && stepOf(story(), q).i !== 1)) && (p.id !== 'bin' || !props.some((o) => o.id === 'trash')) && (p.id !== 'fern' || open(story()).some((q) => q.id === 'plant')) && (p.id !== 'blower' || open(story()).some((q) => { const { i } = stepOf(story(), q); return (q.id === 'blower' && i < 2) || (q.id === 'plug' && i === 1) })) && (p.id !== 'rake' || open(story()).some((q) => q.id === 'leaves'))).map((p): Aim => [p.x, p.z, p.y]), ...(!act_ && calls ? [calls] : []), ...(act_?.door && wanted() ? [[act_.at.x, act_.at.z, act_.at.y] as Aim] : [])],
+    where: (): Aim[] => [...guides, ...props.filter((p) => !(p.of && quiet(p.of)) && !(about && p.id === 'tilda') && p.id !== 'tires' && (p.id !== 'hat' || open(story()).some((q) => q.id === 'gone' && stepOf(story(), q).i !== 1)) && (p.id !== 'bin' || !props.some((o) => o.id === 'trash')) && (p.id !== 'fern' || open(story()).some((q) => q.id === 'plant')) && (p.id !== 'blower' || open(story()).some((q) => { const { i } = stepOf(story(), q); return (q.id === 'blower' && i < 2) || (q.id === 'plug' && i === 1) })) && (p.id !== 'rake' || open(story()).some((q) => q.id === 'leaves'))).map((p): Aim => [p.x, p.z, p.y]), ...(!act_ && calls ? [calls] : []), ...(act_?.door && wanted() ? [[act_.at.x, act_.at.z, act_.at.y] as Aim] : [])],
     bedside,
     /** Whether one looks at something for the rake. */
     heap: () => !!aim?.id.startsWith('leaves'),

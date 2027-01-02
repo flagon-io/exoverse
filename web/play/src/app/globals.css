@@ -847,6 +847,7 @@ body:has(.place, .titlecard) .portal-say.done { visibility: hidden; }
 .tracker b { font: 700 20px/1.1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
 .tracker span { font-weight: 600; font-size: 16px; line-height: 1.25; }
 .tracker b small { margin-left: 9px; font: 700 13px/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--goo); white-space: nowrap; }
+.tracker li[data-side] { border-color: #7cc8ff; }
 .tracker li[data-stops] { border-color: #ff5a4d; }
 .tracker em { margin-top: 4px; padding: 5px 9px; font-style: normal; font-weight: 700; font-size: 15px; line-height: 1.25; color: #fff; text-shadow: none; background: #c4242f; }
 .talk { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; width: min(760px, 92vw); padding: 30px 30px 20px; display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: end; color: #f1f2ff; background: var(--dots), rgb(20 18 42 / 0.93); --dot: rgb(141 150 240 / 0.1); border: 2px solid var(--pale); clip-path: none; }
@@ -959,25 +960,77 @@ main:has(.hud[data-film]) :is(.aim, .sees) { display: none; }
 .episodes .works b { display: block; font: 700 20px/1.2 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
 .episodes .act > p { margin: 4px 0 12px; color: var(--dim); }
 .episodes .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.episodes article .jump { margin: 4px 18px 12px; }
-.episodes article { margin: 0 0 6px; background: var(--field); border: 1px solid var(--rule); border-left: 4px solid var(--edge); }
-.episodes article.done { border-left-color: light-dark(#3f9f1d, var(--goo)); }
-.episodes article.now { border-left-color: #ffb04d; }
-.episodes article.far { border-style: dashed; }
-.episodes article > :is(button, div) { display: grid; grid-template-columns: 34px 50px 1fr auto; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 18px; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; text-transform: none; letter-spacing: 0; }
+/* which line is which, and whether the second one shows while one plays */
+.episodes .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.episodes .legend p { display: flex; align-items: center; gap: 10px; margin: 0; font-weight: 700; }
+.episodes .legend i { width: 30px; height: 5px; background: var(--way); }
+.episodes .legend .twig { height: 0; background: none; border-top: 3px dashed var(--off); }
+.episodes .legend label { display: flex; align-items: center; gap: 10px; margin-left: auto; font-weight: 700; cursor: pointer; }
+/* the trunk goes down through the numbers, and what can wait hangs off it to the right */
+.episodes { --way: light-dark(#3f9f1d, var(--goo)); --off: var(--up); --here: light-dark(#c96a00, #ffb04d); }
+.episodes .tree { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
+.episodes .stop { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; padding-bottom: 10px; }
+.episodes .stop::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 5px; background: var(--rule); }
+.episodes .stop.done::before { background: var(--way); }
+.episodes .stop:is(.now, .here)::before { background: linear-gradient(var(--way) 26px, var(--rule) 26px); }
+.episodes .stop:first-child::before { top: 20px; }
+.episodes .stop:last-child::before { bottom: auto; height: 26px; }
+.episodes .stop:first-child:last-child::before { display: none; }
+.episodes .knot { position: relative; display: grid; place-content: center; width: 35px; height: 35px; margin-top: 8px; font: italic 700 19px/1 var(--display); color: var(--dim); background: var(--solid); border: 3px solid var(--rule); border-radius: 50%; }
+.episodes .done > .knot { width: 27px; height: 27px; margin: 7px 4px 0; color: var(--solid); background: var(--way); border-color: var(--way); }
+.episodes .now > .knot, .episodes .here > .knot { color: var(--ink); border-color: var(--way); }
+.episodes .here > .knot { border-color: var(--here); box-shadow: 0 0 0 4px color-mix(in srgb, var(--here) 30%, transparent); }
+.episodes :is(article, .twigs) .jump { margin: 4px 16px 10px; }
+.episodes .jump button { padding: 4px 10px; min-height: 0; font-size: 15px; }
+.episodes .stop { scroll-margin-top: 90px; }
+.episodes article { min-width: 0; background: var(--field); border: 1px solid var(--rule); }
+/* in a chapter where nothing branches off they have all the room */
+.episodes .tree:not(:has(.twigs)) .stop > article { grid-column: 2 / -1; }
+.episodes .here > article { border-color: var(--here); }
+.episodes .far > article { background: none; border-style: dashed; }
+.episodes .done > article { background: none; border-color: transparent; }
+.episodes article > :is(button, div) { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 6px 16px; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; text-transform: none; letter-spacing: 0; }
+.episodes .done > article > button { min-height: 40px; padding-block: 2px; grid-template-columns: 1fr auto; }
+.episodes .rest article > div { grid-template-columns: 1fr; min-height: 48px; }
 .episodes article > div { color: var(--dim); }
-.episodes article i { font: italic 700 30px/1 var(--display); text-align: right; }
 .episodes article span b { display: block; font: 700 22px/1.2 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
+.episodes .done > article span b { font-size: 19px; }
 .episodes article em { font-style: normal; font-weight: 700; color: var(--dim); }
-.episodes ul { list-style: none; margin: 0; padding: 4px 20px 16px 66px; display: grid; gap: 4px; }
-.episodes ul > li { padding: 7px 0 7px 14px; border-left: 3px solid var(--rule); }
-.episodes li > b { display: flex; align-items: center; gap: 8px; font: 700 20px/1.2 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
-.episodes li.now { border-left-color: light-dark(#3f9f1d, var(--goo)); }
-.episodes li.far > b, .episodes li.done { color: var(--dim); }
-.episodes li p { margin: 2px 0 8px; }
-.episodes li > b small { padding: 2px 8px; font: 700 14px/1.2 var(--font); letter-spacing: 0; text-transform: none; border: 1px solid var(--rule); }
-.episodes li ol { margin: 0 0 6px; padding-left: 20px; font-weight: 700; }
-.episodes li ol .done { font-weight: 500; text-decoration: line-through; }
+.episodes .twigs { position: relative; list-style: none; margin: 0; padding: 7px 0 0 34px; display: grid; gap: 6px; }
+.episodes .twigs > li { position: relative; min-width: 0; background: var(--field); border: 1px solid var(--rule); border-left: 3px solid var(--off); }
+.episodes .twigs > li::before { content: ''; position: absolute; left: -37px; top: 17px; width: 34px; border-top: 3px dashed var(--off); }
+.episodes .twigs > li + li::before { left: -20px; width: 17px; }
+.episodes .twigs > li:not(:last-child)::after { content: ''; position: absolute; left: -20px; top: 17px; bottom: -24px; border-left: 3px dashed var(--off); }
+.episodes .twigs > .done { background: none; border-color: transparent; border-left-color: var(--off); }
+.episodes .twigs > li > :is(button, div) { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; min-height: 38px; padding: 4px 12px; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; text-transform: none; letter-spacing: 0; }
+.episodes .twigs > li > :is(button, div) > i { flex: none; width: 13px; height: 13px; border: 3px solid var(--off); border-radius: 50%; }
+.episodes .twigs > li > :is(button, div) > svg { flex: none; color: var(--off); }
+.episodes .twigs b { font: 700 18px/1.2 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
+.episodes .twigs span > small { display: block; color: var(--dim); }
+.episodes .twigs > :is(.done, .far) > :is(button, div) { color: var(--dim); }
+.episodes .twigs > .done > :is(button, div) { min-height: 30px; padding-block: 0; }
+.episodes .twigs > .done + .done { margin-top: -6px; }
+.episodes .twigs > .done { border-left-width: 1px; }
+.episodes .twigs > .done:not(:last-child)::after { bottom: -18px; }
+.episodes .twigs > .done b { font-size: 16px; }
+.episodes .loose .twigs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; padding-left: 0; }
+.episodes .loose .twigs > li::before, .episodes .loose .twigs > li::after { display: none; }
+.episodes .quests { list-style: none; margin: 0; padding: 2px 16px 14px; display: grid; gap: 4px; }
+.episodes .quests > li { padding: 6px 0 6px 14px; border-left: 3px solid var(--rule); }
+.episodes .quests > li > b { display: flex; align-items: center; gap: 8px; font: 700 19px/1.2 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
+.episodes .quests > .now { border-left-color: var(--way); }
+.episodes .quests > .far, .episodes .quests > .done { color: var(--dim); }
+.episodes .quests summary { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.episodes .quests summary small { margin-left: auto; white-space: nowrap; }
+.episodes .quests details b { font: 700 19px/1.2 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
+.episodes .twigs .quests > .now { border-left-color: var(--off); }
+/* a branch that is a single quest has said its name already */
+.episodes .quests.bare > li { padding-left: 0; border: 0; }
+.episodes .quests.bare > li > b, .episodes .quests.bare summary { display: none; }
+.episodes .quests p { margin: 2px 0 8px; }
+.episodes .quests ol { margin: 0 0 6px; padding-left: 20px; font-weight: 700; }
+.episodes .quests ol .done { font-weight: 500; text-decoration: line-through; }
+.episodes .quests .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .tracker h2 small { display: block; font: 700 14px/1.2 var(--display); letter-spacing: 0.12em; color: var(--goo); }
 .titlecard { position: absolute; left: 50%; top: 40%; translate: -50% 0; display: grid; justify-items: center; color: #fff; text-align: center; text-shadow: var(--glow); pointer-events: none !important; animation: titlecard 5.2s both; }
 .titlecard small { padding: 4px 18px; background: var(--goo); color: #14240c; font: 700 22px/1.2 var(--display); letter-spacing: 0.12em; text-transform: uppercase; text-shadow: none; transform: skewX(-12deg); }
@@ -1818,11 +1871,13 @@ p.unfound { margin: 12px 0 4px; padding: 0 10px; color: var(--dim); font-size: 1
   .bar > .tabs:has(> button) { order: 1; flex: 1 0 100%; }
   .bar > .tabs:has(> button) ~ .cash { margin-left: auto; }
   .bar > .tabs > button { min-height: 46px; padding: 4px 9px; font-size: 18px; }
-  .episodes article > :is(button, div) { grid-template-columns: 26px 1fr auto; gap: 4px 12px; padding: 10px 14px; }
-  .episodes article > :is(button, div) > svg { display: none; }
-  .episodes article i { font-size: 24px; }
-  .episodes article span b { font-size: 20px; }
-  .episodes ul { padding: 4px 14px 14px; }
+  .episodes article > :is(button, div) { gap: 4px 12px; padding: 8px 12px; }
+  .episodes article > button > svg { display: none; }
+  .episodes article > button { grid-template-columns: 1fr auto; }
+  .episodes .stop { grid-template-columns: 44px minmax(0, 1fr); }
+  .episodes .stop .twigs { grid-column: 2; padding-left: 20px; }
+  .episodes .stop .twigs > li::before { left: -20px; width: 17px; }
+  .episodes .legend label { margin-left: 0; }
   .atlas .zooms { right: 10px; top: 10px; }
   .flagging { grid-template: 'cloth' 30% 'picks' minmax(0, 1fr) 'foot' auto / minmax(0, 1fr); }
   .flagging aside p { display: none; }

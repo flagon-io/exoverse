@@ -15,6 +15,7 @@ import { buildPerson, type Person } from '@/scene/people/person'
 import type { Solid } from '@/engine/paint/solid'
 import type { startSound } from '@/engine/sound/sound'
 import { deed, speak, story } from '@/state/story'
+import { quiet } from '@/state/track'
 import { DRAW } from '@/scene/things/toys'
 
 const paint = (c: string) => new T.Color(c)
@@ -78,7 +79,7 @@ export function startMail(scene: T.Scene, hood: Neighborhood, sound: ReturnType<
   }
   return {
     /** Where the story sends one, for a letter that is there or will be in a moment. */
-    where: (): Point[] => (box && wants(story(), 'mail') && waiting(story()).length ? [[box.x, box.z]] : []),
+    where: (): Point[] => (box && !quiet('mail') && wants(story(), 'mail') && waiting(story()).length ? [[box.x, box.z]] : []),
     /** Where a letter lies that nobody has to read. */
     extra: (): Point | null => (box && !wants(story(), 'mail') && inside_().length ? [box.x, box.z] : null),
     /** Where the box stands, which one may always walk up to. */

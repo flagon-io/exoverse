@@ -4,16 +4,14 @@ import type { Letter } from '@/rules/story/mail'
 import { ALL_GOODS, count, covers, type Good, GOODS, type Load, tellLoad } from '@/rules/things/goods'
 import { askOf, BINS, carried, DRAWERS, errandNeeds, GEAR, open, owned, type Made, PARTS, past, POCKETS, type Quest, roomAtHome, stepOf, type Story, THINGS, TILDA } from '@/rules/story/story'
 import { knownOf } from '@/rules/things/gear'
-import { ACTS, chapterName, type Episode, EPISODES, episodeOf, numberOf, over, questsOf, rough } from '@/rules/story/episodes'
-import { aim, soFar } from '@/rules/story/sofar'
+import { EPISODES, episodeOf, numberOf, rough } from '@/rules/story/episodes'
+import { isSide } from '@/rules/story/tree'
 import { ENGINES } from '@/rules/space/warp'
 import { ON_PACK, spent } from '@/rules/things/pack'
 import { note, press, setHud, useHud } from '@/state/game'
-import { ShipNews } from '@/ui/pages/ShipNews'
 import { Icon, type Picture, Sticker } from '@/ui/icons'
 import { usePurse } from '@/state/purse'
-import { god, mayBeGod } from '@/state/god'
-import { clock, deed, did, jump, paid, stow, useStory } from '@/state/story'
+import { deed, did, stow, useStory } from '@/state/story'
 import { useFirst } from '@/state/track'
 import { wayTo } from '@/rules/space/range'
 import { ALL_FLUIDS, BLUE, FLUIDS, noPortal, TANK } from '@/rules/things/fluids'
@@ -25,16 +23,13 @@ import { HOME } from '@/rules/home/house'
 import { lackFor, lacks } from '@/rules/home/needs'
 import { goTo } from '@/rules/people/voices'
 import { HERE } from '@/state/layouts'
-import { nest, useMe } from '@/state/me'
+import { nest } from '@/state/me'
 import { furnished } from './Missing'
 import { Cap, Said } from './Said'
-import { staged, useWishes, wish } from '@/engine/base/wishes'
-import { BOUTIQUE, boutiqueOf } from '@/rules/things/boutiques'
+import { useWishes, wish } from '@/engine/base/wishes'
+import { boutiqueOf } from '@/rules/things/boutiques'
 import { SHADES } from '@/rules/things/palette'
 import { useLoaded } from '@/state/palette'
-import { serverNow } from '@/rules/base/clock'
-import { A_DAY, PAYS, seasonAt, SEASONS } from '@/rules/season/calendar'
-import { foundOf, giftAfter } from '@/rules/season/found'
 import { bodyOf, isGun, ON_CUTTER } from '@/rules/things/guns'
 import { Belongings, Carried } from '@/ui/pages/Shopkeep'
 import { KeyRing } from '@/ui/pages/Keyring'
@@ -118,7 +113,7 @@ function Dialed({ place }: { /** The key it is on. */ place: number }) {
 }
 
 /** What leads on comes first, and what can wait after it. */
-const sorted = (all: Quest[]) => [...all.filter((q) => !q.spare), ...all.filter((q) => q.spare)]
+const sorted = (all: Quest[]) => [...all.filter((q) => !isSide(q)), ...all.filter(isSide)]
 /** What there is to do, at the edge of the screen. */
 export function Tracker({ out }: { /** Off the earth, where the name of the place stands above it. */ out: boolean }) {
   const s = useStory()
@@ -126,7 +121,8 @@ export function Tracker({ out }: { /** Off the earth, where the name of the plac
   const first = useFirst()
   // what somebody has put first, or what leads there, stands first
   const top = first ? wayTo(s, first) : null
-  const all = [...(top ? [top] : []), ...sorted(open(s).filter((q) => q.id !== top?.id))].slice(0, 4)
+  const { sides } = useWishes()
+  const all = [...(top ? [top] : []), ...sorted(open(s).filter((q) => q.id !== top?.id && (sides || !isSide(q))))].slice(0, 4)
   // on another world one lives in something else
   const layout = HERE.look()
   const on = layout.all.find((l) => l.id === layout.active)?.data
@@ -140,9 +136,9 @@ export function Tracker({ out }: { /** Off the earth, where the name of the plac
           const { step, now, many } = stepOf(s, q)
           // whoever asks for it tells one to one's face
           const to = goTo(s, q)
-          if (to) return <li key={q.id}><b>{q.name}</b><span key={to}>{to}</span></li>
+          if (to) return <li key={q.id} data-side={isSide(q) || undefined}><b>{q.name}</b><span key={to}>{to}</span></li>
           const lack = step && lackFor(missing, q.id, step.on)
-          return <li key={q.id} data-stops={lack ? '' : undefined}><b>{q.name}{q.spare && <small>Whenever you like</small>}</b><span key={step && askOf(s, step, post)}>{step && askOf(s, step, post)}{many > 1 && ` ${now}/${many}`}</span>{lack && <em>This needs {lack.what}, and your home has none. {lack.add ? 'Add one in the Editor, under Furnish.' : 'Put one in with the Editor.'}</em>}</li>
+          return <li key={q.id} data-side={isSide(q) || undefined} data-stops={lack ? '' : undefined}><b>{q.name}</b><span key={step && askOf(s, step, post)}>{step && askOf(s, step, post)}{many > 1 && ` ${now}/${many}`}</span>{lack && <em>This needs {lack.what}, and your home has none. {lack.add ? 'Add one in the Editor, under Furnish.' : 'Put one in with the Editor.'}</em>}</li>
         })}
       </ul>
     </div>
@@ -198,156 +194,6 @@ export function LetterCard() {
   )
 }
 
-// ---------- pages ----------
-const FACES: Record<string, [Picture, string]> = { 'An ordinary day': ['home', '#ffd16b'], 'Unstable connection': ['eye', '#8dfc5a'], 'Tourist information': ['map', '#7cc8ff'], 'Sights to see': ['map', '#ffd16b'], 'Lost and Found': ['box', '#f3f0e6'], 'Two of a kind': ['portal', '#3f9dff'], 'The lab': ['bench', '#8dfc5a'], 'Thin spots': ['water', '#6dffb0'], 'The Layover': ['mug', '#7cc8ff'], 'The leaf blower': ['rake', '#ffb04d'], 'Your own green': ['portal', '#8dfc5a'], 'A second front door': ['door', '#b98cff'],
-  'The good buildings': ['map', '#3f9dff'], 'A very polite burglary': ['eye', '#d9bd8a'], 'Four opinions': ['eye', '#b9ad94'], 'The tower that stayed': ['map', '#b98a5a'], 'Two stolen seconds': ['turn', '#d9a441'], 'Gate fifty-two': ['friend', '#e0a06a'], 'The souvenir': ['box', '#d9bd8a'], 'The copy': ['map', '#ff7a4a'], 'One orange': ['sun', '#ff9a3f'], 'The last pin': ['pin', '#ff5a7a'],
-  'Somebody else’s rocket': ['rocket', '#ff8f45'], 'The ship': ['ship', '#c9d2e2'], 'Miles and miles': ['ball', '#ffffff'], 'Something alive': ['trowel', '#8dfc5a'], 'The car nobody could find': ['garage', '#8fb8e0'], 'The wrong side': ['sound', '#7f86c0'],
-  'Full of robots': ['junk', '#e0784a'], 'The oven': ['sun', '#ffb04d'], 'A smaller trash can': ['trash', '#ff7a4a'], 'Walking with the evening': ['sun', '#ff8a5a'], 'All the way down': ['moon', '#e0b48a'], 'Still a planet': ['moon', '#c9b8a0'], 'Fifty-five hellos': ['sound', '#ffd16b'],
-  Creases: ['stars', '#b98cff'], 'The pillars': ['stars', '#d99a5a'], 'The slow table': ['turn', '#ffb469'], 'The wheel': ['stars', '#8fb8ff'], 'The end of the road': ['turn', '#c9d2e2'],
-  'The pointy bit': ['map', '#c9d2e2'], 'Size 879': ['box', '#7ce0d0'], 'Bus number 78': ['garage', '#ff5a4a'], 'Still wet': ['palette', '#ff7a4a'], 'The family photo': ['friend', '#f3f0e6'], 'At the same time': ['moon', '#c9d2e2'], 'Many happy returns': ['sound', '#ffd16b'], 'Sorry again': ['friend', '#ff9ac0'], Nice: ['sun', '#7cc8ff'] }
-/** The quests of an episode, for whoever is in it or has been. whole: with all that is still to come, for whoever works on the game. */
-function Quests({ all, s, post, whole = false }: { all: Quest[]; s: Story; post: boolean; whole?: boolean }) {
-  const now = open(s)
-  return (
-    <ul>
-      {all.map((q) => {
-        const done = past(s, q.id)
-        const at = now.some((o) => o.id === q.id)
-        const { i } = stepOf(s, q)
-        return (
-          <li key={q.id} className={done ? 'done' : at ? 'now' : 'far'}>
-            <b>{done || at || whole ? q.name : '? ? ?'}{done && <Icon of="done" size={18} />}{whole && !done && !at && <small>{q.soon ? 'Not in the game yet' : 'Not yet'}</small>}{q.spare && !done && (at || whole) && <small>Whenever you like</small>}</b>
-            {(at || whole) && <p>{q.say}</p>}
-            {whole && !at && <ol>{q.steps.map((t) => <li key={t.say} className={done ? 'done' : undefined}>{t.say}{(t.many ?? 1) > 1 && ` ×${t.many}`}</li>)}</ol>}
-            {at && goTo(s, q) && <ol><li>{goTo(s, q)}</li></ol>}
-            {at && !goTo(s, q) && <ol>{q.steps.slice(0, i + 1).map((t, n) => <li key={t.say} className={n < i ? 'done' : undefined}>{n < i ? t.say : askOf(s, t, post)}{n === i && (t.many ?? 1) > 1 && ` ${stepOf(s, q).now}/${t.many}`}</li>)}</ol>}
-            {at && paid(q) && <span className="tag">For {paid(q)}</span>}
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-/** What one is after, and the story so far in plain sentences: the last three, or all of it. */
-function SoFar({ s }: { s: Story }) {
-  const [all, setAll] = useState(false)
-  const told = soFar(s)
-  return (
-    <section className="sofar">
-      <h3>What you are after</h3>
-      <p className="errand">{aim(s)}</p>
-      {told.length > 0 && <>
-        <h3>The story so far</h3>
-        <ol>{(all ? told : told.slice(-3)).map((say) => <li key={say}>{say}</li>)}</ol>
-        {told.length > 3 && <button className="quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Only the last bit' : 'From the beginning'}</button>}
-      </>}
-    </section>
-  )
-}
-/** For whoever looks after a world: puts one's story at the beginning of an episode or a chapter, past it, or before it. */
-function Jump({ kind, which, name }: { kind: 'episode' | 'chapter'; which: number; name: string }) {
-  const [busy, wait] = useState(false)
-  const to = (where: 'start' | 'done' | 'undone') => {
-    wait(true)
-    jump(where, kind, which).catch((e: Error) => { note(e.message, 'no'); wait(false) })
-  }
-  return (
-    <div className="jump" role="group" aria-label={`${name}, for admins`}>
-      <button className="quiet" disabled={busy} onClick={() => to('start')} title="All before it is done, and nothing after it">Start here</button>
-      <button className="quiet" disabled={busy} onClick={() => to('done')} title="With all that it gives, and what it needs">Mark done</button>
-      <button className="quiet" disabled={busy} onClick={() => to('undone')} title="What it gave goes back. The others stay as they are">Mark not done</button>
-    </div>
-  )
-}
-/** What the time of the year has to do, as one more quest: it is there while it lasts, by the clock of whoever looks, and nobody has to. */
-function Seasonal({ s }: { s: Story }) {
-  const [me, { finds }] = [useMe(), useWishes()]
-  const asked = staged(me?.dev).season
-  const one = SEASONS.find((o) => o.id === asked)
-  const is = one ? { season: one, of: `${one.id} staged` } : seasonAt(serverNow(), -new Date().getTimezoneOffset() * 60)
-  if (!is || !s.begun) return null
-  const { season, of } = is
-  const { all, spots } = foundOf(s, of, clock())
-  const next = giftAfter(season.id, all)
-  const until = new Date(2000, season.to[0] - 1, season.to[1]).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
-  return (
-    <section className="act">
-      <h3>Until {until}</h3>
-      <ul>
-        <li className="now">
-          <b>{season.name}</b>
-          <p>{season.say}. They are on any street.</p>
-          <ol><li>{next ? `Find ${season.many}: ${all}/${all + next.left}` : `Find ${season.many}. You have ${all}, and there is nothing left to win`}{spots.length >= A_DAY && '. That was all for today'}</li></ol>
-          <span className="tag">For ${PAYS} each{next && `, and ${BOUTIQUE[next.what].name.replace(/^./, (c) => c.toLowerCase())}`}</span>
-          <button className="quiet" aria-pressed={finds} onClick={() => wish({ finds: !finds })}>{finds ? 'Take it off the compass' : 'Show on the compass'}</button>
-        </li>
-      </ul>
-    </section>
-  )
-}
-/** The whole story, episode by episode, with everything that is still to come. */
-export function StoryPage() {
-  const s = useStory()
-  const { post } = useHud()
-  const now = open(s)
-  const at = episodeOf(s)
-  const [shown, show] = useState<number | null>(null)
-  const errands = now.filter((q) => !numberOf(q.chapter))
-  const seen = (e: Episode) => questsOf(e).some((q) => past(s, q.id) || now.some((o) => o.id === q.id))
-  const open_ = shown ?? at
-  const done = EPISODES.filter((e) => over(s, e)).length
-  // nothing is locked on a server for working on the game, nor for an admin
-  useMe()
-  const whole = mayBeGod()
-  const moves = whole && !god()
-  return (
-    <div className="episodes">
-      <aside>
-      <header>
-        <h2>Episode {at} of {EPISODES.length}</h2>
-        <ol aria-label={`${done} of ${EPISODES.length} episodes are over`}>{EPISODES.map((e, i) => <li key={e.name} className={over(s, e) ? 'done' : i + 1 === at || seen(e) ? 'now' : undefined} title={whole || seen(e) ? `${i + 1}. ${e.name}` : `${i + 1}`} />)}</ol>
-        {post && <p>There is mail in the box in front of your house.</p>}
-        {rough(at) && <p className="works"><b>You are past what is finished</b>Chapter one is done. Everything after it is still being worked on: play on if you like, but some of it is rough, and some episodes are missing. What you have stays yours.</p>}
-        <ShipNews bare />
-        {whole && <p className="fine">{moves ? 'You are an admin: open an episode to begin it, or to mark it done or not done. What it gives comes and goes with it.' : 'In god mode the story waits. Type /god in the chat to turn it off, and move about in it here.'}</p>}
-      </header>
-      <SoFar s={s} />
-      </aside>
-      <div>
-      {errands.length > 0 && <section className="act"><h3>{errands[0].chapter}</h3><Quests {...{ s, post: !!post }} all={errands} /></section>}
-      {ACTS.map((act, k) => {
-        // what is still to come is a lock and a number, and no more than that: finding out is the best part of it
-        const all_ = act.episodes.filter((e) => whole || seen(e))
-        const more = act.episodes.length - all_.length
-        return (
-        <section key={act.name} className="act">
-          <h3><small>{chapterName(k)}{act.time && all_.length > 0 && `, ${act.time}`}{!act.ready && <i>Still being worked on</i>}</small>{all_.length ? act.name : '? ? ?'}</h3>
-          {all_.length > 0 && <p>{act.say}</p>}
-          {moves && act.episodes.some((e) => questsOf(e).length > 0) && <Jump kind="chapter" which={k + 1} name={act.name} />}
-          {all_.map((e) => {
-            const n = EPISODES.indexOf(e) + 1
-            const all = questsOf(e)
-            const [been, ended] = [seen(e), over(s, e)]
-            const opens = been || (whole && all.length > 0)
-            const [of, color] = FACES[e.name] ?? ['jobs', '#7cc8ff']
-            const body = <><i>{n}</i>{opens ? <Sticker of={of} size={46} color={color} /> : <Icon of="lock" size={30} />}<span><b>{e.name}</b>{e.say}</span><em>{e.soon ? 'Still being written' : ended ? 'Done' : been ? `${all.filter((q) => past(s, q.id)).length} of ${all.length}` : 'Not yet'}</em></>
-            return (
-              <article key={e.name} className={ended ? 'done' : been ? 'now' : 'far'}>
-                {opens ? <button aria-expanded={open_ === n} onClick={() => show(open_ === n ? 0 : n)}>{body}</button> : <div>{body}</div>}
-                {opens && open_ === n && moves && <Jump kind="episode" which={n} name={e.name} />}
-                {opens && open_ === n && <Quests {...{ all, s, post: !!post, whole }} />}
-              </article>
-            )
-          })}
-          {more > 0 && <article className="far"><div><i /><Icon of="lock" size={30} /><span><b>{more} {all_.length ? 'more ' : ''}{more === 1 ? 'episode' : 'episodes'}</b></span><em>Not yet</em></div></article>}
-        </section>
-        )
-      })}
-      <Seasonal s={s} />
-      </div>
-    </div>
-  )
-}
 /** The title of an episode, for a moment, when one gets to it. */
 export function TitleCard() {
   const at = episodeOf(useStory())

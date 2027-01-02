@@ -34,6 +34,7 @@ import { purse } from '@/state/purse'
 import { meshOf, neon, pen, roomPaint } from '@/engine/paint/solid'
 import type { Sound } from '@/engine/sound/sound'
 import { clock, deed, speak, story } from '@/state/story'
+import { quiet } from '@/state/track'
 import { wishes } from '@/engine/base/wishes'
 import { scrap } from '@/scene/space/surface'
 import { hob } from '@/game/work/cooking'
@@ -580,7 +581,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
       return (what) => { d.talk = 4; d.wave = 1.6; return THANKS[what as 'posies'] ?? 'They do not know what to say' }
     },
     /** Where to go for a quest. */
-    where: (): Point[] => (door ? [door] : to ? [hood.scene(to.at)] : []),
+    where: (): Point[] => (door ? [door] : to && !quiet('plug') ? [hood.scene(to.at)] : []),
     /** Where the doors around here are, for looking after them while this is being built. */
     doors: (x: number, z: number, most = 3000) => around(x, z, most).map(({ b, door, s }) => ({ id: b.id, trade: b.trade, door, turn: s.turn, w: Math.round(s.w), d: Math.round(s.d) })),
     /** Those that are drawn right now, for the same. */

@@ -25,6 +25,7 @@ import type { Solid } from '@/engine/paint/solid'
 import type { startSound } from '@/engine/sound/sound'
 import { leavable, type Leaving, leftName, MUG } from '@/rules/story/leaving'
 import { ask, deed, did, speak, story } from '@/state/story'
+import { quiet } from '@/state/track'
 import { bar, scrap, thing } from '@/scene/space/surface'
 import { board, lit } from '@/game/places/towns'
 import { halfStone } from '@/scene/things/bluestone'
@@ -693,7 +694,7 @@ export function startStops(scene: T.Object3D, sound: ReturnType<typeof startSoun
   const place = () => { is!.run.root.position.set(is!.x, 0, is!.z); is!.run.root.rotation.y = (-is!.turn * Math.PI) / 180 }
   return {
     /** Where there is something to do, in the scene. */
-    where: (): Point[] => (is ? is.run.goals().map(world) : []),
+    where: (): Point[] => (is && !quiet(is.run.stop.quest) ? is.run.goals().map(world) : []),
     /** Which quest is at home here. */
     quest: () => is?.run.stop.quest ?? null,
     near: (x: number, z: number) => { if (!is) return null; const [u, v] = local(x, z); return is.run.stop.land && Math.hypot(u - is.run.stop.land[0], v - is.run.stop.land[1]) < 120 ? is.run.stop.name : null },
