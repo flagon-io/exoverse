@@ -33,7 +33,7 @@ const ALL: Box = [0, 0, ACROSS - 1, ACROSS - 1]
 const sent = [map, steepMap].map((t) => { const o = { t, whole: true }; t.onUpdate = () => void (o.whole = false); return o })
 function send([i0, j0, i1, j1]: Box, /** Whether to look at how steep it is as well. */ steep = true) {
   layers++
-  const [a, b, c, d] = [Math.max(0, i0 - 1), Math.max(0, j0 - 1), Math.min(ACROSS - 1, i1 + 1), Math.min(ACROSS - 1, j1 + 1)]
+  const [a, b, c, d] = around([i0, j0, i1, j1])
   if (steep) steepsIn(steeps, heights, ACROSS, ACROSS, [a, b, c, d], 2)
   for (const o of steep ? sent : sent.slice(0, 1)) {
     if ((d - b) * 2 > ACROSS) o.whole = true
@@ -43,6 +43,12 @@ function send([i0, j0, i1, j1]: Box, /** Whether to look at how steep it is as w
   }
 }
 function sendSlopes() { sent[1].whole = true; steepMap.clearUpdateRanges(); steepMap.needsUpdate = true }
+/** Where the slopes have to be looked at again, and from which row on. They only color the land, so they take their turn: a millisecond of a picture. */
+let due: { box: Box; row: number }[] = []
+const resteepIn = (box: Box) => void due.push({ box, row: box[1] })
+/** With the corners around it, whose slopes go by it as well. */
+const around = ([a, b, c, d]: Box): Box => [Math.max(0, a - 1), Math.max(0, b - 1), Math.min(ACROSS - 1, c + 1), Math.min(ACROSS - 1, d + 1)]
+const holds = (o: Box, i: Box) => o[0] <= i[0] && o[1] <= i[1] && o[2] >= i[2] && o[3] >= i[3]
 /** Where the first of the heights is in the scene. */
 const start = new T.Vector2(-CELL * (ACROSS / 2), -CELL * (ACROSS / 2))
 /** From where, and how far out, the world stands. Further off it is folded up into the ground, under the map that one flies over. */
@@ -202,7 +208,7 @@ export function layLand(x: number, z: number, /** Of a spot, or of all of them, 
   /** It only moves on: all that both have in common stays, whatever still sinks or rises goes on doing so, and only the edge is new. */
   const on = same && fits
   const seen = glide && fits && !on ? heights.slice() : null
-  if (gliding && !(on && glide)) { heights.set(gliding.to); gliding = null }
+  if (gliding && !(on && glide)) { heights.set(gliding.to); resteepIn(around(gliding.box)); gliding = null }
   // from where to where a row has any of what was there, which is the same for all of them
   const [i0, i1] = [Math.max(0, -di), Math.max(Math.max(0, -di), Math.min(ACROSS, ACROSS - di))]
   const moves = fits && Math.abs(di) < ACROSS / 4 && Math.abs(dj) < ACROSS / 4
@@ -240,8 +246,8 @@ export function layLand(x: number, z: number, /** Of a spot, or of all of them, 
     if (most > 0.02) gliding = { from: heights.slice(), to, at: 0, box }
     else heights.set(to)
   }
-  if (!moves) return send(ALL)
-  // they only color it: those that are known move over, the edge takes what is next to it, and all of them are looked at again in the next pictures
+  if (!moves) { due = []; return send(ALL) }
+  // they only color it: those that are known move over, and the edge takes what is next to it until somebody looks there
   moveOver(steeps, di, dj)
   for (let j = 0; j < ACROSS; j++) {
     const row = Math.max(Math.max(0, -dj), Math.min(Math.min(ACROSS, ACROSS - dj) - 1, j)), k = j * ACROSS
@@ -249,30 +255,30 @@ export function layLand(x: number, z: number, /** Of a spot, or of all of them, 
     if (i0) steeps.fill(steeps[k + i0], k, k + i0)
     if (i1 < ACROSS) steeps.fill(steeps[k + i1 - 1], k + i1, k + ACROSS)
   }
-  edges = []
-  for (const [n, whole] of [[di, (from: number, to: number): Box => [from, 0, to, ACROSS - 1]], [dj, (from: number, to: number): Box => [0, from, ACROSS - 1, to]]] as const)
-    if (n) edges.push(n > 0 ? whole(ACROSS - n - 1, ACROSS - 1) : whole(0, -n))
+  due = !on ? [] : due.flatMap(({ box: [a, b, c, d], row }) => {
+    const box: Box = [Math.max(0, a - di), Math.max(0, b - dj), Math.min(ACROSS - 1, c - di), Math.min(ACROSS - 1, d - dj)]
+    return box[0] > box[2] || box[1] > box[3] ? [] : [{ box, row: Math.max(box[1], row - dj) }]
+  })
+  // what is new, and what has become the edge on the other side. Where all of it may be another land, all of it
+  const side = (n: number, whole: (from: number, to: number) => Box) => { if (n) { resteepIn(n > 0 ? whole(ACROSS - n - 1, ACROSS - 1) : whole(0, -n)); resteepIn(n > 0 ? whole(0, 0) : whole(ACROSS - 1, ACROSS - 1)) } }
+  side(di, (from, to) => [from, 0, to, ACROSS - 1])
+  side(dj, (from, to) => [0, from, ACROSS - 1, to])
+  if (!on) resteepIn(ALL)
   send(ALL, false)
   sendSlopes()
-  unsure = 0
 }
-/** From which row on the slopes are still those of the land before. */
-let unsure = ACROSS
-/** And what is new, which comes first. */
-let edges: Box[] = []
 /** Looks at some more of them. */
 function resteep() {
-  if (unsure >= ACROSS) return
+  if (!due.length) return
   const began = performance.now()
-  while (edges.length && performance.now() - began < 1) {
-    const e = edges[0]
-    steepsIn(steeps, heights, ACROSS, ACROSS, [e[0], e[1], e[2], e[1]], 2)
-    if (++e[1] > e[3]) edges.shift()
-    if (!edges.length) return sendSlopes()
+  while (due.length && performance.now() - began < 1) {
+    const { box: [a, , c, d], row } = due[0]
+    // some rows at once, as looking at the clock takes as long as a short one
+    const to = Math.min(d, row + Math.ceil(2048 / (c - a + 1)))
+    steepsIn(steeps, heights, ACROSS, ACROSS, [a, row, c, to], 2)
+    due[0].row = to + 1
+    if (to >= d) { due.shift(); sendSlopes() }
   }
-  for (; !edges.length && unsure < ACROSS && performance.now() - began < 1; unsure++) steepsIn(steeps, heights, ACROSS, ACROSS, [0, unsure, ACROSS - 1, unsure], 2)
-  if (unsure < ACROSS) return
-  sendSlopes()
 }
 /** Lays a piece of the land anew, and has it sink or rise to that. now: at once, while nobody looks. */
 export function patchLand([x0, z0, x1, z1]: [number, number, number, number], height: (x: number, z: number) => number, now = false, once?: (x: number, z: number) => boolean) {
@@ -298,7 +304,8 @@ export function patchLand([x0, z0, x1, z1]: [number, number, number, number], he
   gliding = { from: heights.slice(), to, at: 0, box: box ? [Math.min(i0, box[0]), Math.min(j0, box[1]), Math.max(i1, box[2]), Math.max(j1, box[3])] : [i0, j0, i1, j1] }
 }
 let gliding: { from: Float32Array; to: Float32Array; at: number; /** Only here. */ box: Box } | null = null
-let glides = 0
+/** For how long nobody has looked at the slopes of what moves. */
+let unseen = 0
 /** Moves the land on to where better heights have it. */
 export function tickLand(seconds: number) {
   resteep()
@@ -308,8 +315,12 @@ export function tickLand(seconds: number) {
   const { from, to, box } = gliding
   for (let j = box[1]; j <= box[3]; j++) for (let i = j * ACROSS + box[0], end = j * ACROSS + box[2]; i <= end; i++) heights[i] = from[i] + (to[i] - from[i]) * k
   if (gliding.at >= 1) gliding = null
-  // how steep it is only colors it, and takes longer than all the rest
-  send(box, !gliding || ++glides % 4 === 0)
+  send(box, false)
+  // on the way they are looked at now and then, and once more where it ends
+  const all = around(box)
+  if (gliding && ((unseen += seconds) < 0.25 || due.some((o) => holds(o.box, all)))) return
+  unseen = 0
+  resteepIn(all)
 }
 export function shiftLand(x: number, z: number) {
   shiftWater(x, z)

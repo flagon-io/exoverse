@@ -223,7 +223,14 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 
 - [ ] **One engine, one of each thing** ([what is still wrong with it](docs/engine.md#what-is-still-wrong-with-it)): renderer, cameras and light out of React; one stage for the nine small windows; one loop with one order; the three giant files in pieces; the 19 files that reach up a layer
 - [ ] **Universes that load by themselves,** from a list in which each says its ground, rules, sky and games. The town in the margin and the blocks wait for it
-- [ ] **60 pictures a second on a laptop without a graphics card.** Now it is 45 to 60 in the middle of a city, at 0.85 of the size ([what was measured](docs/engine.md#what-it-may-cost)). Next: fewer things handed over to the chip (430 to 600 calls for a picture), which is most of what the processor does for one
+- [ ] **60 pictures a second on a laptop without a graphics card.** Now it is 57 on foot in the middle of a city, 47 in a car and 55 high above it, at 0.85 of the size and with four slow cores ([what was measured](docs/engine.md#what-it-may-cost)). Next: fewer things handed over to the chip (430 to 600 calls for a picture), which is most of what the processor does for one
+- [ ] **The last hitches,** in this order. `game.mjs` and `hitches.mjs` in `desktop/street-test/measure` find them, old and new in turns:
+  - **Ships,** which were never measured: close over a city, twice as fast with `W` twice, and up off the earth. `game.mjs` can't begin in one yet. A walker that is kept with `air`, as a reload in the air leaves it, starts on foot for a host who has everything (`play.ts`, where `saved?.air` is read). Find out first whether a player falls out of their ship that way too
+  - **The garbage collector high over a city,** up to 20 ms now and then. `GARBAGE=1` says who asks for the memory
+  - **Driving on a laptop:** still 35 to 40 pictures in ten seconds that take over 33 ms
+  - What takes long by itself: new squares of the far land (4 to 9 ms), a shop that opens (6), a tile that comes from its worker (4 to 5). Each can be spread over several pictures, as slopes are
+  - **Indoors other than one's home:** bars, the lab, the towers, Allhours
+  - **Until all of a place is there:** 44 seconds as a laptop, where one worker draws all the tiles
 - [ ] **A floor: the weakest computer it has to run on.** The UHD 770 we measure on is a desktop chip, and many laptops are slower and get hot. So a real one, used, with something like a UHD 620 and 8 GB of memory, and a steady 30 pictures a second on it after 20 minutes of play. Then a phone
   - The lowest step of [the ladder](docs/engine.md#what-it-may-cost) has to be enough there. If not, fewer dots first (now 0.6 of the screen), with everything made of HTML as sharp as ever
   - Each worker that draws tiles holds on to some 300 MB (`sketcher.ts`). A small machine has fewer of them, and it should be found out what takes so much

@@ -21,8 +21,10 @@
   let waiting = new Map(), n = 0, asked = false
   const open = []
   const poll = (gl, x) => { while (open.length) { const q = open[0]; if (!gl.getQueryParameter(q, gl.QUERY_RESULT_AVAILABLE)) break; open.shift(); if (gl.getParameter(x.GPU_DISJOINT_EXT)) p.broken = (p.broken ?? 0) + 1; else p.chip.push(gl.getQueryParameter(q, gl.QUERY_RESULT) / 1e6); gl.deleteQuery(q) } }
-  let before = 0
+  let before = 0, due = 0
   const run = (now) => {
+    // a browser without a window draws as fast as it can. beat_: every how many milliseconds a screen would ask for a picture
+    if (globalThis.beat_) { if (now < due - 1) return void raf(run); due = due ? due + beat_ * Math.max(1, Math.ceil((now - due + 1) / beat_)) : now + beat_ }
     asked = false
     const all = waiting; waiting = new Map()
     p.count++

@@ -17,7 +17,7 @@ async function line(url) {
   const ws = new WebSocket(url); await new Promise((r) => (ws.onopen = r))
   let n = 0; const waits = new Map(), on = new Map()
   ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { waits.get(d.id)?.(d); waits.delete(d.id) } else on.get(d.method)?.(d.params) }
-  const cdp = (method, params = {}, ms = 60000) => new Promise((ok, no) => { const id = ++n; const t = setTimeout(() => no(new Error(method + ' timed out')), ms); waits.set(id, (d) => { clearTimeout(t); d.error ? no(new Error(d.error.message)) : ok(d.result) }); ws.send(JSON.stringify({ id, method, params })) })
+  const cdp = (method, params = {}, ms = 60000 + 1000 * +(process.env.FILL ?? 0)) => new Promise((ok, no) => { const id = ++n; const t = setTimeout(() => no(new Error(method + ' timed out')), ms); waits.set(id, (d) => { clearTimeout(t); d.error ? no(new Error(d.error.message)) : ok(d.result) }); ws.send(JSON.stringify({ id, method, params })) })
   return { cdp, on }
 }
 const answer = { card, step: +step, how }
@@ -34,8 +34,13 @@ try {
   on.set('Runtime.consoleAPICalled', (p) => p.type === 'error' && logs.push(p.args.map((a) => a.value ?? a.description).join(' ').slice(0, 300)))
   await cdp('Page.enable'); await cdp('Runtime.enable')
   await cdp('Emulation.setDeviceMetricsOverride', { width: WIDE, height: HIGH, deviceScaleFactor: 1, mobile: false })
-  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `globalThis.pin_=${step};` + (await import('node:fs')).readFileSync(join(import.meta.dirname, 'probe.js'), 'utf8') })
-  const go = async (p) => { await cdp('Page.navigate', { url: GAME + p }); await sleep(1.5) }
+  // LAPTOP=1: as on a small one. Everything of this Chrome shares four of the slow cores of this computer, and the page is told that there are four
+  if (process.env.LAPTOP) {
+    await cdp('Emulation.setHardwareConcurrencyOverride', { hardwareConcurrency: 4 })
+    execFileSync('powershell', ['-NoProfile', '-Command', `$all = Get-CimInstance Win32_Process -Filter "Name='chrome.exe'"; $mine = @(${chrome.pid}); do { $n = $mine.Count; $mine += @($all | Where-Object { $mine -contains $_.ParentProcessId -and $mine -notcontains $_.ProcessId } | ForEach-Object ProcessId) } while ($mine.Count -gt $n); foreach ($p in $mine) { $q = Get-Process -Id $p -ErrorAction SilentlyContinue; if ($q) { $q.ProcessorAffinity = [IntPtr]${0xf0000} } }`])
+  }
+  await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `globalThis.pin_=${step}; globalThis.beat_=${1000 / +(process.env.HERTZ || Infinity)};` + (await import('node:fs')).readFileSync(join(import.meta.dirname, 'probe.js'), 'utf8') })
+  const go = async (p) => { await cdp('Page.navigate', { url: GAME + p }); await sleep(process.env.LAPTOP ? 6 : 1.5) }
   const [who, , password] = process.env.DEV_ACCOUNT.split(',')[0].split(':')
   await go('/credits')
   const signed = await js(`if ((await fetch('/api/me')).ok) return 200; const r = await fetch('/api/signin',{method:'POST',headers:{'content-type':'application/json'},body:${JSON.stringify(JSON.stringify({ who, password }))}}); return r.status`)
@@ -61,7 +66,26 @@ try {
   if (aside === aside) { w.at.x -= Math.cos(w.yaw) * aside; w.at.z += Math.sin(w.yaw) * aside; w.seat = car }
   const cars = aside === aside ? `sessionStorage['house:cars']=${JSON.stringify(JSON.stringify({ [car]: { at: w.at, y: 0, yaw: w.yaw } }))};` : ''
   const begin = process.env.AT_HOME ? `delete localStorage['house:walker'];` : `${cars} localStorage['house:walker']=${JSON.stringify(JSON.stringify(w))};`
-  await js(`${begin} localStorage['house:times']=JSON.stringify({'house:walker':Date.now()+1e7}); localStorage['house:wishes']=JSON.stringify({...JSON.parse(localStorage['house:wishes']??'{}'),hours:'day',weather:'clear',sharp:true,god:${!!fast}}); sessionStorage['house:mode']='"walk"'`)
+  await js(`${begin} localStorage['house:times']=JSON.stringify({'house:walker':Date.now()+1e7}); localStorage['house:wishes']=JSON.stringify({...JSON.parse(localStorage['house:wishes']??'{}'),hours:'${process.env.HOURS ?? 'day'}',weather:'clear',sharp:true,god:${!!fast}}); sessionStorage['house:mode']='"walk"'`)
+  // FILL=<seconds>: how long it takes until all of a place is there, by the corners of everything in the world, looked at four times a second
+  if (process.env.FILL) {
+    await go('/')
+    const all = await js(`const from = performance.now(), all = []; let most = null
+      while (performance.now() - from < ${+process.env.FILL * 1000}) {
+        await new Promise((r) => setTimeout(r, 250))
+        const w = probe_.last?.world; if (!w) continue
+        if (!most || w.children.length > most.children.length) most = w
+        let n = 0; most.traverse((o) => { const g = o.geometry; if (g) n += (g.attributes.position?.count ?? 0) * (o.isInstancedMesh ? o.count : 1) })
+        all.push([Math.round(performance.now()), n])
+      }
+      return all`)
+    const end = all.at(-1)[1], when = (k) => (all.findLast(([, n]) => n < end * k)?.[0] ?? all[0][0]) / 1000
+    await cdp('HeapProfiler.collectGarbage')
+    const info = (await whole.cdp('SystemInfo.getProcessInfo')).processInfo, gpu = info.find((i) => i.type === 'GPU').id, page = info.filter((i) => i.type === 'renderer').sort((x, y) => y.cpuTime - x.cpuTime)[0].id
+    const mb = execFileSync('powershell', ['-NoProfile', '-Command', `foreach ($p in ${page},${gpu}) { [int]((Get-Process -Id $p).PrivateMemorySize64 / 1MB) }`]).toString().trim().split(/\s+/).map(Number)
+    console.log(JSON.stringify({ first: all[0][0] / 1000, half: when(0.5), most: when(0.9), all: when(0.98), corners: end, pageMB: mb[0], chipMB: mb[1], heapMB: Math.round(await js(`return performance.memory.usedJSHeapSize / 1048576`)), logs }))
+    await whole.cdp('Browser.close').catch(() => {}); ps.stdin.end(); process.exit()
+  }
   await go('/')
   for (let i = 0; i < 60; i++) { await sleep(1); if (await js(`return !!(probe_.last && probe_.count > 100)`)) break }
   answer.chip = await js(`const gl=probe_.last.renderer.getContext(); const x=gl.getExtension('WEBGL_debug_renderer_info'); return gl.getParameter(x.UNMASKED_RENDERER_WEBGL)`)
