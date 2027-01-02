@@ -9,7 +9,7 @@ import type { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 const SHALLOW = 0.14 // a look flatter than this meets the ground too far off to hold on to it
 const LETS_GO = 4.2 // how fast a push runs out, by the second
 
-export function startGrip(el: HTMLElement, camera: PerspectiveCamera, c: OrbitControls, /** Somebody took hold of it. */ taken: () => void) {
+export function startGrip(el: HTMLElement, camera: PerspectiveCamera, c: OrbitControls, /** Somebody took hold of it. */ taken: () => void, /** Somebody wants to be closer, which is less than nothing, or further off: as a power of e, whether there is room for it or not. */ zoomed: (by: number) => void = () => {}) {
   const ray = new Raycaster()
   const [at, was, away, over] = [new Vector3(), new Vector3(), new Vector3(), new Vector3()]
   /** The finger that holds it, and where on the ground. */
@@ -70,9 +70,16 @@ export function startGrip(el: HTMLElement, camera: PerspectiveCamera, c: OrbitCo
     const [a, b] = [was, now].map(([f, g]) => ({ long: Math.max(20, Math.hypot(g[0] - f[0], g[1] - f[1])), way: Math.atan2(g[1] - f[1], g[0] - f[0]) }))
     turn += Math.atan2(Math.sin(b.way - a.way), Math.cos(b.way - a.way))
     zoom = { left: Math.max(-2.2, Math.min(2.2, zoom.left - Math.log(b.long / a.long))), x: u, y: w, middle: false }
+    zoomed(-Math.log(b.long / a.long))
     if (held) [held.x, held.y] = [held.x + u - p, held.y + w - q]
   }
+  const apart = () => { const [a, b] = [...fingers.values()]; return Math.max(20, Math.hypot(b[0] - a[0], b[1] - a[1])) }
   const move = (e: PointerEvent) => {
+    if (!on && fingers.size === 2 && fingers.has(e.pointerId)) {
+      const was = apart()
+      fingers.set(e.pointerId, [e.clientX, e.clientY])
+      return zoomed(Math.log(was / apart()))
+    }
     if (pair && fingers.has(e.pointerId)) return both(e.pointerId, e.clientX, e.clientY)
     if (held?.id !== e.pointerId) return
     if (!held.moved && Math.hypot(e.clientX - held.x, e.clientY - held.y) < 4) return
@@ -91,14 +98,16 @@ export function startGrip(el: HTMLElement, camera: PerspectiveCamera, c: OrbitCo
     if (on && last) held = { id: last[0], x: last[1][0], y: last[1][1], on: ground(...last[1], new Vector3()), moved: false }
   }
   const wheel = (e: WheelEvent) => {
+    const lines = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 400 : 1
+    // two fingers on a touchpad come as ctrl and small steps
+    const asked = Math.max(-240, Math.min(240, e.deltaY * lines)) * (e.ctrlKey ? 0.01 : 0.0026)
+    zoomed(asked)
     if (!on) return
     e.preventDefault()
     e.stopImmediatePropagation()
     taken()
     push.setScalar(0)
-    const lines = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 400 : 1
-    // two fingers on a touchpad come as ctrl and small steps
-    const by = Math.max(-240, Math.min(240, e.deltaY * lines)) * (e.ctrlKey ? 0.01 : 0.0026) * (on && camera.position.distanceTo(c.target) > 20_000 ? 1.7 : 1) // it is a long way up
+    const by = asked * (camera.position.distanceTo(c.target) > 20_000 ? 1.7 : 1) // it is a long way up
     zoom = { left: Math.max(-2.2, Math.min(2.2, zoom.left + by)), x: e.clientX, y: e.clientY, middle: false }
   }
   const twice = (e: MouseEvent) => { if (on && !e.button) { taken(); zoom = { left: -0.8, x: e.clientX, y: e.clientY, middle: false } } }
@@ -123,7 +132,7 @@ export function startGrip(el: HTMLElement, camera: PerspectiveCamera, c: OrbitCo
     /** The scene has a new middle: whatever is held goes with it. */
     moved(x: number, z: number) { held?.on.add(over.set(-x, 0, -z)) },
     /** By a button: into the middle of the picture. */
-    zoom(by: number) { taken(); zoom = { left: Math.max(-2.2, Math.min(2.2, zoom.left + by)), x: 0, y: 0, middle: true } },
+    zoom(by: number) { taken(); zoomed(by); zoom = { left: Math.max(-2.2, Math.min(2.2, zoom.left + by)), x: 0, y: 0, middle: true } },
     turn(by: number) { taken(); turn += by },
     tilt(by: number) { taken(); tilt += by },
     /** Whether it is on its way down to something. */

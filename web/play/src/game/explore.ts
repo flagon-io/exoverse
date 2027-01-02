@@ -14,7 +14,7 @@ import type { Added, Modeled, Work } from '@/rules/earth/modeled'
 import { madeBy } from '@/scene/earth/models'
 import type { What } from '@/rules/earth/what'
 import { isPlain, isTown, floorsOf, highOf } from '@/rules/earth/styles'
-import { earthAt, LEAVES } from '@/rules/space/flight'
+import { earthAt, LEAVES, stepsAt } from '@/rules/space/flight'
 import { meshOf, Solid } from '@/engine/paint/solid'
 import { buildAir } from '@/scene/earth/air'
 import { startMonuments } from '@/scene/earth/monuments'
@@ -85,6 +85,10 @@ export type Exploring = {
   /** What o'clock it is, wherever one looks: an hour from 0 to 24. */
   hour: (h: number) => void
   lots: (on: boolean) => void
+  /** Something else is on the screen, and nothing of this is drawn until one goes somewhere again. */
+  rest: () => void
+  /** Back onto the map from out there, as far off as it goes, over a spot of the earth. */
+  descend: (to: { lat: number; lon: number }) => void
   /** By the buttons: closer or further off, around, over, and with north at the top. */
   zoom: (by: number) => void
   turn: (by: number) => void
@@ -99,7 +103,7 @@ export type Exploring = {
   stop: () => void
 }
 
-export function startExploring(v: View, hood: Neighborhood, model: Model, tell: { shown: (s: Shown | null) => void; /** How much of the streets one is coming down to stands there, from 0 to 1. */ drawing: (share: number) => void; coming: (share: number, say: string) => void; /** What was on the screen until now, to wait in front of. */ left: (picture: HTMLCanvasElement) => void; /** Where north is on the screen, in radians clockwise from the top. */ north: (at: number) => void }, /** Whoever comes straight here begins over their own street. Everybody else goes on from what they looked at. */ fresh = false): Exploring {
+export function startExploring(v: View, hood: Neighborhood, model: Model, tell: { shown: (s: Shown | null) => void; /** How much of the streets one is coming down to stands there, from 0 to 1. */ drawing: (share: number) => void; coming: (share: number, say: string) => void; /** One goes on zooming where there is no more room for it. way: further off, or closer. over: the spot of the earth that one looks at, on the map. */ past: (way: 'out' | 'in', over: { lat: number; lon: number } | null) => void; /** What was on the screen until now, to wait in front of. */ left: (picture: HTMLCanvasElement) => void; /** Where north is on the screen, in radians clockwise from the top. */ north: (at: number) => void }, /** Whoever comes straight here begins over their own street. Everybody else goes on from what they looked at. */ fresh = false): Exploring {
   const { camera, controls: c, scene } = v
   const el = v.renderer.domElement
   const quiet = matchMedia('(prefers-reduced-motion: reduce)')
@@ -175,7 +179,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
   /** What there is instead of the earth, and what is being laid out to come next. */
   let out: Outlook | null = null
   let laying: { steps: Steps<void>; made: Outlook | null } | null = null
-  const grip = startGrip(el, camera, c, () => { glide = calls = null })
+  const grip = startGrip(el, camera, c, () => { glide = calls = null }, (by) => zoomed(by))
   // a whole city from above is more than a street, so what it finds out about this machine is no use to the game
   const rhythm = startPace({ worth: LADDER.map((l) => l.worth), at: lastStep(false), go: (n) => setStep(n, false) })
   const names = startNames(el)
@@ -247,6 +251,19 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     return roof > 1 ? low + roof + 6 : -1e9
   }
   const keys = new Set<string>()
+  let resting = false
+  /** How much somebody has gone on zooming at the end of it, as a power of e. A notch or two of the wheel, so that nobody falls off the earth. */
+  let past = 0
+  const spot = () => { const stand = out ? null : hood.stand(); return stand && earthAt(stand, ...hood.over(c.target.x, c.target.z)) }
+  function zoomed(by: number) {
+    if (waits || laying || resting || !by) return
+    const far = camera.position.distanceTo(c.target)
+    const end = by > 0 ? far > c.maxDistance * 0.96 || !!out?.room : !!out?.fixed && far < c.minDistance * 1.06
+    past = !end ? 0 : Math.sign(past) === Math.sign(by) ? past + by : by
+    if (Math.abs(past) < 0.5) return
+    past = 0
+    tell.past(by > 0 ? 'out' : 'in', spot())
+  }
   const move = (x: number, z: number) => { c.target.x += x; c.target.z += z; camera.position.x += x; camera.position.z += z }
 
   /** Puts a line on the land around an outline. */
@@ -356,6 +373,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     if (gone) return
     id = requestAnimationFrame(step)
     const seconds = Math.min(0.05, (now - before) / 1000)
+    if (resting) return void (before = now)
     if (!waits && !laying && now - before < 400 && !document.hidden) rhythm(now - before)
     before = now
     // ---------- where to ----------
@@ -375,7 +393,9 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     tell.north((out ? 0 : hood.north()) - Math.atan2(c.target.x - camera.position.x, camera.position.z - c.target.z))
     if (laying) {
       const now = laying
-      if (goOn(now.steps, 10) && now.made) arrive(now.made)
+      // what was there is covered up, so all of the time goes into what comes
+      if (!goOn(now.steps, 28) || !now.made) return
+      arrive(now.made)
     }
     if (out) return elsewhere(out, seconds)
     if (glide) {
@@ -581,7 +601,30 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
   id = requestAnimationFrame(step)
 
   return {
+    rest() {
+      resting = true
+      asks = calls = glide = null
+      around(null)
+      names.clear()
+      tell.shown(null)
+    },
+    descend({ lat, lon }) {
+      const [stand_, was] = [hood.stand(), !!out]
+      resting = false
+      land()
+      if (!stand_) return
+      const [e, s] = stepsAt(stand_, Math.max(-TOP + 1, Math.min(TOP - 1, lat)), lon)
+      const [x, z] = hood.scene({ e, s, x: 0, z: 0 })
+      if (was) stand(x, 6, z, MOST)
+      else move(x - c.target.x, z - c.target.z)
+      // straight down, as one looked at the ball
+      camera.position.set(c.target.x - Math.sin(hood.north()) * MOST * 0.02, c.target.y + MOST * 0.9, c.target.z + Math.cos(hood.north()) * MOST * 0.02)
+      names.clear()
+      grip.still()
+      c.update()
+    },
     leave(to) {
+      resting = false
       asks = calls = null
       unlay()
       tell.shown(null)
@@ -596,6 +639,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
       laying = now
     },
     go(to, far = STREET, open = false) {
+      resting = false
       tell.shown(null)
       asks = open ? to : null
       calls = null
@@ -625,7 +669,7 @@ export function startExploring(v: View, hood: Neighborhood, model: Model, tell: 
     },
     hour: (h) => void (hour = h),
     lots: (on) => hood.tellLots(on),
-    zoom: (by) => (out?.fixed ? void camera.position.sub(c.target).multiplyScalar(Math.exp(by)).add(c.target) : grip.zoom(by)),
+    zoom: (by) => (out?.fixed ? void (zoomed(by), camera.position.sub(c.target).multiplyScalar(Math.exp(by)).clampLength(c.minDistance, c.maxDistance).add(c.target)) : grip.zoom(by)),
     turn: grip.turn,
     tilt: grip.tilt,
     north() {

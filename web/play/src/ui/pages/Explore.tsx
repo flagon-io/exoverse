@@ -3,8 +3,8 @@ import { type CSSProperties, type FormEvent, Fragment, useCallback, useEffect, u
 import type { Sight, Where } from '@/rules/base/answers'
 import { LANDMARKS, LANDS } from '@/rules/earth/landmarks'
 import { EAST } from '@/rules/base/pad'
-import { type Look, outlooks, type Region, REGIONS, unseen } from '@/rules/space/outlooks'
-import type { BodyId } from '@/rules/space/planets'
+import { globe, isBall, type Look, outlooks, placesOn, type Region, REGIONS, unseen } from '@/rules/space/outlooks'
+import { body, type BodyId, siteNamed } from '@/rules/space/planets'
 import { lookAtGlobe, lookAtPlace } from '@/game/outlook'
 import { lookAtUniverses } from '@/universes/outlook'
 import { useStory } from '@/state/story'
@@ -14,6 +14,7 @@ import { call, useServer } from '@/state/live'
 import { useWishes } from '@/engine/base/wishes'
 import type { Stage } from '@/ui/Stack'
 import { Icon } from '@/ui/icons'
+import { readyEarth } from '@/scene/space/chart'
 import { Cap } from '@/ui/hud/Said'
 import { Credit } from '@/ui/Credit'
 import { Postcard, usePostcard } from '@/ui/Postcard'
@@ -21,6 +22,7 @@ import type { Blueprint } from '@/rules/base/answers'
 import { Bring, Brought, type Site } from '@/ui/pages/Bring'
 import { Help } from '@/ui/pages/Help'
 import { Report } from '@/ui/pages/Report'
+import { type Looking, StarChart } from '@/ui/pages/StarChart'
 import { recent, Unclaimed } from '@/ui/pages/Unclaimed'
 import { nest, useMe } from '@/state/me'
 
@@ -67,6 +69,11 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
   const [region, setRegion] = useState<Region | null>(null)
   /** Where one is instead of on the earth. */
   const [off, setOff] = useState<Look | null>(null)
+  /** The chart of everything past the earth. going: it stays there until what comes next is ready. */
+  const [sky, setSky] = useState<{ begin: Looking['begin']; key: number; going?: true } | null>(null)
+  /** The spot of the earth that one left. */
+  const ground = useRef({ lat: 40, lon: -100 })
+  const beyond = useRef<(way: 'out' | 'in', over: { lat: number; lon: number } | null) => void>(() => {})
   const [s, me] = [useStory(), useMe()]
   const last = useRef('')
   const needle = useRef<HTMLElement>(null)
@@ -78,12 +85,14 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
   useEffect(() => {
     if (!stage) return
     let first = late
+    readyEarth()
     const e = (at.current = startExploring(stage.v, stage.hood, stage.model, {
       shown: setShown,
+      past: (way, over) => beyond.current(way, over),
       drawing: (share) => setDrawing((was) => (Math.abs(was - share) < 0.02 && share < 1 ? was : share)),
       left: (picture) => { if (!first) behind.current?.replaceChildren(picture); first = false },
       north: (a) => needle.current?.style.setProperty('rotate', `${a}rad`),
-      coming: (share, say) => { const now = `${share.toFixed(2)}${say}`; if (now !== last.current) (last.current = now), setComing({ share, say }) },
+      coming: (share, say) => { const now = `${share.toFixed(2)}${say}`; if (now !== last.current) (last.current = now), setComing({ share, say }); if (share >= 1) setSky((was) => (was?.going ? null : was)) },
     }, late))
     if (process.env.NODE_ENV !== 'production') Object.assign((window as unknown as { explore_: object }).explore_, { place: (id: string) => e.leave(lookAtPlace(id)) })
     const { move, hour, lots } = early.current
@@ -107,7 +116,7 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
   }, [shown, brings])
-  const go = (name: string | null, to: Where, far?: number, open?: boolean) => { setHere(name); setOff(null); setRegion(null); setFound(null); move((e) => e.go(to, far, open)); (document.activeElement as HTMLElement | null)?.blur() }
+  const go = (name: string | null, to: Where, far?: number, open?: boolean) => { setHere(name); setOff(null); setSky(null); setRegion(null); setFound(null); move((e) => e.go(to, far, open)); (document.activeElement as HTMLElement | null)?.blur() }
   const list = (sights ?? []).flatMap((s) => {
     if (s.gone) return []
     const far = s.size ? Math.max(260, s.size * 2.6) : FAR[s.id]
@@ -118,8 +127,28 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
   const { open, shut } = region ? outlooks(region, s, !!me?.admin) : { open: [], shut: 0 }
   const leave = (l: Look) => {
     setHere(null); setOff(l); setFound(null); setWrong('')
+    setSky((was) => was && { ...was, going: true })
     move((e) => e.leave(l.how === 'place' ? lookAtPlace(l.id) : l.how === 'globe' ? lookAtGlobe(l.id as BodyId) : lookAtUniverses(unseen(s, !!me?.admin))))
     ;(document.activeElement as HTMLElement | null)?.blur()
+  }
+  const toSky = (begin: Looking['begin']) => { setHere(null); setOff(null); setFound(null); setSky({ begin, key: performance.now() }); move((e) => e.rest()) }
+  const toUniverses = () => { setRegion('next'); leave(outlooks('next', s).open.find((l) => l.how === 'all')!) }
+  const toEarth = (over = ground.current) => { setRegion(null); setOff(null); setSky(null); move((e) => e.descend(over)) }
+  /** Whoever zooms on at the end of one goes on in the other: the map, the chart, and all of the universes. */
+  const goOn = (way: 'out' | 'in', over: { lat: number; lon: number } | null) => {
+    if (!off) { if (way === 'out' && over) (ground.current = over), toSky({ on: 'earth', over, from: 'ball' }); return }
+    if (way === 'in') return off.how === 'all' ? toSky({ on: 'earth', from: 'all' }) : off.id === 'earth' ? toEarth() : undefined
+    if (off.how === 'all') return
+    const on = off.how === 'globe' ? (off.id as BodyId) : siteNamed(off.id)!.on
+    if (body(on).sky) return toUniverses()
+    toSky({ on: isBall(on) && !body(on).craft ? on : 'earth', from: 'ball' })
+  }
+  useEffect(() => { beyond.current = goOn })
+  const pickTab = (to: Region | null) => {
+    if (!to) return off || sky ? toEarth() : setRegion(null)
+    if (to === 'next') return toUniverses()
+    setRegion(to)
+    toSky({ on: 'earth', from: to })
   }
   const step = (by: number) => {
     if (region) {
@@ -165,13 +194,19 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
   const free = !!shown?.lot && shown.lot.whose === 'empty' && !shown.lot.why && !!shown.at
   const named = off?.name ?? list.find((l) => l.id === here)?.name
   return (
-    <div className="explore" data-off={!!off || undefined}>
+    <div className="explore" data-off={!!off || !!sky || undefined}>
       <div className="coming" role="status" data-on={coming.share < 1 || undefined}><div ref={behind} aria-hidden>{late && (card ? <Postcard of={card} /> : <div className="dawn" />)}</div>{coming.share < 1 && <p>{coming.say}…<i style={{ '--k': coming.share } as CSSProperties} /></p>}</div>
+      {sky && <StarChart key={sky.key} only={{
+        begin: sky.begin, all: !!me?.admin, close: isBall, past: toUniverses,
+        into: (id, over) => { if (id === 'earth') { if (over) ground.current = over; toEarth() } else leave(globe(id)) },
+        places: (id) => placesOn(id, s, !!me?.admin).map((l) => ({ id: l.id, name: l.name, go: () => leave(l) })),
+        step: (to) => setRegion(to === 'ball' || to === 'sun' ? 'sun' : 'stars'),
+      }} />}
       <aside className="side" aria-label="Explore">
         <header><h1>Explore</h1><button className="back" aria-label="Back to the menu" onClick={onClose}><Cap of="Escape" button={EAST} /></button></header>
         <div className="where" role="group" aria-label="Where">
-          <button aria-pressed={!region} onClick={() => setRegion(null)}>Earth</button>
-          {REGIONS.map(([id, name]) => <button key={id} aria-pressed={region === id} onClick={() => setRegion(id)}>{name}</button>)}
+          <button aria-pressed={!region} onClick={() => pickTab(null)}>Earth</button>
+          {REGIONS.map(([id, name]) => <button key={id} aria-pressed={region === id} onClick={() => pickTab(id)}>{name}</button>)}
         </div>
         {region ? <>
           <ul className="places">
@@ -195,19 +230,19 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
         </section>)}</div>
         </>}
       </aside>
-      {!off && coming.share >= 1 && <p className="drawing" role="status" data-on={drawing < 1 || undefined}>Drawing the streets<i style={{ '--k': drawing } as CSSProperties} /></p>}
+      {!off && !sky && coming.share >= 1 && <p className="drawing" role="status" data-on={drawing < 1 || undefined}>Drawing the streets<i style={{ '--k': drawing } as CSSProperties} /></p>}
       <div className="tour" role="group" aria-label="Tour">
         <button aria-label="The place before" disabled={!list.length && !region} onClick={() => step(-1)}>‹</button>
         <b>{named ?? 'Take the tour'}</b>
         <button aria-label="The next place" disabled={!list.length && !region} onClick={() => step(1)}>›</button>
       </div>
-      {!off && <div className="set">
+      {!off && !sky && <div className="set">
         <label><span>{clock(hour)}</span><input type="range" min={0} max={23.75} step={0.25} value={hour} aria-label="Time of day" onChange={(e) => { const h = +e.target.value; setHour(h); if (at.current) at.current.hour(h); else early.current.hour = h }} /></label>
         <button aria-pressed={lots} onClick={() => { setLots(!lots); if (at.current) at.current.lots(!lots); else early.current.lots = !lots }}>Lots</button>
       </div>}
-      {off && coming.share >= 1 && <section className="about" aria-live="polite"><h2>{off.name}</h2><p>{off.say}.</p></section>}
-      {brings && <div hidden={!!off}><Bring key={`${brings.at.e} ${brings.at.s} ${brings.at.x} ${brings.at.z}`} site={brings} explore={exploring} onLeave={() => { setBrings(null), setSent((n) => n + 1) }} /></div>}
-      {shown && !off && !brings && (
+      {off && !sky && coming.share >= 1 && <section className="about" aria-live="polite"><h2>{off.name}</h2><p>{off.say}.</p></section>}
+      {brings && <div hidden={!!off || !!sky}><Bring key={`${brings.at.e} ${brings.at.s} ${brings.at.x} ${brings.at.z}`} site={brings} explore={exploring} onLeave={() => { setBrings(null), setSent((n) => n + 1) }} /></div>}
+      {shown && !off && !sky && !brings && (
         <section className="about" aria-live="polite" data-as={shown.as}>
           <h2>{shown.name}</h2>
           {shown.as === 'kept' && shown.lot ? <p className="as"><b>Claimed by {shown.lot.of || (shown.lot.whose === 'mine' ? me?.name : 'a neighbor')}</b>{shown.lot.since && <> on {dayOf(shown.lot.since)}</>}</p> : <p className="as"><b>{SAYS[shown.as][0]}</b> {!shown.brought && SAYS[shown.as][1]}</p>}
@@ -231,7 +266,7 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
           {free && onMove && <button className="primary" onClick={() => onMove(shown.at!)}>Live here</button>}
         </section>
       )}
-      <div className="dial" role="group" aria-label="Compass">
+      {!sky && <div className="dial" role="group" aria-label="Compass">
         <button className="n" aria-label="North up" onClick={() => at.current?.north()}><i ref={needle}><b>N</b></i></button>
         <button aria-label="Closer" onClick={() => at.current?.zoom(-0.7)}>+</button>
         <button aria-label="Further off" onClick={() => at.current?.zoom(0.7)}>−</button>
@@ -239,8 +274,8 @@ export function Explore({ stage, onClose, onMove }: { /** Nothing for as long as
         <button aria-label="Turn right" onClick={() => at.current?.turn(Math.PI / 4)}>↻</button>
         <button aria-label="Look from above" onClick={() => at.current?.tilt(-0.35)}>▴</button>
         <button aria-label="Look across" onClick={() => at.current?.tilt(0.35)}>▾</button>
-      </div>
-      <p className="how">{off && off.how !== 'place' ? 'Drag to turn · scroll to zoom' : `Drag to move · scroll to zoom · right-drag or Ctrl-drag to turn and tilt${off ? '' : ' · click a building'}`}</p>
+      </div>}
+      <p className="how">{sky ? 'Drag to turn · scroll to zoom · click a star or a planet' : off && off.how !== 'place' ? 'Drag to turn · scroll to zoom' : `Drag to move · scroll to zoom · right-drag or Ctrl-drag to turn and tilt${off ? '' : ' · click a building'}`}</p>
     </div>
   )
 }

@@ -83,7 +83,24 @@ const RULER = [5, 10, 50, 100, 500, 1000, 5000, 10_000, 50_000]
 const LINE = '#0b0820'
 type Spot = { id: BodyId; x: number; y: number; r: number }
 
-export function StarChart() {
+/** For whoever only looks, in Explore: nobody is anywhere, nothing costs anything, and where the chart ends something else goes on. */
+export type Looking = {
+  /** What is in the middle first, and over which spot, if that is the earth. from: what one comes from, which says how far off one begins. */
+  begin: { on: BodyId; over?: Ground; from: 'ball' | 'all' | Step }
+  /** Right up to something, and closer still. */
+  into: (id: BodyId, over?: Ground) => void
+  /** Further off than all the galaxies. */
+  past: () => void
+  /** Whether there is something to see close by. */
+  close: (id: BodyId) => boolean
+  places: (id: BodyId) => { id: string; name: string; go: () => void }[]
+  step: (s: Step) => void
+  /** It may say the name of everything. */
+  all: boolean
+}
+type Ground = { lat: number; lon: number }
+
+export function StarChart({ only }: { only?: Looking }) {
   const finds = useFinds()
   const plans = usePlanned()
   const { metric } = useWishes()
@@ -93,16 +110,18 @@ export function StarChart() {
   // what one looks at doesn't move while the page is open: the game waits
   const [days] = useState(() => today(serverNow()))
   const [here] = useState(() => {
-    const v = voyaging()?.at()
+    const v = only ? null : voyaging()?.at()
     if (!v) return { on: 'earth' as BodyId, star: 'sun' as BodyId, at: where('sun'), wheel: false, ground: true, open: false }
     const [at, star] = [yearsOf(v.from), starAt(v.on)]
     const home = where(star)
     return { on: v.on, star, at, wheel: v.wheel, ground: false, open: Math.hypot(at[0] - home[0], at[1] - home[1], at[2] - home[2]) > 1 }
   })
-  const [set, setSet] = useState<BodyId | null>(() => voyaging()?.at().course ?? null)
-  const course = here.wheel ? set : plans
+  const [set, setSet] = useState<BodyId | null>(() => (only ? null : voyaging()?.at().course ?? null))
+  const course = only ? null : here.wheel ? set : plans
   /** How far one gets from here: with the ship one sits in, or else with a portal as well. */
-  const can = here.wheel ? engineOf(story().kit) : Math.max(0, reachOf(story()))
+  const able = only?.all ? 3 : here.wheel ? engineOf(story().kit) : Math.max(0, reachOf(story()))
+  /** And how far one sees, for which it takes nothing. */
+  const can = only ? 3 : able
   const far = (id: BodyId) => id !== 'sun' && ringOf(id) > can
   const [picked, setPicked] = useState<BodyId | null>(course)
   /** Something in the middle, so far from the edge. */
@@ -111,6 +130,13 @@ export function StarChart() {
     return { turn: look.turn, tip: look.tip, reach, on: whole ? null : id, at: where(id), off: whole || starAt(id) === id ? [0, 0, 0] : relOf(id, days) }
   }
   const [begin] = useState((): { view: View; then?: View; step?: Step } => {
+    if (only) {
+      const { on: id, over, from } = only.begin
+      const look = over ? overAt(over.lat, over.lon, days) : { turn: 0.5, tip: 0.5 }
+      if (from === 'all') return { view: { ...look, reach: WIDEST, on: null, at: here.at, off: [0, 0, 0] }, then: { ...look, reach: 2e8, on: null, at: here.at, off: [0, 0, 0] } }
+      if (from !== 'ball') return { view: on(id, floorOf(id) * 1.7, look), step: from }
+      return { view: on(id, floorOf(id) * 0.9, look), then: on(id, floorOf(id) * 1.7, look) }
+    }
     const [came, usual] = [here.ground ? cameOver('sky') : null, { turn: 0.5, tip: 0.75 }]
     // the map of the earth has just rolled itself up into a ball
     if (came) { const look = overAt(came.over.lat, came.over.lon, days); return { step: came.step, view: on('earth', floorOf('earth') * 0.92, look), then: on('earth', floorOf('earth') * 1.7, look) } }
@@ -130,12 +156,24 @@ export function StarChart() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as it comes up
   }, [begin])
   const [step, setStep] = useState<Step>(() => stepAt(begin.view.reach))
-  useEffect(() => save(LAST, step, localStorage), [step])
+  const told = useRef(only?.step)
+  useEffect(() => { told.current = only?.step })
+  // on the way to where one asked to go, what one flies past is no place one is at
+  const bound = useRef(only ? begin.step : undefined)
+  const now = useRef(step)
+  useEffect(() => {
+    now.current = step
+    if (bound.current && bound.current !== step) return
+    bound.current = undefined
+    if (told.current) told.current(step); else save(LAST, step, localStorage)
+  }, [step])
+  useEffect(() => { const t = setTimeout(() => { if (bound.current) { bound.current = undefined; told.current?.(now.current) } }, 3000); return () => clearTimeout(t) }, [])
   const [world, setWorld] = useState<BodyId>(here.on)
   const fingers = useRef(new Map<number, [number, number]>())
   /** Whether one gets farther than the last time one looked, and how far that is. */
-  const [grown, setGrown] = useState(() => { const was = load<number>(REACH, localStorage); return !here.wheel && was !== null && can > was ? can : 0 })
-  useEffect(() => { if (!here.wheel) save(REACH, can, localStorage) }, [here, can])
+  const [grown, setGrown] = useState(() => { const was = load<number>(REACH, localStorage); return !only && !here.wheel && was !== null && can > was ? can : 0 })
+  const looking = !!only
+  useEffect(() => { if (!here.wheel && !looking) save(REACH, can, localStorage) }, [here, can, looking])
   const drag = useRef<{ far: number } | null>(null)
   /** What is pointed at, and since when. gone: when one has left it, since it takes a moment to fade. */
   const hover = useRef<{ id: BodyId; since: number; gone?: number } | null>(null)
@@ -159,7 +197,7 @@ export function StarChart() {
   /** Where a quest leads. */
   const led = new Set([...ledOff(story())].flatMap((id) => (siteNamed(id) ? stars([id]) : [starAt(id as BodyId)])))
   /** Whether it has a name for whoever looks at the chart. The rest is a point of light. */
-  const known = (id: BodyId) => { const s = starAt(id); return ours(id) || FAMED.has(s) || !far(id) || visited.has(s) || led.has(s) || been.has(rootOf(id)) || isWorks(id) }
+  const known = (id: BodyId) => { const s = starAt(id); return ours(id) || FAMED.has(s) || id === 'sun' || ringOf(id) <= able || visited.has(s) || led.has(s) || been.has(rootOf(id)) || isWorks(id) }
   const middle = useRef<V3>([0, 0, 0])
   const shown = useRef({ picked, been, known, course })
   useEffect(() => { shown.current = { picked, been, known, course } })
@@ -377,7 +415,7 @@ export function StarChart() {
           const inside = o.r > Math.min(w, h) * 0.25
           if (inside) continue
           name(known(b.id) ? b.name : '', o.x + o.r + 9, o.y + 5, b.id === picked ? (far(b.id) ? '#b8b3d0' : '#d9ff8f') : far(b.id) ? '#8f8aad' : '#f6eede', b.id === picked)
-          if (b.id === here.on && !here.wheel) name('You are here', o.x + o.r + 9, o.y + 21, '#ff8a6b', true, 13)
+          if (b.id === here.on && !here.wheel && !looking) name('You are here', o.x + o.r + 9, o.y + 21, '#ff8a6b', true, 13)
         }
       }
       /** Where something is in the picture, whatever it is. */
@@ -411,7 +449,8 @@ export function StarChart() {
         spots.current.push({ id: picked, x, y, r: 9 })
         name(starAt(picked) === here.star || !known(picked) ? '' : body(picked).name, x + 17, y + 5, far(picked) ? '#b8b3d0' : '#d9ff8f', true)
       }
-      if (starry && !here.wheel && !placed.has(here.star)) { rung(me[0], me[1], 9, '#ff5b3d'); name('You', me[0] + 14, me[1] + 5, '#ff8a6b', true) }
+      if (looking && starry && reach < MANY && !placed.has('sun')) { rung(me[0], me[1], 7, '#ffd84a'); name('The sun', me[0] + 14, me[1] + 5, '#ffe9a0', true) }
+      if (!looking && starry && !here.wheel && !placed.has(here.star)) { rung(me[0], me[1], 9, '#ff5b3d'); name('You', me[0] + 14, me[1] + 5, '#ff8a6b', true) }
       if (here.wheel || here.open) { rung(me[0], me[1], 9, '#ff5b3d'); name('You', me[0] + 14, me[1] + 5, '#ff8a6b', true) }
       const dotOf = (id: BodyId) => (known(id) ? (body(id).star ?? '#f6eede') : GRAY)
       if (reach > 2e6) { const [x, y] = see([0, 0, 0]); p.fillStyle = '#f6eede'; p.beginPath(); p.arc(x, y, 4, 0, 7); p.fill(); name('Our galaxy', x + 14, y + 5, '#f6eede') }
@@ -441,7 +480,7 @@ export function StarChart() {
         name(body(s.id).name, x - p.measureText(body(s.id).name).width / 2, y > h - 60 ? y - 24 : y + 34, s.id === picked ? '#d9ff8f' : '#ffc93a', true)
       }
       if (starry && reach < 6000) for (const { id } of reach < 24 ? near.slice(0, 7) : bright) if (id !== picked && !placed.has(id)) say(id, known(id) ? body(id).name : '', far(id) ? '#8f8aad' : '#c9c4f0', dotOf(id))
-      const ship = news()
+      const ship = looking ? null : news()
       if (ship && reach > 2e-8) {
         const [a, b] = [ship.at, ship.to ?? ship.at].map((o) => spotOf(o.on as BodyId))
         const [x, y] = [a[0] + (b[0] - a[0]) * ship.share, a[1] + (b[1] - a[1]) * ship.share]
@@ -472,7 +511,7 @@ export function StarChart() {
     })
     return () => cancelAnimationFrame(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the rest is read from refs, or never changes
-  }, [here, near, can])
+  }, [here, near, can, looking])
 
   /** Closer or farther away. Where the earth fills the picture it goes on in the map of it, for whoever stands there. */
   const past = useRef(1)
@@ -481,8 +520,10 @@ export function StarChart() {
     const v = view.current
     const floor = floorOf(v.on)
     const reach = v.reach * k ** paceAt(v.reach)
-    past.current = reach < floor ? past.current * k : 1
-    if (here.ground && v.on === 'earth' && past.current < 0.85) return cross('earth', under(v, days)), setHud({ over: 'map' })
+    past.current = reach < floor || (only && reach > WIDEST) ? past.current * k : 1
+    if (only && past.current > 1.4) return only.past()
+    if (only && v.on && past.current < 0.72 && only.close(v.on)) return only.into(v.on, v.on === 'earth' ? under(v, days) : undefined)
+    if (!only && here.ground && v.on === 'earth' && past.current < 0.85) return cross('earth', under(v, days)), setHud({ over: 'map' })
     view.current = { ...v, reach: Math.max(floor, Math.min(WIDEST, reach)) }
   }
   /** How far off one sees all that goes around a star. */
@@ -621,16 +662,16 @@ export function StarChart() {
     if (!known(id)) return hidden++, false
     return fits(looks, { name: body(id).name, words: `${lived(id)} ${body(id).say}` })
   }) }))
-  const names = { ball: body(world === starAt(world) ? here.on : world).name, sun: starAt(world) === 'sun' ? 'Our sun' : 'This sun' }
+  const names: Partial<Record<Step, string>> = { ball: body(world === starAt(world) ? here.on : world).name, sun: starAt(world) === 'sun' ? 'Our sun' : 'This sun' }
   return (
-    <div className="atlas chart">
-      <div className="where">
+    <div className="atlas chart" data-only={looking || undefined}>
+      {!only && <div className="where">
         {!here.ground && <Sides list={false} />}
         <input className="find" type="search" aria-label="Look for a star or a planet" placeholder="Find a planet or a star" value={find} onChange={(e) => setFind(e.target.value)} />
         {lists.map(({ id, name, glyph, color, ids }) => ids.length > 0 && <Fold key={id} id={`stars:${id}`} name={name} glyph={glyph} color={color} count={ids.length} forced={!!looks}><ul>{ids.map(line)}</ul></Fold>)}
         {looks && lists.every((l) => !l.ids.length) && <p className="unfound">Nothing you know of goes by that name.</p>}
         {!looks && <Unfound many={hidden} why={running() || can ? `too far for ${FUELS[can as 0 | 1 | 2 | 3].name}` : 'farther out than you get'} />}
-      </div>
+      </div>}
       <div className="bigmap">
         <canvas
           ref={canvas}
@@ -641,7 +682,7 @@ export function StarChart() {
           onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); fingers.current.set(e.pointerId, [e.clientX, e.clientY]); drag.current = { far: fingers.current.size > 1 ? 99 : 0 } }}
           onPointerMove={move} onPointerUp={up} onPointerCancel={(e) => { fingers.current.delete(e.pointerId); if (!fingers.current.size) drag.current = null }}
           onPointerLeave={() => pointAt(null)}
-          onDoubleClick={() => { if (picked) show(picked, true) }}
+          onDoubleClick={() => { if (picked) { if (only?.close(picked) && view.current.on === picked && view.current.reach < floorOf(picked) * 2) only.into(picked); else show(picked, true) } }}
           onWheel={(e) => zoom(Math.exp(Math.max(-240, Math.min(240, e.deltaY)) * 0.0018))}
           onKeyDown={(e) => {
             const way = ({ ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] } as Record<string, [number, number] | undefined>)[e.key]
@@ -657,11 +698,22 @@ export function StarChart() {
           <button aria-label="Closer" onClick={() => zoom(0.6)}>+</button>
           <button aria-label="Farther away" onClick={() => zoom(1.7)}>−</button>
           {/* the street has one more button, and the steps stay where they are */}
-          {here.ground && <button aria-hidden disabled tabIndex={-1} style={{ visibility: 'hidden' }}>Me</button>}
-          <Ladder at={step} names={names} street={here.ground} onPick={(to) => { if (to !== 'street') return goTo(to); cross('earth', { lat: NaN, lon: NaN }); setHud({ over: 'map' }) }} />
+          {here.ground && !only && <button aria-hidden disabled tabIndex={-1} style={{ visibility: 'hidden' }}>Me</button>}
+          <Ladder at={step} names={names} street={here.ground && !only} onPick={(to) => { if (to !== 'street') return goTo(to); cross('earth', { lat: NaN, lon: NaN }); setHud({ over: 'map' }) }} />
         </div>
         {grown > 0 && <div className="grown" role="status"><b>It goes on</b><p>{FUELS[grown as 1].goes}. All of that is in reach now.</p><button className="primary" onClick={() => { setGrown(0); goTo(grown === 1 ? 'sun' : grown === 2 ? 'stars' : 'many') }}>Show me</button></div>}
-        {star && !grown && (
+        {star && only && (
+          <div className="aimed">
+            <h2>{known(star.id) ? star.name : 'Too far to make out'}</h2>
+            <p>{star.id !== 'earth' && `${starAt(star.id) === 'sun' ? apart(kmTo(star.id), metric) : long(farTo(star.id))} from the earth. `}{known(star.id) ? `${star.say}.` : 'Nobody has a name for it until somebody has been there.'}</p>
+            {known(star.id) && worlds.length > 0 && <ul className="worlds">{worlds.map((b) => <li key={b.id}><button onClick={() => show(b.id, true)}><b>{b.name}</b> <span>{b.say}</span></button></li>)}</ul>}
+            {known(star.id) && <div className="row">
+              {only.close(star.id) && <button className="primary" onClick={() => only.into(star.id)}>{star.id === 'earth' ? 'Back to the map' : 'Look at it'}</button>}
+              {only.places(star.id).map((p) => <button key={p.id} onClick={p.go}>{p.name}</button>)}
+            </div>}
+          </div>
+        )}
+        {star && !only && !grown && (
           <div className="aimed">
             <h2>{known(star.id) ? star.name : 'Too far to make out'}</h2>
             <p>{tellFar(star.id)}. {known(star.id) && `${star.say}.`}</p>

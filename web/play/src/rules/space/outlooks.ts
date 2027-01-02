@@ -1,13 +1,13 @@
 /** What Explore shows past the earth, in the order of the way there. What the site tells of is open to everybody, and the rest to whoever has been there. */
 import { beenTo } from '@/rules/story/achievements'
 import type { Story } from '@/rules/story/story'
-import { body, type BodyId, siteNamed } from './planets'
+import { body, type BodyId, bodyNamed, siteNamed } from './planets'
 
 /** globe: seen from outside, all of it. all: every universe there is. */
 export type Look = { id: string; name: string; say: string; how: 'place' | 'globe' | 'all' }
 export type Region = 'sun' | 'stars' | 'next'
 export const REGIONS: [id: Region, name: string][] = [['sun', 'Our sun'], ['stars', 'Stars'], ['next', 'Next door']]
-const globe = (id: BodyId): Look => ({ id, name: body(id).name, say: body(id).say, how: 'globe' })
+export const globe = (id: BodyId): Look => ({ id, name: body(id).name, say: body(id).say, how: 'globe' })
 const place = (id: string): Look => { const s = siteNamed(id)!; return { id, name: s.name, say: s.say, how: 'place' } }
 const OPEN: Record<Region, () => Look[]> = {
   sun: () => [globe('sun'), place('umbra'), globe('mercury'), globe('venus'), { ...globe('earth'), name: 'Earth, from up here' }, globe('moon'), place('apollo11'), place('tycho'), place('layover'), globe('mars'), globe('jupiter'), globe('saturn'), globe('uranus'), globe('neptune'), globe('pluto')],
@@ -26,5 +26,9 @@ export function outlooks(r: Region, s: Story, all = false): { open: Look[]; shut
   const known = SHUT[r].filter((id) => all || been.has(`land:${id}`))
   return { open: [...OPEN[r](), ...known.map(place)], shut: SHUT[r].length - known.length }
 }
+/** Whether there is a ball to look at up close. What is only mist, or swallows all light, is best seen from afar. */
+export const isBall = (id: BodyId) => { const b = bodyNamed(id); return !!b && !b.mist && !b.dark && !b.sky && !b.out && !b.under }
+/** What is open to look at on a world. */
+export const placesOn = (id: BodyId, s: Story, all = false): Look[] => REGIONS.flatMap(([r]) => outlooks(r, s, all).open).filter((l) => l.how === 'place' && siteNamed(l.id)?.on === id)
 /** Universes that whoever hasn't been there shouldn't see. */
 export const unseen = (s: Story, all = false): BodyId[] => (all || beenTo(s).has('land:exo') ? [] : ['exo'])
