@@ -100,3 +100,19 @@ func TestAnEpisodeOpenedAgainTakesBackWhatItGave(t *testing.T) {
 		}
 	}
 }
+
+func TestTheColorsSomebodyMixedComeAndGoWithTheirEpisode(t *testing.T) {
+	for _, mark := range []string{"mix:orange", "mix:purple"} {
+		past := New().jump(jumpStart, []string{"Do not descale"}, 1_800_000_000)
+		if !slices.Contains(past.Seen, mark) {
+			t.Errorf("whoever begins at the gold is missing %s", mark)
+		}
+		if back := past.jump(jumpStart, []string{"An ordinary day"}, 1_800_000_000); slices.Contains(back.Seen, mark) {
+			t.Errorf("the first morning knows about %s", mark)
+		}
+	}
+	// nobody is given a color that they get to know later
+	if s := New().jump(jumpStart, []string{"Downstairs"}, 1_800_000_000); slices.Contains(s.Seen, "mix:true-green") {
+		t.Error("the lab gives true green away")
+	}
+}

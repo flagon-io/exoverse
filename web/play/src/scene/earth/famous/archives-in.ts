@@ -3,7 +3,7 @@
  * that. The plan is in rules/places/sites.ts. The murals are ours: people who hand each other papers, and agree.
  */
 import * as T from 'three'
-import { ARCHIVES, CASE, LIFT, ROTUNDA, UP } from '@/rules/places/sites'
+import { ARCHIVES, CASE, joints, LIFT, ROTUNDA, UP } from '@/rules/places/sites'
 import { rect } from '@/rules/home/house'
 import type { Point } from '@/rules/home/plan'
 import type { Bare } from '@/rules/play/walk'
@@ -28,6 +28,8 @@ export function archivesIn(): { stage: Stage; solids: Bare[] } {
   gala(q, block)
   behind(q, block)
   shop(q, block)
+  q.light(BACK)
+  for (const j of joints(ARCHIVES).all) q.through(j.x, j.z, j.y, j.top, '#8f9aa0', block)
   return { stage: q, solids }
 }
 type Blocker = (x: number, z: number, w: number, d: number, low: number, high: number) => void

@@ -605,5 +605,6 @@ func once(all []Building, left func(int64, string)) []Building {
 	for i := range out {
 		out[i].Joined = slices.ContainsFunc(out[i].Outline, func(p Point) bool { return corners[p] > 1 })
 	}
+	amidst(out)
 	return out
 }

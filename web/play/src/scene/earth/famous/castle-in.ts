@@ -4,7 +4,7 @@
  */
 import * as T from 'three'
 import { rect } from '@/rules/home/house'
-import { CAGE, CASTLE, DEEP, GATE, SHEETS, TILDAS } from '@/rules/places/sites'
+import { CAGE, CASTLE, DEEP, GATE, joints, SHEETS, TILDAS } from '@/rules/places/sites'
 import type { Bare } from '@/rules/play/walk'
 import { write } from '@/engine/paint/letters'
 import type { Corner } from '@/engine/paint/solid'
@@ -30,17 +30,11 @@ export function castleIn(): { stage: Stage; solids: Bare[] } {
   sills(q, block)
   return { stage: q, solids }
 }
-/** How thick a wall is where one walks through it: what is under one's feet there, over one's head, and on both sides. */
+/** What is between two rooms, and the thick wall at the front. */
 function sills(q: Stage, block: Blocker) {
-  const through = (x0: number, x1: number, z0: number, z1: number, y: number, top: number, c: string) => {
-    // the rooms have a floor of their own, and between two of them there is none
-    block((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0 + 0.4, z1 - z0 + 0.4, y - 1, y)
-    q.box((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, y - 0.3, y + 0.05, c); q.box((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, y + top, y + top + 0.3, c)
-    for (const e of [0, 1]) { if (x1 - x0 < z1 - z0) q.box((x0 + x1) / 2, e ? z1 + 0.1 : z0 - 0.1, x1 - x0, 0.2, y, y + top, c); else q.box(e ? x1 + 0.1 : x0 - 0.1, (z0 + z1) / 2, 0.2, z1 - z0, y, y + top, c) }
-  }
   const up = at('hall').y
-  q.light(DUSK); through(-10, -1, 16, 17, up, 12, '#8a473d'); through(-10, -1, 53, 54, up, 12, '#8a473d'); through(60, 61, -13, -5, up, 8.6, '#8f9aa0')
-  q.light(OFFICE); through(60, 61, -13, -5, DEEP, 8.6, '#8f9aa0'); through(-1, 0, -13, -5, DEEP, 8.4, '#6f8079'); through(-63, -62, -13, -5, DEEP, 8.4, '#6f8079'); through(9, 15, -4, -3, DEEP, 7.6, '#6f8079')
+  for (const j of joints(CASTLE).all) q.light(j.y === up ? DUSK : OFFICE).through(j.x, j.z, j.y, j.top, j.of.some((id) => id.startsWith('cabin')) ? '#8f9aa0' : j.y === up ? '#8a473d' : '#6f8079', block)
+  q.light(DUSK).through([-10, -1], [53, 54], up, 12, '#8a473d', block)
 }
 /** A board with letters. way: 1 if it looks to the front, -1 if it looks to the back. */
 const sign = (q: Stage, text: string, x: number, y: number, z: number, way: 1 | -1, size = 0.7, c = '#f4ecdc', ink = '#b3322a') => { q.box(x, z, text.length * size * 1.02 + 1, 0.14, y - size * 0.9, y + size * 0.9, c); write(q.s, text, size, paint(ink), (u, v) => [x + u * way, y + v, z + 0.1 * way]) }

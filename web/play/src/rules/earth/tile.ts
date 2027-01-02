@@ -2,6 +2,7 @@
 import { ShapeUtils, Vector2 } from 'three'
 import { inside } from '../home/house'
 import { type Over, spans, type Way } from './bridges'
+import { circleAt, type Ends, into } from './circles'
 import { dice } from '../base/dice'
 import { ANCHORS, BRANDS, FILLERS, HOMELY, isBar, type Trade, tradeOf } from './brands'
 import type { Point } from '../home/plan'
@@ -17,7 +18,7 @@ export type Building = { /** Where the pumps of its gas station are: that is whe
 export type Row = { from: Point; to: Point; deep: number }
 /** A piece of a building with a height of its own. */
 export type Part = Looks & { outline: Point[]; holes?: Point[][]; high: number }
-export type Road = { line: Point[]; width: number; kind: 'street' | 'main' | 'lane' | 'walk'; /** On a bridge. */ over?: Over; /** Gravel or bare earth. */ soft?: true; /** What it is called. */ name?: string; /** For cars only one way: 1 along its line, -1 against it. */ one?: 1 | -1; /** Between the stalls of a parking lot. */ aisle?: true; steps?: true; /** How long each of them is, where the map has counted. */ tread?: number; /** Whether they have a handrail: 1 if the map says so, -1 if it says no. */ rail?: 1 | -1; /** A ramp beside them. */ slide?: true; /** For bicycles or wheelchairs: never stairs, however steep it is. */ rolls?: true }
+export type Road = { line: Point[]; width: number; kind: 'street' | 'main' | 'lane' | 'walk'; /** On a bridge. */ over?: Over; /** Gravel or bare earth. */ soft?: true; /** What it is called. */ name?: string; /** For cars only one way: 1 along its line, -1 against it. */ one?: 1 | -1; /** The circle at the end of a street, where cars turn around. */ round?: true; /** Between the stalls of a parking lot. */ aisle?: true; steps?: true; /** How long each of them is, where the map has counted. */ tread?: number; /** Whether they have a handrail: 1 if the map says so, -1 if it says no. */ rail?: 1 | -1; /** A ramp beside them. */ slide?: true; /** For bicycles or wheelchairs: never stairs, however steep it is. */ rolls?: true }
 /** What runs in a bed of its own: a canal, a river, a ditch. width: of the water. dry: only after rain. */
 export type Channel = { line: Point[]; width: number; dry?: true }
 export type Area = { kind: 'water' | 'pool' | 'court' | 'sand' | 'parking' | Cover; outline: Point[] }
@@ -410,6 +411,19 @@ export function readTile(elements: Element[], place: (p: { lat: number; lon: num
     const far = seen.sort((p, q) => p - q)[Math.floor(seen.length / 2)]
     return Math.max(Math.min(Math.round(usual * 0.72), 22), Math.min(Math.round(usual * 1.3), Math.round(far - EDGE - VERGE - WALK) * 2))
   }
+  let stops: Ends | null = null
+  const endsOf = (): Ends => {
+    const at = elements.find((e) => e.geometry?.length)?.geometry![0]
+    const out: Ends = { streets: [], walks: [], houses: [], even: !!at && lookAt(at.lat, at.lon) === 'american' }
+    for (const { tags: t = {}, geometry } of elements) {
+      if (!geometry) continue
+      const g = geometry.map(round)
+      if (t.building) { if (g.length > 3 && Math.abs(area(g)) >= 420) out.houses.push([...g, g[0]]); continue }
+      if (!WIDTHS[t.highway] || t.service === 'driveway' || /^(crossing|no)$/.test(t.footway ?? '')) continue
+      for (let k = 1; k < g.length; k++) out[WIDTHS[t.highway][1] === 'walk' ? 'walks' : 'streets'].push([g[k - 1], g[k]])
+    }
+    return out
+  }
   const homes: { b: Building; street?: string }[] = []
   const signs = signsOf(elements, place)
   const sold = stations(elements, round, signs)
@@ -515,11 +529,20 @@ export function readTile(elements: Element[], place: (p: { lat: number; lon: num
         private_.push(e.geometry.map(round))
         continue
       }
-      const g = e.geometry.map(round)
+      let g = e.geometry.map(round)
       const strolled = lane && (t.motor_vehicle === 'no' || (soft && (/\b(trail|canal|path|greenway|towpath)\b/i.test(t.name ?? '') || towpath(g))))
       const [width, kind]: [number, Road['kind']] = strolled ? [10, 'walk'] : [Math.min(between(g, wide(t), WIDTHS[t.highway][1]), country && !(+t.lanes > 0) && /^(primary|secondary|tertiary|residential|unclassified)$/.test(t.highway) ? RURAL : Infinity), WIDTHS[t.highway][1]]
       const high = over.get(e)
       const one = kind === 'walk' ? undefined : oneWay(t)
+      if (kind === 'street' && !high && g.length > 1) for (let n = 0; n < 2; n++) {
+        g = g.toReversed()
+        const c = circleAt((stops ??= endsOf()), g, width, t.name)
+        // the tile that it stops in has the whole circle
+        const led = c && here(g.at(-1)!) && into(c, g)
+        if (!led) continue
+        g = led.line
+        out.roads.push({ line: led.ring, width: c.round, kind, ...(t.name && { name: t.name }), ...(soft && { soft }), one: 1, round: true })
+      }
       shared(g, (line, from) => out.roads.push({ line, width, kind, ...(t.name && { name: t.name }), ...(soft && { soft }), ...(one && { one }), ...(lane && kind === 'lane' && t.service === 'parking_aisle' && { aisle: true as const }), ...(t.highway === 'steps' && { steps: true as const }), ...(kind === 'walk' && climb(t, g)), ...(high && high.long > 25 && { over: { ...high, part: high.part.slice(from, from + line.length).map((v) => Math.round(v * 1e4) / 1e4) } }) }))
     }
   }
@@ -555,12 +578,36 @@ export function readTile(elements: Element[], place: (p: { lat: number; lon: num
   const corners = new Map<string, number>()
   for (const b of out.buildings) for (const p of new Set(b.outline.map((p) => p.join()))) corners.set(p, (corners.get(p) ?? 0) + 1)
   for (const b of out.buildings) if (b.outline.some((p) => corners.get(p.join())! > 1)) b.joined = true
+  amidst(out.buildings)
   if (barriers.length) out.barriers = barriers
   if (gates.length) out.gates = gates
   if (rails.length) out.rails = rails
   if (things.length) out.things = things
   return out
 }
+/**
+ * What stands between others, such as the hall in a courtyard, and has no height on the map: as high as the lowest of those around it. As
+ * a house of one floor it would lie at the bottom of a shaft.
+ */
+function amidst(all: Building[]): void {
+  const highs = all.map((b) => b.high ?? (b.levels ? b.levels * 11.6 + 4 : 0))
+  const known = all.flatMap((b, i) => (highs[i] > 30 && b.kind !== 'roof' && !b.from ? [{ high: highs[i], lines: [b.outline, ...(b.holes ?? [])].map(around) }] : []))
+  if (known.length) all.forEach((b, i) => {
+    if (highs[i] || b.kind === 'roof' || b.kind === 'shed' || b.parts) return
+    const spots = marksOn(around(b.outline), 6)
+    const next = known.filter((o) => o.lines.some((l) => near(l, b.outline[0], 400)))
+    let [touching, least] = [0, Infinity]
+    for (const p of spots) {
+      const by = next.filter((o) => o.lines.some((l) => nearestOn(l, p).far < 2))
+      if (!by.length) continue
+      touching++
+      least = Math.min(least, ...by.map((o) => o.high))
+    }
+    if (touching > spots.length * 0.6) b.high = least
+  })
+}
+/** Whether a closed line may come as close to a spot as that: most of a town does not. */
+const near = (l: Point[], [x, z]: Point, far: number) => l.some(([u, v]) => Math.abs(u - x) < far && Math.abs(v - z) < far)
 /** Spots along a line, so far apart. */
 function marksOn(line: Point[], apart: number): Point[] {
   const out: Point[] = []

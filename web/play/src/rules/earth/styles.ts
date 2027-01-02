@@ -48,7 +48,10 @@ export const PAINTS: Partial<Record<Look | '', { walls: string[]; of: 'plaster' 
 /** Feet from the pavement to the floor over the shops, and between the floors over that. */
 export const GROUND = 14
 const FLOOR = 11.6
+const TALL = 36 // feet; no floor is higher than that, but for a hall that is all of one
 const HOMES = new Set(['house', 'hut', 'farmhouse', 'shed', 'garage', 'barn', 'stable', 'boathouse', 'greenhouse', 'canopy', 'service', 'toilets', 'kiosk'])
+/** What may be one great room, however high. */
+const ONE = new Set(['church', 'mosque', 'temple', 'synagogue', 'shrine', 'stadium', 'hangar', 'factory', 'warehouse', 'theater', 'station'])
 type Known = Pick<Building, 'kind' | 'levels'> & { joined?: true; is?: string; look?: string; high?: number; trade?: string }
 /** What is only sketched until somebody has made it: what people live or work in. */
 const SKETCHED = new Set(['house', 'terrace', 'apartments', 'hut', 'farmhouse', 'office', 'warehouse', 'factory', 'service', 'shed', 'garage', 'barn', 'stable', 'greenhouse', 'boathouse', 'parking',
@@ -65,7 +68,9 @@ export const isPlain = (b: { kind: Building['kind']; is?: string; trade?: string
 export const isTown = (b: Known) => b.kind === 'hall' || (b.kind === 'house' && ((b.levels ?? 1) >= 3 || (b.high ?? 0) > 30 || (!!b.joined && !!b.look && b.look !== 'american') || (!!b.is && !HOMES.has(b.is))))
 /** How many floors a town house has, and how high its walls are. */
 export function floorsOf(b: Known): { floors: number; eave: number } {
-  const floors = Math.max(1, Math.min(160, Math.round(b.levels ?? (b.high ? (b.high - 4) / 12 : b.joined && !b.trade ? 2 : 1))))
+  // the map may have a tower of 350 feet with one floor in it: then it is the height that somebody has measured
+  const told = b.levels && !(b.high && b.high > 60 && b.high / b.levels > TALL && !ONE.has(b.is ?? '')) ? b.levels : undefined
+  const floors = Math.max(1, Math.min(160, Math.round(told ?? (b.high ? (b.high - 4) / 12 : b.joined && !b.trade ? 2 : 1))))
   return { floors, eave: b.high && b.high > 9 ? b.high : GROUND + 2 + FLOOR * (floors - 1) }
 }
 /** How high it is up to the top, as it is drawn, or close to that. */

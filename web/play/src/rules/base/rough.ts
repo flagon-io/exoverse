@@ -159,6 +159,8 @@ function seenFrom({ line, box: [a, b, c, d] }: { line: Point[]; box: Box }, from
 }
 /** Whether something may be as close as that at all. Most of a town is not, and its lines needn't be looked at. */
 const within = ([a, b, c, d]: Box, [x, z]: Point, far: number) => x >= a - far && z >= b - far && x <= c + far && z <= d + far
+/** How much of a front a shop takes in a building that is mostly something else, in feet. */
+const TENANT = 48
 export function rough(b: Building, roads: Road[], town_?: Around): Rough {
   const roll = dice(b.id)
   const size = area(b.outline)
@@ -322,7 +324,11 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
     }
     const best = sells ? ranked[0] : undefined
     if (best) {
-      out.shop = onSide(best, 0, 0, Math.min(best.long, town ? STYLES[town.look].front : Infinity), best.eave)
+      // in a tall building it has a piece of the ground floor, by the way in if the map knows that, and never all of the wall
+      const tall = town && town.floors > 2
+      const w = Math.min(best.long, town ? STYLES[town.look].front : Infinity, tall ? TENANT : Infinity)
+      const most = (best.long - w) / 2
+      out.shop = onSide(best, tall ? Math.max(-most, Math.min(most, ledTo(best)?.u ?? 0)) : 0, 0, w, best.eave)
       const { shop: f } = out
       // what is drawn part by part has no hole in its wall, and so no room behind it
       if (town) out.room = b.parts ? 0 : Math.min(...[-0.46, -0.2, 0, 0.2, 0.46].map((k) => deepAt(town.outline, [f.x + best.along[0] * f.w * k, f.z + best.along[1] * f.w * k], [-best.out[0], -best.out[1]])), Math.max(110, f.w))

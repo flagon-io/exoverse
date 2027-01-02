@@ -358,6 +358,8 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
   ]
   /** Which way of doing what is due the thing in front of one is part of. */
   const way = () => { const d = due(); const id = aim?.id; return (d && id && d.all.find(([, t]) => of(t).includes(id) && !(had.has(id) && (t.do === 'touch' || t.do === 'ask')))) || null }
+  /** What there was to read on something, for whoever looks at it again. */
+  const again = (id: string) => { for (const [on, t] of Object.entries(stop.tasks)) if (t.do === 'touch' && t.tell?.[id] && (had.has(id) || behind(on))) return t.tell[id]; return null }
   const done = (on: string, n = 1) => { for (let i = 0; i < n; i++) did(on) }
   const right = (loud = false) => (loud ? sound.chime(true) : (sound.click(), sound.tock(0.7)))
   function question(on: string, q: Question) {
@@ -399,6 +401,8 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     if (set?.use(aim.id)) return sound.click(), true
     const f = folk.find((o) => o.id === aim!.id)
     const [on, t] = way() ?? [null, null]
+    const read = on || f ? null : again(aim.id)
+    if (read) return sound.click(), speak(aim.name, read), true
     if (!on || !t) return f ? (chat(f), true) : false
     if (t.do === 'touch') {
       if (t.sound === 'clang') sound.clang(8)
@@ -634,6 +638,7 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     within: () => !!set?.within(me.x, me.z, me.y ?? 0),
     roar: () => set?.roar?.() ?? null,
     wet: (x: number, z: number, y: number) => set?.wet?.(x, z, y) ?? null,
+    sways: () => set?.sways?.() ?? null,
     seat: () => set?.seat?.() ?? null,
     rise: () => set?.rise?.(),
     hint(): { say: string; hint: string } | null {
@@ -649,7 +654,7 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
       if (aim.id === DOOR) return door && door.open() ? { say: 'A blue door, on the house', hint: 'E to see where it goes' } : { say: door ? door.say : '', hint: 'E to try the door' }
       const t = way()?.[1]
       const f = folk.some((o) => o.id === aim!.id)
-      if (!t) return f ? { say: aim.name, hint: 'E to talk' } : { say: aim.name, hint: 'nothing to do with it right now' }
+      if (!t) return f ? { say: aim.name, hint: 'E to talk' } : { say: aim.name, hint: again(aim.id) ? 'E to look at it again' : 'nothing to do with it right now' }
       if (t.do === 'fetch') return { say: aim.name, hint: t.items[aim.id] ? 'E to take it' : carries ? t.hint : f ? 'E to talk' : 'E to look at it' }
       if (t.do === 'code') return { say: `${aim.name}: ${typed.padEnd(4, '·')}`, hint: t.hint }
       if (t.do === 'lower') return { say: aim.name, hint: aim.id === t.of ? t.swap : down === null ? t.hint : low < 1 ? 'it is on its way' : `it stays for ${Math.ceil(t.down + t.stays - (time - down))} seconds` }
@@ -698,7 +703,7 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
       // the hills get there later than what stands on them
       if ((laid -= seconds) < 0) laid = 1.5, lay()
       tasks(seconds)
-      if (set) set.tick({ me: { x: me.x, z: me.z, y: me.y ?? 0, yaw: me.yaw }, spot: lie.spot!(), ground: lie.ground?.() ?? 0, land: lie.land, past: behind, ride: (dy, along) => lie.ride?.(dy, along) }, seconds, { door: () => sound.door(), hum: () => sound.tock(0.3), bell: () => sound.chime(false), fire: () => sound.scratch(), rock: () => { sound.clang(4); sound.thump(9) }, drip: () => sound.drip(), step: () => sound.step(false, true), sing: (hz, long, loud) => sound.sing(hz, long, loud) })
+      if (set) set.tick({ me: { x: me.x, z: me.z, y: me.y ?? 0, yaw: me.yaw }, spot: lie.spot!(), ground: lie.ground?.() ?? 0, land: lie.land, past: behind, ride: (dy, along) => lie.ride?.(dy, along) }, seconds, { door: () => sound.door(), hum: () => sound.tock(0.3), bell: () => sound.chime(false), fire: () => sound.scratch(), rock: () => { sound.clang(4); sound.thump(9) }, thump: (force) => sound.thump(force), drip: () => sound.drip(), step: () => sound.step(false, true), sing: (hz, long, loud) => sound.sing(hz, long, loud) })
       const d = due()
       for (const p of props) p.is.root.visible = there(p.id) && !(p.kind === 'case' && low > 0.02)
       for (const p of props) {
@@ -805,6 +810,8 @@ export function startStops(scene: T.Object3D, sound: ReturnType<typeof startSoun
     within: () => !!is?.run.within(),
     /** Water to swim in, for somebody in the scene. */
     wet(x: number, z: number, y: number) { const o = is?.run.wet(...local(x, z), y); return o ? { ...o, air: o.air && world(o.air) } : null },
+    /** What a ride does to one's eyes just now. */
+    sways: () => is?.run.sways() ?? null,
     /** Where one sits, in the scene, as it is for any other chair. */
     seat(): { x: number; y: number; z: number; yaw: number; lie: boolean; wet: boolean; eye?: undefined } | null {
       const s = is?.run.seat()

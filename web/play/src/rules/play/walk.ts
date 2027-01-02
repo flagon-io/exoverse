@@ -257,6 +257,8 @@ function ceiling(x: number, z: number, feet: number) {
   return best
 }
 
+/** How high the feet can get there before the head is at whatever is over it. */
+export const upTo = (x: number, z: number, feet: number) => ceiling(x, z, feet) - HEAD
 /** Whether there is something over somebody who stands there. */
 export const overhead = (x: number, z: number, feet: number) => ceiling(x, z, feet) < Infinity
 /** How high the eyes can be there, from the feet up: one ducks under a low ceiling instead of looking through it. */

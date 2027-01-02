@@ -168,6 +168,10 @@ func (s Story) having(id string) Story {
 func (s Story) with(q content.Quest, now int64) Story {
 	r := content.Get()
 	for _, t := range q.Steps {
+		// of colors that would do, the first: one keeps some of it, and its tube is full from then on
+		if on := t.On[0]; strings.HasPrefix(on, "mix:") && s.marks(on) {
+			s.Seen = append(slices.Clone(s.Seen), on)
+		}
 		for _, on := range t.On {
 			kind, what, _ := strings.Cut(on, ":")
 			switch {
@@ -238,6 +242,8 @@ func (s Story) without(q content.Quest) Story {
 				gone = append(gone, "portalgun")
 			case kind == "made":
 				gone = append(gone, what)
+			case kind == "mix":
+				s.Seen = slices.DeleteFunc(slices.Clone(s.Seen), func(mark string) bool { return mark == on })
 			case kind == "idea":
 				s.Ideas = slices.DeleteFunc(slices.Clone(s.Ideas), func(id string) bool { return id == what })
 			case kind == "ring":

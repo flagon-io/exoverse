@@ -17,7 +17,7 @@ import { DEVICES, type Point } from '@/rules/home/plan'
 import { closest, longOf, rest, route } from '@/rules/earth/roads'
 import { specOf } from '@/rules/things/cars'
 import { FIRST_CAR, type Ride, rideOf } from '@/rules/things/vehicles'
-import { air, between, EYES, headroom, looseWalk, overhead, push, startWalk, support, swims, walk, type Walker } from '@/rules/play/walk'
+import { air, between, EYES, headroom, looseWalk, overhead, push, startWalk, support, swims, upTo, walk, type Walker } from '@/rules/play/walk'
 import { GIVE, GRACE, grip, shove, steady as steadied } from '@/rules/space/warp'
 import { buildCab, SEAT } from '@/scene/vehicles/cab'
 import { ageOf, startCompany } from './company'
@@ -1307,9 +1307,9 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
         const k = 1 - Math.exp(-9 * seconds)
         for (const [n, v] of [['vx', vx], ['vy', vy], ['vz', vz]] as const) w[n] += (v - w[n]) * k
         const [nx, nz] = [w.x + w.vx * seconds, w.z + w.vz * seconds]
-        // walls are nothing to somebody like that, but the ground is. Whoever leaves a cellar through its wall comes up outside
+        // walls are nothing to somebody like that, but floors and ceilings are. Whoever leaves a cellar through its wall comes up outside
         const low = support(nx, nz, w.y)
-        const y = Math.max(low > -Infinity ? low : 0, Math.min(15_000, w.y + w.vy * seconds))
+        const y = Math.max(low > -Infinity ? low : 0, Math.min(15_000, Math.max(w.y, upTo(w.x, w.z, w.y)), w.y + w.vy * seconds))
         Object.assign(w, { x: nx, y, z: nz, grounded: false })
         fell = 0
       } else if (seated()) {
@@ -1402,6 +1402,9 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
           v.eyes.position.set(seen.x, height + eyes() + (nod ? (0.5 - 0.5 * Math.cos((walked / 2.6) * Math.PI)) * 0.06 * stepping : 0) - sag - sinks, seen.z)
           v.eyes.rotation.set(pitch, yaw, 0)
           reel(v.eyes.rotation, seconds, calm.matches)
+          const rides = stops.sways()
+          if (rides?.knock) rumble(rides.knock, 140)
+          if (rides && !calm.matches) (v.eyes.position.y += rides.y), (v.eyes.rotation.x += rides.pitch), (v.eyes.rotation.z += rides.roll)
         }
       }
       if (film) {
