@@ -3,7 +3,7 @@ import { HUNT } from '@/rules/story/huntstops'
 import { CASTLE_STOP } from '@/rules/story/officestop'
 import type { Mark } from '@/rules/earth/landmarks'
 import type { Point } from '@/rules/home/plan'
-import { BRICKS, CAGE, CELLARS, DEEP, HALL, HOURS, LIFT, SECTIONS, shadowOf, thatDay, THIRTEEN, TOWER, UP, VAULT } from '@/rules/places/sites'
+import { ARCHIVES, BRICKS, CAGE, CASTLE, CELLARS, DEEP, HALL, HOURS, joints, LIBRARY, LIFT, SECTIONS, shadowOf, thatDay, THIRTEEN, TOWER, UP, VAULT } from '@/rules/places/sites'
 import { addGround, type Bare, dropLot, startWalk, walk, type Walker } from '@/rules/play/walk'
 import { archivesIn } from '@/scene/earth/famous/archives-in'
 import { castleIn } from '@/scene/earth/famous/castle-in'
@@ -127,3 +127,26 @@ it('goes around the last head, down the canyon and into the hall', async () => {
 })
 /** From where one lands to the round desk. */
 const ROUTES: Record<string, Point[]> = { library: [[0, 200], [0, 60], [0, 14]] }
+
+it('leaves no doorway between two rooms open to what is behind the walls', () => {
+  // the ones that lead out of the building, or are lined by whatever stands around them
+  for (const [rooms, out] of [[ARCHIVES, ['vestibule 2', 'way out 2']], [CASTLE, ['entry 2']], [LIBRARY, ['hallway 2']]] as const) {
+    const { all, loose } = joints(rooms)
+    expect(loose).toEqual(out)
+    for (const j of all) expect([j.of, j.same]).toEqual([j.of, true])
+  }
+  expect(joints(ARCHIVES).all.map((j) => j.of.join(' '))).toEqual(['service cabin above', 'cabin below corridor'])
+  expect(joints(CASTLE).all).toHaveLength(6)
+})
+it('lets nobody fly out through a ceiling', async () => {
+  for (const [mark, rooms] of [['archives', ARCHIVES], ['castle', CASTLE], ['library', LIBRARY]] as const) {
+    await stand(mark)
+    for (const r of rooms) {
+      const mid = r.outline.reduce<Point>((s, p) => [s[0] + p[0] / r.outline.length, s[1] + p[1] / r.outline.length], [0, 0])
+      const w = from(mid, r.y)
+      for (let i = 0; i < 30 * 12; i++) walk(w, { ...still, jump: true, fly: { high: 400, fast: 40, flames: 1, fins: 1 } }, 1 / 30)
+      expect([r.id, w.y < r.y + (r.over ?? r.high)]).toEqual([r.id, true])
+    }
+    up.splice(0).forEach(dropLot)
+  }
+})

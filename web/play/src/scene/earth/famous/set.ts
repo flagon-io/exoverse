@@ -67,6 +67,16 @@ export class Stage {
     if (look.floor) this.floor(r.outline, r.y + 0.04, look.floor, false)
     if (look.ceiling) this.s.flat(r.outline, () => r.y + top, paint(look.ceiling), true)
   }
+  /** How thick a wall is where one walks through it: what is under one's feet there, over one's head, and on both sides. */
+  through([x0, x1]: Point, [z0, z1]: Point, y: number, top: number, c: string, block: (x: number, z: number, w: number, d: number, low: number, high: number) => void) {
+    const [x, z, w, d] = [(x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0]
+    // the rooms have a floor of their own, and between two of them there is none
+    block(x, z, w + 0.4, d + 0.4, y - 1, y)
+    block(x, z, w, d, y + top, y + top + 0.6)
+    this.box(x, z, w, d, y - 0.3, y + 0.05, c)
+    this.box(x, z, w, d, y + top, y + top + 0.3, c)
+    for (const e of [0, 1]) w < d ? this.box(x, e ? z1 + 0.1 : z0 - 0.1, w, 0.2, y, y + top, c) : this.box(e ? x1 + 0.1 : x0 - 0.1, z, 0.2, d, y, y + top, c)
+  }
   /** A picture on the ground, one color per tile. Only what lies in the outline. */
   tiles(outline: Point[], y: number, size: number, color: (i: number, j: number) => string) {
     const [xs, zs] = [outline.map((p) => p[0]), outline.map((p) => p[1])]

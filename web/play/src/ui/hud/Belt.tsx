@@ -23,6 +23,7 @@ import { HOME } from '@/rules/home/house'
 import { lackFor, lacks } from '@/rules/home/needs'
 import { goTo } from '@/rules/people/voices'
 import { HERE } from '@/state/layouts'
+import { god } from '@/state/god'
 import { nest } from '@/state/me'
 import { furnished } from './Missing'
 import { Cap, Said } from './Said'
@@ -127,6 +128,8 @@ export function Tracker({ out }: { /** Off the earth, where the name of the plac
   const layout = HERE.look()
   const on = layout.all.find((l) => l.id === layout.active)?.data
   const missing = useMemo(() => (nest() ? [] : lacks(HOME.plan, furnished(HOME.plan, on))), [on])
+  // all of it is done then, and whoever has forgotten about it wonders why nothing does anything
+  if (god()) return <div className={out ? 'tracker out' : 'tracker'} role="status"><h2>God mode</h2><ul><li><b>The story waits</b><span>Every quest counts as done, and nothing is kept. Type /god in the chat to go on with yours</span></li></ul></div>
   if (!all.length) return null
   return (
     <div className={out ? 'tracker out' : 'tracker'} role="status">

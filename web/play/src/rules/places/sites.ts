@@ -19,7 +19,7 @@ export const VAULT = { x: 92, z: -212, r: 50, high: 64 }
 /** A way through a wall: which side of the room, from where to where along it, and how high. */
 export type Gap = { edge: number; from: number; to: number; top: number }
 /** A room of any shape. Its outline goes around from the back left to the back right, and on. */
-export type Room = { id: string; outline: Point[]; y: number; high: number; gaps: Gap[]; /** How thick its walls are, away from it. */ thick: number }
+export type Room = { id: string; outline: Point[]; y: number; high: number; gaps: Gap[]; /** How thick its walls are, away from it. */ thick: number; /** How high one can rise in it, if there is more over its walls than a flat ceiling. */ over?: number }
 const SIDES = { n: 0, e: 1, s: 2, w: 3 }
 /** A square one. Its gaps are said as they lie on the plan: which side, from where to where, how high. */
 export function room(id: string, [x0, x1]: Point, [z0, z1]: Point, y: number, high: number, gaps: [side: keyof typeof SIDES, a: number, b: number, top: number][] = [], thick = 2): Room {
@@ -53,7 +53,31 @@ export function walls(r: Room): Bare[] {
     piece(last, long, r.y - 1, r.y + r.high)
   }
   all.push({ kind: 'wall', outline: r.outline, low: r.y - 1.4, high: r.y })
+  // and over one's head, for whoever has something on their back that flies
+  const over = r.y + (r.over ?? r.high)
+  all.push({ kind: 'wall', outline: r.outline, low: over, high: over + 0.6 })
   return all
+}
+/** Where a way through leads from one room into another that doesn't touch it: what is between them has to be lined, or one sees what the building is made of. loose: ways that lead into no room at all. */
+export function joints(rooms: Room[]) {
+  const all: { x: Point; z: Point; y: number; top: number; of: [string, string]; same: boolean }[] = []
+  const loose: string[] = []
+  const ways = rooms.flatMap((r) => sides(r).flatMap((s, edge) => s.gaps.map((g) => ({ r, s, g, edge, ends: [g.from, g.to].map((l): Point => [s.a[0] + s.u * l, s.a[1] + s.v * l]) }))))
+  const near = (a: (typeof ways)[number], b: (typeof ways)[number]) => {
+    if (a.r === b.r || Math.abs(a.r.y - b.r.y) > 0.5 || a.s.out[0] * b.s.out[0] + a.s.out[1] * b.s.out[1] > -0.99) return null
+    const [dx, dz] = [b.ends[1][0] - a.ends[0][0], b.ends[1][1] - a.ends[0][1]]
+    const [apart, aside] = [dx * a.s.out[0] + dz * a.s.out[1], Math.abs(dx * a.s.u + dz * a.s.v)]
+    return apart > -0.1 && apart < 5 && aside < 3 ? { apart, aside } : null
+  }
+  ways.forEach((a, i) => {
+    const b = ways.find((o) => near(a, o))
+    if (!b) return void loose.push(`${a.r.id} ${a.edge}`)
+    const { apart, aside } = near(a, b)!
+    if (apart < 0.05 || ways.indexOf(b) < i) return
+    const [xs, zs] = [0, 1].map((k) => [...a.ends, ...b.ends].map((p) => p[k]))
+    all.push({ x: [Math.min(...xs), Math.max(...xs)], z: [Math.min(...zs), Math.max(...zs)], y: a.r.y, top: Math.min(a.g.top, b.g.top), of: [a.r.id, b.r.id], same: aside < 0.05 && Math.abs(a.g.top - b.g.top) < 0.05 && Math.abs(a.g.to - a.g.from - b.g.to + b.g.from) < 0.05 })
+  })
+  return { all, loose }
 }
 
 // ---------- the National Archives ----------
@@ -137,7 +161,7 @@ export const READING = { r: 50, high: 118 }
 export const DESK = 9
 const WIDE = 2 * READING.r * Math.tan(Math.PI / 8)
 export const LIBRARY: Room[] = [
-  { id: 'reading', y: LOW, high: 60, thick: 3, outline: ring(0, 0, READING.r / Math.cos(Math.PI / 8), 8, 1.5), gaps: [{ edge: 0, from: WIDE / 2 - 6.7, to: WIDE / 2 + 6.7, top: 15 }] },
+  { id: 'reading', y: LOW, high: 60, over: READING.high, thick: 3, outline: ring(0, 0, READING.r / Math.cos(Math.PI / 8), 8, 1.5), gaps: [{ edge: 0, from: WIDE / 2 - 6.7, to: WIDE / 2 + 6.7, top: 15 }] },
   room('hallway', [-6.7, 6.7], [50, 150], LOW, 15, [['n', -6.7, 6.7, 15], ['s', -6.7, 6.7, 15]]),
 ]
 

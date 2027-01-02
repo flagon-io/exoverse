@@ -25,6 +25,7 @@ import { still } from '@/scene/earth/land'
 import type { Corner, Solid } from '@/engine/paint/solid'
 import { scrap, thing } from '@/scene/space/surface'
 import { board, lit } from '@/game/places/towns'
+import { buttons, come, LANDS, OPENS, passed, SETS_OFF, sways, SWAPS, windows } from './cabin'
 
 const paint = (c: string) => new T.Color(c)
 const { cos, sin, PI, min, max } = Math
@@ -132,7 +133,7 @@ export type Here = {
   /** Lifts whoever rides by so much. */
   ride: (dy: number, /** Or along, in the scene. */ along?: Point) => void
 }
-type Sounds = { door: () => void; hum: () => void; bell: () => void; fire: () => void; /** Somebody's shoe on iron. */ step?: () => void; rock: () => void; /** One drop of water, somewhere in the back. */ drip?: () => void; /** One note: how high, how long and how loud. */ sing?: (hz: number, seconds: number, loud: number) => void }
+type Sounds = { door: () => void; hum: () => void; bell: () => void; fire: () => void; /** Somebody's shoe on iron. */ step?: () => void; rock: () => void; /** Something heavy sets off, or lands. */ thump?: (force: number) => void; /** One drop of water, somewhere in the back. */ drip?: () => void; /** One note: how high, how long and how loud. */ sing?: (hz: number, seconds: number, loud: number) => void }
 type Door = { id: string; at: Bare; root: T.Group; open: (h: Here) => boolean; up: number; k: number; shut: boolean | null; rock?: boolean }
 export type Seat = { x: number; y: number; z: number; /** Radians, as of a player. */ yaw: number; up: Point }
 export type Set = {
@@ -150,6 +151,8 @@ export type Set = {
   shows?: (id: string) => boolean
   /** Whether no marker may stand there now: one looks for oneself. */
   quiet?: () => boolean
+  /** What a ride does to the eyes of whoever is on it. */
+  sways?: () => { y: number; roll: number; pitch: number; knock: number } | null
   /** Where one sits in there, which way one looks, and where one stands once one gets up. */
   seat?: () => Seat | null
   rise?: () => void
@@ -208,27 +211,42 @@ export function buildSet(mark: Mark): Set | null {
     lamplit(look)
     doors.push({ id: `${id} ${name}`, at: { kind: 'wall', outline: rect(x - w / 2, z - d / 2, w, d), low: y, high: y + high }, root: look, open, up, k: 0, shut: null, rock })
   }
-  let ride: { t: number; by: number; done: boolean } | null = null
+  let ride: { t: number; by: number } | null = null
+  let felt: ReturnType<typeof sways> | null = null
+  const panes: ReturnType<typeof windows>[] = []
   const own: Set['own'] = []
   const ticks: Set['tick'][] = []
   /** A lift of two cabins that look the same: the buttons in them, and what happens once one is pressed. */
   const lift = mark === 'castle' ? { ...CAGE, low: DEEP } : { ...LIFT, low: 0.5 }
   const lifts = () => {
-    for (const [n, y] of [['up', lift.low + lift.up], ['down', lift.low]] as const) {
-      own.push({ id: `lift ${n}`, name: 'A button in the lift', hint: n === 'up' ? 'E to go down' : 'E to go up', x: lift.x + 4, z: lift.z + 2, y })
-      const pad = put(thing((s) => { box(s, 0, 3.6, 0, 0.3, 1.6, 1, '#c4ccd2'); for (const v of [4, 4.6]) s.add(new T.CylinderGeometry(0.2, 0.2, 0.16, 12).rotateZ(PI / 2).translate(-0.2, v, 0), paint('#ffd84a'), 40) }), lift.x + 4.8, y, lift.z + 2)
-      lamplit(pad)
-      root.add(pad)
-    }
+    const pads = ([['up', lift.low + lift.up], ['down', lift.low]] as const).map(([n, y]) => {
+      const mine = { id: `lift ${n}`, name: 'A button in the lift', hint: '', x: lift.x + 4, z: lift.z + 2, y }
+      own.push(mine)
+      const pad = buttons()
+      lamplit(pad.root)
+      root.add(put(pad.root, lift.x + 4.8, y, lift.z + 2))
+      return { pad, mine, usual: n === 'up' ? 'E to go down' : 'E to go up' }
+    })
     ticks.push((h, seconds, sounds) => {
-      if (!ride) return
-      const was = ride.t
-      ride.t += seconds
-      if (Math.floor(ride.t * 2.4) !== Math.floor(was * 2.4)) sounds.hum()
-      if (!ride.done && ride.t > 2) { ride.done = true; if (Math.abs(h.me.x - lift.x) < 5.4 && Math.abs(h.me.z - lift.z) < 5.4) h.ride(ride.by) }
-      if (ride.t > 3.6) ride = null, sounds.bell()
+      if (ride) {
+        const was = ride.t
+        const over = (at: number) => was < at && ride!.t >= at
+        ride.t += seconds
+        const aboard = Math.abs(h.me.x - lift.x) < 5.4 && Math.abs(h.me.z - lift.z) < 5.4
+        if (over(SETS_OFF)) sounds.thump?.(4), aboard && sounds.sing?.(ride.by < 0 ? 52 : 58, LANDS - SETS_OFF, 0.35)
+        if (passed(ride.t) !== passed(was)) sounds.hum()
+        if (over(SWAPS) && aboard) h.ride(ride.by)
+        if (over(LANDS)) sounds.thump?.(9)
+        felt = aboard ? sways(ride.t, ride.by < 0) : null
+        // the lamps go up past somebody who goes down
+        for (const w of panes) w.show(come(ride.t) * (ride.by < 0 ? 1 : -1))
+        if (ride.t > OPENS) sounds.bell(), (ride = null), panes.forEach((w) => w.show(0))
+      } else felt = null
+      for (const { pad, mine, usual } of pads) pad.show(ride?.t ?? null, !!ride && ride.by > 0), (mine.hint = ride ? 'it is on its way' : usual)
     })
   }
+  /** A door of the lift, with windows in it. */
+  const liftDoor = () => { const w = windows(); panes.push(w); const o = flat(8, 8.6, 0.5, '#b9c4c8', '#8f9aa0', true); o.add(w.root); return o }
   let rooms = [] as { outline: Point[]; y: number; high: number }[]
   if (mark === 'archives') {
     const o = archivesIn()
@@ -237,7 +255,7 @@ export function buildSet(mark: Mark): Set | null {
     rooms = ARCHIVES
     door('staff', 63, 20, 6, 0.6, UP, 8.4, flat(6, 8.4, 0.6, '#6b4632', '#7d5540'), (h) => h.past('case:talk'))
     door('lab', 0, 6, 8, 0.8, 0.5, 8.6, flat(8, 8.6, 0.8, '#8f9aa0', '#c9542f', true), (h) => h.past('case:code'))
-    for (const [n, y] of [['above', UP], ['below', 0.5]] as const) door(`lift ${n}`, LIFT.x, 7.5, 8, 0.5, y, 8.6, flat(8, 8.6, 0.5, '#b9c4c8', '#8f9aa0', true), () => !ride)
+    for (const [n, y] of [['above', UP], ['below', 0.5]] as const) door(`lift ${n}`, LIFT.x, 7.5, 8, 0.5, y, 8.6, liftDoor(), () => !ride)
     lifts()
   } else if (mark === 'castle') {
     const o = castleIn()
@@ -247,7 +265,7 @@ export function buildSet(mark: Mark): Set | null {
     lifts()
     /** In a wall that looks to the left and to the right. */
     const across = (look: T.Group) => { look.rotation.y = PI / 2; return new T.Group().add(look) }
-    for (const [n, y] of [['above', lift.low + lift.up], ['below', lift.low]] as const) door(`lift ${n}`, 60.6, lift.z, 0.5, 8, y, 8.6, across(flat(8, 8.6, 0.5, '#b9c4c8', '#8f9aa0', true)), () => !ride)
+    for (const [n, y] of [['above', lift.low + lift.up], ['below', lift.low]] as const) door(`lift ${n}`, 60.6, lift.z, 0.5, 8, y, 8.6, across(liftDoor()), () => !ride)
     // a sheet hangs in front of it, with a sign that has kept everybody away since 1951
     const sheet = thing((s) => { for (let i = 0; i < 10; i++) box(s, -4.5 + i, 0.1, i % 2 ? 0.16 : -0.1, 1.04, 11, 0.4, i % 2 ? '#f1e9da' : '#ddd3c2'); box(s, 0, 11, 0, 10.6, 0.4, 0.7, '#8a6a4a') })
     sheet.add(put(board('WET PAINT', 1.1, '#fff6e2', '#b3322a'), 0, 5.6, 0.5))
@@ -326,9 +344,10 @@ export function buildSet(mark: Mark): Set | null {
   let last = ''
   return {
     root, own,
+    sways: () => felt,
     use(what) {
       if (!own.some((o) => o.id === what)) return false
-      ride ??= { t: 0, by: what === 'lift up' ? -lift.up : lift.up, done: false }
+      ride ??= { t: 0, by: what === 'lift up' ? -lift.up : lift.up }
       return true
     },
     within: (x, z, y) => rooms.some((r) => y > r.y - 1.5 && y < r.y + r.high && inside(r.outline, x, z)),
