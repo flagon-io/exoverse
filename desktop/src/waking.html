@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Exoverse</title>
+<style>
+  /* the colors, dots and buttons of the game's menus (web/play/src/app/globals.css) */
+  html { height: 100%; color-scheme: dark; background: radial-gradient(circle, rgb(141 150 240 / .16) 2.3px, transparent 2.8px) 0 0 / 12px 12px, #17142b; color: #e9ecff }
+  body { box-sizing: border-box; height: 100%; margin: 0; padding: 24px; display: grid; place-content: center; justify-items: center; text-align: center; background: radial-gradient(closest-side, #17142b 35%, transparent); font: 600 20px/1.4 system-ui, sans-serif }
+  h1 { margin: 0; width: min(560px, 84vw) }
+  h1 svg { display: block; width: 100%; height: auto; overflow: visible }
+  p { margin: 20px 0 0; color: #a9add4; max-width: 60ch; overflow-wrap: anywhere }
+  button { margin-top: 24px; min-height: 52px; padding: 8px 26px; border: 2px solid #1d1526; background: linear-gradient(118deg, #b6ff8e 0 14px, transparent 14.5px), #8dfc5a; box-shadow: 4px 4px 0 #1d1526; color: #12101f; font: 700 21px/1 Bahnschrift, system-ui, sans-serif; font-stretch: condensed; text-transform: uppercase; cursor: pointer }
+  button:hover { background: #a9ff7d }
+  button:active { translate: 3px 3px; box-shadow: 1px 1px 0 #1d1526 }
+  button:focus-visible { outline: 3px solid #e9ecff; outline-offset: 3px }
+  [hidden] { display: none }
+</style>
+<h1 aria-label="Exoverse"><!-- logo --></h1>
+<p id="say" role="status">Getting up</p>
+<button id="official" hidden onclick="window.ipc.postMessage('official')">Play on the official server</button>
+</html>

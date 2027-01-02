@@ -58,6 +58,18 @@ jobs:
       - run: make lint
       - run: make test
       - run: make build
+  # the window of the desktop app
+  desktop:
+    name: Desktop
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cargo fmt --check && cargo clippy --locked -- -D warnings && cargo test --locked
+        shell: bash
+        working-directory: desktop
   # the server again, with every domain in a program of its own, and with two of it behind one address
   shapes:
     name: Shapes

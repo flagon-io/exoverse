@@ -2,7 +2,7 @@
 .DEFAULT_GOAL := help
 SHELL := bash
 
-.PHONY: help setup up down dev dev-steady seeds dev-www dev-sudo content lore test test-go test-web test-shapes bench lint fmt build build-go build-web images places
+.PHONY: help setup up down dev dev-steady seeds dev-www dev-sudo content lore test test-go test-web test-shapes bench lint fmt build build-go build-web desktop images places
 
 ## help: list the targets
 help:
@@ -91,6 +91,10 @@ build-go:
 build-web:
 	pnpm -r --if-present build
 	EXOVERSE_BUILT="$(CURDIR)/web/play/out" go test -count=1 -run TestNoInlineScriptSlipsIn ./internal/server
+
+## desktop: the game in a window of its own, desktop/target/release/Exoverse (docs/desktop.md); needs Rust
+desktop:
+	cd desktop && cargo build --release --locked
 
 ## images: the container images, exoverse and exoverse-www
 images:

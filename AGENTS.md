@@ -13,6 +13,7 @@ Start with [ROADMAP.md](ROADMAP.md): what it is meant to be, what we are working
 | `web/www/` | The public site: Next.js, deployed by itself. Nothing of the game goes in there |
 | `web/sudo/` | [The console](docs/sudo.md) for whoever runs the online world: Next.js, handed out by `internal/sudo` on a port of its own |
 | `web/comic/` | One format and one reader of comics, for the site and for the game. It knows nothing of either |
+| `desktop/` | [The desktop app](docs/desktop.md), in Rust: a window for the client that a server hands out |
 | `content/` | What needs no code: homes and capitals ([how to add one](content/README.md)) |
 | `docs/` | How it is made, and where it is going |
 | `.docker/`, `.deploy/` | The images, and where they run |
