@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { FINISHES, finishOf, made, SIZES } from '@/engine/paint/finishes'
 import { around, slim } from './slim'
 import { rect } from '@/rules/home/house'
-import { Solid } from '@/engine/paint/solid'
+import { meshOf, prepare, Solid } from '@/engine/paint/solid'
 
 test('a corner still knows what it is made of, and which way it faces', () => {
   const s = new Solid()
@@ -43,4 +43,27 @@ test('puts the same ball around a shape as three.js does', () => {
   }
   const none = new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(new Float32Array(0), 3))
   expect(around(none)).toEqual(none.boundingSphere)
+})
+
+test('a worker that has a shape ready leaves nothing else to do, and the same comes out', () => {
+  const m = new T.MeshBasicMaterial({ vertexColors: true })
+  for (const layered of [false, true]) for (const fine of [false, true]) {
+    const s = new Solid(layered)
+    s.prism(rect(0, 0, 20, 8), 0, 12, fine ? made('ashlar', '#94705a', { wear: 2 }) : new T.Color('#94705a'))
+    s.prism(rect(30, 2, 0.2, 8), 1, 3, new T.Color('#335577'))
+    s.line([0, 0, 0], [3, 4, 5])
+    const mesh = s.arrays()
+    const [own, other] = [prepare(mesh), mesh].map((a) => meshOf(a, m, m, 'each').map((o) => slim(o.geometry, ['position', 'normal'])))
+    own.forEach((g, i) => {
+      const h = other[i]
+      expect(Object.keys(g.attributes).sort()).toEqual(Object.keys(h.attributes).sort())
+      for (const [name, a] of Object.entries(g.attributes)) { expect(a.itemSize).toBe(h.attributes[name].itemSize); expect(a.normalized).toBe(h.attributes[name].normalized); expect(a.array).toEqual(h.attributes[name].array) }
+      expect(g.boundingSphere).toEqual(h.boundingSphere)
+      expect(g.userData.kin?.runs).toEqual(h.userData.kin?.runs)
+      expect(g.userData.kin?.layered).toBe(h.userData.kin?.layered)
+      expect(g.userData.kin?.index?.array).toEqual(h.userData.kin?.index?.array)
+      h.computeBoundingBox()
+      expect(g.boundingBox).toEqual(h.boundingBox)
+    })
+  }
 })

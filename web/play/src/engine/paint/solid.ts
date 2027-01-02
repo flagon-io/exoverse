@@ -5,7 +5,8 @@ import { footprint, type Height, rect, turned } from '@/rules/home/house'
 import type { Point } from '@/rules/home/plan'
 import { shared } from './share'
 import { around, type Finish, finishOf, type How, lie, type Made, madeOf } from './finishes'
-import { sorted } from '@/engine/render/programs'
+import { type Kin, kinOf, sorted, sortedAs } from '@/engine/render/programs'
+import { bytesOf, halvesOf, type Size, sized, sizeOf } from '@/engine/render/slim'
 
 export const PALETTE = {
   light: { paper: '#f4f8f8', ink: '#26313d', soft: '#7d8993', red: '#cf3a24', leaf: '#dcebd8', soil: '#efe4d8', glass: '#8fa3b0', screen: '#3a4653', sky: '#e6eef1', lamp: 30, main: '#c94f0c', up: '#1a70c0', base: '#0a7d5f' },
@@ -395,11 +396,30 @@ function thinness(p: ArrayLike<number>, i: number) {
   const long = Math.sqrt(Math.max(a * a + b * b + c * c, u * u + v * v + w * w, (u - a) ** 2 + (v - b) ** 2 + (w - c) ** 2))
   return long ? Math.hypot(b * w - c * v, c * u - a * w, a * v - b * u) / long : 0
 }
-export type Mesh = Record<'points' | 'normals' | 'colors' | 'edges' | 'feet' | 'edgeFeet', Float32Array> & { /** What its triangles are made of, and where on that each corner is. */ codes?: Float32Array; grain?: Float32Array; /** One RANK for each triangle, in a piece of a town. */ ranks?: Uint8Array; /** Its triangles by the number of their corners. Its colors have four numbers then, and the last is what it is made of. */ index?: Uint16Array | Uint32Array }
+export type Mesh = Record<'points' | 'normals' | 'colors' | 'edges' | 'feet' | 'edgeFeet', Float32Array> & { /** What its triangles are made of, and where on that each corner is. */ codes?: Float32Array; grain?: Float32Array; /** One RANK for each triangle, in a piece of a town. */ ranks?: Uint8Array; /** Its triangles by the number of their corners. Its colors have four numbers then, and the last is what it is made of. */ index?: Uint16Array | Uint32Array; /** What `prepare` has done, and its normals and colors are only in there then. */ ready?: Ready }
+type Ready = { faces: Size; lines: Size; normals: Int8Array; colors: Float32Array; /** How many numbers a color has. */ each: 3 | 4; kin: Omit<Kin, 'index'> & { index: Uint16Array | Uint32Array | null } | null }
+const NONE = new Float32Array(0)
+/** Has a mesh ready for the graphics card, down to its order: for a worker, as a page that does it stumbles over every tile of a town. */
+export function prepare({ points, normals, colors, codes, grain, ranks, index, edges, feet, edgeFeet }: Mesh): Mesh {
+  const full = !!codes && !!grain, kin = full ? kinOf(codes, index && { ranks: ranks!, index }) : null
+  const ready: Ready = {
+    faces: sizeOf(points), lines: sizeOf(edges), normals: bytesOf(normals), colors: halvesOf(full && !index ? colored(colors, codes) : colors), each: full ? 4 : 3,
+    kin: kin && { ...kin, index: kin.index && (kin.index.array as Uint16Array | Uint32Array) },
+  }
+  return { points, edges, feet, edgeFeet, grain, normals: NONE, colors: NONE, ready }
+}
+/** All that a mesh is made of, for whoever sends it somewhere: whoever does has nothing of it left. */
+export const listsOf = ({ ready, ...lists }: Mesh) => [...Object.values(lists), ...(ready ? [ready.normals, ready.colors, ready.kin?.index] : [])].filter((l) => !!l && l.length > 0).map((l) => l!.buffer as ArrayBuffer)
 /** The faces of a mesh. What they are made of travels in the alpha of their color, where three.js itself keeps those that have none apart. */
-export function facesOf({ points, normals, colors, codes, grain, ranks, index }: Pick<Mesh, 'points' | 'normals' | 'colors' | 'codes' | 'grain' | 'ranks' | 'index'>) {
+export function facesOf({ points, normals, colors, codes, grain, ranks, index, ready }: Pick<Mesh, 'points' | 'normals' | 'colors' | 'codes' | 'grain' | 'ranks' | 'index' | 'ready'>) {
   const f = new T.BufferGeometry()
   f.setAttribute('position', new T.BufferAttribute(points, 3))
+  if (ready) {
+    const { kin } = ready
+    sized(f, ready.faces).setAttribute('normal', new T.BufferAttribute(ready.normals, 4, true)).setAttribute('color', new T.BufferAttribute(ready.colors, ready.each))
+    if (grain) f.setAttribute('grain', new T.BufferAttribute(grain, 2))
+    return kin ? sortedAs(f, { ...kin, index: kin.index && new T.BufferAttribute(kin.index, 1) }) : f
+  }
   f.setAttribute('normal', new T.BufferAttribute(normals, 3))
   if (!codes || !grain) return f.setAttribute('color', new T.BufferAttribute(colors, 3))
   const all = index ? colors : colored(colors, codes)
@@ -434,6 +454,7 @@ export function meshOf(all: Mesh, faces: T.Material, lines: T.Material, footed: 
   const { edges, feet, edgeFeet } = all
   const f = facesOf(all)
   const e = new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(edges, 3))
+  if (all.ready) sized(e, all.ready.lines)
   if (footed) {
     f.setAttribute('foot', new T.BufferAttribute(footed === 'each' ? feet : whole(feet), 2))
     e.setAttribute('foot', new T.BufferAttribute(footed === 'each' ? edgeFeet : whole(edgeFeet), 2))

@@ -18,7 +18,7 @@ import { type Square, stretches } from '@/engine/paint/squares'
 export const MOST = { programs: 110, kept: 160, letters: 72_000 }
 
 type Program = { name: string; cacheKey: string; isReady: () => boolean; getUniforms: () => unknown; usedTimes: number; destroy: () => void }
-type Kin = { /** The corners, one family after the other. Nothing: there is only one. */ index: T.BufferAttribute | null; runs: { family: number; start: number; count: number; /** How many of its first corners are only for far away, and of its last only for close by. */ far?: number; near?: number }[]; layered?: boolean }
+export type Kin = { /** The corners, one family after the other. Nothing: there is only one. */ index: T.BufferAttribute | null; runs: { family: number; start: number; count: number; /** How many of its first corners are only for far away, and of its last only for close by. */ far?: number; near?: number }[]; layered?: boolean }
 /** Which corners of a run are drawn. */
 const stretch = (r: Kin['runs'][number], far: boolean) => (far ? { start: r.start, count: r.count - (r.near ?? 0) } : { start: r.start + (r.far ?? 0), count: r.count - (r.far ?? 0) })
 /** How long the first look at programs that have just become ready may take from a picture, in milliseconds. */
@@ -62,7 +62,10 @@ export function kinOf(codes: ArrayLike<number>, piece?: Piece): Kin {
 }
 /** Says it to a geometry that is drawn with finishes. */
 export function sorted(g: T.BufferGeometry, codes: ArrayLike<number>, piece?: Piece) {
-  const kin = kinOf(codes, piece)
+  return sortedAs(g, kinOf(codes, piece))
+}
+/** The same where it has been sorted already. */
+export function sortedAs(g: T.BufferGeometry, kin: Kin) {
   g.userData.kin = kin
   // three.js only lets go of the order it finds there
   if (kin.index) g.addEventListener('dispose', () => { g.index = kin.index; queueMicrotask(() => { g.index = null }) })

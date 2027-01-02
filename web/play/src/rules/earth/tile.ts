@@ -10,6 +10,7 @@ import { manyOf } from './names'
 import { type Look, lookAt } from './regions'
 import { type Barrier, barrierOf, type Cover, coverOf, feetOf, GATE, type Gate, HOMELY as LIVED, isWall, type Looks, looksOf, shapeOf, type Sure, type Thing, thingOf, usesOf, type What, whatOf } from './what'
 import { signsOf, spotOf, tradeAt } from './whose'
+import type { WorldTile } from '../base/answers'
 
 export type Building = { /** Where the pumps of its gas station are: that is where its door is. */ pumps?: Point; id: number; outline: Point[]; kind: 'house' | 'shed' | 'roof' | 'hall'; levels?: number; /** Where the street of its address runs past it. */ front?: Point; /** Where its driveway ends, if the map has it. */ drive?: Point; /** What is sold there. */ trade?: Trade; /** What it says over the door: see whose.ts. */ sign?: number; /** The number of the Bureau under it, for a gas station. Only the server knows it. */ bureau?: string; /** How people build around there. */ look?: Look; /** It shares a corner with another one. */ joined?: true; /** It is one of several shops in a building. */ row?: Row; /** What it really is, and how sure that is: see what.ts. */ is?: What; sure?: Sure; /** Courtyards. */ holes?: Point[][]; /** What stands there, where the outline is only the ground all of it covers. */ parts?: Part[]; /** The real one, from its file: see modeled.ts. */ made?: Modeled } & Looks
 /** The whole row of shops that one is part of: the ends of the line through the middle of it, and how deep it is. */
@@ -612,3 +613,6 @@ function piecesOn(all: ReturnType<typeof partsOf>, t: Record<string, string>, ou
   }
   return out
 }
+
+/** What a tile is drawn from, in short. Whether more is on its way and whose the lots are says nothing about how it looks. */
+export const fingerprint = ({ more: _, held: __, ...map }: WorldTile) => { let h = 5381; const text = JSON.stringify(map, (k, v) => (k === 'mark' ? undefined : v)); for (let i = 0; i < text.length; i++) h = (Math.imul(h, 33) ^ text.charCodeAt(i)) | 0; return `${h} ${text.length}` }
