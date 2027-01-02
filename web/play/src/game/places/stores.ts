@@ -6,6 +6,7 @@
 import * as T from 'three'
 import type { Place, Where } from '@/rules/base/answers'
 import { pavementOf, type Seat } from '@/rules/things/bars'
+import { baysAt, entryOf } from '@/rules/earth/bays'
 import { type Brand, brandOf, type Trade, isBar, signOf } from '@/rules/earth/brands'
 import type { Kept } from '@/rules/places/galleria'
 import { inside, turned } from '@/rules/home/house'
@@ -252,7 +253,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   function shutBy(x: number, z: number): { trade: Trade; id: number; name: string } | null {
     for (const c of hood.charts()) for (const b of c.buildings) {
       if (!b.trade || b.kind === 'roof' || Math.abs(b.outline[0][0] + c.at[0] - x) > 500 || Math.abs(b.outline[0][1] + c.at[1] - z) > 500 || roomOf(b, c)) continue
-      if (!shuts.has(b.id)) { const f = brandOf(b.trade, signOf(b)) && rough(b, c.ways, aroundOf(c.buildings, c.areas)).shop; shuts.set(b.id, f ? turned(f.x, f.z, f.turn, [doorOf(f).u, 1]) : null) }
+      if (!shuts.has(b.id)) { const r = rough(b, c.ways, aroundOf(c.buildings, c.areas)); const f = brandOf(b.trade, signOf(b)) && r.shop; shuts.set(b.id, f ? turned(f.x, f.z, f.turn, [entryOf(f, baysAt(b, r)), 1]) : null) }
       const at = shuts.get(b.id)
       if (at && Math.hypot(at[0] + c.at[0] - x, at[1] + c.at[1] - z) < 6.5) return { trade: b.trade, id: b.id, name: brandOf(b.trade, signOf(b))!.name }
     }
@@ -656,7 +657,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     /** Where the doors around here are, for looking after them while this is being built. */
     doors: (x: number, z: number, most = 3000) => around(x, z, most).map(({ b, door, s }) => ({ id: b.id, trade: b.trade, door, turn: s.turn, w: Math.round(s.w), d: Math.round(s.d) })),
     /** And every front there is, open or not. */
-    fronts: (x: number, z: number, most = 1500) => hood.charts().flatMap((c) => c.buildings.flatMap((b) => { const f = b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) && rough(b, c.ways, aroundOf(c.buildings, c.areas)).shop; if (!f) return []; const [p, q] = turned(f.x, f.z, f.turn, [doorOf(f).u, 0]); const door: Point = [p + c.at[0], q + c.at[1]]; return [{ id: b.id, trade: b.trade, door, turn: f.turn, w: Math.round(f.w), d: 0, open: !!roomOf(b, c), far: Math.hypot(door[0] - x, door[1] - z) }] })).filter((o) => o.far < most).sort((p, q) => p.far - q.far),
+    fronts: (x: number, z: number, most = 1500) => hood.charts().flatMap((c) => c.buildings.flatMap((b) => { const r = b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) && rough(b, c.ways, aroundOf(c.buildings, c.areas)); const f = r && r.shop; if (!f) return []; const [p, q] = turned(f.x, f.z, f.turn, [entryOf(f, baysAt(b, r)), 0]); const door: Point = [p + c.at[0], q + c.at[1]]; return [{ id: b.id, trade: b.trade, door, turn: f.turn, w: Math.round(f.w), d: 0, open: !!roomOf(b, c), far: Math.hypot(door[0] - x, door[1] - z) }] })).filter((o) => o.far < most).sort((p, q) => p.far - q.far),
     /** Those that are drawn right now, for the same. */
     rooms: () => [...up.values()],
     shift([x, z]: Point) { if (door) door = [door[0] - x, door[1] - z]; for (const o of up.values()) o.spot = [NaN, NaN] },

@@ -375,6 +375,33 @@ const TOPS: Partial<Record<Trade, (lay: Lay, brand: Brand) => void>> = {
 /** The giant thing on the roof, on a stand that holds it up in any storm. */
 TOPS.burgers = TOPS.food
 TOPS.tires = TOPS.garage
+TOPS.oil = (lay) => {
+  // a can with a spout, about to lose a drop
+  lay(drum(0.34, 0.5, 0.72), '#e0a832', 40); lay(drum(0.36, 0.36, 0.08, 0, 0.72), '#3b3e46', 40); lay(ball(0.12, 0, 0.84, 0), '#3b3e46')
+  lay(bent([[0.3, 0.3, 0], [0.66, 0.55, 0], [0.82, 0.92, 0], [1, 1, 0]], 0.06), '#3b3e46')
+  lay(bent([[-0.38, 0.6, 0], [-0.72, 0.56, 0], [-0.7, 0.2, 0], [-0.46, 0.14, 0]], 0.05), '#3b3e46')
+  lay(ball(0.09, 1.04, 0.82, 0), '#2a2438')
+  eye(lay, -0.13, 0.46, 0.4, 0.12); eye(lay, 0.14, 0.48, 0.38, 0.1, 0.3)
+}
+TOPS.parts = (lay) => {
+  // a spark plug that has had one idea too many
+  lay(drum(0.11, 0.11, 0.2, 0, 1.2), '#c7ccd1', 40); lay(drum(0.2, 0.26, 0.6, 0, 0.62), '#fbf6ea', 40)
+  for (const y of [0.78, 0.94, 1.1]) lay(new T.TorusGeometry(0.22, 0.03, 6, 18).rotateX(Math.PI / 2).translate(0, y, 0), '#e9e0cc')
+  lay(new T.CylinderGeometry(0.38, 0.38, 0.24, 6).translate(0, 0.5, 0), '#aab2b9', 20); lay(drum(0.2, 0.2, 0.3, 0, 0.1), '#c7ccd1', 40)
+  lay(bent([[0.17, 0.12, 0], [0.18, -0.06, 0], [0, -0.08, 0]], 0.04), '#8a929a')
+  for (const k of [-1, 1]) lay(bent([[k * 0.34, 1.2, 0], [k * 0.5, 1.34, 0], [k * 0.46, 1.44, 0], [k * 0.64, 1.6, 0]], 0.03), '#ffd23f')
+  eye(lay, -0.1, 0.9, 0.2, 0.1); eye(lay, 0.11, 0.94, 0.2, 0.12, -0.3)
+}
+TOPS.dealer = (lay) => {
+  // the one who is always glad to see you, as long as the fan runs
+  lay(drum(0.3, 0.34, 0.22), '#3b3e46', 40)
+  lay(bent([[0, 0.2, 0], [0.1, 0.55, 0.02], [-0.06, 0.95, 0], [0.08, 1.3, 0.04], [0.02, 1.5, 0.06]], 0.17), '#e8553f')
+  lay(ball(0.18, 0.02, 1.52, 0.06), '#e8553f')
+  lay(bent([[0.02, 1.02, 0], [-0.34, 1.16, 0.05], [-0.42, 1.5, 0], [-0.7, 1.66, 0.05]], 0.07), '#ffd23f')
+  lay(bent([[0.02, 1, 0], [0.38, 0.94, 0.05], [0.6, 1.2, 0], [0.84, 1.1, 0.05]], 0.07), '#ffd23f')
+  for (const [x, y] of [[-0.06, 1.78], [0.04, 1.84], [0.13, 1.76]]) lay(bent([[0.02, 1.64, 0.04], [x, y, 0.02]], 0.03), '#ffd23f')
+  eye(lay, -0.06, 1.5, 0.24, 0.08); eye(lay, 0.11, 1.52, 0.23, 0.1, 0.2)
+}
 TOPS.food = (lay) => {
   // a cloche with somebody under it
   lay(drum(0.6, 0.6, 0.07), '#e9e4d8', 40); lay(new T.SphereGeometry(0.5, 18, 9, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 0.3, 0), '#c7ccd1'); lay(ball(0.08, 0, 0.86, 0), '#e0a83e')
