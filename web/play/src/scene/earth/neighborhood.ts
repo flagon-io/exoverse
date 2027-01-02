@@ -56,9 +56,10 @@ import { theQuilt } from './quilt'
 import { startSketcher } from './sketcher'
 import { GROUND } from './grass'
 import { buildGround } from './ground'
-import { type Plot, tones } from '@/rules/home/plots'
+import type { Plot } from '@/rules/home/plots'
 import { me, nest } from '@/state/me'
 import { keep, recall } from '@/state/seen'
+import { inTurn } from '@/engine/base/turns'
 import { ACROSS, CELL, showTile, stage, SOILS, detailed, footShadow, grounded, landAt, landFrom, layer, layLand, levelLand, patchLand, lift, prop, shiftLand, snowLies, snowy, stands, yields, TRAFFIC, soil, soilMap, stoneTint, standing } from './land'
 import { quality } from '@/engine/render/quality'
 import { type Corner, meshOf, finePen, mix, neon, pen, WORLD, Solid, type Theme } from '@/engine/paint/solid'
@@ -201,7 +202,7 @@ export type Rig = { root: T.Group; /** Puts it where its car is. */ pose: (car: 
 /** on: where it stands. model: all of it, for as long as somebody is close, and otherwise afar. off: nobody waits for it any more. */
 type Yard = { id: string; built?: number; house: House; spot: Spot; on: T.Group; model: Model | null; afar: Afar | null; far: number; busy?: boolean; off?: boolean; /** Nobody gets in, and there is nothing in it: see seal in homes/model.ts. */ shut?: boolean; /** For one that was a sketch, and will be again: its building, and the level it stands on. */ guest?: Guest & { b: Building; high: number } }
 type Loaded = { e: number; s: number; /** What it was drawn from: see looksOf. */ of: string; root: T.Group; /** To be called when it was moved or something was added. */ moved: () => void; inks: T.Object3D[]; /** What lies on the ground, how high the land in each square of it ends, and from how far on nobody sees it. */ paint: { mesh: T.Mesh; squares: Square[]; high: Float64Array; most: number }[]; buildings: Building[]; areas: Area[]; posts: Point[]; plots: Plot[]; held: Held[]; /** The homes on free lots. */ free: WorldTile['lots']; /** Which homes stand there, and how. */ stand: string; tones: number[]; roads: Piece; fun: Fun; crossings: Crossing[]; cars: string[]; yards: Yard[]; ways: Road[]; shares: Map<number, Share>; /** The doors of its shops: see Drawn. */ shut: Map<number, Share>; /** What stands in for homes that are still being built: see Drawn. */ before: Drawn['before']; /** The meshes of each block, faces and lines. */ pairs: T.Object3D[][]; /** What its buildings hide, and how high each ends by the land as it was when somebody last looked. */ hulls: (Hull & { top: number; far: number; /** The middle of it on its tile, and how far its corners are from there. */ mid: Point; wide: number; /** Where its tile is. */ at: T.Vector3 })[]; /** The same for what is in each block. */ boxes: (Box & { tall: number })[]; /** By which land that was: see layer in land.ts. */ laid: number; sides: [Point, Point]; /** Whether every house on it is drawn. */ done: boolean; /** How much of it one sees, from 0 to 1, among the map. */ shown: number; /** To be let go of, once nobody sees it any more. */ leaves?: true; /** What its streets do to the land, and by what land that was reckoned. */ worked: Worked | null; by: string }
-type Worked = Pick<Grade, 'much'> & Pick<Lattice, 'across' | 'down'> & { /** How far the streets are above the land as it was when they were worked out, or below it. When that is measured better they come along until they are redone: held at their old height they would stand there as dikes. */ rise: Float32Array; /** Its first corner, counted from that of the lattice. */ i: number; j: number }
+type Worked = Pick<Grade, 'much'> & Pick<Lattice, 'across' | 'down'> & { /** How far the streets are above the land as it was when they were worked out, or below it. When that is measured better they come along until they are redone: held at their old height they would stand there as dikes. */ rise: Float32Array; /** The land as it was then, and where it has to stay. */ high: Float32Array; held: Uint8Array; /** Its first corner, counted from that of the lattice. */ i: number; j: number }
 
 const LEVEL_PART = plotOf(HOME)
 const CONCRETE = made('concrete', '#b7b2a8', { wear: 1 })
@@ -350,28 +351,22 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   const quickly = (i: number, j: number) => (i + 32768) * 65536 + j + 32768
   const pieceAt = (i: number, j: number) => quick.get(quickly(i, j)) ?? null
   /** What the map of the world has, by piece, and how far in it is looked at: as deep as there is something all around, or a square that came sooner would stand out as a block. */
-  const [COARSE, coarse_] = [32, new Map<string, Float32Array>()]
+  const [COARSE, coarse_] = [32, new Map<number, Float32Array>()]
   let deep = 0
   /** Whether some of the land that is laid out goes by that. */
   let guessed = false
   let waited = 0
-  function coarseOf(i: number, j: number) {
-    const name = `${i} ${j}`
-    let all = coarse_.get(name)
-    if (!all) {
-      const n = COARSE + 1
-      coarse_.set(name, (all = new Float32Array(n * n)))
-      if (earth) for (let k = 0; k < n * n; k++) {
-        // it is known to a yard every couple of hundred feet, so between those it is smoothed
-        let sum = 0
-        for (const [a, b] of [[-0.09, -0.04], [0.04, -0.09], [0.09, 0.04], [-0.04, 0.09]]) {
-          const { lat, lon } = earthAt(earth, (i + (k % n) / COARSE + a) * PIECE, (j + Math.floor(k / n) / COARSE + b) * PIECE)
-          sum += theQuilt().ground(lat, lon, deep) ?? earth.high
-        }
-        all[k] = sum / 4 - earth.high
-      }
+  /** One of them. A piece has a thousand, and whoever asks for the height of one house needs four. */
+  function coarseAt(all: Float32Array, i: number, j: number, k: number) {
+    if (!Number.isNaN(all[k])) return all[k]
+    if (!earth) return 0
+    // it is known to a yard every couple of hundred feet, so between those it is smoothed
+    let sum = 0
+    for (const [a, b] of [[-0.09, -0.04], [0.04, -0.09], [0.09, 0.04], [-0.04, 0.09]]) {
+      const { lat, lon } = earthAt(earth, (i + (k % (COARSE + 1)) / COARSE + a) * PIECE, (j + Math.floor(k / (COARSE + 1)) / COARSE + b) * PIECE)
+      sum += theQuilt().ground(lat, lon, deep) ?? earth.high
     }
-    return all
+    return (all[k] = sum / 4 - earth.high)
   }
   /** How deep the map is known all around there. */
   function depth(u: number, v: number) {
@@ -383,12 +378,14 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   function coarse(u: number, v: number) {
     guessed = true
     const [i, j] = [Math.floor(u / PIECE), Math.floor(v / PIECE)]
-    const all = coarseOf(i, j)
+    const piece = quickly(i, j)
+    let all = coarse_.get(piece)
+    if (!all) coarse_.set(piece, (all = new Float32Array((COARSE + 1) ** 2).fill(NaN)))
     const [a, b] = [(u / PIECE - i) * COARSE, (v / PIECE - j) * COARSE]
     const [m, n] = [Math.min(COARSE - 1, Math.floor(a)), Math.min(COARSE - 1, Math.floor(b))]
     const [p, q] = [a - m, b - n]
     const k = n * (COARSE + 1) + m
-    return (all[k] * (1 - p) + all[k + 1] * p) * (1 - q) + (all[k + COARSE + 1] * (1 - p) + all[k + COARSE + 2] * p) * q
+    return (coarseAt(all, i, j, k) * (1 - p) + coarseAt(all, i, j, k + 1) * p) * (1 - q) + (coarseAt(all, i, j, k + COARSE + 1) * (1 - p) + coarseAt(all, i, j, k + COARSE + 2) * p) * q
   }
   /** The land as it was measured, by tiles and parts of tiles from the home's; as the map has it where nobody knows yet (joined.ts). */
   const bare = (u: number, v: number) => joined(u, v, pieceAt, coarse)
@@ -399,7 +396,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   /** Whether that is because all of it has moved, or something new stands there and wants its own ground at once, and not only because somebody measured it better. */
   let sudden: boolean | 'new' = true
   /** Land that is being worked out a few rows at a time, while the old one still lies there: all of it at once takes as long as ten pictures. */
-  let coming: { x: number; z: number; x0: number; z0: number; flat: Flat[]; houses: Flat[]; height: (x: number, z: number) => number; high: Float32Array; row: number; /** Whose streets came in the meantime. */ paved: Loaded[] } | null = null
+  let coming: { x: number; z: number; x0: number; z0: number; flat: Flat[]; houses: Flat[]; height: (x: number, z: number) => number; high: Float32Array; row: number; /** What has to be asked once more, as somebody's streets came in the meantime: from corner to corner, a row at a time. */ again: [i0: number, j0: number, i1: number, j1: number][] } | null = null
   let turns = 0
   let since_: number | null = null // when the first land was asked for
   let fresh_ = true // nobody has seen the land here yet, so it may be put anywhere at once
@@ -511,8 +508,16 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     }
   }
   /** And with all that people did to it. */
-  const landOver = (flat: Flat[], houses: Flat[]) => {
-    const plain = plainOver(flat)
+  const landOver = (flat: Flat[], houses: Flat[], /** A tile whose land is known already, where nothing has changed since. */ by?: Loaded) => {
+    const own_ = plainOver(flat)
+    const w = by?.worked && by.by === groundOf(by.e, by.s) ? by.worked : null
+    const plain = (a: number, b: number) => {
+      if (!w) return own_(a, b)
+      const i = Math.round((a - lattice.x) / CELL) - w.i, j = Math.round((b - lattice.z) / CELL) - w.j
+      if (i < 0 || j < 0 || i >= w.across || j >= w.down) return own_(a, b)
+      const k = j * w.across + i
+      return { h: w.high[k], sure: !!w.held[k] }
+    }
     let last: Worked | null = null
     let [le, ls] = [NaN, NaN]
     return (a: number, b: number) => {
@@ -534,7 +539,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     }
   }
   /** The corners of the land that a tile lies on, with some around it. */
-  function under(e: number, s: number): Lattice & { i: number; j: number } {
+  function under(e: number, s: number): Lattice & { held: Uint8Array; i: number; j: number } {
     const [x, z] = place(e, s)
     const all = [[0, 0], east, south, [east[0] + south[0], east[1] + south[1]]]
     const [x0, x1, z0, z1] = [Math.min(...all.map((p) => p[0])), Math.max(...all.map((p) => p[0])), Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))]
@@ -581,11 +586,16 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   /** Works the streets of a tile that has just come into the land. */
   function pave(t: Loaded) {
     if (!t.worked || !Number.isFinite(laid.x)) return
-    coming?.paved.push(t)
     const { i, j, across, down } = t.worked
     const [x, z] = [lattice.x + i * CELL, lattice.z + j * CELL]
     const close = (f: Flat) => { const r = f.half + f.deep + wayTo(f); return f.x + r > x && f.z + r > z && f.x - r < x + across * CELL && f.z - r < z + down * CELL }
-    patchLand([x, z, x + (across - 1) * CELL, z + (down - 1) * CELL], landOver(grounds().filter(close), lots().filter(close)), fresh_ || travelling())
+    patchLand([x, z, x + (across - 1) * CELL, z + (down - 1) * CELL], landOver(grounds().filter(close), lots().filter(close), t), fresh_ || travelling())
+    if (coming) {
+      // the land that is on its way has to know of them as well
+      coming.height = landOver(coming.flat, coming.houses)
+      const at = [x - coming.x0, z - coming.z0, x + (across - 1) * CELL - coming.x0, z + (down - 1) * CELL - coming.z0].map((v) => Math.max(0, Math.min(ACROSS - 1, Math.round(v / CELL))))
+      coming.again.push(at as [number, number, number, number])
+    }
     underpin(laid.x, laid.z)
   }
   /** Lays out the land around a spot, level under every house that is more than a sketch. */
@@ -597,13 +607,19 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     ground.at(x, z, [base.x, base.z])
     if (coming && sudden) coming = null
     if (coming) {
-      const { x0, z0, high, height, flat, houses, paved } = coming
-      for (const began = performance.now(); coming.row < ACROSS && performance.now() - began < 1.5; coming.row++) for (let i = 0; i < ACROSS; i++) high[coming.row * ACROSS + i] = height(x0 + i * CELL, z0 + coming.row * CELL)
-      if (coming.row < ACROSS) return
+      const { x0, z0, high, flat, houses, again } = coming
+      const began = performance.now(), { height } = coming
+      const row = (j: number, from: number, to: number) => { for (let i = from; i <= to; i++) high[j * ACROSS + i] = height(x0 + i * CELL, z0 + j * CELL) }
+      for (; coming.row < ACROSS && performance.now() - began < 1.5; coming.row++) row(coming.row, 0, ACROSS - 1)
+      for (; again.length && performance.now() - began < 1.5; ) {
+        const [i0, j0, i1, j1] = again[0]
+        if (j0 > j1) again.shift()
+        else { row(j0, i0, i1); again[0][1]++ }
+      }
+      if (coming.row < ACROSS || again.length) return
       const at = coming
       coming = null
       putDown(at.x, at.z, x0, z0, (a, b) => high[Math.round((b - z0) / CELL) * ACROSS + Math.round((a - x0) / CELL)], false, flat, houses)
-      for (const t of paved) if (tiles.get(nameOf(t.e, t.s)) === t) pave(t)
       return
     }
     const [u, v] = over(x, z)
@@ -643,7 +659,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       for (const f of added) { const r = f.half + f.deep; patchLand([f.x - r, f.z - r, f.x + r, f.z + r], (a, b) => (once!(a, b) ? height(a, b) : landAt(a, b)), false, once) }
       if (added.length) underpin(x, z)
     }
-    if (slowly) { coming = { x, z, x0, z0, flat, houses, height, high: new Float32Array(ACROSS * ACROSS), row: 0, paved: [] }; return }
+    if (slowly) { coming = { x, z, x0, z0, flat, houses, height, high: new Float32Array(ACROSS * ACROSS), row: 0, again: [] }; return }
     putDown(x, z, x0, z0, height, same, flat, houses)
   }
   function putDown(x: number, z: number, x0: number, z0: number, height: (x: number, z: number) => number, same: boolean, flat: Flat[], houses: Flat[]) {
@@ -881,7 +897,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   // ---------- tiles ----------
   const pending = startPending()
   let ticked = 0
-  const pause = () => new Promise((r) => requestAnimationFrame(r))
+  const pause = inTurn(() => (fresh_ || travelling() ? 12 : 3))
   const nameOf = (e: number, s: number) => `${e} ${s}`
   /** Whether the tiles are as wide as they are here, and not where one was before. */
   let spaced = true
@@ -931,6 +947,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       if (first === name || tiles.get(first) !== 'coming' || asked.has(first)) break
       await new Promise((go) => setTimeout(go, 50))
     }
+    // the land under it is worked out first
+    await pause()
     if (over_()) return
     asked.add(name)
     stop.signal.addEventListener('abort', () => asked.delete(name))
@@ -938,10 +956,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if (over_()) return
     if (!drawn) return asked.delete(name), later()
     failed.delete(name)
-    fetching.delete(name)
-    asked.delete(name)
     if (map.more) setTimeout(() => void again(name, e, s), 8000)
-    await put(name, e, s, map, drawn)
+    await put(name, e, s, map, drawn, undefined, over_)
   }
   let near_ = NEAR
   /** Whether the tiles stand among the map: see stage. */
@@ -953,7 +969,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     const far = () => { const [u, v] = over(...seen); return Math.hypot(Math.max(e - u, 0, u - e - 1), Math.max(s - v, 0, v - s - 1)) }
     const by = groundOf(e, s)
     const land = grid ? under(e, s) : null
-    return sketcher.draw({ e, s, map, theme, yard: yardOn(e, s), mine: me()?.id, lattice: latticeOn(e, s), land }, far, stop).then((drawn) => ({ ...drawn, by, worked: drawn.grade && land && { much: drawn.grade.much, rise: drawn.grade.level.map((h, k) => h - land.high[k]), i: land.i, j: land.j, across: land.across, down: land.down } })).catch((error: Error) => void (!stop?.aborted && console.error(`Tile ${nameOf(e, s)} could not be drawn:`, error.message)))
+    return sketcher.draw({ e, s, map, theme, yard: yardOn(e, s), mine: me()?.id, lattice: latticeOn(e, s), land }, far, stop).then((drawn) => ({ ...drawn, by, worked: drawn.grade && land && { much: drawn.grade.much, rise: drawn.grade.level.map((h, k) => h - land.high[k]), high: land.high, held: land.held, i: land.i, j: land.j, across: land.across, down: land.down } })).catch((error: Error) => void (!stop?.aborted && console.error(`Tile ${nameOf(e, s)} could not be drawn:`, error.message)))
   }
   const latticeOn = (e: number, s: number): Point => { const [x, z] = place(e, s); return [lattice.x - x, lattice.z - z] }
   /** Where the trees and lots of a tile took their time, it is drawn once more. */
@@ -984,12 +1000,14 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     await put(name, e, s, map, drawn, before)
     next()
   }
-  /** over: what stands there already, and goes only when all of the new one is there. */
-  async function put(name: string, e: number, s: number, map: WorldTile, drawn: Drawn & Pick<Loaded, 'by' | 'worked'>, over_?: Loaded) {
+  /** over: what stands there already, and goes only when all of the new one is there. off: whether nobody waits for it any more. */
+  async function put(name: string, e: number, s: number, map: WorldTile, drawn: Drawn & Pick<Loaded, 'by' | 'worked'>, over_?: Loaded, off = () => false) {
     const tile = new T.Group()
-    const t: Loaded = { e, s, shown: 0, of: looksOf(map), root: tile, moved: standing(tile, () => t.yards.some((y) => y.model)), inks: [], paint: [], boxes: [], laid: -1, hulls: drawn.hulls.map((h) => ({ ...h, ...roundOf(h.outline), top: -Infinity, far: 0, at: tile.position })), buildings: map.buildings, areas: map.areas, plots: map.plots, posts: drawn.solids.flatMap((o) => (o.kind === 'post' && o.high === LAMP ? [[(o.outline[0][0] + o.outline[2][0]) / 2, (o.outline[0][1] + o.outline[2][1]) / 2] as Point] : [])), held: map.held, free: map.lots.filter((l) => l.made), stand: standsOf(map), tones: tones(map.plots), roads: piece(map.roads, [0, 0]), fun: drawn.fun, crossings: drawn.crossings, cars: [], yards: [], ways: [...map.roads, ...(map.beside ?? [])], shares: drawn.shares, shut: drawn.shut, before: drawn.before, pairs: [], sides: [map.east, map.south], done: false, worked: drawn.worked, by: drawn.by }
+    const t: Loaded = { e, s, shown: 0, of: looksOf(map), root: tile, moved: standing(tile, () => t.yards.some((y) => y.model)), inks: [], paint: [], boxes: [], laid: -1, hulls: drawn.hulls.map((h) => ({ ...h, ...roundOf(h.outline), top: -Infinity, far: 0, at: tile.position })), buildings: map.buildings, areas: map.areas, plots: map.plots, posts: drawn.solids.flatMap((o) => (o.kind === 'post' && o.high === LAMP ? [[(o.outline[0][0] + o.outline[2][0]) / 2, (o.outline[0][1] + o.outline[2][1]) / 2] as Point] : [])), held: map.held, free: map.lots.filter((l) => l.made), stand: standsOf(map), tones: drawn.tones, roads: piece(map.roads, [0, 0]), fun: drawn.fun, crossings: drawn.crossings, cars: [], yards: [], ways: [...map.roads, ...(map.beside ?? [])], shares: drawn.shares, shut: drawn.shut, before: drawn.before, pairs: [], sides: [map.east, map.south], done: false, worked: drawn.worked, by: drawn.by }
     if (e === oe && s === os) [east, south] = [map.east, map.south]
     for (const [what, own] of Object.entries(drawn.flat) as [Exclude<Paint, 'grass'>, Drawn['flat'][Paint]][]) if (own.points.length) {
+      if (!over_) await pause()
+      if (off()) return drop(t)
       const mesh = painted(what, own)
       t.paint.push({ mesh, squares: own.squares, high: new Float64Array(own.squares.length).fill(Infinity), most: NARROW[what] ?? Infinity })
       t.root.add(mesh)
@@ -1037,6 +1055,10 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       if (staged) showTile(e, s, t.shown)
       t.done = true
     }
+    if (!over_) await pause()
+    if (off()) return drop(t)
+    fetching.delete(name)
+    asked.delete(name)
     const [px, pz] = place(e, s)
     t.root.position.set(px, 0, pz)
     t.moved()

@@ -21,6 +21,7 @@ const map = new T.DataTexture(heights, ACROSS, ACROSS, T.RedFormat, T.FloatType)
 map.needsUpdate = true
 /** How steep it is at each of them, up to two feet for one, for whatever is another color there. */
 const steeps = new Uint8Array(ACROSS * ACROSS)
+export const steepness = () => steeps
 const steepMap = new T.DataTexture(steeps, ACROSS, ACROSS, T.RedFormat)
 Object.assign(steepMap, { magFilter: T.LinearFilter, minFilter: T.LinearFilter, needsUpdate: true })
 /** Goes up whenever the land, or what stands in for it under a home, is laid anew: whoever keeps a height asks for it again then. */
@@ -41,6 +42,7 @@ function send([i0, j0, i1, j1]: Box, /** Whether to look at how steep it is as w
     o.t.needsUpdate = true
   }
 }
+function sendSlopes() { sent[1].whole = true; steepMap.clearUpdateRanges(); steepMap.needsUpdate = true }
 /** Where the first of the heights is in the scene. */
 const start = new T.Vector2(-CELL * (ACROSS / 2), -CELL * (ACROSS / 2))
 /** From where, and how far out, the world stands. Further off it is folded up into the ground, under the map that one flies over. */
@@ -187,6 +189,7 @@ export function layLand(x: number, z: number, height: (x: number, z: number) => 
   if (gliding) heights.set(gliding.to)
   gliding = null
   const keep = same && fits ? heights.slice() : null
+  const slopes = fits && Math.abs(di) < ACROSS / 4 && Math.abs(dj) < ACROSS / 4 ? steeps.slice() : null
   start.set(x, z)
   for (let j = 0; j < ACROSS; j++)
     for (let i = 0; i < ACROSS; i++) {
@@ -212,7 +215,26 @@ export function layLand(x: number, z: number, height: (x: number, z: number) => 
     if (most > 0.02) gliding = { from: heights.slice(), to, at: 0, box }
     else heights.set(to)
   }
-  send(ALL)
+  if (!slopes) return send(ALL)
+  // they only color it: those that are known move over, the edge is new, and all of them are looked at again in the next pictures
+  for (let j = 0; j < ACROSS; j++) for (let i = 0; i < ACROSS; i++) {
+    const a = i + di, b = j + dj
+    if (a >= 0 && b >= 0 && a < ACROSS && b < ACROSS) steeps[j * ACROSS + i] = slopes[b * ACROSS + a]
+  }
+  for (const [n, whole] of [[di, (from: number, to: number): Box => [from, 0, to, ACROSS - 1]], [dj, (from: number, to: number): Box => [0, from, ACROSS - 1, to]]] as const)
+    if (n) steepsIn(steeps, heights, ACROSS, ACROSS, n > 0 ? whole(ACROSS - n - 1, ACROSS - 1) : whole(0, -n), 2)
+  send(ALL, false)
+  sendSlopes()
+  unsure = 0
+}
+/** From which row on the slopes are still those of the land before. */
+let unsure = ACROSS
+/** Looks at some more of them. */
+function resteep() {
+  if (unsure >= ACROSS) return
+  for (const began = performance.now(); unsure < ACROSS && performance.now() - began < 1; unsure++) steepsIn(steeps, heights, ACROSS, ACROSS, [0, unsure, ACROSS - 1, unsure], 2)
+  if (unsure < ACROSS) return
+  sendSlopes()
 }
 /** Lays a piece of the land anew, and has it sink or rise to that. now: at once, while nobody looks. */
 export function patchLand([x0, z0, x1, z1]: [number, number, number, number], height: (x: number, z: number) => number, now = false, once?: (x: number, z: number) => boolean) {
@@ -241,6 +263,7 @@ let gliding: { from: Float32Array; to: Float32Array; at: number; /** Only here. 
 let glides = 0
 /** Moves the land on to where better heights have it. */
 export function tickLand(seconds: number) {
+  resteep()
   if (!gliding) return
   gliding.at = Math.min(1, gliding.at + seconds / 1.4)
   const k = gliding.at * gliding.at * (3 - 2 * gliding.at)

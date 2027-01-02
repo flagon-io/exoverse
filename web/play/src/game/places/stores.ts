@@ -14,7 +14,7 @@ import { type ItemId, ITEMS, shopping } from '@/rules/story/money'
 import { ALL_PETS, PETS } from '@/rules/people/pets'
 import { hallOf } from '@/rules/play/bowling'
 import type { Point } from '@/rules/home/plan'
-import { type Around, dice, doorOf, rough, sortedOf } from '@/rules/base/rough'
+import { type Around, dice, doorOf, off as offLine, rough, sortedOf } from '@/rules/base/rough'
 import { type Fixture, furnish, type Store } from '@/rules/things/stores'
 import { roomIn, whyShut } from '@/rules/things/closed'
 import { type Ride, RIDES } from '@/rules/things/vehicles'
@@ -53,6 +53,8 @@ import { scrapped } from '@/scene/things/wares'
 
 /** From how far away the inside is there, until how far, in feet, and how many of them at once. */
 const [CALL, LEAVE, ATONCE] = [380, 520, 3]
+/** In feet a second: whoever goes faster than that is past a shop before it is open, and working one out costs more than a picture has. */
+const PAST = 90
 /** The same for one that is a room in something larger. Its walls are there already, and one only sees into it from close by. */
 const [KEPT_CALL, KEPT_LEAVE] = [200, 260]
 /** How far the wall at the back is from the outside: the shop behind it may have its sign there. */
@@ -248,6 +250,8 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   /** A room behind the front of a building: it is no lump any more, and its doors are open. */
   const openUp = (id: number, on: boolean) => { hollowOut(id, on); hood.openShop(id, on) }
   let [asked, wait, look, asks, gone] = ['', 0, 0, 0, false]
+  /** Where somebody was when one last looked around, and when. */
+  let [was, then] = [hood.where(0, 0), -Infinity]
 
   /** What stands around the buildings of a tile, sorted by where it is, as they are drawn by. */
   const sorts = new WeakMap<Building[], Around>()
@@ -266,7 +270,8 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   /** The one that is right in front of somebody, if any. */
   function shutBy(x: number, z: number): { trade: Trade; id: number; name: string } | null {
     for (const c of hood.charts()) for (const b of c.buildings) {
-      if (!b.trade || b.kind === 'roof' || Math.abs(b.outline[0][0] + c.at[0] - x) > 500 || Math.abs(b.outline[0][1] + c.at[1] - z) > 500 || roomOf(b, c) || !rooms.has(b.id)) continue
+      // its door is in one of its walls
+      if (!b.trade || b.kind === 'roof' || Math.abs(b.outline[0][0] + c.at[0] - x) > 500 || Math.abs(b.outline[0][1] + c.at[1] - z) > 500 || offLine([...b.outline, b.outline[0]], x - c.at[0], z - c.at[1]) > 12 || roomOf(b, c) || !rooms.has(b.id)) continue
       if (!shuts.has(b.id)) { const r = rough(b, c.ways, aroundIn(c)); const f = brandOf(b.trade, signOf(b)) && r.shop; shuts.set(b.id, f ? turned(f.x, f.z, f.turn, [entryOf(f, baysAt(b, r)), 1]) : null) }
       const at = shuts.get(b.id)
       if (at && Math.hypot(at[0] + c.at[0] - x, at[1] + c.at[1] - z) < 6.5) return { trade: b.trade, id: b.id, name: brandOf(b.trade, signOf(b))!.name }
@@ -495,19 +500,24 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
       if ((look -= seconds) < 0) {
         look = 0.5
         errand(eyes)
-        ;[until, late] = [performance.now() + 2, false]
-        shut = streams && !host ? shutBy(eyes.x, eyes.z) : null
+        const now = performance.now()
+        const [x0, z0] = hood.scene(was)
+        const past = Math.hypot(eyes.x - x0, eyes.z - z0) > PAST * Math.min(5, (now - then) / 1000)
+        ;[was, then] = [hood.where(eyes.x, eyes.z), now]
+        // those that are known already still go when one leaves them
+        ;[until, late] = [past ? -Infinity : now + 2, false]
+        shut = streams && !host && !past ? shutBy(eyes.x, eyes.z) : null
         door = doorTo()
         const near = streams ? around(eyes.x, eyes.z, LEAVE) : []
         until = Infinity
-        if (late) look = 0
+        if (late && !past) look = 0
         let moved = false
         const rooms = streams ? kept().map((k) => ({ k, far: Math.hypot(k.s.x - eyes.x, k.s.z - eyes.z) })) : []
         for (const o of [...up.values()]) if (o.kept && !rooms.some((r) => r.k.id === o.id && r.far < KEPT_LEAVE)) drop(o)
         const closest = rooms.filter((r) => r.far < KEPT_CALL && !up.has(r.k.id)).sort((p, q) => p.far - q.far)[0]
         if (closest) keep(closest.k)
         for (const o of [...up.values()]) if (!o.kept && !near.some((n) => n.b.id === o.id)) drop(o), (moved = true)
-        const next = near.find((n) => n.far < CALL && !up.has(n.b.id))
+        const next = past ? undefined : near.find((n) => n.far < CALL && !up.has(n.b.id))
         const many = [...up.values()].filter((o) => !o.kept).length
         if (next && many >= ATONCE) {
           const last = near.filter((n) => up.has(n.b.id)).at(-1)

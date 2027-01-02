@@ -169,7 +169,24 @@ Measured on January 2, 2027, on the same card and screen, under a profiler, twic
 | Walking down a street, the usual one | 7.7, 7.3 | 7.1, 7.0 |
 | Walking, the slowest one in a hundred | 23, 21 | 17, 16 |
 
-**Flying is still slow,** and nothing above changed that much: 10 to 16 ms at 150 feet a second down a street and 17 to 21 at 1,000 feet a second over a city, with the slowest one in a hundred at 35 to 95. All of it is work of the page.
+**Flying** was the slowest thing of all, as the map arrives faster than it can be laid. Nothing of it is the card. What helped:
+
+- **New squares wait in one line** (`engine/base/turns.ts`). They share 3 ms of a picture, or 12 behind the curtain and while the map shifts, however many of them arrive at once.
+- **The worker says what color each lot is,** and no longer the page (`sketch.ts`).
+- **Shops are passed by.** Above 90 feet a second none is planned or furnished (`PAST` in `stores.ts`). Their fronts are there, and they open up once one slows down.
+- **The slopes move along with the land,** instead of being worked out again for all of it. Only the new edges are (`land.ts`).
+- **Heights of the far land** are worked out when somebody asks for them.
+
+In milliseconds, before and after, two runs each in turns, at 3440 by 1440 with the profiler on:
+
+| | Before | After |
+| --- | --- | --- |
+| 150 feet a second down a street, the usual picture | 11.8, 13.0 | 10.0, 10.7 |
+| The slowest one in a hundred | 39, 59 | 30, 30 |
+| 1,000 feet a second over a city, the usual picture | 16.8, 15.9 | 15.1, 11.9 |
+| The slowest one in a hundred | 94, 83 | 42, 31 |
+
+**What still takes long:** the first sound (30 to 60 ms, once), laying the land anew (17 to 20), and a new stranger or car (14 to 18).
 
 To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. `AT_HOME=1` begins at home, and `FLY=150,14` goes 150 feet a second, 14 feet up, which only a host may do. Each run says how many processors other programs kept busy (`others`) and how long the same sum took before and after it (`yard`): with more than 7 of them busy, a picture takes a quarter longer and more. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
 

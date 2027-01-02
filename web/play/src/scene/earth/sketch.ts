@@ -74,7 +74,7 @@ export type Hull = { id: number; outline: number[]; high: number; foot: Point }
 const HIDES = 60
 /** Which part of a block is one house: the first and last of its numbers. */
 export type Share = { block: number; faces: [number, number]; lines: [number, number] }
-export type Drawn = { flat: Record<Paint, { points: Float32Array; index: Uint16Array | Uint32Array; /** Stretches of the index that lie close together. */ squares: Square[] }>; blocks: Mesh[]; /** By the number of the building. */ shares: Map<number, Share>; /** The doors of those one can walk into, which are there while no room is. */ shut: Map<number, Share>; /** What the map has where homes stand, each home's in a block of its own. */ before: { id: string; block: number }[]; solids: Bare[]; cars: Car[]; fun: Fun; bridges: Bridge[]; decks: Deck[]; crossings: Halting[]; /** What its streets do to the land. */ grade: Grade | null; hulls: Hull[] }
+export type Drawn = { /** The color of each plot, by its number. */ tones: number[]; flat: Record<Paint, { points: Float32Array; index: Uint16Array | Uint32Array; /** Stretches of the index that lie close together. */ squares: Square[] }>; blocks: Mesh[]; /** By the number of the building. */ shares: Map<number, Share>; /** The doors of those one can walk into, which are there while no room is. */ shut: Map<number, Share>; /** What the map has where homes stand, each home's in a block of its own. */ before: { id: string; block: number }[]; solids: Bare[]; cars: Car[]; fun: Fun; bridges: Bridge[]; decks: Deck[]; crossings: Halting[]; /** What its streets do to the land. */ grade: Grade | null; hulls: Hull[] }
 
 /** The walls of a building that go around it without a gap. Those one can walk into have a way through, and what is a model or a ruin may have anything. */
 function hullsOf(b: Building, r: Rough): Hull[] {
@@ -1428,7 +1428,7 @@ export function drawTile({ e, s, map, theme, yard: corner, mine, lattice, land: 
     fun,
     bridges,
     decks,
-    crossings: halts,
+    crossings: halts, tones: which,
     grade: done,
     hulls,
   }
