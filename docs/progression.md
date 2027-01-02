@@ -277,7 +277,7 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 | | Episode | Where | Copy | What one does | Who, and what one learns | The picture | About |
 |---|---|---|---|---|---|---|---|
 | 7 | Thin spots | Your own street, then your lab | | Pin pages to each other, three puzzles, three lines home | What everybody has noticed. Something in the wall of the lab clears its throat | Your street at dusk, with a line of light under it | 2 h, over some days |
-| 8 | The good buildings | Your state's capitol, then [the Office in Washington](#the-office-in-washington) (new) | | Step through a closet, get a stamp, and be sent on to head office | The clerk there. All closets of a state lead here, and all states lead to Washington | A dome, from the bottom of its steps. Then nine red towers at dusk | 20 min, 45 with the Office |
+| 8 | The good buildings | Your state's capitol, then [the Office in Washington](#the-office-in-washington) | | Step through a closet, get a stamp, and be sent on to head office | The clerk there. All closets of a state lead here, and all states lead to Washington | A dome, from the bottom of its steps. Then nine red towers at dusk | 45 min |
 | 9 | A very polite burglary | The National Archives, then Independence Hall and the Library of Congress | 9 | A treasure hunt in three quests ([beat by beat](#the-archives-and-mount-rushmore)): a thumb in wax, past a guard by **talking, a guide's cap, or sneaking,** a date for a lock, a swap under the case, pickles and a warm lamp, the gift shop. Then a tower's shadow, and three lenses | The guard. The letter of 1776 was never filed, so no blue door lets you out of the country | One case with light on it, in a round, dark room | 45 min |
 | 10 | Four opinions | Mount Rushmore | 9 | Win an argument with stone through a telescope: three of four have to agree. Light one torch in the hall behind them, find the right counter, file the letter, and **send it back** | Four heads with opinions, a ranger who knows whose hills these are. What you get is a **passport**, and a stamp that says COPY NINE | The mountain from the terrace, in low sun | 25 min |
 | 11 | The tower that stayed | Eiffel Tower | | Pull four tags, talk somebody out of taking it down, tune a receiver | Somebody with a wrench. The tower hears every copy there is, and the hum from inside your lab | From between its feet, straight up | 20 min |
@@ -1309,7 +1309,7 @@ In the order of how much each adds. Everything above it on the list is worth mor
 
 ### The Office in Washington
 
-Asked for by the user on 2027-01-01: *"yes to the DC Office building, but let's put it inside of a building we can actually model so it's really pretty"*, and *"we can have like the real government does a satellite before we go to DC, but we want to experience this at the local government level and then federal, then world."* Which building, and what happens in it, is our proposal. **Not built yet,** and not before the user has said yes to the building.
+Asked for by the user on 2027-01-01: *"yes to the DC Office building, but let's put it inside of a building we can actually model so it's really pretty"*, and *"we can have like the real government does a satellite before we go to DC, but we want to experience this at the local government level and then federal, then world."* The user said yes to the castle the same day, and **it is built**: `rules/story/office.ts` and `officestop.ts` for the words, `CASTLE` in `rules/places/sites.ts` for the rooms, `scene/earth/famous/castle.ts` and `castle-in.ts` for what it looks like, `game/work/hunt.ts` for its doors and its lift.
 
 **The ladder.** Each step is a larger building, and people who know a little more:
 
@@ -1324,18 +1324,22 @@ Asked for by the user on 2027-01-01: *"yes to the DC Office building, but let's 
 
 **Inside, and all of that is made up:** dust sheets and scaffolding in the great hall, and one light on. Behind a sheet that says WET PAINT, a lift.
 
-**Quest `office`,** name *Head office*, in the chapter *The good buildings*, after `capital` and before `burglary`. About 25 minutes, and the number of episodes stays 69:
+**Quest `office`,** name *Head office*, in the chapter *The good buildings*, after `capital` and before `burglary`. It is Tilda's, and the number of episodes stays 69:
 
-1. Pull the lever in your capitol to Washington DC, and walk across from there. The Office has a broom closet in the castle.
-2. Find the one tower of the nine that goes down.
-3. Cross the floor where everybody works. Nobody looks up. Everybody is busy finding out how the gate works, and everybody believes that the next department knows.
-4. **The gate,** in the cellar: a ring of old stone with one lump of blue glass in it, unbroken, the signs around it, and a bell with no address. It was dug up in 1951. They say that they built it. ([Who really left it there](story.md#how-the-gate-got-here) is told in chapter five.)
-5. **Tilda's desk.** A sheet over it, a cup, and eleven years of reports. Under every one of them: *You should not use it for that.* Her picture hangs by the door, for the guards.
-6. Ask about the signs. "Not our department." Head office has one idea: the same signs are on a very old letter. So they send you across the lawn, to the Archives.
+1. Your capitol doesn't know, and sends you on to Washington. Tilda puts a hearing aid in your ear with her in it. She comes along, as her picture hangs by their door.
+2. Six sheets in the great hall, each with a sign. One of them hides the lift.
+3. A corridor, a guard with a cough, and a broom closet. *"Third tile from the left, it squeaks. Wait for the cough."* And, after the camera has clicked: *"And duck."*
+4. **In the closet** she says that she knew about the camera yesterday, and why she didn't say so. Any answer will do, and nobody feels very good about it. She will ask from now on. It is the first crack between the two of you, so nothing here makes it a joke.
+5. A floor where everybody works. Openings sends you to Glass, Glass to Stones, and Stones to Openings. Each has to notice it by themselves.
+6. **The gate,** in the cellar: a ring of old stone with one lump of blue glass in it, unbroken, the signs around it, and a bell with no address. It was dug up in 1951. They say that they built it. ([Who really left it there](story.md#how-the-gate-got-here) is told in chapter five.)
+7. **Tilda's desk.** A sheet over it, a cup, a dried-out plant, and six years of reports. Under every one of them: *You should not use it for that.*
+8. Ask about the signs. "Not our department." Head office has one idea: the same signs were on a slip of paper, across the lawn, behind the Declaration of Independence.
+
+**Still to follow:** `burglary` only has a new first line for this. It is still about a letter that was never filed, and story-3 is about a slip of paper in the back of its frame.
 
 **What it is good for later.** This is where she is taken from our side in chapter four, and one knows the room then. At [the second summit](story.md#two-summits-one-room) the Office carries its gate up out of this cellar.
 
-**How to build it:** outline and heights from the public laser scans and the map, as with the capitols. Outside in `scene/earth/famous/castle.ts`, the rooms in `castle-in.ts`, as the Archives are. The real people and exhibits of the place don't appear, nor its name as anybody's brand: on the map it is called "The red castle on the Mall".
+**How it is built:** the outline is the one that the map has. The heights of its towers are estimates, and nobody has checked them against a survey yet. The real people and exhibits of the place don't appear, nor its name as anybody's brand: on the map it is called "The red castle on the Mall".
 
 ### The Archives and Mount Rushmore
 

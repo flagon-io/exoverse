@@ -89,6 +89,32 @@ export const ARCHIVES: Room[] = [
 /** The lift: two cabins that look the same, so that only the floor has to change. */
 export const LIFT = { x: 98, z: 2, half: 4.6, up: UP - LOW }
 
+// ---------- the red castle on the Mall ----------
+/** How deep the Office lies under it. */
+export const DEEP = -16.5
+/** What hangs in the great hall, each under a sheet of its own. Only one of them hides something: the lift. */
+export const SHEETS = [
+  { id: 'step', board: 'MIND THE STEP', x: -52, z: -27 }, { id: 'touch', board: 'DO NOT TOUCH', x: -52, z: 9 }, { id: 'large', board: 'LARGE', x: -22, z: -27 },
+  { id: 'larger', board: 'LARGER', x: 14, z: -27 }, { id: 'back', board: 'BACK SOON', x: 30, z: 9 }, { id: 'paint', board: 'WET PAINT', x: 58, z: -9 },
+] as const
+/** Where the old gate stands, and the desk in the corner. */
+export const GATE = { x: -93, z: -9, r: 5.2 }
+export const TILDAS: Point = [-74, 9]
+export const CASTLE: Room[] = [
+  room('entry', [-12, 1], [17, 53], LOW, 16, [['n', -10, -1, 12], ['s', -10, -1, 12]], 1),
+  room('hall', [-66, 60], [-34, 16], LOW, 26, [['s', -10, -1, 12], ['e', -13, -5, 8.6]]),
+  room('cabin above', [61, 71], [-14, -4], LOW, 9, [['w', -13, -5, 8.6]], 1),
+  room('cabin below', [61, 71], [-14, -4], DEEP, 9, [['w', -13, -5, 8.6]], 1),
+  room('corridor', [0, 60], [-14, -4], DEEP, 10, [['e', -13, -5, 8.6], ['w', -13, -5, 8.4], ['s', 9, 15, 7.6]], 1),
+  room('closet', [7, 17], [-3, 8], DEEP, 9, [['n', 9, 15, 7.6]], 1),
+  room('floor', [-62, -1], [-34, 16], DEEP, 12, [['e', -13, -5, 8.4], ['w', -13, -5, 8.4]], 1),
+  room('cellar', [-104, -63], [-34, 16], DEEP, 14, [['e', -13, -5, 8.4]], 1),
+]
+/** The same lift again: one that looks the same on both floors. */
+export const CAGE = { x: 66, z: -9, half: 4.6, up: LOW - DEEP }
+/** Where there is no lawn under the castle, as there are rooms. */
+export const CELLARS: Point[] = [[-105.4, -35.6], [72, -35.6], [72, 17.4], [-105.4, 17.4]]
+
 // ---------- Rushmore, inside ----------
 const ring = (x: number, z: number, r: number, n: number, first = 0): Point[] => Array.from({ length: n }, (_, i): Point => { const a = ((i + first) / n) * Math.PI * 2; return [x + Math.cos(a) * r, z + Math.sin(a) * r] })
 const SPANS = 28

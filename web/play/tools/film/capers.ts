@@ -4,11 +4,12 @@ import type { Mark } from '@/rules/earth/landmarks'
 import { daylight, lightAt, frameAt } from '@/scene/light/daylight'
 import { still } from '@/scene/earth/land'
 import { startAlive } from '@/scene/earth/famous/alive'
+import { castleIn } from '@/scene/earth/famous/castle-in'
 import { archivesIn } from '@/scene/earth/famous/archives-in'
 import { startColosseum, lit } from '@/scene/earth/famous/colosseum-live'
 import { libraryIn } from '@/scene/earth/famous/library-in'
 import { recordsIn } from '@/scene/earth/famous/records-in'
-import { HALL } from '@/rules/places/sites'
+import { DEEP, HALL } from '@/rules/places/sites'
 import { drawLandmark, drawPlain } from '@/scene/earth/landmarks'
 import { meshOf, pen } from '@/engine/paint/solid'
 import type { buildSky } from '@/scene/earth/sky'
@@ -85,6 +86,17 @@ export const caperShots = (outside: Outside): Record<string, { seconds: number; 
   'rushmore-talk': { seconds: 6, make: speaking(outside, { from: [-30, 190, 250], to: [10, 190, 230], look: [2, 210, 20], hour: 9, fov: 46, shade: 260 }) },
   'rushmore-side': { seconds: 6, make: place(outside, 'rushmore', { from: [-190, 40, 330], to: [-170, 50, 300], look: [0, 195, 20], hour: 9, fov: 46, shade: 260 }) },
   'rushmore-night': { seconds: 6, make: place(outside, 'rushmore', { from: [-40, 60, 430], to: [0, 60, 420], look: [8, 190, 20], hour: 21, fov: 50 }) },
+  castle: { seconds: 6, make: place(outside, 'castle', { from: [-210, 9, 330], to: [-120, 9, 270], look: [-5, 52, 20], hour: 18.6, turn: 180, fov: 56 }) },
+  'castle-air': { seconds: 6, make: place(outside, 'castle', { from: [230, 190, 330], to: [150, 180, 340], look: [-10, 30, 0], hour: 18, turn: 180, fov: 56 }) },
+  'castle-door': { seconds: 6, make: place(outside, 'castle', { from: [14, 6, 128], to: [-4, 6, 116], look: [-8, 32, 40], hour: 18.6, turn: 180, fov: 70, shade: 200 }) },
+  'castle-back': { seconds: 6, make: place(outside, 'castle', { from: [-160, 30, -280], to: [-120, 30, -260], look: [0, 40, 0], hour: 11, turn: 180, fov: 60 }) },
+  'castle-night': { seconds: 6, make: place(outside, 'castle', { from: [110, 9, 250], to: [60, 9, 230], look: [-5, 56, 30], hour: 21.2, turn: 180, fov: 58 }) },
+  'castle-hall': { seconds: 6, make: within(outside, 'castle', castleIn, { from: [-50, 6.4, -6], to: [-44, 6.4, -8], look: [10, 9, -12], fov: 76 }) },
+  'castle-corridor': { seconds: 6, make: within(outside, 'castle', castleIn, { from: [58, DEEP + 5.8, -9], to: [50, DEEP + 5.8, -9], look: [10, DEEP + 5, -9], fov: 76 }) },
+  'castle-closet': { seconds: 6, make: within(outside, 'castle', castleIn, { from: [12, DEEP + 5.6, -2.4], to: [12.4, DEEP + 5.6, -2.2], look: [12, DEEP + 4.2, 6], fov: 84 }) },
+  'castle-floor': { seconds: 6, make: within(outside, 'castle', castleIn, { from: [-4, DEEP + 5.8, -9], to: [-10, DEEP + 5.8, -9], look: [-40, DEEP + 4, -12], fov: 78 }) },
+  'castle-gate': { seconds: 6, make: within(outside, 'castle', castleIn, { from: [-65, DEEP + 5.8, -8], to: [-70, DEEP + 5.8, -8], look: [-93, DEEP + 6, -8], fov: 76 }) },
+  'castle-desk': { seconds: 6, make: within(outside, 'castle', castleIn, { from: [-79, DEEP + 5.8, 2], to: [-77, DEEP + 5.8, 3], look: [-74, DEEP + 3, 9], fov: 64 }) },
   archives: { seconds: 6, make: place(outside, 'archives', { from: [-150, 9, 300], to: [-96, 9, 262], look: [6, 56, 90], hour: 10, ground: '#8fae62' }) },
   rotunda: { seconds: 6, make: within(outside, 'archives', archivesIn, { from: [13, 27.6, 62], to: [5, 27.6, 48], look: [-2, 41, -8], fov: 72 }) },
   'archives-party': { seconds: 6, make: within(outside, 'archives', archivesIn, { from: [48, 27.4, 62], to: [54, 27.4, 60], look: [84, 29, 38], fov: 72 }) },

@@ -42,6 +42,9 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
     ] },
     { name: 'The good buildings', all: [
       { ask: 'How do I get to the capital?', hints: ['You have seen the way already. It was behind somebody.', 'Go through the blue door behind the counter at your Bureau.'] },
+      { ask: 'The red castle: where is the Office?', hints: ['One of the sheets in the great hall is not there for the dust.', 'Nobody goes near wet paint. Look at the far end of the hall.'] },
+      { ask: 'The guard in the corridor sees me', hints: ['The guard walks up and down, and only looks ahead.', 'Let the guard go by, and get to the closet door while you see their back.'] },
+      { ask: 'Who knows how the gate works?', hints: ['Nobody. The point is to let each of them notice.', 'Ask Openings whether Glass ever told them, Glass whether they have seen the diagrams, and tell Stones that you have just been to Openings.'] },
     ] },
     { name: 'A very polite burglary', all: [
       { ask: 'The archivist won’t take the gloves off', hints: ['They would, if the gloves were about to be ruined.', 'Something at the party melts.', 'Bring the red candle. It makes fine sealing wax.'] },

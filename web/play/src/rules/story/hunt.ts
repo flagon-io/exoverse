@@ -6,9 +6,9 @@ import type { Quest } from './story'
 
 const BURGLARY = 'A very polite burglary'
 export const hunt = (from: string): Quest[] => [
-  { id: 'burglary', chapter: BURGLARY, name: 'Notice to leave', after: ['capital'], from,
+  { id: 'burglary', chapter: BURGLARY, name: 'Notice to leave', after: ['office'], from,
     say: 'Head office has read the Declaration of Independence. It says that you are leaving. Nobody ever filed it, so no blue door will let you out of the country.',
-    hello: ['You would like to go abroad. I would like that too. The door says no.', 'It is a matter of paperwork. In 1776 your people wrote to say that they are leaving. It is a very good letter. It was never filed, and nobody who hasn’t left can go abroad. So on paper you are all still in 1776.', 'We only need the original for a moment. It is in Washington, in a glass case, and tonight there is a party next to it. Here is a copy, from our machine. The machine makes the s look like an f. Nobody will notice, they did that too.', 'Every blue door has a tour on it now. Head office pays. Please be polite.'],
+    hello: ['Behind the Declaration of Independence, says head office? Then you need it off the wall. That is good, because we need it as well.', 'You would like to go abroad one day. I would like that too. The door says no.', 'It is a matter of paperwork. In 1776 your people wrote to say that they are leaving. It is a very good letter. It was never filed, and nobody who hasn’t left can go abroad. So on paper you are all still in 1776.', 'We only need the original for a moment. It is in Washington, in a glass case, and tonight there is a party next to it. Here is a copy, from our machine. The machine makes the s look like an f. Nobody will notice, they did that too.', 'Every blue door has a tour on it now. Head office pays. Please be polite.'],
     steps: [
       { say: 'Take the tour from any blue door, to the National Archives in Washington', on: ['visit:archives'], then: 'It is a temple for paper, and tonight somebody has put candles in it' },
       { say: 'Go up the steps, and read what it says next to the case in the round room', on: ['case:look'], then: 'So it goes down at night. Then so do you' },

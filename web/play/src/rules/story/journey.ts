@@ -4,6 +4,7 @@
  */
 import { concern, type Hall, TILDA_HEARS } from './assembly'
 import { hunt } from './hunt'
+import { OFFICE } from './office'
 import type { Quest } from './story'
 import { holders, MESS, type Place, PLACE_OF } from './trail'
 
@@ -110,6 +111,7 @@ const TRAIL: Quest[] = [
     ], pays: { cash: 300, tank: { charge: 2 } } },
 ].filter((q) => !(q.id in PLACE_OF) || BUILT[PLACE_OF[q.id]])
 export const WORLD: Quest[] = [
+  OFFICE,
   // the hunt for the letter: burglary, shadow, lenses, hall
   ...hunt(CLERK),
   ...TRAIL.flatMap((q, i) => [{ ...q, after: q.id === 'pin' ? TRAIL.slice(0, i).map((o) => o.id) : [TRAIL[i - 1]?.id ?? 'hall'] }, ...(q.id === 'row' ? BLACK : [])]),

@@ -10,6 +10,7 @@ import { DOWNSTOP } from './downstop'
 import { eightyStops } from './eightystop'
 import { WARD_STOP } from './wardstop'
 import { HUNT } from './huntstops'
+import { CASTLE_STOP } from './officestop'
 import { at as spot, DEEP, FLOOR, GATES as ARCHES, roman, SEATS } from '../places/colosseum'
 import { BUILT } from './journey'
 import { MAROS } from './cavestop'
@@ -98,6 +99,7 @@ export const ARENA = {
 }
 export const STOPS: Stop[] = [
   // the hunt for the letter: see huntstops.ts
+  CASTLE_STOP,
   ...HUNT,
   {
     on: { mark: 'eiffel' }, quest: 'tower', name: 'Paris: the Eiffel Tower', say: 'Temporary since 1889',

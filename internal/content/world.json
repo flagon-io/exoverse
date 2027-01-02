@@ -6445,6 +6445,50 @@
    "stays": true
   },
   {
+   "id": "castle",
+   "name": "The red castle on the Mall",
+   "lat": 38.8888,
+   "lon": -77.026,
+   "turn": 180,
+   "clear": [
+    [
+     -150,
+     0,
+     100
+    ],
+    [
+     -50,
+     0,
+     95
+    ],
+    [
+     0,
+     0,
+     100
+    ],
+    [
+     50,
+     0,
+     95
+    ],
+    [
+     150,
+     0,
+     95
+    ],
+    [
+     -5,
+     110,
+     60
+    ]
+   ],
+   "pad": [
+    245,
+    130
+   ],
+   "stays": true
+  },
+  {
    "id": "independence",
    "name": "Independence Hall",
    "lat": 39.94889,

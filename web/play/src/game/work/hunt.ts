@@ -1,16 +1,17 @@
 /**
- * What the hunt (rules/story/hunt.ts) needs on top of what every stop has: the rooms inside of the four places, doors that open when one has got
+ * What the hunt (rules/story/hunt.ts) needs on top of what every stop has: the rooms inside of its four places and of head office, doors that open when one has got
  * that far, a lift, torches, flags, and the small things that lie on tables there.
  */
 import * as T from 'three'
 import { inside, rect } from '@/rules/home/house'
 import type { Mark } from '@/rules/earth/landmarks'
 import type { Point } from '@/rules/home/plan'
-import { ARCHIVES, HALL, LIBRARY, LIFT, RECORDS, TORCHES, UP } from '@/rules/places/sites'
+import { ARCHIVES, CAGE, CASTLE, DEEP, HALL, LIBRARY, LIFT, RECORDS, TORCHES, UP } from '@/rules/places/sites'
 import type { Kind, Prop } from '@/rules/story/stops'
 import { addGround, type Bare, dropLot, moveLot } from '@/rules/play/walk'
 import { daylight } from '@/scene/light/daylight'
 import { archivesIn } from '@/scene/earth/famous/archives-in'
+import { castleIn } from '@/scene/earth/famous/castle-in'
 import { libraryIn } from '@/scene/earth/famous/library-in'
 import { caveSet } from '@/scene/earth/famous/cave-in'
 import { pharosSet } from '@/scene/earth/famous/pharos-in'
@@ -162,7 +163,7 @@ export function buildSet(mark: Mark): Set | null {
   if (mark === 'concern') return assemblySet()
   if (mark === 'maros') return caveSet()
   if (mark === 'pharos') return pharosSet()
-  if (mark !== 'archives' && mark !== 'rushmore' && mark !== 'library') return null
+  if (mark !== 'archives' && mark !== 'rushmore' && mark !== 'library' && mark !== 'castle') return null
   const root = new T.Group()
   const id = `hunt ${++made}`
   const doors: Door[] = []
@@ -177,6 +178,24 @@ export function buildSet(mark: Mark): Set | null {
   let ride: { t: number; by: number; done: boolean } | null = null
   const own: Set['own'] = []
   const ticks: Set['tick'][] = []
+  /** A lift of two cabins that look the same: the buttons in them, and what happens once one is pressed. */
+  const lift = mark === 'castle' ? { ...CAGE, low: DEEP } : { ...LIFT, low: 0.5 }
+  const lifts = () => {
+    for (const [n, y] of [['up', lift.low + lift.up], ['down', lift.low]] as const) {
+      own.push({ id: `lift ${n}`, name: 'A button in the lift', hint: n === 'up' ? 'E to go down' : 'E to go up', x: lift.x + 4, z: lift.z + 2, y })
+      const pad = put(thing((s) => { box(s, 0, 3.6, 0, 0.3, 1.6, 1, '#c4ccd2'); for (const v of [4, 4.6]) s.add(new T.CylinderGeometry(0.2, 0.2, 0.16, 12).rotateZ(PI / 2).translate(-0.2, v, 0), paint('#ffd84a'), 40) }), lift.x + 4.8, y, lift.z + 2)
+      lamplit(pad)
+      root.add(pad)
+    }
+    ticks.push((h, seconds, sounds) => {
+      if (!ride) return
+      const was = ride.t
+      ride.t += seconds
+      if (Math.floor(ride.t * 2.4) !== Math.floor(was * 2.4)) sounds.hum()
+      if (!ride.done && ride.t > 2) { ride.done = true; if (Math.abs(h.me.x - lift.x) < 5.4 && Math.abs(h.me.z - lift.z) < 5.4) h.ride(ride.by) }
+      if (ride.t > 3.6) ride = null, sounds.bell()
+    })
+  }
   let rooms = [] as { outline: Point[]; y: number; high: number }[]
   if (mark === 'archives') {
     const o = archivesIn()
@@ -186,17 +205,24 @@ export function buildSet(mark: Mark): Set | null {
     door('staff', 63, 20, 6, 0.6, UP, 8.4, flat(6, 8.4, 0.6, '#6b4632', '#7d5540'), (h) => h.past('case:talk'))
     door('lab', 0, 6, 8, 0.8, 0.5, 8.6, flat(8, 8.6, 0.8, '#8f9aa0', '#c9542f', true), (h) => h.past('case:code'))
     for (const [n, y] of [['above', UP], ['below', 0.5]] as const) door(`lift ${n}`, LIFT.x, 7.5, 8, 0.5, y, 8.6, flat(8, 8.6, 0.5, '#b9c4c8', '#8f9aa0', true), () => !ride)
-    for (const [n, y] of [['up', UP], ['down', 0.5]] as const) own.push({ id: `lift ${n}`, name: 'A button in the lift', hint: n === 'up' ? 'E to go down' : 'E to go up', x: 102, z: 4, y })
-    const pad = (y: number) => put(thing((s) => { box(s, 0, 3.6, 0, 0.3, 1.6, 1, '#c4ccd2'); for (const v of [4, 4.6]) s.add(new T.CylinderGeometry(0.2, 0.2, 0.16, 12).rotateZ(PI / 2).translate(-0.2, v, 0), paint('#ffd84a'), 40) }), 102.8, y, 4)
-    for (const y of [UP, 0.5]) { const p = pad(y); lamplit(p); root.add(p) }
-    ticks.push((h, seconds, sounds) => {
-      if (!ride) return
-      const was = ride.t
-      ride.t += seconds
-      if (Math.floor(ride.t * 2.4) !== Math.floor(was * 2.4)) sounds.hum()
-      if (!ride.done && ride.t > 2) { ride.done = true; if (Math.abs(h.me.x - LIFT.x) < 5.4 && h.me.z > -3.4 && h.me.z < 7.4) h.ride(ride.by) }
-      if (ride.t > 3.6) ride = null, sounds.bell()
-    })
+    lifts()
+  } else if (mark === 'castle') {
+    const o = castleIn()
+    add(o.stage)
+    solids.push(...o.solids)
+    rooms = CASTLE
+    lifts()
+    /** In a wall that looks to the left and to the right. */
+    const across = (look: T.Group) => { look.rotation.y = PI / 2; return new T.Group().add(look) }
+    for (const [n, y] of [['above', lift.low + lift.up], ['below', lift.low]] as const) door(`lift ${n}`, 60.6, lift.z, 0.5, 8, y, 8.6, across(flat(8, 8.6, 0.5, '#b9c4c8', '#8f9aa0', true)), () => !ride)
+    // a sheet hangs in front of it, with a sign that has kept everybody away since 1951
+    const sheet = thing((s) => { for (let i = 0; i < 10; i++) box(s, -4.5 + i, 0.1, i % 2 ? 0.16 : -0.1, 1.04, 11, 0.4, i % 2 ? '#f1e9da' : '#ddd3c2'); box(s, 0, 11, 0, 10.6, 0.4, 0.7, '#8a6a4a') })
+    sheet.add(put(board('WET PAINT', 1.1, '#fff6e2', '#b3322a'), 0, 5.6, 0.5))
+    sheet.rotation.y = -PI / 2
+    door('paint', 58.9, lift.z, 0.8, 10, 0.5, 11, new T.Group().add(sheet), (h) => h.past('office:paint'))
+    door('closet', 12, -3.5, 6, 0.6, DEEP, 7.6, flat(6, 7.6, 0.6, '#7d5540', '#8f6650'), (h) => h.past('office:past'))
+    door('floor', -0.5, -9, 0.6, 8, DEEP, 8.4, across(flat(8, 8.4, 0.6, '#8f9aa0', '#3f7fd0', true)), (h) => h.past('office:sorry'))
+    door('gate', -62.5, -9, 0.6, 8, DEEP, 8.4, across(flat(8, 8.4, 0.6, '#6b5d5a', '#d9a441', true)), (h) => h.past('office:ask'))
   } else if (mark === 'library') {
     const o = libraryIn()
     add(o.stage)
@@ -268,11 +294,11 @@ export function buildSet(mark: Mark): Set | null {
     root, own,
     use(what) {
       if (!own.some((o) => o.id === what)) return false
-      ride ??= { t: 0, by: what === 'lift up' ? -LIFT.up : LIFT.up, done: false }
+      ride ??= { t: 0, by: what === 'lift up' ? -lift.up : lift.up, done: false }
       return true
     },
     within: (x, z, y) => rooms.some((r) => y > r.y - 1.5 && y < r.y + r.high && inside(r.outline, x, z)),
-    via: (from, to) => (mark === 'archives' && Math.abs(from - to) > 9 && (from > 9 || to > 9) ? [LIFT.x, LIFT.z] : null),
+    via: (from, to) => ((mark === 'archives' || mark === 'castle') && Math.abs(from - to) > 9 ? [lift.x, lift.z] : null),
     tick(h, seconds, sounds) {
       INDOORS.indoorsWarm.value = 0.22 + 0.46 * daylight().dark
       root.position.y = h.ground

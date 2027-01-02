@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { HUNT } from '@/rules/story/huntstops'
+import { CASTLE_STOP } from '@/rules/story/officestop'
 import type { Mark } from '@/rules/earth/landmarks'
 import type { Point } from '@/rules/home/plan'
-import { BRICKS, HALL, HOURS, LIFT, SECTIONS, shadowOf, thatDay, THIRTEEN, TOWER, UP, VAULT } from '@/rules/places/sites'
+import { BRICKS, CAGE, CELLARS, DEEP, HALL, HOURS, LIFT, SECTIONS, shadowOf, thatDay, THIRTEEN, TOWER, UP, VAULT } from '@/rules/places/sites'
 import { addGround, type Bare, dropLot, startWalk, walk, type Walker } from '@/rules/play/walk'
 import { archivesIn } from '@/scene/earth/famous/archives-in'
+import { castleIn } from '@/scene/earth/famous/castle-in'
 import { libraryIn } from '@/scene/earth/famous/library-in'
 import { recordsIn } from '@/scene/earth/famous/records-in'
 import { drawLandmark } from '@/scene/earth/landmarks'
@@ -12,12 +14,12 @@ import { drawLandmark } from '@/scene/earth/landmarks'
 /** Out at sea, where nothing else stands. */
 const SPOT = { x: 9000, z: 9000, turn: 0 }
 const still = { forward: 0, right: 0, yaw: 0, run: false, jump: false }
-const INSIDE: Partial<Record<Mark, () => Bare[]>> = { archives: () => archivesIn().solids, library: () => libraryIn().solids, rushmore: () => recordsIn().solids }
+const INSIDE: Partial<Record<Mark, () => Bare[]>> = { archives: () => archivesIn().solids, library: () => libraryIn().solids, rushmore: () => recordsIn().solids, castle: () => castleIn().solids }
 let up: string[] = []
 beforeEach(() => void (up = []))
 afterEach(() => up.forEach(dropLot))
 async function stand(mark: Mark) {
-  for (const [name, all] of [['outside', (await drawLandmark(mark)).solids], ['inside', INSIDE[mark]?.() ?? []]] as const) addGround(name, all, SPOT), up.push(name)
+  for (const [name, all] of [['outside', (await drawLandmark(mark)).solids], ['inside', INSIDE[mark]?.() ?? []]] as const) addGround(name, all, SPOT, mark === 'castle' ? { open: CELLARS, under: [] } : undefined), up.push(name)
 }
 const from = ([x, z]: Point, y = 0): Walker => ({ ...startWalk(), x: SPOT.x + x, z: SPOT.z + z, y, vx: 0, vy: 0, vz: 0 })
 /** Walks in straight lines, as somebody would who knows the way, and fails if anything is in it. */
@@ -32,7 +34,7 @@ function go(w: Walker, points: Point[], near = 1.5) {
   }
   return w
 }
-const stop = (mark: Mark) => HUNT.find((s) => 'mark' in s.on && s.on.mark === mark)!
+const stop = (mark: Mark) => [...HUNT, CASTLE_STOP].find((s) => 'mark' in s.on && s.on.mark === mark)!
 /** Close enough to use it: nine feet. */
 const reaches = (w: Walker, mark: Mark, id: string) => { const p = [...stop(mark).props, ...stop(mark).folk].find((o) => o.id === id)!; expect([id, Math.hypot(w.x - SPOT.x - p.x, w.z - SPOT.z - p.z) < 9, Math.abs(w.y - (p.y ?? 0)) < 4.5]).toEqual([id, true, true]) }
 
@@ -56,6 +58,47 @@ it('lets one walk through the whole burglary, up the steps and out through the s
   go(w, [[-117, 78], [-119.5, 100], [-119.5, 118], [-119, 180]])
   expect(w.y).toBeLessThan(1)
 })
+it('leads through the castle: behind the paint, down, past the guard, through the floor and to the gate', async () => {
+  await stand('castle')
+  const w = go(from(stop('castle').land!), [[-5.5, 80], [-5.5, 10], [-4, -9]])
+  expect(w.y).toBeCloseTo(0.5, 0)
+  for (const [id, spots] of [['step', [[-42, -9], [-51, -20]]], ['touch', [[-43, -9], [-51, 2]]], ['large', [[-19, -9], [-19, -19]]], ['larger', [[13, -9], [14, -19]]], ['back', [[20, -9], [29, 2]]], ['paint', [[43, -9], [55, -9]]]] as [string, Point[]][]) go(w, spots, 2.2), reaches(w, 'castle', id), go(w, [[spots[0][0], -9]], 2.2)
+  go(w, [[CAGE.x, CAGE.z]])
+  expect(w.y).toBeCloseTo(0.5, 0)
+  w.y -= CAGE.up
+  go(w, [[40, -9]])
+  expect(w.y).toBeCloseTo(DEEP, 0)
+  go(w, [[12, -8]]), reaches(w, 'castle', 'closet')
+  go(w, [[12, 3.4]]), reaches(w, 'castle', 'ear')
+  go(w, [[12, -8], [-10, -9], [-14, -14.5]]), reaches(w, 'castle', 'openings')
+  go(w, [[-33, -9], [-33, -2.8]]), reaches(w, 'castle', 'glassworks')
+  go(w, [[-52, -9], [-52, -14.5]]), reaches(w, 'castle', 'stones')
+  go(w, [[-55, -9], [-70, -9], [-82, -9], [-87, -4]]), reaches(w, 'castle', 'glass')
+  go(w, [[-87, -14]]), reaches(w, 'castle', 'signs')
+  go(w, [[-83, -4]]), reaches(w, 'castle', 'bell')
+  go(w, [[-74, 4]])
+  for (const id of ['cup', 'plant', 'reports']) reaches(w, 'castle', id)
+  go(w, [[-81, 11], [-92, 9]]), reaches(w, 'castle', 'head')
+})
+it('has a floor under every step of the castle, also in its doorways, for whoever wanders about', async () => {
+  await stand('castle')
+  let seed = 7
+  const dice = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const out: string[] = []
+  for (const seconds of [1 / 60, 1 / 10])
+    for (const [x, z, y] of [[66, -9, DEEP], [30, -9, DEEP], [12, 2, DEEP], [-3, -9, DEEP], [-33, -9, DEEP], [-58, -9, DEEP], [-75, -9, DEEP], [66, -9, 0.5], [55, -9, 0.5], [-5, 30, 0.5]])
+      for (let k = 0; k < 12; k++) {
+        const w = from([x, z], y)
+        let yaw = dice() * 2 * Math.PI
+        for (let t = 0; t < 25; t += seconds) {
+          if (dice() < seconds / 2.5) yaw = dice() * 2 * Math.PI
+          walk(w, { ...still, forward: 1, yaw, run: k % 2 > 0, jump: k % 4 > 1 && dice() < seconds }, seconds)
+          // half a foot lower is the lawn, for whoever finds the way out
+          if (w.y < y - 0.9) { out.push(`from ${x}, ${z}: ${(w.x - SPOT.x).toFixed(1)}, ${w.y.toFixed(1)}, ${(w.z - SPOT.z).toFixed(1)}`); break }
+        }
+      }
+  expect(out).toEqual([])
+}, 30000)
 it('has a tower whose shadow says the hour, on five stones that one can tell apart', async () => {
   const at = HOURS.map((h) => BRICKS[h])
   at.forEach((a, i) => at.slice(i + 1).forEach((b) => expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeGreaterThan(40)))
