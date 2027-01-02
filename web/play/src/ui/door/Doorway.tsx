@@ -185,19 +185,28 @@ const goodbye = (search: string) => {
   return Number(until) ? `Your account is deleted, and goes for good on ${new Date(Number(until)).toLocaleDateString(undefined, { day: 'numeric', month: 'long' })}. Sign in before then, and everything stays.` : 'Your account is gone, with everything in it.'
 }
 /** Whoever comes in is told that they had deleted their account, if they had. */
-type Came = { say?: string } | undefined
+type Came = { say?: string; /** Their password doesn't count any more, and a letter is on its way to choose another with. */ letter?: true } | undefined
 
 export function SignIn() {
   const out = useSyncExternalStore(never, () => new URLSearchParams(location.search).has('out'), () => false)
   const bye = useSyncExternalStore(never, () => goodbye(location.search), () => '')
   const [back, setBack] = useState('')
+  const [letter, setLetter] = useState(false)
   if (back) return <Read title="Welcome back" say={back} on={() => enter(behind('invite'))} />
+  if (letter)
+    return (
+      <>
+        <h1>Look at your mail</h1>
+        <p role="status">Your password doesn’t count any more. We’ve sent a link to the address of your account, to choose another. It works for an hour. Nothing there? Look in the spam.</p>
+        <p className="aside"><button type="button" onClick={() => setLetter(false)}>Back to sign in</button></p>
+      </>
+    )
   return (
     <>
       <Ways />
       {out && <p role="status">You were signed out everywhere. If you may come back, sign in again. If not, it says why.</p>}
       {bye && <p role="status">{bye}</p>}
-      <Form go="Sign in" busy="Signing in…" onSend={(f) => call<Came>('POST', '/api/signin', { who: f.who, password: f.password }).then((r) => (r?.say ? setBack(r.say) : enter(behind('invite'))))}>
+      <Form go="Sign in" busy="Signing in…" onSend={(f) => call<Came>('POST', '/api/signin', { who: f.who, password: f.password }).then((r) => (r?.letter ? setLetter(true) : r?.say ? setBack(r.say) : enter(behind('invite'))))}>
         {(wrong) => <>
           <Field label="Username or email" type="text" name="who" required autoFocus autoComplete="username" wrong={wrong.who} />
           <Field label="Password" type="password" name="password" data-secret="" required autoComplete="current-password" wrong={wrong.password} aside={<Link className="forgot" href="/password_reset">Forgot password?</Link>} />
@@ -302,6 +311,20 @@ export function Reset() {
         {(wrong) => <Field label="New password" hint="At least 10 characters. Every other browser is signed out" type="password" name="password" data-secret="" required autoFocus minLength={10} autoComplete="new-password" wrong={wrong.password} />}
       </Form>
       <Aside to="/password_reset">Send me another link</Aside>
+    </>
+  )
+}
+
+/** For whoever is in with a password that doesn't count any more: nothing else goes before they have chosen another. */
+export function Renew() {
+  return (
+    <>
+      <h1>Choose a new password</h1>
+      <p>The one you came in with was good for this, and for nothing else.</p>
+      <Form go="Save and go on" busy="Saving…" onSend={(f) => call('POST', '/api/me/password', { password: f.password }).then(() => location.reload())}>
+        {(wrong) => <Field label="New password" hint="At least 10 characters. A few words in a row make a good one" type="password" name="password" data-secret="" required autoFocus minLength={10} autoComplete="new-password" wrong={wrong.password} />}
+      </Form>
+      <p className="aside"><button type="button" onClick={() => void call('POST', '/api/signout').then(() => location.assign('/login'))}>Sign out</button></p>
     </>
   )
 }

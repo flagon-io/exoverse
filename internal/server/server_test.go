@@ -216,7 +216,20 @@ type somebody struct {
 func (p *place) enter(name string) *somebody {
 	p.t.Helper()
 	ctx := context.Background()
-	a, err := p.app.who.Add(ctx, name)
+	host, err := p.app.who.Host(ctx)
+	if err != nil {
+		p.t.Fatal(err)
+	}
+	var a *accounts.Account
+	if host != nil || p.app.cfg.Admin != "" {
+		a, err = p.app.who.Add(ctx, name)
+	} else if a, _, err = p.app.who.Make(ctx, accounts.Making{Name: name, Email: "first@example.com", Host: true}); err == nil {
+		// as if they had chosen their password long ago, and came by a link
+		_, err = p.app.db.Q(ctx).Exec(ctx, "UPDATE accounts.accounts SET aged = true, renew = false WHERE id = $1", a.ID)
+		if err == nil {
+			_, err = p.app.db.Q(ctx).Exec(ctx, "DELETE FROM accounts.logins WHERE account = $1", a.ID)
+		}
+	}
 	if err != nil {
 		p.t.Fatal(err)
 	}
@@ -501,8 +514,12 @@ func TestSomebodyMakesAnAccountAndLosesThePassword(t *testing.T) {
 	as(up("ADA", "other@example.com", word), http.StatusConflict)
 	var me Me
 	ada.ask(http.StatusOK, "GET", "/api/me", nil, &me)
-	if me.Name != "Ada" || me.Email != "Ada@example.com" || me.Confirmed || !me.Host {
+	if me.Name != "Ada" || me.Email != "Ada@example.com" || me.Confirmed || me.Host {
 		t.Errorf("she is %+v", me)
+	}
+	// being the first makes nobody the host, so that is done for her
+	if _, err := p.app.db.Q(t.Context()).Exec(t.Context(), "UPDATE accounts.accounts SET host = true WHERE id = $1", me.ID); err != nil {
+		t.Fatal(err)
 	}
 	first := code("confirm")
 	as(p.post("/api/email/confirm", map[string]string{"code": first}), http.StatusNoContent)

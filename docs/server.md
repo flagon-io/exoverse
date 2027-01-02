@@ -48,7 +48,7 @@ fly secrets set -a exoverse-www CONTACT_EMAIL=...
 fly deploy --ha=false --config .deploy/fly/www/fly.toml
 ```
 
-`--ha=false` starts one of each, and not two. Then the first way in, which works once and makes whoever opens it the host: `fly ssh console -a exoverse -C "exoverse pair"`. Or, with a mail server, open `/signup` with the address in `ADMIN_EMAIL`. Nobody else gets in without an invitation.
+`--ha=false` starts one of each, and not two. Then make yourself the host: `fly ssh console -a exoverse -C "exoverse account <name> --email <address> --host"` prints a password, and whoever signs in with it chooses their own before anything else ([more](#a-new-password-first)). Or, with a mail server, open `/signup` with the address in `ADMIN_EMAIL`. Nobody else gets in without an invitation.
 
 *Cloudflare* stands in front of all four names, with its proxy on and SSL/TLS set to Full (strict). Fly can't see then that a name is ours, so each has a TXT record `_fly-ownership.<name>`, and those below the domain a CNAME `_acme-challenge.<name>`, never proxied, for the certificate; `fly certs setup <name>` says what goes in them. Lines that stay open say something every 20 seconds, and Cloudflare hangs up after 100 of silence. Whatever keeps robots out there has to let `mcp.` alone, as everybody who asks there is one.
 
@@ -133,7 +133,7 @@ Everything is an environment variable, read once and checked when it starts (`in
 | `BUCKET_NAME`, `AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` | An object storage that speaks S3, for [what servers share](#what-servers-share). The names are those that `fly storage create` sets. Without `BUCKET_NAME` all of it is in `DATA_DIR` |
 | `EXOVERSE_CLIENT` | The folder the client was built into, `web/play/out`, or the address of its development server |
 | `OPEN` | `true` lets strangers make an account without an invitation. Without it sign-ups are closed for everybody but whoever `ADMIN_EMAIL` names |
-| `ADMIN_EMAIL` | Who runs this world. Whoever makes an account with this address becomes the host once they open the letter in the browser they are signed in with, or choose a new password by mail. Without it the first account is the host: set it before a server is open to strangers. The host is always [an admin](#admins) |
+| `ADMIN_EMAIL` | Who runs this world. Whoever makes an account with this address becomes the host once they open the letter in the browser they are signed in with, or choose a new password by mail. Without it the host is made at the terminal: `exoverse account <name> --email <address> --host`. Nobody is the host by being the first. The host is always [an admin](#admins) |
 | `HOMES_IN` | Where homes may stand: `us`, the default, or `anywhere`. Homes that stand already stay, and everybody may travel everywhere ([the rule](homes.md#where-homes-may-stand)) |
 | `SMTP_URL`, `MAIL_FROM` | `smtp://name:password@host:587`, and who letters are from: without a word about it, `noreply` at the host of `PUBLIC_URL`. Without a mail server they are printed where the server runs |
 | `CLIENT_IP_HEADER` | Where the proxy in front says who asks, like `Fly-Client-IP`. Only one that the proxy always writes itself. Cloudflare in front of it needs no setting: what comes from its addresses is counted by who it says asked (`internal/web/cloudflare.go`) |
@@ -218,6 +218,15 @@ Accounts are for people of 13 and older (`internal/accounts/age.go`, `internal/s
 
 This is what the game does, and not a statement on what any law asks for.
 
+### A new password first
+
+A password can stop counting: because it was made at the terminal, or because others may know it (`internal/accounts/renew.go`, `internal/server/renew_test.go`). Until somebody has chosen another, the server answers nothing but that, signing out, and their name. It goes before the question about their age.
+
+- **At the terminal:** `exoverse account <name> --email <address>` makes an account, with `--host` or `--admin` for who looks after the world, and prints a password once. If there is one by that name it gets a new password and keeps everything else, which is also the way back in for a host without mail. There is only ever one host, so `--host` takes it from whoever was.
+- **In [the console](sudo.md#what-is-in-it):** for one player, or for everybody after something went wrong. It signs them out of every browser and app. An admin can ask it of players, and only the host of admins and of everybody.
+- **Whoever knows the old password must not be the one who chooses.** Where an address is confirmed and there is a mail server, signing in with the old one opens nothing and has a letter go to that address, whose link leads to a new one. Only without that one chooses right after signing in. The same password isn't taken again.
+- **Whoever only came by a link** has no password, and stays in.
+
 ### What a server says about itself
 
 `GET /api/server` is for whoever looks for a server to join, on any site and without an account (`internal/server/about.go`):
@@ -232,7 +241,7 @@ The list of servers, a window over the door, reads it from each server in it (`u
 
 ### Admins
 
-The host is whoever `ADMIN_EMAIL` names, always an admin, and nobody can take that away. Admins make others admins, and are checked on every command, never by what the browser says (`internal/accounts/admins.go`, `internal/social/commands.go`).
+The host is whoever was [made so at the terminal](#a-new-password-first), or whoever `ADMIN_EMAIL` names, always an admin, and nobody can take that away. Admins make others admins, and are checked on every command, never by what the browser says (`internal/accounts/admins.go`, `internal/social/commands.go`).
 
 | In the chat | What |
 | --- | --- |

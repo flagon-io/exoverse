@@ -9,7 +9,9 @@ import { One } from './Reports'
 
 const Marks = ({ of: p }: { of: Entry }) => <>{(p.host || p.admin) && <small className="mark">{p.host ? 'Host' : 'Admin'}</small>}{p.banned && <small className="mark bad">Banned</small>}</>
 
-export function Players({ find, setFind }: { find: string; setFind: (v: string) => void }) {
+export function Players({ host, find, setFind }: { /** Whoever looks at it is the host. */ host: boolean; find: string; setFind: (v: string) => void }) {
+  const [sure, setSure] = useState('')
+  const [done, setDone] = useState('')
   const [asked, setAsked] = useState(find)
   useEffect(() => { const t = setTimeout(() => setAsked(find), 250); return () => clearTimeout(t) }, [find])
   const { all, more, busy, error, next } = useList<Entry>((have) => call('POST', '/api/players', { find: asked, skip: have.length }), asked)
@@ -25,13 +27,23 @@ export function Players({ find, setFind }: { find: string; setFind: (v: string) 
         </table>
       ) : <p className="empty">Nobody goes by that.</p>)}
       {more && <button disabled={busy} onClick={next}>More of them</button>}
+      {host && <>
+        <h2>If passwords got out</h2>
+        <p>Everybody who has a password is signed out everywhere, you too, and has to choose a new one before they can do anything. Nothing of theirs is lost. Whoever only came by a link has none, and stays in.</p>
+        <div className="deeds">
+          <Act grave name="Make everybody change their password" go="Sign everybody out" path="/api/renew" body={{ sure: sure.trim().toLowerCase() }} then={() => { setSure(''); setDone('Done. Everybody has to choose a new password') }}>
+            <label>Type “everybody” if you mean it<input type="text" autoComplete="off" value={sure} onChange={(e) => setSure(e.target.value)} /></label>
+          </Act>
+        </div>
+        <p className="done" role="status">{done}</p>
+      </>}
     </>
   )
 }
 
 const LONG = [['1h', 'An hour'], ['1d', 'A day'], ['7d', 'A week'], ['30d', 'A month'], ['forever', 'Until you let them in']] as const
 
-export function Player({ id, changed }: { id: string; changed: () => Promise<void> }) {
+export function Player({ id, host, changed }: { id: string; /** Whoever looks at it is the host. */ host: boolean; changed: () => Promise<void> }) {
   const at = `/api/players/${id}`
   const { data: p, error, load } = useAsked<Person>(at)
   const [long, setLong] = useState<string>('1d')
@@ -52,10 +64,14 @@ export function Player({ id, changed }: { id: string; changed: () => Promise<voi
         ['Email', p.email ? <>{p.email}{!p.confirmed && ' (not confirmed)'}</> : 'None. They came by a link'],
         ['Here since', day(p.since)],
         ['Last seen', p.seen ? ago(p.seen) : 'Signed out'],
+        ...(p.renew ? [['Password', 'Has to choose a new one'] as [string, string]] : []),
         ['Signed in with', p.browsers === 1 ? '1 browser' : `${p.browsers} browsers`],
       ]} />
       <div className="deeds">
         {p.login && <Act name="Send a new password letter" path={`${at}/letter`} then={then('The letter is on its way')} />}
+        {p.login && !p.renew && (host || (!p.host && !p.admin)) && <Act name="Make them change their password" go="Sign them out" path={`${at}/renew`} then={then(`${p.name} has to choose a new password`)}>
+          <p>They are signed out everywhere, and their apps too. With the old password they can do nothing but choose another. If their address is confirmed, that takes a letter that goes there.</p>
+        </Act>}
         {!p.host && !p.admin && <>
           <Act name="Sign out" path={`${at}/kick`} then={then(`${p.name} was signed out`)} />
           {p.banned

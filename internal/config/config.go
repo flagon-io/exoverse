@@ -37,7 +37,7 @@ type Config struct {
 	Client string `env:"EXOVERSE_CLIENT" envDefault:"web/play/out"`
 	// Open lets anybody make an account. Without it they need an invitation from somebody who is in.
 	Open bool `env:"OPEN"`
-	// Admin is the email address of whoever runs this world. Without it that is the first one who makes an account.
+	// Admin is the email address of whoever runs this world. Without it there is no host until one is made at the terminal: exoverse account <name> --host.
 	Admin string `env:"ADMIN_EMAIL"`
 	// HomesIn is where homes may stand: us, or anywhere. Everybody may travel everywhere, whichever it is.
 	HomesIn string `env:"HOMES_IN" envDefault:"us"`

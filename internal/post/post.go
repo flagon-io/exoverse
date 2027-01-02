@@ -40,6 +40,9 @@ func Open(server, from string, desk io.Writer) (*Office, error) {
 	return &Office{u, a, desk}, nil
 }
 
+// Sends says whether letters leave this computer.
+func (o *Office) Sends() bool { return o != nil && o.server != nil }
+
 // Address reads an email address, and nothing around it.
 func Address(s string) (string, bool) {
 	s = strings.TrimSpace(s)

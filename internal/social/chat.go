@@ -431,6 +431,22 @@ func (s *Service) Ban(ctx context.Context, by *accounts.Account, id, why string,
 	s.do.Changed(ctx, by.ID)
 	return nil
 }
+
+// Renew has somebody choose a new password before they do anything else, and RenewAll everybody. Whoever that is, is signed out.
+func (s *Service) Renew(ctx context.Context, by *accounts.Account, id string) error {
+	if err := s.who.Renew(ctx, by, id); err != nil {
+		return err
+	}
+	s.do.Out(ctx, id)
+	return nil
+}
+func (s *Service) RenewAll(ctx context.Context, by *accounts.Account) (int, error) {
+	all, err := s.who.RenewAll(ctx, by)
+	for _, id := range all {
+		s.do.Out(ctx, id)
+	}
+	return len(all), err
+}
 func (s *Service) Unban(ctx context.Context, by, whom *accounts.Account) error {
 	if err := s.who.Unban(ctx, by, whom); err != nil {
 		return err

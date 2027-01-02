@@ -33,7 +33,13 @@ docker compose --env-file .env.server -f .deploy/compose/compose.yml up -d --bui
 docker logs exoverse
 ```
 
-The first start builds everything and takes some minutes. The end of the log has a link that begins with your address and `/pair/`. Open it and make your account. **The first account runs the server,** so make it before you give the address to anybody. The link works for a day; `docker exec exoverse exoverse pair` makes another.
+The first start builds everything and takes some minutes. Then make your account, the one that runs the server:
+
+```sh
+docker exec exoverse exoverse account <your name> --email <your address> --host
+```
+
+It prints a password. Open your address, sign in with it, and choose your own. Forgot that one later? The same line gives you another, and everything else stays.
 
 After changing `.env.server`, run the first of the two commands again.
 
@@ -50,14 +56,14 @@ All of them are optional. [The whole list](settings.md) has more, for which you 
 | `HOMES_IN` | `us`, or `anywhere` for homes all over the earth |
 | `PORT` | `3000`. `127.0.0.1:3000` lets only this computer reach it, for when something stands in front |
 | `DATA` | A folder for everything it remembers, instead of a volume of Docker's. It has to belong to `99:100` |
-| `ADMIN_EMAIL` | The address of whoever is to run it, instead of the first account |
+| `ADMIN_EMAIL` | The address of whoever is to run it, if you would rather sign up than use the terminal |
 | `SMTP_URL`, `MAIL_FROM` | [Mail](#mail) |
 | `CLIENT_IP_HEADER` | [Behind a proxy](#on-the-internet), the header that says who asks |
 | `SITE_URL` | Where the logo at the door leads: `https://exoverse.io`, or a page of yours, or `none` |
 
 ## Who runs it
 
-The first account is the host. Or name an address with `ADMIN_EMAIL`: then nobody is the host until somebody makes an account with it and opens the letter. Without [mail](#mail), that letter is in `docker logs exoverse`.
+The host is whoever you [made so in the terminal](settings.md#in-the-terminal). Or name an address with `ADMIN_EMAIL`, and whoever makes an account with it and opens the letter is the host. Without [mail](#mail), that letter is in `docker logs exoverse`.
 
 The host makes others admins, by typing in the chat of the game: `/op name`, and `/deop name` to take it back. Admins can `/kick` and `/ban`, and read `/reports`. [All of the commands](settings.md#commands).
 

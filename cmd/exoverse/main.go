@@ -20,6 +20,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/flagon-io/exoverse/internal/accounts"
 	"github.com/flagon-io/exoverse/internal/config"
 	"github.com/flagon-io/exoverse/internal/database"
 	"github.com/flagon-io/exoverse/internal/geo"
@@ -55,6 +56,11 @@ func command() *cli.Command {
 			{Name: "pair", Usage: "makes a link for another browser of the host's", Action: with(pair), Commands: []*cli.Command{
 				{Name: "friend", Usage: "makes one for somebody new", Action: with(invite)},
 			}},
+			{Name: "account", Usage: "makes an account, or gives one a new password, and prints it. Whoever signs in with that chooses their own first", ArgsUsage: "<name>", Flags: []cli.Flag{
+				&cli.StringFlag{Name: "email", Usage: "the address letters go to; one that is there already keeps its own"},
+				&cli.BoolFlag{Name: "host", Usage: "this world is theirs from now on, and nobody else's"},
+				&cli.BoolFlag{Name: "admin", Usage: "they look after this world as well"},
+			}, Action: with(account)},
 			{Name: "world", Usage: "writes the whole world into one file, or reads it from one", Commands: []*cli.Command{
 				{Name: "save", Usage: "writes it into a new file", ArgsUsage: "<file>", Action: with(save)},
 				{Name: "load", Usage: "puts the one in a file in the place of this one", ArgsUsage: "<file>", Action: with(load)},
@@ -182,9 +188,26 @@ func pair(ctx context.Context, app *server.App, _ *cli.Command) error {
 		return err
 	}
 	if host == nil {
-		return links(ctx, app, nil)
+		return errors.New("nobody runs this world yet: exoverse account <name> --email <address> --host")
 	}
 	return links(ctx, app, &host.ID)
+}
+
+// account has one made, whoever is at the terminal being the one who may say so.
+func account(ctx context.Context, app *server.App, c *cli.Command) error {
+	a, word, err := app.Accounts().Make(ctx, accounts.Making{Name: c.Args().First(), Email: c.String("email"), Host: c.Bool("host"), Admin: c.Bool("admin")})
+	if err != nil {
+		return err
+	}
+	is := ""
+	switch {
+	case a.Host:
+		is = ", who runs this world"
+	case a.Admin:
+		is = ", who is an admin"
+	}
+	fmt.Printf("%s%s. Sign in with this password, and choose your own. It is shown only now:\n  %s\n", a.Name, is, word)
+	return nil
 }
 
 func invite(ctx context.Context, app *server.App, _ *cli.Command) error { return links(ctx, app, nil) }

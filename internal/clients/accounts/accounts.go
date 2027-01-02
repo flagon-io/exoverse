@@ -34,6 +34,8 @@ type Account struct {
 	Admin bool           `json:"admin"`
 	Aged  bool           `json:"aged"`
 	Until *time.Time     `json:"until,omitzero"`
+	// Renew: their password doesn't count any more, and they can do nothing before they have chosen another.
+	Renew bool `json:"renew,omitzero"`
 }
 
 // Runs says whether somebody looks after this world: its host, or an admin.
@@ -384,6 +386,19 @@ var errUnasked = web.Refuse(http.StatusForbidden, "Say when you were born first"
 
 // Early is the same for the little that somebody can do who hasn't said yet when they were born: say so, look at who they are, and leave.
 func (c *Client) Early(do Handler) http.Handler {
+	return c.First(func(w http.ResponseWriter, r *http.Request, me *Player) error {
+		if me.Renew {
+			return errRenew
+		}
+		return do(w, r, me)
+	})
+}
+
+var errRenew = web.Refuse(http.StatusForbidden, "Choose a new password first")
+
+// First is for the even less that somebody can do whose password doesn't count any more: choose another, hear that they have to, and sign
+// out.
+func (c *Client) First(do Handler) http.Handler {
 	return web.Handle(c.log, func(w http.ResponseWriter, r *http.Request) error {
 		me, err := c.Who(r.Context(), r)
 		if err != nil {

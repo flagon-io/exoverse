@@ -71,9 +71,10 @@ function Nowhere() {
   )
 }
 
-/** In place of the game for whoever hasn't said yet when they were born. */
-const Asking = dynamic(() => import('./door/Doorway').then((m) => m.AskBorn))
-function First() {
+/** In place of the game for whoever has to choose a new password, or hasn't said yet when they were born. */
+const Born = dynamic(() => import('./door/Doorway').then((m) => m.AskBorn))
+const Renew = dynamic(() => import('./door/Doorway').then((m) => m.Renew))
+const before = (Asking: typeof Born) => function First() {
   return (
     <main className="full">
       <Harbor />
@@ -86,4 +87,4 @@ function First() {
 }
 
 /** Only in the browser: all of it is drawn from what the browser remembers and can do. And only once it is known who plays. */
-export const House = dynamic(() => import('./bring').then((m) => m.bring()).then((asks) => asks ? First : import('./App').then((m) => m.App), (e) => { if (e instanceof Unfetched) return Nowhere; throw e }), { ssr: false, loading: Opening })
+export const House = dynamic(() => import('./bring').then((m) => m.bring()).then((first) => first ? before(first === 'password' ? Renew : Born) : import('./App').then((m) => m.App), (e) => { if (e instanceof Unfetched) return Nowhere; throw e }), { ssr: false, loading: Opening })

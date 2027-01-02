@@ -46,6 +46,11 @@ func (s *Service) Load(ctx context.Context, w *saved.World, session string) erro
 	if err != nil {
 		return err
 	}
+	// and a password that doesn't count any more doesn't count after this either
+	due, err := database.All[admin](ctx, q, "SELECT id FROM accounts.accounts WHERE renew")
+	if err != nil {
+		return err
+	}
 	// nor how old anybody is: whoever isn't here is asked again
 	type person struct {
 		ID    string
@@ -79,6 +84,11 @@ func (s *Service) Load(ctx context.Context, w *saved.World, session string) erro
 	}
 	for _, a := range admins {
 		if _, err := q.Exec(ctx, "UPDATE accounts.accounts SET admin = true WHERE id = $1", a.ID); err != nil {
+			return err
+		}
+	}
+	for _, a := range due {
+		if _, err := q.Exec(ctx, "UPDATE accounts.accounts SET renew = true WHERE id = $1", a.ID); err != nil {
 			return err
 		}
 	}

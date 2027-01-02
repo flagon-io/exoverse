@@ -16,8 +16,8 @@ import (
 	"github.com/flagon-io/exoverse/internal/web"
 )
 
-// Which browsers are in, and as whom. One gets in by a link that works once and for a few minutes, which the server prints when nobody
-// is in yet and which a browser that is in shows as a QR code; or with a password.
+// Which browsers are in, and as whom. One gets in by a link that works once and for a few minutes, which a browser
+// that is in shows as a QR code, and the server prints for whoever asks at the terminal; or with a password.
 
 const year = 365 * 24 * 60 * 60
 
@@ -127,12 +127,6 @@ func (s *Service) ByCookie(ctx context.Context, hash string) (*Player, error) {
 // Sessions are the browsers somebody is in with.
 func (s *Service) Sessions(ctx context.Context, of string) ([]Session, error) {
 	return database.All[Session](ctx, s.db.Q(ctx), "SELECT "+sessionColumns+" FROM accounts.sessions WHERE account = $1 ORDER BY seen_at DESC", of)
-}
-
-// Nobody says whether no browser is in at all.
-func (s *Service) Nobody(ctx context.Context) (none bool, err error) {
-	err = s.db.Q(ctx).QueryRow(ctx, "SELECT NOT EXISTS (SELECT 1 FROM accounts.sessions)").Scan(&none)
-	return
 }
 
 // Forget signs one of somebody's browsers out.

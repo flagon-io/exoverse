@@ -597,20 +597,14 @@ func (a *App) Serve(ctx context.Context) error {
 	return nil
 }
 
-// greet shows the first way in, as long as nobody has one.
+// greet says how to become the host, as long as there is none.
 func (a *App) greet(ctx context.Context) error {
-	none, err := a.who.Nobody(ctx)
-	if err != nil || !none {
+	host, err := a.who.Host(ctx)
+	if err != nil || host != nil || a.cfg.Admin != "" {
 		return err
 	}
-	links, err := a.who.Links(ctx, 24*time.Hour, nil)
-	if err != nil {
-		return err
-	}
-	fmt.Println("\n  Nobody is in yet. Open one of these, within a day:")
-	for _, l := range links {
-		fmt.Println("    " + l)
-	}
+	fmt.Println("\n  Nobody runs this world yet. Make yourself an account, where this server runs:")
+	fmt.Println("    exoverse account <your name> --email <your address> --host")
 	fmt.Println()
 	return nil
 }

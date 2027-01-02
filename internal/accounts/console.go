@@ -69,8 +69,10 @@ type File struct {
 	Email     string `json:"email,omitzero"`
 	Confirmed bool   `json:"confirmed"`
 	Browsers  int    `json:"browsers"`
-	Leaves    int64  `json:"leaves,omitzero"` // when it goes for good, if they deleted it
-	Shut      *Shut  `json:"shut,omitzero"`
+	// Renew: they have to choose a new password before they do anything else.
+	Renew  bool  `json:"renew,omitzero"`
+	Leaves int64 `json:"leaves,omitzero"` // when it goes for good, if they deleted it
+	Shut   *Shut `json:"shut,omitzero"`
 }
 
 // FileOf is that of somebody, or nil.
@@ -80,6 +82,9 @@ func (s *Service) FileOf(ctx context.Context, id string) (*File, error) {
 		return nil, err
 	}
 	f := &File{Entry: e}
+	if err := s.db.Q(ctx).QueryRow(ctx, "SELECT renew FROM accounts.accounts WHERE id = $1", id).Scan(&f.Renew); err != nil {
+		return nil, err
+	}
 	l, err := s.LoginOf(ctx, id)
 	if err != nil {
 		return nil, err

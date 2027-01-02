@@ -7,6 +7,7 @@ export type Person = Entry & {
   email?: string
   confirmed: boolean
   browsers: number
+  /** They have to choose a new password before they do anything else. */ renew?: boolean
   leaves?: number
   shut?: { why: string; until?: number; since: number }
   lots: Lot[]

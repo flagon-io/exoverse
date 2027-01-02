@@ -52,7 +52,7 @@ const (
 	Cookie = accounts.Cookie
 )
 
-const columns = "id, name, looks, host, home, admin, aged, minor_until"
+const columns = "id, name, looks, host, home, admin, aged, minor_until, renew"
 
 type Config struct {
 	Open, Dev bool
@@ -61,7 +61,7 @@ type Config struct {
 	// Post sends letters. IPHeader is where a proxy says who asks.
 	Post     *post.Office
 	IPHeader string
-	// Admin is the email address of whoever is to be the host, instead of the first one who comes.
+	// Admin is the email address of whoever is to be the host, if it isn't made at the terminal (Make).
 	Admin string
 	// Console is the address of the console, for letters to the admins.
 	Console string
@@ -218,10 +218,19 @@ func (s *Service) taken(ctx context.Context, name string, but *string) (is bool,
 	return
 }
 
-// Add is for somebody new, who is grown up. The first one here is the host, unless the settings say who that is.
+// Add is for somebody new, who is grown up.
 func (s *Service) Add(ctx context.Context, name string) (*Account, error) {
-	return s.add(ctx, name, false, &age{})
+	return s.add(ctx, name, false, &age{}, player)
 }
+
+// role is what somebody new is here. Nobody becomes the host by being the first: see Make and crown.
+type role int
+
+const (
+	player role = iota
+	// admin may be called something that sounds like one
+	admin
+)
 
 // age is what is known of somebody's age: until when they are a minor, if they are. None at all for whoever wasn't asked yet.
 type age struct{ until *time.Time }
@@ -254,13 +263,12 @@ var (
 func read(name string) string { return alike.Replace(strings.ToLower(name)) }
 
 // posing says whether a name could be taken for an admin, or for one of those there are. id: whose name it is to be, if they are here already.
-func (s *Service) posing(ctx context.Context, name string, id *string) (bool, error) {
+// own: they do look after this world.
+func (s *Service) posing(ctx context.Context, name string, id *string, own bool) (bool, error) {
 	all, err := database.All[struct{ ID, Name string }](ctx, s.db.Q(ctx), "SELECT id, name FROM accounts.accounts WHERE host OR admin")
 	if err != nil {
 		return false, err
 	}
-	// the very first one is about to be the host
-	own := id == nil && len(all) == 0 && s.cfg.Admin == ""
 	for _, a := range all {
 		if id != nil && a.ID == *id {
 			own = true
@@ -274,7 +282,7 @@ func (s *Service) posing(ctx context.Context, name string, id *string) (bool, er
 var errPosing = web.Refuse(http.StatusConflict, "That one could be taken for an admin. Pick another")
 
 // exactly: that very name, or none at all.
-func (s *Service) add(ctx context.Context, name string, exactly bool, is *age) (*Account, error) {
+func (s *Service) add(ctx context.Context, name string, exactly bool, is *age, as role) (*Account, error) {
 	if !exactly {
 		name = strings.Trim(cut(strings.TrimLeft(unusual.ReplaceAllString(name, "-"), "-_"), 24), "-")
 	}
@@ -300,7 +308,7 @@ func (s *Service) add(ctx context.Context, name string, exactly bool, is *age) (
 				return web.Refuse(http.StatusConflict, "Somebody has that username already")
 			}
 			if !is {
-				if is, err = s.posing(ctx, free, nil); err != nil {
+				if is, err = s.posing(ctx, free, nil, as == admin); err != nil {
 					return err
 				}
 				if is && exactly {
@@ -317,15 +325,11 @@ func (s *Service) add(ctx context.Context, name string, exactly bool, is *age) (
 			}
 			free = cut(wanted, 20) + "-" + big.NewInt(int64(n)).String()
 		}
-		host, err := s.Host(ctx)
-		if err != nil {
-			return err
-		}
 		var until *time.Time
 		if is != nil {
 			until = is.until
 		}
-		_, err = s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.accounts (id, name, host, aged, minor_until) VALUES ($1, $2, $3, $4, $5)", id, free, host == nil && s.cfg.Admin == "", is != nil, until)
+		_, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.accounts (id, name, aged, minor_until) VALUES ($1, $2, $3, $4)", id, free, is != nil, until)
 		return err
 	})
 	if err != nil {
@@ -353,7 +357,7 @@ func (s *Service) Rename(ctx context.Context, id, name string) error {
 			}
 			return err
 		}
-		if is, err := s.posing(ctx, name, &id); err != nil || is {
+		if is, err := s.posing(ctx, name, &id, false); err != nil || is {
 			if err == nil {
 				err = errPosing
 			}

@@ -145,6 +145,30 @@ func (s *Service) Handler(pages http.Handler) http.Handler {
 		}
 		return s.who.LetterFor(ctx, whom.ID)
 	})
+	act("/api/players/{id}/renew", func(ctx context.Context, by *accounts.Account, id string) error {
+		whom, err := s.somebody(ctx, id)
+		if err != nil {
+			return err
+		}
+		return s.social.Renew(ctx, by, whom.ID)
+	})
+	// everybody at once. The word is there so that no slip of a finger does it
+	on("POST /api/renew", func(w http.ResponseWriter, r *http.Request) error {
+		var in struct {
+			Sure string `json:"sure"`
+		}
+		if err := web.Read(w, r, 1024, &in); err != nil {
+			return err
+		}
+		if in.Sure != "everybody" {
+			return web.Refuse(http.StatusBadRequest, "Type everybody, if that is what you want")
+		}
+		n, err := s.social.RenewAll(r.Context(), admin(r.Context()))
+		if err != nil {
+			return err
+		}
+		return web.Answer(w, http.StatusOK, map[string]int{"many": n})
+	})
 	on("POST /api/players/{id}/ban", func(w http.ResponseWriter, r *http.Request) error {
 		var in struct {
 			// For is how long: 30m, 2h, 7d or forever. Why is for them to read, if there is anything to say.

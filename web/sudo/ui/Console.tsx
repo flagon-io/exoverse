@@ -60,7 +60,7 @@ export function Console() {
         {place?.at === 'buildings' && (id ? <BuildingPage key={id} id={id} changed={buildings.load} /> : <Buildings changed={buildings.load} />)}
         {place?.at === 'works' && (id === 'new' ? <NewWork /> : id ? <WorkPage key={id} id={id} /> : <Works />)}
         {place?.at === 'lots' && (id ? <Lot key={id} id={id} /> : <Lots />)}
-        {place?.at === 'players' && (id ? <Player key={id} id={id} changed={reports.load} /> : <Players find={find} setFind={setFind} />)}
+        {place?.at === 'players' && (id ? <Player key={id} id={id} host={!!me.data?.host} changed={reports.load} /> : <Players host={!!me.data?.host} find={find} setFind={setFind} />)}
       </main>
     </div>
   )

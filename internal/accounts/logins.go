@@ -170,8 +170,8 @@ func (s *Service) site(r *http.Request) (string, error) {
 }
 
 func (s *Service) letter(ctx context.Context, r *http.Request, kind string, a *Account, email string) error {
-	first := kind == "first"
-	if first {
+	first, due := kind == "first", kind == "renew"
+	if first || due {
 		kind = "reset" // it leads to the same place
 	}
 	site, err := s.site(r)
@@ -185,6 +185,10 @@ func (s *Service) letter(ctx context.Context, r *http.Request, kind string, a *A
 		long = time.Hour
 		l.Subject, l.Title, l.Say = "A new password for Exoverse", "Locked out?", []string{"Open this to choose a new password. It works once, for an hour."}
 		l.Go, l.Link, l.After = "Choose a new password", site+"/password_reset/new#code="+code, []string{"If you didn’t ask for it, you can throw this away. Your password stays as it is."}
+	}
+	if due {
+		l.Title, l.Say = "Time for another one", []string{"Somebody signed in with your password, and it doesn’t count any more: whoever runs this world asked for a new one.", "Open this to choose it. It works once, for an hour."}
+		l.After = []string{"If that wasn’t you, somebody else knows your old password. It opens nothing here any more, but choose a new one all the same, and change it wherever else you use it."}
 	}
 	if first {
 		l.Subject, l.Title, l.Say = "Your account for Exoverse", "This world is yours", []string{"Open this to choose a password. That makes the account yours, and this world with it. It works once, for an hour."}
@@ -269,17 +273,7 @@ func (s *Service) crown(ctx context.Context, account string) error {
 	if err != nil || l == nil {
 		return err
 	}
-	return s.db.Do(ctx, func(ctx context.Context) error {
-		if err := s.db.Turn(ctx, "accounts"); err != nil {
-			return err
-		}
-		// there is never more than one
-		if _, err := s.db.Q(ctx).Exec(ctx, "UPDATE accounts.accounts SET host = false WHERE host AND id <> $1", account); err != nil {
-			return err
-		}
-		_, err := s.db.Q(ctx).Exec(ctx, "UPDATE accounts.accounts SET host = true WHERE id = $1", account)
-		return err
-	})
+	return s.reign(ctx, account)
 }
 
 // Awaited says whether whoever the settings name as the host still has to make their account.
@@ -306,7 +300,7 @@ func (s *Service) expect(ctx context.Context, name string) (a *Account, err erro
 			a, err = s.Get(ctx, l.Account)
 			return err
 		}
-		if a, err = s.add(ctx, name, false, nil); err != nil {
+		if a, err = s.add(ctx, name, false, nil, player); err != nil {
 			return err
 		}
 		_, err = s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.logins (account, email, password) VALUES ($1, $2, $3)", a.ID, s.cfg.Admin, nobodys)
@@ -330,12 +324,21 @@ func (s *Service) Seed(ctx context.Context, all string) error {
 			return err
 		}
 		if a == nil {
-			if a, err = s.add(ctx, name, true, &age{}); err != nil {
+			if a, err = s.add(ctx, name, true, &age{}, admin); err != nil {
 				return err
 			}
 		}
 		if _, err := s.db.Q(ctx).Exec(ctx, `INSERT INTO accounts.logins (account, email, password, confirmed_at) VALUES ($1, $2, $3, now()) ON CONFLICT (account) DO UPDATE
 			SET email = excluded.email, password = excluded.password, confirmed_at = now()`, a.ID, email, word); err != nil {
+			return err
+		}
+		if _, err := s.db.Q(ctx).Exec(ctx, "UPDATE accounts.accounts SET renew = false WHERE id = $1", a.ID); err != nil {
+			return err
+		}
+		if host, err := s.Host(ctx); err != nil || host == nil && s.cfg.Admin == "" {
+			if err == nil {
+				err = s.reign(ctx, a.ID)
+			}
 			return err
 		}
 		return s.crown(ctx, a.ID)
@@ -458,7 +461,7 @@ func (s *Service) loginRoutes(mux *http.ServeMux) {
 					return errInvitation
 				}
 			}
-			if a, err = s.add(ctx, in.Name, true, &age{until}); err != nil {
+			if a, err = s.add(ctx, in.Name, true, &age{until}, player); err != nil {
 				return web.About("name", err)
 			}
 			if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO accounts.logins (account, email, password) VALUES ($1, $2, $3)", a.ID, email, word); err != nil {
@@ -579,10 +582,25 @@ func (s *Service) loginRoutes(mux *http.ServeMux) {
 		if !ok || l == nil {
 			return web.Refuse(http.StatusUnauthorized, "The username or the password is wrong")
 		}
+		if a, err := s.Get(ctx, l.Account); err != nil {
+			return err
+		} else if a != nil && a.Renew && s.byLetter(l) {
+			// somebody else may know this one too, so it is whoever reads the letters who chooses the next
+			if err := s.shut(ctx, a.ID); err != nil {
+				return err
+			}
+			if err := s.slowly(ctx, "forgot", l.Email, 4, time.Hour); err != nil {
+				return err
+			}
+			if err := s.letter(ctx, r, "renew", a, l.Email); err != nil {
+				return err
+			}
+			return web.Answer(w, http.StatusOK, map[string]bool{"letter": true})
+		}
 		return enter(w, r, l.Account)
 	})
 
-	mux.Handle("POST /api/signout", s.Early(func(w http.ResponseWriter, r *http.Request, me *Player) error {
+	mux.Handle("POST /api/signout", s.First(func(w http.ResponseWriter, r *http.Request, me *Player) error {
 		if _, err := s.Forget(r.Context(), me.ID, me.Session.ID); err != nil {
 			return err
 		}
@@ -647,11 +665,27 @@ func (s *Service) loginRoutes(mux *http.ServeMux) {
 				return err
 			}
 			id, email = o.Account, o.Email
+			if a, err := s.Get(ctx, id); err != nil {
+				return err
+			} else if a != nil && a.Renew {
+				l, err := s.LoginOf(ctx, id)
+				if err != nil {
+					return err
+				}
+				if l != nil {
+					if err := s.another(ctx, l, in.Password); err != nil {
+						return web.About("password", err)
+					}
+				}
+			}
 			// whoever got the letter has shown whose address it is
 			if err := s.confirm(ctx, id, o.Email); err != nil {
 				return err
 			}
 			if _, err := s.db.Q(ctx).Exec(ctx, "UPDATE accounts.logins SET password = $2, changed_at = now() WHERE account = $1", id, word); err != nil {
+				return err
+			}
+			if _, err := s.db.Q(ctx).Exec(ctx, "UPDATE accounts.accounts SET renew = false WHERE id = $1", id); err != nil {
 				return err
 			}
 			// whoever else was in is out
@@ -715,6 +749,7 @@ func (s *Service) loginRoutes(mux *http.ServeMux) {
 		}
 		return web.Done(w)
 	}))
+	s.renewRoutes(mux)
 	// another address or another password, or the first ones for somebody who came by a link before there were any
 	mux.Handle("PUT /api/me/login", s.API(func(w http.ResponseWriter, r *http.Request, me *Player) error {
 		var in struct {

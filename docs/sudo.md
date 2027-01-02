@@ -26,7 +26,7 @@ Every place has an address of its own, so that a letter can link to it.
 | `/buildings`, `/buildings/{id}` | [Models of real buildings](bring-a-building.md#letting-it-in) that players brought for everybody: in 3D, whose work it is, where, and how many of theirs were let in and sent back before. *Let it in*, or *Send it back* with a word to them |
 | `/works`, `/works/{id}` | [Our own models](#our-own-models): landmarks, capitols, drawn buildings, and what was added since. Each can be put away, most can be replaced, and `/works/new` adds one |
 | `/lots`, `/lots/{id}` | Every lot that is taken, and every home that Exoverse put somewhere: whose, the address, and the house as the Editor shows it, to turn around and to look into floor by floor. A home that somebody lives in can be [taken off the street](#a-home-that-cant-stay) |
-| `/players`, `/players/{id}` | Found by a part of their name or a whole email address. Their email, lots, models and reports. Sign out, ban for some time, let in again, send the letter for a new password |
+| `/players`, `/players/{id}` | Found by a part of their name or a whole email address. Their email, lots, models and reports. Sign out, ban for some time, let in again, send the letter for a new password, or [make them change it](server.md#a-new-password-first). The host can ask that of everybody at once, for when passwords got out |
 
 - **Nothing asks why, and nothing is hidden.** It is for the few who run this, and they see it all. A ban can have a reason, since the player gets to read it. What the game writes down by itself (`/log`) goes on.
 - **The address of a lot is the one on the map** (`AddressIn` in `internal/maps/numbers.go`). The one that somebody wrote into the file of their home is theirs, and isn't shown.

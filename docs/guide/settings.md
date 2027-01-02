@@ -23,7 +23,7 @@ Each is an environment variable. It is read once, when the server starts, and a 
 | | |
 | --- | --- |
 | `OPEN` | `true` lets anybody make an account. Without it they need an invitation |
-| `ADMIN_EMAIL` | Who runs the server. Whoever makes an account with this address becomes the host once they open the letter. Without it the first account is the host, so set it before you open a server to strangers |
+| `ADMIN_EMAIL` | Who runs the server. Whoever makes an account with this address becomes the host once they open the letter. Without it nobody is, until you make the account [at the terminal](hosting.md) |
 | `CLIENT_IP_HEADER` | The header in which your proxy says who asks, like `X-Real-IP`. Only one that the proxy always writes itself |
 | `SMTP_URL`, `MAIL_FROM` | `smtp://name:password@host:587`, and who letters are from. Without a mail server they are printed in the log |
 
@@ -79,6 +79,7 @@ Admins can walk into every home without a key. Drafts in the Editor stay private
 
 | | |
 | --- | --- |
+| `docker exec exoverse exoverse account <name> --email <address> --host` | Makes the account of whoever runs the server, and prints a password for the first time. Without `--host` it is a player, with `--admin` an admin. For a name that is there already it is a new password |
 | `docker exec exoverse exoverse pair` | A link in for the host, for a day |
 | `docker exec exoverse exoverse pair friend` | An invitation. It works once, for 15 minutes |
 | `docker exec exoverse exoverse world save <file>` | [The whole world in one file](hosting.md#backups) |

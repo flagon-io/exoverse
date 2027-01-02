@@ -22,7 +22,9 @@ CREATE TABLE accounts.accounts (
   -- whether they have said when they were born. The date itself is kept nowhere, only the first of the month from which on they are 18, for
   -- whoever isn't
   aged        boolean NOT NULL DEFAULT false,
-  minor_until date
+  minor_until date,
+  -- their password doesn't count any more: they can do nothing before they have chosen another
+  renew       boolean NOT NULL DEFAULT false
 );
 CREATE UNIQUE INDEX accounts_name ON accounts.accounts (lower(name));
 CREATE UNIQUE INDEX accounts_one_host ON accounts.accounts (host) WHERE host;

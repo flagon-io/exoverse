@@ -33,6 +33,10 @@ func (s *Service) line(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Nobody is in", http.StatusUnauthorized)
 		return
 	}
+	if me.Renew {
+		http.Error(w, "Choose a new password first", http.StatusForbidden)
+		return
+	}
 	if !me.Aged {
 		http.Error(w, "Say when you were born first", http.StatusForbidden)
 		return
