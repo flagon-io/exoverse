@@ -347,7 +347,7 @@ export function startPen(renderer: T.WebGLRenderer, { whole = false } = {}) {
   let [good, since] = [0, performance.now()]
   // or it would be black until then
   if (whole) renderer.domElement.style.opacity = '0'
-  const target = new T.WebGLRenderTarget(4, 4, { samples: 4, type: T.HalfFloatType, /** For holes in the floor, see using.ts. */ stencilBuffer: true, depthTexture: new T.DepthTexture(4, 4, T.FloatType, undefined, undefined, undefined, undefined, undefined, undefined, T.DepthStencilFormat) })
+  const target = new T.WebGLRenderTarget(4, 4, { samples: 4, type: T.HalfFloatType, /** For holes in the floor, see using.ts. Nobody asks for it once all is drawn, and on many cards it would go to the plain picture by way of the processor: 30 ms of it in a large window. */ stencilBuffer: true, resolveStencilBuffer: false, depthTexture: new T.DepthTexture(4, 4, T.FloatType, undefined, undefined, undefined, undefined, undefined, undefined, T.DepthStencilFormat) })
   const inked = new T.WebGLRenderTarget(4, 4, { depthBuffer: false })
   const ways = new T.WebGLRenderTarget(4, 4, { depthBuffer: false, type: T.HalfFloatType, minFilter: T.NearestFilter, magFilter: T.NearestFilter })
   const material = new T.ShaderMaterial({

@@ -37,6 +37,18 @@ export function steepAt(high: ArrayLike<number>, across: number, down: number, i
   if (l && d) { const o = high[k + across - 1]; most = Math.max(most, (high[k + across] - o) ** 2 + s * s, w * w + (o - high[k - 1]) ** 2) }
   return Math.sqrt(most) / CELL
 }
+/** The same for many corners at once, as a share of `most`, in bytes: a quarter of a million of them are asked for whenever the land moves. */
+export function steepsIn(out: Uint8Array, high: Float32Array, across: number, down: number, [i0, j0, i1, j1]: readonly [number, number, number, number], most: number) {
+  const by = 255 / most
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+    const k = j * across + i
+    if (i === 0 || j === 0 || i === across - 1 || j === down - 1) { out[k] = Math.min(255, steepAt(high, across, down, i, j) * by); continue }
+    const h = high[k], w = h - high[k - 1], e = high[k + 1] - h, n = h - high[k - across], s = high[k + across] - h
+    const o = high[k - across + 1], p = high[k + across - 1]
+    const a = o - high[k - across], b = high[k + 1] - o, c = high[k + across] - p, d = p - high[k - 1]
+    out[k] = Math.min(255, (Math.sqrt(Math.max(e * e + s * s, w * w + n * n, a * a + n * n, e * e + b * b, c * c + s * s, w * w + d * d)) / CELL) * by)
+  }
+}
 /** The same at any spot, running from corner to corner. */
 export function steepOn({ at, across, down, high }: Lattice, x: number, z: number) {
   const u = Math.max(0, Math.min(across - 1.001, (x - at[0]) / CELL))

@@ -39,6 +39,7 @@ import { type Afar, afarPaints, buildAfar } from '@/scene/homes/afar'
 import { buildModel, type Model, seal } from '@/scene/homes/model'
 import { frontDoor } from '@/rules/home/walks'
 import { nearestRoad, rough, sortedOf } from '@/rules/base/rough'
+import { under as underAny } from '@/rules/base/under'
 import { topOf } from '@/rules/earth/modeled'
 import { highOf, isPlain } from '@/rules/earth/styles'
 import { farFrom, type Guest, guestOf, hide } from '@/scene/homes/guests'
@@ -47,7 +48,7 @@ import { LAMP, type Drawn, type Hull, type Paint, type Share } from './sketch'
 import { SMALL } from '@/engine/base/machine'
 import { soil as earthy, type SoilKind } from '@/engine/paint/soil'
 import { slim } from '@/engine/render/slim'
-import { type Box, startSkyline } from '@/engine/render/skyline'
+import { type Box, startSkyline, type Wedge, wedgeOf, within } from '@/engine/render/skyline'
 import { stoneAt } from '@/rules/earth/climate'
 import { earthAt } from '@/rules/space/flight'
 import { type Arrival, travelling } from '@/game/portal'
@@ -58,7 +59,7 @@ import { buildGround } from './ground'
 import { type Plot, tones } from '@/rules/home/plots'
 import { me, nest } from '@/state/me'
 import { keep, recall } from '@/state/seen'
-import { ACROSS, CELL, showTile, stage, SOILS, detailed, footShadow, grounded, landFrom, layLand, levelLand, patchLand, lift, prop, shiftLand, snowLies, snowy, stands, yields, TRAFFIC, soil, soilMap, stoneTint, standing } from './land'
+import { ACROSS, CELL, showTile, stage, SOILS, detailed, footShadow, grounded, landFrom, layer, layLand, levelLand, patchLand, lift, prop, shiftLand, snowLies, snowy, stands, yields, TRAFFIC, soil, soilMap, stoneTint, standing } from './land'
 import { quality } from '@/engine/render/quality'
 import { type Corner, meshOf, finePen, mix, neon, pen, WORLD, Solid, type Theme } from '@/engine/paint/solid'
 import { COVERED, SNOWED } from '@/scene/homes/pieces'
@@ -199,7 +200,7 @@ export type Pad = { at: Where; turn: number; half: number; deep: number; high?: 
 export type Rig = { root: T.Group; /** Puts it where its car is. */ pose: (car: Car, seconds: number, speed: number) => void }
 /** on: where it stands. model: all of it, for as long as somebody is close, and otherwise afar. off: nobody waits for it any more. */
 type Yard = { id: string; built?: number; house: House; spot: Spot; on: T.Group; model: Model | null; afar: Afar | null; far: number; busy?: boolean; off?: boolean; /** Nobody gets in, and there is nothing in it: see seal in homes/model.ts. */ shut?: boolean; /** For one that was a sketch, and will be again: its building, and the level it stands on. */ guest?: Guest & { b: Building; high: number } }
-type Loaded = { e: number; s: number; /** What it was drawn from: see looksOf. */ of: string; root: T.Group; /** To be called when it was moved or something was added. */ moved: () => void; inks: T.Object3D[]; /** What lies on the ground, how high the land in each square of it ends, and from how far on nobody sees it. */ paint: { mesh: T.Mesh; squares: Square[]; high: Float64Array; most: number }[]; buildings: Building[]; areas: Area[]; posts: Point[]; plots: Plot[]; held: Held[]; /** The homes on free lots. */ free: WorldTile['lots']; /** Which homes stand there, and how. */ stand: string; tones: number[]; roads: Piece; fun: Fun; crossings: Crossing[]; cars: string[]; yards: Yard[]; ways: Road[]; shares: Map<number, Share>; /** The doors of its shops: see Drawn. */ shut: Map<number, Share>; /** What stands in for homes that are still being built: see Drawn. */ before: Drawn['before']; /** The meshes of each block, faces and lines. */ pairs: T.Object3D[][]; /** What its buildings hide, and how high each ends by the land as it was when somebody last looked. */ hulls: (Hull & { top: number; far: number })[]; /** The same for what is in each block. */ boxes: (Box & { tall: number })[]; sides: [Point, Point]; /** Whether every house on it is drawn. */ done: boolean; /** How much of it one sees, from 0 to 1, among the map. */ shown: number; /** To be let go of, once nobody sees it any more. */ leaves?: true; /** What its streets do to the land, and by what land that was reckoned. */ worked: Worked | null; by: string }
+type Loaded = { e: number; s: number; /** What it was drawn from: see looksOf. */ of: string; root: T.Group; /** To be called when it was moved or something was added. */ moved: () => void; inks: T.Object3D[]; /** What lies on the ground, how high the land in each square of it ends, and from how far on nobody sees it. */ paint: { mesh: T.Mesh; squares: Square[]; high: Float64Array; most: number }[]; buildings: Building[]; areas: Area[]; posts: Point[]; plots: Plot[]; held: Held[]; /** The homes on free lots. */ free: WorldTile['lots']; /** Which homes stand there, and how. */ stand: string; tones: number[]; roads: Piece; fun: Fun; crossings: Crossing[]; cars: string[]; yards: Yard[]; ways: Road[]; shares: Map<number, Share>; /** The doors of its shops: see Drawn. */ shut: Map<number, Share>; /** What stands in for homes that are still being built: see Drawn. */ before: Drawn['before']; /** The meshes of each block, faces and lines. */ pairs: T.Object3D[][]; /** What its buildings hide, and how high each ends by the land as it was when somebody last looked. */ hulls: (Hull & { top: number; far: number; /** The middle of it on its tile, and how far its corners are from there. */ mid: Point; wide: number; /** Where its tile is. */ at: T.Vector3 })[]; /** The same for what is in each block. */ boxes: (Box & { tall: number })[]; /** By which land that was: see layer in land.ts. */ laid: number; sides: [Point, Point]; /** Whether every house on it is drawn. */ done: boolean; /** How much of it one sees, from 0 to 1, among the map. */ shown: number; /** To be let go of, once nobody sees it any more. */ leaves?: true; /** What its streets do to the land, and by what land that was reckoned. */ worked: Worked | null; by: string }
 type Worked = Pick<Grade, 'much'> & Pick<Lattice, 'across' | 'down'> & { /** How far the streets are above the land as it was when they were worked out, or below it. When that is measured better they come along until they are redone: held at their old height they would stand there as dikes. */ rise: Float32Array; /** Its first corner, counted from that of the lattice. */ i: number; j: number }
 
 const LEVEL_PART = plotOf(HOME)
@@ -248,7 +249,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if (spaced) return
     // it began far from the home, before anybody knew how wide a tile is there
     ;[east, south] = exact(oe, os) ?? [east, south]
-    spaced = stale = true
+    spaced = stale = sudden = true
   }, (e: Error) => console.warn(e.message))
   /** How wide a tile is, which is less the further it is from the equator. */
   const exact = (e: number, s: number) => {
@@ -395,6 +396,10 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   const lattice = home()
   const laid = { x: NaN, z: NaN, home: '' }
   let stale = true
+  /** Whether that is because something stands there now that wants its ground at once, and not only because somebody measured it better. */
+  let sudden = true
+  /** Land that is being worked out a few rows at a time, while the old one still lies there: all of it at once takes as long as ten pictures. */
+  let coming: { x: number; z: number; x0: number; z0: number; flat: Flat[]; houses: Flat[]; height: (x: number, z: number) => number; high: Float32Array; row: number; /** Whose streets came in the meantime. */ paved: Loaded[] } | null = null
   let turns = 0
   let since_: number | null = null // when the first land was asked for
   let fresh_ = true // nobody has seen the land here yet, so it may be put anywhere at once
@@ -576,6 +581,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   /** Works the streets of a tile that has just come into the land. */
   function pave(t: Loaded) {
     if (!t.worked || !Number.isFinite(laid.x)) return
+    coming?.paved.push(t)
     const { i, j, across, down } = t.worked
     const [x, z] = [lattice.x + i * CELL, lattice.z + j * CELL]
     const close = (f: Flat) => { const r = f.half + f.deep + wayTo(f); return f.x + r > x && f.z + r > z && f.x - r < x + across * CELL && f.z - r < z + down * CELL }
@@ -589,6 +595,17 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     // always the same spots of the world, or the hills would tremble whenever this happens
     const [mx, mz] = [x - base.x, z - base.z].map((n) => Math.round(n / CELL) * CELL)
     ground.at(x, z, [base.x, base.z])
+    if (coming && sudden) coming = null
+    if (coming) {
+      const { x0, z0, high, height, flat, houses, paved } = coming
+      for (const began = performance.now(); coming.row < ACROSS && performance.now() - began < 1.5; coming.row++) for (let i = 0; i < ACROSS; i++) high[coming.row * ACROSS + i] = height(x0 + i * CELL, z0 + coming.row * CELL)
+      if (coming.row < ACROSS) return
+      const at = coming
+      coming = null
+      putDown(at.x, at.z, x0, z0, (a, b) => high[Math.round((b - z0) / CELL) * ACROSS + Math.round((a - x0) / CELL)], false, flat, houses)
+      for (const t of paved) if (tiles.get(nameOf(t.e, t.s)) === t) pave(t)
+      return
+    }
     const [u, v] = over(x, z)
     const reach = LAID
     // what was a guess gets better when the map does
@@ -597,7 +614,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       for (let i = Math.floor((u - reach) / PIECE); i <= Math.floor((u + reach) / PIECE); i++) for (let j = Math.floor((v - reach) / PIECE); j <= Math.floor((v + reach) / PIECE); j++) all &&= !!pieceAt(i, j)
       if (!all && depth(u, v) > deep) stale = true
     }
-    if (!stale && Math.hypot(x - laid.x, z - laid.z) < 500) return
+    // a little at a time: each new strip of it takes a while, and nobody gets to the end of it in between
+    if (!stale && Math.hypot(x - laid.x, z - laid.z) < 128) return
     let whole = true
     for (let i = Math.floor((u - reach) / PIECE); i <= Math.floor((u + reach) / PIECE); i++) for (let j = Math.floor((v - reach) / PIECE); j <= Math.floor((v + reach) / PIECE); j++) {
       const name = `${i} ${j}`
@@ -612,13 +630,20 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if (stale || now !== deep) coarse_.clear()
     if (stale) guessed = false
     deep = now
-    Object.assign(laid, { x, z })
     const same = !stale
-    stale = false
+    const slowly = !same && !sudden && !fresh_ && !travelling() && Number.isFinite(laid.x)
+    stale = sudden = false
     const close = (f: Flat) => Math.hypot(f.x - x, f.z - z) < (CELL * ACROSS) / 1.2
     const [flat, houses] = [grounds().filter(close), lots().filter(close)]
-    layLand(base.x + mx - (CELL * ACROSS) / 2, base.z + mz - (CELL * ACROSS) / 2, landOver(flat, houses), same, !fresh_ && !travelling(), newly([...flat, ...houses], true))
+    const [x0, z0, height] = [base.x + mx - (CELL * ACROSS) / 2, base.z + mz - (CELL * ACROSS) / 2, landOver(flat, houses)]
+    if (slowly) { coming = { x, z, x0, z0, flat, houses, height, high: new Float32Array(ACROSS * ACROSS), row: 0, paved: [] }; return }
+    putDown(x, z, x0, z0, height, same, flat, houses)
+  }
+  function putDown(x: number, z: number, x0: number, z0: number, height: (x: number, z: number) => number, same: boolean, flat: Flat[], houses: Flat[]) {
+    Object.assign(laid, { x, z })
+    layLand(x0, z0, height, same, !fresh_ && !travelling(), newly([...flat, ...houses], true))
     underpin(x, z)
+    const [u, v] = over(x, z)
     if ([...pieces.values()].some((p) => p !== 'coming')) fresh_ = false
     for (const name of [...pieces.keys()]) {
       const [i, j] = name.split(' ').map(Number)
@@ -886,7 +911,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if (e === oe && s === os && !spaced) {
       // a tile is narrower the further it is from the equator, and everything is laid out by that
       ;[east, south] = [map.east, map.south]
-      spaced = stale = true
+      spaced = stale = sudden = true
     }
     const homes = map.lots.map((l) => begin(e, s, l))
     stop.signal.addEventListener('abort', () => { for (const r of homes) if (!r.wanted) forget(r) })
@@ -955,7 +980,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   /** over: what stands there already, and goes only when all of the new one is there. */
   async function put(name: string, e: number, s: number, map: WorldTile, drawn: Drawn & Pick<Loaded, 'by' | 'worked'>, over_?: Loaded) {
     const tile = new T.Group()
-    const t: Loaded = { e, s, shown: 0, of: looksOf(map), root: tile, moved: standing(tile, () => t.yards.some((y) => y.model)), inks: [], paint: [], boxes: [], hulls: drawn.hulls.map((h) => ({ ...h, top: -Infinity, far: 0 })), buildings: map.buildings, areas: map.areas, plots: map.plots, posts: drawn.solids.flatMap((o) => (o.kind === 'post' && o.high === LAMP ? [[(o.outline[0][0] + o.outline[2][0]) / 2, (o.outline[0][1] + o.outline[2][1]) / 2] as Point] : [])), held: map.held, free: map.lots.filter((l) => l.made), stand: standsOf(map), tones: tones(map.plots), roads: piece(map.roads, [0, 0]), fun: drawn.fun, crossings: drawn.crossings, cars: [], yards: [], ways: [...map.roads, ...(map.beside ?? [])], shares: drawn.shares, shut: drawn.shut, before: drawn.before, pairs: [], sides: [map.east, map.south], done: false, worked: drawn.worked, by: drawn.by }
+    const t: Loaded = { e, s, shown: 0, of: looksOf(map), root: tile, moved: standing(tile, () => t.yards.some((y) => y.model)), inks: [], paint: [], boxes: [], laid: -1, hulls: drawn.hulls.map((h) => ({ ...h, ...roundOf(h.outline), top: -Infinity, far: 0, at: tile.position })), buildings: map.buildings, areas: map.areas, plots: map.plots, posts: drawn.solids.flatMap((o) => (o.kind === 'post' && o.high === LAMP ? [[(o.outline[0][0] + o.outline[2][0]) / 2, (o.outline[0][1] + o.outline[2][1]) / 2] as Point] : [])), held: map.held, free: map.lots.filter((l) => l.made), stand: standsOf(map), tones: tones(map.plots), roads: piece(map.roads, [0, 0]), fun: drawn.fun, crossings: drawn.crossings, cars: [], yards: [], ways: [...map.roads, ...(map.beside ?? [])], shares: drawn.shares, shut: drawn.shut, before: drawn.before, pairs: [], sides: [map.east, map.south], done: false, worked: drawn.worked, by: drawn.by }
     if (e === oe && s === os) [east, south] = [map.east, map.south]
     for (const [what, own] of Object.entries(drawn.flat) as [Exclude<Paint, 'grass'>, Drawn['flat'][Paint]][]) if (own.points.length) {
       const mesh = painted(what, own)
@@ -1068,10 +1093,24 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     return made as T.Object3D[]
   }
   const skyline = startSkyline()
-  const ahead = new T.Vector3()
-  let turn_ = 0
-  /** Finds out how high everything on a tile ends. The land under it is laid anew now and then, so each tile is asked again every few pictures. */
+  function roundOf(q: number[]) {
+    let [x, z, wide] = [0, 0, 0]
+    for (let k = 0; k < q.length; k += 2) { x += (q[k] * 2) / q.length; z += (q[k + 1] * 2) / q.length }
+    for (let k = 0; k < q.length; k += 2) wide = Math.max(wide, Math.hypot(q[k] - x, q[k + 1] - z))
+    return { mid: [x, z] as Point, wide }
+  }
+  /** Something that may be hidden: a block, or a square of the ground. */
+  type Asked = { t: Loaded; i: number; near: number; square: Square | null; high: number }
+  /** What was asked about in the last picture, to be used again: there are hundreds in each. */
+  const spare: Asked[] = []
+  const queue: Asked[] = []
+  const walls: Loaded['hulls'][number][] = []
+  const byFar = (a: { far: number }, b: { far: number }) => a.far - b.far
+  const byNear = (a: Asked, b: Asked) => a.near - b.near
+  const root_ = Math.sqrt // a hypot takes many times as long, and there are thousands of them in a picture
+  /** Finds out how high everything on a tile ends. The land under it is laid anew now and then, so each tile is asked again after that, one in a picture. */
   function measure(t: Loaded) {
+    t.laid = layer()
     const { x, z } = t.root.position
     for (const h of t.hulls) h.top = lift(x + h.foot[0], z + h.foot[1]) + h.high
     for (const b of t.boxes) {
@@ -1085,52 +1124,70 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       high[k] = most + 7
     })
   }
-  /** Leaves out the blocks that nobody sees from there, as other buildings stand in front of them, and the ground between them. ahead: which way one looks. */
-  function hideBehind({ x, y, z }: T.Vector3, ahead: T.Vector3, shells: boolean) {
+  /** Leaves out the blocks that nobody sees from there, as other buildings stand in front of them, and the ground between them. Whatever isn't in view is left alone, as it isn't drawn anyway. */
+  function hideBehind({ x, y, z }: T.Vector3, view: Wedge | null, shells: boolean) {
     const all = loaded().filter((t) => t.root.visible)
     if (shells || staged || above > 300) { for (const t of all) for (const o of t.pairs.flat()) o.userData.hidden = false; return }
-    const old = all.length && all[turn_++ % all.length]
+    const old = all.find((t) => t.laid !== layer())
     for (const t of all) if (t === old || t.hulls[0]?.top === -Infinity || t.boxes.at(-1)?.high === Infinity) measure(t)
-    const walls: { t: Loaded; h: Loaded['hulls'][number] }[] = []
-    const blocks: { t: Loaded; i: number; near: number; /** A square of the ground, and not a block. */ square?: Square; high?: number }[] = []
-    for (const t of all) {
-      const { x: dx, z: dz } = t.root.position
-      for (const h of t.hulls) {
-        const q = h.outline
-        if (Math.hypot(q[0] + dx - x, q[1] + dz - z) > HIDES_TO || ajar.has(h.id) || left.get(t)?.has(h.id)) continue
-        // the blocks come one by one, and what isn't drawn yet hides nothing
-        if (!t.pairs[t.shares.get(h.id)!.block]) continue
-        h.far = 0
-        for (let k = 0; k < q.length; k += 2) h.far = Math.max(h.far, Math.hypot(q[k] + dx - x, q[k + 1] + dz - z))
-        walls.push({ t, h })
-      }
-      t.boxes.forEach((b, i) => {
-        const near = Math.hypot(Math.max(b.x0 + dx - x, 0, x - b.x1 - dx), Math.max(b.z0 + dz - z, 0, z - b.z1 - dz))
-        blocks.push({ t, i, near })
-      })
-      for (const { squares, high } of t.paint) squares.forEach((s, i) => {
-        if (s.off) return
-        const [u, v] = [s.at[0] + dx - x, s.at[1] + dz - z]
-        // what lies behind one isn't drawn anyway
-        if (u * ahead.x + v * ahead.z < -s.far) return
-        const near = Math.hypot(Math.max(0, Math.abs(u) - s.half[0]), Math.max(0, Math.abs(v) - s.half[1]))
-        if (near > 0) blocks.push({ t, i, near, square: s, high: high[i] })
-      })
+    walls.length = queue.length = 0
+    const ask = (t: Loaded, i: number, near: number, square: Square | null, high: number) => {
+      const a = (spare[queue.length] ??= { t, i, near, square, high })
+      a.t = t; a.i = i; a.near = near; a.square = square; a.high = high
+      queue.push(a)
     }
-    const homes = new Set(all.flatMap((t) => t.yards.flatMap((o) => (o.guest ? [o.guest.b.id] : []))))
-    walls.sort((a, b) => a.h.far - b.h.far)
-    blocks.sort((a, b) => a.near - b.near)
+    // a home that somebody brought stands there instead
+    const homes = new Set<number>()
+    for (const t of all) for (const o of t.yards) if (o.guest) homes.add(o.guest.b.id)
+    for (const t of all) {
+      const [dx, dz] = [t.root.position.x - x, t.root.position.z - z]
+      const gone = left.get(t)
+      for (const h of t.hulls) {
+        const [u, v] = [h.mid[0] + dx, h.mid[1] + dz]
+        if (u * u + v * v > HIDES_TO * HIDES_TO || !within(view, u, v, h.wide)) continue
+        const q = h.outline
+        let far = 0
+        // beyond the same side of the view with every corner
+        let [l, r] = [true, true]
+        for (let k = 0; k < q.length; k += 2) {
+          const [a, b] = [q[k] + dx, q[k + 1] + dz]
+          far = Math.max(far, a * a + b * b)
+          if (view) { l &&= a * view.lx + b * view.lz < 0; r &&= a * view.rx + b * view.rz < 0 }
+        }
+        if (view && (l || r)) continue
+        // the blocks come one by one, and what isn't drawn yet hides nothing
+        if (ajar.has(h.id) || gone?.has(h.id) || homes.has(h.id) || !t.pairs[t.shares.get(h.id)!.block]) continue
+        h.far = root_(far)
+        walls.push(h)
+      }
+      for (let i = 0; i < t.boxes.length; i++) {
+        const b = t.boxes[i]
+        const [hx, hz] = [(b.x1 - b.x0) / 2, (b.z1 - b.z0) / 2]
+        if (!within(view, b.x0 + hx + dx, b.z0 + hz + dz, hx + hz)) { for (const o of t.pairs[i]) o.userData.hidden = false; continue }
+        const [u, v] = [Math.max(b.x0 + dx, 0, -b.x1 - dx), Math.max(b.z0 + dz, 0, -b.z1 - dz)]
+        ask(t, i, root_(u * u + v * v), null, 0)
+      }
+      for (const { squares, high } of t.paint) for (let i = 0; i < squares.length; i++) {
+        const s = squares[i]
+        if (s.off) continue
+        const [u, v] = [s.at[0] + dx, s.at[1] + dz]
+        if (!within(view, u, v, s.far)) continue
+        const [p, q] = [Math.max(0, Math.abs(u) - s.half[0]), Math.max(0, Math.abs(v) - s.half[1])]
+        if (p > 0 || q > 0) ask(t, i, root_(p * p + q * q), s, high[i])
+      }
+    }
+    walls.sort(byFar)
+    queue.sort(byNear)
     skyline.from(x, y, z)
     let n = 0
-    for (const { t, i, near, square, high } of blocks) {
-      for (; n < walls.length && walls[n].h.far < near; n++) {
-        const { t: on, h } = walls[n]
-        // a home that somebody brought stands there instead
-        if (!homes.has(h.id)) skyline.wall(h.outline, h.top, on.root.position.x, on.root.position.z)
+    for (const { t, i, near, square, high } of queue) {
+      for (; n < walls.length && walls[n].far < near; n++) {
+        const { outline, top, at } = walls[n]
+        skyline.wall(outline, top, at.x, at.z)
       }
       if (square) {
         const { at, half } = square
-        square.behind = skyline.hides({ x0: at[0] - half[0], z0: at[1] - half[1], x1: at[0] + half[0], z1: at[1] + half[1], high: high! }, t.root.position.x, t.root.position.z)
+        square.behind = skyline.hides({ x0: at[0] - half[0], z0: at[1] - half[1], x1: at[0] + half[0], z1: at[1] + half[1], high }, t.root.position.x, t.root.position.z)
         continue
       }
       const hidden = near > 0 && skyline.hides(t.boxes[i], t.root.position.x, t.root.position.z)
@@ -1359,7 +1416,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       t.yards.push(y)
       relieve(t)
       addLot(id, house, spotOf(t, y))
-      stale = true
+      stale = sudden = true
       cover()
       changed()
       void build()
@@ -1468,6 +1525,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     cover()
     shiftLand(...by)
     for (const f of footings.values()) { f.root.position.x -= by[0]; f.root.position.z -= by[1]; f.root.updateMatrixWorld(true) }
+    // it was for spots that are somewhere else now
+    if (coming) { coming = null; stale = true }
     laid.x -= by[0]
     laid.z -= by[1]
     lattice.x -= by[0]
@@ -1496,7 +1555,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     // a house can reach over the edge of its tile, so its neighbors are looked at too
     for (const o of [...(t && t !== 'coming' ? [t] : []), ...loaded()]) {
       const [[a, b], [x, z]] = [place(o.e, o.s), scene(w)]
-      const found = o.buildings.find((q) => inside(q.outline, x - a, z - b))
+      const found = underAny(o.buildings, x - a, z - b)
       if (found) return { found, t: o, at: { e: o.e, s: o.s, x: x - a, z: z - b } }
     }
     return null
@@ -1629,7 +1688,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
           mesh.visible = false
           for (const s of squares) {
             s.behind = false
-            s.off = Math.hypot(root.position.x + s.at[0] - x, root.position.z + s.at[1] - z) - s.far >= most
+            const [u, v, until] = [root.position.x + s.at[0] - x, root.position.z + s.at[1] - z, most + s.far]
+            s.off = u * u + v * v >= until * until
             if (!s.off) mesh.visible = true
           }
         }
@@ -1646,11 +1706,13 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
           m.userData.far = off > quality.sparse - (m.userData.far ? 20 : 0)
         }
       }
-      hideBehind(eyes.position, eyes.getWorldDirection(ahead), shells)
+      const p = eyes.projectionMatrix.elements
+      hideBehind(eyes.position, wedgeOf([(p[8] - 1) / p[0], (p[8] + 1) / p[0]], [(p[9] - 1) / p[5], (p[9] + 1) / p[5]], eyes.matrixWorld.elements), shells)
       for (const p of cars.values()) {
         if (p.away) continue
         const { x: cx, z: cz } = p.group.position
-        const far = Math.hypot(cx - x, cz - z)
+        const far = Math.sqrt((cx - x) * (cx - x) + (cz - z) * (cz - z))
+        if (far >= 1300) { p.group.visible = false; continue }
         bulk.center.set(cx, lift(cx, cz) + 3, cz)
         bulk.radius = 14
         p.group.visible = (!staged || standsAt(cx, cz)) && (far < 130 || (far < 1300 && view.intersectsSphere(bulk)))
@@ -1777,7 +1839,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       if (e === oe && s === os && !afresh) return
       const far = afresh || Math.max(Math.abs(e - oe), Math.abs(s - os)) > 30
       centre(e, s)
-      stale = true
+      stale = sudden = true
       if (!far) return
       // nothing of where one came from belongs here, neither the streets nor the hills
       for (const name of [...tiles.keys()]) unload(name)
@@ -1800,7 +1862,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     plot(x, z) {
       for (const t of loaded()) {
         const [a, b] = place(t.e, t.s)
-        const found = t.plots.find((p) => inside(p.outline, x - a, z - b))
+        const found = underAny(t.plots, x - a, z - b)
         if (!found) continue
         const outline = found.outline.map(([u, v]): Point => [u + a, v + b])
         const held = t.held.find((h) => h.plot === found.id)
@@ -1846,7 +1908,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     level(all) {
       if (JSON.stringify(all) === JSON.stringify(pads)) return
       pads = all
-      stale = true
+      stale = sudden = true
     },
     tellLots(on) {
       for (const k of ['line', 'lot0', 'lot1', 'lot2', 'lot3', 'lot4'] as const) PAINT[k].material.visible = on

@@ -53,6 +53,8 @@ export function startStakes(root: T.Object3D, hood: Neighborhood, metric: () => 
     }
     return null
   }
+  /** Whose lot is behind each mailbox, and until when that is believed: to find out takes a while, and nobody claims one in less. */
+  const lots = new Map<string, { lot: Owned | null; until: number }>()
   const down = (name: string) => {
     up.get(name)?.o.removeFromParent()
     up.delete(name)
@@ -61,9 +63,16 @@ export function startStakes(root: T.Object3D, hood: Neighborhood, metric: () => 
     /** Puts up the signs around someone. boxes: the mailboxes there are, which way they face, and on which side of them there is no driveway. */
     around(me: { x: number; z: number }, boxes: Iterable<{ name: string; x: number; z: number; turn: number; side: 1 | -1 }>) {
       const near = new Set<string>()
+      const now = performance.now()
+      let asked = false
+      if (lots.size > 400) lots.clear()
       for (const b of boxes) {
         if (Math.hypot(b.x - me.x, b.z - me.z) > NEAR) continue
-        const lot = lotBehind(b.x, b.z, b.turn)
+        let known = lots.get(b.name)
+        // no more than one in a picture
+        if ((!known || now > known.until) && !asked) { asked = true; lots.set(b.name, (known = { lot: lotBehind(b.x, b.z, b.turn), until: now + 300 })) }
+        if (!known) continue
+        const { lot } = known
         if (!lot) continue
         near.add(b.name)
         const color = lot.whose === 'mine' ? '#ffd15c' : lot.of !== null ? '#ff785c' : '#4fc3a1'

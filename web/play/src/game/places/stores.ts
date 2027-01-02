@@ -14,7 +14,7 @@ import { type ItemId, ITEMS, shopping } from '@/rules/story/money'
 import { ALL_PETS, PETS } from '@/rules/people/pets'
 import { hallOf } from '@/rules/play/bowling'
 import type { Point } from '@/rules/home/plan'
-import { aroundOf, dice, doorOf, rough } from '@/rules/base/rough'
+import { type Around, dice, doorOf, rough, sortedOf } from '@/rules/base/rough'
 import { type Fixture, furnish, type Store } from '@/rules/things/stores'
 import { roomIn, whyShut } from '@/rules/things/closed'
 import { type Ride, RIDES } from '@/rules/things/vehicles'
@@ -249,8 +249,16 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   const openUp = (id: number, on: boolean) => { hollowOut(id, on); hood.openShop(id, on) }
   let [asked, wait, look, asks, gone] = ['', 0, 0, 0, false]
 
+  /** What stands around the buildings of a tile, sorted by where it is, as they are drawn by. */
+  const sorts = new WeakMap<Building[], Around>()
+  const aroundIn = (c: ReturnType<Neighborhood['charts']>[number]) => { let a = sorts.get(c.buildings); if (!a) sorts.set(c.buildings, (a = sortedOf(c.buildings, c.areas, c.ways))); return a }
+  /** Until when rooms may be worked out: each takes some milliseconds, and a street has many. Those that are left over are late, and have their turn in the next picture. */
+  let [until, late] = [Infinity, false]
   const roomOf = (b: Building, c: ReturnType<Neighborhood['charts']>[number]) => {
-    if (!rooms.has(b.id)) rooms.set(b.id, b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) ? roomIn(b.trade, rough(b, c.ways, aroundOf(c.buildings, c.areas))) : null)
+    if (!rooms.has(b.id) && performance.now() > until) { late = true; return null }
+    // that is as much as one picture has time for
+    if (until < Infinity && b.trade && !rooms.has(b.id) && !sorts.has(c.buildings)) { aroundIn(c); until = 0; late = true; return null }
+    if (!rooms.has(b.id)) rooms.set(b.id, b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) ? roomIn(b.trade, rough(b, c.ways, aroundIn(c))) : null)
     return rooms.get(b.id)!
   }
   /** The doors of those that are closed, in the feet of their tile, once somebody has been close to them. */
@@ -258,8 +266,8 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   /** The one that is right in front of somebody, if any. */
   function shutBy(x: number, z: number): { trade: Trade; id: number; name: string } | null {
     for (const c of hood.charts()) for (const b of c.buildings) {
-      if (!b.trade || b.kind === 'roof' || Math.abs(b.outline[0][0] + c.at[0] - x) > 500 || Math.abs(b.outline[0][1] + c.at[1] - z) > 500 || roomOf(b, c)) continue
-      if (!shuts.has(b.id)) { const r = rough(b, c.ways, aroundOf(c.buildings, c.areas)); const f = brandOf(b.trade, signOf(b)) && r.shop; shuts.set(b.id, f ? turned(f.x, f.z, f.turn, [entryOf(f, baysAt(b, r)), 1]) : null) }
+      if (!b.trade || b.kind === 'roof' || Math.abs(b.outline[0][0] + c.at[0] - x) > 500 || Math.abs(b.outline[0][1] + c.at[1] - z) > 500 || roomOf(b, c) || !rooms.has(b.id)) continue
+      if (!shuts.has(b.id)) { const r = rough(b, c.ways, aroundIn(c)); const f = brandOf(b.trade, signOf(b)) && r.shop; shuts.set(b.id, f ? turned(f.x, f.z, f.turn, [entryOf(f, baysAt(b, r)), 1]) : null) }
       const at = shuts.get(b.id)
       if (at && Math.hypot(at[0] + c.at[0] - x, at[1] + c.at[1] - z) < 6.5) return { trade: b.trade, id: b.id, name: brandOf(b.trade, signOf(b))!.name }
     }
@@ -283,7 +291,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   }
   function pub(b: Building, s: Store, c: ReturnType<Neighborhood['charts']>[number]) {
     if (!isBar(b.trade)) return
-    const [brand, f] = [brandOf(b.trade, signOf(b))!, rough(b, c.ways, aroundOf(c.buildings, c.areas)).shop!]
+    const [brand, f] = [brandOf(b.trade, signOf(b))!, rough(b, c.ways, aroundIn(c)).shop!]
     const [group, live] = [new T.Group(), new T.Group()]
     for (const g of [group, live]) g.rotation.y = (-s.turn * Math.PI) / 180
     root.add(group, live)
@@ -487,9 +495,12 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
       if ((look -= seconds) < 0) {
         look = 0.5
         errand(eyes)
+        ;[until, late] = [performance.now() + 2, false]
         shut = streams && !host ? shutBy(eyes.x, eyes.z) : null
         door = doorTo()
         const near = streams ? around(eyes.x, eyes.z, LEAVE) : []
+        until = Infinity
+        if (late) look = 0
         let moved = false
         const rooms = streams ? kept().map((k) => ({ k, far: Math.hypot(k.s.x - eyes.x, k.s.z - eyes.z) })) : []
         for (const o of [...up.values()]) if (o.kept && !rooms.some((r) => r.k.id === o.id && r.far < KEPT_LEAVE)) drop(o)
@@ -684,7 +695,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     /** Where the doors around here are, for looking after them while this is being built. */
     doors: (x: number, z: number, most = 3000) => around(x, z, most).map(({ b, door, s }) => ({ id: b.id, trade: b.trade, door, turn: s.turn, w: Math.round(s.w), d: Math.round(s.d) })),
     /** And every front there is, open or not. */
-    fronts: (x: number, z: number, most = 1500) => hood.charts().flatMap((c) => c.buildings.flatMap((b) => { const r = b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) && rough(b, c.ways, aroundOf(c.buildings, c.areas)); const f = r && r.shop; if (!f) return []; const [p, q] = turned(f.x, f.z, f.turn, [entryOf(f, baysAt(b, r)), 0]); const door: Point = [p + c.at[0], q + c.at[1]]; return [{ id: b.id, trade: b.trade, door, turn: f.turn, w: Math.round(f.w), d: 0, open: !!roomOf(b, c), far: Math.hypot(door[0] - x, door[1] - z) }] })).filter((o) => o.far < most).sort((p, q) => p.far - q.far),
+    fronts: (x: number, z: number, most = 1500) => hood.charts().flatMap((c) => c.buildings.flatMap((b) => { const r = b.trade && b.kind !== 'roof' && brandOf(b.trade, signOf(b)) && rough(b, c.ways, aroundIn(c)); const f = r && r.shop; if (!f) return []; const [p, q] = turned(f.x, f.z, f.turn, [entryOf(f, baysAt(b, r)), 0]); const door: Point = [p + c.at[0], q + c.at[1]]; return [{ id: b.id, trade: b.trade, door, turn: f.turn, w: Math.round(f.w), d: 0, open: !!roomOf(b, c), far: Math.hypot(door[0] - x, door[1] - z) }] })).filter((o) => o.far < most).sort((p, q) => p.far - q.far),
     /** Those that are drawn right now, for the same. */
     rooms: () => [...up.values()],
     shift([x, z]: Point) { if (door) door = [door[0] - x, door[1] - z]; for (const o of up.values()) o.spot = [NaN, NaN] },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agreed, CELL, EARTHY, grade, heightOn, type Lattice, steepAt, steepOn, walls, worked } from './grading'
+import { agreed, CELL, EARTHY, grade, heightOn, type Lattice, steepAt, steepOn, steepsIn, walls, worked } from './grading'
 import type { Point } from '../home/plan'
 import type { Road } from './tile'
 
@@ -133,4 +133,12 @@ describe('level ground', () => {
     const row = [0, 30, 60].map((x) => ({ x, z: 0, half: 32, deep: 40, soft: 70, high: x / 5 }))
     expect(agreed(row)).toEqual(row)
   })
+})
+
+it('says how steep many corners are, the same as for each by itself', () => {
+  const [n, m] = [23, 17]
+  const high = Float32Array.from({ length: n * m }, (_, k) => Math.sin(k * 12.9898) * 9 + Math.cos(k * 0.3) * 20)
+  const out = new Uint8Array(n * m)
+  steepsIn(out, high, n, m, [0, 0, n - 1, m - 1], 2)
+  for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) expect(out[j * n + i]).toBe(Math.floor(Math.min(255, steepAt(high, n, m, i, j) * 127.5)))
 })

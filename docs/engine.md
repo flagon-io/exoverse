@@ -132,6 +132,26 @@ Most of it came from the plots around shops. The same for the street that each g
 
 The far ground has half a million triangles in such a picture and takes 0.7 ms, so it isn't worth making plainer.
 
+**A large window on a large card** was slower than a small chip with a small window, and it was neither the card nor our code. Measured on January 1, 2027, on an RTX 4090 at 3440 by 1440 on the first step of the ladder, in a dense street of San Francisco, old and new in turns, without a limit on the pictures. Milliseconds for a picture, one number for each round:
+
+| | Before | Now |
+|---|---|---|
+| Standing, the usual picture | 25.5, 36.6 | 6.0, 6.2 |
+| Standing, the slowest one in a hundred | 68, 136 | 10, 14 |
+| Walking, the usual picture | 22.7, 34.2 | 6.3, 6.2 |
+| Walking, the slowest one in a hundred | 39, 68 | 13, 13 |
+| Running for 40 s, pictures of more than 33 ms | 101 of 1,944 | 1 of 5,592 |
+
+Other programs were running, so the numbers of before differ by far more than a tenth. What is left between the two is larger than that. The last row was counted under a profiler, which makes both slower. On the UHD 770, with the 60 pictures a second that people have, the chip is still the limit at some 14 ms, and the slowest one in a hundred went from 24 to 54 ms to 19 to 36.
+
+- **The stencil is not copied** (`resolveStencilBuffer` in `pen.ts`), which was nearly all of it. A picture with four looks at each dot is made into a plain one at the end, with its depth, and three.js takes the stencil along. Going by the time it took, Chrome does that on the processor on this card: 6 ms in a small window and 32 in a large one, of a thread that no profile of the page shows. Nobody reads it afterwards. Whoever adds a target with `samples` and a stencil has to say so again.
+- **The check for hidden houses asks only about what is in view** (`wedgeOf` in `skyline.ts`), measures a tile again only when the land changed, and makes no lists anew. It takes half as long. Drawn with and without it in 40 directions, not one dot was different.
+- **Traffic takes a third** (`traffic.ts`). Where cars have to stop is kept until one has gone 100 ft, a driver is only told of what is near, and the arms and legs of people far away move in every second to eighth picture, by the distance.
+- **Better land is worked out a few rows in a picture** (`coming` in `neighborhood.ts`) and put down when all of it is there. It took up to 140 ms at once. While one walks it is laid on every 128 ft instead of every 500, in thinner strips, and while it glides into place how steep it is, which only colors it, is worked out in every fourth picture.
+- **Shops are worked out for 2 ms in a picture** (`roomOf` in `stores.ts`), and what a spot is inside of is asked of the boxes around lots and houses first (`rules/base/under.ts`).
+
+To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
+
 **The ladder.** `LADDER` in `quality.ts` has six steps. A machine that is slow goes down one or two at a time until it is quick enough, remembers where that was, and tries the next one up now and then. Where nothing on it
 helps, the picture is not what is slow, and it goes back up. What goes first is what one sees least. Ink, paint and doors are on every step, and so are people, only fewer strangers of a crowd on the last three ([a crowd](#a-crowd)).
 
