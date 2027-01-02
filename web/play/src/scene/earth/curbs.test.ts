@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import { into } from '@/rules/earth/circles'
 import type { Road } from '@/rules/earth/tile'
 import { curbs, stopped } from './sketch'
 
@@ -47,4 +48,14 @@ it('goes on past a wider street that ends across from it', () => {
   // one that goes on behind it stays whole
   const on: Road = { ...side, line: [[100, -150], [100, 0]] }
   expect(stopped([...straight, side, on])(side)).toBe(side)
+})
+it('goes all the way around the circle at the end of a street, without a gap', () => {
+  const { line, ring } = into({ at: [0, 0], round: 40 }, [[0, -300], [0, 0]])!
+  const roads: Road[] = [{ line, width: 30, kind: 'street' }, { line: ring, width: 40, kind: 'street', one: 1, round: true }]
+  const all = curbs(roads, roads, () => false).filter((c) => c.a[1] > -25)
+  expect(all.length).toBeGreaterThan(12)
+  // each piece ends where another one begins, but for the two at the street
+  const open = all.filter((c) => !all.some((o) => Math.hypot(o.a[0] - c.b[0], o.a[1] - c.b[1]) < 0.3))
+  expect(open.length).toBeLessThan(2)
+  for (const c of all) for (const p of [c.a, c.b]) expect(Math.hypot(...p)).toBeGreaterThan(40)
 })

@@ -118,9 +118,27 @@ function town(seed: number): Element[] {
   return out
 }
 const flat = (q: Point[]) => q.map((p) => p.map((v) => Math.round(v * 1000) / 1000 + 0))
+/** Streets that stop: in a circle with a sidewalk around it, in one with only houses around it, and between houses without any. */
+function stops(): Element[] {
+  const out: Element[] = []
+  const way = (line: Point[], tags: Record<string, string>) => void out.push({ type: 'way', id: out.length + 1, tags, geometry: line.map((p) => toEarth(frameOf(tileOf(SEA), 0), p)) })
+  const house = (x: number, z: number) => way([[x - 15, z - 12], [x + 15, z - 12], [x + 15, z + 12], [x - 15, z + 12], [x - 15, z - 12]], { building: 'house' })
+  way([[200, 200], [1100, 200]], { highway: 'residential', name: 'Sea Street' })
+  for (const x of [300, 650, 1000]) way([[x, 200], [x + 4, 400], [x, 600]], { highway: 'residential', name: `Stop ${x}` })
+  way([[276, 224], ...Array.from({ length: 13 }, (_, k): Point => { const a = Math.PI * (1.25 - (k / 12) * 1.5); return [303 + Math.cos(a) * 52, 604 + Math.sin(a) * 52] }), [324, 224]], { highway: 'footway', footway: 'sidewalk' })
+  for (const x of [300, 650]) for (const [u, v] of [[-85, 0], [85, 0], [0, 85], [-65, 62]]) house(x + u, 600 + v)
+  for (const [u, v] of [[-40, 0], [40, 0], [0, 50]]) house(1000 + u, 600 + v)
+  return out
+}
+it('has a circle at the end of a street that stops in one', () => {
+  const t = tileOf(SEA)
+  const frame = frameOf(t, 0)
+  const { roads } = readTile(stops(), (p) => toPlan(frame, p), (p) => tileOf(toEarth(frame, p)).join() === t.join())
+  expect(roads.filter((r) => r.round).map((r) => r.name)).toEqual(['Stop 300', 'Stop 650'])
+})
 function lands() {
-  return [3, 17, 40, 77, 101].map((seed) => {
-    const all = town(seed)
+  return [3, 17, 40, 77, 101, 0].map((seed) => {
+    const all = seed ? town(seed) : stops()
     const t = tileOf(SEA)
     const turn = seed % 2 ? 11.5 : 0
     const frame = frameOf(t, turn)

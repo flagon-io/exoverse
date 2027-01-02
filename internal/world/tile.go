@@ -73,15 +73,6 @@ func (s *Service) read(ctx context.Context, a geo.Anchor, t Tile) (land.Tile, er
 	frame := t.Frame(a.Turn)
 	return land.ReadTile(all, frame.ToPlan, on(t, frame), square(t.Sides(a.Turn))), nil
 }
-func highways(all []land.Element) []land.Element {
-	var out []land.Element
-	for _, e := range all {
-		if e.Tags["highway"] != "" {
-			out = append(out, e)
-		}
-	}
-	return out
-}
 
 // beside are the streets of the tiles around one that come close to it, as far as their map is here already. Whole says whether all of it is.
 func (s *Service) beside(a Anchor, t Tile) (streets []land.Road, whole bool) {
@@ -101,7 +92,7 @@ func (s *Service) beside(a Anchor, t Tile) (streets []land.Road, whole bool) {
 				whole = false
 				continue
 			}
-			for _, r := range land.ReadTile(highways(all), frame.ToPlan, on(n, frame), nil).Roads {
+			for _, r := range land.Streets(all, frame.ToPlan, on(n, frame)) {
 				if r.Kind != "walk" && r.Over == nil && r.Off(mid) < reach {
 					out = append(out, r)
 				}

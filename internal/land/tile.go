@@ -52,6 +52,7 @@ type Road struct {
 	Soft  bool    `json:"soft,omitzero"` // gravel or bare earth
 	Name  string  `json:"name,omitzero"`
 	One   int     `json:"one,omitzero"`   // for cars only one way: 1 along its line, -1 against it
+	Round bool    `json:"round,omitzero"` // the circle at the end of a street, where cars turn around
 	Aisle bool    `json:"aisle,omitzero"` // between the stalls of a parking lot
 	Steps bool    `json:"steps,omitzero"`
 	// Tread is how long each of those steps is, where the map has counted them.
@@ -640,8 +641,24 @@ func ReadTile(elements []Element, place func(LatLon) Point, here func(Point) boo
 	return Read(elements, place, here, all, func(int64, string) {})
 }
 
+// Streets are only the roads of a tile, for much less work.
+func Streets(elements []Element, place func(LatLon) Point, here func(Point) bool) []Road {
+	var ways []Element
+	for _, e := range elements {
+		if e.Tags["highway"] != "" {
+			ways = append(ways, e)
+		}
+	}
+	return read(ways, elements, place, here, nil, func(int64, string) {}).Roads
+}
+
 // Read is ReadTile, and tells what it leaves out or draws as something else, and why.
 func Read(elements []Element, place func(LatLon) Point, here func(Point) bool, all []Point, left func(id int64, why string)) Tile {
+	return read(elements, elements, place, here, all, left)
+}
+
+// read reads some elements, with everything that is known there to tell how wide a street is and how it ends.
+func read(elements, known []Element, place func(LatLon) Point, here func(Point) bool, all []Point, left func(id int64, why string)) Tile {
 	out := Tile{Buildings: []Building{}, Roads: []Road{}, Areas: []Area{}, Channels: []Channel{}, Trees: []Point{}}
 	round := func(p LatLon) Point { return geo.Tenths(place(p)) }
 	ring := func(g []LatLon) []Point {
@@ -768,11 +785,11 @@ func Read(elements []Element, place func(LatLon) Point, here func(Point) bool, a
 	}
 	// out in the country a road is as wide as its two lanes, and has no room for a third: only what the map says of it makes it wider
 	built, other := 0, false
-	for i := range elements {
-		if elements[i].Tags["building"] != "" {
+	for i := range known {
+		if known[i].Tags["building"] != "" {
 			built++
 		}
-		other = other || elements[i].Tags["highway"] == "" // whoever asks for streets alone doesn't know what stands beside them
+		other = other || known[i].Tags["highway"] == "" // whoever asks for streets alone doesn't know what stands beside them
 	}
 	country := other && built < 8
 	// how wide a street is, by the sidewalks along it: the map knows where those are, and hardly ever the width
@@ -827,6 +844,12 @@ func Read(elements []Element, place func(LatLon) Point, here func(Point) bool, a
 		far := seen[len(seen)/2]
 		return max(min(geo.Round(usual*0.72), 22), min(geo.Round(usual*1.3), geo.Round(far-edge-grass-halfWalk)*2))
 	}
+	// the tile that a street stops in has the whole circle, and where the map is cut off no street stops
+	atEdge := func(p Point) bool {
+		const by = 6
+		return !here(Point{p[0] - by, p[1] - by}) || !here(Point{p[0] + by, p[1] - by}) || !here(Point{p[0] - by, p[1] + by}) || !here(Point{p[0] + by, p[1] + by})
+	}
+	var stops *ends
 	type address struct {
 		b      int
 		street string
@@ -982,6 +1005,21 @@ func Read(elements []Element, place func(LatLon) Point, here func(Point) bool, a
 			}
 		}
 		high, up := over[i]
+		if kind == "street" && !up && len(g) > 1 {
+			if stops == nil {
+				stops = endsOf(known, round)
+			}
+			g = slices.Clone(g)
+			for range 2 {
+				slices.Reverse(g)
+				if c, ok := stops.at(g, feet); ok && !atEdge(g[len(g)-1]) {
+					if line, ring := c.into(g); line != nil {
+						g = line
+						out.Roads = append(out.Roads, Road{Line: ring, Width: c.round, Kind: kind, Name: t["name"], Soft: soft, One: 1, Round: true})
+					}
+				}
+			}
+		}
 		shared(g, func(line []Point, from int) {
 			r := Road{Line: line, Width: feet, Kind: kind, Name: t["name"], Soft: soft, Aisle: kind == "lane" && t["service"] == "parking_aisle", Steps: t["highway"] == "steps"}
 			if kind != "walk" {

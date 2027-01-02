@@ -239,22 +239,23 @@ export function curbs(roads: Road[], ways: Road[], ramp: (x: number, z: number) 
       if (l < 0.5) return
       const [dx, dz] = [(x - a) / l, (z - b) / l]
       /** How much further this side goes before it meets that of the next stretch: on the outside of a bend it is longer, and on the inside shorter. */
-      const bend = (p: Point | undefined, q: Point, r: Point | undefined) => {
+      const bend = (p: Point | undefined, q: Point, r: Point | undefined, side: number) => {
         if (!p || !r) return null
         const [u, v] = [Math.hypot(q[0] - p[0], q[1] - p[1]), Math.hypot(r[0] - q[0], r[1] - q[1])]
         if (u < 0.5 || v < 0.5) return null
         const [ex, ez, fx, fz] = [(q[0] - p[0]) / u, (q[1] - p[1]) / u, (r[0] - q[0]) / v, (r[1] - q[1]) / v]
         const by = ((ex * fz - ez * fx) / (1 + ex * fx + ez * fz)) * (width / 2 + CURB.from)
-        // around a sharp corner, or on a stretch shorter than that, each keeps its own end
-        return ex * fx + ez * fz > 0.5 && Math.abs(by) < Math.min(u, v) / 2 ? by : null
+        // around a sharp corner, or where there is less of it than that to take away, each keeps its own end
+        return ex * fx + ez * fz > 0.5 && by * side < Math.min(u, v) / 2 ? by : null
       }
-      const [first, last] = [bend(line[i - 1], [a, b], [x, z]), bend([a, b], [x, z], line[i + 2])]
+      const closed = line.length > 3 && line[0][0] === line.at(-1)![0] && line[0][1] === line.at(-1)![1]
       for (const side of [1, -1]) {
+        const [first, last] = [bend(line[i - 1] ?? (closed ? line.at(-2) : undefined), [a, b], [x, z], side), bend([a, b], [x, z], line[i + 2] ?? (closed ? line[1] : undefined), side)]
         const off = width / 2 + CURB.from
         const way: Point = [-dz * side, dx * side]
         const [start, end] = [(first ?? 0) * side, l - (last ?? 0) * side]
         const at = (u: number): Point => [a + dx * (start + (u / l) * (end - start)) + way[0] * off, b + dz * (start + (u / l) * (end - start)) + way[1] * off]
-        const n = Math.max(1, Math.round(l / CURB.step))
+        const n = Math.max(1, Math.round(Math.max(l, end - start) / CURB.step))
         const kindAt = (k: number) => {
           const [p, q] = at(((k + 0.5) / n) * l)
           for (const { road: r, line: own } of near(p, q)) if (edge0(own, p, q) < r.width / 2 + (r.kind === 'lane' ? 0.4 : CURB.from) - 0.05) return 0

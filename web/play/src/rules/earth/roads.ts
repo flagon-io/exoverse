@@ -26,15 +26,15 @@ export function piece(roads: Road[], at: Point): Piece {
 }
 
 /** Every way to go on from a corner. law: not against a street that goes only one way. */
-export function onward(pieces: Piece[], [x, z]: Point, may: (kind: Road['kind']) => boolean, law = false): Step[] {
+export function onward(pieces: Piece[], [x, z]: Point, may: (kind: Road['kind'], round?: true) => boolean, law = false): Step[] {
   const out: Step[] = []
   for (const { at, roads, ways } of pieces) {
     const [u, v] = [x - at[0], z - at[1]]
     for (let i = Math.floor((u - SAME) / CELL); i <= Math.floor((u + SAME) / CELL); i++)
       for (let j = Math.floor((v - SAME) / CELL); j <= Math.floor((v + SAME) / CELL); j++)
         for (const [r, c] of ways.get(`${i} ${j}`) ?? []) {
-          const { line, width, kind, over, one } = roads[r]
-          if (!may(kind) || Math.hypot(line[c][0] - u, line[c][1] - v) > SAME) continue
+          const { line, width, kind, over, one, round } = roads[r]
+          if (!may(kind, round) || Math.hypot(line[c][0] - u, line[c][1] - v) > SAME) continue
           for (const n of [line[c - 1], line[c + 1]]) {
             if (!n || (law && one && (n === line[c + 1]) !== (one > 0))) continue
             const to: Point = [n[0] + at[0], n[1] + at[1]]
@@ -82,6 +82,8 @@ export function measured(line: Point[], true_: Point[], reach = 14, ease = 50): 
 export const drivable = (kind: Road['kind']) => kind === 'street' || kind === 'main'
 /** People keep to streets and sidewalks. The lanes of a parking lot are for cars. */
 export const walkable = (kind: Road['kind']) => kind !== 'lane'
+/** On their way somewhere they don't go around a circle either: where the street stops they turn back. */
+const strolled = (kind: Road['kind'], round?: true) => walkable(kind) && !round
 
 /** Someone on the way: a car keeps to its lane, a person beside the street. side: 1 for the right of it, -1 for the left. */
 export type Goer = { x: number; z: number; yaw: number; speed: number; from: Point; way: Step; next: Step | null; side: 1 | -1; person: boolean; waited: number; steer: number; /** How much of the usual speed. */ haste: number; /** How far its front end is from its middle. */ front?: number; /** Seconds at a red light, or behind somebody who is. */ queued?: number; /** The stop sign it is at, and for how long; -1 once it may go on. */ rest?: { id: string; for: number } }
@@ -100,7 +102,7 @@ const bend = (a: Point, b: Point) => Math.abs(Math.atan2(a[0] * b[1] - a[1] * b[
 const turnBy = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from))
 
 function choose(pieces: Piece[], from: Point, at: Point, person: boolean, roll: () => number): Step | null {
-  const ways = onward(pieces, at, person ? walkable : drivable, !person)
+  const ways = onward(pieces, at, person ? strolled : drivable, !person)
   const on = ways.filter((w) => Math.hypot(w.to[0] - from[0], w.to[1] - from[1]) > SAME)
   if (!on.length) return ways[0] ?? null
   const d = heading(from, at)
@@ -112,7 +114,7 @@ function choose(pieces: Piece[], from: Point, at: Point, person: boolean, roll: 
 
 /** Puts someone on a stretch of street, or returns null where there is none to go along. */
 export function setOff(pieces: Piece[], from: Point, person: boolean, roll: () => number): Goer | null {
-  const ways = onward(pieces, from, person ? walkable : drivable, !person)
+  const ways = onward(pieces, from, person ? strolled : drivable, !person)
   if (!ways.length) return null
   const way = ways[Math.floor(roll() * ways.length)]
   const g: Goer = { x: 0, z: 0, yaw: 0, speed: 0, from, way, next: null, side: roll() < 0.5 ? 1 : -1, person, waited: 0, steer: 0, haste: person && roll() < 0.25 ? 2.3 : 0.85 + roll() * 0.3 }
@@ -216,11 +218,11 @@ export function turnBack(g: Goer, pieces: Piece[], roll: () => number) {
 
 /** A corner of some street that is not too near and not too far, for someone to come from. */
 export function somewhere(pieces: Piece[], [x, z]: Point, near: number, far: number, person: boolean, roll: () => number): Point | null {
-  const may = person ? walkable : drivable
+  const may = person ? strolled : drivable
   for (let n = 0; n < 24 && pieces.length; n++) {
     const p = pieces[Math.floor(roll() * pieces.length)]
     const r = p.roads[Math.floor(roll() * p.roads.length)]
-    if (!r || !may(r.kind)) continue
+    if (!r || !may(r.kind, r.round)) continue
     const c = r.line[Math.floor(roll() * r.line.length)]
     const at: Point = [c[0] + p.at[0], c[1] + p.at[1]]
     const d = Math.hypot(at[0] - x, at[1] - z)

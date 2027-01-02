@@ -104,7 +104,7 @@ func (s *Service) errandsOn(a Anchor, t Tile, ask bool) *errand {
 	}
 	frame := t.Frame(a.Turn)
 	here := on(t, frame)
-	now := &errand{shops: land.ShopsOn(all, frame.ToPlan, here), roads: land.ReadTile(highways(all), frame.ToPlan, here, nil).Roads}
+	now := &errand{shops: land.ShopsOn(all, frame.ToPlan, here), roads: land.Streets(all, frame.ToPlan, here)}
 	now.roads = slices.DeleteFunc(now.roads, func(r land.Road) bool { return r.Kind == "walk" })
 	if !whole {
 		return now
