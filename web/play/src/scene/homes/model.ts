@@ -1494,7 +1494,7 @@ export async function buildModel(whole_: House, theme: Theme, marked: Partial<Re
   }
   const bulb = (d: Device, x: number, y: number, z: number, radius: number, pane = false) => {
     const shape = pane ? new T.BoxGeometry(radius * 2, radius * 2, 0.26).rotateY((-d.turn * Math.PI) / 180) : new T.SphereGeometry(radius, 14, 10)
-    glows[d.floor].add(d.id, shape.translate(x, y, z), new T.Color(tone(0.4))) // frosted, so that it shows when it is off
+    glows[d.floor].add(d.id, shape.translate(x, y, z), new T.Color(tone(0.4)), true) // frosted, so that it shows when it is off
     bulbs.set(d.id, { floor: d.floor })
   }
   /** A screen that is on: a small canvas over the dark glass of something. */

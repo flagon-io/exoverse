@@ -18,7 +18,7 @@ function say(n) {
 let t = p.startTime; const when = p.timeDeltas.map((d) => (t += d) / 1000)
 const mark = p.samples.findIndex((s) => of.get(s).callFrame.functionName === 'marker_'), shift = when[mark] - at
 const sorted = (i) => pictures.map((x) => x[i]).sort((a, b) => a - b), q = (s, k) => s[Math.floor(s.length * k)].toFixed(1)
-const whole = sorted(1); console.log(`${pictures.length} pictures, median ${q(whole, 0.5)}, slowest 1% ${q(whole, 0.99)}, slowest 0.1% ${q(whole, 0.999)}, over 16 ms: ${whole.filter((v) => v > 16).length}, over 33 ms: ${whole.filter((v) => v > 33).length}`)
+const whole = sorted(1); console.log(`${pictures.length} pictures, median ${q(whole, 0.5)}, slowest 1% ${q(whole, 0.99)}, slowest 0.1% ${q(whole, 0.999)}, over 16 ms: ${whole.filter((v) => v > 16).length}, over 25 ms: ${whole.filter((v) => v > 25).length}, over 33 ms: ${whole.filter((v) => v > 33).length}`)
 // whole time of a picture: from its beginning until the next begins
 const all = pictures.slice(0, -1).map((x, i) => ({ from: x[0], until: pictures[i + 1][0], page: x[2], pen: x[3] })).sort((a, b) => b.until - b.from - (a.until - a.from)).slice(0, +many)
 for (const x of all) {

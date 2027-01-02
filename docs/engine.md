@@ -209,9 +209,23 @@ In milliseconds, before and after, two runs each in turns, at 3440 by 1440 with 
 
 1,000 feet a second, before and after, three runs each in turns: the usual picture 11.1, 10.6, 11.2 and 7.3, 7.8, 7.9; the slowest one in a hundred 27, 27, 31 and 24, 21, 23. Walking and driving are as they were.
 
+**As a laptop,** before all of this work and after it, on January 2, 2027: the UHD 770, four slow cores for all of Chrome, and a screen that asks for 60 pictures a second. Two rounds of ten seconds each, in turns:
+
+| | Pictures a second | Slowest one in a hundred, ms | Over 33 ms |
+| --- | --- | --- | --- |
+| Running down a street | 48, 26 → 58, 57 | 45, 159 → 32, 34 | 24, 140 → 2, 7 |
+| Driving | 37, 29 → 46, 48 | 66, 83 → 52, 52 | 38, 130 → 40, 35 |
+| High over a city | 15, 17 → 52, 58 | 720, 579 → 48, 32 | 94, 88 → 35, 4 |
+
+Other programs kept 9 to 30 cores busy meanwhile, hence the spread. **Without a screen to wait for, the small chip falls behind:** the page is quicker than it is, and waits 80 to 100 ms at once now and then. At 60 a second that is gone, so measure a laptop with `HERTZ=60`.
+
+**Until all of a place is there** takes 10 to 30% less than before: 9 s and not 13 on a large computer, 44 and not 47 as a laptop. The page takes about a third less memory on the large one, and as much as before on the laptop.
+
+**A shop that one stops at:** above 90 feet a second none is opened. Whoever stops dead from 150 has the three around them open within half a second, about 200 feet away.
+
 **What still takes long:** the garbage collector high over a city (up to 20 ms, now and then), receiving a tile from its worker (4 to 5), new squares of the far land (4 to 9), and a shop (6). Ships and other indoors have not been measured.
 
-To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. `AT_HOME=1` begins at home, and `FLY=150,14` goes 150 feet a second, 14 feet up, which only a host may do. `DRIVE=22` goes by car, 22 feet to the left of the line. `FILM=0.25` takes a picture of the page every quarter of a second instead, to look at. Each run says how many processors other programs kept busy (`others`) and how long the same sum took before and after it (`yard`): with more than 7 of them busy, a picture takes a quarter longer and more. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
+To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. `AT_HOME=1` begins at home, and `FLY=150,14` goes 150 feet a second, 14 feet up, which only a host may do. `DRIVE=22` goes by car, 22 feet to the left of the line. `LAPTOP=1` gives all of Chrome four slow cores, and `HERTZ=60` a screen that asks for so many pictures. `FILL=60` says how long it takes until a place is all there, and how much memory that takes. `HOURS=night` is for lamps. `FILM=0.25` takes a picture of the page every quarter of a second instead, to look at. Each run says how many processors other programs kept busy (`others`) and how long the same sum took before and after it (`yard`): with more than 7 of them busy, a picture takes a quarter longer and more. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
 
 **The ladder.** `LADDER` in `quality.ts` has six steps. A machine that is slow goes down one or two at a time until it is quick enough, remembers where that was, and tries the next one up now and then. Where nothing on it
 helps, the picture is not what is slow, and it goes back up. What goes first is what one sees least. Ink, paint and doors are on every step, and so are people, only fewer strangers of a crowd on the last three ([a crowd](#a-crowd)).
