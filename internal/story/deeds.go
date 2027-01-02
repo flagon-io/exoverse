@@ -38,7 +38,7 @@ type Deed struct {
 	On      bool      // wear
 	Day     int64     // order: of which day
 	N       int       // order: which one of that day; take: which one of the things that stand at home
-	Stood             // chalk, hatch, put
+	Stood             // hatch, put
 	Home    string    // hatch: in which home, by its lot
 	Up      bool      // hatch: on a wall
 	Bed     string    // sow, water, pull, pick
@@ -211,24 +211,7 @@ func (d *Deed) UnmarshalJSON(raw []byte) error {
 			return err
 		}
 		d.To = in.To
-		return known(stamp.MatchString("stamp:"+in.To), "gate")
-	case "chalk":
-		var in struct {
-			Do   string   `json:"do"`
-			X    *float64 `json:"x"`
-			Y    *float64 `json:"y"`
-			Z    *float64 `json:"z"`
-			Turn *float64 `json:"turn"`
-		}
-		if err := strict(&in); err != nil {
-			return err
-		}
-		for _, n := range []*float64{in.X, in.Y, in.Z, in.Turn} {
-			if n == nil || *n < -2000 || *n > 2000 {
-				return errors.New("chalk: where the door is drawn is missing or too far away")
-			}
-		}
-		d.Stood = Stood{X: *in.X, Y: *in.Y, Z: *in.Z, Turn: *in.Turn}
+		return known(in.To == shelves || stamp.MatchString("stamp:"+in.To), "gate")
 	case "hatch":
 		var in struct {
 			Do   string   `json:"do"`
@@ -614,6 +597,17 @@ func (d *Deed) UnmarshalJSON(raw []byte) error {
 }
 
 // stamp is the first time in a Visitors' Bureau, with its number.
+// shelves is the Lost and Found, which is no Bureau: the gun finds it once they have left with a pair.
+const shelves = "lostfound"
+
+// stamped says whether a gate knows them.
+func (s *Story) stamped(gate string) bool {
+	if gate == shelves {
+		return s.Past("lost")
+	}
+	return slices.Contains(s.Stamps, gate)
+}
+
 var stamp = regexp.MustCompile(`^stamp:[0-9a-f]{12}$`)
 
 // spotID is the number of a thin spot.
@@ -811,7 +805,7 @@ func after(s Story, d Deed, now int64) (*Outcome, bool) {
 		out.say("opened", 1)
 	case "blue":
 		// it only makes one end. The other one is a gate that knows them, and nothing is used up
-		if !slices.Contains(s.Kit, "portalgun") || !slices.Contains(s.Stamps, d.To) {
+		if !slices.Contains(s.Kit, "portalgun") || !s.stamped(d.To) {
 			return nil, false
 		}
 		out.count("opened", 1)
@@ -828,13 +822,6 @@ func after(s Story, d Deed, now int64) (*Outcome, bool) {
 		}
 		out.Story.Mother.Here = true
 		out.say("mother:shelf", 1)
-	case "chalk":
-		if !slices.Contains(s.Kit, "chalk") {
-			return nil, false
-		}
-		out.Story.Chalk = &Drawn{X: d.X, Y: d.Y, Z: d.Z, Turn: d.Turn}
-		out.count("drawn", 1)
-		out.say("drawn", 1)
 	case "hatch":
 		// it goes wherever they like, and as often as they like
 		if !s.digs() {

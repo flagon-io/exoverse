@@ -10,7 +10,7 @@ import { useOf } from '../home/uses'
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const code = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f) && !/^rules[\\/]/.test(f) && !/\.test\./.test(f)).map((f) => readFileSync(join(root, f), 'utf8')).join('\n')
 /** At home each chore speaks for itself. Out in the world stops.ts and voyage.ts say whatever the step at that spot asks for. */
-const HOME = ['An ordinary day', 'Unstable connection', 'The leaf blower', 'Tourist information', 'Chalk', 'Two of a kind', 'Thin spots']
+const HOME = ['An ordinary day', 'Unstable connection', 'The leaf blower', 'Tourist information', 'Lost and Found', 'Two of a kind', 'Thin spots']
 const quoted = (what: string) => ["'", '"', '`'].some((q) => code.includes(q + what + q))
 
 test('whatever a quest at home waits for is said somewhere', () => {

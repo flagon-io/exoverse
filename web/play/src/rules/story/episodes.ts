@@ -15,7 +15,7 @@ export const ACTS: { name: string; say: string; side?: true; /** How long what c
     { name: 'Unstable connection', say: 'One sock too many, and a router with manners.' },
     { name: 'The leaf blower', say: 'Something has emptied itself onto your lawn. You still have to rake it.', gets: [{ id: 'cutter', name: 'The cutter', say: 'Takes stones and plants apart, for everything you build' }, { id: 'lab', name: 'A lab of your own', say: 'Larger than your house, and not under it' }] },
     { name: 'Tourist information', say: 'Every town has a Visitors’ Bureau. Nobody has ever seen a visitor.' },
-    { name: 'Chalk', say: 'Where socks go, and how to follow one.' },
+    { name: 'Lost and Found', say: 'Where socks go, and how to follow one.' },
     { name: 'Two of a kind', say: 'Until lunch there was one of these.', gets: [{ id: 'gun', name: 'Your own portal gun', say: 'Tilda builds it for you. It shoots blue, to every place that has stamped your hand' }] },
   ] },
   { name: 'The world', time: 'about 6 hours', say: 'It is closer than it looks. All of it.', episodes: [
@@ -109,8 +109,8 @@ export const over = (s: Story, e: Episode) => { const all = questsOf(e).filter((
 export const actOf = (episode: number) => ACTS.find((a) => a.episodes.includes(EPISODES[episode - 1]))
 /** Whether an episode is in a chapter that is still being worked on. */
 export const rough = (episode: number) => !actOf(episode)?.ready
-/** Which episode somebody is in: that of the first thing there is to do, or else the first that isn't over. What lies beside the road never counts. */
+/** Which episode somebody is in: that of the first thing there is to do, or else the first that isn't over. What nobody needs to go on never counts. */
 export function episodeOf(s: Story): number {
-  const at = open(s).map((q) => numberOf(q.chapter)).find((n) => n && n <= MAIN.length)
+  const at = open(s).filter((q) => !q.spare).map((q) => numberOf(q.chapter)).find((n) => n && n <= MAIN.length)
   return at ?? (MAIN.findIndex((e) => !over(s, e)) + 1 || MAIN.length)
 }

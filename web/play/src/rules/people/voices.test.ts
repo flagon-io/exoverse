@@ -31,8 +31,8 @@ it('sends one to Tilda before the bench, and goes on once she has said it', () =
   expect(after(next, { do: 'tell', what: 'hear:bench', many: 1 }, 1)).toBeNull()
 })
 it('holds nobody up who does it without having asked', () => {
-  const s = upTo('bureau', { stash: { rock: 9 }, drawers: 1 })
-  const next = after(s, { do: 'move', what: { rock: 5 }, to: 'goods' }, 1)!.story
+  const s = upTo('bureau')
+  const next = after(s, { do: 'tell', what: 'stamp:0123456789ab', many: 1 }, 1)!.story
   expect(next.at.bureau).toEqual([1])
   expect(waitsFor(next, TILDA)).toEqual([])
 })

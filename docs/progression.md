@@ -91,7 +91,7 @@ You bring her home, to the hall in the snow. This time everybody is there, and i
 
 Tilda puts the gun in the middle of the table, where everybody can reach it. Nobody takes it. They agree on something that all of them had at home once, before there were portals: **a lamp.** If it is lit, somebody is home, and you can come in. If not, you knock. Everybody signs, and the chair that was left over the first time says EARTH.
 
-Somebody lights the lamp in the window. Then you go outside, and put the missing blue back into [the bridge between the worlds](story.md#the-bridge), with a gun that has every color in it. The game goes on, as large as you like. And some evening after that, at the Layover, the cook has put out one bowl too many. ([What that is about](#when-they-come-home) is the last secret of the game.)
+(**The end is being changed:** the bridge stays down, and the evening is about every world. [What the user said, and what is proposed](story.md#two-summits-one-room).) Somebody lights the lamp in the window. Then you go outside, and put the missing blue back into [the bridge between the worlds](story.md#the-bridge), with a gun that has every color in it. The game goes on, as large as you like. And some evening after that, at the Layover, the cook has put out one bowl too many. ([What that is about](#when-they-come-home) is the last secret of the game.)
 
 ## What opens what
 
@@ -102,7 +102,7 @@ Somebody lights the lamp in the window. Then you go outside, and put the missing
 | 1 | 1, 2 | At home, doing chores | On foot | Pocket money. **Every screen says LOOK OUTSIDE** | Your lawn, a leaf blower, and who has been listening | Built |
 | 2 | 3 | At home, in a backyard with two moons, and in your lab | Tilda's door, shot with the gun on her belt | **The cutter,** on loan from her old field kit. **The lab,** finished and equipped, and a hatch that you put wherever you like. The screens were her: your router hums back at her | Rock and fiber, which sell | Built |
 | 3 | 4 | At the Visitors' Bureau near you | By car | A stamp, a parking ticket for a ship on the moon, one glowing charge | The blue gate behind the counter | Built |
-| 4 | 5, 6 | In the Lost and Found, then in your lab | A door drawn with a stub of **chalk** | The first color that isn't blue. **A portal gun of your own,** which Tilda builds in your lab for having brought something back: it shoots blue, home and to any gate that has your stamp | The notebook | Built |
+| 4 | 5, 6 | In the Lost and Found, then in your lab | The blue door bolted to the floor of the Bureau's closet | **A portal gun of your own,** which Tilda builds in your lab for having brought something back: it shoots blue, home and to any gate that has your stamp | The notebook | Built |
 | 4b | 7 | At three odd spots on your street, then in your lab | On foot | Three lines to the large machine under the tarpaulin: NOT YET | The machine, once the tarpaulin comes off | Built |
 | 5 | 8 to 19 | In your capital, then all over the earth | **The blue gate,** with a passport from episode 10 on | Copies nine to one of the same letter | Nine countries who all want to know who has a portal | Built but for two stops |
 | 6 | 20, 21 | In Antarctica, then in Florida | The blue gate | **The first summit:** "Nobody walks through a door with a weapon". A direction: up | The launch | The hall is built. Being changed |
@@ -154,7 +154,6 @@ Every chapter gives at least one color (the user, 2026-12-29: *"Each of the chap
 
 | Chapter | Color | Where | What for, at once |
 |---|---|---|---|
-| Home | **White** | A stub of chalk | The sock. Blue doors are everywhere already, but they are somebody else's, and the one out of your first gun only goes home and to gates that have stamped you |
 | The world | **Black** | Gate fifty-two, half way through: the door with LII over it | Rome, in the year 80. After it a dock, a greenhouse and a room for Mother |
 | The moon | **Blue,** your own | The ship: three stones along its skid mark | The gate between the moon and your house runs again, and the third stone, a whole one, wakes up the Ring in your lab, which can be pointed anywhere |
 | The neighbors | **Red** | Right after Venus | Hell. It is early and out of nowhere, on purpose |
@@ -205,8 +204,8 @@ Everybody out there knows one color, and it is blue. **All the others are found 
 | Door | How it is made | Where it goes | What it brings home |
 |---|---|---|---|
 | **Tilda's** | She holds it open, outside your house. Later you turn it with `E` | One backyard, that she takes for a test range in Nevada. Later the wreck on the moon: [once the plug is in again](#somebody-elses-rocket) | Rock and fiber, then metal |
-| **Blue** | It stands in every Visitors' Bureau, with a guard | The capital of your state, and with a passport the great sights of the earth | A stamp from everywhere |
-| **Chalk** | Drawn on a wall by hand, with a stub that is nobody's | The Lost and Found | The odd sock, and a first hint that blue isn't all there is |
+| **Blue** | It stands in every Visitors' Bureau, with a guard | Under the capitol of your own state and nowhere else, and with a passport the great sights of the earth | A stamp from everywhere |
+| **Blue, with a lever** | Tilda's machine in the basement of every capitol, [larger and louder](#hub-and-spokes) | Any other capitol | Fifty-one basements |
 | **Black** | Not made. It comes when you need something: a door in the wall of your lab that wasn't there yesterday | Nowhere. It makes room | Whatever grows: greens, Mother, rooms. And [once a story](#2-rome-in-the-year-80-through-a-black-door) |
 | **Blue, on the Ring** | A gate with a dial, built once in the lab, and the whole stone from the moon at its top: a half only opens on its other half, a whole one on whatever it is pointed at. It costs nothing, and stays open until you shut it | One address on another world. The first one is the moon | Moon metal, by the load |
 | **Red** | In the funnel of your ring: blue, and something that you would rather keep | Hell | An ember that doesn't go out |
@@ -220,7 +219,7 @@ Everybody out there knows one color, and it is blue. **All the others are found 
 
 1. **Each thing happens because of the one before.** If a step has no reason yet, it isn't finished.
 2. **The slow way first.** You reach a new place by ship once. After that a door makes the trip short. That is why a door of your own comes late: by then you have been everywhere the long way.
-3. **Every door brings home what the next one needs,** and older doors stay useful: blue ones cost no fluid, the Ring takes freight, chalk is private.
+3. **Every door brings home what the next one needs,** and older doors stay useful: blue ones cost no fluid, the Ring takes freight.
 4. **Nobody skips it, and nobody loses it.** What you have earned belongs to your account and goes along when you move house. The server keeps it.
 5. **It works alone and is better together.** No step needs a second player.
 6. **The color is the rule.** Whoever knows [what the colors mean](#what-the-colors-mean) knows what a door does.
@@ -262,8 +261,8 @@ About 2 hours, all of it built.
 | 2 | Unstable connection | One sock too many, a router, three screens | Somebody gets into your screens, and wants you to go outside | A screen that says LOOK OUTSIDE | 15 min |
 | 3 | The leaf blower | Rake, kick a leaf blower, go through her door, cut, put down a hatch, and step into a lab | Tilda, your neighbor, who used to work for the government, and guides you through every step. The only portal gun there is, at work and on her belt. She lends you a cutter, and gives you her lab. The screens were her | Two moons over what she says is Nevada | 35 min |
 | 4 | Tourist information | Drive to the Bureau, talk your way past the brooms | The clerk, a dull person in sunglasses. The Office's counter for the public. Visitors, whose? | A blue door in a closet | 20 min |
-| 5 | Chalk | Draw a door, find the twin of a sock by how it pulls | The keeper. Tilda had a stub of chalk and no idea whose it is. So there is more than blue | A lake of single earrings | 20 min |
-| 6 | Two of a kind | Bring both socks to your lab, watch your own gun being built, and shoot a blue door to a place that has stamped your hand. **An episode of its own** (the user, 2026-12-30: chalk and the gun *"are different mechanics"*): chalk is drawn by hand and goes where lost things go, the gun shoots, and goes where one was let in | **Tilda builds you a gun of your own** | One splinter of blue glass, in two | 10 min |
+| 5 | Lost and Found | Go through the closet behind the counter, find the twin of a sock by how it pulls | The keeper. The Office has a door to a place that is on no map, and keeps a mop next to it | A lake of single earrings | 20 min |
+| 6 | Two of a kind | Bring both socks to your lab, watch your own gun being built, and shoot a blue door to a place that has stamped your hand. **An episode of its own:** the closet is somebody else's door, the gun is yours, and goes where one was let in | **Tilda builds you a gun of your own** | One splinter of blue glass, in two | 10 min |
 
 *It ends with* a gun that shoots blue, a lab with a tarpaulin at the back of it, and a blue gate in the Bureau that is on for the first time. Next to it lies a leaflet: SEE THE REST OF IT.
 
@@ -278,7 +277,7 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 | | Episode | Where | Copy | What one does | Who, and what one learns | The picture | About |
 |---|---|---|---|---|---|---|---|
 | 7 | Thin spots | Your own street, then your lab | | Pin pages to each other, three puzzles, three lines home | What everybody has noticed. Something in the wall of the lab clears its throat | Your street at dusk, with a line of light under it | 2 h, over some days |
-| 8 | The good buildings | Your state's capitol | | Step through a closet, get a stamp | The clerk there. All closets lead here | A dome, from the bottom of its steps | 20 min |
+| 8 | The good buildings | Your state's capitol, then [the Office in Washington](#the-office-in-washington) (new) | | Step through a closet, get a stamp, and be sent on to head office | The clerk there. All closets of a state lead here, and all states lead to Washington | A dome, from the bottom of its steps. Then nine red towers at dusk | 20 min, 45 with the Office |
 | 9 | A very polite burglary | The National Archives, then Independence Hall and the Library of Congress | 9 | A treasure hunt in three quests ([beat by beat](#the-archives-and-mount-rushmore)): a thumb in wax, past a guard by **talking, a guide's cap, or sneaking,** a date for a lock, a swap under the case, pickles and a warm lamp, the gift shop. Then a tower's shadow, and three lenses | The guard. The letter of 1776 was never filed, so no blue door lets you out of the country | One case with light on it, in a round, dark room | 45 min |
 | 10 | Four opinions | Mount Rushmore | 9 | Win an argument with stone through a telescope: three of four have to agree. Light one torch in the hall behind them, find the right counter, file the letter, and **send it back** | Four heads with opinions, a ranger who knows whose hills these are. What you get is a **passport**, and a stamp that says COPY NINE | The mountain from the terrace, in low sun | 25 min |
 | 11 | The tower that stayed | Eiffel Tower | | Pull four tags, talk somebody out of taking it down, tune a receiver | Somebody with a wrench. The tower hears every copy there is, and the hum from inside your lab | From between its feet, straight up | 20 min |
@@ -317,6 +316,8 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 *It ends with* an empty fence, a notebook, and a ship that needs something better than sunlight.
 
 ### Act four: The neighbors
+
+**Chapters four and five become a chase** (chosen by the user, 2027-01-01, from three ways to go on). One sees Tilda being taken. Later one gets to her ship just as it leaves, and has ten seconds with her on the radio. At the edge it goes through the fence in front of one's eyes, and that also shows how it gets past. The weakest stops of the kind "fly there, look" go, or become achievements: `dive`, `census`, `hello`, `pillars`, `shell`, `wheel`, `sisters`. Lorrimer is met in chapter five ([why](story.md#how-the-gate-got-here)). It is built after the ending.
 
 4 hours, built but for two. *Why one goes:* somebody has Tilda, and her notes lead away from the sun.
 
@@ -360,7 +361,7 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 | 46 | [The dark in between](worlds.md#the-black-hole) | Between the universes, at Phillip | Get out through a black hole, find that there is more than one universe, and see all of them at once from the side of the only thing that is in none of them | Nobody. It is the one stop out there where nobody has put up a sign | Every universe there is, in every size, and one dark disc in front | 20 min | new |
 | 47 | The mall of all of them | Zorbo Plaza | Find one shop with a map that is wrong. It shows where everything was last week, and says so in small letters | Somebody at the information desk who has seen a foil hat go by | A tower of shops that bends around until it stands on its own roof | 40 min | the place is built, the episode is new |
 | 48 | Everybody is candy | Sugarfall | Be the first visitor that they ever had. Everybody wants to give you a piece of something, and one has to say no without hurting anybody | The mayor, and a neighbor with a bite missing who won’t talk about it | A world with a bite out of it | 40 min | the place is built, the episode is new |
-| 49 | The First Draft | The First Draft | Walk ahead of the pencil, and say what comes next. What you say is there, and stays | Those who made the chalk. They would like their stub back, and then they let you keep it | A street that ends where the paper begins | 40 min | the place is built, the episode is new |
+| 49 | The First Draft | The First Draft | Walk ahead of the pencil, and say what comes next. What you say is there, and stays | Those who are drawn there, and who have opinions about it | A street that ends where the paper begins | 40 min | the place is built, the episode is new |
 | 50 | Earth, on foot | Our earth, except that nobody invented the wheel | Go home. It is all where it should be, and it takes much longer | You. More or less. They are very fit | Your own street without a single car on it, and everybody waving | 30 min | a building site so far (`universes/onfoot`) |
 | 51 | [The wrong door](#the-ward-written-out) | The Ward | Wake up where doors go when they are ill. Heal three of them | A hospital from the war. The doctor has never seen a green one. You didn't rinse the glass | A long hall of doors in beds, breathing | 1 h | new |
 | 52 | Upstairs | [The Acropolis, and the house above it](#the-house-upstairs) | Be good to somebody at the gate, watch a temple put itself back together, ring at the right flat, and get somebody off the ferry's list | The neighbors: gods, who know that people made them up. And the Tree, which shows how all universes hang together | An old stairwell with a tree growing through it, and worlds in the tree | 1¼ h | new |
@@ -423,7 +424,7 @@ What stands around it may be drawn from the map. A quest whose place is lacking 
 | Place | Centerpiece | Walk into | The moment |
 |---|---|---|---|
 | The Visitors' Bureau | built | built: the office, and the closet behind it | built: the closet has a door in it |
-| Your capital | built, from a kit | to build: the hall under the dome | to build: looking up into the dome |
+| Your capital | built, from a kit | built: the basement, and the hall under the dome | built: looking up into the dome |
 | The Archives | built | built: the round room, the party, the lift, the lab, the kitchen and the shop | built: it is the real letter, and it is in your hand |
 | Independence Hall | built | not planned: one is there for the yard and the shadow | built: the tower points at a stone |
 | Library of Congress | built | built: the reading room | built: eight sides, and everybody whispers |
@@ -598,6 +599,15 @@ Until there is a next session the game says so: "To be continued", and the clerk
 
 #### The second summit
 
+**Its end was changed by the user on 2027-01-01,** and [what happens now](story.md#two-summits-one-room) is settled there. Where the words below say otherwise, they are out of date. What has to be rewritten before it is built:
+
+- **Step 3, item one:** every portal on every world is to be shut, and not only ours.
+- **Step 4:** each of the six reads out what their own people have done, and ours is one page of several. Then a new step, `lamp:ledger`: Lorrimer puts his ledger on the table.
+- **Step 8, the board:** it isn't one sentence but four short ones: where a portal stands, when it is open, what happens behind one, and who keeps the inn. Each wrong answer still has somebody who says no.
+- **Step 9:** what each of them gives up for it.
+- **Step 11:** the hall becomes the inn of the earth, and its lamp is the last thing one does.
+- **Step 12, `lamp:bridge`, goes.** The bridge stays down. Instead one looks through old blue glass: one pillar of light after the other.
+
 Quest `lamp`, chapter *The next session*, name **Item one**. After `encore`, from Hark. 30 to 40 minutes, in the hall that stands in Antarctica, with Tilda. [What happens there](story.md#two-summits-one-room) is the user's wish and `story.md`; the words and rules below are complete, and **not built yet.** It gets its own switch, `BUILT.lamp`, which is turned on together with Exo. *Decided by the session on 2026-12-29, under the user's “Go with your recommendations”. The user has not seen it yet, and may overrule.*
 
 The line in the list of episodes, after *Exo:* "It is about you. Bring somebody." Its `say`: "There is one point on the agenda, and everybody has come for it."
@@ -763,7 +773,7 @@ Asked for by the user on 2026-12-28: "some kind of mythology bit, including prob
 
 **What it is.** There is a universe where a story moves in once people have told it for long enough. **People told the gods into being, and that is to their credit:** none of them was ever a visitor, and nobody from out there has been taken for one. **They are as alive as you are** (the user, 2026-12-29: *"Thor and Odin and shit should be alive"*): they eat, sweat, snore and slam doors. They know where they come from, are proud of it, and touchy about which version you have heard. They live next door to each other, as in any old building: thin walls, one stairwell, and a list of whose turn it is to sweep.
 
-**When.** *Upstairs* and *A fair contest*, after the edge and before Fallow. By then you know who is out there, and you have a chalk door, a red one and a green one behind you.
+**When.** *Upstairs* and *A fair contest*, after the edge and before Fallow. By then you know who is out there, and you have a red door and a green one behind you.
 
 #### The way in
 
@@ -779,7 +789,7 @@ Asked for by the user on 2026-12-28: "some kind of mythology bit, including prob
 
 From then on they are there every evening, for whoever has been polite. On the landing between the Greek stairs and the Norse ones there is a bridge in all the colors that there are. The old stories have that bridge, and [it is real](story.md#the-bridge). You have made most of its colors yourself by now, and the neighbors would like to know how.
 
-*What we had before:* a chalk door on Mount Olympus, and orange as the color of the gods. Both are gone. A color that looks nearly like gold right before gold took something away from it.
+*What we had before:* a drawn door on Mount Olympus, and orange as the color of the gods. Both are gone. A color that looks nearly like gold right before gold took something away from it.
 
 #### The house
 
@@ -807,7 +817,7 @@ The end of the two episodes, after the wedding, and the largest thing that happe
 
 Then By and By sits down again, a little to the left. On every map of the mountain that is sold afterward it is wrong by forty feet.
 
-**What you take along:** the look at the Tree, and from Hephaestus a small hinge for your portal gun, with which chalk goes into the tank. He makes it while he talks to you, is the only one in the house who gets anything done, and wants to see how the gun closes.
+**What you take along:** the look at the Tree, and from Hephaestus a small hinge for your portal gun. He makes it while he talks to you, is the only one in the house who gets anything done, and wants to see how the gun closes.
 
 **A running joke: Zeus is an atheist.** Approved by the user on 2026-12-28. He has met all of the gods, himself included, and is not convinced. It is never an episode, a quest or an argument that you have to win. He says it once on each visit at most, in passing, and somebody always answers:
 
@@ -930,7 +940,7 @@ In the order of most for the least:
 | | What | Good for |
 |---|---|---|
 | 1 | The Tree as a second look at the chart: branches, universes as fruit, twigs in the colors of doors | Everybody, for the rest of the game |
-| 2 | The top of Olympus: one slab, a chalk door without a handle, sea of cloud | The way in. The heights are there |
+| 2 | The top of Olympus: one slab, a door without a handle, sea of cloud | The way in. The heights are there |
 | 3 | The stairwell: one floor, built once and used five times, with the trunk through the middle | Everything in 52 |
 | 4 | Thor, with a way of eating, drinking and lifting; the two goats | *A fair contest* hangs on it |
 | 5 | The hall of ice, one long table, a dozen dishes that get empty, the horn | *A fair contest* |
@@ -1282,7 +1292,7 @@ In the order of how much each adds. Everything above it on the list is worth mor
 
 1. **The rocket** [flies](#somebody-elses-rocket). Next are [the places of the nine copies that are left](#places-to-build-in-order-of-worth), in the order given there. Three of them are whole episodes.
 2. **Downstairs** can be played ([what is there](#downstairs)). What is left of it: clerks elsewhere who have heard of it.
-3. **The other universes.** Zorbo Plaza, Sugarfall and Draft can be visited and have no story, and Earth on foot is a building site. One episode each, with the kinds of tasks there are, and one with [Phillip](worlds.md#the-black-hole) before them. In Draft one meets those who made the chalk.
+3. **The other universes.** Zorbo Plaza, Sugarfall and Draft can be visited and have no story, and Earth on foot is a building site. One episode each, with the kinds of tasks there are, and one with [Phillip](worlds.md#the-black-hole) before them.
 4. **The Archives and Rushmore, more of both.** They are finished ([what is there](#the-archives-and-mount-rushmore)). Missing are echo and footsteps in the round room, and the upstairs of Independence Hall.
 5. **Mixing.** *Built:* [the wheel](#the-wheel), in the range of the lab.
 6. **Titan.** A ground with lakes, a thick orange sky that dims the light, and wings: the gravity and air there let a person fly by arms alone. Large shapes that surface and go under.
@@ -1293,6 +1303,36 @@ In the order of how much each adds. Everything above it on the list is worth mor
 11. **The Webb telescope itself,** a million miles out behind the earth, with its gold mirror and its sunshade, as something the ship can fly up to like Voyager. It belongs in front of episode 42, the pillars: one polishes nothing, touches nothing, and looks where it looks.
 12. **More to look at,** each with the real picture to hold next to it: Pillars, Ring and Cartwheel have it. Next would be the Carina Nebula, Stephan's Quintet, Jupiter's lights in infrared, a gravitational lens that bends a galaxy into an arc, and the deep field, where every dot is a galaxy.
 13. **The way to Exo:** the last fluid, Tilda, the song, the question. The place stands.
+
+### The Office in Washington
+
+Asked for by the user on 2027-01-01: *"yes to the DC Office building, but let's put it inside of a building we can actually model so it's really pretty"*, and *"we can have like the real government does a satellite before we go to DC, but we want to experience this at the local government level and then federal, then world."* Which building, and what happens in it, is our proposal. **Not built yet,** and not before the user has said yes to the building.
+
+**The ladder.** Each step is a larger building, and people who know a little more:
+
+| Level | Where | Episode | What one finds |
+|---|---|---|---|
+| Local | The Visitors' Bureau near you | 4 | A counter, leaflets, and a closet |
+| State | Your state's capitol, a satellite of the Office | 8 | All closets of the state lead here. They don't know either, and send you on |
+| Federal | **The Office of Short Distances,** in Washington | 8 | The gate itself, and who worked on it |
+| World | Nine countries | 9 to 19 | Everybody has a copy, and nobody has the original |
+
+**The building: the Smithsonian's old red castle** on the Mall (38.8888, -77.0260). Red sandstone, finished in 1855, nine towers and no two of them alike. It is among the prettiest buildings in the city, and all of it is flat walls, round arches and pointed roofs, which is what our kit does best. For years it was the information center for visitors, which is the joke of the Bureau already. It has been closed for renovation since 2023, so nobody wonders about the covers on the windows, or who still goes in. It lies between the Archives and the Library of Congress, where the next episode goes.
+
+**Inside, and all of that is made up:** dust sheets and scaffolding in the great hall, and one light on. Behind a sheet that says WET PAINT, a lift.
+
+**Quest `office`,** name *Head office*, in the chapter *The good buildings*, after `capital` and before `burglary`. About 25 minutes, and the number of episodes stays 69:
+
+1. Pull the lever in your capitol to Washington DC, and walk across from there. The Office has a broom closet in the castle.
+2. Find the one tower of the nine that goes down.
+3. Cross the floor where everybody works. Nobody looks up. Everybody is busy finding out how the gate works, and everybody believes that the next department knows.
+4. **The gate,** in the cellar: a ring of old stone with one lump of blue glass in it, unbroken, the signs around it, and a bell with no address. It was dug up in 1951. They say that they built it. ([Who really left it there](story.md#how-the-gate-got-here) is told in chapter five.)
+5. **Tilda's desk.** A sheet over it, a cup, and eleven years of reports. Under every one of them: *You should not use it for that.* Her picture hangs by the door, for the guards.
+6. Ask about the signs. "Not our department." Head office has one idea: the same signs are on a very old letter. So they send you across the lawn, to the Archives.
+
+**What it is good for later.** This is where she is taken from our side in chapter four, and one knows the room then. At [the second summit](story.md#two-summits-one-room) the Office carries its gate up out of this cellar.
+
+**How to build it:** outline and heights from the public laser scans and the map, as with the capitols. Outside in `scene/earth/famous/castle.ts`, the rooms in `castle-in.ts`, as the Archives are. The real people and exhibits of the place don't appear, nor its name as anybody's brand: on the map it is called "The red castle on the Mall".
 
 ### The Archives and Mount Rushmore
 
@@ -1326,7 +1366,7 @@ What stands there, at the real coordinates and made by our own code (`scene/eart
 
 Decided on 2026-12-27: more people than Tilda, more and more of them, each onto something, but not enough of a thinker to put it together, "which is how we're able to be the one that actually discovers things"; and everybody one meets "adds to our growth as the smartest in the everything".
 
-**You make the discovery, not a list.** Nobody hands over a recipe. Out there everybody knows blue and stopped looking nine million years ago. Tilda knows blue very well and has a stub of chalk that she can't explain. You are the one who stirs blue and something of your own together. It turns purple and boils off, so now you know that it can be done. The third color has been standing on the shelf the whole time, and wants to be fed: Mother is yellow.
+**You make the discovery, not a list.** Nobody hands over a recipe. Out there everybody knows blue and stopped looking nine million years ago. Tilda knows blue very well, and stopped there. You are the one who stirs blue and something of your own together. It turns purple and boils off, so now you know that it can be done. The third color has been standing on the shelf the whole time, and wants to be fed: Mother is yellow.
 
 **Everybody is onto something, and nobody sees the whole.** Each has noticed one true thing, and explains it wrongly. You meet them all, so you are the only one who can lay the pieces side by side.
 
@@ -1379,7 +1419,7 @@ An episode is a small story of its own, ten to thirty minutes long, that begins 
 | **Low Batteries** | Every remote on the street is empty | A very small power station is hidden in your toaster, with a very small strike | A lamp that never needs a plug | A hot tap |
 | **The Understudy** | You come home, and you are there already | It does your chores better than you do. Everybody likes it more | It takes over a chore for good | Green |
 | **Jury Duty** | A letter with a seal, and scorch marks | Ghosts are suing a house for haunting them | A robe, and a word of law that works on vending machines | Downstairs |
-| **The Last Rental** | An overdue notice from 1994 for a tape you never had | The shop is still open, between two walls. The late fee is a country | A television that shows next week, badly | Chalk |
+| **The Last Rental** | An overdue notice from 1994 for a tape you never had | The shop is still open, between two walls. The late fee is a country | A television that shows next week, badly | A late return |
 | **Out for Milk** | A postcard from 1741 turns up in a cookbook | One finds out who [the relief](lore.md#who-was-the-relief) was that Wick has been waiting for, and has to decide whether to say so | Sunglasses that make you impossible to dazzle | [The watch](#the-watch) |
 
 - **They come one at a time.** A new one turns up every hour or two of play, never in the middle of something, and it waits as long as you like. In between, the world is quiet, or nothing would be odd.
@@ -1434,20 +1474,19 @@ Behind the counter is a second door, and behind that one a blue one, bolted to t
 
 - **What you learn:** things from out there sell. The clerk buys a piece of what you found behind Tilda's house, and asks nothing.
 - **What you get:** a stamp, the ticket, and the first **charge**: a warm, glowing lump. That it is pressed out of moon metal, and what it is for, one learns with the ship; until then [blue doors are free](#who-pays-for-a-blue-door).
-- **The capital (built, optional):** all blue doors of a state or country lead to its capital. The way back is free.
+- **The capital (built, optional):** all blue doors of a state or country lead into the basement of its capitol. The way back is free.
 - **Opens:** the capital, and the tour.
 
-### Chalk
+### Lost and Found
 
-Tilda left something on the workbench: a stub of chalk. She doesn't know whose it is. A door drawn on a wall with it opens into **the Lost and Found**, where lost things go. So there is a door that isn't blue, and one keeps that in mind.
+Behind the counter of the Bureau is a closet with a mop, and next to the mop a blue door, bolted to the floor (built). It goes to **the Lost and Found**, where lost things go.
 Hills of socks, a lake of single earrings, a forest of umbrellas, and someone behind a counter who wants a description of the item.
 
-- **At home:** the stub lies on the workbench, or on whatever table comes closest to one. A door can be drawn on any wall with nothing on it and room in front; whoever finds none is shown one by a chalk cross. There is only ever one, and drawing another wipes the old one off.
 - **Over there:** the keeper asks what it is, how many heels it has and how it feels. Then your sock pulls toward its twin: on a hill of socks, under an umbrella, and at last on the other side of a wall. Held against that wall, it comes through. The pair lights up a sign that has been dark since it was hung up.
 - It is yours alone. Every player's is strewn a little differently. Whoever falls off the edge is handed in at the counter.
-- **Still to come:** what you lose turns up there, inviting somebody in, and a room of your own behind a door to furnish.
+- **Still to come:** what you lose turns up there, inviting somebody in.
 - **What you get:** the odd sock. The one from the dryer, with three heels, has a twin here, and a pair of them conducts.
-- **Opens:** for now true green, whose wire the pair is. Later also a private room that needs no space in your house.
+- **Opens:** your own portal gun, whose wire the pair is.
 
 ### Three taps and a garden
 
@@ -1458,7 +1497,7 @@ So it gets three lines of its own: power, water and a line out, and none of it c
 1. **More internet.** Splice a few strands in the vault in your own sidewalk. The first thin spot is outside your front door, so that the idea is clear.
 2. **A longer cord.** Find the hot spot. Bring a car.
 3. **Something to drink.** Find the wet spot.
-4. **Something green.** Put a bed in your yard, plant it, and bring in the first harvest. You need a jar of it, and it can't be bought. Meanwhile there are the capital, chalk and jobs to see to.
+4. **Something green.** Put a bed in your yard, plant it, and bring in the first harvest. You need a jar of it, and it can't be bought. Meanwhile there are the capital and jobs to see to.
 
 - **Opens:** thin spots on the map, the garden as a source of goods, and the Bureau's blue gate for trips abroad.
 - Each line lights a third of the ring around the big machine. With all three, something in the wall clears its throat, and nothing more. The tarpaulin stays on until *The lab*, on the morning after the Layover.
@@ -1551,7 +1590,7 @@ It is the first color that is yours. Nobody told you how, and it goes wrong in t
 
 *Built. It comes right after the first other star (until 2026-12-29 it came after the slow table).*
 
-Blue from everybody, and a spoonful of Mother: together they make something that neither of them is. (The chalk stays white, whatever one does with it.) The Still coughs, and what drips out is green. The gun takes it as it takes everything else, and you shoot a door to a place where nothing is standing at the other end. After weeks of going from gate to gate, this has to feel like taking off a coat.
+Blue from everybody, and a spoonful of Mother: together they make something that neither of them is. The Still coughs, and what drips out is green. The gun takes it as it takes everything else, and you shoot a door to a place where nothing is standing at the other end. After weeks of going from gate to gate, this has to feel like taking off a coat.
 
 - **It needs nothing at the other end.** There has never been one like it. Every guard, wall and lock there is has just become a matter of manners, and nobody but you knows.
 - **It is quiet.** Blue ones hum. This one doesn't, and nobody remarks on it.
@@ -1587,7 +1626,7 @@ Finished text, 2026-12-29. About an hour, and not the 2½ of the first guess: on
 | Get out of bed | `ward:up` | Your shoes stand under it, side by side. A card hangs at the foot. NAME: A DRAFT. COMPLAINT: WALKS AROUND |
 | Get to the end of the hall. Whoever the nurses see gets tucked in again | `ward:hall` | Nine hundred beds, with a blue door in every one and the blanket up to the handle. They are breathing, all together. One of them coughs, and a gull comes out |
 | Bed 12 is blue, and cold. It has nothing left to go on. You have a charge | `ward:blue` | It takes the charge and sits up straight. It says where it goes, to the inch. It hadn't known that for weeks |
-| Bed 40 is the only white one, and very small. It was found on a wall in Draft, and half of it has been wiped away. You have chalk | `ward:white` | You draw the other half. It isn't straight, but neither was the first one. It opens a crack. “Thank you,” says somebody on the other side, and is called in to supper |
+| Bed 40 is the only white one, and very small. It was found on a wall in Draft, and half of it has been wiped away. A pencil hangs next to it on a string | `ward:white` | You draw the other half. It isn't straight, but neither was the first one. It opens a crack. “Thank you,” says somebody on the other side, and is called in to supper |
 | The last bed is green, and has a temperature. It is yours. Keep off it what the others cough up | `ward:cough` ×8 | A dinner service, a sled, two geese and somebody's umbrella. The door holds on to the blanket |
 | Sit with it. There is always some of Mother on your sleeve | `ward:green` | It breathes out. The red doesn't go away. It grows over, dark and hard, as on a knee |
 | Read the chart | `ward:chart` | WHAT: RED, ONE DROP. GIVEN BY: and there is your name. HOW: SAME GLASS |
@@ -1619,7 +1658,7 @@ Finished text, 2026-12-29. About an hour, and not the 2½ of the first guess: on
 
 **Rules**
 
-- **Nobody made a door ill by using it.** It got a drop, or chalk was wiped away, or it was shut in a hurry on the night of the peace. Nobody hints at anything else, and nobody did it on purpose ([no guilt](lore.md#what-a-portal-does)).
+- **Nobody made a door ill by using it.** It got a drop, or somebody wiped it away, or it was shut in a hurry on the night of the peace. Nobody hints at anything else, and nobody did it on purpose ([no guilt](lore.md#what-a-portal-does)).
 - **No scares.** It is a hospital at night: long, dim, warm at each bed. One is afraid for ten seconds, until one has read the card.
 - **It has its own sound:** nine hundred breaths, slow. Shut doors don't hum, and nobody says so.
 
@@ -1822,7 +1861,7 @@ Finished text, 2026-12-29. Quests `gold` and `encore`, after `chair` and `ward` 
 | Take her home | `exo:stay` | “In a minute,” she says. “There is somebody up there. When I say good night, the lights go down. Nobody has noticed. One has to sing to get up to them, and I only ever had the one note.” The three guards want to know whether there is room for three more |
 | **The Lobby.** There is a blue door at the end of the line. It needs a charge, and it knows exactly where it goes | `exo:blue` | It hums, and stays on it. That is the first note. You had it in your lab |
 | **The Late Mile.** Midnight, and raining. There is a red door in an alley. It wants something that you'd rather have kept | `exo:red` | It looks at what you are holding out. “Keep it,” says the door. “I only wanted to see whether you would.” The second note |
-| **Backstage.** All the rooms that anybody ever needed for one scene. One of them has a door that isn't finished. You have chalk | `exo:white` | It is your kitchen, on the first morning. The mug is in the sink. The plant is dry. Nothing has happened yet. The third note is the refrigerator |
+| **Backstage.** All the rooms that anybody ever needed for one scene. One of them has a door that isn't finished. The painter left the brush | `exo:white` | It is your kitchen, on the first morning. The mug is in the sink. The plant is dry. Nothing has happened yet. The third note is the refrigerator |
 | **The Pit.** It is too loud to get through. Open a green one that has turned, and mean it | `exo:green` | You come out in the wrong place, up on the stage, in front of everybody. It was the right one. Yours has no note. The crowd has the fourth one |
 | **Endless August.** There is no door here. Sit down at the end of the pier | `exo:pier` | The sun is low, and stays there. Nothing comes. After a while you notice that you have been humming, and that whoever sits next to you has gone on with it |
 | You have all of it. Sing it on the great stage | `exo:song` | The whole sky hums it with you, up to the last note, and stays there. Then all the lights over the stage go out, one long one, slowly |
@@ -2062,16 +2101,25 @@ Once you have the cutter you notice the second door behind the counter.
 
 ### Hub and spokes
 
-There are far too many towns and counties to make each one special, and only a few hundred capitals. So every local Bureau is the same small building, and its blue door leads to one place: the capital of the state or country it is in (built).
+There are far too many towns and counties to make each one special, and only a few hundred capitals. So every local Bureau is the same small building, and its blue door leads to one place: the basement of the capitol of the state it is in (built).
+
+Settled by the user on 2027-01-01, and built:
+
+- **One arrives inside,** never on the lawn. A capitol is a place of its own and not one more Bureau: a round basement with the counter, the gates and the departures, and above it, up the stairs, the hall under the dome.
+- **Whoever drives there gets to the same place.** The front door leads into the hall, the hall down to the basement, and up the stairs and out of the front door one stands on the real steps. It is as late inside as it is there.
+- **The hall is made from what is public:** the style, colors and size of the building, the state's flag, its name on the frieze. What is behind the other doors nobody has to know, so they are locked, and say so.
+- **The departures go back** to every Bureau one has a stamp from.
+- **From capitol to capitol goes Tilda's machine.** An ordinary blue door has one fixed end. She built one that can be switched: larger, louder, with a lever that one picks the city with. It was her step from the door to the gun. The clerks call it the thing that came without a form. All of them work from the start.
+- **Washington is one of them,** and always stands first in the list as *Washington DC*.
+- **A Bureau takes over a real building,** best a gas station or a shop, and never a lot that somebody could claim. The grounds of a capitol can't be claimed either, and no house is drawn on them.
 
 - **The capital is the hub.** The good building is there, and everything that only this region has: its own lines, jobs, a landmark one can enter.
 - **Going there takes a charge, going back is free,** to every Bureau of the region that you have a stamp from. So the way there is worth something, and nobody is ever stranded.
-- **Capital to capital comes later** in the story, with the Ring's stabilizers. That connects the whole earth with a few hundred doors.
-- **It works from any home.** Whoever starts in New York gets Bureaus in New York and goes to Albany. Homes stand only in the United States for now, and traveling goes everywhere; in a country that has no states here, it would be the country's capital.
+- **It works from any home.** Whoever starts in New York gets Bureaus in New York and goes to Albany. Homes stand only in the United States for now, and traveling goes everywhere; in a country that has no states here, it is the country's capital. Those have no building yet, so the lever doesn't know them.
 - **A capital is one small file** in `content/capitals/`: where it is, what its building looks like, and what the clerk there says. Anybody can add or improve one without writing code ([how](../content/README.md)).
 
 **How a place is chosen.** The server looks through open map data around a home for what is marked as a monument, an attraction, a seat of government, a tower and so on. It counts how well known
-each one is, for example by whether an encyclopedia has a page about it, and weighs that against the distance. The answer is kept, so neighbors get the same one. Where there is nothing, a Bureau stands by itself at a crossroads.
+each one is, for example by whether an encyclopedia has a page about it, and weighs that against the distance. The answer is kept, so neighbors get the same one. Where there is nothing, a Bureau stands by itself at a crossroads, on land that is nobody's lot.
 
 **What is there today (built):** twenty-five landmarks at their real places, among them the Eiffel Tower, the Colosseum, the pyramids, Big Ben, the National Archives, Mount Rushmore and one state capitol. They can be seen for miles; one can walk into the Archives, the reading room of the Library of Congress and the hall behind Rushmore. The capitols of the American states are put together from a kit, by the sizes on the map, and the other countries have their place but no building yet. Bureaus are real buildings that one walks into.
 
@@ -2188,7 +2236,7 @@ The United States are the first region one can play in, and it has fifty capitol
 
 Until its turn comes, a capitol is put together from the kit, by its file in `content/capitals/`. Washington comes first, because the story goes there: the Capitol, the White House, the Supreme Court, the Library of Congress, the Washington Monument, and the Lincoln and Jefferson memorials.
 
-**Still missing in Utah:** the rotunda and the halls inside, and the House, Senate and north buildings around it, which are ordinary buildings of the map so far.
+**Still missing in Utah:** its own rotunda (inside it has the hall that all of them have), and the House, Senate and north buildings around it, which are ordinary buildings of the map so far.
 
 ## Exo
 
@@ -2200,7 +2248,7 @@ The night of the peace put a fence around everything that anybody had ever walke
 |---|---|---|---|
 | **The Lobby** | 9 in the morning | Arrivals. Queues, tickets for things that ended, and everybody's first look at the skyline | Blue: it is built like a planet of its own |
 | **The Late Mile** | Midnight, and raining | The stores. Seven floors of them, on both sides, under neon | Money, and things money can't buy |
-| **Backstage** | Between two shows | Every set there ever was, stacked up. One of them is your kitchen, on the first morning | Chalk |
+| **Backstage** | Between two shows | Every set there ever was, stacked up. One of them is your kitchen, on the first morning | The stage door |
 | **The Pit** | The last song | Where the noise lives. Hard ground, large animals | Your green, tainted as it is, used on purpose |
 | **Endless August** | Half past seven, sun low | A pier, a fair, a beach at the edge of everything | Nothing. One is just there |
 | **The Booth** | No hour at all | Somebody has been running the lights, and hasn’t been relieved | Gold |
@@ -2282,7 +2330,7 @@ Somebody read the comics, the site and all quest texts in one go. What came of i
 1. The player reads the back, and the tune is on it, the one from the stage. `E`: hum it. That is all there is to do.
 2. Nothing. The cook says that it is a nice tune, and that they're out of bread.
 3. The hum in the hall stops. It is the first time in the whole game that it is quiet. Nobody has ever heard that, and everybody looks up.
-4. A knock, at the back door that is always blocked by crates. The player opens it. There is the bridge behind it, whole and in all its colors, with a light at each bend, and somebody is wiping their feet: many people, with sticks, in good shoes. They have walked over from wherever they stood. We see coats, hats, hands, backs. **Nobody is ever shown whole here either.**
+4. A knock, at the back door that is always blocked by crates. The player opens it. There is the old landing behind it, with what is left of the bridge dark over it, and next to the steps the new portal, humming. Then it stops humming. Somebody is wiping their feet: many people, with sticks, in good shoes. They have come from wherever they stood. (Changed with the ending on 2027-01-01. `late.ts` still shows the bridge whole, and has to follow.) We see coats, hats, hands, backs. **Nobody is ever shown whole here either.**
 5. A small cook goes straight to the stove, tastes the soup, and looks at the cook who has the kitchen now. She takes her own ladle off the hook. **Pim:** It wants salt.
 6. In the hall they sit down on the chairs that wobble. **One of them:** Is it still Thursday? For them it has been one long night shift.
 7. A very small one has one shoe on, and holds up a foot. The player has had the sock since episode 27. `E`. It fits.
@@ -2376,7 +2424,7 @@ Decided on 2026-12-28: **the first door is shown to you by a person, and it is s
 | 1, 2 | A sock with three heels, a hatch that you may put anywhere, a router that says HELLO | That one needs more sleep | Nothing |
 | 3 The leaf blower | Tilda, who checks the street twice. "Nevada" has two moons | That the government has more than it says | It has doors |
 | 4 Tourist information | A clerk in sunglasses, indoors, who never blinks and stamps with the wrong hand. "Whose visitors?" is not on the list of questions | That the clerk is odd | Somebody has a ship on the moon, and gets parking tickets for it |
-| 5 Chalk | The keeper holds the form with one hand, the pen with another, and waves with a third. You count again: two | That one has miscounted | There is a door that isn't blue |
+| 5 Lost and Found | The keeper holds the form with one hand, the pen with another, and waves with a third. You count again: two | That one has miscounted | The Office knows of places that are on no map |
 | 6 Thin spots | Tilda's hat. She had a night shift once, and saw half of something | That she is not well | Something hums, and it isn't pipes |
 | 7 The good buildings | A photo of the opening, in 1951. You know the clerk in it | That it runs in the family | It is the same moustache |
 | 9 Four opinions | COPY NINE, stamped on the most important letter of the country | That the Office can't count | There is an older one, and one before that |
@@ -2517,22 +2565,21 @@ A tool of its own, from the first evening on (built; id `cutter`). It comes out 
 
 **Out there everybody knows blue, and stopped looking nine million years ago.** [Who knows which color](story.md#colors-and-why-the-basement-matters) is in the story. This is what they mean, and how they mix. **Every color is a band of [the old bridge](story.md#the-bridge),** and nobody but you ever got more than the blue out of it. **A color is a language,** and one learns it by meeting it (decided on 2026-12-28: "letting us understand what portal colors mean, and what blending stuff does").
 
-**Six colors and one more** (the user, 2026-12-29: *"only chalk makes the white portals"*, *"Gold should be all of them"*, *"can we use all of the colors of the rainbow? Green still being the most powerful or something"*, *"other than gold, of course"*). Red, orange, yellow, green, blue and purple are the six bands of the bridge, and they mix the way paint does: red and yellow make orange, red and blue make purple, blue and yellow make green. All of them together are gold, and that is the end of it. **White is chalk, and is never mixed.**
+**Six colors and one more** (the user, 2026-12-29: *"Gold should be all of them"*, *"can we use all of the colors of the rainbow? Green still being the most powerful or something"*, *"other than gold, of course"*). Red, orange, yellow, green, blue and purple are the six bands of the bridge, and they mix the way paint does: red and yellow make orange, red and blue make purple, blue and yellow make green. All of them together are gold, and that is the end of it. **There is no white door:** it was chalk, and the user cut that on 2027-01-01, out of the game and out of its marketing. The drawn world stays, and needs nothing from earth.
 
 **No two of them work alike** (the user, 2026-12-29: *"ensure each of the portals are unique enough in how they work, and they're fun for the plot development"*). Each has one verb, that nothing else in the game can do, and moves the story on by one step. In the order one makes them. Blue doors are there from the start, and one walks through them from episode 4 on, but they are somebody else's; one's own takes a stone from the moon, in episode 21 (the user, 2026-12-30: *"it's not 'in the order you find them' it's 'in the order you create' or something since we'll use blue portals, they're just not ours yet"*). Black comes before it, in episode 13. **Of the plain colors only two are doors:** blue travels, and red goes to hell. Yellow is none (the user, 2026-12-30: *"I kinda liked that blue was the only color that could stand on its own for navigating away, red being the one that takes you to hell, and the others are true colors"*, *"we could just have you finding some blue rocks and reactivating blue portals that were broken"*):
 
 | | Color | Made of | It means | **What you do with it** | What only it can do | What it does for the story |
 |---|---|---|---|---|---|---|
-| 1 | **White** | Chalk from Draft, and no other: with any other one only gets a drawing of a door | Play | **Draw.** On any bare wall. It is as large as you draw it, and gone when you wipe it off | It leads to what somebody has made up or lost | You bring back a sock, and Tilda builds you a gun of your own for it |
-| 3 | **Blue** | A stone in two halves, or one that has been melted | Order | **Arrive.** Go through a gate, or shoot one end and come out at a gate that has your stamp | It is never wrong, and freight fits through | It opens the world. It also is why there is a guard, a line and an army |
-| 2 | **Black** | Blue, melted, with nowhere to go | Room | **Need something.** It goes nowhere, and makes room instead: a door in the wall of your lab that wasn't there yesterday | An hour in there is ten minutes out here, so things **grow** | It makes the garden, Mother's room, the dock and the range. Without it there is no Mother, no ship and no green. [All about it](#black) |
-| 4 | **Red** | Blue, and something that you would rather keep | Wanting | **Give something away,** and fall. It opens in the floor | It picks the place, and it is what you want most, with a catch | It takes you Downstairs, and home comes an ember that doesn't go out |
-| 5 | **Green** | Blue and yellow, which makes it alive | Curiosity | **Point, and go.** Anywhere that you have been, with nothing at the other end | It grows with what you have found out: first our own sun, then with an oddium lens everything up to the edge | Nobody can guard you anymore, and everybody finds out |
-| 6 | **Purple** | Red and blue, and what grows around other stars | Distance | **Aim at a light in the sky,** and hold still until it has come closer | It needs no visit first: any star in our galaxy that you can see, and the ship comes along | It gets you to the first of the Ollum, and past the Wheel |
-| 7 | **Gold** | All six at once, exactly as much of each, and [what goes with it](#gold-and-exo-written-out) | Harmony | **As much of each.** None may be louder than the others. It opens once, for one way, and shuts behind you. You can't aim it | It goes past the edge, where nobody is known to have been | Tilda. And it is [what the bridge was](story.md#the-bridge) |
+| 2 | **Blue** | A stone in two halves, or one that has been melted | Order | **Arrive.** Go through a gate, or shoot one end and come out at a gate that has your stamp | It is never wrong, and freight fits through | It opens the world. It also is why there is a guard, a line and an army |
+| 1 | **Black** | Blue, melted, with nowhere to go | Room | **Need something.** It goes nowhere, and makes room instead: a door in the wall of your lab that wasn't there yesterday | An hour in there is ten minutes out here, so things **grow** | It makes the garden, Mother's room, the dock and the range. Without it there is no Mother, no ship and no green. [All about it](#black) |
+| 3 | **Red** | Blue, and something that you would rather keep | Wanting | **Give something away,** and fall. It opens in the floor | It picks the place, and it is what you want most, with a catch | It takes you Downstairs, and home comes an ember that doesn't go out |
+| 4 | **Green** | Blue and yellow, which makes it alive | Curiosity | **Point, and go.** Anywhere that you have been, with nothing at the other end | It grows with what you have found out: first our own sun, then with an oddium lens everything up to the edge | Nobody can guard you anymore, and everybody finds out |
+| 5 | **Purple** | Red and blue, and what grows around other stars | Distance | **Aim at a light in the sky,** and hold still until it has come closer | It needs no visit first: any star in our galaxy that you can see, and the ship comes along | It gets you to the first of the Ollum, and past the Wheel |
+| 6 | **Gold** | All six at once, exactly as much of each, and [what goes with it](#gold-and-exo-written-out) | Harmony | **As much of each.** None may be louder than the others. It opens once, for one way, and shuts behind you. You can't aim it | It goes past the edge, where nobody is known to have been | Tilda. And it is [what the bridge was](story.md#the-bridge) |
 
 - **Gold brings it full circle** (the user, 2026-12-29: *"gold should be all the colors of the rainbow, a full circle back to why the rainbow bridge worked at all"*). The six in balance glow gold. That is what one has seen around the bridge since the first page of the first comic, and nobody says what it is until there is some in your own tank. The pieces that lie around don't glow, as the blue is missing.
-- **Yellow is what goes into the others.** By itself it opens a crack, and stays like that: whatever it touches stays where it is, and that is no door. But without Mother there is no true green, and without yellow no orange, and so no gold. Purple as a door, and the drawing of white in any size, are still to be built. **Orange is no door either** (the user, 2026-12-30: *"Do we need true orange as our portal, or what's it doing in the plot? That's a lot of unnecessary mixes."*): it is a band of the bridge, it makes things hop, and gold needs it.
+- **Yellow is what goes into the others.** By itself it opens a crack, and stays like that: whatever it touches stays where it is, and that is no door. But without Mother there is no true green, and without yellow no orange, and so no gold. Purple as a door is still to be built. **Orange is no door either** (the user, 2026-12-30: *"Do we need true orange as our portal, or what's it doing in the plot? That's a lot of unnecessary mixes."*): it is a band of the bridge, it makes things hop, and gold needs it.
 - **Purple, and in the end gold, need one thing that one can't mix:** a drop of the color itself, from [the Ollum who left it](story.md#who-made-the-bridge). They are as large as hills, and one meets them one after the other (decided by the user on 2026-12-29). That is for doors: as a puddle in the range one has them long before.
 - **Every color by itself does something,** and mixing is a game of its own (the user, 2026-12-29: *"Each color by itself should do something in the game"*, *"We gotta be better with our names or true green or something"*, *"I want our story line to have a lot of fun primary color blending, even if it makes it a bit longer. Mud is real, and we should have that, but cmon"*). Before it is a door, a color is a puddle, and a puddle does things to whatever stands in it: [the wheel](#the-wheel). **True** green and purple are the ones with some of the old in them. Only those can be a door.
 - **Mud is what comes of opposites, and of a crowd** (the user, 2026-12-29: *"Should we have mud portals do something goofy?"*). Red and green, orange and blue, yellow and purple, or red, yellow and blue together: brown. It isn't a color, so it doesn't mean anything, and it is the best mistake there is:
@@ -2625,7 +2672,7 @@ It is where the odd quests come from: you wanted to go to the store, and now you
 The rules for it, so that it stays fun:
 
 - **You can see it coming.** A tainted door looks wrong. Whoever looks before walking in can close it and try again.
-- **It can go badly.** Some of these places are after you, and you may be thrown out with nothing to show for it. But it never costs you goods, parts, money or your home, and there is always a way back. A stub of chalk is always in your pocket.
+- **It can go badly.** Some of these places are after you, and you may be thrown out with nothing to show for it. But it never costs you goods, parts, money or your home, and there is always a way back. The blue gun goes home from anywhere.
 - **Now and then, not all the time.** At most one in a while, never while you carry freight, and never in the middle of another quest.
 - **Friends come along.** Whoever walks through the same door ends up in the same mess.
 - **It ends well.** Every one of them has a story of a few minutes, something you can't get elsewhere, and a page in the Field Guide.
@@ -2643,7 +2690,6 @@ The rules for it, so that it stays fun:
 | Metal | The moon, and rusty thin spots | Everything |
 | Crystal | Large stones; a little by mail | Blade |
 | Charges | Moon metal at the bench, later the moon mine | Blue doors, red |
-| Chalk | A stub from Tilda, and later from those who make it | The Lost and Found |
 | Greens | Your own garden | Mother |
 | Ice | Pluto, frozen worlds | Frostfire, the cold coil |
 | Ember | Mercury, Venus, lava worlds | Frostfire |
@@ -2760,7 +2806,7 @@ A friend's ship or car can take you along. You can look around where it lands, b
 
 ## Any home will do
 
-The story needs a mailbox, a kitchen with a fridge and sink, a washer and dryer, a desk with a computer, a router, some room outside for Tilda's door, and a bare piece of wall for the chalk. It needs no garage and no basement, so no quest names one. It needs no workbench and no room for a lab either: the lab is not in the house. The hatch goes on any floor, lawn or wall. An apartment is still refused, since Tilda comes and goes through the yard.
+The story needs a mailbox, a kitchen with a fridge and sink, a washer and dryer, a desk with a computer, a router, and some room outside for Tilda's door. It needs no garage and no basement, so no quest names one. It needs no workbench and no room for a lab either: the lab is not in the house. The hatch goes on any floor, lawn or wall. An apartment is still refused, since Tilda comes and goes through the yard.
 Every starter home has them, and a house built by a player or their AI is checked for them before it counts as a home. When something is missing, it is offered as part of the build.
 Whoever moves connects the lab to the thin spots of the new neighborhood with one short errand; no level is lost. Mother comes along in her jar.
 

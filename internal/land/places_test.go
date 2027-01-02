@@ -157,3 +157,38 @@ func TestShopsUnderFlats(t *testing.T) {
 		}
 	}
 }
+
+// A Bureau moves into a shop: the gas station before the bakery next to it, with its front to the pumps, and never onto an empty lot.
+func TestTheBureauMovesIntoAGasStation(t *testing.T) {
+	pumps := Point{200, 260}
+	box := func(x, z, w, d float64) []Point {
+		return []Point{{x - w, z - d}, {x + w, z - d}, {x + w, z + d}, {x - w, z + d}}
+	}
+	m := Tile{
+		Roads: []Road{{Kind: "street", Width: 30, Line: []Point{{0, 320}, {600, 320}}}},
+		Buildings: []Building{
+			{ID: 1, Kind: "hall", Trade: "bakery", Outline: box(420, 200, 25, 20)},
+			{ID: 2, Kind: "hall", Trade: "fuel", Outline: box(200, 200, 25, 15), Pumps: &pumps},
+			{ID: 3, Kind: "roof", Trade: "fuel", Outline: box(200, 258, 20, 12)},
+			{ID: 4, Kind: "house", Outline: box(300, 200, 20, 15)},
+		},
+	}
+	var taken [][]Point
+	for _, b := range m.Buildings {
+		taken = append(taken, b.Outline)
+	}
+	everywhere := func(Point) bool { return true }
+	s, ok := TakeOver(m, Point{420, 100}, taken, everywhere)
+	if !ok || s != (Spot{200, 200, 0}) {
+		t.Fatal("not where the gas station was:", s, ok)
+	}
+	for i, gone := range []bool{false, true, true, false} {
+		if Cleared(m.Buildings[i], s) != gone {
+			t.Errorf("building %d: it should be %v that it is gone", i+1, gone)
+		}
+	}
+	m.Buildings, taken = m.Buildings[3:], taken[3:]
+	if s, ok := TakeOver(m, Point{420, 100}, taken, everywhere); ok {
+		t.Error("there is no shop, and it stands at", s)
+	}
+}

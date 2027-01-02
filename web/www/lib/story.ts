@@ -12,7 +12,7 @@ type Chapter = { name: string; say: string; side?: true; ready?: true; time?: st
 /** still: its picture, out of public/film. all: what one gets for it is all the rest. */
 const SAID: Record<string, { still?: string; all?: true; words: string }> = {
   Home: { still: 'home',
-    words: 'You wake up on an ordinary day, and every screen in the house says LOOK OUTSIDE. Outside, something is odd about the air over your lawn. Then your neighbor Tilda shows you what nobody may know about: the only portal gun there is. She made it, and she keeps it on her belt until she knows who you are. She also has a stub of chalk that she can’t explain. Draw a door with it, go in after a sock, and come back: then she builds you a gun of your own.' },
+    words: 'You wake up on an ordinary day, and every screen in the house says LOOK OUTSIDE. Outside, something is odd about the air over your lawn. Then a neighbor you have never seen stands in your driveway, in a tinfoil hat. Her name is Tilda, and she has what nobody may know about: the only portal gun there is. In your dryer is a sock with three heels, and it isn’t yours. Find out where the other one is, and come back with both: then she builds you a gun of your own.' },
   'The world': { still: 'capitol',
     words: 'It begins on your own street, where three spots have worn thin. Behind a closet in the Bureau stands a blue one, and it goes to Washington, Paris, Tokyo and Giza. You borrow the most important letter in the country, without asking, and follow it around the world and back in time. In Rome you hold a ticket for a seat that hasn’t been there for ages. The next day there is a black door in the wall of your lab. It leads nowhere. It makes room, for whatever you need, and you needed a seat. All of it ends in the snow of Antarctica, where nine countries that don’t trust each other have to put up one table, and agree on whether people can be trusted with a door into any room there is.' },
   'The moon': { still: 'apollo',
@@ -30,9 +30,8 @@ const SAID: Record<string, { still?: string; all?: true; words: string }> = {
 }
 /** The colors that one has from an episode on, as in lib/doors.ts. */
 const GIVES: Record<string, Door['id'][]> = {
-  'Chalk': ['chalk'],
+  'Two of a kind': ['blue'],
   'Gate fifty-two': ['black'],
-  'The ship': ['blue'],
   'Downstairs': ['red'],
   'Your own green': ['green'],
   'The wheel': ['purple'],
@@ -45,7 +44,7 @@ export const EPISODES = ACTS.flatMap((a) => a.episodes)
 export const UNLOCKS = EPISODES.flatMap((e, i) => (e.unlocks ?? []).map((id) => ({ id, episode: e, no: i + 1 })))
 /** What each of them does, in a few words. */
 export const DOES: Partial<Record<Door['id'], string>> = {
-  blue: 'Goes from gate to gate', chalk: 'Drawn on a wall. Leads to what got lost', black: 'Grows new rooms in your lab', red: 'Goes all the way down',
+  blue: 'Goes home, and from gate to gate', black: 'Grows new rooms in your lab', red: 'Goes all the way down',
   green: 'Goes anywhere you have been', purple: 'Goes to any star you can see', gold: 'All six at once. Goes past the edge',
 }
 /** Every tool, vehicle and place of one's own, in the order in which one gets them. */

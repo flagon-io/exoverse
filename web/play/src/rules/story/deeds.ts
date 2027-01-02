@@ -18,7 +18,7 @@ import { adopt, ALL_PETS, type Pet } from '../people/pets'
 import { LEARN, learn } from '../lore/learnt'
 import { TOLD } from '../lore/tellers'
 import { due, type Hour, HOURS } from './evening'
-import { digs, DRAWERS, errand, errandNeeds, falls, flies, knows, make, move, NEW, open, owned, PARTS, past, POCKETS, type Quest, shut, spend, stepOf, type Story, tell, wants } from './story'
+import { digs, DRAWERS, errand, errandNeeds, falls, flies, knows, make, move, NEW, open, owned, PARTS, past, POCKETS, LOST, type Quest, shut, spend, stepOf, type Story, tell, wants } from './story'
 import { reached, sails } from '../space/range'
 import { dial, fit, RING, type Segment } from '../lab/ring'
 import { mail, putUp, takeDown, type Trinket, TRINKETS, unpack } from '../things/shop'
@@ -57,12 +57,10 @@ export const DEED = z.discriminatedUnion('do', [
   z.strictObject({ do: z.literal('brew'), fluid: z.enum(ALL_FLUIDS as [Fluid, ...Fluid[]]) }),
   z.strictObject({ do: z.literal('portal'), to: z.enum(REACHES as [Reach, ...Reach[]]) }),
   /** Through a blue one, to a gate that has stamped them: which one, by its number. */
-  z.strictObject({ do: z.literal('blue'), to: z.string().regex(/^[0-9a-f]{12}$/) }),
+  z.strictObject({ do: z.literal('blue'), to: z.string().regex(/^([0-9a-f]{12}|lostfound)$/) }),
   /** Another row in the wall of drawers in the lab; and Mother's jar, on its shelf. */
   z.strictObject({ do: z.literal('drawers') }),
   z.strictObject({ do: z.literal('shelf') }),
-  /** A door on a wall at home, with chalk. */
-  z.strictObject({ do: z.literal('chalk'), x: at, y: at, z: at, turn: at }),
   /** The way down to the lab: in which home, and where on its plan. As often as one likes. */
   z.strictObject({ do: z.literal('hatch'), home: z.string().regex(HOME_ID), x: at, y: z.number().min(-40).max(40), z: at, turn: at, up: z.literal(true).optional() }),
   z.strictObject({ do: z.literal('errand') }),
@@ -139,7 +137,7 @@ export type Deed = z.infer<typeof DEED>
 export type Outcome = { story: Story; finished: Quest[]; begun: Quest[]; said: string[]; /** What fit into the pockets. */ got: Load }
 
 /** What only counts when it really happened here, and not because somebody says so. */
-export const EARNED = /^(cut:|made|brew:|store$|sold$|order$|bought:|errand$|hatch:place$|opened$|blue$|door$|launch$|mine:|ring:|grow:|mother:|drawn$|stamp$|mail$|idea:|tap:|drained$|leave$|take$)/
+export const EARNED = /^(cut:|made|brew:|store$|sold$|order$|bought:|errand$|hatch:place$|opened$|blue$|door$|launch$|mine:|ring:|grow:|mother:|stamp$|mail$|idea:|tap:|drained$|leave$|take$)/
 /** The first time in a Visitors' Bureau, with its number. */
 export const STAMP = /^stamp:[0-9a-f]{12}$/
 /** The most that a single stone or plant has in it. */
@@ -253,7 +251,7 @@ function doing(s: Story, d: Deed, now: number): Outcome | null {
     }
     case 'blue': {
       // it only makes one end. The other one is a gate that knows them, and nothing is used up
-      if (!s.kit.includes('portalgun') || !s.stamps.includes(d.to)) return null
+      if (!s.kit.includes('portalgun') || !(d.to === LOST.site ? past(s, 'lost') : s.stamps.includes(d.to))) return null
       out.story = more(s, 'opened')
       say('blue')
       return out
@@ -267,13 +265,6 @@ function doing(s: Story, d: Deed, now: number): Outcome | null {
       if (s.mother.here || !wants(s, 'mother:shelf')) return null
       out.story = { ...s, mother: { ...s.mother, here: true } }
       say('mother:shelf')
-      return out
-    }
-    case 'chalk': {
-      if (!s.kit.includes('chalk')) return null
-      const { do: _, ...where } = d
-      out.story = more({ ...s, chalk: where }, 'drawn')
-      say('drawn')
       return out
     }
     case 'hatch': {

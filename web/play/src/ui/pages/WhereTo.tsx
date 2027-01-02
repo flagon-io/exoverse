@@ -7,7 +7,7 @@ import { call } from '@/state/live'
 import { note, resume, voyaging } from '@/state/game'
 import { useStory } from '@/state/story'
 import { useSeats } from '@/state/seats'
-import { nameOf, useGates } from './Gates'
+import { nameOf, regionIn, useGates } from './Gates'
 
 /** How many gates are offered. The rest of them are on the map. */
 const MOST = 4
@@ -32,7 +32,7 @@ export function WhereTo() {
     <div className="whereto" role="group" aria-label="Where to?" style={{ '--of': q.color } as CSSProperties}>
       <p><b>Where to?</b><span>You are standing in a door. Pick a place</span></p>
       {q.known.map(to)}
-      {all?.slice(0, MOST).filter((p) => !q.known.some((d) => d.gate === p.id)).map((p) => to(toGate(nameOf(p), p.id, p.at, p.turn)))}
+      {all?.slice(0, MOST).filter((p) => !q.known.some((d) => d.gate === p.id)).map((p) => to(toGate(nameOf(p), p.id, p.at, p.turn, regionIn(p))))}
       {seen.length > 0 && <select aria-label="A sight on earth" value="" disabled={busy} onChange={(e) => void visit(e.target.value)}><option value="" disabled>A sight on earth</option>{seen.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select>}
       <button onClick={resume}>Stay here</button>
     </div>

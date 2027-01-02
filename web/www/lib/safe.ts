@@ -22,6 +22,7 @@ export const ACTS: Record<string, Line & { words: string; still?: string }> = {
 }
 /** Only the episodes whose name or line gives something away. */
 export const EPISODES: Record<string, Line> = {
+  'Lost and Found': { name: 'The other one' },
   'The good buildings': { say: 'There is a counter, and there is something behind the counter.' },
   'The ship': { name: 'A long scratch', say: 'Something has been dragged across here. Or it has landed.' },
   'The Layover': { name: 'Coffee, black', say: 'You are not the first one here.' },
@@ -52,7 +53,7 @@ export const GETS: Record<string, { name: string; say: string }> = {
   camp: { name: 'Something that folds up', say: 'You can sleep in it' }, throat: { name: 'Something for the kitchen', say: 'It is not for the kitchen' },
 }
 /** Every color, before one knows which. */
-export const COLORS: Record<string, string> = { chalk: 'The first', black: 'The second', blue: 'The third', red: 'The fourth', green: 'The fifth', purple: 'The sixth', gold: 'The last' }
+export const COLORS: Record<string, string> = { blue: 'The first', black: 'The second', red: 'The third', green: 'The fourth', purple: 'The fifth', gold: 'The last' }
 
 /** Places. chapter: when one gets there. line: on its own page. Those that aren’t here are no secret. */
 export const PLACES: Record<string, { chapter: number; how: string; name: string; words: string }> = {
@@ -68,7 +69,7 @@ export const PLACES: Record<string, { chapter: number; how: string; name: string
   plaza: { chapter: 6, how: 'Exit left', name: 'Mind the signs', words: 'The pin on the map is in four places.' },
   draft: { chapter: 6, how: 'Follow the pencil lines', name: 'Not quite done', words: 'Somebody is at it. Don’t lean on anything.' },
   sugarfall: { chapter: 6, how: 'Bring a toothbrush', name: 'Mind your manners', words: 'And don’t say what you had for dessert.' },
-  lostfound: { chapter: 1, how: 'Behind the dryer', name: 'Take a number', words: 'You were looking for a sock, weren’t you?' },
+  lostfound: { chapter: 1, how: 'Behind the counter', name: 'Take a number', words: 'You were looking for a sock, weren’t you?' },
   downstairs: { chapter: 4, how: 'Mind the step', name: 'Please hold', words: 'You are important to them.' },
 }
 /** Whoever one gets to know, by who they are from a few steps away. */

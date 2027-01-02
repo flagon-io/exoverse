@@ -12,7 +12,7 @@ import { askOf, built, carried, choresLeft, doorNeeds, doorTo, errand, errandNee
 
 const start: Story = { ...NEW, begun: true }
 /** With the cutter in hand, and all of the ordinary day behind. */
-const armed: Story = { ...start, kit: ['cutter'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'yard')).map((q) => q.id) }
+const armed: Story = { ...start, kit: ['cutter'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'bench')).map((q) => q.id) }
 const run = (s: Story, ...all: (string | [string, number])[]) => all.reduce((s, e) => tell(s, ...(typeof e === 'string' ? [e] : e) as [string, number?]).story, s)
 /** Everything up to the leaf blower, the way one step asks for it after the other. */
 const upTo = (id: string) => QUESTS.slice(0, QUESTS.findIndex((q) => q.id === id)).flatMap((q) => q.steps.flatMap((t) => Array<string>(t.many ?? 1).fill(t.on[0])))
@@ -27,29 +27,28 @@ test('one thing leads to the next, and never to more than three at once', () => 
   expect(ids(run(s, 'dish', 'dish', 'dish', 'use:sink'))).toEqual(['plant', 'laundry', 'trash'])
   // played one quest after the other, there is always something to do
   s = start
-  for (const q of QUESTS.slice(0, QUESTS.findIndex((o) => o.id === 'yard'))) {
+  for (const q of QUESTS.slice(0, QUESTS.findIndex((o) => o.id === 'bureau'))) {
     expect(ids(s)).toContain(q.id)
     expect(ids(s).length).toBeLessThanOrEqual(3)
     for (const t of q.steps) s = run(s, [t.on[0], t.many ?? 1])
   }
-  expect(ids(s)).toEqual(['yard'])
+  expect(ids(s)).toEqual(['bureau'])
   expect(ids(run(start, ...upTo('blower')))).toEqual(['blower'])
 })
 test('what has been ordered is waited for, and not asked for again', () => {
-  const buy = QUESTS.find((q) => q.id === 'blower')!.steps.find((t) => t.on.includes('bought:plug'))!
+  const buy = QUESTS.find((q) => q.id === 'plug')!.steps.find((t) => t.on.includes('bought:plug'))!
   expect(askOf(start, buy, true)).toBe(buy.say)
   expect(askOf(start, buy, false)).toBe(buy.say)
   expect(askOf({ ...start, parcels: [{ what: 'plug', due: 0 }] }, buy, true)).toBe(buy.wait)
-  const letter = QUESTS.find((q) => q.id === 'blower')!.steps[0]
+  const letter = QUESTS.find((q) => q.id === 'mail')!.steps[0]
   expect(askOf(start, letter, false)).toBe(letter.wait)
   expect(askOf(start, letter, true)).toBe(letter.say)
 })
-test('the car waits for the chores, and is there before the first errand to a shop', () => {
+test('the car waits for the pile, and for nothing that can wait as well', () => {
   let s = run(start, ...BREAKFAST)
-  expect(choresLeft(s)).toEqual(['dishes', 'plant', 'laundry', 'trash'])
-  s = run(s, 'dish', 'dish', 'dish', 'use:sink', 'plant')
-  expect(choresLeft(s)).toEqual(['laundry', 'trash'])
-  expect(choresLeft(run(s, 'laundry', 'use:washer', 'trash', 'bin'))).toEqual([])
+  expect(choresLeft(s)).toEqual(['laundry'])
+  s = run(s, 'laundry', 'use:washer')
+  expect(choresLeft(s)).toEqual([])
   expect(choresLeft(run(start, ...upTo('blower')))).toEqual([])
   expect(choresLeft(armed)).toEqual([])
 })
@@ -67,13 +66,15 @@ test('a step only counts once the one before it is done, and has its say once', 
   expect(tell(run(s, 'dish', 'dish'), 'dish').said).toEqual([])
   expect(tell(run(s, 'dish', 'dish', 'dish'), 'use:sink').said).toEqual([mugs.steps[1].then])
 })
+/** What the story is about, without the short ones beside the road, and what can wait. */
+const onward = (s: Story) => open(s).filter((q) => !q.spare && !ASIDE.includes(q)).map((q) => q.id)
 test('the world opens with the cutter, and not before', () => {
-  let s = run(start, ...upTo('blower'), 'mail', 'look', 'bought:plug', 'fix', 'fix', 'fix')
+  let s = run(start, ...upTo('blower'), 'look', 'fix', 'fix', 'fix')
   expect(shut(s)).toBe(true)
   s = run(s, 'met')
   expect([shut(s), s.kit]).toEqual([false, ['cutter']])
-  expect(ids(s)).toEqual(['yard'])
-  expect(ids(armed)).toEqual(['yard'])
+  expect(onward(s)).toEqual(['bench'])
+  expect(onward(armed)).toEqual(['bench'])
   expect(shut(GODLY)).toBe(false)
 })
 test('no quest asks for the cutter or the gun before somebody has it', () => {
@@ -85,12 +86,10 @@ test('no quest asks for the cutter or the gun before somebody has it', () => {
     const has = before(q.id)
     const words = [...(q.hello ?? []), ...q.steps.flatMap((t) => [t.say, t.then ?? ''])].join(' ')
     const asks = q.steps.flatMap((t) => t.on)
-    if (/\b(your|a|the) cutter\b/i.test(words) || asks.some((o) => /^(cut:|thin:|tap:|mine:|bureau:back)/.test(o))) expect(has.has('blower'), `${q.id} needs the cutter`).toBe(true)
+    if (/\b(your|a|the) cutter\b/i.test(words) || asks.some((o) => /^(cut:|thin:|tap:|mine:)/.test(o))) expect(has.has('blower'), `${q.id} needs the cutter`).toBe(true)
     if (/your portal gun/i.test(words) || asks.some((o) => /^(opened$|blue$|brew:|gold:fill)/.test(o))) expect(has.has('gun'), `${q.id} needs the gun`).toBe(true)
   }
 })
-/** What the story is about, without the short ones beside the road. */
-const onward = (s: Story) => ids(s).filter((id) => !ASIDE.some((q) => q.id === id))
 test('it can be played to the end, on what its quests pay and ask for', () => {
   let s = armed
   for (const q of QUESTS.filter((q) => !s.done.includes(q.id) && !q.soon)) {
@@ -104,26 +103,21 @@ test('it can be played to the end, on what its quests pay and ask for', () => {
   expect(open(s)[0].id).toBe('errand1')
 })
 test('nobody flies before their ship is home, whole and started', () => {
-  expect([flies(armed), built(armed), doorTo(armed)?.site]).toEqual([false, null, FIRST.site])
-  const benched: Story = { ...armed, done: [...armed.done, 'yard'], goods: { rock: 10, fiber: 6 } }
-  let s = run(after({ ...benched, at: { bench: [] } }, { do: 'hatch', home: 'house', x: 12, y: 0.1, z: -20, turn: 90 })!.story, 'land:lab', 'store', 'bench:look')
+  expect([flies(armed), built(armed), doorTo(armed)?.site]).toEqual([false, null, undefined])
+  let s = run(after({ ...armed, at: { bench: [] } }, { do: 'hatch', home: 'house', x: 12, y: 0.1, z: -20, turn: 90 })!.story, 'land:lab', 'bench:look')
   expect([onward(s), doorTo(s)]).toEqual([['bureau'], null])
-  s = run(s, 'take', 'stamp', 'bureau:ask')
-  // whoever comes to the counter with nothing to sell can go and get something
-  expect(doorTo(s)).toEqual(FIRST)
-  s = run(s, 'sold', 'bureau:back')
-  expect([onward(s), s.tank]).toEqual([['stub'], { charge: 1 }])
-  // chalk is no way to anywhere else, and takes nobody off what they are doing
-  s = run(s, 'chalk')
-  // her door stays where it was as long as one is on foot, since a tap takes rock and fiber
-  expect([onward(s), s.kit.includes('chalk'), doorTo(s)]).toEqual([['lost'], true, FIRST])
-  s = run(s, 'drawn', 'land:lostfound', 'lost:ask', 'sock', 'sock', 'sock', 'lost:sign')
+  s = run(s, 'stamp', 'bureau:ask')
+  expect([onward(s), s.tank]).toEqual([['lost'], { charge: 1 }])
+  s = run(s, 'land:lostfound', 'lost:ask', 'sock', 'sock', 'sock', 'lost:sign')
   // she gives the gun away once she has seen what they bring back, and not before
   expect([onward(s), s.kit.includes('portalgun')]).toEqual([['gun'], false])
   s = run(s, 'gun:take')
-  // and it is another thing than the chalk, so it has a quest of its own
-  expect([onward(s), s.kit.includes('portalgun')]).toEqual([['shot'], true])
+  expect([onward(s), s.kit.includes('portalgun'), doorTo(s)]).toEqual([['shot'], true, null])
   s = run(s, 'blue')
+  // her door is there for what the gun can't find, and stays as long as one is on foot, since a tap takes rock and fiber
+  expect([onward(s), doorTo(s)]).toEqual([['yard', 'capital'], FIRST])
+  s = run(s, 'out', ...Array(12).fill('cut:rock'), ...Array(8).fill('cut:fiber'), 'home', 'store')
+  expect(doorTo(s)).toEqual(FIRST)
   s = run(s, 'capital', 'capital:ask')
   expect(onward(s)).toEqual(['pages', 'burglary'])
   // once around the world, and it turns to the moon
@@ -164,7 +158,7 @@ test('nobody flies before their ship is home, whole and started', () => {
   expect(flies(GODLY)).toBe(true)
 })
 test('the door on the moon is dead until somebody has found its plug and pushed it in', () => {
-  const before = { ...armed, done: [...armed.done, 'yard', 'bench', 'bureau', 'stub', 'lost', 'gun', 'shot', 'capital', ...WORLD.map((q) => q.id)] }
+  const before = { ...armed, done: [...armed.done, 'yard', 'bench', 'bureau', 'lost', 'gun', 'shot', 'capital', ...WORLD.map((q) => q.id)] }
   let s = run(before, 'pad:see', 'pad:ask', 'pad:suit', 'pad:lift', 'pad:seat', 'ride:go', 'ride:stage', 'ride:stage', 'ride:switch')
   expect([rode(s), plugged(s), doorTo(s)]).toEqual([false, false, FIRST])
   s = run(s, 'ride:window', 'land:base', 'rover:take', 'land:wreck')
@@ -262,7 +256,7 @@ test('the mail comes when there is a reason for it, and each letter once', () =>
   expect(waiting(s).map((l) => l.id)).toEqual(['lawn'])
   expect(waiting({ ...s, read: ['lawn'] })).toEqual([])
   // the quest that asks for a letter always has one to read
-  expect(waiting({ ...run(s, ...upTo('blower')), done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'blower')).map((q) => q.id), read: ['lawn'] }).map((l) => l.id)).toEqual(['thursday'])
+  expect(waiting({ ...s, done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'blower')).map((q) => q.id), read: ['lawn'] }).map((l) => l.id)).toEqual(['thursday'])
   expect(new Set(LETTERS.map((l) => l.id)).size).toBe(LETTERS.length)
   for (const l of LETTERS) if (l.after) expect(QUESTS.some((q) => q.id === l.after && !q.soon)).toBe(true)
 })

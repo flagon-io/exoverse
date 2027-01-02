@@ -13,19 +13,19 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
     ] },
     { name: 'Unstable connection', all: [
       { ask: 'The router does nothing', hints: ['It wants what every router wants.', 'Turn it off, and then on again. So use it twice.'] },
-      { ask: 'What else is supposed to be online?', hints: ['Everything in a house has an opinion these days.', 'Go through the rooms, and use what has a plug or a screen. Three of them are enough. Then do what they say.'] },
+      { ask: 'What else is supposed to be online?', hints: ['Everything in a house has an opinion these days.', 'Use anything that has a plug or a screen. One of them is enough. Then do what they all say.'] },
     ] },
     { name: 'The leaf blower', all: [
       { ask: 'Where is my rake?', hints: ['Where you keep your tools. Some people have a garage for that, some a shed, and some a corner.', 'Press M. It is marked. And hang it up again afterwards.'] },
-      { ask: 'The leaf blower won’t start', hints: ['Look at it. It is missing something small.', 'It needs a spark plug. A hardware store has them, or order one on any computer. Then fix it, three times.'] },
+      { ask: 'The leaf blower runs, and now what?', hints: ['It does. Listen to it: it hums a hair flat.', 'Open it up, and turn the screw three times: too far, back a little, and then a hair more.'] },
       { ask: 'Where do I put the hatch?', hints: ['Wherever you like. It goes with you when you move.', 'At home, press K, point at a free bit of floor or lawn, and click.'] },
     ] },
     { name: 'Tourist information', all: [
       { ask: 'I can’t find the Bureau', hints: ['It is in your own town, and it looks as if it had always been closed.', 'Press M and set a course for it. Take the car.'] },
-      { ask: 'What does the clerk want from me?', hints: ['Something that isn’t from here.', 'Before you go, take a few stones or fibers out of the drawers in your lab: you cut them behind Tilda’s door. Sell them at the counter, and then have a second look at what is behind it.'] },
+      { ask: 'What does the clerk want from me?', hints: ['Nothing. You want something from the clerk.', 'Ask for the other sock. Then have a look at what is behind the counter.'] },
     ] },
-    { name: 'Chalk', all: [
-      { ask: 'It won’t let me draw a door', hints: ['A door needs a wall, and room in front of it.', 'Find a bare piece of wall in your house: no window, no picture, no shelf. A small chalk cross shows you one that will do.'] },
+    { name: 'Lost and Found', all: [
+      { ask: 'I have asked about the sock. And now?', hints: ['There is a door for that, and it is open now.', 'In the Bureau, behind the counter: go through the closet with the mop, into the blue one.'] },
       { ask: 'I am in there, and where is my sock?', hints: ['You have one of the two. It knows more than you do.', 'Hold the sock, and go where it pulls. It pulls harder as you get closer. Do that three times.'] },
     ] },
     { name: 'Two of a kind', all: [

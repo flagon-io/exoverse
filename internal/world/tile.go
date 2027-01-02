@@ -144,7 +144,15 @@ type Seat struct {
 	Lat    float64 `json:"lat"`
 	Lon    float64 `json:"lon"`
 	Wide   float64 `json:"wide"`
+	Deep   float64 `json:"deep"`
+	Turn   float64 `json:"turn"`
 	Drawn  string  `json:"drawn"`
+	// Of is the state or country, Style and the rest what its hall is like.
+	Of    string  `json:"of"`
+	Style string  `json:"style"`
+	Stone string  `json:"stone,omitzero"`
+	Dome  string  `json:"dome,omitzero"`
+	High  float64 `json:"high,omitzero"`
 }
 
 // seats leaves out a capital without a building, since there is nothing to stand in front of.
@@ -152,7 +160,7 @@ func (s *Service) seats() []Seat {
 	out := []Seat{}
 	for _, c := range s.capitals() {
 		if b := c.Building; b != nil {
-			out = append(out, Seat{c.Region, b.Name, c.City, c.At[0], c.At[1], b.Wide, b.Drawn})
+			out = append(out, Seat{c.Region, b.Name, c.City, c.At[0], c.At[1], b.Wide, b.Deep, b.Turn, b.Drawn, c.Name, b.Style, b.Stone, b.Dome, b.High})
 		}
 	}
 	return out
@@ -244,14 +252,23 @@ func (s *Service) marks(a Anchor, t Tile) []Standing {
 	return out
 }
 
+// round is some of the ground that a famous thing stands on.
+type round struct {
+	at Point
+	r  float64
+}
+
+// holds is whether a lot belongs to it: it lies on that ground, or it is the park around it, which begins at its walls and goes on for acres.
+func (f round) holds(outline []Point, mid Point) bool {
+	const acre = 43_560
+	return geo.Dist(f.at, mid) < f.r || geo.Inside(outline, f.at) ||
+		geo.Area(outline) > acre && slices.ContainsFunc(outline, func(p Point) bool { return geo.Dist(f.at, p) < f.r })
+}
+
 // shared says which of the lots on a tile are everybody's.
 func (s *Service) shared(a Anchor, t Tile, plots []land.Plot, m land.Tile, bureaus [][]Point) []land.Plot {
 	frame := t.Frame(a.Turn)
 	all := s.common(t, frame.ToPlan)
-	type round struct {
-		at Point
-		r  float64
-	}
 	var famous []round
 	for _, l := range s.nearby(t.Corner(), 0.03) {
 		p := frame.ToPlan(LatLon{Lat: l.Lat, Lon: l.Lon})
@@ -271,7 +288,7 @@ func (s *Service) shared(a Anchor, t Tile, plots []land.Plot, m land.Tile, burea
 		switch {
 		case slices.ContainsFunc(bureaus, func(q []Point) bool { return geo.Close(p.Outline, q, 0) }):
 			p.Why = "bureau"
-		case slices.ContainsFunc(famous, func(f round) bool { return geo.Dist(f.at, mid) < f.r }):
+		case slices.ContainsFunc(famous, func(f round) bool { return f.holds(p.Outline, mid) }):
 			p.Why = "landmark"
 		default:
 			p.Why = land.IsPublic(p.Outline, all, slices.ContainsFunc(homes, func(h Point) bool { return geo.Inside(p.Outline, h) }))
@@ -547,6 +564,11 @@ func (s *Service) view(ctx context.Context, own *Anchor, t Tile) (*View, error) 
 	v.lots = plotsIn && (!parcels.mapped || len(parcels.all) > 0)
 	v.East, v.South = t.Sides(a.Turn)
 	v.Buildings, v.Roads, v.Barriers, v.Things = s.roomFor(a, t, whole)
+	for _, b := range offices {
+		p := frame.ToPlan(b.At)
+		on := Spot{X: p[0], Z: p[1], Turn: b.Turn + a.Turn}
+		v.Buildings = slices.DeleteFunc(v.Buildings, func(o land.Building) bool { return land.Cleared(o, on) })
+	}
 	v.Beside = around
 	covered(v.Buildings, func(q []Point) string {
 		return tops.Over(geo.Map(q, func(p Point) Point { return maps.OnSquare(t, frame.ToEarth(p)) }))
@@ -622,6 +644,18 @@ func (s *Service) view(ctx context.Context, own *Anchor, t Tile) (*View, error) 
 	}
 	if v.Plots, v.Held, err = s.holders(ctx, s.shared(a, t, plots, whole, desk(0)), placed, claims, knows); err != nil {
 		return nil, err
+	}
+	// what stands on public ground without a word about what it is, is no home with a garage
+	for i, b := range v.Buildings {
+		if b.Kind != "house" {
+			continue
+		}
+		mid := geo.Middle(b.Outline)
+		if slices.ContainsFunc(v.Plots, func(p land.Plot) bool {
+			return p.Why != "" && p.Why != "bureau" && p.Why != "worship" && geo.Inside(p.Outline, mid)
+		}) {
+			v.Buildings[i].Kind = "hall"
+		}
 	}
 
 	// what a blueprint shows better is left out

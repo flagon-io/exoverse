@@ -49,26 +49,18 @@ const Jar = ({ of, on }: { of: Drop | 'black'; on: boolean }) => {
     </svg>
   )
 }
-const Chalk = ({ on }: { on: boolean }) => (
-  <svg viewBox="0 0 80 122" aria-hidden className="jar w-full overflow-visible" data-on={on || undefined} strokeLinejoin="round" strokeLinecap="round">
-    <ellipse cx="42" cy="97" rx="31" ry="3" fill="#eceef6" fillOpacity="0.45" /><circle cx="73" cy="95" r="2" fill="#eceef6" /><circle cx="9" cy="95.5" r="1.5" fill="#eceef6" />
-    <g className="stub"><path d="M14 83L60 72Q68 74 69 82T64 92L20 96Q11 94 14 83Z" fill="#f7f7fb" stroke={INK} strokeWidth="4.2" /><path d="M18 91L64 87" stroke="#b9bed2" strokeWidth="4.5" /><path d="M60 72Q54 80 64 92" fill="none" stroke={INK} strokeWidth="2.6" /><path d="M24 84l22-5" stroke="#fff" strokeWidth="3" /></g>
-  </svg>
-)
-type Pick = 'chalk' | 'black'
-const COLS = 8
+const COLS = 7
 /**
  * What the colors stand on: six jars with a tap, the pipes that run from there to the foot of the bridge (Pipes.tsx), and a front of slate.
- * Before them come the two that nobody can mix, and that one has first: a stub of that chalk, and a jar of nothing.
+ * Before them comes the one that nobody can mix: a jar of nothing.
  */
-export default function Counter({ on, found, foot, turn, find, children }: { on: Drop[]; found: Pick | null; foot: Foot | null; turn: (d: Drop) => void; find: (id: Pick) => void; children: ReactNode }) {
+export default function Counter({ on, found, foot, turn, find, children }: { on: Drop[]; found: boolean; foot: Foot | null; turn: (d: Drop) => void; find: () => void; children: ReactNode }) {
   return (
     <div className="counter relative z-2" style={{ '--cols': COLS } as CSSProperties}>
       <div className="plank" /><div className="gutter" />
       {foot ? <Pipes on={on} foot={foot} /> : <StillPipes on={on} />}
       <div role="group" aria-label="What goes in" className="row">
-        <button type="button" aria-pressed={found === 'chalk'} aria-label="white" onClick={() => find('chalk')}><Chalk on={found === 'chalk'} /></button>
-        <button type="button" aria-pressed={found === 'black'} aria-label="black" onClick={() => find('black')}><Jar of="black" on={found === 'black'} /></button>
+        <button type="button" aria-pressed={found} aria-label="black" onClick={find}><Jar of="black" on={found} /></button>
         {BRIDGE.map((d) => <button key={d} type="button" aria-pressed={on.includes(d)} aria-label={d} onClick={() => turn(d)}><Jar of={d} on={on.includes(d)} /></button>)}
       </div>
       {children}

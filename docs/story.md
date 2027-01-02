@@ -20,9 +20,22 @@ A portal is a way in, and somebody always uses it.
 6. **One night.** Neither half got what it wanted. The peace said: **no more open portals.** Nobody may have one of their own, and nobody may just open one. At midnight four thousand of them were shut. The Muster was cut into four thousand pieces, and those people went home, as far as there was one. So did everybody else who was on the wrong side, on foot, for years. (The user, 2026-12-29: *"it wasn't about every portal had to be closed, it was that no more just... open portals. They had to be heavily regulated, they couldn't be trusted by anyone, only the government."*)
 7. **The rules.** Neither side trusted the other with a portal, so a government of all the worlds was set up, and only that may run any. It kept a few: in a center, with a guard at each end, a form and a stamp. At first they were so few that the nearest was often farther away than home. That is how it still is, with more centers.
 8. **Us.** People on earth came along after all of that. We were on nobody's list, so nobody ever called.
-9. **We find one.** In 1951 our government digs up an old gate, and tells nobody. At its other end, for the first time in nine million years, something rings. Somebody out there comes to see who it is, and gets here in time for the news. **We do war.** They have seen what that does with a portal, so they stay, and watch. [More](#why-they-are-watching-us)
+9. **We find one.** In 1951 our government digs up an old gate, and tells nobody. [How it got here](#how-the-gate-got-here) nobody knows. Far away, for the first time ever, its bell rings. Somebody out there comes to see who it is, and gets here in time for the news. **We do war.** They have seen what that does with a portal, so they stay, and watch. [More](#why-they-are-watching-us)
 10. **Tilda.** She is hired to make it work, and she does. Then she sees what it is for. She quits, takes a splinter of the glass along, [melts it](#the-glass), and builds one that a person can carry and point. She keeps that to herself. Nobody anywhere has ever had one.
 11. **You.** She shows it to you. You go to your lab, which was hers, and find out what nobody out there knows: that blue is only one of the colors.
+
+## How the gate got here
+
+The user, 2027-01-01: *"how the fuck did earth even get a portal when no bridge was there?"* Chosen by them the same day from four answers: **Lorrimer buried it.** The details are our proposal.
+
+1. **A gate needs no bridge.** The bridge had landings, and earth never had one. A gate is a thing: somebody carries it to a place once, the slow way, and from then on it is there.
+2. **Lorrimer carried it.** In the last days of the war the Muster ordered a way into a world that had never run from anybody. He went there first, as he always did, and counted the fires along a river. Then he buried the gate where nobody would trip over it. He taught nobody anything, and nobody saw him.
+3. **We were the next village.** The peace was signed before the Muster came to collect. So it was never picked up, and that is what the signs on the glass say: NOT PICKED UP. It missed us by days.
+4. **Its stone was never broken in two,** since that is done when a gate is handed over. So it has no other half, and opens on any gate that it is pointed at. That is how eleven soldiers could walk in on somebody.
+5. **Why nobody out there knew where it was:** every gate that was sold has a bell at the Registry. This one had a bell and no address. In the ledger the buyer is cut out, with a ruler, and so it is on the back of the dial in your lab.
+6. **Why they are so afraid of us:** the bell of a gate that was meant for the Muster rang, and the first thing that came out of it was soldiers.
+
+**When one learns it:** not before chapter five. There the player meets Lorrimer, who walks from gate to gate today and asks at every door whether it may stay. His initials are on the permit at the Bureau, on the tags in Paris and on the leaflet at Giza. He never lies, and waits to be asked. He sees the gun, and doesn't want to buy it. He asks who has the other end. Before that, people only say that it is old and that nobody came to get it. No comic and no page of the site tells it.
 
 ## Why they are watching us
 
@@ -52,15 +65,24 @@ Both in the hall in Antarctica, since that belongs to nobody. Asked for by the u
 
 **In between the promise is broken.** Tilda is taken for what she has built. All nine say that it wasn't them. One of them is lying, and it is not said who: it could have been any of them. The watchers have their answer.
 
-**The second, with everybody** (the last evening, after Tilda is home). The same hall, the same table, and a line of ships out on the ice. This time it is about us. On the table lies a proposal that worked once before: close the earth's gate, and everything else that opens, for good. We aren't asked, we are only heard. What happens:
+**The second, with everybody** (the last evening, after Tilda is home). The same hall, the same table, and a line of ships out on the ice. Settled by the user on 2027-01-01: *"the bridge broke, it's not coming back, but the universes all agree on how they can have portals next to the inns that used to work, and they stop abusing them."* And before that: *"it has to be more than just earth collectively deciding to turn them off."* How they get there is our proposal. *The user is reading all of it before they commit (2027-01-01), so don't build the summit before their yes:*
 
-1. **They are right,** and nobody pretends that they aren't. They read out what people have done. It takes a while.
-2. **You are the evidence.** You can open any door there is. They have a list of every one that you have opened. It is read out as well: Rome, a sock brought back, a machine on Mars that somebody wiped the dust off, a spoon returned to its table. Not once did anybody march.
-3. **Tilda** puts the gun on the table, and pushes it to the middle, where all can reach it. Nobody takes it.
-4. **The rule** is one that everybody at the table had at home once, before there were portals: **a lamp.** If it is lit, somebody is home, and you can come in. If not, you knock, and wait. From now on that goes for every door, whatever its color.
-5. **Everybody signs,** the nine first this time. The chair that was left over at the first summit is there, and says EARTH.
+1. **Everybody is on the agenda, and not only us.** You have a door that needs no gate and no guard. What you could make in a basement, somebody else can too. So on the table lies what worked once before: shut every portal, on every world, for good.
+2. **Nobody is innocent.** Each of them reads out what their own people have done with portals, and it takes a while. We aren't the worst, and we aren't the best. **Lorrimer** has brought his ledger: everybody he ever sold one to. He has never been asked for it. The last line is earth, *not picked up*.
+3. **And nobody can do without.** Somebody's mother lives on the other side of one. Shutting them all was tried, and it cost the Pells, the soup and the neighbors.
+4. **Tilda** puts the gun on the table, and pushes it to the middle, where all can reach it. Nobody takes it.
+5. **What they agree on** is how it was when people still walked. Wherever the bridge came down there was an inn, and everybody arrived at the same place, in the open, where a light was on:
+   - **A portal stands next to the inn.** One for each world, at the old landing, where everybody can see who comes. None in a cellar, a barracks or a bedroom.
+   - **The lamp says whether it is open.** Lit: come in. Out: knock, and wait. It is opened from the inside, by whoever keeps the inn.
+   - **It is shut again behind you.** None stays open. That is what broke the bridge.
+   - **Nobody walks through with a weapon.** That sentence is ours: the nine signed it in this room, and it is the one that everybody else copies down.
+   - **The inn of a world is kept by somebody from another one.** So nobody guards only their own door. Most of them do it already: Wick, Obbin and Tansy all saw a lamp and stayed.
+6. **It costs each of them something.** The Registry loses its guards and its forms. The Office carries its gate up out of [the cellar in Washington](progression.md#the-office-in-washington). Lorrimer hands over the ledger, and has nothing left to sell.
+7. **Earth never had a landing, so it has no inn.** Then somebody looks around: a house that belongs to nobody, with a stove, a large table, and a chair too many. The hall in the snow is the inn of the earth. Everybody signs, the nine first this time. The chair says EARTH.
 
-Then somebody lights the lamp in the window. And there is one more thing to do outside: with every color in the gun you [fill in the blue that is missing](#the-bridge), and the bridge is lit again, up from the snow and over to the next world. That is the first page of the first comic again.
+**The last picture.** You light the lamp in the window. Tilda hands you a piece of old blue glass to look through, and far out a [pillar of light](#a-lamp-across-a-planet) goes up, and another, and then one after the other from world to world. Between them hangs what is left of the bridge, and it stays dark. Nobody needs it to. Then somebody knocks, although the lamp is lit.
+
+**What does not change for you:** the gun is yours, and works as before, everywhere. Nobody takes anything away from a player at the end of a game.
 
 ## The bridge
 
@@ -81,12 +103,12 @@ Asked for by the user on 2026-12-29: *"we need it to make sense how you're going
    - **Nobody has ever come down to look at us.** The tours stopped at the Layover, on Mars, and looked through a telescope. What they lost over the railing came down on earth two years later. From where the Layover is now it takes three days, and somebody finds a sock. The first ones who really came down are the two from 1951, and they are here to work.
 4. **What happened to it: too many doors stood open.** (The user, 2026-12-29: *"Maybe the whole bit is the doors being opened is what breaks the bridges stability?"*) The lump of glass that Sessaly got in the mail was a chip of its blue band. That is why a portal can do what it does: it is a piece of a bridge that shortens the way. It never quite left the bridge, so **as long as a portal is open, it draws blue out of it,** and the bridge only stands because there is exactly as much of every color. One open door is nothing, and nobody ever had more than one. By the Wanting there were millions, and they stood open day and night. It swayed, and creaked for a hundred years. Blue splinters came down, and people were glad of them and made more doors.
 5. **It came down.** All the doors are blue, so that band wore thin while the other five were as strong as ever. Then it was gone, and five colors don't balance. One morning in the last years of the Wanting all of it broke, and came down in pieces, on worlds everywhere. Nobody was on it: nobody had walked for a long time. Hardly anybody even looked up, since everybody had a portal. (The user, 2026-12-29: *"we need to make a point of what happened to the rainbow bridge? Did it breakdown?"* and *"it has to be clear in the lore."*)
-   - **Why it doesn't work anymore.** The six together turned a step into a month. Without the blue there are five strips of color with a gap between them, out of balance, and a step on them is only a step. More blue alone wouldn't mend it either, which is why nobody ever has: it takes somebody who has all six. That is all there is to it, and everybody in the game who is asked says it like that: *"It held up every door there was. Then there was one more."*
+   - **Why it doesn't work anymore.** The six together turned a step into a month. Without the blue there are five strips of color with a gap between them, out of balance, and a step on them is only a step. More blue wouldn't mend it either: it lies in pieces on ten thousand worlds, and the ones who knew how are asleep. That is all there is to it, and everybody in the game who is asked says it like that: *"It held up every door there was. Then there was one more."*
    - **It is one more reason for the peace.** "No more open portals" is also: few, and shut again. What is left of the bridge holds those. Nobody has to feel bad about a portal today: the one out of your gun opens and closes behind you.
    - **What still stands** is stretches of it, pale, with a dark gap where the blue was, and ladders and ropes where a piece is missing. A step on it is only a step. What had taken a season takes 29 years. When the portals were shut that night, this was the way home, and people found out what they had done. That is how long Nim's father needs, in No. 5.
    - **Scraps** lie around on every world, and most people don't know what they are. A piece in one color sticks out of the ground like a slab of colored glass. The blue in the gate on earth is one, so Tilda's splinter is one as well. There is none on the moon: somebody would have brought it home.
    - **Blue is the only color that anybody ever took,** so it is the only portal that anybody knows. Nobody thought of the other five.
-6. **What you do about it, without knowing.** Every color that you find is one of its bands. By the end you have all of them in one gun, as much of each as of the others. That is what gold is: the balance that the Ollum had found, and the glow that was around the bridge as long as it stood. After the second summit you hold it on the gap until it is full.
+6. **It stays down.** (The user, 2027-01-01: *"the bridge broke, it's not coming back."*) Every color that you find is one of its bands, and by the end you have all of them in one gun, as much of each as of the others. That is what gold is: the balance that the Ollum had found. It takes you past the edge, and it doesn't mend a bridge. What comes back is what the bridge was for: a place where one arrives, an inn, and a light that is on.
 
 **How it is drawn.** Six bands: red, orange, yellow, green, blue, violet, flat and with an ink edge, **in a glow of gold on both sides** (the user, 2026-12-29: *"the rainbow bridge should have a gold aura or glow off of it"*): that is what all six are together. No glow, and pale with a dark gap in everything that happens after the war began. On a world it only ever comes down to its landing, next to an inn; whatever people walk on over the hills is an ordinary path. From the bridge a world is huge, and shows its curve. It is walked on, it doesn't throw anybody anywhere, and nobody guards it. No hall of gods at its end, no crystal, no beam: ours has inns (`web/play/tools/film/band.ts`, `worlds.ts`). Worlds hang in the sky: nothing of the ground is ever in front of one or behind it, and the bridge comes down on top of a world, never through it and never across its face. Houses on a world are real houses, small, and stand on its curve. `sound.ts` checks all of that for every picture.
 
@@ -119,9 +141,9 @@ Asked for by the user on 2026-12-29: *"we should have some idea of who made the 
 | **Meanwhile** | Green | Walks. Nobody had noticed, since it is one step a month. You had green already, and made it yourself. Meanwhile finds that very funny, and is still laughing |
 | **Anon** | Red | Sat down on a volcano, and it has been warm. Yours came out of the basement, and Anon wants to know what you gave for it |
 | **Presently** | Yellow | Out at the edge, and holds the fence that everybody takes for the end. Has seen a ship go by with your neighbor in it |
-| **Soon** | Blue | The one in a hurry. Got there first, looked back, and saw it come down. Sits with their back to everybody, at the end of the bridge. You go there last, after the second summit, with the gap to fill |
+| **Soon** | Blue | The one in a hurry. Got there first, looked back, and saw it come down. Sits with their back to everybody, at the end of the bridge. You go there last, after the second summit, and offer to fill the gap. "No," says Soon. "It was never about the bridge. I only wanted to know whether anybody would come." |
 
-**And one is left at the end, to talk about it** (the user: *"I feel like 1 should be left at the end to talk about it"*): **Still,** who has no color, and didn't fancy a stone at the time. When the six went off, somebody had to stay with the lamp. Still has done that for seven hundred million years, on the first ridge, at the far end of the bridge. Once the bridge is lit again you can walk there. Still tells you all of it, one sentence at a time, wants to know whether they got there all right, and hears it from you. Then Still asks whether you would keep an eye on the lamp for a moment, and doesn't go anywhere. *Our proposal, still to be built.* At the inn on Mars it is [a Pell who stayed with the pot](../ROADMAP.md): the first two peoples each left one behind, for the same reason.
+**And one is left at the end, to talk about it** (the user: *"I feel like 1 should be left at the end to talk about it"*): **Still,** who has no color, and didn't fancy a stone at the time. When the six went off, somebody had to stay with the lamp. Still has done that for seven hundred million years, on the first ridge, at the far end of the bridge. After the second summit there is a new portal next to that lamp as well, and you can go there. Still tells you all of it, one sentence at a time, wants to know whether they got there all right, and hears it from you. Then Still asks whether you would keep an eye on the lamp for a moment, and doesn't go anywhere. *Our proposal, still to be built.* At the inn on Mars it is [a Pell who stayed with the pot](../ROADMAP.md): the first two peoples each left one behind, for the same reason.
 
 **So colors come from two places.** Red and green you find on your own, in your basement, and that is why nobody out there knows of them. The rest is given to you, by somebody who was there when it was made. They don't give it to an army, and nobody can take it: one has to wait until they have finished a thought. It costs a lamp and some patience, and never a fight.
 
@@ -143,7 +165,7 @@ The user asked twice, so it is written down here.
 
 | | What it means in the comics | Where you meet it | Where you do it yourself |
 |---|---|---|---|
-| **A lamp** | On: we are all right, come in. Out: knock, and wait. One that has always been lit and is out: go and look | In windows, all over the game | The second summit: it becomes the rule for every door, and you light the first one |
+| **A lamp** | On: we are all right, come in. Out: knock, and wait. One that has always been lit and is out: go and look | In windows, all over the game | The second summit: it says whether a world's portal is open, and you light the one of the earth |
 | **Soup** | Welcome. Whoever walks in gets a bowl, and nobody asks who they are | [Several times](#soup-in-the-game), and first of all at the Layover, where the pot is still on | The second summit: before anybody says a word you hand out the bowls, one to each, also to those who want to shut you in. Nobody is asked who they are |
 | **The man who counts** | The other way to look at a guest: how many are you, and what would somebody pay? | The Lost and Found, Sugarfall | At the summit they count you too: every door you have opened |
 
@@ -194,7 +216,6 @@ Decided by the user on 2026-12-29: *"the astronauts taking us should land at the
 | Color | Who knows it | What it needs | Can it be guarded? |
 |---|---|---|---|
 | **Blue** | Everybody | A gate at both ends | Yes. That is why there are centers |
-| **White** | The people of Draft, who are folded out of paper. They found out that chalk works, and never told anybody | A wall, and a piece of their chalk | They have never had to |
 | **Red** | Nobody, until you | Something that you would rather keep | No |
 | **Green** | Nobody, until you | Nothing at the other end. It opens wherever you like: first as far as our own sun reaches, later anywhere at all. It isn't stronger than the others, only freer: nobody can put a guard next to it | **No** |
 | **Purple** (and orange and yellow, which are no doors) | Nobody, until you | Asking [whoever left it](#who-made-the-bridge) | **No** |
@@ -205,11 +226,11 @@ Decided by the user on 2026-12-29: *"the astronauts taking us should land at the
 **The order in which you get there,** (white long before you mix anything: the user, 2026-12-29), and each step is the reason for the next one:
 
 1. **Blue.** You travel the way everybody does: from gate to gate, with a stamp. Later with a gun, which needs a gate only at the far end.
-2. **Chalk.** Tilda has a stub of it and no idea whose it is. It is the first hint that blue isn't all there is. Much later you meet those who made it.
+2. **A door with a lever.** In the basement of your capitol stands a blue door that is larger and louder than the others. An ordinary one has one fixed end, and this one can be switched. Tilda built it while she still worked there, and it was her step from the gate to the gun. The clerks say that it came without a form. Nobody has asked who made it, and she doesn't bring it up.
 3. **Black.** You have walked in and out of one since your first evening in the lab, and take it for a wall. The first one that you notice comes the day after the Colosseum: you had a ticket, the seat is gone, and the lab has made room for it, with LII over the door. After that it is rooms that you need: a dock when there is a ship, a greenhouse for the first seed, a shelf for Mother.
 4. **Your own blue.** The ship has torn the ground of the moon open, and three blue stones lie in its skid mark: pebbles from before anybody, which nobody ever looked for up there. Two are halves of one. They wake up the gate next to the wreck and Tilda's door by your house, which she has propped with a brick. The third is whole. It goes into the empty housing of the Ring in your lab, which has a dial because of it. **Yellow is no door** (decided with the user on 2026-12-30: of the plain colors only blue travels, and red goes to hell). It is Mother, and it is what the true ones are missing.
 5. **Red.** Your first own try, in your own lab, still hot from Venus. It works, and it drops you in hell. Downstairs has been there forever, and nobody had ever found a way to it.
-6. **Mixing.** With red and blue on the bench you find out that colors combine, the way paint does. Only the white of the chalk won't. The yellow is Mother, whom you have been feeding since the moon.
+6. **Mixing.** With red and blue on the bench you find out that colors combine, the way paint does. The yellow is Mother, whom you have been feeding since the moon.
 7. **Green.** Mixed on your bench and poured into your gun. The first door anywhere that needs no gate.
 8. **The rest is given to you.** Purple first, then a drop of the old orange, which is no door, in [the house of the gods](progression.md#the-house-upstairs). You go and find the people as large as hills whose colors they were, one after the other. With all six in one tank, exactly as much of each, it turns **gold,** and you have seen that glow before.
 
@@ -262,7 +283,7 @@ Portals hum. It is the Pells. During the war there were too many portals and too
 
 **Green doesn't hum.** Nobody can stand in a doorway that wasn't there a minute ago. It is the one kind of door that nobody looks after, and a careful player notices that it is quiet. So the lamp has to do it.
 
- They will come in when people can look after their own doors. After the second summit that is the case: there is a rule again, and a lamp at each door. You tell the Pells that they are relieved.
+ They will come in when people can look after their own doors. After the second summit that is the case: a portal stands next to an inn, and somebody is home. You tell the Pells that they are relieved.
 
 This stays a secret until the last evening of the game. No comic but the last one, no page of the site and no quest gives it away.
 
@@ -307,7 +328,6 @@ In this order, which is also the order in which it happened. **One voice tells a
 | **The family with the sock** | Travelers in a ship of their own, fifty thousand years ago. The Layover was already there, on Mars in those days. Nobody came out late from anything |
 | **Lorrimer, today** | He can't die. That is all |
 | **The Lost and Found** | Where lost things go |
-| **Draft's chalk** | Its people make it themselves. Nobody drew them |
 | **The doors of the Ward** | A hospital from the war. After the peace the shut gates were brought there, since somebody had to look after them. The red in yours is your own: you didn't rinse the glass |
 
 ## What to check every page against

@@ -175,11 +175,8 @@
 .jar .cork { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 280ms cubic-bezier(0.2, 1.7, 0.4, 1); }
 .jar[data-on] .cork { transform: translate(5px, -9px) rotate(14deg); }
 button:hover > .jar:not([data-on]) .cork { transform: translateY(-3px) rotate(-5deg); }
-.jar .stub { transform-box: fill-box; transform-origin: 80% 100%; transition: transform 280ms cubic-bezier(0.2, 1.7, 0.4, 1); }
-.jar[data-on] .stub { transform: translateY(-10px) rotate(48deg); }
-button:hover > .jar:not([data-on]) .stub { transform: rotate(7deg); }
 /* out of the tap, along its pipe to the left, and up into the bridge: Pipes.tsx */
-.tube { position: absolute; --pitch: calc((var(--gutter) - 8px) / 6); top: calc(var(--plank) + 4px + var(--pitch) * (5.2 - var(--i))); left: calc(0.7% + 0.46% * var(--i)); right: calc(100% - var(--l) - var(--w) * (var(--i) + 2.5) / 8); height: calc(var(--pitch) * 0.6); outline: 1.5px solid var(--color-ink); }
+.tube { position: absolute; --pitch: calc((var(--gutter) - 8px) / 6); top: calc(var(--plank) + 4px + var(--pitch) * (5.2 - var(--i))); left: calc(0.7% + 0.46% * var(--i)); right: calc(100% - var(--l) - var(--w) * (var(--i) + 1.5) / 7); height: calc(var(--pitch) * 0.6); outline: 1.5px solid var(--color-ink); }
 .pipes .wet { stroke: var(--of); stroke-dasharray: 1 1.2; stroke-dashoffset: 1.05; transition: stroke-dashoffset 200ms linear; }
 .pipes [data-on] .wet { stroke-dashoffset: 0; transition: stroke-dashoffset 420ms 60ms cubic-bezier(0.3, 0, 0.7, 0.7); }
 .pipes .flow { stroke: var(--pale); stroke-dasharray: 26 14 7 43; stroke-linecap: round; opacity: 0; }
@@ -190,7 +187,7 @@ button:hover > .jar:not([data-on]) .stub { transform: rotate(7deg); }
 }
 @keyframes flow { to { stroke-dashoffset: -90; } }
 @keyframes bubbles { from { transform: translateY(16px); } to { transform: translateY(-10px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .jar :is(.fill, .cork, .turn, .stub), .pipes :is(.wet, .flow) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .jar :is(.fill, .cork, .turn), .pipes :is(.wet, .flow) { transition: none; } }
 
 /* ---------- what isn't told until somebody asks: ui/spoil.tsx ---------- */
 /* both texts have their room from the start, the one that isn't there in letters without any meaning */

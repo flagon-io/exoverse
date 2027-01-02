@@ -2,7 +2,7 @@
 name: The First Portal
 line: Sessaly Pell wedged half a lump of blue glass into the pantry door, and could see her brother.
 year: -8700000
-age: chalk
+age: doors
 ties:
   who/sessaly: She built it. One side is longer than the other.
   who/tamm: He had the other half in his coat pocket, six days away.

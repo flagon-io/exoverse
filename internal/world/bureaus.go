@@ -83,15 +83,10 @@ func districts(t Tile) []Tile {
 	return out
 }
 
-// drawnIn is what is drawn by hand, which comes first: a capitol, and then the famous things. A place of worship is not one to send
-// tourists to.
+// drawnIn is what is drawn by hand, which comes first. A place of worship is not one to send tourists to, and a capitol has a counter of its
+// own, in the basement.
 func (s *Service) drawnIn(d Tile) []land.Known {
 	var all []land.Known
-	for _, c := range s.capitals() {
-		if c.Building != nil {
-			all = append(all, land.Known{Kind: "capitol", Name: c.Building.Name, Lat: c.At[0], Lon: c.At[1], Fame: 40})
-		}
-	}
 	for _, l := range content.Earth().Landmarks {
 		if l.ID != "temple" && l.ID != "capitol" {
 			all = append(all, land.Known{Kind: "landmark", Name: l.Name, Lat: l.Lat, Lon: l.Lon, Fame: 30})
@@ -240,11 +235,29 @@ func (s *Service) choose(ctx context.Context, d Tile) error {
 			d.String(), secret.Hash("bureau " + d.String())[:12], f.tile.String(), bureau{At: f.at, Turn: f.turn, Mark: m})
 		return err
 	}
-	// the best known place with a street that has room next to it
 	all, err := s.candidates(d)
 	if err != nil {
 		return err
 	}
+	// whoever goes to a capitol is at the next step already
+	all = slices.DeleteFunc(all, func(k land.Known) bool { return k.Kind == "capitol" })
+	// a shop that has closed, close to the best known places
+	for _, k := range all[:min(3, len(all))] {
+		for _, by := range [][2]int{{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
+			t, ok := geo.TileOf(k.LatLon).Step(by[0], by[1])
+			if !ok {
+				continue
+			}
+			f, err := s.room(ctx, t, k.LatLon, land.TakeOver)
+			if err != nil {
+				return err
+			}
+			if f != nil {
+				return keep(f, &mark{k.Name, k.Kind, k.Lat, k.Lon})
+			}
+		}
+	}
+	// there is none: beside a street that has room next to it
 	for _, k := range all[:min(5, len(all))] {
 		for _, by := range [][2]int{{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
 			t, ok := geo.TileOf(k.LatLon).Step(by[0], by[1])
@@ -367,13 +380,15 @@ type next struct {
 	At   Where  `json:"at"`
 }
 
-// seat is where its door leads: the capital of the state or country. Here: that one is in it already.
+// seat is where its door leads: the capital of the state or country. Here: this is the counter in the capitol itself.
 type seat struct {
 	Region string   `json:"region"`
 	Name   string   `json:"name"`
 	City   string   `json:"city"`
 	Here   bool     `json:"here"`
 	Lines  []string `json:"lines"`
+	// Building is what the capitol looks like, for the model of it on a table down there.
+	Building *land.CapitalBuilding `json:"building,omitzero"`
 }
 
 func (s *Service) post(ctx context.Context, a Anchor, b *bureau, from *LatLon) (*Post, error) {
@@ -386,13 +401,27 @@ func (s *Service) post(ctx context.Context, a Anchor, b *bureau, from *LatLon) (
 	}
 	region, err := s.regionOf(ctx, b)
 	if c, ok := s.maps.Capitals[region]; ok {
-		p.Capital = &seat{c.Region, c.Name, c.City, seatDistrict(c) == districtOf(b.Tile), append([]string{}, c.Lines...)}
+		p.Capital = &seat{c.Region, c.Name, c.City, false, append([]string{}, c.Lines...), nil}
 	}
 	return p, err
 }
-func seatDistrict(c land.Capital) Tile {
-	return districtOf(geo.TileOf(LatLon{Lat: c.At[0], Lon: c.At[1]}))
+
+// capitol is the counter of a state or a country, in the basement of its capitol. Its number is made from the region, as that of a Bureau is
+// from the district, and it has no building of its own: At is where one comes up again, at the bottom of the front steps.
+func capitol(a Anchor, c land.Capital) *Post {
+	spot, turn := a.ToPlan(LatLon{Lat: c.At[0], Lon: c.At[1]}), a.Turn
+	if b := c.Building; b != nil {
+		turn += b.Turn
+		spot = geo.Turned(spot[0], spot[1], turn, Point{0, b.Deep/2 + steps})
+	}
+	return &Post{ID: capitolID(c.Region), At: find(a, a.ToEarth(spot)), Turn: turn, Capital: &seat{c.Region, c.Name, c.City, true, append([]string{}, c.Lines...), c.Building}}
 }
+func capitolID(region string) string { return secret.Hash("capitol " + region)[:12] }
+
+// steps is how far in front of a capitol one comes up, in feet, less what whoever asks goes on from any gate: past the last of its steps, where
+// one can see the dome.
+const steps = 75
+
 func (s *Service) posts(ctx context.Context, e, so int) ([]*Post, error) {
 	a, t, err := s.at(ctx, e, so)
 	if err != nil {
@@ -424,7 +453,15 @@ func (s *Service) postsBy(ctx context.Context, ids []string) ([]*Post, error) {
 		return nil, err
 	}
 	out := []*Post{}
+	seats := map[string]land.Capital{}
+	for _, c := range s.capitals() {
+		seats[capitolID(c.Region)] = c
+	}
 	for _, id := range ids {
+		if c, ok := seats[id]; ok {
+			out = append(out, capitol(a, c))
+			continue
+		}
 		b, err := s.oneBureau(ctx, "id = $1", id)
 		if err != nil {
 			return nil, err
@@ -441,7 +478,20 @@ func (s *Service) postsBy(ctx context.Context, ids []string) ([]*Post, error) {
 	return out, nil
 }
 
-// capitalPost is the one in the capital of the state or country that one is in.
+// capitolOf is the counter of a region, for whoever stands in front of it or under it.
+func (s *Service) capitolOf(ctx context.Context, region string) (*Post, error) {
+	a, err := s.here(ctx)
+	if err != nil {
+		return nil, err
+	}
+	c, ok := s.maps.Capitals[region]
+	if !ok {
+		return nil, web.Refuse(http.StatusNotFound, "Nobody knows a capital like that")
+	}
+	return capitol(a, c), nil
+}
+
+// capitalPost is the counter in the capital of the state or country that a Bureau is in.
 func (s *Service) capitalPost(ctx context.Context, id string) (*Post, error) {
 	a, err := s.here(ctx)
 	if err != nil {
@@ -462,12 +512,5 @@ func (s *Service) capitalPost(ctx context.Context, id string) (*Post, error) {
 	if !ok {
 		return nil, web.Refuse(http.StatusNotFound, "Nobody knows which capital this one belongs to")
 	}
-	there, err := s.settleBureau(ctx, seatDistrict(c))
-	if err != nil {
-		return nil, err
-	}
-	if there == nil {
-		return nil, web.Refuse(http.StatusServiceUnavailable, "The door only hums. Try it again in a minute")
-	}
-	return s.post(ctx, a, there, nil)
+	return capitol(a, c), nil
 }

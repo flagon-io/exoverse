@@ -1,7 +1,7 @@
 /** The thirteen ages, and what one can belong to. The whole story of them is in docs/lore.md; what the game and the site say about it is written in content/lore. */
 import written from './written.json'
 
-export type AgeId = 'lamps' | 'walking' | 'house' | 'embers' | 'chalk' | 'timetable' | 'wanting' | 'latch' | 'apology' | 'hush' | 'tours' | 'thin' | 'hours'
+export type AgeId = 'lamps' | 'walking' | 'house' | 'embers' | 'doors' | 'timetable' | 'wanting' | 'latch' | 'apology' | 'hush' | 'tours' | 'thin' | 'hours'
 /** Years are counted from the night the war ended, for sorting. Nobody ever sees one: `yearly` says it. */
 export type Age = { id: AgeId; name: string; from: number; to: number; /** In one line. */ line: string; /** What happened, a paragraph each. */ story: string[]; /** What is still lying around from it. */ left: string }
 export const NOW = 300_012

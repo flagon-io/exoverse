@@ -5,6 +5,7 @@ import { type Ride, RIDES } from '@/rules/things/vehicles'
 import { Atlas } from './Atlas'
 import { Beyond } from './Beyond'
 import { Counter } from './Counter'
+import { Lever } from './Lever'
 import { Departures } from './Departures'
 import { type JobKind, note, playing, resume, setHud, type Tab, useHud, voyaging } from '@/state/game'
 import { Bed } from './Bed'
@@ -47,7 +48,7 @@ const TABS: [Tab, string, string][] = [
   ['story', 'Quests', 'The whole story, what is done and what is left.'], ['notebook', 'Notebook', 'What people have noticed, and what you make of it.'], ['guide', 'Field Guide', 'Who else there is, as far as you have found out.'], ['feats', 'Achievements', 'What you have got up to, story or not.'], ['gear', 'Gear', 'What you have on, and what it can do.'], ['bag', 'Bag', 'What you carry, and what it is good for.'], ['map', 'Map', 'The whole earth. Zoom out, and it doesn’t end there.'], ['jobs', 'Jobs', 'Honest work for honest money.'], ['garage', 'Garage', 'Things that go.'],
 ]
 /** Pages of things in the house, which say what they are instead of the tabs. */
-const THINGS: Partial<Record<Tab, [string, string]>> = { counter: ['The counter', 'What is not from here, sold here.'], departures: ['Departures', 'Mind the edge.'], storage: ['Your storage', 'It holds more than it should.'], bench: ['Your workbench', 'Mind your fingers. You have ten, for now.'], taps: ['The taps', 'One color at a time. Or not.'], flag: ['Your flag', 'Nobody asked for one. That makes it art.'] }
+const THINGS: Partial<Record<Tab, [string, string]>> = { counter: ['The counter', 'What is not from here, sold here.'], departures: ['Departures', 'Mind the edge.'], lever: ['The lever', 'One jerk for every floor of government.'], storage: ['Your storage', 'It holds more than it should.'], bench: ['Your workbench', 'Mind your fingers. You have ten, for now.'], taps: ['The taps', 'One color at a time. Or not.'], flag: ['Your flag', 'Nobody asked for one. That makes it art.'] }
 /** Pages that one gets to from the menu only. */
 const ALONE: Partial<Record<Tab, [string]>> = { you: ['Your character'], settings: ['Settings'], ideas: ['Mailbox'], comics: ['Comics'], social: ['Social'], players: ['Players'] }
 const OFF_EARTH: Tab[] = ['story', 'notebook', 'guide', 'feats', 'gear', 'bag', 'map', 'stars']
@@ -124,6 +125,7 @@ export function Pause({ tab: asked, onLeave, again }: Ways & { tab: Tab }) {
           {tab === 'taps' && <Palette />}
           {tab === 'counter' && <Counter />}
           {tab === 'boutique' && store && <Boutique key={store} store={store} />}
+          {tab === 'lever' && <Lever />}
           {tab === 'departures' && <Departures again={again} />}
           {tab === 'flag' && <FlagPage />}
           {tab === 'ideas' && <IdeaPage />}

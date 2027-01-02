@@ -312,7 +312,7 @@ Where a camera does stand behind somebody, it never goes through a wall or a cei
 
 ## From one place to another
 
-`travel()` in `src/game/portal.ts` covers every way somewhere, and says what it is that one goes through: `goo` for portals, in the color of the fluid or the door; `hatch` for docks and stations; `chalk` for the chalk door; `jar` for waiting while the world loads, which goes nowhere: fluid that fills the picture like a jar and then runs out, with no hole and nothing that turns, so that nobody takes it for a portal; `ink` for everything else. The house that unfolds belongs to the start from the menu, and to nothing else.
+`travel()` in `src/game/portal.ts` covers every way somewhere, and says what it is that one goes through: `goo` for portals, in the color of the fluid or the door; `hatch` for docks and stations; `jar` for waiting while the world loads, which goes nowhere: fluid that fills the picture like a jar and then runs out, with no hole and nothing that turns, so that nobody takes it for a portal; `ink` for everything else. The house that unfolds belongs to the start from the menu, and to nothing else.
 
 ## Films and pictures of it
 

@@ -1,6 +1,6 @@
 /**
  * The way from one place to another, which lets go of somebody once the place on the other side is really there. A portal is a pool of goo that splats open and swallows them. What is no portal looks like what it is:
- * a hatch that locks behind one, a board of chalk, or just ink. And who only waits for the world to load goes nowhere, and looks into a jar that fills up.
+ * a hatch that locks behind one, or just ink. And who only waits for the world to load goes nowhere, and looks into a jar that fills up.
  */
 import { type Kind, startCurtain } from './curtain'
 import { paletteOf, startGoo } from '@/scene/things/goo'

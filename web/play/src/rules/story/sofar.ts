@@ -7,10 +7,10 @@ import { past, type Story } from './story'
 export type Beat = { after: string; say: string }
 export const BEATS: Beat[] = [
   { after: 'dryer', say: 'Your dryer gave back one sock more than you put in. It has three heels.' },
-  { after: 'yard', say: 'Tilda, who lives nearby, stepped out of the air next to your house. She used to work for a secret office of the government, the Office of Short Distances. She has the only portal gun there is, and nobody is to know.' },
+  { after: 'blower', say: 'Tilda, who lives nearby, stepped out of the air next to your house. She used to work for a secret office of the government, the Office of Short Distances. She has the only portal gun there is, and nobody is to know.' },
   { after: 'bench', say: 'The Office searches her place, so she gave you her lab. You get there through a hatch that you can put anywhere. In the back stands something under a tarpaulin that says NOT YET.' },
   { after: 'bureau', say: 'The Office lends out its own portals at the Visitors’ Bureau. They are blue, and bolted to the floor. The clerk there never takes the sunglasses off.' },
-  { after: 'lost', say: 'You drew a door with chalk, and followed your sock to where lost things go. It is one of a pair now. Two that belong together find each other through any wall.' },
+  { after: 'lost', say: 'Behind the clerk’s closet is where lost things go. You followed your sock there, and found the other one. Two that belong together find each other through any wall.' },
   { after: 'gun', say: 'So do two halves of blue glass. Tilda broke hers in two, and built you a portal gun of your own. It goes to every gate that has stamped your hand.' },
   { after: 'fed', say: 'You found three thin spots near your home, and hooked the machine under the tarpaulin up to them. Nobody has turned it on yet.' },
   { after: 'capital', say: 'There are signs on the blue glass in Tilda’s gun that nobody can read. She asked you to find out what they say.' },
@@ -43,12 +43,12 @@ export const BEATS: Beat[] = [
 
 /** What one is after, until something is behind one. The first that still holds counts. */
 export const AIMS: { until: string; say: string }[] = [
-  { until: 'trash', say: 'It is an ordinary day. Get the house done.' },
+  { until: 'dryer', say: 'It is an ordinary day. Get the laundry done.' },
   { until: 'hum', say: 'Something is odd in this house. Find out what.' },
-  { until: 'blower', say: 'The yard is waiting, and the leaf blower is broken.' },
+  { until: 'blower', say: 'Something has emptied itself onto your lawn. See to it.' },
   { until: 'bench', say: 'Tilda wants to show you something. It would be rude not to look.' },
   { until: 'bureau', say: 'See how the Office does it, with permission.' },
-  { until: 'lost', say: 'There is still that sock with the three heels. Find out where it is from.' },
+  { until: 'lost', say: 'The other sock is on a shelf somewhere, behind the clerk’s closet. Find it.' },
   { until: 'gun', say: 'Tilda is waiting at your workbench. Bring both socks.' },
   { until: 'shot', say: 'You have a portal gun. Shoot something. Not the kettle.' },
   { until: 'fed', say: 'Feed the machine under the tarpaulin: a line out, water, and power.' },

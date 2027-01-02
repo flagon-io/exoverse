@@ -11,7 +11,7 @@
   "hourly": 3000,
   "tired": 60
  },
- "earned": "^(cut:|made|brew:|store$|sold$|order$|bought:|errand$|hatch:place$|opened$|blue$|door$|launch$|mine:|ring:|grow:|mother:|drawn$|stamp$|mail$|idea:|tap:|drained$|leave$|take$)",
+ "earned": "^(cut:|made|brew:|store$|sold$|order$|bought:|errand$|hatch:place$|opened$|blue$|door$|launch$|mine:|ring:|grow:|mother:|stamp$|mail$|idea:|tap:|drained$|leave$|take$)",
  "goods": [
   {
    "id": "rock",
@@ -219,7 +219,7 @@
   {
    "id": "fins",
    "name": "Fins off a bath toy",
-   "say": "For the jetpack. 45 miles an hour with Shift, instead of 30",
+   "say": "For the jetpack. 45 miles an hour, instead of 30",
    "cost": {
     "metal": 10,
     "fiber": 16
@@ -230,7 +230,7 @@
   {
    "id": "vanes",
    "name": "Proper wings, folded",
-   "say": "For the jetpack. 70 miles an hour with Shift. Keep your mouth shut",
+   "say": "For the jetpack. 70 miles an hour. Keep your mouth shut",
    "cost": {
     "metal": 18,
     "crystal": 8,
@@ -487,7 +487,7 @@
    "title": "Postmarked next Thursday",
    "text": [
     "You do not know me yet. You will like me, or at least you will not throw me out.",
-    "Your leaf blower is not broken. It is shy. Tighten it, blow into the tube, then kick it.",
+    "Your leaf blower is not broken. It is a hair flat. Most people never notice. I hope that you are not most people.",
     "Then step back, and leave some room outside. About as much as a door needs."
    ]
   },
@@ -3936,16 +3936,15 @@
      "quest:hum",
      "quest:leaves",
      "quest:blower",
-     "quest:yard",
+     "quest:plug",
      "quest:bench",
      "quest:bureau",
-     "quest:stub",
      "quest:lost",
      "quest:gun",
      "quest:shot"
     ],
     "steps": [
-     18
+     17
     ]
    },
    {
@@ -3955,6 +3954,7 @@
     "group": "story",
     "icon": "earth",
     "of": [
+     "quest:yard",
      "quest:pages",
      "quest:loud",
      "quest:wet",
@@ -3980,9 +3980,9 @@
      "quest:pin"
     ],
     "steps": [
-     23
+     24
     ],
-    "until": "pages"
+    "until": "yard"
    },
    {
     "id": "act-the-moon",
@@ -4765,25 +4765,6 @@
     "until": "ship"
    },
    {
-    "id": "chalked",
-    "name": "Drawing on the walls",
-    "say": "Draw a door with chalk",
-    "group": "doors",
-    "icon": "chalk",
-    "of": [
-     "tally:drawn"
-    ],
-    "steps": [
-     10
-    ],
-    "pays": [
-     {
-      "cash": 100
-     }
-    ],
-    "until": "stub"
-   },
-   {
     "id": "bluedoors",
     "name": "By blue door",
     "say": "Go through the blue door of a Bureau",
@@ -4809,18 +4790,17 @@
    {
     "id": "colors",
     "name": "Full set of crayons",
-    "say": "Go through a door in every color: blue, white, black, red, and a green one of your own",
+    "say": "Go through a door in every color: blue, black, red, and a green one of your own",
     "group": "doors",
     "icon": "palette",
     "of": [
      "quest:capital",
-     "quest:lost",
      "quest:opening",
      "quest:downstairs",
      "quest:door"
     ],
     "steps": [
-     5
+     4
     ],
     "pays": [
      {
@@ -5771,7 +5751,6 @@
   "given": [
    "cutter",
    "portalgun",
-   "chalk",
    "blaster",
    "door",
    "starter"
@@ -5914,6 +5893,7 @@
    "id": "dishes",
    "chapter": "An ordinary day",
    "name": "The dishes",
+   "spare": true,
    "say": "They are everywhere. You live alone. Nobody knows how.",
    "after": [
     "up"
@@ -5945,6 +5925,7 @@
    "id": "plant",
    "chapter": "An ordinary day",
    "name": "It is dying again",
+   "spare": true,
    "say": "It is a fern. It has been one for three years, against all odds.",
    "after": [
     "up"
@@ -5996,6 +5977,7 @@
    "id": "trash",
    "chapter": "An ordinary day",
    "name": "That smell",
+   "spare": true,
    "say": "It is coming from the kitchen, and it is not dinner.",
    "after": [
     "dishes"
@@ -6023,6 +6005,7 @@
    "id": "mail",
    "chapter": "An ordinary day",
    "name": "The mail",
+   "spare": true,
    "say": "Gus has never missed a day. Not even the ones without mail.",
    "after": [
     "trash"
@@ -6076,8 +6059,7 @@
    "name": "No bars",
    "say": "Nothing loads. You have checked twice, on two devices, like a scientist.",
    "after": [
-    "mail",
-    "plant"
+    "dryer"
    ],
    "steps": [
     {
@@ -6107,16 +6089,14 @@
    "name": "Back online",
    "say": "The router is back. Nothing else in the house has noticed yet.",
    "after": [
-    "wifi",
-    "dryer"
+    "wifi"
    ],
    "steps": [
     {
-     "say": "Get three things in the house back on the internet",
+     "say": "Get something in the house back on the internet",
      "on": [
       "online"
      ],
-     "many": 3,
      "then": "Every screen in the house says the same now. Nobody typed that"
     },
     {
@@ -6170,41 +6150,26 @@
   {
    "id": "blower",
    "chapter": "The leaf blower",
-   "name": "One last thing",
-   "say": "The leaf blower has not worked since fall. How hard can it be?",
+   "name": "A hair flat",
+   "say": "You own a leaf blower. It has hung there since fall, and you have a lawn full of leaves.",
    "after": [
     "leaves"
    ],
    "steps": [
     {
-     "say": "Read what Gus has just brought",
-     "wait": "Gus is back, and he is in a hurry. Wait for him at your mailbox",
-     "on": [
-      "mail"
-     ]
-    },
-    {
-     "say": "Get the leaf blower going",
+     "say": "Start the leaf blower",
      "on": [
       "look"
      ],
-     "then": "No spark. The plug is older than the house, and it looks at you the same way"
+     "then": "It runs, on the first pull. But it hums a hair flat. Nobody would notice"
     },
     {
-     "say": "Buy a spark plug. A shop has them, or order one on a computer",
-     "wait": "Gus brings the spark plug. Open the parcel at your front door",
-     "on": [
-      "bought:plug"
-     ],
-     "then": "One spark plug. The box says FITS EVERYTHING, and underneath: mostly"
-    },
-    {
-     "say": "Fix the leaf blower",
+     "say": "It hums a hair flat. You could leave it. Or open it up, and turn the screw until the note is right",
      "on": [
       "fix"
      ],
      "many": 3,
-     "then": "It runs! And outside, something falls over that nobody touched"
+     "then": "There. That is the note. And outside, something else hums it as well"
     },
     {
      "say": "What was that? Have a look outside",
@@ -6218,50 +6183,33 @@
    }
   },
   {
-   "id": "yard",
+   "id": "plug",
    "chapter": "The leaf blower",
-   "name": "Somebody else’s backyard",
-   "say": "Tilda stands next to a door that wasn’t there this morning, and it is open. It would be rude not to look.",
+   "name": "While you are at it",
+   "spare": true,
+   "say": "The plug in your leaf blower is older than the house. It won’t see another fall.",
    "after": [
     "blower"
    ],
-   "hello": [
-    "That behind me stays open for as long as I stand next to it. So I stand, and you walk in. Don’t hold your breath, it makes no difference.",
-    "At the other end stands one of the Office’s gates. A test range. Nevada, they told me. Stones, plants, nobody at home.",
-    "Point the cutter, and hold the trigger. Twelve stones, eight plants, then come back the way you came. And don’t pet anything."
-   ],
    "steps": [
     {
-     "say": "Go through the door outside. Tilda is beside it",
+     "say": "Buy a spark plug. A shop has them, or order one on a computer",
+     "wait": "Gus brings the spark plug. Open the parcel at your front door",
      "on": [
-      "out"
+      "bought:plug"
      ],
-     "then": "There are two moons up there. Nevada has one. You have looked it up"
+     "then": "One spark plug. The box says FITS EVERYTHING, and underneath: mostly"
     },
     {
-     "say": "Cut rock: aim at stones, and hold the mouse button",
+     "say": "Put it into the leaf blower",
      "on": [
-      "cut:rock"
+      "plugged"
      ],
-     "many": 12
-    },
-    {
-     "say": "Cut fiber from plants",
-     "on": [
-      "cut:fiber"
-     ],
-     "many": 8
-    },
-    {
-     "say": "Go home. The door is still open behind you",
-     "on": [
-      "home"
-     ],
-     "then": "Tilda counts your fingers, twice, and looks up and down the street. Nobody has seen anything. She looks as if she had held her breath the whole time"
+     "then": "It fits, mostly. It still hums the right note, and a little louder"
     }
    ],
    "pays": {
-    "cash": 100
+    "cash": 110
    }
   },
   {
@@ -6270,12 +6218,11 @@
    "name": "It has to go somewhere",
    "say": "Tilda is giving away a lab. She says that there is no catch, and then she says it again.",
    "after": [
-    "yard"
+    "blower"
    ],
    "hello": [
-    "There you are, and with all your fingers. Good.",
     "LOOK OUTSIDE, on all of your screens? That was me. I got in through your router. It hums back at me, and nobody else’s does. Sorry about the TV. And about the leaves. There was meant to be a note in there.",
-    "What you have in your pockets can’t lie around on a kitchen table. So: I have a lab. And I can’t keep it. The Office comes by my place every other Tuesday, and looks into everything but the teapot.",
+    "So. I have a lab. And I can’t keep it. The Office comes by my place every other Tuesday, and looks into everything but the teapot.",
     "Nobody has ever looked at yours. Here. It’s yours now. All of it, and the kettle.",
     "The round thing is the way in. It goes wherever you like: the shed, the lawn, a wall in the kitchen. What is behind it isn’t under your house. And if you change your mind, move it. It doesn’t mind."
    ],
@@ -6293,13 +6240,6 @@
       "land:lab"
      ],
      "then": "The lights go on, row by row, as if somebody had been expected. It is larger than your house"
-    },
-    {
-     "say": "Put away what you have brought, in the wall of drawers",
-     "on": [
-      "store"
-     ],
-     "then": "An arm comes along on its rail, takes all of it, and counts it twice"
     },
     {
      "say": "Have a look at the workbench, in the middle of the lab",
@@ -6324,18 +6264,11 @@
    "hello": [
     "Good bench. Now you should see how it’s done with permission. The Office has a counter for the public, so that nobody asks where the rest of it is.",
     "It’s called the Visitors’ Bureau. There is one near you, there is one near everybody. I worked upstairs for years, and nobody ever told me whose visitors.",
-    "You have just put everything away so nicely. Now take a few stones out again. Clerks buy whatever is not from here, and they never ask.",
-    "Then take the car, and be polite. And not a word about the gun. They have gates, and those are bolted to the floor. They don’t know that one can carry one.",
+    "And take that sock along, the one with the three heels. I don’t know whose it is either. But they have a form for everything, so they have one for that.",
+    "Take the car, and be polite. And not a word about the gun. They have gates, and those are bolted to the floor. They don’t know that one can carry one.",
     "If you ever see a black door: no. We don’t do black. It isn’t even a door, it is damp, and I still have the receipt. And wash that hand afterwards."
    ],
    "steps": [
-    {
-     "say": "Take a few stones or fibers along, out of the drawers in your lab",
-     "on": [
-      "take"
-     ],
-     "then": "They are a little warm, and they weigh less than they should"
-    },
     {
      "say": "Find the Visitors’ Bureau near you",
      "on": [
@@ -6344,25 +6277,11 @@
      "then": "The clerk stamps your hand with their left one, while the right one waves. Sunglasses, indoors. You wait for them to blink"
     },
     {
-     "say": "Ask at the counter",
+     "say": "Ask at the counter about the sock",
      "on": [
       "bureau:ask"
      ],
-     "then": "They slide a parking ticket across the counter. It is for a ship. On the moon. So there is a ship on the moon, and somebody goes up there to give it tickets"
-    },
-    {
-     "say": "Clerks buy what is not from here. Sell them some of what you brought",
-     "on": [
-      "sold"
-     ],
-     "then": "It goes into a drawer that says LOST AND FOUND. It was neither"
-    },
-    {
-     "say": "There is a second door behind the counter. You can see it now",
-     "on": [
-      "bureau:back"
-     ],
-     "then": "A blue door, bolted to the floor. Next to it hangs a permit: WALKED. ASKED. STILL THERE. L. F., and a small wheel, drawn with one line. Somebody presses a warm, glowing lump into your hand"
+     "then": "The closet behind the counter isn’t locked any more. It hums"
     }
    ],
    "pays": {
@@ -6373,53 +6292,20 @@
    }
   },
   {
-   "id": "stub",
-   "chapter": "Chalk",
-   "name": "Something with your tools",
-   "say": "Tilda was in your house, and she left something. She always leaves something.",
+   "id": "lost",
+   "chapter": "Lost and Found",
+   "name": "The other one",
+   "say": "A sock with three heels came out of your dryer. Socks come in twos.",
    "after": [
     "bureau"
    ],
    "steps": [
     {
-     "say": "Tilda left something with your tools. Have a look",
-     "on": [
-      "chalk"
-     ],
-     "then": "A stub of chalk. It is warm at one end"
-    }
-   ],
-   "pays": {
-    "part": "chalk"
-   }
-  },
-  {
-   "id": "lost",
-   "chapter": "Chalk",
-   "name": "Where did the sock go?",
-   "say": "A sock with three heels came out of your dryer. Socks come in twos.",
-   "after": [
-    "stub"
-   ],
-   "hello": [
-    "You found my chalk. It turned up in my coat one day, and it isn’t mine. I don’t know whose it is. It draws doors, as long as the wall doesn’t mind.",
-    "That sock out of your dryer, with the three heels? There is another one. It went where everything goes.",
-    "Draw a door on a bare wall, go in, and ask at the counter. Take your sock along. And describe it properly, they are strict."
-   ],
-   "steps": [
-    {
-     "say": "Draw a door with the chalk, on a bare wall at home",
-     "on": [
-      "drawn"
-     ],
-     "then": "It was a wall a minute ago"
-    },
-    {
-     "say": "Step through your chalk door",
+     "say": "Go through the closet, behind the counter",
      "on": [
       "land:lostfound"
      ],
-     "then": "So this is where it all goes"
+     "then": "A blue door, bolted to the floor, next to a mop. And behind it: shelves, up to where it gets dark"
     },
     {
      "say": "Ask for the other sock at the counter",
@@ -6473,7 +6359,7 @@
    "id": "shot",
    "chapter": "Two of a kind",
    "name": "Not the kettle",
-   "say": "Chalk goes where lost things go. This one goes where somebody has stamped your hand. So far that is one place, and home.",
+   "say": "It goes home, and to any gate that has stamped your hand. That is two places so far, and one of them has shelves.",
    "after": [
     "gun"
    ],
@@ -6483,11 +6369,65 @@
      "on": [
       "blue"
      ],
-     "then": "No chalk, no counter, and nobody to ask. It closes behind you by itself. You could get used to this"
+     "then": "No closet, no counter, and nobody to ask. It closes behind you by itself. You could get used to this"
     }
    ],
    "pays": {
     "cash": 40
+   }
+  },
+  {
+   "id": "yard",
+   "chapter": "Thin spots",
+   "name": "Somebody else’s backyard",
+   "say": "Tilda stands next to a door that wasn’t there this morning, and it is open. It would be rude not to look.",
+   "after": [
+    "shot"
+   ],
+   "hello": [
+    "Good shot. You have a lab and a cutter, and nothing in any of the drawers. That makes the arm nervous.",
+    "I have a door open outside your house. At the other end stands one of the Office’s gates. A test range. Nevada, they told me. Stones, plants, nobody at home. They never stamp anybody there, so your gun won’t find it.",
+    "Point the cutter, and hold the trigger. Twelve stones, eight plants, then come back the way you came. And don’t pet anything."
+   ],
+   "steps": [
+    {
+     "say": "Go through the door outside. Tilda is beside it",
+     "on": [
+      "out"
+     ],
+     "then": "There are two moons up there. Nevada has one. You have looked it up"
+    },
+    {
+     "say": "Cut rock: aim at stones, and hold the mouse button",
+     "on": [
+      "cut:rock"
+     ],
+     "many": 12
+    },
+    {
+     "say": "Cut fiber from plants",
+     "on": [
+      "cut:fiber"
+     ],
+     "many": 8
+    },
+    {
+     "say": "Go home. The door is still open behind you",
+     "on": [
+      "home"
+     ],
+     "then": "Tilda counts your fingers, twice, and looks up and down the street. Nobody has seen anything"
+    },
+    {
+     "say": "Put away what you have brought, in the wall of drawers in your lab",
+     "on": [
+      "store"
+     ],
+     "then": "An arm comes along on its rail, takes all of it, and counts it twice. Clerks buy such things, by the way, and they never ask"
+    }
+   ],
+   "pays": {
+    "cash": 100
    }
   },
   {
@@ -6496,7 +6436,7 @@
    "name": "Everybody is onto something",
    "say": "Gus, the clerk, the keeper, Tilda: each of them has noticed something, and each has an explanation for it that is a little too easy.",
    "after": [
-    "shot"
+    "yard"
    ],
    "hello": [
     "The tarpaulin, in the back of your lab? That stays on, please. I’m not hiding it from you. I’m hiding it from me.",
@@ -10185,7 +10125,7 @@
     "Unstable connection",
     "The leaf blower",
     "Tourist information",
-    "Chalk",
+    "Lost and Found",
     "Two of a kind"
    ]
   },
@@ -10568,7 +10508,7 @@
   },
   {
    "id": "online",
-   "what": "three things with a plug, like a fridge, a TV and a washer",
+   "what": "something with a plug, like a fridge, a TV or a washer",
    "kinds": [
     "television",
     "screen",
@@ -10591,7 +10531,6 @@
     "bed",
     "sofa"
    ],
-   "many": 3,
    "once": [
     "monitor",
     "laptop",
@@ -10684,7 +10623,7 @@
    "how": "itself",
    "steps": [
     [
-     "bench",
+     "yard",
      "store"
     ]
    ],
@@ -10717,10 +10656,6 @@
    "steps": [
     [
      "mail",
-     "mail"
-    ],
-    [
-     "blower",
      "mail"
     ]
    ],
@@ -10756,22 +10691,13 @@
     [
      "blower",
      "fix"
+    ],
+    [
+     "plug",
+     "plugged"
     ]
    ],
    "instead": "It lies with the tools"
-  },
-  {
-   "id": "chalk",
-   "what": "chalk",
-   "kinds": [],
-   "how": "itself",
-   "steps": [
-    [
-     "stub",
-     "chalk"
-    ]
-   ],
-   "instead": "Tilda leaves it there"
   },
   {
    "id": "fence",
@@ -10793,19 +10719,6 @@
     ]
    ],
    "instead": "It stands at the front of the house, that one morning"
-  },
-  {
-   "id": "wall",
-   "what": "a bare wall",
-   "kinds": [],
-   "how": "itself",
-   "steps": [
-    [
-     "lost",
-     "drawn"
-    ]
-   ],
-   "instead": "Any wall of the house will do, on either side"
   },
   {
    "id": "ship",

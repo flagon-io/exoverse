@@ -4,7 +4,7 @@ import { POCKET_SITES, siteNamed } from '@/rules/space/planets'
 import type { Around } from '@/game/places/towns'
 import { doorSpot, WAY_OUT } from './wayback'
 
-const POCKETS = ['layover', 'weekend', 'lab', 'lostfound', 'downstairs', 'eighty', 'ward']
+const POCKETS = ['layover', 'weekend', 'lab', 'lostfound', 'downstairs', 'eighty', 'ward', 'capitol US-UT']
 
 it('stands behind one, and somewhere else where there is no room for that', () => {
   const [x, z] = doorSpot(10, 20, 0, () => true)
@@ -30,7 +30,7 @@ it('has a way out of each of them, which says so', async () => {
   const { startTown } = await import('@/game/places/towns')
   for (const id of POCKETS) for (const docked of [true, false]) {
     const left: string[] = []
-    const around = { go: () => left.push('go'), home: () => left.push('home'), leave: () => left.push('leave'), docked: () => docked, to() {}, sound: new Proxy({}, { get: () => () => {} }), eyes: () => ({ x: 0, y: 5.4, z: 14, yaw: 0 }), who: 1 } as unknown as Around
+    const around = { go: () => left.push('go'), home: () => left.push('home'), leave: () => left.push('leave'), back: () => left.push('back'), docked: () => docked, to() {}, sound: new Proxy({}, { get: () => () => {} }), eyes: () => ({ x: 0, y: 5.4, z: 14, yaw: 0 }), who: 1 } as unknown as Around
     const town = startTown(new T.Scene(), siteNamed(id)!, { height: () => 0, dark: () => 0 } as never, around)!
     const out = town.acts.find((a) => WAY_OUT.test(typeof a.hint === 'string' ? a.hint : a.hint()))
     expect(out, id).toBeTruthy()

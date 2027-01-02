@@ -1,5 +1,5 @@
 /**
- * The Lost and Found: an island in nothing where everything turns up that was ever lost, under a sky that somebody has drawn with chalk.
+ * The Lost and Found: an island in nothing where everything turns up that was ever lost, under a sky that somebody has drawn by hand.
  * Hills of socks, a lake of single earrings, a wood of umbrellas, and a counter with somebody behind it who wants a description. Everybody
  * has one of their own, and no two are quite the same: whatever is strewn about here is strewn by the number of the player.
  */
@@ -9,7 +9,9 @@ import type { Point } from '@/rules/home/plan'
 import { dice } from '@/rules/base/rough'
 import { knows, past, stepOf } from '@/rules/story/story'
 import { made } from '@/engine/paint/finishes'
-import { buildChalkDoor, chalked, curl } from '@/game/chalk'
+import { curl, drawing } from './drawing'
+import { BLUE } from '@/rules/things/fluids'
+import { buildDoor } from '@/scene/things/door'
 import { still } from '@/scene/earth/land'
 import { note } from '@/state/game'
 import { buildPerson } from '@/scene/people/person'
@@ -56,7 +58,7 @@ const TODAY = [
   'An hour, from last spring. It gets picked up every fall', 'A cat. It was not lost. It is just looking', 'Two screws that were left over. The shelf has called, too',
 ]
 
-export const lost: Maker = function* (s, { home, sound, eyes, who }) {
+export const lost: Maker = function* (s, { back, sound, eyes, who }) {
   // it is a counter of the Office's, and one describes one's things in the language of the form
   s.talk.ours = true
   const roll = dice(who + 11)
@@ -66,19 +68,18 @@ export const lost: Maker = function* (s, { home, sound, eyes, who }) {
   // ---------- the way in, which is the way out ----------
   s.put(thing((q) => {
     const wall: Point[] = [[-5, 0], [5, 0], [5.6, 4], [4.8, 8.2], [5.2, 10.4], [2, 9.8], [0.4, 11], [-2.6, 10], [-4.9, 10.8], [-5.3, 6]]
-    // a piece of the garage came along
+    // a piece of the closet came along
     for (const [z, c] of [[-0.3, '#e9e2d2'], [0.3, '#b98f6f']] as const) for (let i = 1; i < wall.length - 1; i++) q.triangles([[wall[0][0], wall[0][1], z], [wall[i][0], wall[i][1], z], [wall[i + 1][0], wall[i + 1][1], z]], paint(c))
     wall.forEach(([x, y], i) => { const [a, b] = wall[(i + 1) % wall.length]; q.triangles([[x, y, -0.3], [a, b, -0.3], [a, b, 0.3], [x, y, -0.3], [a, b, 0.3], [x, y, 0.3]], paint('#8a5a46')); q.line([x, y, -0.3], [a, b, -0.3]); q.line([x, y, 0.3], [a, b, 0.3]) })
   }), 0, 27)
   s.wall(0, 27, 10.4, 0.8, 11)
-  const door = buildChalkDoor()
-  door.draw(1)
+  const door = buildDoor(BLUE.color)
   door.open(true)
   door.root.position.set(0, high(0, 26.6), 26.62)
   door.root.rotation.y = Math.PI
   s.root.add(door.root)
   s.turns.push((dt) => door.tick(dt))
-  s.act(0, 24, 7, 'E: go home, through your own door', home)
+  s.act(0, 24, 7, 'E: go back, the way you came', () => back!({ tint: BLUE.color, inside: true }))
 
   // ---------- the counter ----------
   const Z = -62
@@ -186,7 +187,7 @@ export const lost: Maker = function* (s, { home, sound, eyes, who }) {
       sound.clang(9)
       sound.warp('charge')
       did('lost:sign')
-      s.later(3.4, () => says(['So that is what color the shelves are.', 'Keep them. They conduct, whatever it is that they conduct.', 'And keep your door. Whoever has drawn one may always come in. Wipe your feet.']))
+      s.later(3.4, () => says(['So that is what color the shelves are.', 'Keep them. They conduct, whatever it is that they conduct.', 'And give me that hand. There: now every gate knows that you belong here as well. Come in whenever you like, and wipe your feet.']))
     })
     says([TODAY[(Math.floor(Date.now() / 86_400_000) + who) % TODAY.length] + '.'])
   })
@@ -351,7 +352,7 @@ export const lost: Maker = function* (s, { home, sound, eyes, who }) {
     b.add(thing((q) => q.prism(rect(-w / 2 + 0.12, -0.28, w - 0.24, 0.2), -h / 2 + 0.12, h / 2 - 0.12, PLANK)))
     s.put(b, 11, -1.6, -0.1, 0, y)
   })
-  for (const [z, seed] of [[-2, 3], [-14, 4], [-26, 5]] as const) { const a = chalked(5, 7, 600, [[[300, 780], [304, 140]], [[140, 340], [300, 120], [464, 330]]], 74, '#4f6fc0', seed + who); a.to(1); a.mesh.rotation.x = -Math.PI / 2; a.mesh.position.set(0, high(0, z) + 0.12, z); s.root.add(a.mesh) }
+  for (const [z, seed] of [[-2, 3], [-14, 4], [-26, 5]] as const) { const a = drawing(5, 7, 600, [[[300, 780], [304, 140]], [[140, 340], [300, 120], [464, 330]]], 74, '#4f6fc0', seed + who); a.to(1); a.mesh.rotation.x = -Math.PI / 2; a.mesh.position.set(0, high(0, z) + 0.12, z); s.root.add(a.mesh) }
   // what was let go of
   for (const n of [0, 1, 2]) {
     const g = s.put(thing((q) => { for (let i = 0; i < 9; i++) { const [a, l, y] = [roll() * 6.28, 40 + roll() * 190, roll() * 190]; const [x, z] = [Math.cos(a) * l, Math.sin(a) * l]; q.add(new T.SphereGeometry(2, 14, 10).scale(1, 1.18, 1).translate(x, y, z), paint(['#d5402f', '#ffb84a', '#7cc8ff'][n]), 60); q.add(new T.ConeGeometry(0.4, 0.6, 6).translate(x, y - 2.5, z), paint('#7f2b2f'), 60); q.line([x, y - 2.7, z], [x + 0.4, y - 6, z], [x - 0.3, y - 10, z]) } }), 0, -80, 0, 0, 60)
@@ -466,7 +467,7 @@ export const lost: Maker = function* (s, { home, sound, eyes, who }) {
   // ---------- the sky: somebody has drawn it on ----------
   const sky = new T.Group()
   const hang = (x: number, y: number, z: number, size: number, wide: number, tall: number, lines: Point[][], thick = 9, color = '#eef0ea') => {
-    const c = chalked(size, (size * tall) / wide, 1024, lines.map((l) => l.map(([u, v]): Point => [(u / wide) * 1024, (v / wide) * 1024])), thick, color, Math.round(x * 99 + y * 7 + who) + 200)
+    const c = drawing(size, (size * tall) / wide, 1024, lines.map((l) => l.map(([u, v]): Point => [(u / wide) * 1024, (v / wide) * 1024])), thick, color, Math.round(x * 99 + y * 7 + who) + 200)
     c.to(1)
     Object.assign(c.material, { fog: false, polygonOffset: false })
     c.mesh.position.set(x, y, z).normalize().multiplyScalar(7000)

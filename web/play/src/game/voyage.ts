@@ -47,7 +47,7 @@ import { takeMouse, theirs } from '@/engine/input/keys'
 import { padded, rumble, stick } from '@/engine/input/pad'
 import { type Find, startGather } from '@/game/hands/gather'
 import { BUILT } from '@/rules/story/journey'
-import { FIRST, knows, LOST, WRECK } from '@/rules/story/story'
+import { FIRST, knows, WRECK } from '@/rules/story/story'
 import { news } from '@/rules/story/passing'
 import { AU, DARK, type End, endOf, ENDS, push as pushes, reachOf, reached, RIM, type Ring, ringOf, sunAt, sunlight, tooFar } from '@/rules/space/range'
 import { stopOn } from '@/rules/story/stops'
@@ -93,7 +93,6 @@ import { startSound } from '@/engine/sound/sound'
 import { hearWith, play as hoot } from '@/engine/sound/noises'
 import { has as owns, startPerks } from '@/game/hands/perks'
 import { startLift } from '@/game/hands/lift'
-import { comeBack } from './chalk'
 import { BLUE, comeOut } from '@/game/lab/hatchgate'
 import { startFarEnd } from '@/game/lab/under'
 import { startFall } from './fall'
@@ -803,7 +802,7 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
     ground.root.visible = prints.mesh.visible = !inside && !body(site.on).hollow
     const { made: left } = furnishSite(site, raw, ground.root, RELICS)
     yield
-    town = yield* layTown(scene, site, raw, { go, home: (how) => goHome(undefined, false, how), back: (how) => today(how), leave: () => leave(), wanted: (tint, d = onward()) => void through(d, tint, again, (to, _, by) => go(to, { tint: by, inside: true })), docked: () => docked(), to: (x, z, turn) => { Object.assign(me, { x, z, y: lay.height(x, z), vx: 0, vy: 0, vz: 0, grounded: true }); [yaw, pitch] = [turn, 0] }, sound, eyes: campEyes, who: [...(myself()?.id ?? '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99_991, 7) })
+    town = yield* layTown(scene, site, raw, { go, home: (how) => goHome(undefined, false, how), back: (how) => today(how), leave: () => leave(), out: (at, turn, name, how) => surface(at, turn, name, how), wanted: (tint, d = onward()) => void through(d, tint, again, (to, _, by) => go(to, { tint: by, inside: true })), docked: () => docked(), to: (x, z, turn) => { Object.assign(me, { x, z, y: lay.height(x, z), vx: 0, vy: 0, vz: 0, grounded: true }); [yaw, pitch] = [turn, 0] }, sound, eyes: campEyes, who: [...(myself()?.id ?? '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99_991, 7) })
     if (town) left.push(...town.things)
     const scrap = knows(story()) && !SITES.includes(site) && !indoors(site.on) && !body(site.on).star ? startScrap(ground.root, site, raw) : null
     if (scrap) left.push(scrap)
@@ -1432,8 +1431,8 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
   const port_ = () => (!on && helm && !guest && beside?.port && jump.phase !== 'on' && (!helm.course || helm.course === beside.id) ? beside : null)
   let frozen = false
   /** dazed: it was not one's own idea, and one wakes up in bed. */
-  function goHome(earth?: { lat: number; lon: number }, dazed = false, how: How = pocket() && on!.site.id === LOST.site ? { kind: 'chalk' } : on && body(on.site.on).under ? { tint: BLUE, inside: true } : {}) {
-    if (pocket() && !earth) { if (body(on!.site.on).under) comeOut(); else if (on!.site.id === LOST.site) comeBack() }
+  function goHome(earth?: { lat: number; lon: number }, dazed = false, how: How = on && body(on.site.on).under ? { tint: BLUE, inside: true } : {}) {
+    if (pocket() && !earth && body(on!.site.on).under) comeOut()
     // whoever sits in the ship has it with them, unless they were thrown out of it
     const flown = running() && !guest && (!!helm || (aboard && !!on))
     const yard_ = yard?.()
@@ -1456,6 +1455,11 @@ export function voyage(v: View, { paper, again, onStop, landed, home, nest: nest
 
 
   /** To where on the earth one was before, on the same spot. */
+  /** Up some stairs, and out at a spot on the earth. */
+  function surface(at: Where, turn: number, name: string, how: How = {}) {
+    const old = playing()
+    travel({ ...how, name, go: () => (startAt(at, turn), again()), arrival: () => { const now = playing(); return !now || now === old ? null : now.arrival() }, land: () => playing()?.land() })
+  }
   function today(how: How = {}, name = 'Today') {
     stay()
     travel({ ...how, name, go: again, arrival: () => playing()?.arrival() ?? null, land: () => playing()?.land() })

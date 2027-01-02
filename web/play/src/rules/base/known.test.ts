@@ -34,7 +34,7 @@ describe('the sights of the earth', () => {
     }
   })
   it('has every capital by its name, until somebody has been to it', () => {
-    const seat = (region: string, lat: number, drawn = '') => ({ region, name: `Dome of ${region}`, city: 'Town', lat, lon: SEA.lon, wide: 300, drawn })
+    const seat = (region: string, lat: number, drawn = '') => ({ region, name: `Dome of ${region}`, city: 'Town', lat, lon: SEA.lon, deep: 200, turn: 0, wide: 300, drawn, of: region, style: 'dome' as const })
     const all = [seat('US-VT', 10), seat('US-UT', 12, 'capitol'), seat('FR', 14)]
     const [before, far] = [sights(begun, SEA), sights(begun, SEA, all)]
     expect(far.capitals.map((l) => l.id)).toEqual(['capitol US-VT', 'capitol', 'capitol FR'])

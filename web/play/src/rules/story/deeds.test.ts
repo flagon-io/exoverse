@@ -4,11 +4,11 @@ import { ALL_FLUIDS, FLUIDS, fluidFor, noPortal, reachTo, TANK } from '../things
 import { ALL_GOODS } from '../things/goods'
 import { mainline } from './mainline.fixture'
 import { dayOf, HOURLY, offer, orders } from './money'
-import { type Made, GODLY, NEW, PARTS, POCKETS, QUESTS, type Story, wants } from './story'
+import { type Made, GODLY, NEW, PARTS, POCKETS, QUESTS, type Story } from './story'
 
 const go = (s: Story, ...all: Deed[]) => all.reduce((now, d) => after(now, d, Math.floor(Date.now() / 1000))?.story ?? now, s)
 const tell = (what: string): Deed => ({ do: 'tell', what, many: 1 })
-const armed: Story = { ...NEW, begun: true, kit: ['cutter', 'portalgun'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'yard')).map((q) => q.id) }
+const armed: Story = { ...NEW, begun: true, kit: ['cutter', 'portalgun'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'bench')).map((q) => q.id) }
 const rich = Object.fromEntries(ALL_GOODS.map((g) => [g, 300]))
 
 test('from the bed to the last step, by nothing but what a player can do, and never farther out than one gets by then', () => {
@@ -16,20 +16,18 @@ test('from the bed to the last step, by nothing but what a player can do, and ne
   expect(stuck).toEqual([])
   expect(QUESTS.filter((q) => !q.soon && !story.done.includes(q.id))).toEqual([])
 })
-test('a chalk door takes chalk, there is only ever one, and nobody can just say that they drew it', () => {
-  const at = (x: number): Deed => ({ do: 'chalk', x, y: 0, z: 4, turn: 180 })
-  expect(after(armed, at(1), 0)).toBe(null)
-  const ready: Story = { ...armed, kit: ['cutter', 'portalgun', 'chalk'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'lost')).map((q) => q.id) }
-  expect(after(ready, tell('drawn'), 0)).toBe(null)
-  const s = go(ready, at(1))
-  expect([s.chalk, s.at.lost]).toEqual([{ x: 1, y: 0, z: 4, turn: 180 }, [1]])
-  expect(go(s, at(7)).chalk).toEqual({ x: 7, y: 0, z: 4, turn: 180 })
-  expect(DEED.safeParse({ ...at(1), x: 1e6 }).success).toBe(false)
+test('the gun finds the shelves once one has left them with a pair, and no gate that has never seen one', () => {
+  const blue: Deed = { do: 'blue', to: 'lostfound' }
+  expect(after(armed, blue, 0)).toBe(null)
+  expect(after({ ...armed, done: [...armed.done, 'lost'] }, blue, 0)?.story.tally.opened).toBe(1)
+  expect(after({ ...armed, kit: ['cutter'], done: [...armed.done, 'lost'] }, blue, 0)).toBe(null)
+  expect(after({ ...armed, done: [...armed.done, 'lost'] }, { do: 'blue', to: '0123456789ab' }, 0)).toBe(null)
+  expect(DEED.safeParse({ do: 'blue', to: 'lost' }).success).toBe(false)
 })
 test('the hatch goes where one says once Tilda has given one the lab, as often as one likes, in every home', () => {
   const at = (x: number, home = 'house'): Deed => ({ do: 'hatch', home, x, y: 0.1, z: 4, turn: 180 })
-  const upTo = (id: string): Story => ({ ...armed, kit: ['cutter', 'portalgun', 'chalk'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === id)).map((q) => q.id) })
-  expect(after(upTo('yard'), at(1), 0)).toBe(null)
+  const upTo = (id: string): Story => ({ ...armed, kit: ['cutter', 'portalgun'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === id)).map((q) => q.id) })
+  expect(after(upTo('blower'), at(1), 0)).toBe(null)
   expect(after(upTo('bench'), tell('hatch:place'), 0)).toBe(null)
   let s = go(upTo('bench'), at(1))
   expect([s.hatch, s.at.bench]).toEqual([{ house: { x: 1, y: 0.1, z: 4, turn: 180 } }, [1]])
@@ -54,7 +52,7 @@ test('a Bureau is stamped once, and its door eats a charge on the way out', () =
 })
 test('blue doors cost nothing until there is a ship, and then the first trip to the capital is still on the house', () => {
   const before = (id: string): Story => ({ ...armed, done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === id)).filter((q) => q.id !== 'capital').map((q) => q.id) })
-  expect(after(before('stub'), { do: 'door' })?.story.tank).toEqual({})
+  expect(after(before('yard'), { do: 'door' })?.story.tank).toEqual({})
   expect(after(before('tinker'), { do: 'door' })?.story.tank).toEqual({})
   expect(after({ ...before('tinker'), done: [...before('tinker').done, 'capital'] }, { do: 'door' })).toBe(null)
 })
@@ -161,9 +159,6 @@ test('orders ask for what one can get, pay better than the counter, and are done
   const s: Story = { ...armed, cash: 0, goods: { [o.good]: o.many + 1 } }
   const done = after(s, { do: 'order', day: dayOf(T), n: o.n }, T)!.story
   expect([done.cash, done.goods, done.tally.sold]).toEqual([o.pays, { [o.good]: 1 }, o.many])
-  // whoever has to sell something has done so with that
-  const asked: Story = { ...s, done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'bureau')).map((q) => q.id), at: { bureau: [1, 1, 1] } }
-  expect([asked, after(asked, { do: 'order', day: dayOf(T), n: o.n }, T)!.story].map((a) => wants(a, 'sold'))).toEqual([true, false])
   expect(after({ ...done, goods: s.goods }, { do: 'order', day: dayOf(T), n: o.n }, T)).toBe(null)
   expect(after(s, { do: 'order', day: dayOf(T) - 1, n: o.n }, T)).toBe(null)
   expect(orders(done, T)[0].done && !orders(done, T + 86_400)[0].done).toBe(true)

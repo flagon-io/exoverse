@@ -782,7 +782,6 @@ button.shot:hover:not(:disabled) { background: #cfe3a4; }
 .portal.plain { background: #0a9a8c; }
 .portal-say { position: fixed; inset: 0; z-index: 11; margin: 0; display: grid; place-content: center; justify-items: center; gap: 14px; pointer-events: none; color: #fff6dc; text-align: center; }
 .portal-say:not(.in) { visibility: hidden; }
-.portal-say.chalk { color: #f3f0e6; }
 .portal-say b { position: relative; max-width: min(46vh, 80vw); font-size: clamp(24px, 4.6vh, 48px); }
 .portal-say span { min-height: 2.8em; max-width: 36vh; font-size: 16px; font-weight: 600; text-wrap: balance; }
 /* waiting: the name is empty glass, and fills up as the place does */
@@ -847,6 +846,7 @@ body:has(.place, .titlecard) .portal-say.done { visibility: hidden; }
 .tracker li { display: grid; padding-left: 14px; border-left: 3px solid var(--goo); }
 .tracker b { font: 700 20px/1.1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
 .tracker span { font-weight: 600; font-size: 16px; line-height: 1.25; }
+.tracker b small { margin-left: 9px; font: 700 13px/1 var(--font); letter-spacing: 0; text-transform: none; color: var(--goo); white-space: nowrap; }
 .tracker li[data-stops] { border-color: #ff5a4d; }
 .tracker em { margin-top: 4px; padding: 5px 9px; font-style: normal; font-weight: 700; font-size: 15px; line-height: 1.25; color: #fff; text-shadow: none; background: #c4242f; }
 .talk { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; width: min(760px, 92vw); padding: 30px 30px 20px; display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: end; color: #f1f2ff; background: var(--dots), rgb(20 18 42 / 0.93); --dot: rgb(141 150 240 / 0.1); border: 2px solid var(--pale); clip-path: none; }
@@ -1245,6 +1245,18 @@ em.new { padding: 3px 8px; font: italic 700 15px/1 var(--display); color: #14240
   .boutique > ul { padding: 10px; grid-auto-columns: 92px; }
   .belongings li button { width: 104px; }
 }
+.levers form { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.levers input { flex: 0 1 320px; }
+.levers ul { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.levers li { display: block; padding: 0; border: 0; background: none; }
+.levers li button { display: block; width: 100%; height: 100%; text-align: left; padding: 10px 14px; background: var(--field); border-left: 5px solid #3f9dff; }
+.levers li button:is(:hover, .on) { background: #3f9dff; }
+.levers li.top { grid-column: 1 / -1; }
+.levers li.top button { border-left-color: #ffd84a; }
+.levers li :is(b, small) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.levers li b { font-size: 20px; line-height: 1.15; }
+.levers li.top b { font-size: 26px; }
+.levers li button:is(:hover, .on) small { color: inherit; }
 .board li.shut { border-left-color: var(--rule); color: var(--dim); }
 .lots { min-height: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
 .lots .panel { display: grid; align-content: start; gap: 10px; padding: 24px; }

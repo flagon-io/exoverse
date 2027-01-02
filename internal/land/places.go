@@ -152,6 +152,104 @@ func SiteBureau(m Tile, near Point, taken [][]Point, here func(Point) bool) (Spo
 	return SiteOf(bureauSize, m, near, taken, here)
 }
 
+// TakeOver is the shop that a Bureau has moved into: a gas station or a corner shop that has closed, or else any other small one, as close to
+// a spot as there is one. It stands right where that stood, and looks to where people used to drive up. An empty lot is somebody's, and a
+// shop has a way in and somewhere to park. taken: what else is in the way.
+func TakeOver(m Tile, near Point, taken [][]Point, here func(Point) bool) (Spot, bool) {
+	type try struct {
+		Spot
+		far float64
+	}
+	var all []try
+	for _, b := range m.Buildings {
+		mid, size := geo.Middle(b.Outline), geo.Area(b.Outline)
+		if b.Kind != "hall" || b.Trade == "" || b.Trade == "bed" || b.Joined || size < 500 || size > 6000 || !here(mid) {
+			continue
+		}
+		far := geo.Dist(mid, near)
+		if far > farthest {
+			continue
+		}
+		if b.Trade != "fuel" && b.Trade != "corner" {
+			far += 1000
+		}
+		to := b.Pumps
+		if to == nil {
+			to = b.Front
+		}
+		if to == nil {
+			road, ok := Facing(m.Roads, m.Buildings, mid)
+			if !ok {
+				continue
+			}
+			to = &road.At
+		}
+		// square with the walls that stood there
+		way, best := grain(b.Outline), math.Inf(-1)
+		turn := 0.0
+		for i := range 4 {
+			sin, cos := math.Sincos((way + float64(i)*90) * math.Pi / 180)
+			if straight := cos*(to[0]-mid[0]) + sin*(to[1]-mid[1]); straight > best {
+				best, turn = straight, math.Atan2(-cos, sin)*180/math.Pi
+			}
+		}
+		p := geo.Tenths(mid)
+		all = append(all, try{Spot{p[0], p[1], geo.Round(turn*10) / 10}, far})
+	}
+	slices.SortStableFunc(all, func(a, b try) int {
+		return cmp.Or(cmp.Compare(a.far, b.far), cmp.Compare(a.X, b.X), cmp.Compare(a.Z, b.Z))
+	})
+	// what goes away with the shop is not in its way
+	var busy [][]Point
+	for _, o := range taken {
+		mid := geo.Middle(o)
+		if !slices.ContainsFunc(m.Buildings, func(b Building) bool { return b.Kind == "roof" && geo.Dist(geo.Middle(b.Outline), mid) < 2 }) {
+			busy = append(busy, o)
+		}
+	}
+	for _, s := range all {
+		q := BureauOn(s.Spot, 1)
+		mid := Point{s.X, s.Z}
+		if slices.ContainsFunc(busy, func(o []Point) bool { return geo.Dist(geo.Middle(o), mid) > 2 && geo.Close(q, o, 0) }) {
+			continue
+		}
+		if !slices.ContainsFunc(m.Roads, func(r Road) bool { return r.Over == nil && r.Kind != "walk" && r.crosses(bureauSize, s.Spot, 0) }) {
+			return s.Spot, true
+		}
+	}
+	return Spot{}, false
+}
+
+// Cleared is whether something gives way to a Bureau: the shop that was there before, and the roof over its pumps.
+func Cleared(b Building, s Spot) bool {
+	q := BureauOn(s, 1)
+	if b.Kind == "roof" {
+		const front = 34 // feet before its door, where one looks up at its name
+		p := geo.Map([]Point{{-bureauWide / 2, 0}, {bureauWide / 2, 0}, {bureauWide / 2, bureauDeep/2 + front}, {-bureauWide / 2, bureauDeep/2 + front}}, s.Put)
+		return geo.Close(q, b.Outline, 0) || geo.Close(p, b.Outline, 0)
+	}
+	return geo.Close(q, b.Outline, 0)
+}
+
+// crosses is whether a road runs over the ground of something that stands there.
+func (r Road) crosses(size Size, s Spot, room float64) bool {
+	for i := 1; i < len(r.Line); i++ {
+		a, b := r.Line[i-1], r.Line[i]
+		long := geo.Dist(a, b)
+		for d := 0.0; d <= long; d += 4 {
+			f := 0.0
+			if long > 0 {
+				f = d / long
+			}
+			u := geo.Turned(0, 0, -s.Turn, Point{a[0] + (b[0]-a[0])*f - s.X, a[1] + (b[1]-a[1])*f - s.Z})
+			if math.Abs(u[0]) < size.Wide/2+room+r.Width/2 && math.Abs(u[1]) < size.Deep/2+room+r.Width/2 {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // Standing is the outline of every building that a tile's map has any part of. A building belongs to the tile its middle is in, and a
 // large one reaches far into the next: whoever only looks at a tile's own puts a Bureau into a department store.
 func Standing(all []Element, plan func(LatLon) Point) [][]Point {
@@ -220,26 +318,7 @@ func SiteOf(size Size, m Tile, near Point, taken [][]Point, here func(Point) boo
 			return false
 		}
 		// no street or path through it
-		for _, r := range m.Roads {
-			if r.Over != nil {
-				continue
-			}
-			for i := 1; i < len(r.Line); i++ {
-				a, b := r.Line[i-1], r.Line[i]
-				long := geo.Dist(a, b)
-				for d := 0.0; d <= long; d += 4 {
-					f := 0.0
-					if long > 0 {
-						f = d / long
-					}
-					u := geo.Turned(0, 0, -s.Turn, Point{a[0] + (b[0]-a[0])*f - s.X, a[1] + (b[1]-a[1])*f - s.Z})
-					if math.Abs(u[0]) < size.Wide/2+size.Room+r.Width/2 && math.Abs(u[1]) < size.Deep/2+size.Room+r.Width/2 {
-						return false
-					}
-				}
-			}
-		}
-		return true
+		return !slices.ContainsFunc(m.Roads, func(r Road) bool { return r.Over == nil && r.crosses(size, s, size.Room) })
 	}
 	for _, s := range spots {
 		if free(s.Spot) {

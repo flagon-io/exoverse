@@ -8,18 +8,23 @@ import { BLUE, farthest, type Fluid, fluidFor, FLUIDS, goes, noPortal, type Reac
 import { groundOf } from '@/rules/space/footing'
 import { body, siteNamed } from '@/rules/space/planets'
 import { turned as turned_ } from '@/rules/home/house'
-import type { Story } from '@/rules/story/story'
+import { LOST, past, type Story } from '@/rules/story/story'
 import { hud, letGo, note, playing, setHud, subscribe, voyaging } from '@/state/game'
 import { comeOut } from './lab/hatchgate'
 import { travel } from './portal'
 import { startAt } from '@/engine/base/start'
 import { deed, openTo, story } from '@/state/story'
+import { capitolSite } from '@/rules/places/capitol'
 import { take } from '@/game/hands/tools'
 import { doors } from '@/state/palette'
 import type { Bound } from './voyage'
 
 export type Dial = { name: string; /** What the way there takes. Blue is built in, and free. */ reach: Reach | null; /** The number of the gate at the other end, for a blue one that doesn't go home. */ gate?: string; to: 'home' | 'ask' | { at: Where; yaw?: number } | { out: Bound }; /** Nothing is used up. */ free?: true; /** What is offered first, for one that asks, and why it doesn’t go somewhere else that is picked. */ known?: Dial[]; no?: (d: Dial) => string | null }
 const HOME: Dial = { name: 'Home', reach: null, to: 'home' }
+/** The shelves behind every closet. The keeper has stamped one's hand there, like a Bureau. */
+export const SHELVES: Dial = { name: 'The Lost and Found', reach: null, gate: LOST.site, to: { out: LOST } }
+/** Whether one's gun finds them. */
+export const shelved = (s: Pick<Story, 'kit' | 'done'>) => s.kit.includes('portalgun') && past(s, 'lost')
 /** One that asks. */
 export const ASK: Dial = { name: 'Portal gun', reach: null, to: 'ask' }
 /** The blue that every portal gun has in it. */
@@ -73,7 +78,8 @@ export function aimAt(d: Dial) {
 }
 
 /** A gate of a Bureau as somewhere to shoot at: one comes out at its front, a few steps from the door, and not in the closet. */
-export function toGate(name: string, id: string, at: Where, turn: number): Dial {
+export function toGate(name: string, id: string, at: Where, turn: number, /** For the gate under a capitol, which is no gate to come out in front of: of which region. */ region?: string): Dial {
+  if (region) return { name, reach: null, gate: id, to: { out: capitolSite(region) } }
   const [x, z] = turned_(at.x, at.z, turn, [0, 21])
   return { name, reach: null, gate: id, to: { at: { ...at, x, z }, yaw: (-turn * Math.PI) / 180 } }
 }
@@ -99,7 +105,7 @@ export const narrow = (d: Dial) => (typeof d.to === 'object' && 'out' in d.to &&
 export function through(d: Dial, tint: string, again: () => void, out: (to: Bound, name: string, tint: string) => void, /** In the ship, which comes along. */ ship = false): boolean {
   if (d.to === 'ask') {
     turning = ship
-    ask({ color: tint, anywhere: goes('green', story().kit, 'sun') && !d.no?.({ name: '', reach: 'sun', to: 'ask' }), known: d.known ?? [HOME, ...[before()].filter((o) => !!o)], go: (to) => {
+    ask({ color: tint, anywhere: goes('green', story().kit, 'sun') && !d.no?.({ name: '', reach: 'sun', to: 'ask' }), known: d.known ?? [HOME, ...(shelved(story()) ? [SHELVES] : []), ...[before()].filter((o) => !!o).filter((o) => o.name !== SHELVES.name)], go: (to) => {
       const no = d.no?.(to) ?? (ship ? narrow(to) : null)
       if (no) return note(no, 'goods'), false
       setHud({ over: null })

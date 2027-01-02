@@ -22,6 +22,8 @@ import { under } from '@/game/lab/under'
 import { eighty } from './eighty'
 import { weekend } from './weekend'
 import { ward } from './ward'
+import { capitol } from './capitol'
+import { regionOf } from '@/rules/places/capitol'
 import { draft } from '@/universes/draft/inside'
 import { dunes } from './dunes'
 import { exo } from '@/universes/exo/inside'
@@ -49,6 +51,7 @@ import { inn } from './inns'
 import { INNS } from '@/rules/space/inns'
 import { meant } from '@/rules/people/attention'
 import type { Dial } from '@/game/dial'
+import type { Where } from '@/rules/base/answers'
 import type { Bound } from '@/game/voyage'
 import { wishes } from '@/engine/base/wishes'
 
@@ -56,7 +59,7 @@ type Thing = { o: T.Group; kind: string; x: number; z: number; r: number }
 type Act = { x: number; z: number; r: number; hint: string | (() => string); do: () => void; /** On which floor, where there are several. */ y?: number }
 type Folk = { alien: Alien; /** Of which people, by its id in peoples.ts. */ who?: string; name: string; lines: string[]; x: number; z: number; home: Point; roam: number; to: Point; wait: number; said: number; talk: number; pace: number; /** Behind a counter: what E does there, right after they said something. */ sells?: { hint: string; do: () => void } }
 type Wall = { x: number; z: number; w: number; d: number; turn: number; high: number; /** Where it begins, over a door. */ low?: number }
-export type Around = { /** Somebody only looks at it, from game/outlook.ts, and is not there. */ watched?: true; /** how: what one goes through, which is a portal unless it says so. */ go: (to: Bound, how?: How) => void; home: (how?: How) => void; /** Out of a place inside of something, to where that is. */ leave: () => void; /** To wherever the portal gun is set to, or home: whoever opens it does so for nothing. */ wanted?: (tint: string, d?: Dial) => void; /** Back to where on the earth one was. */ back?: (how?: How) => void; /** Whether one's own ship waits right outside. */ docked?: () => boolean; /** Puts the player somewhere else in here. */ to: (x: number, z: number, yaw: number) => void; sound: ReturnType<typeof startSound>; /** Where one looks from, and which way. */ eyes: () => Eyes; /** A number that is always the same for the same player. */ who: number }
+export type Around = { /** Somebody only looks at it, from game/outlook.ts, and is not there. */ watched?: true; /** how: what one goes through, which is a portal unless it says so. */ go: (to: Bound, how?: How) => void; home: (how?: How) => void; /** Out of a place inside of something, to where that is. */ leave: () => void; /** To wherever the portal gun is set to, or home: whoever opens it does so for nothing. */ wanted?: (tint: string, d?: Dial) => void; /** Back to where on the earth one was. */ back?: (how?: How) => void; /** Out at some spot on the earth, looking that way. */ out?: (at: Where, yaw: number, name: string, how?: How) => void; /** Whether one's own ship waits right outside. */ docked?: () => boolean; /** Puts the player somewhere else in here. */ to: (x: number, z: number, yaw: number) => void; sound: ReturnType<typeof startSound>; /** Where one looks from, and which way. */ eyes: () => Eyes; /** A number that is always the same for the same player. */ who: number }
 /** How far around the middle the ground is level, where `WIDE` in surface.ts doesn't say more. */
 export const LEVEL = 210
 /** What one gets up onto without jumping. */
@@ -252,7 +255,8 @@ export type Town = NonNullable<ReturnType<typeof startTown>>
 export const startTown = (scene: T.Object3D, site: Site, land: Land, around: Around) => rush(layTown(scene, site, land, around))
 /** The same, a little at a time. */
 export function* layTown(scene: T.Object3D, site: Site, land: Land, around: Around) {
-  const make = MAKERS[site.id] ?? (INNS.some((i) => i.id === site.id) ? inn(site) : null)
+  const region = regionOf(site.id)
+  const make = region ? capitol(region) : MAKERS[site.id] ?? (INNS.some((i) => i.id === site.id) ? inn(site) : null)
   if (!make) return null
   const s = stage(land, [...site.id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 99_991)
   const steps = make(s, around)

@@ -26,7 +26,7 @@ export default function Pipes({ on, foot: { wide, at, band, lands, plank, gutter
     <svg aria-hidden className="pipes pointer-events-none absolute top-0 left-0 w-full overflow-visible" height={plank + gutter} fill="none" strokeLinejoin="round">
       {[...BRIDGE.keys()].reverse().map((i) => {
         const d = BRIDGE[i]!
-        const [x, y, end] = [wide * (left + (all * (i + 2.5)) / 8), plank + 4 + pitch * (5.5 - i), at + band * (i + 0.5)]
+        const [x, y, end] = [wide * (left + (all * (i + 1.5)) / 7), plank + 4 + pitch * (5.5 - i), at + band * (i + 0.5)]
         const [falls, turns] = [`M${x} ${y - round}Q${x} ${y} ${x - round} ${y}`, `M${end + round} ${y}Q${end} ${y} ${end} ${y - round}`]
         const way = `M${x} ${plank + 3}V${y - round}Q${x} ${y} ${x - round} ${y}H${end + round}Q${end} ${y} ${end} ${y - round}V${plank}`
         /** A sleeve every now and then, never two above each other. */

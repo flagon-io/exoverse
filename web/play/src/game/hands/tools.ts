@@ -18,13 +18,12 @@ import type { Sound } from '@/engine/sound/sound'
 import { wish, wishes, type Wishes } from '@/engine/base/wishes'
 import { swap } from '@/state/palette'
 
-export type Tool = 'hands' | 'cutter' | 'portalgun' | 'chalk' | 'blaster' | 'club' | 'rake' | 'ball' | 'light' | 'jet' | 'fob' | Gadget
+export type Tool = 'hands' | 'cutter' | 'portalgun' | 'blaster' | 'club' | 'rake' | 'ball' | 'light' | 'jet' | 'fob' | Gadget
 /** hold: stays in the hand. flip: is on or off. use: does something once, and then takes a while. */
 export const TOOLS: Record<Tool, { name: string; how: 'hold' | 'flip' | 'use'; say: string }> = {
   hands: { name: 'Hands', how: 'hold', say: 'For everything with a handle' },
   cutter: { name: 'Cutter', how: 'hold', say: 'Hold the mouse button to cut stones and plants. It also opens bolts, and doors that say staff only' },
   portalgun: { name: 'Portal gun', how: 'hold', say: 'Click to shoot a door, walk in, and pick on the map where to. Right click closes it. Blue goes home, and to every gate that has stamped you. A color from your workbench goes in as well: its key again turns from doors to that, and back' },
-  chalk: { name: 'Chalk', how: 'hold', say: 'Draws a door on a bare wall at home. There is only ever one: a new one wipes the old one off' },
   blaster: { name: 'Blaster', how: 'hold', say: 'Hold the button to fire, and the right one to aim. It gets hot. So do they' },
   club: { name: 'Golf club', how: 'hold', say: 'Hold the button to swing back, and let go to hit. All of it is not always best' },
   rake: { name: 'Rake', how: 'hold', say: 'Click at a heap of leaves, or hold the button and keep going. It goes back to the other tools when you are done' },
@@ -42,7 +41,7 @@ type Mine = Pick<Story, 'kit'> & Partial<Pick<Story, 'on' | 'done' | 'at'>>
 /** Whether one has taken the rake and not brought it back yet. */
 export const raking = (s: Mine) => !!s.at?.leaves?.[0] && !s.done?.includes('leaves')
 /** What one has for the belt, in the order it comes in. The flashlight has a key of its own. */
-export const has = (s: Mine, jetpack: boolean, ball = false): Tool[] => ['hands', ...(s.kit.includes('cutter') ? ['cutter' as const] : []), ...(s.kit.includes('portalgun') ? ['portalgun' as const] : []), ...(s.kit.includes('chalk') ? ['chalk' as const] : []), ...(s.kit.includes('blaster') ? ['blaster' as const] : []), ...(s.on?.includes('club') || store.state.lent ? ['club' as const] : []), ...(raking(s) ? ['rake' as const] : []), ...(ball ? ['ball' as const] : []), ...(jetpack ? ['jet' as const] : []), ...(s.done && flies(s as Story) ? ['fob' as const] : []), ...(Object.keys(GADGETS) as Gadget[]).filter((g) => s.kit.includes(g))]
+export const has = (s: Mine, jetpack: boolean, ball = false): Tool[] => ['hands', ...(s.kit.includes('cutter') ? ['cutter' as const] : []), ...(s.kit.includes('portalgun') ? ['portalgun' as const] : []), ...(s.kit.includes('blaster') ? ['blaster' as const] : []), ...(s.on?.includes('club') || store.state.lent ? ['club' as const] : []), ...(raking(s) ? ['rake' as const] : []), ...(ball ? ['ball' as const] : []), ...(jetpack ? ['jet' as const] : []), ...(s.done && flies(s as Story) ? ['fob' as const] : []), ...(Object.keys(GADGETS) as Gadget[]).filter((g) => s.kit.includes(g))]
 
 /** What is behind the keys from 1 on, the way the player has put it: whatever is new goes to the first free place. */
 export function rowOf(s: Mine, jetpack: boolean, ball = false, { belt, off }: Pick<Wishes, 'belt' | 'off'> = wishes()): (Tool | null)[] {
@@ -108,10 +107,6 @@ const paint = (c: string) => new T.Color(c)
 const TIP = new T.Vector3(0, 0.05, -0.68)
 /** In feet, held at the origin, with its front to -z. The portal gun and the blaster have more to them: gun.ts and guns/. */
 export const DRAWN: Partial<Record<Tool, (s: Solid) => void>> = {
-  chalk(s) {
-    s.add(new T.CylinderGeometry(0.05, 0.06, 0.4, 10).rotateX(Math.PI / 2).translate(0, 0, -0.32), paint('#f6f3ea'), 40)
-    s.add(new T.CylinderGeometry(0.063, 0.063, 0.2, 10).rotateX(Math.PI / 2).translate(0, 0, -0.18), paint('#35b8ae'), 40)
-  },
   ball(s) { s.add(new T.IcosahedronGeometry(0.24, 2), paint('#f3efe2'), 180) },
   moonjar(s) {
     s.add(new T.CylinderGeometry(0.16, 0.16, 0.34, 14), paint('#bfe8f2'), 40)
@@ -131,7 +126,7 @@ const LOW = new T.Vector3(0.27, -0.34, -0.75)
 export const inHand = () => wordFor(tools().hand, mine())
 /** Seconds from the click to the shot, with light and sound. */
 export const CHARGE = 0.32
-const FISTS: Partial<Record<Tool, Grasp>> = { chalk: 'fist', moonjar: 'fist', tuesday: 'fist', ball: 'palm' }
+const FISTS: Partial<Record<Tool, Grasp>> = { moonjar: 'fist', tuesday: 'fist', ball: 'palm' }
 /**
  * What is in the hand, before one's own eyes or, seen from behind, in the hand of whoever carries it. It has weight: it comes up when it is taken and goes
  * down again, trails behind when one looks around, and dips with every step. now: what gun it is, for a film.

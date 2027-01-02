@@ -26,11 +26,11 @@ test('nobody can order what they can not pay, or more than fits on the van', () 
 })
 test('a spark plug is only there for whoever needs one, and once', () => {
   expect(after({ ...NEW, cash: 500 }, { do: 'mail', what: 'plug' }, 0)).toBe(null)
-  const needs: Story = { ...NEW, begun: true, cash: 500, done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'blower')).map((q) => q.id), at: { blower: [1, 1] } }
+  const needs: Story = { ...NEW, begun: true, cash: 500, done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'plug')).map((q) => q.id) }
   const s = go(needs, 0, { do: 'mail', what: 'plug' }, { do: 'mail', what: 'plug' })
   expect([s.cash, s.parcels.length]).toEqual([500 - priceOf('plug'), 1])
   const done = after(s, { do: 'unpack' }, POST.takes)!
-  expect([done.story.things, done.story.at.blower]).toEqual([{}, [1, 1, 1]])
+  expect([done.story.things, done.story.at.plug]).toEqual([{}, [1]])
 })
 test('every thing has a size one can walk around, and a deed that can be sent', () => {
   for (const t of TRINKETS) {

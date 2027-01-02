@@ -12,7 +12,7 @@ import { type At, beds, before, bedside as wakeAt, aimedAt, bench, beside as pla
 import type { Point } from '@/rules/home/plan'
 import { firstDoor, HELLO, OPENS, OUT, PACE } from '@/rules/story/firstdoor'
 import { lacking, tellLoad } from '@/rules/things/goods'
-import { ITEMS, shopping } from '@/rules/story/money'
+import { ITEMS } from '@/rules/story/money'
 import { doorNeeds, doorTo, FIRST, flies, gated, open, owned, PARTS, past, plugged, stepOf, type Story, THINGS, TILDA, wants, WRECK } from '@/rules/story/story'
 import { waitsFor } from '@/rules/people/voices'
 import { BLUE } from '@/rules/things/fluids'
@@ -138,7 +138,9 @@ const AT_DOOR: Record<string, string> = { 'door:stone': 'It falls shut again. E:
 const atDoor = (s: Story) => Object.keys(AT_DOOR).find((o) => wants(s, o))
 const BEHIND = (site: string) => (site === FIRST.site ? 'somebody else’s backyard' : 'the moon')
 const NAMES: Record<string, string> = { ...ONLINE, ...ODD }
-const FIXES = [['Tighten something', 'E to tighten something'], ['It coughs', 'E to blow into the tube'], ['Nothing', 'E to give it a kick']]
+/** The screw inside: what one hears before each turn, and how far off it still is, in hertz. The last turn gets there: it is the note that every blue door hums. */
+const NOTE = 196
+const TUNING = [['It hums a hair flat', 'E to turn the screw to the left', 185], ['Too far. Now it is sharp', 'E to turn it back a little', 207], ['Nearly. You can hear it beat', 'E for a hair more', 192]] as const
 
 export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], sound: ReturnType<typeof startSound>, effects: ReturnType<typeof startEffects>, isOpen: Open, paper: string, leave: (to: { space: string; site: string }, name: string) => void, rise: (at: At, yaw: number) => boolean, still: (kind: string) => void) {
   /** Whether Tilda only stands there, and nothing is wanted of her. */
@@ -342,7 +344,9 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     const tells = waitsFor(s, TILDA).length > 0
     // it is where it always was, long before anybody has a use for it
     const blowing = steps.find(({ q }) => q.id === 'blower')?.i ?? 0
-    if (s.begun && !past(s, 'blower') && !(blowing > 0 && blowing < 4)) blower('The leaf blower', blowing ? 'it purrs' : 'has not worked since fall', () => sound.tock(0.4), true)
+    const plug = steps.find(({ q }) => q.id === 'plug')?.i
+    if (s.begun && plug !== 1 && !(steps.some(({ q }) => q.id === 'blower') && blowing < 2)) blower('The leaf blower', past(s, 'plug') ? 'it hums the right note' : past(s, 'blower') ? `the plug is older than the house. A shop sells them for $${ITEMS.plug.price}, a computer for $${ITEMS.plug.price + ITEMS.plug.post}` : blowing ? 'it hums the right note' : 'has hung there since fall', () => sound.tock(0.4), true)
+    if (plug === 1) blower('The leaf blower', 'E to put in the new plug', () => { sound.clang(12); did('plugged') })
     const raking = steps.find(({ q }) => q.id === 'leaves')?.i
     const hangs = rakeAt(all, nest() ? [] : lockersIn(hood, items))
     // it hangs there for good, and only its place is there while somebody has it
@@ -376,29 +380,25 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
         }, rack ? 3.2 : 0.2, t && !rack ? (-t.turn * Math.PI) / 180 : 0)
       }
       if (q.id === 'hum') {
-        // whatever is online says the same, and more of it with each one: LOOK…, LOOK OUT…, LOOK OUTSIDE
-        const says = (n: number) => (n ? LOOK[n - 1] : '') + (n < 3 ? '…' : '')
+        // one of them is enough. Then all of them say it
         // everything on the internet counts, and people get to pick. Of one desk full of computers, or a pair of speakers, one is enough
         const some = (kinds: Record<string, string>) => all.filter((t) => t.kind in kinds).map((t, n) => ({ k: t.kind, t, id: `${t.kind} ${n}` })).filter(({ t, k }, n, a) => !/computer|laptop|speaker/.test(NAMES[k]) || !a.slice(0, n).some((o) => NAMES[o.k] === NAMES[k] && Math.abs(o.t.y - t.y) < 5 && Math.hypot(o.t.x - t.x, o.t.z - t.z) < 6))
         const smart = some(ONLINE)
         const all_ = smart.length < 3 ? [...smart, ...some(ODD)].slice(0, 3) : smart
         // whoever comes back finds as many of them done as there were
         if (!i && !begun_ && (begun_ = true)) all_.slice(0, now).forEach(({ id }, k) => online.set(id, { n: k + 1, until: begin + HOLDS }))
-        const last = i ? new Set([...online.keys(), ...all_.map((o) => o.id)].slice(0, 3)) : null
         const back = (id: string, name: string) => {
-          const n = Math.min(3, now + 1)
-          online.set(id, { n, until: begin + HOLDS })
+          online.set(id, { n: 1, until: begin + HOLDS })
           shown = ''
-          sound.chime(n === 3)
-          note(`${name} is back online. It says: ${says(n)}`, 'story')
+          sound.chime(true)
+          note(`${name} is back online. It says: ${LOOK.at(-1)}`, 'story')
           did('online')
         }
         all_.forEach(({ k, t, id }) => {
           const told = online.get(id)
-          if (last && !last.has(id)) return
           const at = before(t)
           const y = t.y + (/^(television|screen|monitor|laptop)$/.test(k) ? t.h * 0.55 : t.h < 1 ? t.h + 0.5 : Math.min(4.6, t.h * 0.78))
-          const o = i || told ? board(says(i ? 3 : told!.n), 0.62, '#15301c', '#8dff6a') : board('NO SIGNAL', 0.36, '#ff6a5a', '#221c24')
+          const o = i || told ? board(LOOK.at(-1)!, 0.62, '#15301c', '#8dff6a') : board('NO SIGNAL', 0.36, '#ff6a5a', '#221c24')
           // no wider than what it is on
           const wide = new T.Box3().setFromObject(o).getSize(new T.Vector3()).x
           o.scale.setScalar(Math.min(1, Math.max(1.5, t.w * 0.88) / wide))
@@ -411,7 +411,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
           put(`online ${id}`, 'nothing', at, `${NAMES[k]}: no signal`, 'E to reconnect it', () => back(id, NAMES[k]), Math.max(0.3, y - t.y))
         })
         // a house with hardly anything in it gets by with what there is
-        for (let n = all_.length; !i && n < 3; n++) if (!online.has(`phone${n}`)) { const [x, z] = front(); put(`online phone${n}`, 'nothing', beside({ kind: '', x, y: 0, z, w: 4, d: 4, h: 0, turn: 0 }, 1, 2 + n * 2), 'Your phone: no signal', 'E to hold it up', () => back(`phone${n}`, 'Your phone'), 3) }
+        for (let n = all_.length; !i && n < 1; n++) if (!online.has(`phone${n}`)) { const [x, z] = front(); put(`online phone${n}`, 'nothing', beside({ kind: '', x, y: 0, z, w: 4, d: 4, h: 0, turn: 0 }, 1, 2 + n * 2), 'Your phone: no signal', 'E to hold it up', () => back(`phone${n}`, 'Your phone'), 3) }
       }
       if (q.id === 'hum' && i === 1) { const [x, z] = front(); put('listen', 'nothing', beside({ kind: '', x, y: 0, z, w: 4, d: 4, h: 0, turn: 0 }, 1, 2), 'Outside', 'E to look around', () => { sound.click(); did('listen') }, 4.5) }
       if (q.id === 'leaves' && i === 1) {
@@ -427,13 +427,15 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       if (q.id === 'laundry' && i === 0) { const [bed] = beds(all); if (bed) put('laundry', 'laundry', beside(bed, 0.8, 0.9), 'The pile', 'E to pick it all up', () => { did('laundry') }) }
       if (q.id === 'trash' && i === 0) { const t = one(all, ...NEXT_TO.bag); if (t) put('trash', 'trash', beside(t, 0.7, 0.7, 0, props), 'The bag', 'E to pick it up. Hold your breath', () => { did('trash') }, 0.7) }
       if (q.id === 'trash') { const [x, z] = front(); put('bin', 'nothing', cans()?.first ?? { x, y: 0, z: z + 6 }, 'The bin', i ? 'E to throw it away' : 'the bag goes in here', () => { if (i) sound.thump(6), did('bin') }, 1.8) }
-      if (q.id === 'blower' && i > 0 && i < 4) {
-        blower(`The leaf blower. ${i < 3 ? (i === 1 ? 'Not a sound since fall' : 'It needs a spark plug') : now ? FIXES[now - 1][0] === 'Tighten something' ? 'Something is tighter now' : FIXES[now - 1][0] : 'A new plug, and still not a sound'}`, i === 1 ? 'E to pull the cord' : i === 2 ? `a shop sells them for $${ITEMS.plug.price}. A computer orders one for $${ITEMS.plug.price + ITEMS.plug.post}` : FIXES[now][1], () => {
-          if (i === 1) return sound.clang(3), void did('look')
-          if (i === 2) return sound.tock(0.4)
-          ;[() => sound.click(), () => sound.pour(), () => sound.clang(12)][now]?.()
+      if (q.id === 'blower' && i < 2) {
+        const [hears, does, off] = TUNING[Math.min(now, TUNING.length - 1)]
+        blower(i ? `The leaf blower. ${hears}` : 'The leaf blower', i ? does : 'E to pull the cord', () => {
           const it = props.find((p) => p.id === 'blower')
-          if (now === 1 && it) effects.puff(it.x, it.y + 0.6, it.z, 0.5, 0, 1.5, 0)
+          if (!i) { sound.purr(); sound.sing(off, 1.6, 0.35); if (it) effects.puff(it.x, it.y + 0.6, it.z, 0.5, 0, 1.5, 0); return void did('look') }
+          sound.click()
+          // one hears where the turn has led: past it, short of it, and there
+          sound.sing(TUNING[now + 1]?.[2] ?? NOTE, 2.2, 0.5)
+          if (now === 2) sound.sing(NOTE * 1.5, 2.2, 0.25)
           did('fix')
         })
       }
@@ -451,11 +453,6 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
           ['odds', works ? perch(works, all, 2) : null, 'A flashlight, and all the tape in the house', 'Whatever does not hold with this was not meant to', 0.3, 4],
         ]
         junk.filter(([id]) => !picked.has(`junk ${id}`)).slice(0, 4 - now).forEach(([id, at, say, then, mid, clang], n) => put(`junk ${id}`, id, at ?? beside(door, 1.3, 3 + n * 3) ?? { x: x + 3 + n * 3, y: 0, z }, say, 'E to take it along', () => { picked.add(`junk ${id}`); sound.clang(clang); note(then, 'story'); did('junk') }, mid, id === 'can' ? SPARE : 0))
-      }
-      if (q.id === 'stub') {
-        const t = shop(all) ?? one(all, ...TOPS)
-        const [x, z] = front()
-        put('chalk', 'chalk', (t && perch(t, all, 1)) ?? beside({ kind: '', x, y: 0, z, w: 3, d: 3, h: 0, turn: 0 }, 0.8) ?? { x: x + 3, y: 0, z }, 'Something that is not yours', 'E to pick it up', () => { sound.tock(0.4); did('chalk'); take('chalk') }, 0.15, 0.4)
       }
       if (q.id === 'ship' && i === 1) {
         // at the edge of the streets around one's home, some way apart, wherever cars have been in a hurry
@@ -480,11 +477,11 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       if ((q.id === 'yard' || q.id === 'bench') && host && !tells) put('tilda', 'nothing', host.at, 'Tilda', 'E to talk', () => speak(TILDA, (q.id === 'bench' ? [
         ['Anywhere you like, at home. The floor, the lawn, a wall. K takes it out, E puts it down. And if you change your mind, move it.'],
         ['Go on, step in. Both feet. It’s your lab, so you don’t have to knock. I do.'],
-        ['It all goes into the wall of drawers. Let the arm do it. It likes to be needed.'],
         ['The workbench, in the middle. It has been switched on since 1987. I’d leave it that way.'],
       ] : [
         ['Straight ahead. It tickles behind the knees, and then you are there. I have done it four hundred times, and I still say “huh”.', 'I would come along. But somebody has to keep an eye on the street.'],
         ['Rock and fiber. Hold the button down, and aim at what you would like to have.'], ['Fiber is the green part. Mostly green.'], ['Back so soon? Good. That is the right direction.'],
+        ['It all goes into the wall of drawers, down in your lab. Let the arm do it. It likes to be needed.'],
       ])[i] ?? ['Go on.']), 4.5)
       // she has seen what they do with a door
       if (q.id === 'ship' && i === 2 && host && !tells) put('tilda', 'nothing', host.at, 'Tilda', () => { const miss = tellLoad(lacking(owned(story()), PARTS.starter.cost)); return miss ? `still missing ${miss}. ${hers(story()) ? `Her door leads to ${BEHIND(hers(story())!.site)}` : 'Both are where you have been'}` : `E to give her ${tellLoad(PARTS.starter.cost)}` }, () => {
@@ -675,7 +672,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     const q = open(s).find((o) => ['blower', 'yard', 'bench', 'wreck', 'ship'].includes(o.id))
     const at = q && stepOf(s, q)
     // her door stays until one has a ship: whoever came home too early, or used it all up, has no other way to more rock
-    const [met, out] = [q?.id === 'blower' && at?.i === 4, !!hers(s)]
+    const [met, out] = [q?.id === 'blower' && at?.i === 2, !!hers(s)]
     // the first time she stands next to it from beginning to end
     if ((q?.id === 'yard' || q?.id === 'bench' || (q?.id === 'ship' && at?.i === 2) || waitsFor(s, TILDA).length > 0) !== !!host && (act_ || host || !out || !spotFor())) {
       const own = act_?.door && act_.went === 'gone' && !host ? act_ : null
@@ -745,7 +742,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
       if (a.went === 'talk' && !hud().talk) a.went = 'out'
       if (a.went === 'out' && !pace && film === null && Math.hypot(o.x - eyes.x, o.z - eyes.z) < 16) {
         a.went = 'talk'
-        speak(TILDA, [...(a.greeted ? [] : [HELLO]), 'Tilda. I live around here. I’d rather you didn’t know where. I’m your neighbor, that will do.', 'You just fixed a leaf blower with a kick, and you heard that it was humming the wrong note. I have waited a long time for somebody who hears that.', 'I used to work for the government. Not the part that you vote for: the Office of Short Distances. They have a gate, and I got it to work. Then I saw what they wanted it for. So I went home.', 'And this is a portal gun. It’s the only one there is. I built it at my kitchen table, and it took me eleven years. You have just seen what it does.', 'No, you can’t hold it. First I would like to know who you are. But I’ll lend you something: a cutter, out of my old field kit. They take samples with it. I forgot to give it back, on purpose.', 'Look at me: nobody knows about the gun. Nobody. Keep it that way.'], () => {
+        speak(TILDA, [...(a.greeted ? [] : [HELLO]), 'Tilda. I live around here. I’d rather you didn’t know where. I’m your neighbor, that will do.', 'Your leaf blower ran. You could have gone on blowing, most people would. You opened it up, because it hummed a hair flat. I have waited a long time for somebody who hears that.', 'I used to work for the government. Not the part that you vote for: the Office of Short Distances. They have a gate, and I got it to work. Then I saw what they wanted it for. So I went home.', 'And this is a portal gun. It’s the only one there is. I built it at my kitchen table, and it took me eleven years. You have just seen what it does.', 'No, you can’t hold it. First I would like to know who you are. But I’ll lend you something: a cutter, out of my old field kit. They take samples with it. I forgot to give it back, on purpose.', 'Look at me: nobody knows about the gun. Nobody. Keep it that way.'], () => {
           did('met')
           goesOn()
           take('cutter')
@@ -875,7 +872,7 @@ export function startChores(scene: T.Scene, hood: Neighborhood, items: Item[], s
     meets: (): Aim[] => { if (!waitsFor(story(), TILDA).length) return []; const at = host?.at ?? steady(); return at ? [[at.x, at.z, at.y]] : [[...front()]] },
     /** Where the next thing to do is, for whoever can't find it. */
     can,
-    where: (): Aim[] => [...guides, ...props.filter((p) => !(about && p.id === 'tilda') && p.id !== 'tires' && (p.id !== 'hat' || open(story()).some((q) => q.id === 'gone' && stepOf(story(), q).i !== 1)) && (p.id !== 'bin' || !props.some((o) => o.id === 'trash')) && (p.id !== 'fern' || open(story()).some((q) => q.id === 'plant')) && (p.id !== 'blower' || (open(story()).some((q) => { const { i } = stepOf(story(), q); return q.id === 'blower' && i > 0 && i < 4 }) && !shopping(story()))) && (p.id !== 'rake' || open(story()).some((q) => q.id === 'leaves'))).map((p): Aim => [p.x, p.z, p.y]), ...(!act_ && calls ? [calls] : []), ...(act_?.door && wanted() ? [[act_.at.x, act_.at.z, act_.at.y] as Aim] : [])],
+    where: (): Aim[] => [...guides, ...props.filter((p) => !(about && p.id === 'tilda') && p.id !== 'tires' && (p.id !== 'hat' || open(story()).some((q) => q.id === 'gone' && stepOf(story(), q).i !== 1)) && (p.id !== 'bin' || !props.some((o) => o.id === 'trash')) && (p.id !== 'fern' || open(story()).some((q) => q.id === 'plant')) && (p.id !== 'blower' || open(story()).some((q) => { const { i } = stepOf(story(), q); return (q.id === 'blower' && i < 2) || (q.id === 'plug' && i === 1) })) && (p.id !== 'rake' || open(story()).some((q) => q.id === 'leaves'))).map((p): Aim => [p.x, p.z, p.y]), ...(!act_ && calls ? [calls] : []), ...(act_?.door && wanted() ? [[act_.at.x, act_.at.z, act_.at.y] as Aim] : [])],
     bedside,
     /** Whether one looks at something for the rake. */
     heap: () => !!aim?.id.startsWith('leaves'),

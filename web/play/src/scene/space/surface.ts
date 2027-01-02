@@ -45,6 +45,8 @@ export const LOOKS: Partial<Record<BodyId, Look>> = {
   below: { ground: '#4a1620', low: '#7a2418', light: '#8a2a2a', sky: '#9a2f18', haze: [700, 8200], craters: 0, hills: 0, mountains: 0, rocks: '#33131a', sun: '#c86a48', way: [-0.42, 0.62, -0.66], air: ['#8f78c0', '#ff7a3c'] },
   // a morning in summer
   ward: { ground: '#56608a', low: '#3b4468', light: '#7a84ac', sky: '#7683b6', haze: [80, 250], craters: 0, hills: 0, mountains: 0, rocks: '#56608a', sun: '#d8d0e4', way: [0.24, 1, 0.16], air: ['#b2b6dc', '#b0948a'] },
+  // lamps on old stone, and a little daylight from upstairs
+  capitol: { ground: '#8d8272', low: '#5f564c', light: '#b9ab94', sky: '#2b2a33', craters: 0, hills: 0, mountains: 0, rocks: '#8d8272', sun: '#ffe9c8', way: [0.2, 1, 0.16], air: ['#f3dfc0', '#9a8272'] },
   eighty: { ground: '#d9bf8f', low: '#c0a37e', light: '#ead7ae', sky: '#cfe9f0', haze: [900, 3600], craters: 0, hills: 0, mountains: 0, rocks: '#c0a37e', sun: '#fff1d2', way: [...SUN], air: ['#dcecff', '#dcbb8c'] },
   draft: { ground: '#fbf6e8', low: '#efe7d2', light: '#fffdf6', sky: '#f6f0df', haze: [500, 6000], craters: 0, hills: 6, mountains: 900, rocks: '#f3ecd9', sun: '#ffffff' },
 }
@@ -117,7 +119,7 @@ export function landOf(on: BodyId, seed: number, calm = 60): Land & { level: (pa
     }
     if (indoors(on)) return [0, 0]
     // all there is to stand on is built, and there is something under it
-    if (on === 'ward') return [0, 0]
+    if (on === 'ward' || on === 'capitol') return [0, 0]
     if (on === 'eighty') return [far > 0.001 ? -60 : 0, 0]
     if (on === 'below') return [bottom(x, z), 0]
     if (on === 'lost') {

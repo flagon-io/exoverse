@@ -1,10 +1,11 @@
-/** The board at the blue door of a Bureau: every one of them leads to the capital, and the one in the capital leads back. */
+/** The board at the blue door of a Bureau: every one of them leads under the capitol, and the one there leads back. */
+import { cityOf } from '@/rules/places/capitol'
 import { useEffect, useState } from 'react'
 import type { Post, Sight } from '@/rules/base/answers'
 import { turned } from '@/rules/home/house'
 import { landing, tour } from '@/rules/story/stops'
-import { flies, wants } from '@/rules/story/story'
-import { bureauHere } from '@/game/places/bureaus'
+import { flies, past, wants } from '@/rules/story/story'
+import { bureauHere, toCapitol, toShelves } from '@/game/places/bureaus'
 import { playing, setHud } from '@/state/game'
 import { Sticker } from '@/ui/icons'
 import { call } from '@/state/live'
@@ -16,7 +17,7 @@ import { deed, useStory } from '@/state/story'
 import { endless } from '@/rules/lab/mine'
 
 const WRONG = 'The door only hums. Try it again in a minute.'
-/** What the story takes one to see, on earth: every blue door goes there, and it never costs anything. */
+/** What the story takes one to see, on earth: the blue door under the capitol goes there, and it never costs anything. One in a town only goes one step up. */
 function Tour({ again }: { again: () => void }) {
   const told = useStory()
   const all = tour(told)
@@ -80,6 +81,7 @@ export function Departures({ again }: { again: () => void }) {
   const go = (p: Post, name: string) => {
     if (!hub && !deed({ do: 'door' })) return
     setHud({ over: null })
+    if (p.capital?.here) return toCapitol(p.capital.region, `The capitol, ${cityOf(p.capital.region, p.capital.city)}`)
     const old = playing()
     // one comes out at the front, a few steps from the door
     const [x, z] = turned(p.at.x, p.at.z, p.turn, [0, 21])
@@ -91,27 +93,27 @@ export function Departures({ again }: { again: () => void }) {
     <div className="board">
       <header>
         <Sticker of="portal" size={64} color="#3f9dff" />
-        <p>{hub ? `This is ${here.capital!.city}. From here a door goes back to every Bureau of the region that you have a stamp from.` : `Every blue door leads to one place: the capital. ${own ? 'The way there takes a charge, the way back is free.' : 'Visitors without a ship travel free. Nobody has ever had to use that rule before.'}`}</p>
+        <p>{hub ? `This is under the capitol of ${here.capital!.name}. From here a door goes back to every Bureau of the region that you have a stamp from.` : `Every blue door leads to one place: the basement of your capitol. ${own ? 'The way there takes a charge, the way back is free.' : 'Visitors without a ship travel free. Nobody has ever had to use that rule before.'}`}</p>
       </header>
       <ul>
         {all?.map((p) => {
-          const name = hub ? (p.next?.name ?? 'A Bureau by the road') : (p.capital?.city ?? 'The capital')
+          const name = hub ? (p.next?.name ?? 'A Bureau by the road') : (p.capital ? cityOf(p.capital.region, p.capital.city) : 'The capital')
           return (
             <li key={p.id}>
-              <span><b>{name}</b><small>{hub ? 'The Bureau next to it' : `The capital of ${p.capital?.name ?? 'the region'}`}</small></span>
+              <span><b>{name}</b><small>{hub ? 'The Bureau next to it has stamped your hand' : `Under the capitol of ${p.capital?.name ?? 'the region'}`}</small></span>
               <em>{hub || free ? 'Free' : '1 charge'}</em>
               <button className="primary" disabled={!hub && !charges && !free} onClick={() => go(p, name)}>Step through</button>
             </li>
           )
         })}
-        <li className="shut"><span><b>Other capitals</b><small>The clerks are still arguing about the timetable</small></span><em>Not yet</em></li>
+        {past(told, 'lost') && <li><span><b>The Lost and Found</b><small>Lost property, behind every Bureau</small></span><em>Free</em><button onClick={() => { setHud({ over: null }); toShelves() }}>Step through</button></li>}
       </ul>
       {!all && !wrong && here.capital && <p role="status">The door is warming up.</p>}
       {wrong && <p role="alert">{wrong}</p>}
       {!here.capital && <p>This door has not made up its mind yet. No capital answers it.</p>}
       {hub && all?.length === 0 && <p>You have no stamp from anywhere else in the region yet.</p>}
       {!hub && <p className="have">{!own ? 'The Office pays, until you have a ship of your own.' : wants(told, 'capital') ? 'The first time is free.' : free ? 'Your mine pays for it.' : charges ? `You have ${charges} ${charges === 1 ? 'charge' : 'charges'}.` : 'You have no charge left. Press some out of moon metal at your workbench.'}</p>}
-      <Tour again={again} />
+      {hub && <Tour again={again} />}
     </div>
   )
 }

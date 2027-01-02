@@ -2,6 +2,8 @@
  * The sun, the planets and the moon where they really are at some moment, good to a fraction of a degree: near enough to find
  * them in the sky. Kilometers; x is where the sun stands at the start of spring, y is north of the earth's orbit.
  */
+import { regionOf } from '../places/capitol'
+import { capitolNamed } from '@/rules/earth/states'
 import { aloft, behindUs, CRAFT, type CraftId, halfway, type Leaving, type Track } from './orbiters'
 import { BEYOND, type FarId } from './beyond'
 import { HEART } from './galaxy'
@@ -10,7 +12,7 @@ import { isMade, madeBody, type MadeId, type World } from './systems'
 import { VISITED } from '../universes/works'
 
 export type V3 = [x: number, y: number, z: number]
-export type BodyId = 'sun' | 'mercury' | 'venus' | 'earth' | 'moon' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto' | 'hole' | 'lost' | 'stopover' | 'adrift' | 'under' | 'below' | 'eighty' | 'ward' | FarId | CraftId | MadeId
+export type BodyId = 'sun' | 'mercury' | 'venus' | 'earth' | 'moon' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' | 'pluto' | 'hole' | 'lost' | 'stopover' | 'adrift' | 'under' | 'below' | 'eighty' | 'ward' | 'capitol' | FarId | CraftId | MadeId
 export type Body = {
   id: BodyId
   name: string
@@ -88,6 +90,8 @@ export const POCKET_BODIES: Body[] = [
   { id: 'eighty', name: 'Rome, in the year 80', say: 'We don’t do black', radius: 1, tilt: 0, day: 24, gravity: 1, sky: '#a9d8ec', pocket: true, hollow: true, low: -50, at: [0, 0, 0] },
   // nobody goes there: one is brought in
   { id: 'ward', name: 'The Ward', say: 'A bed for every door there is', radius: 1, tilt: 0, day: 24, gravity: 1, sky: '#7683b6', pocket: true, hollow: true, at: [0, 0, 0] },
+  // one for each state and country, by the name of its site: rules/places/capitol.ts
+  { id: 'capitol', name: 'The capitol', say: 'Every closet leads here', radius: 1, tilt: 0, day: 24, gravity: 1, sky: '#2b2a33', pocket: true, hollow: true, shared: true, at: [0, 0, 0] },
 ]
 /** The star that something has its light from, if there is one. */
 export function starOf(id: BodyId): BodyId | null {
@@ -296,6 +300,8 @@ export function siteAt(on: BodyId, lat: number, lon: number): Site {
 export function siteNamed(id: string | undefined): Site | null {
   const known = [...SITES, ...POCKET_SITES].find((s) => s.id === id)
   if (known || !id) return known ?? null
+  const region = regionOf(id)
+  if (region) return { id, on: 'capitol', name: capitolNamed(region), say: 'Upstairs they vote. Downstairs is the counter', lat: 0, lon: 0, town: true }
   const [on, lat, lon] = id.split(' ')
   const b = bodyNamed(on)
   return b?.gravity && b.id !== 'earth' && !b.star && !b.pocket && Number.isFinite(+lat) && Number.isFinite(+lon) && lon !== undefined ? wild(b.id, +lat, +lon) : null

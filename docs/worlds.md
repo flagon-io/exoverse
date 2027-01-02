@@ -197,7 +197,7 @@ A test says so if that is missing. If it isn't real, give it a `sky` or put it i
 It also gets `eyes()`, where somebody looks from, for things in their hands, and `who`, a number that is always the same for a player, to strew things by.
 
 **A pocket:** a place that is not out there at all, like the Lost and Found (`src/game/places/lost.ts`). Its body goes into `POCKET_BODIES` and its spot into `POCKET_SITES` in `planets.ts`, not into `BODIES` and `SITES`,
-so that no map, course or random door leads there. No ship, no bases, no suit and no other players; its ground is in `surface.ts`, and leaving always means going home. A door has to lead there: chalk does (`chalk.ts`).
+so that no map, course or random door leads there. No ship, no bases, no suit and no other players; its ground is in `surface.ts`, and leaving always means going home. A door has to lead there: the one in the closet of every Bureau does (`game/places/bureaus.ts`).
 
 **A place inside something:** also a pocket, with `out` on its body: where leaving it leads, next to something in space or into another place. Then there is no ground and no sun, the light comes from the ceiling, and stars and the moon
 stand behind the windows. Its ceiling must not cast a shadow, or it is dark in there. `shared: true` makes it one place where everybody sees the others. To make a ship dock there, `port` on something in space (`src/rules/space/orbiters.ts`)

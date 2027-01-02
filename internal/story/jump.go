@@ -269,9 +269,6 @@ func (s Story) without(q content.Quest) Story {
 		return slices.ContainsFunc(r.Letters, func(l content.Letter) bool { return l.ID == id && l.After == q.ID })
 	})
 	s.Kit = slices.DeleteFunc(slices.Clone(s.Kit), func(id string) bool { return slices.Contains(gone, id) })
-	if slices.Contains(gone, "chalk") {
-		s.Chalk = nil
-	}
 	return s
 }
 

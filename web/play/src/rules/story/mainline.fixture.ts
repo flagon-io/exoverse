@@ -39,7 +39,6 @@ function deedFor(on: string, s: Story): Deed[] {
   if (what === 'idea') { const [a, b] = IDEAS.find((i) => i.id === which)!.of; return [{ do: 'pin', a, b }] }
   if (what === 'tap') return [{ do: 'move', what: s.goods, to: 'stash' }, { do: 'move', what: TAPS[which as 'loud'].levels[0].cost, to: 'goods' }, { do: 'tap', kind: which as 'loud', spot: '0123456789ab' }]
   if (on === 'drained') return [{ do: 'move', what: { rock: 40 }, to: 'goods' }, { do: 'drain' }, { do: 'move', what: { rock: 40 }, to: 'stash' }]
-  if (on === 'drawn') return [{ do: 'chalk', x: 3, y: 0, z: -2, turn: 90 }]
   if (on === 'hatch:place') return [{ do: 'hatch', home: 'house', x: 12, y: 0.1, z: -20, turn: 90 }]
   if (on === 'leave') return [{ do: 'leave', what: 'mug' }]
   if (on === 'launch') return [{ do: 'launch' }]

@@ -30,7 +30,7 @@ describe('what is written in content/lore', () => {
   })
 })
 describe('the check', () => {
-  const event = (more: string, text = 'Something happened.') => `---\nname: Test Day\nline: A day.\nage: chalk\nyear: -8900000\nfound: people/moth\n${more}---\n\n${text}\n`
+  const event = (more: string, text = 'Something happened.') => `---\nname: Test Day\nline: A day.\nage: doors\nyear: -8900000\nfound: people/moth\n${more}---\n\n${text}\n`
   it('lets a good one through', () => expect(file('event/test-day.md', event(''))).toEqual([]))
   it.each([
     ['a link to nothing', event('ties:\n  who/nobody-at-all: They were there.\n'), /names who\/nobody-at-all, and there is no such thing/],

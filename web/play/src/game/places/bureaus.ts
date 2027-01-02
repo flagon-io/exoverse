@@ -8,7 +8,7 @@ import { turned } from '@/rules/home/house'
 import type { Point } from '@/rules/home/plan'
 import { DEEP, WIDE } from '@/rules/earth/places'
 import { PLAIN } from '@/rules/people/looks'
-import { knows, open, stepOf, wants } from '@/rules/story/story'
+import { knows, LOST, open, past, stepOf, wants } from '@/rules/story/story'
 import { waitsFor } from '@/rules/people/voices'
 import { addGround, type Bare, dropLot, moveLot } from '@/rules/play/walk'
 import { buildAlien } from '@/scene/people/aliens'
@@ -23,10 +23,12 @@ import { buildPerson } from '@/scene/people/person'
 import { arrow, bulbs, neonText, type Place, slab, tube } from '@/scene/earth/signs'
 import { type Corner, meshOf, neon, pen, roomPaint } from '@/engine/paint/solid'
 import type { startSound } from '@/engine/sound/sound'
-import { closed, did, hearFrom, speak, story } from '@/state/story'
+import { ask, closed, did, hearFrom, speak, story } from '@/state/story'
 import { scrap, thing } from '@/scene/space/surface'
 import { buildSheet, type Sheet } from '@/scene/things/door'
 import { board } from './towns'
+import { capitolSite } from '@/rules/places/capitol'
+import type { Bound } from '@/game/voyage'
 
 const CLERK = 'The clerk'
 /** How long something stays loaded, in feet. */
@@ -52,6 +54,16 @@ export type Bureaus = {
 /** The one whose blue door is being looked at. */
 let standing: Post | null = null
 export const bureauHere = () => standing
+/** The same for a gate that stands somewhere else, as under a capitol. */
+export const standAt = (p: Post | null) => void (standing = p)
+let goes: ((to: Bound, name: string) => void) | null = null
+/** Through the closet to the Lost and Found, for whoever picks it on the board next to the door. */
+export const toShelves = () => goes?.(LOST, 'The Lost and Found')
+/** And under a capitol, by its region. */
+export const toCapitol = (region: string, name: string, front = false) => { entered = front; goes?.(capitolSite(region), name) }
+let entered = false
+/** Whether whoever comes to a capitol right now comes in by its front door. Only the first who asks is told. */
+export const byFront = () => { const yes = entered; entered = false; return yes }
 
 const paint = (c: string) => new T.Color(c)
 /** Where things are in it. The back room begins behind the partition. */
@@ -190,10 +202,10 @@ function draw(shy: boolean) {
 
 type Clerk = { root: T.Object3D; /** Drawn on top of the land by itself, as people are, and those from elsewhere are not. */ laid?: boolean; tick: (seconds: number, speed: number, talking: boolean) => void; dispose?: () => void }
 /** Until somebody has seen the Layover, a person with sunglasses on indoors, and nothing else to see: nobody on earth looks like they are from elsewhere until then. After that, whoever was in that suit. */
-export function clerkOf(shy: boolean): Clerk {
-  if (shy) { const p = buildPerson('#fff6e2', { ...PLAIN, skin: '#e3b08c', hair: '#5a3a26', cut: 'short', beard: 'mustache', eyewear: 'shades', top: 'jacket', topColor: '#c9a873', bottomColor: '#4a4038', shoes: '#231c30', build: 'slim', tall: 6.3 }, 'neutral'); return { root: p.root, laid: true, tick(s, v, t) { p.stride(s, v, true); p.talk(t) }, dispose: p.dispose } }
+export function clerkOf(shy: boolean, /** The one at the next counter up, who has the same mustache and a better coat. */ state = false): Clerk {
+  if (shy) { const p = buildPerson('#fff6e2', { ...PLAIN, skin: '#e3b08c', hair: state ? '#8d8f96' : '#5a3a26', cut: 'short', beard: 'mustache', eyewear: 'shades', top: 'jacket', topColor: state ? '#33507f' : '#c9a873', bottomColor: '#4a4038', shoes: '#231c30', build: 'slim', tall: 6.3 }, 'neutral'); return { root: p.root, laid: true, tick(s, v, t) { p.stride(s, v, true); p.talk(t) }, dispose: p.dispose } }
   const [felt, hair, black] = [paint('#4a4038'), paint('#5a3a26'), paint('#231c30')]
-  return buildAlien('stilt', '#8fc98a', '#c9a873', undefined, (b) => {
+  return buildAlien('stilt', state ? '#b7a6dc' : '#8fc98a', state ? '#33507f' : '#c9a873', undefined, (b) => {
     const { on, at } = b.spots.hat!
     b.part([0, 0, 0], (c) => {
       const y = at[1]
@@ -222,7 +234,7 @@ const ODD = [
 /** And what they say once there is nothing left to hide. */
 const OPEN = [['You have been to the Layover! Then I can take these off. Three. The middle one is for reading.'], ['Your Office? Very nice people. They dug something up, and filed it. I only keep the counter. And an eye on it. Several.']]
 
-export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: ReturnType<typeof startSound>, tellPads: (pads: Pad[]) => void): Bureaus {
+export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: ReturnType<typeof startSound>, tellPads: (pads: Pad[]) => void, leave: (to: Bound, name: string) => void): Bureaus {
   const faces = snowy(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), 0.8)
   const lines = pen(0.8)
   for (const m of [faces, lines]) stands(m, { on: 'foot', clear: 0.13 })
@@ -295,15 +307,18 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
     u.talk = 6
     // which of the two is being asked about, and in which building
     if (hearFrom(CLERK)) return
-    if (step('bureau') === 2) return speak(CLERK, ['Welcome, fellow person. Leaflet?', 'You are the first who has ever asked for something. So you can take this along. It is a parking ticket, and nobody comes for it.', 'For a ship, on the moon. It lies across two spots, and has for years.', 'If you happen to look at the door behind me: it is a broom closet. It hums because of the brooms.'], () => did('bureau:ask'))
-    if (u.capital?.here && step('capital') === 1) return speak(CLERK, [`Welcome to ${u.capital.city}, fellow person. You came by closet. Very good.`, ...u.capital.lines.slice(0, 2), 'Every closet in the region leads here, and from here back to every closet you have been in. Back is free. We are not monsters. I mean: we are not monsters.'], () => did('capital:ask'))
-    const own = u.capital?.here ? u.capital.lines.map((l) => [l]) : []
-    const known = [...own, ...(u.next ? [[`You should see ${u.next.name}. It is right over there. We can’t miss it, and we have tried.`]] : []), ...(story().stamps.length ? [] : [NO_STORY]), ...(hiding() ? ODD : OPEN), ...CHAT]
+    if (step('bureau') === 1) return ask(CLERK, ['Welcome, fellow person. Leaflet?', 'That is a sock. Lost property is through there.'], ['But I’ve got it'], () => speak(CLERK, ['Yes. It’s the other one that’s lost.', 'Through the closet, behind me. It hums because of the brooms. Take a number.'], () => { unlock(u); did('bureau:ask') }))
+    const known = [...(u.next ? [[`You should see ${u.next.name}. It is right over there. We can’t miss it, and we have tried.`]] : []), ...(story().stamps.length ? [] : [NO_STORY]), ...(hiding() ? ODD : OPEN), ...CHAT]
     speak(CLERK, known[u.asked++ % known.length])
   }
   let from: V = [0, 0, 0]
   const far_ = (u: Up) => Math.hypot(u.spot[0] - from[0], u.spot[1] - from[2])
-  const depart = (u: Up) => { standing = u; document.exitPointerLock?.(); setHud({ over: 'departures' }) }
+  const mine = leave
+  goes = mine
+  /** Whoever is looking for the other sock goes right there. For everybody else the door has a list. */
+  const depart = (u: Up) => { if (wants(story(), `land:${LOST.site}`)) return toShelves(); standing = u; document.exitPointerLock?.(); setHud({ over: 'departures' }) }
+  /** It was never much of a lock. */
+  function unlock(u: Up) { if (u.open) return; u.open = true; ground(u); sound.clang(6); aim = null }
   return {
     near(x, z) {
       for (const u of up.values()) { const [a, b] = within(u, x, z); if (Math.abs(a) < WIDE / 2 + 6 && Math.abs(b) < DEEP / 2 + 8) return 'Visitors’ Bureau' }
@@ -357,10 +372,6 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
             did(`stamp:${u.id}`)
             note(known ? 'Another stamp, on top of the first one. It has to be official' : 'A stamp on your hand. It does not wash off')
           }
-          // it is over once one is in there and sees it, whenever that door was opened
-          if (u.open && z < PART && step('bureau') === 4 && time - said > 3) { said = time; did('bureau:back') }
-          if (u.capital?.here && step('capital') === 0) did('capital')
-          if (u.capital?.here && !story().been.includes(`capital:${u.capital.region}`)) did(`capital:${u.capital.region}`)
         }
         const things: [Aim['id'], V, number][] = [['clerk', [-3, 6.6, -1.4], 9], ...(u.open ? [] : [['staff', [(DOOR.from + DOOR.to) / 2, 4.6, PART], 8] as [Aim['id'], V, number]]), ...(z < PART + 1 ? [['frame', [FRAME.x, 5, FRAME.z], 9] as [Aim['id'], V, number]] : [])]
         const turn = eyes.yaw - (u.turn * Math.PI) / -180
@@ -378,7 +389,7 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
       if (!aim) return null
       if (aim.id === 'clerk') return { say: 'The clerk', hint: waitsFor(story(), CLERK).length ? 'E: they have been waiting for you' : closed() ? 'E to ask for directions' : 'E to ask for directions, Q to sell something or take an order' }
       if (aim.id === 'frame') return { say: 'A blue door', hint: 'E to see where it goes' }
-      return { say: 'Staff only', hint: story().kit.includes('cutter') ? 'E: nothing stays locked for your cutter' : 'locked. Something hums behind it' }
+      return { say: 'Staff only', hint: past(story(), 'bureau') ? 'E to go in. The clerk looks the other way' : 'locked. Something hums behind it' }
     },
     key(code) {
       if (code === 'KeyQ' && aim?.id === 'clerk' && !closed()) { aim.up.talk = 2; document.exitPointerLock?.(); setHud({ over: 'counter' }); return true }
@@ -386,27 +397,19 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
       const { id, up: u } = aim
       if (id === 'clerk') talk(u)
       else if (id === 'frame') depart(u)
-      else if (!story().kit.includes('cutter')) { sound.tock(0.5); note('Locked. It says staff only, and it means it') }
-      else {
-        u.open = true
-        ground(u)
-        sound.clang(6)
-        aim = null
-        // what is in there counts once one stands in front of it
-        if (step('bureau') === 2) note('The clerk coughs. Perhaps ask first')
-        else if (step('bureau') === 3) note('The clerk coughs. Customers first, then closets')
-      }
+      else if (past(story(), 'bureau')) unlock(u)
+      else { sound.tock(0.5); note(step('bureau') === 1 ? 'The clerk coughs. Customers first, then closets' : 'Locked. It says staff only, and it means it') }
       return true
     },
     where() {
       const all = [...up.values()]
-      // the closest one, or the capital's for whoever is there already
-      const to = waitsFor(story(), CLERK).length ? all.filter((u) => !Number.isNaN(u.spot[0])).sort((a, b) => far_(a) - far_(b))[0] : step('bureau') > 0 ? all[0] : step('capital') >= 0 ? all.find((u) => u.capital?.here) : null
+      const through = step('lost') === 0 || step('capital') >= 0
+      const to = step('bureau') > 0 ? all[0] : through || waitsFor(story(), CLERK).length ? all.filter((u) => !Number.isNaN(u.spot[0])).sort((a, b) => far_(a) - far_(b))[0] : null
       if (!to || Number.isNaN(to.spot[0])) return []
       // in there it is one of two things: whoever stands at the counter, or the door behind them
       const i = step('bureau')
-      if (i < 2) return [to.spot]
-      const [a, b] = i < 4 ? [-3, -1.4] : to.open ? [FRAME.x, FRAME.z] : [(DOOR.from + DOOR.to) / 2, PART]
+      if (i < 1 && !through) return [to.spot]
+      const [a, b] = i >= 0 ? [-3, -1.4] : to.open ? [FRAME.x, FRAME.z] : [(DOOR.from + DOOR.to) / 2, PART]
       const t = (to.turn * Math.PI) / 180
       return [[to.spot[0] + a * Math.cos(t) - b * Math.sin(t), to.spot[1] + a * Math.sin(t) + b * Math.cos(t)]]
     },
@@ -414,6 +417,7 @@ export function startBureaus(root: T.Object3D, hood: Neighborhood, sound: Return
     shift([x, z]) { for (const u of up.values()) u.spot = [u.spot[0] - x, u.spot[1] - z] },
     dispose() {
       gone = true
+      if (goes === mine) goes = null
       for (const u of [...up.values()]) drop(u)
       for (const m of [faces, lines, shadow]) m.dispose()
     },

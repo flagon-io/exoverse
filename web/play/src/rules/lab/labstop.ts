@@ -32,11 +32,11 @@ export const GLASS_MIX: Stop = {
   ...lab, props: [glass], quest: 'awake', say: 'Two colors, one glass',
   tasks: {
     'mix:two': {
-      do: 'talk', to: 'glass', quiet: true, lines: ['Blue out of one tap, and yellow out of the other, very slowly. You have tried the chalk as well. It lay in there for an hour, and it is still white.', 'How much of which?'], options: ['Half and half', 'More yellow', 'More blue'],
+      do: 'talk', to: 'glass', quiet: true, lines: ['Blue out of one tap, and yellow out of the other, very slowly.', 'How much of which?'], options: ['Half and half', 'More yellow', 'More blue'],
       replies: ['It turns green, sits up, and looks at you. Then it has forgotten what it wanted, and is two colors again.', 'It turns green, and is quite sure that it wants to stay. It does. It falls asleep.', 'It turns green, and asks for a timetable. There is none. It lies down again.'],
     },
     'mix:three': {
-      do: 'talk', to: 'glass', quiet: true, lines: ['A clean glass, and some blue. It lies there, and waits for somebody to have an idea.', 'What goes in with it?'], options: ['The stub of chalk', 'A handful of lettuce', 'A spoonful of Mother', 'An ember'], right: 2,
+      do: 'talk', to: 'glass', quiet: true, lines: ['A clean glass, and some blue. It lies there, and waits for somebody to have an idea.', 'What goes in with it?'], options: ['A pinch of salt', 'A handful of lettuce', 'A spoonful of Mother', 'An ember'], right: 2,
       replies: ['It floats. It is still white, and now it is also wet.', 'You have made a salad. It is a blue one, and it hums. You wouldn’t.', 'The spoon goes in, and comes out clean. For a moment nothing happens, and then all of it does.', 'Purple again, and it boils over again. The jug is getting used to you.'],
     },
   },

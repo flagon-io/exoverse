@@ -1,6 +1,5 @@
 /** Whether an ordinary day, and the one after it, can happen in every home we give away: what a quest names is there, in a room where one looks for it, and somebody on foot gets to it. */
 import { beforeAll, describe, expect, it } from 'vitest'
-import { doorsOf, roomy, seek } from '../things/barewall'
 import { readBlueprint } from './blueprint.schema'
 import { lockerOf, wayDown } from './hatch'
 import { inside, raise, turned } from './house'
@@ -207,14 +206,6 @@ describe.each(all)('the starter %s with %s', (id, shed, plan) => {
     expect(Math.abs(at.x - x)).toBeGreaterThan(6)
     expect(Math.hypot(at.x - x, at.z - z)).toBeLessThan(24)
     expect(near(beside({ kind: '', ...at, w: 1, d: 1, h: 0, turn: 0 }, 1, 2.2))).toBe(true)
-  })
-  it('has a bare wall for a door of chalk', () => {
-    const at = seek([...things, ...doorsOf(house)], 0)
-    expect(at).not.toBeNull()
-    expect(roomy(at!)).toBe(true)
-    expect(near(at, 2.5)).toBe(true)
-    // and not half of it over a door that happens to be shut
-    expect(doorsOf(house).filter((d) => Math.abs(d.y - at!.y) < 3 && Math.hypot(d.x - at!.x, d.z - at!.z) < 2.5).map((d) => [d.x, d.z])).toEqual([])
   })
   it('has a locker with STORAGE on it that one can get to, by the tools', () => {
     const { where, item } = lockerOf(house, items, wayDown(house, items))

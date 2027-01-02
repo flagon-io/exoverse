@@ -24,14 +24,6 @@ type Stood struct {
 	Turn float64 `json:"turn"`
 }
 
-// Drawn is a door on a wall at home: where it is on the plan of the house, and which way it looks.
-type Drawn struct {
-	X    float64 `json:"x"`
-	Y    float64 `json:"y"`
-	Z    float64 `json:"z"`
-	Turn float64 `json:"turn"`
-}
-
 // Placed is the hatch at home: where it lies on the plan of the house, or, up, on which wall it is. x and z are then on the wall, and y is the floor below.
 type Placed struct {
 	X    float64 `json:"x"`
@@ -69,7 +61,6 @@ type Story struct {
 	Garden  Grounds           `json:"garden"`
 	Basket  map[string]int    `json:"basket"` // handfuls of each crop in the kitchen
 	Mother  Mother            `json:"mother"`
-	Chalk   *Drawn            `json:"chalk"`   // where their chalk door is: there is only ever one
 	Hatch   map[string]Placed `json:"hatch"`   // the way down to the lab in each of their homes, by its lot
 	Ideas   []string          `json:"ideas"`   // what they have worked out from the pages of the notebook
 	Taps    map[string]Tap    `json:"taps"`    // their lines to the thin spots around home

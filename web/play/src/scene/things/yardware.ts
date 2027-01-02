@@ -292,11 +292,6 @@ function odds(m: Metal) {
   })
   for (const [x, z, r] of [[0.5, 0.5, 0.2], [0.04, 0.58, 0.15]]) { m.add(new T.TorusGeometry(r, 0.07, 10, 26).rotateX(Math.PI / 2).translate(x, 0.07, z), STEEL); for (let i = 0; i < 6; i++) { const a = i * 1.047; m.box([0.05, 0.08, 0.07], [x + Math.cos(a) * (r + 0.055), 0.07, -(z + Math.sin(a) * (r + 0.055))], SOFT, [0, -a, 0]) } }
 }
-function chalk(m: Metal) {
-  m.wheel([[0, -0.31], [0.05, -0.31], [0.08, -0.28], [0.092, 0.2], [0, 0.2]], c('#fffdf5'), [0, 0.1, 0], 14)
-  m.wheel([[0.1, 0.02], [0.108, 0.04], [0.108, 0.3], [0.09, 0.32], [0, 0.32]], c('#35b8ae'), [0, 0.1, 0], 16)
-  for (const [x, z, r] of [[-0.42, 0.06, 0.03], [-0.36, -0.09, 0.02], [-0.5, -0.02, 0.016]]) m.gem(r, [x, 0.02, z], c('#fffdf5'))
-}
 /** One leaf, flat, with its tip to the front: of a maple, or of something plainer. */
 const MAPLE: [number, number][] = [[0, -0.5], [0.04, -0.2], [0.26, -0.26], [0.22, -0.1], [0.46, 0.1], [0.27, 0.12], [0.3, 0.32], [0.12, 0.24], [0, 0.56], [-0.12, 0.24], [-0.3, 0.32], [-0.27, 0.12], [-0.46, 0.1], [-0.22, -0.1], [-0.26, -0.26], [-0.04, -0.2]]
 const PLAIN: [number, number][] = [[0, -0.52], [0.05, -0.36], [0.2, -0.16], [0.24, 0.06], [0.14, 0.32], [0, 0.54], [-0.14, 0.32], [-0.24, 0.06], [-0.2, -0.16], [-0.05, -0.36]]
@@ -325,4 +320,4 @@ function leaves(m: Metal) {
   }
 }
 /** By the name of the prop in chores.ts. */
-export const WARE: Partial<Record<string, (m: Metal) => void>> = { blower, crate, rake, trash, laundry, hubcap, router, bowl, hose, board, odds, chalk, leaves, dish0: plates, dish1: glasses, dish2: cereal }
+export const WARE: Partial<Record<string, (m: Metal) => void>> = { blower, crate, rake, trash, laundry, hubcap, router, bowl, hose, board, odds, leaves, dish0: plates, dish1: glasses, dish2: cereal }

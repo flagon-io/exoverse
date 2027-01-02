@@ -22,7 +22,7 @@ const Burp = ({ what }: { what: number }) => <svg aria-hidden viewBox="0 0 40 40
  */
 export default function Mixer({ children }: { children: ReactNode }) {
   const [inIt, setInIt] = useState<Drop[]>(['blue'])
-  /** White and black, which nobody can mix. */
+  /** Black, which nobody can mix. */
   const [found, setFound] = useState<Door | null>(null)
   const door = found ?? mixed(inIt)
   /** Until somebody touches it, everything is where it belongs, and nothing slides in. */
@@ -57,7 +57,7 @@ export default function Mixer({ children }: { children: ReactNode }) {
       <div data-fresh={fresh || undefined} className="relative mx-auto flex max-w-[1900px] flex-col lg:h-[clamp(600px,100svh,1000px)]">
         <h1 className="pad relative z-1 pt-[186px] text-center text-[clamp(38px,min(10.6*var(--vw),7.6svh),64px)] leading-[0.92] lg:absolute lg:top-[clamp(134px,16svh,164px)] lg:left-0 lg:pt-0 lg:text-left lg:text-[clamp(38px,min(3.9*var(--vw),7.4svh),76px)]">The color <br className="max-lg:hidden" />is the rule</h1>
         <div ref={stage} className="relative h-[clamp(230px,72*var(--vw),420px)] max-lg:mt-3 lg:mt-[118px] lg:h-auto lg:min-h-0 lg:flex-1">
-          <Bridge of={ran} gold={door.id === 'gold'} mud={oops} chalk={door.id === 'chalk'} />
+          <Bridge of={ran} gold={door.id === 'gold'} mud={oops} />
           <div className="absolute bottom-[25%] left-1/2 w-[min(33%,200px)] max-sm:left-[64%] -translate-x-1/2 sm:max-lg:w-[170px] lg:bottom-[calc(var(--jars)*0.787+3svh)] lg:left-[32%] lg:w-[min(21%,29svh)]">
             {door === NONE ? <Missing /> : door.spills ? <Loose key={door.name} door={door} /> : <Doorway key={door.name} door={door} className="enter aspect-square!" />}
             {oops && <Burp key={inIt.join()} what={inIt.length * 7 + inIt.reduce((n, d) => n + BRIDGE.indexOf(d), 0)} />}
@@ -65,13 +65,13 @@ export default function Mixer({ children }: { children: ReactNode }) {
           <p key={door.name} aria-hidden className="enter loud inked absolute inset-x-0 top-[20%] sm:top-[26%] text-center max-sm:left-[28%] text-[clamp(24px,7*var(--vw),42px)] leading-none lg:hidden" style={{ color: door.tone }}>{door.name}</p>
           <Says door={door} sum={sum} className="absolute top-[17%] bottom-[calc(var(--jars)*0.787+2.2svh)] left-[45%] flex w-[33%] flex-col justify-end max-lg:hidden" />
         </div>
-        <Counter on={lit} foot={foot} found={found && (found.id === 'chalk' ? 'chalk' : 'black')} find={(id) => find(found?.id === id ? null : COLORS.find((c) => c.id === id)!)} turn={(d) => put(found ? [d] : inIt.includes(d) ? inIt.filter((o) => o !== d) : [...inIt, d])}>
+        <Counter on={lit} foot={foot} found={!!found} find={() => find(found ? null : COLORS.find((c) => c.id === 'black')!)} turn={(d) => put(found ? [d] : inIt.includes(d) ? inIt.filter((o) => o !== d) : [...inIt, d])}>
           <div className="order pad pt-1.5 pb-3">
-            <p className="font-hand text-[17px] leading-none font-bold whitespace-nowrap text-[#c9cde6] mb-2 text-center lg:text-[19px]">In the order you make them</p>
-            <ol className="grid grid-cols-7 gap-1.5 lg:gap-2">
+            <p className="font-hand text-[17px] leading-none font-bold whitespace-nowrap text-[#c9cde6] mb-2 text-center lg:text-[19px]">In the order you get them</p>
+            <ol className="grid grid-cols-6 gap-1.5 lg:gap-2">
               {COLORS.map((c, i) => (
                 <li key={c.id}>
-                  <button type="button" aria-label={c.name} aria-pressed={c === door} onClick={() => (c.of.length ? put(c.of) : find(c))} className={`flex h-11 w-full items-stretch border-3 font-loud text-[16px] whitespace-nowrap lg:text-[clamp(15px,1.35*var(--vw),23px)] font-extrabold uppercase italic transition-transform hover:-translate-y-0.5 ${c === door ? 'border-pale' : 'border-ink'}`} style={c === door ? { background: c.fluid[2], color: c.id === 'black' ? '#fff' : '#14121f' } : { background: c.fluid[c.id === 'gold' ? 1 : 0], color: c.id === 'black' ? '#c9c2ee' : c.id === 'chalk' ? '#fff' : `color-mix(in srgb, ${c.fluid[3]} 60%, #fff)` }}><span className="grid place-items-center max-lg:w-full lg:aspect-square lg:h-full lg:shrink-0 lg:bg-ink lg:text-pale lg:not-italic">{i + 1}</span><span className="grid min-w-0 flex-1 place-items-center px-1 max-lg:hidden">{c.name}</span></button>
+                  <button type="button" aria-label={c.name} aria-pressed={c === door} onClick={() => (c.of.length ? put(c.of) : find(c))} className={`flex h-11 w-full items-stretch border-3 font-loud text-[16px] whitespace-nowrap lg:text-[clamp(15px,1.35*var(--vw),23px)] font-extrabold uppercase italic transition-transform hover:-translate-y-0.5 ${c === door ? 'border-pale' : 'border-ink'}`} style={c === door ? { background: c.fluid[2], color: c.id === 'black' ? '#fff' : '#14121f' } : { background: c.fluid[c.id === 'gold' ? 1 : 0], color: c.id === 'black' ? '#c9c2ee' : `color-mix(in srgb, ${c.fluid[3]} 60%, #fff)` }}><span className="grid place-items-center max-lg:w-full lg:aspect-square lg:h-full lg:shrink-0 lg:bg-ink lg:text-pale lg:not-italic">{i + 1}</span><span className="grid min-w-0 flex-1 place-items-center px-1 max-lg:hidden">{c.name}</span></button>
                 </li>
               ))}
             </ol>

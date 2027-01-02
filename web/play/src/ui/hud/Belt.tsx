@@ -40,7 +40,7 @@ import { Belongings, Carried } from '@/ui/pages/Shopkeep'
 import { KeyRing } from '@/ui/pages/Keyring'
 import { Kept, useKept } from './Kept'
 
-const PICTURE: Record<Tool, Picture> = { hands: 'hand', cutter: 'cutter', portalgun: 'portalgun', ball: 'ball', club: 'club', rake: 'rake', light: 'light', chalk: 'chalk', blaster: 'blaster', jet: 'jetpack', fob: 'fob', moonjar: 'moonjar', tuesday: 'tuesday' }
+const PICTURE: Record<Tool, Picture> = { hands: 'hand', cutter: 'cutter', portalgun: 'portalgun', ball: 'ball', club: 'club', rake: 'rake', light: 'light', blaster: 'blaster', jet: 'jetpack', fob: 'fob', moonjar: 'moonjar', tuesday: 'tuesday' }
 
 /** The belt: what the keys from 1 on hold. */
 export function Belt() {
@@ -117,6 +117,8 @@ function Dialed({ place }: { /** The key it is on. */ place: number }) {
   )
 }
 
+/** What leads on comes first, and what can wait after it. */
+const sorted = (all: Quest[]) => [...all.filter((q) => !q.spare), ...all.filter((q) => q.spare)]
 /** What there is to do, at the edge of the screen. */
 export function Tracker({ out }: { /** Off the earth, where the name of the place stands above it. */ out: boolean }) {
   const s = useStory()
@@ -124,7 +126,7 @@ export function Tracker({ out }: { /** Off the earth, where the name of the plac
   const first = useFirst()
   // what somebody has put first, or what leads there, stands first
   const top = first ? wayTo(s, first) : null
-  const all = [...(top ? [top] : []), ...open(s).filter((q) => q.id !== top?.id)].slice(0, 4)
+  const all = [...(top ? [top] : []), ...sorted(open(s).filter((q) => q.id !== top?.id))].slice(0, 4)
   // on another world one lives in something else
   const layout = HERE.look()
   const on = layout.all.find((l) => l.id === layout.active)?.data
@@ -140,7 +142,7 @@ export function Tracker({ out }: { /** Off the earth, where the name of the plac
           const to = goTo(s, q)
           if (to) return <li key={q.id}><b>{q.name}</b><span key={to}>{to}</span></li>
           const lack = step && lackFor(missing, q.id, step.on)
-          return <li key={q.id} data-stops={lack ? '' : undefined}><b>{q.name}</b><span key={step && askOf(s, step, post)}>{step && askOf(s, step, post)}{many > 1 && ` ${now}/${many}`}</span>{lack && <em>This needs {lack.what}, and your home has none. {lack.add ? 'Add one in the Editor, under Furnish.' : 'Put one in with the Editor.'}</em>}</li>
+          return <li key={q.id} data-stops={lack ? '' : undefined}><b>{q.name}{q.spare && <small>Whenever you like</small>}</b><span key={step && askOf(s, step, post)}>{step && askOf(s, step, post)}{many > 1 && ` ${now}/${many}`}</span>{lack && <em>This needs {lack.what}, and your home has none. {lack.add ? 'Add one in the Editor, under Furnish.' : 'Put one in with the Editor.'}</em>}</li>
         })}
       </ul>
     </div>
@@ -197,12 +199,12 @@ export function LetterCard() {
 }
 
 // ---------- pages ----------
-const FACES: Record<string, [Picture, string]> = { 'An ordinary day': ['home', '#ffd16b'], 'Unstable connection': ['eye', '#8dfc5a'], 'Tourist information': ['map', '#7cc8ff'], 'Sights to see': ['map', '#ffd16b'], Chalk: ['chalk', '#f3f0e6'], 'Two of a kind': ['portal', '#3f9dff'], 'The lab': ['bench', '#8dfc5a'], 'Thin spots': ['water', '#6dffb0'], 'The Layover': ['mug', '#7cc8ff'], 'The leaf blower': ['rake', '#ffb04d'], 'Your own green': ['portal', '#8dfc5a'], 'A second front door': ['door', '#b98cff'],
+const FACES: Record<string, [Picture, string]> = { 'An ordinary day': ['home', '#ffd16b'], 'Unstable connection': ['eye', '#8dfc5a'], 'Tourist information': ['map', '#7cc8ff'], 'Sights to see': ['map', '#ffd16b'], 'Lost and Found': ['box', '#f3f0e6'], 'Two of a kind': ['portal', '#3f9dff'], 'The lab': ['bench', '#8dfc5a'], 'Thin spots': ['water', '#6dffb0'], 'The Layover': ['mug', '#7cc8ff'], 'The leaf blower': ['rake', '#ffb04d'], 'Your own green': ['portal', '#8dfc5a'], 'A second front door': ['door', '#b98cff'],
   'The good buildings': ['map', '#3f9dff'], 'A very polite burglary': ['eye', '#d9bd8a'], 'Four opinions': ['eye', '#b9ad94'], 'The tower that stayed': ['map', '#b98a5a'], 'Two stolen seconds': ['turn', '#d9a441'], 'Gate fifty-two': ['friend', '#e0a06a'], 'The souvenir': ['box', '#d9bd8a'], 'The copy': ['map', '#ff7a4a'], 'One orange': ['sun', '#ff9a3f'], 'The last pin': ['pin', '#ff5a7a'],
   'Somebody else’s rocket': ['rocket', '#ff8f45'], 'The ship': ['ship', '#c9d2e2'], 'Miles and miles': ['ball', '#ffffff'], 'Something alive': ['trowel', '#8dfc5a'], 'The car nobody could find': ['garage', '#8fb8e0'], 'The wrong side': ['sound', '#7f86c0'],
   'Full of robots': ['junk', '#e0784a'], 'The oven': ['sun', '#ffb04d'], 'A smaller trash can': ['trash', '#ff7a4a'], 'Walking with the evening': ['sun', '#ff8a5a'], 'All the way down': ['moon', '#e0b48a'], 'Still a planet': ['moon', '#c9b8a0'], 'Fifty-five hellos': ['sound', '#ffd16b'],
   Creases: ['stars', '#b98cff'], 'The pillars': ['stars', '#d99a5a'], 'The slow table': ['turn', '#ffb469'], 'The wheel': ['stars', '#8fb8ff'], 'The end of the road': ['turn', '#c9d2e2'],
-  'The pointy bit': ['map', '#c9d2e2'], 'Size 879': ['box', '#7ce0d0'], 'Bus number 78': ['garage', '#ff5a4a'], 'Still wet': ['chalk', '#ff7a4a'], 'The family photo': ['friend', '#f3f0e6'], 'At the same time': ['moon', '#c9d2e2'], 'Many happy returns': ['sound', '#ffd16b'], 'Sorry again': ['friend', '#ff9ac0'], Nice: ['sun', '#7cc8ff'] }
+  'The pointy bit': ['map', '#c9d2e2'], 'Size 879': ['box', '#7ce0d0'], 'Bus number 78': ['garage', '#ff5a4a'], 'Still wet': ['palette', '#ff7a4a'], 'The family photo': ['friend', '#f3f0e6'], 'At the same time': ['moon', '#c9d2e2'], 'Many happy returns': ['sound', '#ffd16b'], 'Sorry again': ['friend', '#ff9ac0'], Nice: ['sun', '#7cc8ff'] }
 /** The quests of an episode, for whoever is in it or has been. whole: with all that is still to come, for whoever works on the game. */
 function Quests({ all, s, post, whole = false }: { all: Quest[]; s: Story; post: boolean; whole?: boolean }) {
   const now = open(s)
@@ -214,7 +216,7 @@ function Quests({ all, s, post, whole = false }: { all: Quest[]; s: Story; post:
         const { i } = stepOf(s, q)
         return (
           <li key={q.id} className={done ? 'done' : at ? 'now' : 'far'}>
-            <b>{done || at || whole ? q.name : '? ? ?'}{done && <Icon of="done" size={18} />}{whole && !done && !at && <small>{q.soon ? 'Not in the game yet' : 'Not yet'}</small>}</b>
+            <b>{done || at || whole ? q.name : '? ? ?'}{done && <Icon of="done" size={18} />}{whole && !done && !at && <small>{q.soon ? 'Not in the game yet' : 'Not yet'}</small>}{q.spare && !done && (at || whole) && <small>Whenever you like</small>}</b>
             {(at || whole) && <p>{q.say}</p>}
             {whole && !at && <ol>{q.steps.map((t) => <li key={t.say} className={done ? 'done' : undefined}>{t.say}{(t.many ?? 1) > 1 && ` ×${t.many}`}</li>)}</ol>}
             {at && goTo(s, q) && <ol><li>{goTo(s, q)}</li></ol>}

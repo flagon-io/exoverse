@@ -22,7 +22,7 @@ A charming man sold gates to everybody, and that includes the army. One winter a
 
 It ended in one night, and neither half got its way. There were to be no more open portals: whatever stood around in towns and kitchens was shut, and from then on only a government of all the worlds may run any, in centers, with a guard at each end. The army was sent home in pieces, and everybody walked. In the morning the Pells were gone, and the beds were made.
 
-People on earth came along when all of that was over. We were on nobody's list but the Pells', so nobody ever called. Then, in 1951, we dug up an old gate. Somewhere out there a bell rang that had been quiet for nine million years. Two came to see who it was, one to look and one to listen, and found out that we do war.
+People on earth came along when all of that was over. We were on nobody's list but the Pells', so nobody ever called. Then, in 1951, we dug up an old gate. Somewhere out there a bell rang that nobody had ever heard. Two came to see who it was, one to look and one to listen, and found out that we do war.
 
 They have been watching us ever since. They would like to know whether we are the next Muster. So would we.
 
@@ -255,7 +255,7 @@ Nobody has had a large idea for three hundred years, and most people think that 
 
 The night shift at the lever of the sun, in Umbra, ends when the relief comes. 285 years ago the relief went out for milk, and took the nearest piece of paper for a list. It was a page of the map of everything. On its back it said *milk*. On its front it said where the earth is. That isn't why nobody has called. But since then nobody could have, even if they had wanted to.
 
-**Then, in 1951, a bell rang at the Registry.** It belonged to one of the nine gates on the very first list. Nobody had ever heard it. On earth a government had dug something up, put a fence around it and told nobody. It named its new department the **Office of Short Distances,** and couldn't make the thing do anything but hum.
+**Then, in 1951, a bell rang at the Registry.** It belonged to a gate that had been sold and never collected, and had no address ([whose it was](story.md#how-the-gate-got-here) is told late in the game). Nobody had ever heard it. On earth a government had dug something up, put a fence around it and told nobody. It named its new department the **Office of Short Distances,** and couldn't make the thing do anything but hum.
 
 Out there two were sent over to see who it was, and they got there in time for the evening news. So they learned two things about us in one day: that we have a gate, and that we do war. **They have seen what an army does with a portal.** The same week somebody in sunglasses applied for a job at the counter, and got it. The other one, **Hark,** answered an ad for an interpreter, and has sat at the back of every large meeting since, writing everything down twice: once for them, and once to be handed in.
 
@@ -272,7 +272,7 @@ She is your neighbor. One day she gives you her lab, and says that you may put t
 - **Lost and Found:** the place where lost things go. For a while it was where lost people went as well.
 - **Mortmain:** where everybody is buried, whoever they were.
 - **The Ward** (in the game, and not switched on yet): a hospital from the war. When the gates were shut, some of them were in a bad way, and somebody had to look after them.
-- **First Draft:** a world of paper, and the people there fold themselves. Nobody drew them. White chalk is theirs, and they have never told anybody that one can draw a door with it.
+- **First Draft:** a world of paper, and the people there fold themselves. Nobody drew them.
 - **Downstairs and Sugarfall:** worlds without a neighbor. No path ever led there, and no gate. Whoever is there was born there and has never had a visitor. Downstairs has at least had mail: what is lost for good falls down to them. They answer all of it, have applied for a gate every year for 612,000 years, and have a waiting room ready, with numbers. **You are the first who ever comes,** and in both places they are thrilled.
 - **Exo:** past the fence. There is a line for it on the timetable, without a destination.
 
@@ -418,7 +418,7 @@ Then she counted the pages out loud, so that somebody would hear that there were
 
 ### How does it end?
 
-**They come in.** After the [second summit](story.md#two-summits-one-room) there is a rule again: a lamp at each door, and whoever comes looks at it first. So people can look after their own doors, and the Pells can be told that they are relieved. [How it goes](progression.md#when-they-come-home) is in the game.
+**They come in.** After the [second summit](story.md#two-summits-one-room) every world has one portal, next to its inn, with a lamp that says whether somebody is home. So people can look after their own doors, and the Pells can be told that they are relieved. [How it goes](progression.md#when-they-come-home) is in the game.
 
 ### What is behind the gate of Umbra?
 

@@ -117,9 +117,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   // ---------- doors ----------
   { id: 'opened', name: 'Revolving door', say: 'Open portals of your own', group: 'doors', icon: 'portal', of: ['tally:opened'], steps: [25, 100], pays: cash(200, 600), until: 'gun' },
   { id: 'brewed', name: 'Do not drink', say: 'Brew something for your portal gun', group: 'doors', icon: 'water', of: ['tally:brewed'], steps: [50, 250], pays: cash(200, 600), until: 'ship' },
-  { id: 'chalked', name: 'Drawing on the walls', say: 'Draw a door with chalk', group: 'doors', icon: 'chalk', of: ['tally:drawn'], steps: [10], pays: cash(100), until: 'stub' },
   { id: 'bluedoors', name: 'By blue door', say: 'Go through the blue door of a Bureau', group: 'doors', icon: 'door', of: ['tally:doors'], steps: [10, 50], pays: cash(100, 400), until: 'capital' },
-  { id: 'colors', name: 'Full set of crayons', say: 'Go through a door in every color: blue, white, black, red, and a green one of your own', group: 'doors', icon: 'palette', of: quests('capital', 'lost', 'opening', 'downstairs', 'door'), steps: [5], pays: [{ title: 'Doorperson' }], until: 'door' },
+  { id: 'colors', name: 'Full set of crayons', say: 'Go through a door in every color: blue, black, red, and a green one of your own', group: 'doors', icon: 'palette', of: quests('capital', 'opening', 'downstairs', 'door'), steps: [4], pays: [{ title: 'Doorperson' }], until: 'door' },
   { id: 'gun', name: 'No longer a leaf blower', say: 'Make parts at the workbench in your lab', group: 'doors', icon: 'cutter', of: ['parts'], steps: [5, 12], pays: cash(200, 800), until: 'tinker' },
 
   // ---------- people ----------
@@ -232,7 +231,7 @@ function fact(s: Story, been: Set<string>, what: string): number {
   throw new Error(`Nobody keeps ${what}`)
 }
 /** What one is handed, and does not make. */
-export const GIVEN: string[] = ['cutter', 'portalgun', 'chalk', 'blaster', 'door', 'starter']
+export const GIVEN: string[] = ['cutter', 'portalgun', 'blaster', 'door', 'starter']
 export const sumOf = (s: Story, been: Set<string>, of: string[]) => of.reduce((sum, f) => sum + fact(s, been, f), 0)
 /** How far somebody is with each of them. */
 export function progress(s: Story): Map<string, number> {

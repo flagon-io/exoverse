@@ -2,7 +2,7 @@
 name: The Letter
 line: Sessaly Pell wrote to everybody who had a portal, and asked them for one thing.
 year: -8699998
-age: chalk
+age: doors
 ties:
   who/sessaly: It took her twelve tries, and a night.
   tale/mind-the-middle: It is the one before the last. It was too long.

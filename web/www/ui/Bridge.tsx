@@ -16,7 +16,7 @@ precision highp float;
 uniform vec2 size;
 uniform float time, near;      // near: how wide it is where it lands
 uniform vec2 run[6];           // from where to where each band is full, 0 to 1
-uniform float glow, mud, chalk;
+uniform float glow, mud;
 uniform vec3 DEEP[6], MID[6], WARM[6], PALE[6];
 out vec4 color;
 const vec3 INK = vec3(0.051, 0.039, 0.11), GOLD = vec3(1.0, 0.72, 0.16), CREAM = vec3(1.0, 0.95, 0.78);
@@ -121,7 +121,6 @@ void main() {
       float cutl = l < 0.5 ? 1.0 - over(lh * 0.42, cf - 0.05 * noise(vec2(f * 9.0, cell)), wc) : 0.0, cutr = rr < 0.5 ? 1.0 - over(lh * 0.42, 1.0 - cf - 0.05 * noise(vec2(f * 9.0, cell + 5.0)), wc) : 0.0;
       t = mix(t, INK, max((1.0 - over(0.012, ends, wc)) * 0.6, max(cutl, cutr)));
       lay(c, t, 1.0);
-      if (chalk > 0.0) lay(c, vec3(0.93), chalk * (1.0 - over(0.05, abs(f - 0.5), ah)) * step(0.35, noise(vec2(s * 14.0, b))));
     }
     // ---- what runs in it ----
     if (wet > 0.5) {
@@ -168,13 +167,13 @@ void main() {
 const rgb = (all: string[]) => all.flatMap((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255))
 /** Seconds until a color has run from one end to the other. */
 const RUNS = 1.5
-type Look = { of: Drop[]; gold: boolean; mud: boolean; chalk: boolean }
+type Look = { of: Drop[]; gold: boolean; mud: boolean }
 
-export default function Bridge({ of, gold, mud, chalk }: Look) {
+export default function Bridge({ of, gold, mud }: Look) {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const look = useRef<Look>({ of, gold, mud, chalk })
+  const look = useRef<Look>({ of, gold, mud })
   const again = useRef<() => void>(undefined)
-  useEffect(() => { look.current = { of, gold, mud, chalk }; again.current?.() }, [of, gold, mud, chalk])
+  useEffect(() => { look.current = { of, gold, mud }; again.current?.() }, [of, gold, mud])
   useEffect(() => {
     const c = canvas.current!
     const calm = matchMedia('(prefers-reduced-motion: reduce)')
@@ -182,7 +181,7 @@ export default function Bridge({ of, gold, mud, chalk }: Look) {
     let [frame, near, was] = [0, false, 0]
     // what is in it from the start has long run through
     const run = BRIDGE.map((d): [number, number] => [0, look.current.of.includes(d) ? 1 : 0])
-    let [glow, mud_, chalk_] = [0, 0, 0]
+    let [glow, mud_] = [0, 0]
     const paint = (now: number) => {
       const step = calm.matches ? 99 : Math.min(0.05, (now - was) / 1000)
       was = now
@@ -196,8 +195,8 @@ export default function Bridge({ of, gold, mud, chalk }: Look) {
       })
       const full = run.every((b) => b[0] === 0 && b[1] === 1)
       const ease = (v: number, on: boolean) => (calm.matches ? Number(on) : v + (Number(on) - v) * Math.min(1, step * 3))
-      glow = ease(glow, l.gold && full); mud_ = ease(mud_, l.mud); chalk_ = ease(chalk_, l.chalk)
-      gl?.draw({ time: (now / 1000) % 4000, near: c.clientWidth < 700 ? 0.2 : 0.3, run: run.flat(), glow, mud: mud_, chalk: chalk_ })
+      glow = ease(glow, l.gold && full); mud_ = ease(mud_, l.mud);
+      gl?.draw({ time: (now / 1000) % 4000, near: c.clientWidth < 700 ? 0.2 : 0.3, run: run.flat(), glow, mud: mud_ })
       if (gl) c.dataset.live = ''
       if (near && !calm.matches) frame = requestAnimationFrame(paint)
     }

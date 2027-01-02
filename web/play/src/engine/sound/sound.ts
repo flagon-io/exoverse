@@ -47,7 +47,7 @@ export type Sound = {
   /** One plain note, for whatever sings, hums or is tuned. */
   sing: (hz: number, seconds: number, force?: number) => void
   flush: () => void
-  /** Chalk on a wall. */
+  /** Something dry, over something rough. */
   scratch: () => void
   munch: () => void
   pour: () => void
@@ -65,7 +65,7 @@ export type Sound = {
   /** What the portal gun shoots: a drop on its way, and a door where it lands. */
   goo: (what: 'shot' | 'splat' | 'pop') => void
   /** On the way from one place to another: in, and out on the other side. */
-  pass: (way: 'in' | 'out', kind: 'goo' | 'hatch' | 'chalk' | 'ink' | 'jar') => void
+  pass: (way: 'in' | 'out', kind: 'goo' | 'hatch' | 'ink' | 'jar') => void
   /** Tunes the car radio to a station, or -1 for off, and sets how loud everything is. */
   set: (station: number, volume: number, music: number) => void
   /** The bar around the corner, or the one one is in: which song, how close it is and how open the way to it, and how many people talk in there, each from 0 to 1. */
@@ -436,7 +436,7 @@ export function startSound(): Sound {
           puff('highpass', 2600, 0.7, 0.13, 0.5, 0.1)
           note('sawtooth', 96, 64, 0.05, 0.6, 0.2)
         }
-      } else if (kind === 'chalk') for (let i = 0; i < 6; i++) puff('bandpass', (way === 'in' ? 2700 : 1500) + Math.random() * 700, 3, 0.1, 0.12, i * 0.14)
+      }
       // the plug is pulled, and it gurgles away
       else if (kind === 'jar') for (let i = 0; i < 7; i++) note('sine', 150 + (i % 3) * 55 - i * 9, 300 - i * 22, 0.09, 0.1, i * 0.1)
       else if (kind === 'ink') note('sine', way === 'in' ? 520 : 150, way === 'in' ? 120 : 560, 0.1, 0.5)

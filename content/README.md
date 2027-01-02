@@ -29,7 +29,7 @@ Homes are in `homes/`, one file each, like [`cottage.json`](homes/cottage.json):
 
 ## Add or improve a capital
 
-Every blue door in a Visitors' Bureau leads to the capital of its state or country. Each capital is one file in `capitals/`, named after its
+Every blue door in a Visitors' Bureau leads into the basement of the capitol of its state or country. Each capital is one file in `capitals/`, named after its
 [ISO 3166](https://en.wikipedia.org/wiki/ISO_3166) code in small letters: `us-co.json`, `fr.json`.
 
 ```json
@@ -47,7 +47,7 @@ Every blue door in a Visitors' Bureau leads to the capital of its state or count
 | Field | What it is |
 |---|---|
 | `at` | Latitude and longitude of the middle of the building. On openstreetmap.org: right click, *Show address* |
-| `building` | Can be left out. Then there is a Bureau, but no capitol yet |
+| `building` | Can be left out. Then there is a Bureau, but no capitol yet, and no hall or lever. The hall inside follows from the style and the colors |
 | `wide`, `deep` | Feet along the front, and from the front to the back |
 | `turn` | Degrees clockwise from a front that looks south: 90 looks west, -90 east, 180 north |
 | `style` | `dome`, `cupola` (a small one), `drum` (a round top without a dome), `tower`, `round`, `open` (a court with columns), `hall` (steep roofs, towers at the corners), `plain` |

@@ -28,7 +28,7 @@ export const REGIONS: { name: string; words: string; safe: { name?: string; word
     { id: 'plaza', name: 'Zorbo Plaza', how: 'Universe two, exit left', words: 'Every universe has a mall. This is the mall of all of them.', film: true },
     { id: 'draft', name: 'The First Draft', how: 'Follow the pencil lines', words: 'A city of pencil and paper. A note says where the sky goes.', film: true },
     { id: 'sugarfall', name: 'Sugarfall', how: 'Bring a toothbrush', words: 'Everything here is candy. The neighbors too, so mind your manners.', film: true },
-    { id: 'lostfound', name: 'The Lost and Found', how: 'Behind the dryer', words: 'Everything ends up here that was ever lost. Take a number.', film: true },
+    { id: 'lostfound', name: 'The Lost and Found', how: 'Behind the counter', words: 'Everything ends up here that was ever lost. Take a number.', film: true },
     { id: 'downstairs', name: 'Downstairs', how: 'Through the floor, and red', words: 'Everybody has heard of it. Nobody mentioned the waiting room.', film: true },
   ] },
 ]
@@ -107,7 +107,7 @@ const PAGES: Record<string, Page> = {
   lostfound: {
     color: '#123b46', line: 'An island in the middle of nothing, where everything turns up that was ever lost. Yours is in here somewhere.',
     parts: [
-      { title: 'Hills of socks', text: ['There are hills of single socks, a wood of umbrellas, and a lake of earrings without the other one. Somebody has drawn a sky over it, with chalk, so that it looks less like a warehouse.', 'A small train runs through it all day. It is lost too, but it doesn’t mind.'], pic: 'lostfound-lake', alt: 'A lake of gold earrings, a wood of umbrellas and shelves full of boxes, under a dark sky with clouds drawn in chalk.' },
+      { title: 'Hills of socks', text: ['There are hills of single socks, a wood of umbrellas, and a lake of earrings without the other one. Somebody has drawn a sky over it, by hand, so that it looks less like a warehouse.', 'A small train runs through it all day. It is lost too, but it doesn’t mind.'], pic: 'lostfound-lake', alt: 'A lake of gold earrings, a wood of umbrellas and shelves full of boxes, under a dark sky with clouds drawn in chalk.' },
       { title: 'Can you describe it?', text: ['Behind the counter there is somebody who wants a description, and a form with a box for it. What doesn’t fit in the box is left out.', 'Everybody who comes here finds a different heap, because everybody has lost something else. Nobody has ever got here on purpose, either.'], pic: 'lostfound-wood', alt: 'A hill of colorful socks, a tall stack of flower pots, and a large desk that says: lost and found.' },
     ],
     todo: [['Take a number', 'They are up to a different one.'], ['Reach into the lake', 'One pearl. It asks about its sister.'], ['Flip the switch', 'Somewhere, in a house without this wall, a light goes out.'], ['Try a lid', 'One of these fits something in your kitchen.']],

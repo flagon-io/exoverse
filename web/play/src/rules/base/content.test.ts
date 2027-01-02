@@ -63,18 +63,18 @@ function runs() {
     if (n % 4 === 2) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter', 'blade'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'mine')).map((q) => q.id), goods: { rock: 40, metal: 60, crystal: 9 }, stash: rich, tank: { charge: n % 3 }, ...(n % 8 === 6 && { mine: { built: 1 + (n % 3), at: 1_800_000_000 }, at: { mine: [1, 1, 1, 1, 1].slice(0, 3 + (n % 3)) } }) })
     // and some have a jar in the lab already, and things to put into it
     if (n % 6 === 4) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter', 'blade'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'mother')).map((q) => q.id), mother: { here: n % 12 === 4, given: [], ate: '', at: 0 }, basket: { l: 3, t: 2, h: 1 } })
-    // and some have picked up a stub of chalk
-    if (n % 6 === 1) Object.assign(from, { begun: true, kit: ['cutter', 'starter', 'blade', 'chalk'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'lost')).map((q) => q.id) })
+    // and some are on their way to the shelves, or have been there
+    if (n % 6 === 1) Object.assign(from, { begun: true, kit: ['cutter', 'starter', 'blade'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'lost')).map((q) => q.id) })
     // and some are about to find out what hums under their shed
-    if (n % 6 === 3) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter', 'blade', 'chalk'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'pages')).map((q) => q.id), goods: { rock: 60, fiber: 40, metal: 20 }, stash: n % 12 === 3 ? rich : {}, ideas: n % 12 === 3 ? ['spots', 'line'] : [] })
+    if (n % 6 === 3) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter', 'blade'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'pages')).map((q) => q.id), goods: { rock: 60, fiber: 40, metal: 20 }, stash: n % 12 === 3 ? rich : {}, ideas: n % 12 === 3 ? ['spots', 'line'] : [] })
     // and some stand in front of two thirds of a ring
-    if (n % 12 === 11) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter', 'blade', 'chalk', 'blaster'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'ring')).map((q) => q.id), goods: { metal: 60, rock: 20 }, stash: rich, tank: { charge: 3 }, mine: { built: n % 24 === 11 ? 4 : 3, at: 1_800_000_000 } })
+    if (n % 12 === 11) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter', 'blade', 'blaster'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'ring')).map((q) => q.id), goods: { metal: 60, rock: 20 }, stash: rich, tank: { charge: 3 }, mine: { built: n % 24 === 11 ? 4 : 3, at: 1_800_000_000 } })
     // and some have a leaf blower without a spark
     if (n % 24 === 9) Object.assign(from, { begun: true, kit: [], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'blower')).map((q) => q.id), at: { blower: [1, 1] }, cash: 90 })
     // some stand in front of the funnel, and have to part with something
     if (n % 12 === 1) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'red')).filter((q) => !q.soon).map((q) => q.id), at: { red: [1] }, bought: ['halo', 'umbrella', 'chair'], on: ['halo'], things: { chair: 1, gnome: 2, coal: 1 }, decor: [{ what: 'lamp', x: 1, y: 2.5, z: 3, turn: 0 }] })
     // and some have had their own green for longer than a day, and one of these doors is the wrong one
-    if (n % 12 === 7) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter', 'blade', 'chalk', 'blaster', 'door'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'door') + 1).filter((q) => !q.soon).map((q) => q.id), at: n % 24 === 7 ? { ward: [1] } : {}, green: 1_799_990_000, tank: { green: 4, charge: n % 24 === 7 ? 1 : 0 } })
+    if (n % 12 === 7) Object.assign(from, { begun: true, kit: ['cutter', 'portalgun', 'starter', 'blade', 'blaster', 'door'], done: QUESTS.slice(0, QUESTS.findIndex((q) => q.id === 'door') + 1).filter((q) => !q.soon).map((q) => q.id), at: n % 24 === 7 ? { ward: [1] } : {}, green: 1_799_990_000, tank: { green: 4, charge: n % 24 === 7 ? 1 : 0 } })
     // some have had things sent home already
     if (n % 3 === 2) Object.assign(from, { things: { gnome: 2, duck: 1 }, decor: [{ what: 'lamp', x: 1, y: 2.5, z: 3, turn: 0 }], parcels: [{ what: 'rug', due: 1_800_000_000 }] })
     let s = from
@@ -99,7 +99,7 @@ function runs() {
         : pick === 2 ? { do: 'read', letter: of(LETTERS).id }
         : pick === 3 ? { do: 'make', part: (which && which in PARTS ? which : of(Object.keys(PARTS))) as 'blade' }
         : pick === 4 ? { do: 'brew', fluid: of(ALL_FLUIDS) }
-        : pick === 5 ? (which || next || roll() < 0.5 ? { do: 'portal', to: of(REACHES) } : { do: 'blue', to: of(['0123456789ab', 'ba9876543210', 'cafecafecafe']) })
+        : pick === 5 ? (which || next || roll() < 0.5 ? { do: 'portal', to: of(REACHES) } : { do: 'blue', to: of(['0123456789ab', 'ba9876543210', 'cafecafecafe', 'lostfound']) })
         : pick === 6 ? (roll() < 0.6 ? { do: 'drawers' } : { do: 'shelf' })
         : pick === 7 ? { do: 'move', what: roll() < 0.5 ? s.goods : load(80), to: roll() < 0.7 ? 'stash' : 'goods' }
         : pick === 8 ? { do: 'errand' }
@@ -118,7 +118,7 @@ function runs() {
         : pick === 23 ? grow(roll() < 0.5 ? 'wet' : 'picked', roll)
         : pick === 24 ? { do: 'feed', crop: of([...Object.keys(s.basket), of(CROPS).letter]) }
         : pick === 25 && roll() < 0.4 ? { do: 'hatch', home: of(['house', 'way 12']), x: -8.5, y: 0.1, z: Math.floor(roll() * 9), turn: 90, ...(roll() < 0.3 && { up: true as const }) }
-        : pick === 25 ? { do: 'chalk', x: 12.5, y: 0, z: -3 + Math.floor(roll() * 9), turn: 90 }
+        : pick === 25 ? { do: 'blue', to: 'lostfound' }
         : pick === 26 ? { do: 'pin', a: of(IDEAS.find((i) => i.id === which)?.of ?? PAGES.map((p) => p.id)), b: of(IDEAS.find((i) => i.id === which)?.of ?? PAGES.map((p) => p.id)) }
         : pick === 27 ? { do: 'tap', kind: (which ?? of(THIN)) as Thin, spot: of(['0123456789ab', '0123456789ab', '0123456789ab', 'ba9876543210']) }
         : pick === 28 ? { do: 'drain' }
@@ -189,7 +189,7 @@ function achieved() {
     const some = <V>(all: V[], share: number) => all.filter(() => roll() < share)
     const from: Story = { ...NEW, begun: true, kit: ['cutter', 'portalgun', ...(n % 2 ? (['starter', 'blade', 'burner', 'fold', 'throat', 'lens'] as const) : [])], done: QUESTS.slice(0, Math.floor((QUESTS.length * n) / 20)).filter((q) => !q.soon).map((q) => q.id), cash: Math.floor(roll() * 20_000),
       lore: Object.fromEntries(some(Object.keys(LEARN), n / 30).map((k) => [k, 1 + Math.floor(roll() * 3)])), stamps: Array.from({ length: n }, (_, i) => `${i}`.padStart(12, 'a')), basket: Object.fromEntries(some(CROPS, 0.5).map((c) => [c.letter, 1])),
-      tally: Object.fromEntries(['sold', 'orders', 'picked', 'emptied', 'launched', 'opened', 'brewed', 'drawn', 'doors', 'unpacked', 'fed', 'drained', 'games', 'best', 'used', 'called', 'earned'].map((k) => [k, Math.floor(roll() ** 2 * 700)])), errands: n, mine: { built: n % 5, at: 0 }, rides: some(['moto', 'van', 'cart'] as const, 0.5) as Story['rides'], pets: some([...ALL_PETS], 0.5) }
+      tally: Object.fromEntries(['sold', 'orders', 'picked', 'emptied', 'launched', 'opened', 'brewed', 'doors', 'unpacked', 'fed', 'drained', 'games', 'best', 'used', 'called', 'earned'].map((k) => [k, Math.floor(roll() ** 2 * 700)])), errands: n, mine: { built: n % 5, at: 0 }, rides: some(['moto', 'van', 'cart'] as const, 0.5) as Story['rides'], pets: some([...ALL_PETS], 0.5) }
     let s = from
     const steps = Array.from({ length: 40 }, (_, i) => {
       const r = roll()
@@ -235,7 +235,7 @@ it('records what comes of what, for the server to do the same', async () => {
   const all = [...runs(), ...called(), ...learned(), ...achieved(), ...evenings()]
   TONIGHT.on = now
   const done = new Set(all.flatMap((r) => r.steps.flatMap((t) => (t.story ? [t.deed.do] : []))))
-  expect([...done].sort().length, [...done].join()).toBe(57) // each kind of deed worked at least once
+  expect([...done].sort().length, [...done].join()).toBe(56) // each kind of deed worked at least once
   await expect(`${JSON.stringify(all)}\n`).toMatchFileSnapshot('../../../../../internal/story/testdata/runs.json')
 })
 it('plays the main line for the server', async () => {
