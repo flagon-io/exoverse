@@ -60,9 +60,9 @@ import type { Plot } from '@/rules/home/plots'
 import { me, nest } from '@/state/me'
 import { keep, recall } from '@/state/seen'
 import { inTurn } from '@/engine/base/turns'
-import { ACROSS, CELL, showTile, stage, SOILS, detailed, footShadow, grounded, landAt, landFrom, layer, layLand, levelLand, patchLand, lift, prop, shiftLand, snowLies, snowy, stands, yields, TRAFFIC, soil, soilMap, stoneTint, standing } from './land'
+import { ACROSS, CELL, showTile, stage, SOILS, detailed, footShadow, grounded, landAt, landFrom, layer, layLand, levelLand, movedOn, patchLand, lift, prop, shiftLand, snowLies, snowy, stands, yields, TRAFFIC, soil, soilMap, stoneTint, standing } from './land'
 import { quality } from '@/engine/render/quality'
-import { type Corner, meshOf, finePen, mix, neon, pen, WORLD, Solid, type Theme } from '@/engine/paint/solid'
+import { coated, type Corner, meshOf, finePen, mix, neon, pen, PRIMER, WORLD, Solid, type Theme } from '@/engine/paint/solid'
 import { COVERED, SNOWED } from '@/scene/homes/pieces'
 import type { Cover } from '@/rules/earth/what'
 import { CAR_PAINT, fabric, LOTS, OUTSIDE, paintsOn, pick, stuff, tint } from '@/engine/paint/tints'
@@ -396,33 +396,48 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   /** Whether that is because all of it has moved, or something new stands there and wants its own ground at once, and not only because somebody measured it better. */
   let sudden: boolean | 'new' = true
   /** Land that is being worked out a few rows at a time, while the old one still lies there: all of it at once takes as long as ten pictures. */
-  let coming: { x: number; z: number; x0: number; z0: number; flat: Flat[]; houses: Flat[]; height: (x: number, z: number) => number; high: Float32Array; row: number; /** What has to be asked once more, as somebody's streets came in the meantime: from corner to corner, a row at a time. */ again: [i0: number, j0: number, i1: number, j1: number][] } | null = null
+  let coming: { x: number; z: number; x0: number; z0: number; flat: Flat[]; houses: Flat[]; height: (x: number, z: number) => number; high: Float32Array; row: number; /** By how many heights it has only moved on. What both of them have is known. */ on: [di: number, dj: number] | null; /** What has to be asked once more, as somebody's streets came in the meantime: from corner to corner, a row at a time. */ again: [i0: number, j0: number, i1: number, j1: number][] } | null = null
   let turns = 0
   let since_: number | null = null // when the first land was asked for
   let fresh_ = true // nobody has seen the land here yet, so it may be put anywhere at once
   let pads: Pad[] = []
   let colored = ''
-  /** Gives the ground its colors: lawns where people live, and further out what the map of the world has there. */
-  function color() {
-    const from = landFrom()
-    const [wide, quilt] = [(CELL * ACROSS) / SOILS, theQuilt()]
-    const name = `${from.x} ${from.y} ${corner[0] + oe} ${os} ${quilt.soils()} ${loaded().length}`
-    if (name === colored || !earth) return
-    colored = name
-    const { lat, lon } = earthAt(earth, ...over(from.x + wide * 64, from.y + wide * 64))
-    const [r, g, b] = stoneAt(lat, lon)
-    stoneTint.value.setRGB(r / 255, g / 255, b / 255, T.SRGBColorSpace)
-    const lived = new Map(loaded().map((t) => [nameOf(t.e, t.s), Math.min(1, t.buildings.length / 14)]))
-    for (let j = 0; j < SOILS; j++)
-      for (let i = 0; i < SOILS; i++) {
-        const [u, v] = over(from.x + (i + 0.5) * wide, from.y + (j + 0.5) * wide)
-        const k = (j * SOILS + i) * 4
+  /** Colors that are being worked out, a few rows at a time, for the land that lies there or for the one that comes. */
+  let coloring: { name: string; where: string; x: number; z: number; row: number; soils: Uint8Array; stone: readonly number[]; lived: Map<string, number> } | null = null
+  const whereOf = (x: number, z: number) => `${x} ${z} ${corner[0] + oe} ${os}`
+  /** Gives the ground its colors: lawns where people live, and further out what the map of the world has there. Whether they are ready. */
+  function color(x: number, z: number, until: number, begin = true) {
+    if (!earth) return true
+    const wide = (CELL * ACROSS) / SOILS, where = whereOf(x, z)
+    if (coloring?.where !== where) coloring = null
+    if (!coloring) {
+      if (!begin) return false
+      const name = `${where} ${theQuilt().soils()} ${loaded().length}`
+      if (name === colored) return true
+      const { lat, lon } = earthAt(earth, ...over(x + wide * 64, z + wide * 64))
+      coloring = { name, where, x, z, row: 0, soils: new Uint8Array(soil.length), stone: stoneAt(lat, lon), lived: new Map(loaded().map((t) => [nameOf(t.e, t.s), Math.min(1, t.buildings.length / 14)])) }
+    }
+    const { soils, lived } = coloring
+    for (; coloring.row < SOILS && performance.now() < until; coloring.row++)
+      for (let i = 0, k = coloring.row * SOILS * 4; i < SOILS; i++, k += 4) {
+        const [u, v] = over(x + (i + 0.5) * wide, z + (coloring.row + 0.5) * wide)
         const { lat, lon } = earthAt(earth, u, v)
-        if (!theQuilt().soil(lat, lon, soil, k)) { soil[k + 3] = 0; continue }
+        if (!theQuilt().soil(lat, lon, soils, k)) { soils[k + 3] = 0; continue }
         // around houses someone waters it
-        soil[k + 3] = 255 * (1 - (lived.get(nameOf(Math.floor(u), Math.floor(v))) ?? 0))
+        soils[k + 3] = 255 * (1 - (lived.get(nameOf(Math.floor(u), Math.floor(v))) ?? 0))
       }
+    return coloring.row === SOILS
+  }
+  /** Puts them on, if they are ready and for the land that lies there. */
+  function wash() {
+    const { x, y } = landFrom()
+    if (coloring?.row !== SOILS || coloring.where !== whereOf(x, y)) return
+    const [r, g, b] = coloring.stone
+    stoneTint.value.setRGB(r / 255, g / 255, b / 255, T.SRGBColorSpace)
+    soil.set(coloring.soils)
     soilMap.needsUpdate = true
+    colored = coloring.name
+    coloring = null
   }
   /** Only as much as it takes, or its neighbors would have to move. */
   const guestFlat = (o: Spot, g: NonNullable<Yard['guest']>): Flat => ({ key: `in ${g.b.id}`, x: o.x, z: o.z, half: g.half + margin(o.turn), deep: g.deep + margin(o.turn), turn: o.turn, soft: 22, high: g.high })
@@ -609,7 +624,12 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if (coming) {
       const { x0, z0, high, flat, houses, again } = coming
       const began = performance.now(), { height } = coming
-      const row = (j: number, from: number, to: number) => { for (let i = from; i <= to; i++) high[j * ACROSS + i] = height(x0 + i * CELL, z0 + j * CELL) }
+      // what only moves on is known, all but a strip along its edge
+      const [di, dj] = coming.on ?? [ACROSS, ACROSS]
+      const row = (j: number, from: number, to: number) => {
+        const all = j + dj < 0 || j + dj >= ACROSS
+        for (let i = from; i <= to; i++) if (all || i + di < 0 || i + di >= ACROSS) high[j * ACROSS + i] = height(x0 + i * CELL, z0 + j * CELL)
+      }
       for (; coming.row < ACROSS && performance.now() - began < 1.5; coming.row++) row(coming.row, 0, ACROSS - 1)
       for (; again.length && performance.now() - began < 1.5; ) {
         const [i0, j0, i1, j1] = again[0]
@@ -617,9 +637,11 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
         else { row(j0, i0, i1); again[0][1]++ }
       }
       if (coming.row < ACROSS || again.length) return
+      // its colors come along with it, or they would lie next to where they belong
+      if (!color(x0, z0, began + 1.5)) return
       const at = coming
       coming = null
-      putDown(at.x, at.z, x0, z0, (a, b) => high[Math.round((b - z0) / CELL) * ACROSS + Math.round((a - x0) / CELL)], false, flat, houses)
+      putDown(at.x, at.z, x0, z0, (a, b) => high[Math.round((b - z0) / CELL) * ACROSS + Math.round((a - x0) / CELL)], !!at.on, flat, houses)
       return
     }
     const [u, v] = over(x, z)
@@ -648,23 +670,25 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     deep = now
     const same = !stale
     const some = sudden === 'new'
-    const slowly = !same && (!sudden || some) && !fresh_ && !travelling() && Number.isFinite(laid.x)
+    const slowly = (!sudden || some) && !fresh_ && !travelling() && Number.isFinite(laid.x)
     stale = sudden = false
     const close = (f: Flat) => Math.hypot(f.x - x, f.z - z) < (CELL * ACROSS) / 1.2
     const [flat, houses] = [grounds().filter(close), lots().filter(close)]
     const [x0, z0, height] = [base.x + mx - (CELL * ACROSS) / 2, base.z + mz - (CELL * ACROSS) / 2, landOver(flat, houses)]
+    const on = same ? movedOn(x0, z0) : null
     if (slowly && some) {
       // what is new has its own ground at once. The rest waits for all of it, or half of a lawn next door would go first
       const all = [...flat, ...houses], added = all.filter((f) => f.key && !settled.has(f.key)), once = newly(all, true)
       for (const f of added) { const r = f.half + f.deep; patchLand([f.x - r, f.z - r, f.x + r, f.z + r], (a, b) => (once!(a, b) ? height(a, b) : landAt(a, b)), false, once) }
       if (added.length) underpin(x, z)
     }
-    if (slowly) { coming = { x, z, x0, z0, flat, houses, height, high: new Float32Array(ACROSS * ACROSS), row: 0, again: [] }; return }
+    if (slowly) { coming = { x, z, x0, z0, flat, houses, height, high: new Float32Array(ACROSS * ACROSS), row: 0, on, again: [] }; return }
     putDown(x, z, x0, z0, height, same, flat, houses)
   }
   function putDown(x: number, z: number, x0: number, z0: number, height: (x: number, z: number) => number, same: boolean, flat: Flat[], houses: Flat[]) {
     Object.assign(laid, { x, z })
     layLand(x0, z0, height, same, !fresh_ && !travelling(), newly([...flat, ...houses], true))
+    wash()
     underpin(x, z)
     const [u, v] = over(x, z)
     if ([...pieces.values()].some((p) => p !== 'coming')) fresh_ = false
@@ -751,19 +775,26 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   /** Every car keeps its paint, parked or on the move. */
   const paintOf = (car: Car) => (car.kind && car.kind !== 'car' ? OWN_PAINT[car.kind] : null) ?? pick(CAR_PAINT, car.key.replace(/^(taken|own) /, ''))
   const colorOf = (car: Car) => (rideOf(car.kind).paint ? new T.Color(rideOf(car.kind).paint) : tint(theme, paintOf(car), 0.42))
-  const bodyColor = (t: Tone, color: string) => stuff(t) ?? (t === 0.03 ? tint(theme, color, 0.42) : typeof t === 'number' ? tone(t) : ink)
+  /** Drawn in primer, as there are eight colors of every car, and drawing one takes longer than a picture has. */
+  const bodyColor = (t: Tone) => stuff(t) ?? (t === 0.03 ? PRIMER : typeof t === 'number' ? tone(t) : ink)
+  const bodies = new Map<string, unknown>()
+  const bodyOf = <B>(name: string, draw: () => B) => { if (!bodies.has(name)) bodies.set(name, draw()); return bodies.get(name) as B }
+  const coat = (shape: T.BufferGeometry[], color: string) => shape.map((g, i) => (i ? g : coated(g, tint(theme, color, 0.42))))
   const tints = (k: Tone, shade: (k: number) => T.Color) => fabric(theme, '', k, (t) => (t === 'screen' ? new T.Color(palette.screen) : t === 'red' ? new T.Color(palette.red) : t === 'leaf' ? new T.Color(palette.leaf) : typeof t === 'number' ? shade(t) : ink))
   function park(car: Car, out = false): Parked {
     const color = paintOf(car)
-    const look = [car.kind, car.w, car.h, car.d, color].join()
+    const body = [car.kind, car.w, car.h, car.d].join(), look = `${body},${color}`
     // two drawings of the same thing: whichever is wanted is there once somebody looks at it
     const drawing = (far: boolean) => {
       const name = `${look},${far}`
       if (!shapes.has(name)) {
-        const s = new Solid()
-        // the furniture has its back to the front of the plan, so it is turned to face forward
-        for (const p of onWheels(car.kind ?? 'car', car.w, car.h, car.d, far)) s.part(p, 0, 0, 0, 180, bodyColor(p.tone, color))
-        shapes.set(name, (s.build(faces, lines) as T.Mesh[]).map((m) => m.geometry) as [T.BufferGeometry, T.BufferGeometry])
+        const shape = bodyOf(`${body},${far}`, () => {
+          const s = new Solid()
+          // the furniture has its back to the front of the plan, so it is turned to face forward
+          for (const p of onWheels(car.kind ?? 'car', car.w, car.h, car.d, far)) s.part(p, 0, 0, 0, 180, bodyColor(p.tone))
+          return (s.build(faces, lines) as T.Mesh[]).map((m) => m.geometry)
+        })
+        shapes.set(name, coat(shape, color) as [T.BufferGeometry, T.BufferGeometry])
       }
       const [solid, edges] = shapes.get(name)!
       const mesh = new T.Mesh(solid, out ? parkedFaces : faces)
@@ -810,7 +841,32 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   }
   // the light on the road ahead of a car
   const shine = new T.ShapeGeometry([[46, 11], [24, 6]].map(([far, half]) => new T.Shape([new T.Vector2(-2.4, 0), new T.Vector2(-half, far * 0.75), new T.Vector2(-half * 0.6, far), new T.Vector2(half * 0.6, far), new T.Vector2(half, far * 0.75), new T.Vector2(2.4, 0)]))).rotateX(-Math.PI / 2)
-  const rigs = new Map<string, { body: T.BufferGeometry[]; far: T.BufferGeometry[]; brakes: T.BufferGeometry[]; wheels: { at: Corner; geometry: T.BufferGeometry[] }[] }>()
+  type Shapes = { body: T.BufferGeometry[]; far: T.BufferGeometry[]; brakes: T.BufferGeometry[]; wheels: { at: Corner; geometry: T.BufferGeometry[] }[] }
+  const rigs = new Map<string, Shapes>()
+  /** The same in primer. */
+  const framed = (car: Car) => bodyOf(`rig,${car.kind},${car.w},${car.h},${car.d}`, (): Shapes => {
+    const [body, distant, brakes, wheels] = [new Solid(), new Solid(), new Solid(), new Map<string, { s: Solid; at: Corner }>()]
+    /** Whoever is at the wheel has the lights on after dark. */
+    const lit = (p: Part) => (p.lamp ? neon(p.lamp === 'head' ? '#fff1cf' : '#c4392f', p.lamp === 'head' ? 1.5 : 1.1) : bodyColor(p.tone))
+    for (const p of onWheels(car.kind ?? 'car', car.w, car.h, car.d, true)) distant.part(p, 0, 0, 0, 180, lit(p))
+    for (const p of onWheels(car.kind ?? 'car', car.w, car.h, car.d)) {
+      const color = lit(p)
+      if (!p.wheel) {
+        body.part(p, 0, 0, 0, 180, color)
+        // the same lamps again, brighter and a hair in front of them, for when it brakes
+        if (p.lamp === 'tail') brakes.part(moved({ ...p, bare: true, lines: [] }, [0, -0.02, -0.02], 1.008), 0, 0, 0, 180, neon('#ff6a4c', 1.6))
+        continue
+      }
+      // a wheel turns about its middle, so it is drawn around that; the whole car is turned to face forward
+      const [mx, my, mz] = [p.x, p.y, p.z].map(([a, b]) => (a + b) / 2)
+      const name = `${Math.sign(mx)} ${Math.sign(mz)}`
+      const w = wheels.get(name) ?? { s: new Solid(), at: [-mx, my, -mz] as Corner }
+      wheels.set(name, w)
+      w.s.part(moved(p, [w.at[0], -w.at[1], w.at[2]]), 0, 0, 0, 180, color)
+    }
+    const shape = (s: Solid) => (s.build(faces, lines) as T.Mesh[]).map((m) => m.geometry)
+    return { body: shape(body), far: shape(distant), brakes: shape(brakes), wheels: [...wheels.values()].map((w) => ({ at: w.at, geometry: shape(w.s) })) }
+  })
   /** Whatever drives about, to be drawn by how far off it is. */
   const about = new Set<{ group: T.Group; seen: (far: number) => void }>()
   function rig(car: Car): Rig {
@@ -819,27 +875,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     const size = specOf(car)
     let own = rigs.get(look)
     if (!own) {
-      const [body, distant, brakes, wheels] = [new Solid(), new Solid(), new Solid(), new Map<string, { s: Solid; at: Corner }>()]
-      /** Whoever is at the wheel has the lights on after dark. */
-      const lit = (p: Part) => (p.lamp ? neon(p.lamp === 'head' ? '#fff1cf' : '#c4392f', p.lamp === 'head' ? 1.5 : 1.1) : bodyColor(p.tone, paintwork))
-      for (const p of onWheels(car.kind ?? 'car', car.w, car.h, car.d, true)) distant.part(p, 0, 0, 0, 180, lit(p))
-      for (const p of onWheels(car.kind ?? 'car', car.w, car.h, car.d)) {
-        const color = lit(p)
-        if (!p.wheel) {
-          body.part(p, 0, 0, 0, 180, color)
-          // the same lamps again, brighter and a hair in front of them, for when it brakes
-          if (p.lamp === 'tail') brakes.part(moved({ ...p, bare: true, lines: [] }, [0, -0.02, -0.02], 1.008), 0, 0, 0, 180, neon('#ff6a4c', 1.6))
-          continue
-        }
-        // a wheel turns about its middle, so it is drawn around that; the whole car is turned to face forward
-        const [mx, my, mz] = [p.x, p.y, p.z].map(([a, b]) => (a + b) / 2)
-        const name = `${Math.sign(mx)} ${Math.sign(mz)}`
-        const w = wheels.get(name) ?? { s: new Solid(), at: [-mx, my, -mz] as Corner }
-        wheels.set(name, w)
-        w.s.part(moved(p, [w.at[0], -w.at[1], w.at[2]]), 0, 0, 0, 180, color)
-      }
-      const shape = (s: Solid) => (s.build(faces, lines) as T.Mesh[]).map((m) => m.geometry)
-      own = { body: shape(body), far: shape(distant), brakes: shape(brakes), wheels: [...wheels.values()].map((w) => ({ at: w.at, geometry: shape(w.s) })) }
+      const bare = framed(car), paint = (g: T.BufferGeometry[]) => coat(g, paintwork)
+      own = { body: paint(bare.body), far: paint(bare.far), brakes: bare.brakes, wheels: bare.wheels.map((w) => ({ at: w.at, geometry: paint(w.geometry) })) }
       rigs.set(look, own)
     }
     const drawn = ([solid, edges]: T.BufferGeometry[]) => {
@@ -1556,7 +1593,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     shiftLand(...by)
     for (const f of footings.values()) { f.root.position.x -= by[0]; f.root.position.z -= by[1]; f.root.updateMatrixWorld(true) }
     // it was for spots that are somewhere else now
-    if (coming) { coming = null; stale = true }
+    if (coming) { stale ||= !coming.on; coming = null }
     laid.x -= by[0]
     laid.z -= by[1]
     lattice.x -= by[0]
@@ -1681,7 +1718,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     land(x, z) {
       TRAFFIC.trafficTime.value = lightTime() / ROUND
       settleLand(x, z)
-      if (++turns % 20 === 0) color()
+      const from = landFrom()
+      if (!coming && color(from.x, from.y, performance.now() + 1, ++turns % 20 === 0)) wash()
       if (turns % 30 === 7) regrade()
     },
     cull(eyes, shells = false) {

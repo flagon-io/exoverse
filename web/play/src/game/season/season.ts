@@ -48,11 +48,13 @@ export function startSeason(scene: T.Object3D, hood: Neighborhood, monuments: Mo
   })
   let last: Point = [0, 0]
   let lying: Found[] = []
+  /** What has yet to be drawn. */
+  let due: Pick<Found, 'id' | 'at' | 'n'>[] = []
   let lamps: { root: T.Group; at: Point; tiles: string } | null = null
   let roof: ReturnType<typeof roofLights> | null = null
   let day = 0
   const noLamps = () => { lamps?.root.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.LineSegments) o.geometry.dispose() }); lamps?.root.removeFromParent(); lamps = null }
-  const clear = () => { for (const f of lying) f.dispose(); lying = [] }
+  const clear = () => { for (const f of lying) f.dispose(); lying = []; due = [] }
   function change(next: typeof is) {
     is = next
     clear()
@@ -65,18 +67,22 @@ export function startSeason(scene: T.Object3D, hood: Neighborhood, monuments: Mo
   /** Beside a street that everybody has on their map, and so in the same place for everybody. */
   function spread(x: number, z: number) {
     if (!is) return
-    const { season, of } = is
-    const { spots } = foundOf(story(), of, clock())
+    const { spots } = foundOf(story(), is.of, clock())
     const done = spots.length >= A_DAY
     const want = done ? new Map<string, { at: Point; n: number }>() : kerbs(hood, x, z, dayOf(clock()), { each: EACH, near: NEAR, off: 7 }, (id) => spots.includes(id) || !FOUND_AT.test(id))
     lying = lying.filter((f) => want.has(f.id) || (f.dispose(), false))
-    for (const [id, { at, n }] of want) {
-      if (lying.some((f) => f.id === id)) continue
-      const f: Found = { ...drawFind(season.find, n, season.lights?.[0] ?? '#ff7fa6'), id, at, n }
-      scene.add(f.root)
-      lying.push(f)
-    }
-    for (const f of lying) f.root.position.set(f.at[0], lift(...f.at) + Math.max(0, support(f.at[0], f.at[1], 2)), f.at[1])
+    due = [...want].filter(([id]) => !lying.some((f) => f.id === id)).map(([id, { at, n }]) => ({ id, at, n }))
+    lying.forEach(lay)
+  }
+  const lay = (f: Found) => f.root.position.set(f.at[0], lift(...f.at) + Math.max(0, support(f.at[0], f.at[1], 2)), f.at[1])
+  /** One at a time, as drawing all of a street's takes longer than a picture has. */
+  function come() {
+    const next = due.shift()
+    if (!next || !is) return
+    const f: Found = { ...drawFind(is.season.find, next.n, is.season.lights?.[0] ?? '#ff7fa6'), ...next }
+    scene.add(f.root)
+    lying.push(f)
+    lay(f)
   }
   function hang(x: number, z: number) {
     if (!is) return
@@ -128,7 +134,7 @@ export function startSeason(scene: T.Object3D, hood: Neighborhood, monuments: Mo
         if (now?.of !== is?.of) change(now)
         if (day !== dayOf(clock())) day = dayOf(clock()), clear()
         if (is && streets && story().begun) spread(about.x, about.z), hang(about.x, about.z)
-      }
+      } else come()
       for (const f of lying) f.tick(time, Math.hypot(f.at[0] - about.x, f.at[1] - about.z) < 7)
       roof?.tick(time, daylight().dark)
       if (is && about.y < 3000 && skyGoesOff(is.season, serverNow(), aheadHere()) && (wait -= seconds) < 0) wait = 0.25 + Math.random() * 0.9, show(about.x, about.z)
@@ -142,6 +148,7 @@ export function startSeason(scene: T.Object3D, hood: Neighborhood, monuments: Mo
       for (const f of lying) f.at = [f.at[0] - x, f.at[1] - z], f.root.position.x -= x, f.root.position.z -= z
       if (lamps) lamps.root.position.x -= x, lamps.root.position.z -= z, lamps.at = [NaN, NaN], lamps.tiles = ''
       works.shift([x, z])
+      due = []
       looked = 0
     },
     dispose() { change(null); works.dispose(); faces.dispose(); lines.dispose() },

@@ -75,12 +75,16 @@ const drawer = new Map<string, Cut>()
 let rough = false
 /** From how far away somebody thrifty makes do with less, in feet. */
 const AWAY = 20
+/** While nobody is made yet, and only what they will be made of is cut: for how long. */
+let early: { until: number; cuts: number } | null = null
+const ENOUGH = Symbol('enough'), ALL_CUT = Symbol('all cut')
 /** What was cut for this before, or else cuts it. */
 function pattern(name: string, light: boolean, draw: (c: Clay) => void, less = false): Cut {
   const key = light ? `${name}~` : less ? `${name}<` : name
   let cut = drawer.get(key)
   if (cut) drawer.delete(key)
   else {
+    if (early && early.cuts++ && performance.now() > early.until) throw ENOUGH
     const c = new Pattern()
     rough = light
     if (less) crudely(() => draw(c)); else draw(c)
@@ -884,6 +888,16 @@ function joined(figure: T.Object3D, root: T.Object3D, paint: T.Material): T.Skel
   return skeleton
 }
 
+/** Cuts what somebody will be made of, until then. Whether that was all of it: then they are made in a third of the time. */
+export function cutFor(until: number, ...who: Parameters<typeof buildPerson>) {
+  early = { until, cuts: 0 }
+  try { buildPerson(...who) } catch (e) {
+    if (e === ENOUGH) return false
+    if (e !== ALL_CUT) throw e
+  } finally { early = null }
+  return true
+}
+
 /** one: how someone looks, somebody from cast.ts, or a number from 0 to 1 for a stranger, who always looks the same under it. mood: if it isn't left to them. habit: what they do while they stand around. light: for far away, in one piece and with a face, knees and hands that stay as they are. thrifty: for a crowd in one room, with less of whatever nobody sees. */
 export function buildPerson(paper: string, one: number | Looks | Role = 0, mood?: Mood, does?: Habit, { light = false, thrifty = false, least = 0, lit: shine = false } = {}): Person {
   const role = typeof one === 'object' && 'looks' in one ? one : null
@@ -916,6 +930,7 @@ export function buildPerson(paper: string, one: number | Looks | Role = 0, mood?
   const made = [flesh, drawn, lines]
   /** Sews cuts together, in the colors of whoever it is for. */
   const sew = <O extends T.Object3D>(o: O, some: { cut: Cut; less?: Cut; at?: T.Matrix4 }[], faces: T.Material = flesh, shade = true): O => {
+    if (early) return o
     // whoever is thrifty has it twice, one after the other, and only one of them is ever drawn
     const cuts = thrifty ? [...some, ...some.map(({ cut, less = cut, at }) => ({ cut: less, at }))] : some
     const sum = (k: keyof Cut, all = cuts) => all.reduce((n, { cut }) => n + cut[k].length, 0)
@@ -1074,6 +1089,7 @@ export function buildPerson(paper: string, one: number | Looks | Role = 0, mood?
     // from behind there is no face to be seen
     if (thrifty) for (const o of head.children) if (o === moving.mesh || (o instanceof T.Mesh && o.material === drawn)) facing(o as T.Mesh, head)
   }
+  if (early) throw ALL_CUT
   sew(trunk, torso)
   trunk.name = 'trunk'
   const hem = w.skirt && !light ? flowing(trunk) : null

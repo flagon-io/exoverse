@@ -1,7 +1,7 @@
 import { Color } from 'three'
 import { expect, it } from 'vitest'
 import type { Point } from '@/rules/home/plan'
-import { Solid } from './solid'
+import { coated, facesOf, neon, PRIMER, Solid } from './solid'
 
 const C = new Color('#fff')
 const square: Point[] = [[0, 0], [4, 0], [4, 4], [0, 4]]
@@ -22,3 +22,15 @@ for (const [name, outline] of [['one way', square], ['the other way', [...square
     }
   })
 }
+
+it('paints over a shape in primer as if it had been drawn in that color', () => {
+  const [paint, lamp] = [new Color('#4f8fc4'), neon('#fff1cf', 1.5)]
+  const drawn = (color: Color) => { const s = new Solid(); s.prism(square, 0, 4, color); s.prism(square, 5, 6, lamp); s.prism(square, 7, 8, C, color); return facesOf(s.arrays()) }
+  const [bare, want] = [drawn(PRIMER), drawn(paint)]
+  const got = coated(bare, paint)
+  for (const name of ['position', 'normal', 'color']) expect([...got.getAttribute(name).array]).toEqual([...want.getAttribute(name).array])
+  // what was there stays in primer, for the next color, and what has none needs no second copy
+  expect(bare.getAttribute('color').array).toContain(-1)
+  const plain = drawn(lamp)
+  expect(coated(plain, paint)).toBe(plain)
+})

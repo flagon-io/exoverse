@@ -268,6 +268,8 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const cab = buildCab(paper)
   const sky = buildSky()
   const sound = startSound()
+  // it takes as long as five pictures, so behind the curtain if the browser allows it by now, and not with the first step
+  if (navigator.userActivation?.hasBeenActive) sound.wake()
   hearWith(sound)
   const perks = startPerks(true)
   uploadBy((t) => v.renderer.initTexture(t), v.renderer.extensions.has('EXT_texture_compression_bptc') ? 'bc7' : v.renderer.extensions.has('WEBGL_compressed_texture_astc') ? 'astc' : undefined)

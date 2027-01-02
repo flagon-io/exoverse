@@ -417,6 +417,18 @@ function colored(colors: Float32Array, codes: Float32Array) {
   }
   return all
 }
+/** What is painted over later, in a shape that comes in many colors. No color is less than nothing. */
+export const PRIMER = new T.Color(-1, -1, -1)
+/** The same shape with a coat of paint. All but its colors is shared with the one it is of, which takes a fraction of the time that drawing it again does. */
+export function coated(of: T.BufferGeometry, paint: T.Color) {
+  const g = new T.BufferGeometry().setIndex(of.index)
+  for (const [name, list] of Object.entries(of.attributes)) g.setAttribute(name, list)
+  const own = of.getAttribute('color') as T.BufferAttribute, colors = (own.array as Float32Array).slice()
+  if (!colors.includes(PRIMER.r)) return of
+  for (let i = 0; i < colors.length; i += own.itemSize) if (colors[i] === PRIMER.r) colors[i] = paint.r, colors[i + 1] = paint.g, colors[i + 2] = paint.b
+  Object.assign(g, { groups: of.groups, userData: of.userData, drawRange: { ...of.drawRange } })
+  return g.setAttribute('color', new T.BufferAttribute(colors, own.itemSize))
+}
 /** footed: for materials that know what a foot is. A thing that is built goes up and down in one piece, unless it says otherwise; 'each' is for a piece of the map, where whatever has no foot lies on the land. */
 export function meshOf(all: Mesh, faces: T.Material, lines: T.Material, footed: boolean | 'each' = false) {
   const { edges, feet, edgeFeet } = all

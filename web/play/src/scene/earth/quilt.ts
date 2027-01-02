@@ -457,10 +457,23 @@ export function startQuilt() {
   let known = 1
   let reach = 0
   let [houses, sharp] = [HOUSES, SHARP]
+  /** How high each corner of a square is over the sea. It is asked for a hundred times over, and never changes. */
+  const highs = new WeakMap<T.BufferGeometry, Float64Array>()
+  function highsOf(p: Patch) {
+    const { geometry } = p.mesh!
+    let own = highs.get(geometry)
+    if (!own) {
+      const all = geometry.getAttribute('position').array, [mx, my, mz] = p.middle
+      own = new Float64Array(all.length / 3)
+      for (let n = 0, k = 0; n < own.length; n++, k += 3) { const x = all[k] + mx, y = all[k + 1] + my, z = all[k + 2] + mz; own[n] = Math.sqrt(x * x + y * y + z * z) - RADIUS }
+      highs.set(geometry, own)
+    }
+    return own
+  }
   /** How high the land is on a square, at a part of its width and height. */
   function highOn(p: Patch, u: number, w: number) {
-    const all = p.mesh!.geometry.getAttribute('position').array
-    const at = (i: number, j: number) => { const k = ((j + 1) * (CUTS + 3) + i + 1) * 3; return Math.hypot(all[k] + p.middle[0], all[k + 1] + p.middle[1], all[k + 2] + p.middle[2]) - RADIUS }
+    const all = highsOf(p)
+    const at = (i: number, j: number) => all[(j + 1) * (CUTS + 3) + i + 1]
     const [a, b] = [u * CUTS, w * CUTS]
     const [i, j] = [Math.min(CUTS - 1, Math.floor(a)), Math.min(CUTS - 1, Math.floor(b))]
     const [f, g] = [a - i, b - j]

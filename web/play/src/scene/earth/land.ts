@@ -179,23 +179,50 @@ export function slope(x: number, z: number): [number, number] {
   const r = 12
   return [(landAt(x + r, z) - landAt(x - r, z)) / (2 * r), (landAt(x, z + r) - landAt(x, z - r)) / (2 * r)]
 }
+/** By how many heights land that begins there has moved on from what lies there now, or null where the two don't meet. */
+export function movedOn(x: number, z: number): [di: number, dj: number] | null {
+  const [u, v] = [(x - start.x) / CELL, (z - start.y) / CELL], by: [number, number] = [Math.round(u), Math.round(v)]
+  return Math.hypot(u - by[0], v - by[1]) < 0.01 ? by : null
+}
+/** Moves a whole table over by some columns and rows, in place: another one of that size takes longer to come by than to fill. */
+function moveOver(list: Float32Array | Uint8Array, di: number, dj: number) {
+  const [i0, i1] = [Math.max(0, -di), Math.min(ACROSS, ACROSS - di)], [j0, j1] = [Math.max(0, -dj), Math.min(ACROSS, ACROSS - dj)]
+  if (i1 <= i0) return
+  // no row is written over before it has moved
+  const row = (j: number) => list.copyWithin(j * ACROSS + i0, (j + dj) * ACROSS + i0 + di, (j + dj) * ACROSS + i1 + di)
+  if (dj >= 0) for (let j = j0; j < j1; j++) row(j)
+  else for (let j = j1 - 1; j >= j0; j--) row(j)
+}
 /** Lays the land anew around a spot. */
 export function layLand(x: number, z: number, height: (x: number, z: number) => number, same = false, /** Lets it sink or rise to where it should be, for whoever is watching. */ glide = false, /** Where it is there at once all the same, as something new stands on it. */ once?: (x: number, z: number) => boolean) {
   // what was there before only moves over, as long as it is the same land
   const [u, v] = [(x - start.x) / CELL, (z - start.y) / CELL]
   const [di, dj] = [Math.round(u), Math.round(v)]
   const fits = Math.hypot(u - di, v - dj) < 0.01
-  const seen = glide && fits ? heights.slice() : null
-  if (gliding) heights.set(gliding.to)
-  gliding = null
-  const keep = same && fits ? heights.slice() : null
-  const slopes = fits && Math.abs(di) < ACROSS / 4 && Math.abs(dj) < ACROSS / 4 ? steeps.slice() : null
+  /** It only moves on: all that both have in common stays, whatever still sinks or rises goes on doing so, and only the edge is new. */
+  const on = same && fits
+  const seen = glide && fits && !on ? heights.slice() : null
+  if (gliding && !(on && glide)) { heights.set(gliding.to); gliding = null }
+  // from where to where a row has any of what was there, which is the same for all of them
+  const [i0, i1] = [Math.max(0, -di), Math.max(Math.max(0, -di), Math.min(ACROSS, ACROSS - di))]
+  const moves = fits && Math.abs(di) < ACROSS / 4 && Math.abs(dj) < ACROSS / 4
+  const lists = on ? [heights, ...(gliding ? [gliding.from, gliding.to] : [])] : [heights]
   start.set(x, z)
-  for (let j = 0; j < ACROSS; j++)
+  if (on) for (const list of lists) moveOver(list, di, dj)
+  for (let j = 0; j < ACROSS; j++) {
+    const known = on && j + dj >= 0 && j + dj < ACROSS && i1 > i0
     for (let i = 0; i < ACROSS; i++) {
-      const a = i + di, b = j + dj
-      heights[j * ACROSS + i] = keep && a >= 0 && b >= 0 && a < ACROSS && b < ACROSS ? keep[b * ACROSS + a] : height(x + i * CELL, z + j * CELL)
+      if (known && i === i0) i = i1
+      if (i >= ACROSS) break
+      const high = height(x + i * CELL, z + j * CELL)
+      for (const list of lists) list[j * ACROSS + i] = high
     }
+  }
+  if (gliding) {
+    const [a, b, c, d] = gliding.box
+    const box: Box = [Math.max(0, a - di), Math.max(0, b - dj), Math.min(ACROSS - 1, c - di), Math.min(ACROSS - 1, d - dj)]
+    gliding = box[0] > box[2] || box[1] > box[3] ? null : { ...gliding, box }
+  }
   if (seen) {
     const to = heights.slice()
     let most = 0
@@ -215,24 +242,37 @@ export function layLand(x: number, z: number, height: (x: number, z: number) => 
     if (most > 0.02) gliding = { from: heights.slice(), to, at: 0, box }
     else heights.set(to)
   }
-  if (!slopes) return send(ALL)
-  // they only color it: those that are known move over, the edge is new, and all of them are looked at again in the next pictures
-  for (let j = 0; j < ACROSS; j++) for (let i = 0; i < ACROSS; i++) {
-    const a = i + di, b = j + dj
-    if (a >= 0 && b >= 0 && a < ACROSS && b < ACROSS) steeps[j * ACROSS + i] = slopes[b * ACROSS + a]
+  if (!moves) return send(ALL)
+  // they only color it: those that are known move over, the edge takes what is next to it, and all of them are looked at again in the next pictures
+  moveOver(steeps, di, dj)
+  for (let j = 0; j < ACROSS; j++) {
+    const row = Math.max(Math.max(0, -dj), Math.min(Math.min(ACROSS, ACROSS - dj) - 1, j)), k = j * ACROSS
+    if (row !== j) steeps.copyWithin(k, row * ACROSS, (row + 1) * ACROSS)
+    if (i0) steeps.fill(steeps[k + i0], k, k + i0)
+    if (i1 < ACROSS) steeps.fill(steeps[k + i1 - 1], k + i1, k + ACROSS)
   }
+  edges = []
   for (const [n, whole] of [[di, (from: number, to: number): Box => [from, 0, to, ACROSS - 1]], [dj, (from: number, to: number): Box => [0, from, ACROSS - 1, to]]] as const)
-    if (n) steepsIn(steeps, heights, ACROSS, ACROSS, n > 0 ? whole(ACROSS - n - 1, ACROSS - 1) : whole(0, -n), 2)
+    if (n) edges.push(n > 0 ? whole(ACROSS - n - 1, ACROSS - 1) : whole(0, -n))
   send(ALL, false)
   sendSlopes()
   unsure = 0
 }
 /** From which row on the slopes are still those of the land before. */
 let unsure = ACROSS
+/** And what is new, which comes first. */
+let edges: Box[] = []
 /** Looks at some more of them. */
 function resteep() {
   if (unsure >= ACROSS) return
-  for (const began = performance.now(); unsure < ACROSS && performance.now() - began < 1; unsure++) steepsIn(steeps, heights, ACROSS, ACROSS, [0, unsure, ACROSS - 1, unsure], 2)
+  const began = performance.now()
+  while (edges.length && performance.now() - began < 1) {
+    const e = edges[0]
+    steepsIn(steeps, heights, ACROSS, ACROSS, [e[0], e[1], e[2], e[1]], 2)
+    if (++e[1] > e[3]) edges.shift()
+    if (!edges.length) return sendSlopes()
+  }
+  for (; !edges.length && unsure < ACROSS && performance.now() - began < 1; unsure++) steepsIn(steeps, heights, ACROSS, ACROSS, [0, unsure, ACROSS - 1, unsure], 2)
   if (unsure < ACROSS) return
   sendSlopes()
 }

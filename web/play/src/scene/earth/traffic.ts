@@ -7,7 +7,7 @@ import { go, type Goer, type Halt, setOff, somewhere, type Thing, turnBack } fro
 import { air, deckOver, footing, movingWalk } from '@/rules/play/walk'
 import { aLine, type Balloon, balloon } from '@/scene/people/bubble'
 import type { Neighborhood, Rig } from './neighborhood'
-import { buildPerson, type Person } from '@/scene/people/person'
+import { buildPerson, cutFor, type Person } from '@/scene/people/person'
 
 const DRIVERS = 14
 const WALKERS = 10
@@ -68,8 +68,11 @@ export function startTraffic(scene: Scene, hood: Neighborhood, paper: string, in
     const near = (at: Point, c: { at: Point }) => Math.abs(at[0] + c.at[0] - me.x) < GONE + 300 && Math.abs(at[1] + c.at[1] - me.z) < GONE + 300
     return (halts = charts.flatMap((c) => c.crossings.flatMap((o, i) => (near(o.at, c) ? o.arms.map((a, k): Halt => ({ ...a, id: `${c.name} ${Math.round(o.at[0])} ${i} ${k}`, at: [a.at[0] + c.at[0], a.at[1] + c.at[1]], mid: [o.at[0] + c.at[0], o.at[1] + c.at[1]] })) : []))))
   }
+  /** Who comes next, and whether all they are made of is cut. */
+  let [next, ready] = [roll(), false]
   function join(g: Goer) {
-    const person = buildPerson(paper, roll())
+    const person = buildPerson(paper, next)
+    ;[next, ready] = [roll(), false]
     scene.add(person.root)
     walkers.push({ g, person, left: 2, age: 0, yaw: g.yaw, high: 0, back: 0, owed: 0, still: 99 })
   }
@@ -99,6 +102,7 @@ export function startTraffic(scene: Scene, hood: Neighborhood, paper: string, in
   function fill(me: Player, first: boolean) {
     const person = walkers.length < WALKERS && (drivers.length >= DRIVERS || roll() < 0.5)
     if (!person && drivers.length >= DRIVERS) return
+    if (person && !first && !ready) return
     const pieces = hood.charts().map((c) => c.roads)
     const from = somewhere(pieces, [me.x, me.z], first ? 120 : person ? 300 : NEAR, person ? 900 : FAR, person, roll)
     const g = from && setOff(pieces, from, person, roll)
@@ -114,6 +118,7 @@ export function startTraffic(scene: Scene, hood: Neighborhood, paper: string, in
   let since = 0
   return {
     tick(me, seconds) {
+      if (!ready && !(first > 0)) ready = cutFor(performance.now() + 0.7, paper, next)
       wait -= seconds
       since += seconds
       if (first > 0 || wait < 0) {
