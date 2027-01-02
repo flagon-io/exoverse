@@ -12,7 +12,9 @@ import { note } from '@/state/game'
 import { did, story } from '@/state/story'
 import type { Solid } from '@/engine/paint/solid'
 import { bar, ring, thing } from '@/scene/space/surface'
-import { board, lit, type Maker, pick } from './towns'
+import { type Draw, letter, Pile, posed, troupe } from '@/scene/kit/kit'
+import { board, lit, type Maker, pick, type Stage } from './towns'
+import { liner } from './layover/layoverparts'
 
 const paint = (c: string) => new T.Color(c)
 const say = (text: string) => note(text, 'space')
@@ -112,7 +114,29 @@ const remains = () => [
 const TOWELS = ['A warm towel. It has your name on it, and tomorrow’s date', '“Did you enjoy your stay?” it asks. You say yes. It cries a little', 'A towel, and a mint. The mint is from 1962. It is fine', '“We have kept your table,” it says. “All nine years. Or 317, the clocks don’t agree”', 'It folds the towel into a swan, and then you into a chair']
 const AWAY = ['“This will need form nine,” it says, in several places at once', 'It is spotless, all eleven pieces of it', '“But the floor,” says the largest part of it', 'Something rolls away, and polishes a bit of carpet on its way']
 
-export const weekend: Maker = (s, { leave, sound, eyes, who, to }) => {
+/** All of her, for whoever only looks: still under way, with her lights on and a good part of the pool following behind. */
+function adrift(s: Stage) {
+  const ship = liner()
+  const all = new T.Group()
+  new Pile().put(ship.body).build(all, { near: [120, 420] }); new Pile().put(ship.lamps).build(all, { lit: true })
+  letter(all, ([-1, 1] as const).map((k) => ({ text: 'THE LONG WEEKEND', high: 9, ink: '#1f4a5c', at: [-62 * k, 6.4, 17.8 * k], turn: k > 0 ? 0 : Math.PI })))
+  s.root.add(all)
+  const chair: Draw = (q) => { q.prism(rect(-1.3, -3, 2.6, 4), 1, 1.3, RED); q.triangles([[-1.3, 1.3, 1], [1.3, 1.3, 1], [1.3, 3.2, 3], [-1.3, 1.3, 1], [1.3, 3.2, 3], [-1.3, 3.2, 3]], RED); for (const x of [-1.2, 1.2]) for (const z of [-2.8, 0.8]) bar(q, [x, 0, z], [x, 1, z], 0.2, WOOD) }
+  const buoy: Draw = (q) => { for (let i = 0; i < 8; i++) q.add(new T.TorusGeometry(2, 0.7, 8, 5, Math.PI / 4).rotateZ((i * Math.PI) / 4), i % 2 ? RED : WHITE, 60) }
+  const ball: Draw = (q) => { for (let i = 0; i < 6; i++) q.add(new T.SphereGeometry(2.2, 4, 10, (i * Math.PI) / 3, Math.PI / 3), [RED, WHITE, GOLD][i % 3], 60) }
+  const suitcase: Draw = (q) => { q.prism(rect(-2, -0.8, 4, 1.6), 0, 3, TEAL); bar(q, [-0.6, 3.3, 0], [0.6, 3.3, 0], 0.24, INK) }
+  const live = troupe(s.root, 26)
+  const poses = [chair, buoy, ball, suitcase, (q: Solid) => { for (let i = 0; i < 3; i++) q.prism(rect(-0.8, -0.5, 1.6, 1), i * 0.2, i * 0.2 + 0.18, i % 2 ? PINK : WHITE) }].map((d) => posed(d))
+  const lost = Array.from({ length: 26 }, (_, i) => ({ i: live.add(poses[i % 5]), x: -104 - i * 7 - ((i * 37) % 11), y: 8 + ((i * 29) % 50) - 14, z: ((i * 53) % 84) - 42, beat: i * 1.7 }))
+  live.build()
+  s.turns.push((_, t) => {
+    all.position.y = Math.sin(t * 0.3) * 1.6; all.rotation.set(Math.sin(t * 0.22) * 0.02, 0, 0.03 + Math.sin(t * 0.17) * 0.012)
+    for (const o of lost) live.set(o.i, o.x + Math.sin(t * 0.1 + o.beat) * 5, o.y + Math.sin(t * 0.16 + o.beat) * 4, o.z, t * 0.14 + o.beat, 1, 0, t * 0.11 + o.beat, o.beat)
+    live.moved()
+  })
+}
+export const weekend: Maker = (s, { leave, sound, eyes, who, to, watched }) => {
+  if (watched) return adrift(s)
   s.roof(H)
   const ship = derelict(who + 29)
   const bridge = ship.rooms.find((r) => r.kind === 'bridge')!
