@@ -56,7 +56,11 @@ try {
   // FLY=<feet a second>,<feet up>: without a ship, which is for hosts only. AT_HOME=1: where the account begins
   const [fast, up] = (process.env.FLY ?? '').split(',').map(Number)
   if (fast) { w.ghost = fast; w.w.y = up }
-  const begin = process.env.AT_HOME ? `delete localStorage['house:walker'];` : `localStorage['house:walker']=${JSON.stringify(JSON.stringify(w))};`
+  // DRIVE=<feet to the left of the line>: at the wheel of the car that everybody has. Where it was left is only kept in the tab
+  const aside = +(process.env.DRIVE ?? NaN), car = 'own perennial'
+  if (aside === aside) { w.at.x -= Math.cos(w.yaw) * aside; w.at.z += Math.sin(w.yaw) * aside; w.seat = car }
+  const cars = aside === aside ? `sessionStorage['house:cars']=${JSON.stringify(JSON.stringify({ [car]: { at: w.at, y: 0, yaw: w.yaw } }))};` : ''
+  const begin = process.env.AT_HOME ? `delete localStorage['house:walker'];` : `${cars} localStorage['house:walker']=${JSON.stringify(JSON.stringify(w))};`
   await js(`${begin} localStorage['house:times']=JSON.stringify({'house:walker':Date.now()+1e7}); localStorage['house:wishes']=JSON.stringify({...JSON.parse(localStorage['house:wishes']??'{}'),hours:'day',weather:'clear',sharp:true,god:${!!fast}}); sessionStorage['house:mode']='"walk"'`)
   await go('/')
   for (let i = 0; i < 60; i++) { await sleep(1); if (await js(`return !!(probe_.last && probe_.count > 100)`)) break }
@@ -143,10 +147,10 @@ try {
     const at = await js(`const t = performance.now(); (function marker_() { while (performance.now() - t < 20); })(); probe_.frames = []; probe_.ends = []; probe_.on = true; return t`)
     // on foot it looks much the same in the numbers
     if (fast && await js(`return probe_.last.camera.position.y`) < up) throw new Error('it does not fly: is the account a host?')
-    if (!fast) await press('keyDown', 'ShiftLeft', 'Shift', 16); await press('keyDown', 'KeyW', 'w', 87)
-    // FILM=1: a picture of the page every second as well, to look at. That takes time of its own, so nothing is measured then
+    if (!fast && !cars) await press('keyDown', 'ShiftLeft', 'Shift', 16); await press('keyDown', 'KeyW', 'w', 87)
+    // FILM=<seconds between them>: pictures of the page as well, to look at. That takes time of its own, so nothing is measured then
     if (!process.env.FILM) await sleep(+process.env.HITCHES)
-    else for (let n = 0; n < +process.env.HITCHES; n++) { const { data } = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); writeFileSync(join(out, `film-${String(n).padStart(2, '0')}.jpg`), Buffer.from(data, 'base64')); await sleep(1) }
+    else for (let n = 0; n < +process.env.HITCHES; n++) { const { data } = await cdp('Page.captureScreenshot', { format: 'jpeg', quality: 80 }); writeFileSync(join(out, `film-${String(n).padStart(2, '0')}.jpg`), Buffer.from(data, 'base64')); await sleep(+process.env.FILM) }
     await press('keyUp', 'KeyW', 'w', 87); await press('keyUp', 'ShiftLeft', 'Shift', 16)
     const pictures = await js(`probe_.on = false; return probe_.frames.map((f) => [f[3], f[0], f[1], f[2]])`)
     const s1 = await snap([gpu, pages]); answer.others = +((s1.others - s0.others) / (s1.at3 - s0.at3) - mine(s1, s0) / (s1.at - s0.at)).toFixed(1)

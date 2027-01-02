@@ -554,7 +554,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     }
   }
   /** The corners of the land that a tile lies on, with some around it. */
-  function under(e: number, s: number): Lattice & { held: Uint8Array; i: number; j: number } {
+  async function under(e: number, s: number, off = () => false): Promise<(Lattice & { held: Uint8Array; i: number; j: number }) | null> {
     const [x, z] = place(e, s)
     const all = [[0, 0], east, south, [east[0] + south[0], east[1] + south[1]]]
     const [x0, x1, z0, z1] = [Math.min(...all.map((p) => p[0])), Math.max(...all.map((p) => p[0])), Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))]
@@ -563,11 +563,17 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     const [ox, oz] = [lattice.x + i * CELL, lattice.z + j * CELL]
     const high = new Float32Array(across * down)
     const held = new Uint8Array(across * down)
-    const plain = plainOver(grounds().filter((f) => Math.hypot(f.x - ox - (across * CELL) / 2, f.z - oz - (down * CELL) / 2) < f.half + f.deep + wayTo(f) + (across + down) * CELL * 0.5))
-    for (let n = 0; n < high.length; n++) {
-      const { h, sure } = plain(ox + (n % across) * CELL, oz + Math.floor(n / across) * CELL)
-      high[n] = h
-      held[n] = +sure
+    // a few rows at a time. All of it may have moved in between, and the lattice along with it, so where it lies is asked anew
+    for (let row = 0; row < down;) {
+      if (row) await pause()
+      if (off()) return null
+      const [x0, z0] = [lattice.x + i * CELL, lattice.z + j * CELL]
+      const plain = plainOver(grounds().filter((f) => Math.hypot(f.x - x0 - (across * CELL) / 2, f.z - z0 - (down * CELL) / 2) < f.half + f.deep + wayTo(f) + (across + down) * CELL * 0.5))
+      for (const began = performance.now(); row < down && performance.now() - began < 1.5; row++) for (let k = 0, n = row * across; k < across; k++, n++) {
+        const { h, sure } = plain(x0 + k * CELL, z0 + row * CELL)
+        high[n] = h
+        held[n] = +sure
+      }
     }
     const p = pieces.get(`${Math.floor((e + 0.5) / PIECE)} ${Math.floor((s + 0.5) / PIECE)}`)
     return { at: [ox - x, oz - z], across, down, high, held, i, j, ...((!p || p === 'coming' || fromSpace.has(p)) && { guess: true as const }), ...((!p || p === 'coming' || rough_.has(p)) && { early: true as const }) }
@@ -641,7 +647,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
       if (!color(x0, z0, began + 1.5)) return
       const at = coming
       coming = null
-      putDown(at.x, at.z, x0, z0, (a, b) => high[Math.round((b - z0) / CELL) * ACROSS + Math.round((a - x0) / CELL)], !!at.on, flat, houses)
+      putDown(at.x, at.z, x0, z0, high, !!at.on, flat, houses)
       return
     }
     const [u, v] = over(x, z)
@@ -685,7 +691,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
     if (slowly) { coming = { x, z, x0, z0, flat, houses, height, high: new Float32Array(ACROSS * ACROSS), row: 0, on, again: [] }; return }
     putDown(x, z, x0, z0, height, same, flat, houses)
   }
-  function putDown(x: number, z: number, x0: number, z0: number, height: (x: number, z: number) => number, same: boolean, flat: Flat[], houses: Flat[]) {
+  function putDown(x: number, z: number, x0: number, z0: number, height: Parameters<typeof layLand>[2], same: boolean, flat: Flat[], houses: Flat[]) {
     Object.assign(laid, { x, z })
     layLand(x0, z0, height, same, !fresh_ && !travelling(), newly([...flat, ...houses], true))
     wash()
@@ -1002,10 +1008,11 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
   const standsAt = (x: number, z: number) => { const [e, s] = over(x, z); const t = tiles.get(nameOf(Math.floor(e), Math.floor(s))); return !!t && t !== 'coming' && (!staged || t.shown > 0) }
   /** Where somebody was last, so that the tiles around them are drawn before the others. */
   let seen: Point = [0, 0]
-  const draw = (e: number, s: number, map: WorldTile, stop?: AbortSignal) => {
+  const draw = async (e: number, s: number, map: WorldTile, stop?: AbortSignal) => {
     const far = () => { const [u, v] = over(...seen); return Math.hypot(Math.max(e - u, 0, u - e - 1), Math.max(s - v, 0, v - s - 1)) }
     const by = groundOf(e, s)
-    const land = grid ? under(e, s) : null
+    const land = grid ? await under(e, s, () => gone || !!stop?.aborted) : null
+    if (gone || stop?.aborted) return
     return sketcher.draw({ e, s, map, theme, yard: yardOn(e, s), mine: me()?.id, lattice: latticeOn(e, s), land }, far, stop).then((drawn) => ({ ...drawn, by, worked: drawn.grade && land && { much: drawn.grade.much, rise: drawn.grade.level.map((h, k) => h - land.high[k]), high: land.high, held: land.held, i: land.i, j: land.j, across: land.across, down: land.down } })).catch((error: Error) => void (!stop?.aborted && console.error(`Tile ${nameOf(e, s)} could not be drawn:`, error.message)))
   }
   const latticeOn = (e: number, s: number): Point => { const [x, z] = place(e, s); return [lattice.x - x, lattice.z - z] }
@@ -1770,7 +1777,8 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
         }
         for (const [m] of t.pairs) {
           const { center, radius } = (m as T.Mesh).geometry.boundingSphere!
-          const off = Math.hypot(cx - hx + center.x - x, bulk.center.y + center.y - eyes.position.y, cz - hz + center.z - z) - radius
+          const [u, w, v] = [cx - hx + center.x - x, bulk.center.y + center.y - eyes.position.y, cz - hz + center.z - z]
+          const off = Math.sqrt(u * u + w * w + v * v) - radius
           m.userData.far = off > quality.sparse - (m.userData.far ? 20 : 0)
         }
       }

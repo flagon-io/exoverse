@@ -49,15 +49,19 @@ const CELL = 48
 const ROOM = 5
 /** Looks things up by the piece of ground they are on, since nobody bumps into what is in another room. */
 function pieces(solids: Solid[], size: number, room: number) {
-  const cells = new Map<string, Solid[]>()
-  for (const s of solids)
-    for (let i = Math.floor((s.x0 - room) / size); i <= Math.floor((s.x1 + room) / size); i++)
-      for (let j = Math.floor((s.z0 - room) / size); j <= Math.floor((s.z1 + room) / size); j++) {
-        const cell = cells.get(`${i} ${j}`)
-        if (cell) cell.push(s)
-        else cells.set(`${i} ${j}`, [s])
-      }
-  return (x: number, z: number) => cells.get(`${Math.floor(x / size)} ${Math.floor(z / size)}`)
+  // a table and no names for its cells: it is asked hundreds of times in a picture, and mostly about somewhere else
+  const boxes = solids.map((s) => [s.x0 - room, s.z0 - room, s.x1 + room, s.z1 + room].map((v) => Math.floor(v / size)))
+  const [i0, j0, i1, j1] = boxes.reduce(([a, b, c, d], [i, j, k, l]) => [Math.min(a, i), Math.min(b, j), Math.max(c, k), Math.max(d, l)], [Infinity, Infinity, -Infinity, -Infinity])
+  const wide = i1 - i0 + 1
+  const cells: (Solid[] | undefined)[] = []
+  solids.forEach((s, n) => {
+    const [a, b, c, d] = boxes[n]
+    for (let j = b; j <= d; j++) for (let i = a; i <= c; i++) (cells[(j - j0) * wide + i - i0] ??= []).push(s)
+  })
+  return (x: number, z: number) => {
+    const i = Math.floor(x / size), j = Math.floor(z / size)
+    return i < i0 || j < j0 || i > i1 || j > j1 ? undefined : cells[(j - j0) * wide + i - i0]
+  }
 }
 /** The walls under the slopes of a roof, whose tops climb along with it: in short pieces, each as high as it is there. */
 const gables = (house: House) => house.GABLES.flatMap(([line]) => line.slice(1).flatMap((b, i) => {

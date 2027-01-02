@@ -186,9 +186,23 @@ In milliseconds, before and after, two runs each in turns, at 3440 by 1440 with 
 | 1,000 feet a second over a city, the usual picture | 16.8, 15.9 | 15.1, 11.9 |
 | The slowest one in a hundred | 94, 83 | 42, 31 |
 
-**What still takes long:** the first sound (30 to 60 ms, once), laying the land anew (17 to 20), and a new stranger or car (14 to 18).
+**Driving and walking** hitched for what comes along with a new piece of a town. Now it comes a piece at a time:
 
-To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. `AT_HOME=1` begins at home, and `FLY=150,14` goes 150 feet a second, 14 feet up, which only a host may do. Each run says how many processors other programs kept busy (`others`) and how long the same sum took before and after it (`yard`): with more than 7 of them busy, a picture takes a quarter longer and more. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
+- **The land** is laid, colored and put under the houses in rows, a millisecond or so of each picture (`neighborhood.ts`, `land.ts`). What only moves on is moved, not built again.
+- **Strangers, finds and what the season brings** come one in a picture. The next walker is cut out ahead of time (`traffic.ts`, `person.ts`).
+- **A car is drawn once** for all its colors, and painted after that (`coated` in `solid.ts`).
+- **The sound wakes behind the curtain,** if somebody has clicked by then.
+
+| | Before | After |
+| --- | --- | --- |
+| Driving at 50 miles an hour, the usual picture | 10.1, 10.0, 10.1 | 6.7, 9.7, 10.8 |
+| The slowest one in a hundred | 23, 23, 23 | 14, 17, 22 |
+| Walking, the usual picture | 8.9, 8.0 | 7.0 |
+| The slowest one in a hundred | 23, 20 | 15 |
+
+**What still takes long:** the garbage collector high over a city (up to 29 ms), a drawing that comes back from the worker and is put up (about 10 each), new squares of the far land (4 to 9), and a shop (6). Ships and other indoors have not been measured.
+
+To look for the next one: `HITCHES=40` with `game.mjs` in `desktop/street-test/measure`, and `hitches.mjs`, which says what the slowest pictures were busy with. Where the page waits and the chip is idle, `TRACE=1` shows the other threads of Chrome. `AT_HOME=1` begins at home, and `FLY=150,14` goes 150 feet a second, 14 feet up, which only a host may do. `DRIVE=22` goes by car, 22 feet to the left of the line. `FILM=0.25` takes a picture of the page every quarter of a second instead, to look at. Each run says how many processors other programs kept busy (`others`) and how long the same sum took before and after it (`yard`): with more than 7 of them busy, a picture takes a quarter longer and more. What a call of WebGL costs there can be had with `getError` before and after it, as that waits for all that was asked before.
 
 **The ladder.** `LADDER` in `quality.ts` has six steps. A machine that is slow goes down one or two at a time until it is quick enough, remembers where that was, and tries the next one up now and then. Where nothing on it
 helps, the picture is not what is slow, and it goes back up. What goes first is what one sees least. Ink, paint and doors are on every step, and so are people, only fewer strangers of a crowd on the last three ([a crowd](#a-crowd)).

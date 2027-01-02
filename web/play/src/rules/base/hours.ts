@@ -8,6 +8,14 @@ const STEP = DAY / 288
 /** The moment to show at a place: now, or the closest one from noon to noon when the sun stands the way that was asked for. */
 export function moment(hours: Hours, now: number, lat: number, lon: number): number {
   if (hours === 'real') return now
+  // it is asked in every picture, and is the same for a whole day and some thousand feet around
+  ;[lat, lon] = [lat, lon].map((v) => Math.round(v * 100) / 100)
+  const name = `${hours} ${Math.floor(now / DAY + lon / 360)} ${lat} ${lon}`
+  if (last?.name !== name) last = { name, ms: sought(hours, now, lat, lon) }
+  return last.ms
+}
+let last: { name: string; ms: number } | null = null
+function sought(hours: Exclude<Hours, 'real'>, now: number, lat: number, lon: number): number {
   const high = (ms: number) => heightOf('sun', daysAt(ms), lat, lon)
   // from one midnight there to the next, by the sun
   const from = Math.floor(now / DAY + lon / 360) * DAY - (lon / 360) * DAY

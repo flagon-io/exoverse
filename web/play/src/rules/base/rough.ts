@@ -150,6 +150,13 @@ export function waysIn(b: Building, around: Around | undefined, roads: Road[]): 
 }
 type Box = [x0: number, z0: number, x1: number, z1: number]
 const boxOf = (line: Point[]): Box => line.reduce<Box>(([a, b, c, d], [x, z]) => [Math.min(a, x), Math.min(b, z), Math.max(c, x), Math.max(d, z)], [Infinity, Infinity, -Infinity, -Infinity])
+const lineOf = (line: Point[]) => ({ line, box: boxOf(line) })
+/** How far ahead a line is, without looking at each piece of one that lies to the side or behind. */
+function seenFrom({ line, box: [a, b, c, d] }: { line: Point[]; box: Box }, from: Point, out: Point) {
+  const x = (a + c) / 2 - from[0], z = (b + d) / 2 - from[1], w = (c - a) / 2, h = (d - b) / 2, [dx, dz] = out
+  if (Math.abs(x * dz - z * dx) > w * Math.abs(dz) + h * Math.abs(dx) + 0.1 || x * dx + z * dz + w * Math.abs(dx) + h * Math.abs(dz) < -0.1) return Infinity
+  return ahead(line, from, out)
+}
 /** Whether something may be as close as that at all. Most of a town is not, and its lines needn't be looked at. */
 const within = ([a, b, c, d]: Box, [x, z]: Point, far: number) => x >= a - far && z >= b - far && x <= c + far && z <= d + far
 export function rough(b: Building, roads: Road[], town_?: Around): Rough {
@@ -276,12 +283,12 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
     const with_ = (o: Building) => o === b || (!!row && Math.floor(o.id / 8) === Math.floor(b.id / 8))
     const SEEN = 900
     const by = <X>(list: X[], line: (o: X) => Point[]) => list.filter((o) => line(o).some(([x, z], i, q) => { const [u, v] = q[i - 1] ?? [x, z]; return Math.min(x, u) < mx + SEEN && Math.max(x, u) > mx - SEEN && Math.min(z, v) < mz + SEEN && Math.max(z, v) > mz - SEEN }))
-    const near = by((town_?.solid ?? []).filter((o) => !with_(o) && o.kind !== 'roof'), (o) => o.outline).map((o) => [...o.outline, o.outline[0]])
+    const near = by((town_?.solid ?? []).filter((o) => !with_(o) && o.kind !== 'roof'), (o) => o.outline).map((o) => lineOf([...o.outline, o.outline[0]]))
     const ways = by(roads.filter((r) => r.kind !== 'walk'), (r) => r.line)
-    const streets = ways.filter((r) => r.kind !== 'lane')
+    const streets = ways.filter((r) => r.kind !== 'lane').map((r) => ({ ...r, ...lineOf(r.line) }))
     const lanes = ways.filter((r) => r.kind === 'lane').map((r) => ({ ...r, box: boxOf(r.line) }))
     const lots = (town_?.lots ?? []).map((q) => ({ q, box: boxOf(q) }))
-    const wet = by(town_?.water ?? [], (q) => q)
+    const wet = by(town_?.water ?? [], (q) => q).map(lineOf)
     const facing = (s: Side, x: number, z: number) => { const [dx, dz] = [x - mx, z - mz]; return Math.max(0, (dx * s.out[0] + dz * s.out[1]) / (Math.hypot(dx, dz) || 1)) }
     /** The street that is nearest, which is what counts where nothing else is known. */
     const to = nearestRoad(streets, mx, mz) ?? nearestRoad(roads, mx, mz)
@@ -293,12 +300,12 @@ export function rough(b: Building, roads: Road[], town_?: Around): Rough {
       let sum = 0
       for (const k of [-0.32, 0, 0.32]) {
         const from: Point = [s.x + s.along[0] * s.long * k + s.out[0], s.z + s.along[1] * s.long * k + s.out[1]]
-        const wall = Math.min(...near.map((q) => ahead(q, from, s.out)))
-        const end = Math.min(SEEN, wall, ...wet.map((q) => ahead(q, from, s.out)))
+        const wall = Math.min(...near.map((q) => seenFrom(q, from, s.out)))
+        const end = Math.min(SEEN, wall, ...wet.map((q) => seenFrom(q, from, s.out)))
         const spots = [25, 45, 65, 90, 120, 160, 200].map((v): [number, Point] => [v, [from[0] + s.out[0] * v, from[1] + s.out[1] * v]]).filter(([v]) => v < end)
         const cars = Math.min(1, spots.filter(([, p]) => lots.some(({ q, box }) => within(box, p, 1) && inside(q, ...p)) || lanes.some((r) => r.aisle && within(r.box, p, 28) && off(r.line, ...p) < 28)).length / 3)
         const lane = spots.some(([v, p]) => v < 50 && lanes.some((r) => within(r.box, p, 16) && off(r.line, ...p) < 16))
-        const street = Math.max(0, ...streets.map((r) => { const v = ahead(r.line, from, s.out); return v < end ? (r.kind === 'main' ? 1 : 0.6) * (1 - v / SEEN / 1.4) : 0 }))
+        const street = Math.max(0, ...streets.map((r) => { const v = seenFrom(r, from, s.out); return v < end ? (r.kind === 'main' ? 1 : 0.6) * (1 - v / SEEN / 1.4) : 0 }))
         sum += (wall < 5 ? 0.02 : wall < 12 ? 0.04 : wall < 20 ? 0.1 : wall < 29 ? 0.4 : 1) * (0.3 + cars * 2.4 + street + (lane ? 0.15 : 0) + (to ? facing(s, to.x, to.z) * 0.25 : 0))
       }
       return Math.min(s.long, 70) * (sum + (!row && ledTo(s) ? 2 : 0))

@@ -483,11 +483,11 @@ export function startQuilt() {
   function bend(p: Patch, q: Patch) {
     const n = 2 ** (p.z - q.z)
     const was = p.mesh!.geometry.getAttribute('was') as T.BufferAttribute
-    const row = CUTS + 3
+    const row = CUTS + 3, own = highsOf(p)
     for (let j = 0; j < row; j++)
       for (let i = 0; i < row; i++) {
-        const [u, w] = [i, j].map((k) => Math.max(0, Math.min(1, (k - 1) / CUTS)))
-        was.setX(j * row + i, highOn(q, ((p.x % n) + u) / n, ((p.y % n) + w) / n) - highOn(p, u, w))
+        const a = Math.max(0, Math.min(CUTS, i - 1)), b = Math.max(0, Math.min(CUTS, j - 1))
+        was.setX(j * row + i, highOn(q, ((p.x % n) + a / CUTS) / n, ((p.y % n) + b / CUTS) / n) - own[(b + 1) * row + a + 1])
       }
     was.needsUpdate = true
   }
@@ -614,7 +614,7 @@ export function startQuilt() {
       const next: typeof shown = []
       const all = 2 ** TOP
       // from here, or from where one is in a moment, whichever is closer
-      const from = (p: Patch, t: number) => Math.hypot(p.middle[0] - eye[0] - pace[0] * t, p.middle[1] - eye[1] - pace[1] * t, p.middle[2] - eye[2] - pace[2] * t)
+      const from = (p: Patch, t: number) => { const x = p.middle[0] - eye[0] - pace[0] * t, y = p.middle[1] - eye[1] - pace[1] * t, z = p.middle[2] - eye[2] - pace[2] * t; return Math.sqrt(x * x + y * y + z * z) }
       const far = rush > 300 ? (p: Patch) => Math.min(from(p, 0), from(p, 0.8), from(p, 1.8)) : (p: Patch) => from(p, 0)
       const inView = (p: Patch) => {
         ball.center.set(p.middle[0] - eye[0], p.middle[1] - eye[1], p.middle[2] - eye[2]).multiplyScalar(scale).applyQuaternion(turn).add(at)

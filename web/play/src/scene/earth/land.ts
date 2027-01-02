@@ -194,7 +194,7 @@ function moveOver(list: Float32Array | Uint8Array, di: number, dj: number) {
   else for (let j = j1 - 1; j >= j0; j--) row(j)
 }
 /** Lays the land anew around a spot. */
-export function layLand(x: number, z: number, height: (x: number, z: number) => number, same = false, /** Lets it sink or rise to where it should be, for whoever is watching. */ glide = false, /** Where it is there at once all the same, as something new stands on it. */ once?: (x: number, z: number) => boolean) {
+export function layLand(x: number, z: number, /** Of a spot, or of all of them, where they have been worked out already. */ height: ((x: number, z: number) => number) | Float32Array, same = false, /** Lets it sink or rise to where it should be, for whoever is watching. */ glide = false, /** Where it is there at once all the same, as something new stands on it. */ once?: (x: number, z: number) => boolean) {
   // what was there before only moves over, as long as it is the same land
   const [u, v] = [(x - start.x) / CELL, (z - start.y) / CELL]
   const [di, dj] = [Math.round(u), Math.round(v)]
@@ -209,12 +209,13 @@ export function layLand(x: number, z: number, height: (x: number, z: number) => 
   const lists = on ? [heights, ...(gliding ? [gliding.from, gliding.to] : [])] : [heights]
   start.set(x, z)
   if (on) for (const list of lists) moveOver(list, di, dj)
-  for (let j = 0; j < ACROSS; j++) {
+  if (!on && typeof height !== 'function') heights.set(height)
+  else for (let j = 0; j < ACROSS; j++) {
     const known = on && j + dj >= 0 && j + dj < ACROSS && i1 > i0
     for (let i = 0; i < ACROSS; i++) {
       if (known && i === i0) i = i1
       if (i >= ACROSS) break
-      const high = height(x + i * CELL, z + j * CELL)
+      const high = typeof height === 'function' ? height(x + i * CELL, z + j * CELL) : height[j * ACROSS + i]
       for (const list of lists) list[j * ACROSS + i] = high
     }
   }
@@ -228,12 +229,9 @@ export function layLand(x: number, z: number, height: (x: number, z: number) => 
     let most = 0
     // only where it changes, which mostly is a street or two
     const box: Box = [ACROSS, ACROSS, 0, 0]
-    for (let j = 0; j < ACROSS; j++)
-      for (let i = 0; i < ACROSS; i++) {
-        const a = i + di, b = j + dj
-        if (a < 0 || b < 0 || a >= ACROSS || b >= ACROSS) continue
-        const k = j * ACROSS + i
-        const was = seen[b * ACROSS + a]
+    for (let j = Math.max(0, -dj); j < Math.min(ACROSS, ACROSS - dj); j++)
+      for (let i = i0, k = j * ACROSS + i0, n = (j + dj) * ACROSS + i0 + di; i < i1; i++, k++, n++) {
+        const was = seen[n]
         if (Math.abs(was - to[k]) < 0.02 || once?.(x + i * CELL, z + j * CELL)) continue
         most = Math.max(most, Math.abs(was - to[k]))
         heights[k] = was
