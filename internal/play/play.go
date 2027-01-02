@@ -314,16 +314,13 @@ type Whereabouts struct {
 	Spot *homes.Where `json:"spot,omitzero"`
 	// Out is what they are close to, off the earth.
 	Out string `json:"out,omitzero"`
-	// Place is the landmark they are at, or `visitors` for a Visitors' Bureau.
+	// Place is the landmark they are at.
 	Place string `json:"place,omitzero"`
 	// Home: they are at home, or were at the last mark.
 	Home bool `json:"home,omitzero"`
 	// Apart: so close that one would see them, but in another copy of the place.
 	Apart bool `json:"apart,omitzero"`
 }
-
-// visitors is the place that every Visitors' Bureau is, since which one it is would say what town somebody lives in.
-const visitors = "visitors"
 
 // Present is where everybody is who plays right now, by account, as somebody may know it who knows the home of these. Whoever has two pages open is
 // where the last word came from. Nobody has a spot for whoever has no place of their own to tell it from.
@@ -336,9 +333,7 @@ func (s *Service) Present(f *Frame, who string, knows []string) map[string]Where
 		w := Whereabouts{Out: p.At.Out, Apart: here && !same(me, p) && me.At.ground().beside(p.At.ground())}
 		if w.Out == "" {
 			known := slices.Contains(knows, id)
-			if w.Place = p.On.Place; w.Place == "" && p.On.Public {
-				w.Place = visitors
-			}
+			w.Place = p.On.Place
 			w.Home = w.Place == "" && (known && p.On.Lives || !known && s.home[id])
 			if f != nil && (known || p.On.Place != "") {
 				at := homes.Where(f.fromMap(p.At.spot))

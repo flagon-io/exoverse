@@ -52,7 +52,7 @@ import { useWishes } from '@/engine/base/wishes'
 
 type Ways = { onLeave: () => void; again: () => void }
 /** Somewhere to go. Either in the world that is loaded, or anywhere on earth. */
-type Aim = { id: string; kind: Kind; name: string; say?: string; at?: Where; earth?: { lat: number; lon: number }; /** A way to face there, if one is known. */ yaw?: number | null; lot?: Owned; /** From how close one is there. */ near?: number; gate?: { id: string; turn: number; /** Under a capitol: of which region. */ region?: string }; /** How close the map comes to show it, if not as close as it is. */ scale?: number }
+type Aim = { id: string; kind: Kind; name: string; say?: string; at?: Where; earth?: { lat: number; lon: number }; /** A way to face there, if one is known. */ yaw?: number | null; lot?: Owned; /** From how close one is there. */ near?: number; gate?: { id: string; /** Under a capitol: of which region. */ region?: string }; /** How close the map comes to show it, if not as close as it is. */ scale?: number }
 type Place = Pin & { aim: Aim }
 
 /** How far one can be led along the streets, in feet. */
@@ -310,7 +310,7 @@ export function Atlas({ again, onLeave }: Ways) {
     const friends = pins.filter((p) => p.kind === 'mate')
     about.filter((o) => o.kind === 'player' && !friends.some((f) => Math.hypot(f.at[0] - o.x, f.at[1] - o.z) < 60)).forEach((o, i) => add({ id: `other ${i}`, kind: 'other', name: 'Another player', say: 'Go and say hello', at: game.hood.where(o.x, o.z) }))
     // ---------- gates, and what there is to do
-    for (const p of gates.all ?? []) add({ id: `bureau ${p.id}`, kind: 'gate', name: nameOf(p), say: gateSays(p), at: p.at, near: 60, gate: { id: p.id, turn: p.turn, region: regionIn(p) } }, { can: 'Blue goes there for nothing', words: 'bureau capital portal blue' })
+    for (const p of gates.all ?? []) add({ id: `bureau ${p.id}`, kind: 'gate', name: nameOf(p), say: gateSays(p), at: p.at, near: 60, gate: { id: p.id, region: regionIn(p) } }, { can: 'Blue goes there for nothing', words: 'bureau capital portal blue' })
     const stamped = new Set(pins.filter((p) => p.kind === 'gate').map((p) => p.id))
     const had = new Set<string>()
     for (const { id, kind, name, say, can, words, at, gate, near } of spots) if (!stamped.has(id)) had.add(id), add({ id, kind, name, say, at, gate, near }, { can, words })
@@ -396,7 +396,7 @@ export function Atlas({ again, onLeave }: Ways) {
   }
   const whereTo = async (a: Aim) => a.at ?? (await call<Where>('POST', '/api/world', a.earth))
   const go = async (a: Aim) => {
-    if (a.gate && a.at && knownTo(story(), a.gate.id)) return aimAt(toGate(a.name, a.gate.id, a.at, a.gate.turn, a.gate.region))
+    if (a.gate && a.at && knownTo(story(), a.gate.id)) return aimAt(toGate(a.name, a.gate.id, a.gate.region))
     setBusy(true)
     try {
       const to = a.kind === 'home' ? 'home' : await whereTo(a)
@@ -649,7 +649,7 @@ export function Atlas({ again, onLeave }: Ways) {
     choose({ id: 'spot', kind: 'spot', name: lot ? lotName(lot) : 'This spot', say: lot ? acres(lot.acres, metric) : undefined, at: game!.hood.where(x, z), lot: lot ?? undefined }, true)
   }
 }
-const gateSays = (p: Post) => (p.capital?.here ? `The counter under it, for all of ${p.capital.name}` : 'The Bureau next to it')
+const gateSays = (p: Post) => (p.capital?.here ? `The counter under it, for all of ${p.capital.name}` : 'The Bureau under it')
 /** What kind of a place it is, in a word. */
 const kindSays = (p: Place) => (KINDS[p.kind].group === 'todo' && p.kind !== 'sight' && p.kind !== 'bureau' ? p.say : p.kind === 'home' || p.kind === 'ship' || p.kind === 'spot' ? '' : KINDS[p.kind].one)
 
@@ -676,7 +676,7 @@ function Land({ lot, at, busy, deal, onMove }: { lot: Owned; at: Where; busy: bo
   const [about, setAbout] = useState<AboutLot | null>(null)
   const [wrong, setWrong] = useState('')
   useEffect(() => {
-    if (lot.why && lot.whose === 'empty') return
+    if (lot.why) return
     let over = false
     call<AboutLot>('POST', '/api/claims/about', at).then((a) => over || setAbout(a), (e: Error) => over || setWrong(e.message))
     return () => void (over = true)
@@ -693,7 +693,7 @@ function Land({ lot, at, busy, deal, onMove }: { lot: Owned; at: Where; busy: bo
     )
   }
   if (lot.of !== null) return lot.of ? by : <><p>It belongs to somebody. Only whoever has their key knows who.</p>{by}</>
-  if (lot.why) return <p>{PUBLIC[lot.why]} belongs to everybody. Nobody can claim it.</p>
+  if (lot.why) return <p>{lot.why === 'fuel' ? 'It is a gas station, and it is not for sale.' : `${PUBLIC[lot.why]} belongs to everybody. Nobody can claim it.`}</p>
   if (wrong) return <p>{wrong}</p>
   if (!about) return <Waiting say="Looking at the lot…" rows={1} />
   if (about.why) return <p>{about.why}</p>

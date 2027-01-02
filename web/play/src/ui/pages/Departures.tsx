@@ -3,9 +3,10 @@ import { cityOf } from '@/rules/places/capitol'
 import { useEffect, useState } from 'react'
 import type { Post, Sight } from '@/rules/base/answers'
 import { turned } from '@/rules/home/house'
+import { nameOf } from './Gates'
 import { landing, tour } from '@/rules/story/stops'
 import { flies, past, wants } from '@/rules/story/story'
-import { bureauHere, toCapitol, toShelves } from '@/game/places/bureaus'
+import { bureauHere, toBureau, toCapitol, toShelves } from '@/game/places/bureaus'
 import { playing, setHud } from '@/state/game'
 import { Sticker } from '@/ui/icons'
 import { call } from '@/state/live'
@@ -78,14 +79,11 @@ export function Departures({ again }: { again: () => void }) {
   }, [here, hub, stamps])
   if (!here && stopHere()) return <div className="board"><header><Sticker of="portal" size={64} color="#3f9dff" /><p>The tour is on the house. The way home is in the menu, as always.</p></header><Tour again={again} /></div>
   if (!here) return <Nothing of="portal" color="#3f9dff" name="No door here" say="Departures are on a wall next to one." />
-  const go = (p: Post, name: string) => {
+  const go = (p: Post) => {
     if (!hub && !deed({ do: 'door' })) return
     setHud({ over: null })
     if (p.capital?.here) return toCapitol(p.capital.region, `The capitol, ${cityOf(p.capital.region, p.capital.city)}`)
-    const old = playing()
-    // one comes out at the front, a few steps from the door
-    const [x, z] = turned(p.at.x, p.at.z, p.turn, [0, 21])
-    travel({ name, tint: '#3f9dff', go: () => (startAt({ ...p.at, x, z }, (-p.turn * Math.PI) / 180), again()), arrival: () => (playing() === old ? null : (playing()?.arrival() ?? null)), land: () => playing()?.land() })
+    toBureau(p.id)
   }
   // from the capital only to those of its own state or country
   const all = to?.filter((p) => !hub || (p.capital?.region === here.capital?.region && !p.capital?.here))
@@ -97,12 +95,12 @@ export function Departures({ again }: { again: () => void }) {
       </header>
       <ul>
         {all?.map((p) => {
-          const name = hub ? (p.next?.name ?? 'A Bureau by the road') : (p.capital ? cityOf(p.capital.region, p.capital.city) : 'The capital')
+          const name = hub ? nameOf(p) : (p.capital ? cityOf(p.capital.region, p.capital.city) : 'The capital')
           return (
             <li key={p.id}>
-              <span><b>{name}</b><small>{hub ? 'The Bureau next to it has stamped your hand' : `Under the capitol of ${p.capital?.name ?? 'the region'}`}</small></span>
+              <span><b>{name}</b><small>{hub ? 'The Bureau under it has stamped your hand' : `Under the capitol of ${p.capital?.name ?? 'the region'}`}</small></span>
               <em>{hub || free ? 'Free' : '1 charge'}</em>
-              <button className="primary" disabled={!hub && !charges && !free} onClick={() => go(p, name)}>Step through</button>
+              <button className="primary" disabled={!hub && !charges && !free} onClick={() => go(p)}>Step through</button>
             </li>
           )
         })}

@@ -418,7 +418,7 @@ A username that shows up in front of a house says who lives there. So the server
 
 - **Friends and a party are strangers here.** If they saw somebody everywhere but at home, the gap would say where that is. So a friend without a key sees them where strangers do. What it costs: two friends can't walk down an ordinary street together unless they gave each other a key.
 - **It goes one way.** A key shows its owner to whoever has it, and says nothing about the home of whoever has it.
-- **Public is** what stands within 40 feet of the ground of a landmark or capitol, or of a Visitors' Bureau. A lot wins over it, whether somebody lives there or only could. The server knows all of it by itself (`internal/world/meeting.go`), and what a page says about itself changes nothing. As long as the map or the lots of a tile aren't there, nothing on it is public.
+- **Public is** what stands within 40 feet of the ground of a landmark or capitol. A gas station isn't, since everybody has their own close by; whoever goes down into the Visitors' Bureau under it is in a place of its own, with whoever else is in the same one. A lot wins over it, whether somebody lives there or only could. The server knows all of it by itself (`internal/world/meeting.go`), and what a page says about itself changes nothing. As long as the map or the lots of a tile aren't there, nothing on it is public.
 - **No looser rule in the air.** Whoever has a key hears of a ship from 40 tiles off; for strangers it is five, and both have to be over something public.
 - **It is over at once.** Whoever steps away from a landmark is gone for those who have no key, and the last they heard is from in front of it. So is whoever takes a key back.
 - **A ship that stands somewhere** is left out for those who may not know of that spot, and so is one that comes flying when it is called.
@@ -429,7 +429,7 @@ A username that shows up in front of a house says who lives there. So the server
 | Where they are | What a friend without a key reads |
 | --- | --- |
 | At a landmark or capitol | Its name, and where on it they stand |
-| At a Visitors' Bureau | That it is one. Not which one, since each town has its own |
+| In a Visitors' Bureau | That it is one. Not which one, since each town has its own |
 | On the ground of their own home | *At home* |
 | Anywhere else on the earth, somebody else's home included | *Playing* |
 | Off the earth | What they are close to |

@@ -21,7 +21,7 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
       { ask: 'Where do I put the hatch?', hints: ['Wherever you like. It goes with you when you move.', 'At home, press K, point at a free bit of floor or lawn, and click.'] },
     ] },
     { name: 'Tourist information', all: [
-      { ask: 'I can’t find the Bureau', hints: ['It is in your own town, and it looks as if it had always been closed.', 'Press M and set a course for it. Take the car.'] },
+      { ask: 'I can’t find the Bureau', hints: ['You have driven past it. It is under something everybody drives past.', 'Go into any gas station. The door behind the coolers says STAFF ONLY, and now it opens. The stairs go down.'] },
       { ask: 'What does the clerk want from me?', hints: ['Nothing. You want something from the clerk.', 'Ask for the other sock. Then have a look at what is behind the counter.'] },
     ] },
     { name: 'Lost and Found', all: [
@@ -30,7 +30,7 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
     ] },
     { name: 'Two of a kind', all: [
       { ask: 'Where is Tilda?', hints: ['Where one makes things.', 'Down in your lab, at the workbench.'] },
-      { ask: 'My portal gun doesn’t go anywhere', hints: ['It only knows places that know you.', 'A gate has to have stamped your hand. The Bureau in your town has. Press M, pick it, and shoot at a wall.'] },
+      { ask: 'My portal gun doesn’t go anywhere', hints: ['It only knows places that know you.', 'A gate has to have stamped your hand. The Bureau under your gas station has. Press M, pick it, and shoot at a wall.'] },
     ] },
   ] },
   { act: 'The world', episodes: [

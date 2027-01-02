@@ -8,7 +8,6 @@ import { fit, lie } from '../home/fit'
 import { type Anchor, corner, frameOf, sides, tileOf, toEarth, toPlan } from '../base/geo'
 import { without } from '../earth/landmarks'
 import { nameFor } from '../space/outposts'
-import { known, siteBureau } from '../earth/places'
 import type { Point } from '../home/plan'
 import { siteAt } from '../space/planets'
 import { guessed } from '../home/plots'
@@ -128,10 +127,9 @@ function lands() {
     const spot = (): Point => [roll() * 1700, roll() * 1700]
     const homes = map.buildings.filter((b) => b.kind === 'house').slice(0, 4)
     const pieces = [piece(map.roads, [0, 0])]
-    const bureau = siteBureau(map, [800, 800], [], here)
     return {
       tile: t, turn, elements: all, sides: [e, s], map, shops: shopsOn(all, place, here),
-      guessed: guessed(map.buildings, map.roads, edge).map((g) => ({ of: flat([g.of])[0], outline: flat(g.outline) })), bureau,
+      guessed: guessed(map.buildings, map.roads, edge).map((g) => ({ of: flat([g.of])[0], outline: flat(g.outline) })),
       near: [spot(), spot(), spot()].map((p) => { const r = nearestRoad(map.roads, ...p); return { p, x: r?.x, z: r?.z, far: r?.far } }),
       ways: [[spot(), spot()], [spot(), spot()], [spot(), spot()]].map(([a, b]) => ({ a, b, line: flat(route(pieces, a, b)) })),
       fits: homes.map((h) => { const plan: Point[] = [[-20, -14], [24, -14], [24, 10], [6, 10], [6, 16], [-20, 16]]; const l = lie(map.roads, middle(h.outline)); return { plan, outline: h.outline, lie: l, street: h.front ?? null, ...fit(plan, h.outline, l, h.front && { x: h.front[0], z: h.front[1] }) } }),
@@ -142,14 +140,6 @@ function lands() {
   })
 }
 it('writes down what comes of a map', async () => { await expect(`${JSON.stringify(lands())}\n`).toMatchFileSnapshot('../../../../../internal/land/testdata/lands.json') }, 30_000)
-it('writes down what a district is known for', async () => {
-  const at = (i: number) => ({ lat: SEA.lat + i / 100, lon: SEA.lon })
-  const all: Element[] = [
-    { historic: 'castle', name: 'Keep', wikipedia: 'en:Keep' }, { amenity: 'townhall', name: 'Rathaus', 'name:en': ' City Hall ', wikidata: 'Q1', 'name:fr': 'x', 'name:de': 'y' }, { amenity: 'library', name: 'Books', religion: 'any' }, { tourism: 'zoo', name: 'Somebody’s Zoo' },
-    { man_made: 'tower', name: 'Tower' }, { building: 'capitol', name: 'Dome' }, { historic: 'memorial', name: 'No' }, { leisure: 'stadium' }, { office: 'government', government: 'legislative', name: 'House', wikidata: 'Q2' }, { historic: 'building', name: 'Old House', building: 'house' },
-  ].map((tags, i) => ({ type: 'node', id: 50 - i, tags: tags as unknown as Record<string, string>, ...(i % 2 ? { center: at(i) } : at(i)) }) as Element)
-  await expect(`${JSON.stringify({ all, known: known(all) })}\n`).toMatchFileSnapshot('../../../../../internal/land/testdata/known.json')
-})
 it('writes down what there is to find', async () => {
   const stars = [0, 1, 2, 77, 4999, 12_345, 41_999, ...NESTS.flatMap((id) => { const { first, stars: all } = nestOf(id); return [first, first + 1, first + Math.floor(all.length / 2), first + all.length - 1, first + all.length] }), LAST - 1, LAST]
   // and those without a number, in ours and in others of every shape

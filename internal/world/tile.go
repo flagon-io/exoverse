@@ -266,7 +266,7 @@ func (f round) holds(outline []Point, mid Point) bool {
 }
 
 // shared says which of the lots on a tile are everybody's.
-func (s *Service) shared(a Anchor, t Tile, plots []land.Plot, m land.Tile, bureaus [][]Point) []land.Plot {
+func (s *Service) shared(a Anchor, t Tile, plots []land.Plot, m land.Tile) []land.Plot {
 	frame := t.Frame(a.Turn)
 	all := s.common(t, frame.ToPlan)
 	var famous []round
@@ -276,8 +276,11 @@ func (s *Service) shared(a Anchor, t Tile, plots []land.Plot, m land.Tile, burea
 			famous = append(famous, round{geo.Turned(p[0], p[1], l.Turn+a.Turn, Point{c[0], c[1]}), c[2]})
 		}
 	}
-	var homes []Point
+	var homes, stations []Point
 	for _, b := range m.Buildings {
+		if land.Station(b) {
+			stations = append(stations, geo.Middle(b.Outline))
+		}
 		if b.Kind == "house" {
 			homes = append(homes, geo.Middle(b.Outline))
 		}
@@ -286,8 +289,8 @@ func (s *Service) shared(a Anchor, t Tile, plots []land.Plot, m land.Tile, burea
 		p := &plots[i]
 		mid := geo.Middle(p.Outline)
 		switch {
-		case slices.ContainsFunc(bureaus, func(q []Point) bool { return geo.Close(p.Outline, q, 0) }):
-			p.Why = "bureau"
+		case slices.ContainsFunc(stations, func(m Point) bool { return geo.Inside(p.Outline, m) }):
+			p.Why = "fuel"
 		case slices.ContainsFunc(famous, func(f round) bool { return f.holds(p.Outline, mid) }):
 			p.Why = "landmark"
 		default:
@@ -555,19 +558,20 @@ func (s *Service) view(ctx context.Context, own *Anchor, t Tile) (*View, error) 
 			seen = append(seen, l)
 		}
 	}
-	offices, err := s.bureausOn(ctx, t)
-	if err != nil {
-		return nil, err
-	}
 	frame := t.Frame(a.Turn)
 	v := &View{Tile: whole, at: t, turn: a.Turn, More: !treesIn || !plotsIn || !signsIn || !aroundIn || !topsIn || !topsKnown}
 	v.lots = plotsIn && (!parcels.mapped || len(parcels.all) > 0)
 	v.East, v.South = t.Sides(a.Turn)
 	v.Buildings, v.Roads, v.Barriers, v.Things = s.roomFor(a, t, whole)
-	for _, b := range offices {
-		p := frame.ToPlan(b.At)
-		on := Spot{X: p[0], Z: p[1], Turn: b.Turn + a.Turn}
-		v.Buildings = slices.DeleteFunc(v.Buildings, func(o land.Building) bool { return land.Cleared(o, on) })
+	// under every gas station is a Bureau, and its building has the number of it
+	under, err := s.stations(ctx, t, frame, v.Buildings, v.Roads)
+	if err != nil {
+		return nil, err
+	}
+	for i := range v.Buildings {
+		if b := &v.Buildings[i]; land.Station(*b) {
+			b.Bureau, under = under[0].ID, under[1:]
+		}
 	}
 	v.Beside = around
 	covered(v.Buildings, func(q []Point) string {
@@ -597,20 +601,12 @@ func (s *Service) view(ctx context.Context, own *Anchor, t Tile) (*View, error) 
 	put := func(u, w float64) Point {
 		return Point{v.East[0]*u + v.South[0]*w, v.East[1]*u + v.South[1]*w}
 	}
-	desk := func(more float64) (out [][]Point) {
-		for _, b := range offices {
-			p := frame.ToPlan(b.At)
-			out = append(out, land.BureauOn(Spot{X: p[0], Z: p[1], Turn: b.Turn + a.Turn}, more))
-		}
-		return
-	}
 	if trees.known {
 		grown := [][3]float64{}
-		room := desk(6)
 		for _, g := range trees.all {
 			p := put(g[0], g[1])
 			q := geo.Tenths(p)
-			if bare(p) || slices.ContainsFunc(seen, func(l Lot) bool { return geo.Inside(l.Outline, p) }) || slices.ContainsFunc(room, func(b []Point) bool { return geo.Inside(b, q) }) {
+			if bare(p) || slices.ContainsFunc(seen, func(l Lot) bool { return geo.Inside(l.Outline, p) }) {
 				continue
 			}
 			grown = append(grown, [3]float64{q[0], q[1], geo.Round(g[2]*32.8) / 10})
@@ -642,7 +638,7 @@ func (s *Service) view(ctx context.Context, own *Anchor, t Tile) (*View, error) 
 			plots = append(plots, land.Plot{ID: plotID(at), Outline: geo.Map(outline, geo.Tenths)})
 		}
 	}
-	if v.Plots, v.Held, err = s.holders(ctx, s.shared(a, t, plots, whole, desk(0)), placed, claims, knows); err != nil {
+	if v.Plots, v.Held, err = s.holders(ctx, s.shared(a, t, plots, whole), placed, claims, knows); err != nil {
 		return nil, err
 	}
 	// what stands on public ground without a word about what it is, is no home with a garage
@@ -652,7 +648,7 @@ func (s *Service) view(ctx context.Context, own *Anchor, t Tile) (*View, error) 
 		}
 		mid := geo.Middle(b.Outline)
 		if slices.ContainsFunc(v.Plots, func(p land.Plot) bool {
-			return p.Why != "" && p.Why != "bureau" && p.Why != "worship" && geo.Inside(p.Outline, mid)
+			return p.Why != "" && p.Why != "fuel" && p.Why != "worship" && geo.Inside(p.Outline, mid)
 		}) {
 			v.Buildings[i].Kind = "hall"
 		}

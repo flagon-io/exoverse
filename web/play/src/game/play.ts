@@ -26,7 +26,7 @@ import { startJobs } from '@/game/work/jobs'
 import { planned as coursePlanned } from '@/state/course'
 import { call } from '@/state/live'
 import { buildMarker } from '@/scene/things/marker'
-import { startBureaus, toCapitol } from '@/game/places/bureaus'
+import { comesUp, comingUp, startBureaus, toBureau, toCapitol } from '@/game/places/bureaus'
 import { startSteps } from '@/game/places/steps'
 import { crossingAt, streetAt, tellSpot } from '@/rules/earth/streets'
 import { startMonuments } from '@/scene/earth/monuments'
@@ -300,10 +300,10 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const weather = startWeather(v.scene, theme)
   const monuments = startMonuments(v.scene, hood, (text) => note(text, 'find'))
   const steps = startSteps(monuments.at, monuments.spot)
-  // the land is level under every house of the Bureau, and under every shop
-  let [bureauPads, storePads, thinPads]: [Pad[], Pad[], Pad[]] = [[], [], []]
-  const tellPads = () => monuments.also([...bureauPads, ...storePads, ...thinPads])
-  const bureaus = startBureaus(v.scene, hood, sound, (p) => { bureauPads = p; tellPads() }, (to, name) => travel({ name, tint: BLUE, inside: true, go: () => { leaveEarth(to); outAgain() }, arrival: () => outThere('Stepping through'), land: () => {} }))
+  // the land is level under every shop
+  let [storePads, thinPads]: [Pad[], Pad[]] = [[], []]
+  const tellPads = () => monuments.also([...storePads, ...thinPads])
+  const bureaus = startBureaus(hood, (to, name, how = { tint: BLUE, inside: true }) => travel({ name, ...how, go: () => { leaveEarth(to); outAgain() }, arrival: () => outThere(how.kind === 'hatch' ? 'Down the stairs' : 'Stepping through'), land: () => {} }), (id) => stores.wayDown(id))
   const grass = startGrass(v.scene)
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   let accustomed = 0
@@ -480,7 +480,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const jetted = startLift(true)
   const season = startSeason(v.scene, hood, monuments, sound, model.root)
   const skulks = startSkulks(v.scene, hood, sound)
-  if (process.env.NODE_ENV !== 'production') Object.assign(window, { capitol_: toCapitol, mine_: () => mine, walk_: { lift, push, support, walk, isOpen, air }, scene_: v.scene, chores_: () => chores, opener_: opener, puddles_: { ...puddles, at: () => w, back: () => Object.assign(w, { x: 0, z: 75, y: 0 }) }, gate_: gate, taps_: () => taps, stops_: () => stops, stores_: () => stores, monuments_: () => monuments, bureaus_: () => bureaus, mail_: () => mail, lab_: () => lab, decor_: () => decor, perks_: () => perks, season_: season, skulks_: skulks, things_: () => home_.around(), ball_: () => toys.ball, did_: did, off_: leaveEarth, sail, daylight, go: (x: number, y: number, z: number, a = 0, b = 0) => ([w.x, w.y, w.z, w.vy, height, yaw, pitch] = [x, y, z, 0, y, a, b]), hood, HOME, traffic, jobs, toys, home_, at: () => ({ w, yaw, pitch }), pets, way: () => way, wants_: () => wants(), bring, sitIn: (kind: Ride) => (bring(kind), sit(hood.cars.get(`own ${kind}`)!)) })
+  if (process.env.NODE_ENV !== 'production') Object.assign(window, { capitol_: toCapitol, bureau_: toBureau, mine_: () => mine, walk_: { lift, push, support, walk, isOpen, air }, scene_: v.scene, chores_: () => chores, opener_: opener, puddles_: { ...puddles, at: () => w, back: () => Object.assign(w, { x: 0, z: 75, y: 0 }) }, gate_: gate, taps_: () => taps, stops_: () => stops, stores_: () => stores, monuments_: () => monuments, bureaus_: () => bureaus, mail_: () => mail, lab_: () => lab, decor_: () => decor, perks_: () => perks, season_: season, skulks_: skulks, things_: () => home_.around(), ball_: () => toys.ball, did_: did, off_: leaveEarth, sail, daylight, go: (x: number, y: number, z: number, a = 0, b = 0) => ([w.x, w.y, w.z, w.vy, height, yaw, pitch] = [x, y, z, 0, y, a, b]), hood, HOME, traffic, jobs, toys, home_, at: () => ({ w, yaw, pitch }), pets, way: () => way, wants_: () => wants(), bring, sitIn: (kind: Ride) => (bring(kind), sit(hood.cars.get(`own ${kind}`)!)) })
 
   /** What the quests want one to go to next, and has a mark. */
   const wants = (): Spot[] => {
@@ -542,7 +542,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     return [timeHere(), real && staged(myself()?.dev).weather === 'auto' ? real.say.toLowerCase() : null].filter(Boolean).join(', ')
   }
   const titles = startTitles(hood, (x, z) => {
-    const famous = bureaus.near(x, z) ?? taps.near(x, z) ?? stops.near(x, z) ?? monuments.near(x, z)
+    const famous = taps.near(x, z) ?? stops.near(x, z) ?? monuments.near(x, z)
     if (famous) return { name: famous, of: null }
     const h = hood.home()
     const lot = Math.hypot(x - h.x, z - h.z) < 90 ? { whose: 'mine', of: null } : hood.plot(x, z)
@@ -864,7 +864,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       if (it) return sips.take(it.is, it.from, it.turn)
     }
     if (code === 'KeyE' && !driving && !ghost && chores.heap() && rake.press(true)) return void rake.press(false)
-    if (!driving && !ghost && ((lab.laying() && lab.key(code, { x: w.x, y: height + eyes(), z: w.z, yaw, pitch, afoot: true })) || mail.key(code) || bureaus.key(code) || stores.key(code) || chores.key(code) || taps.key(code) || doorstep.key(code) || decor.key(code) || monuments.key(code) || steps.key(code) || season.key(code) || lab.key(code, { x: w.x, y: height + eyes(), z: w.z, yaw, pitch, afoot: true }))) return held.clear()
+    if (!driving && !ghost && ((lab.laying() && lab.key(code, { x: w.x, y: height + eyes(), z: w.z, yaw, pitch, afoot: true })) || mail.key(code) || stores.key(code) || chores.key(code) || taps.key(code) || doorstep.key(code) || decor.key(code) || monuments.key(code) || steps.key(code) || season.key(code) || lab.key(code, { x: w.x, y: height + eyes(), z: w.z, yaw, pitch, afoot: true }))) return held.clear()
     if (!driving && !ghost && !(aimed && (code === 'KeyE' || code === 'KeyQ')) && home_.key(code)) return
     if (!driving && !ghost && !(aimed && (code === 'KeyE' || code === 'KeyQ')) && garden.key(code)) return held.clear()
     if (!aimed && !driving && !ghost && !pet && sips.key(code)) return
@@ -991,7 +991,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     pitch = Math.max(-1.5, Math.min(1.5, pitch - dy * rate * mouse * (upside ? -1 : 1)))
   }
   /** Something close by that one can put one's hand on. */
-  const wants_ = () => (lab.laying() ? lab.hint() : null) ?? stops.hint() ?? mail.hint() ?? bureaus.hint() ?? (sipping() ? sips.hint(stores.sells()) : null) ?? stores.hint() ?? chores.hint() ?? taps.hint() ?? doorstep.hint() ?? decor.hint() ?? monuments.hint() ?? steps.hint() ?? season.hint() ?? hatch.hint() ?? lab.hint() ?? garden.hint() ?? home_.hint()
+  const wants_ = () => (lab.laying() ? lab.hint() : null) ?? stops.hint() ?? mail.hint() ?? (sipping() ? sips.hint(stores.sells()) : null) ?? stores.hint() ?? chores.hint() ?? taps.hint() ?? doorstep.hint() ?? decor.hint() ?? monuments.hint() ?? steps.hint() ?? season.hint() ?? hatch.hint() ?? lab.hint() ?? garden.hint() ?? home_.hint()
   const down = (e: PointerEvent) => {
     if (trip) return
     sound.wake()
@@ -1516,7 +1516,6 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       stores.shift(moved)
       treats.shift(...moved)
       sips.shift(...moved)
-      bureaus.shift(moved)
       season.shift(moved)
       skulks.shift(moved)
       lab.shift(moved)
@@ -1640,7 +1639,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     season.tick({ x, y: w.y, z, afoot: !driving && !ghost && !halt && !aloft }, seconds, sail.streams() && w.y < 900)
     skulks.tick({ x, y: w.y + eyes(), z, yaw, pitch, out: !driving && !ghost && !halt && !aloft && !indoors }, halt ? 0 : seconds, sail.streams() && w.y < 900)
     // nobody has heard of them before there is a way out, and from high up or at speed there is no looking for one
-    if (sail.streams()) bureaus.tick(about, seconds, !aloft && w.y < 500 && Math.hypot(w.vx, w.vz) < 200 && count % 10 === 0)
+    if (sail.streams()) bureaus.tick(x, z, seconds, !aloft && w.y < 500 && Math.hypot(w.vx, w.vz) < 200 && count % 10 === 0)
     if (!aloft && w.y < 60 && count % 12 === 0 && (!driving || Math.abs(pace(driving.car)) < 30)) hood.visit(x, z)
     // from here on everything is put up to where it really is
     const e = v.eyes.position
@@ -1699,7 +1698,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
       if (behind && !driving) ray.ray.origin.set(w.x, height + eyes(), w.z)
       pet = driving || aloft ? null : pets.near(w.x, w.y, w.z)
       aimed = aloft || home_.busy() ? null : model.pick(ray, 0.05, handy) ?? hood.models().map((m) => m.pick(ray)).find(Boolean) ?? null
-      const errand = aloft || driving || ghost ? null : ((lab.laying() ? lab.hint() : null) ?? stops.hint() ?? mail.hint() ?? bureaus.hint() ?? (sipping() ? sips.hint(stores.sells()) : null) ?? stores.hint() ?? chores.hint() ?? taps.hint() ?? doorstep.hint() ?? decor.hint() ?? monuments.hint() ?? steps.hint() ?? season.hint() ?? hatch.hint() ?? lab.hint())
+      const errand = aloft || driving || ghost ? null : ((lab.laying() ? lab.hint() : null) ?? stops.hint() ?? mail.hint() ?? (sipping() ? sips.hint(stores.sells()) : null) ?? stores.hint() ?? chores.hint() ?? taps.hint() ?? doorstep.hint() ?? decor.hint() ?? monuments.hint() ?? steps.hint() ?? season.hint() ?? hatch.hint() ?? lab.hint())
       if (errand || (aimed && !handy(aimed))) aimed = null
       setHud({ armed: !driving && !aloft && !ghost && !seated() })
       if (driving) setHud({ driving: Math.round(Math.abs(pace(driving.car)) * 0.6818) })
@@ -1728,7 +1727,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
         if (!aloft && !ghost && !halt) for (const mark of passing(earthAt(stand, ...hood.over(px, pz)), !driving, seats())) if (!story().been.includes(mark)) did(mark)
       }
       const lot = sail.streams() && w.y < 3000 ? hood.plot(w.x, w.z) : null
-      setHud({ lot: bureaus.near(w.x, w.z) ?? taps.near(w.x, w.z) ?? stops.near(w.x, w.z) ?? monuments.near(w.x, w.z) ?? (lot && `${lotName(lot)}, ${acres(lot.acres, wishes().metric)}`) })
+      setHud({ lot: taps.near(w.x, w.z) ?? stops.near(w.x, w.z) ?? monuments.near(w.x, w.z) ?? (lot && `${lotName(lot)}, ${acres(lot.acres, wishes().metric)}`) })
     }
     const can = chores.can()
     if (toys.ball.thrown && can && toys.ball.y < can.y + 4.6 && toys.ball.y > can.y + 2 && Math.hypot(toys.ball.x - can.x, toys.ball.z - can.z) < 1.5) {
@@ -1863,6 +1862,15 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
           else if (!placed) settleDown()
           placed = true
           return { share: 0.7, say: 'Finding a place to stand', safe: true }
+        }
+        const over = comingUp()
+        if (over) {
+          // up the stairs of a Bureau, and out behind the coolers. Where nobody gets into the shop, it is somewhere in front of it
+          comesUp(null)
+          const to = stores.wayUp(over)
+          if (to) standUp({ x: to.x, y: 0, z: to.z }, Math.PI - (to.turn * Math.PI) / 180)
+          else settleDown()
+          return { share: 0.7, say: 'Up the stairs', safe: true }
         }
         // every shader of it is asked for now, also of what isn't to be seen yet: nobody waits for one later
         if (asking && goOn(asking, 5)) asking = null

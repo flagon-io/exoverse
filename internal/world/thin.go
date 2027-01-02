@@ -16,7 +16,7 @@ import (
 	"github.com/flagon-io/exoverse/internal/web"
 )
 
-// The thin spots of each square of the map, chosen once and kept like the Bureaus, so that neighbors go to the same ones. They belong
+// The thin spots of each square of the map, chosen once and kept, so that neighbors go to the same ones. They belong
 // to the square and not to a house. The third kind is at everybody's own sidewalk, and a client finds it by itself.
 
 var thinKinds = []string{"wet", "hot"}

@@ -40,7 +40,6 @@ it('says where they are', () => {
 it('gives no distance to whoever may not know where they are', () => {
   for (const me of [{ at: [0, 0] as Point }, { out: 'moon' }, null]) {
     expect(whereabouts({ at: { home: true } }, me, scene, say)).toBe('At home')
-    expect(whereabouts({ at: { place: 'visitors' } }, me, scene, say)).toBe('At a Visitors’ Bureau')
   }
   expect(whereabouts({ at: { place: 'Big Ben' } }, { at: [0, 0] }, scene, say)).toBe('At Big Ben')
   expect(whereabouts({ at: {} }, { at: [0, 0] }, scene, say)).toBe('Playing')
@@ -49,7 +48,7 @@ it('gives no distance to whoever may not know where they are', () => {
 })
 it('puts only those on the map whose spot one may know', () => {
   const one = (id: string, where?: At) => ({ id, name: id, at: where })
-  const all = [one('me', at()), one('home', { home: true }), one('street', {}), one('bureau', { place: 'visitors' }), one('moon', { out: 'moon' }), one('tower', { ...at(), place: 'Big Ben' }), one('seen', at()), one('off')]
+  const all = [one('me', at()), one('home', { home: true }), one('street', {}), one('bureau', { out: 'bureau' }), one('moon', { out: 'moon' }), one('tower', { ...at(), place: 'Big Ben' }), one('seen', at()), one('off')]
   expect(mapped(all, 'me', (id) => id === 'seen').map((p) => p.id)).toEqual(['tower'])
 })
 it('says how far off they are out there, or what they are close to', () => {

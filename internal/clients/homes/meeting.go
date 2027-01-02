@@ -9,32 +9,30 @@ import (
 	"github.com/flagon-io/exoverse/internal/geo"
 )
 
-// Meeting says where on a tile strangers can meet: in front of a landmark, a capitol or a Visitors' Bureau. All of it is in feet as the tile
+// Meeting says where on a tile strangers can meet: in front of a landmark or a capitol. All of it is in feet as the tile
 // lies on the map, and all of it is what the server knows by itself.
 type Meeting struct {
 	// Known: everything that is needed was there. As long as it isn't, nothing here is anybody's to meet at.
 	Known bool `json:"known"`
-	// Rounds are circles, by their middle and how far they reach, and Areas are outlines.
+	// Rounds are circles, by their middle and how far they reach.
 	// Names are those of the landmarks that the rounds belong to, one each.
-	Rounds [][3]float64  `json:"rounds,omitempty"`
-	Names  []string      `json:"names,omitempty"`
-	Areas  [][]geo.Point `json:"areas,omitempty"`
+	Rounds [][3]float64 `json:"rounds,omitempty"`
+	Names  []string     `json:"names,omitempty"`
 	// Lots are what somebody lives on, or could. They count for more than anything public around them.
 	Lots [][]geo.Point `json:"lots,omitempty"`
 }
 
-// Public says whether a spot is one where strangers meet. Without an answer it is not. name is that of the landmark, and empty for a Visitors'
-// Bureau: there is one for every town, so which one it is would say too much.
+// Public says whether a spot is one where strangers meet. Without an answer it is not. name is that of the landmark.
 func (g *Meeting) Public(p geo.Point) (name string, is bool) {
 	if g == nil || !g.Known {
 		return "", false
 	}
 	on := func(q []geo.Point) bool { return geo.Inside(q, p) }
 	i := slices.IndexFunc(g.Rounds, func(r [3]float64) bool { return geo.Dist(geo.Point{r[0], r[1]}, p) < r[2] })
-	if i < 0 && !slices.ContainsFunc(g.Areas, on) || slices.ContainsFunc(g.Lots, on) {
+	if i < 0 || slices.ContainsFunc(g.Lots, on) {
 		return "", false
 	}
-	if i >= 0 && i < len(g.Names) {
+	if i < len(g.Names) {
 		name = g.Names[i]
 	}
 	return name, true

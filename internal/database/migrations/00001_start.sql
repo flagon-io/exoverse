@@ -350,10 +350,9 @@ CREATE TABLE world.goods (
   PRIMARY KEY (account, good)
 );
 
--- the mark of each district and the building next to it: chosen once, and never moved
+-- the Bureau under each gas station, from the first time somebody's map had that
 CREATE TABLE world.bureaus (
-  district    text PRIMARY KEY,
-  id          text NOT NULL UNIQUE,
+  id          text PRIMARY KEY,
   tile        text NOT NULL,
   body        jsonb NOT NULL,
   created_at  timestamptz NOT NULL DEFAULT now()

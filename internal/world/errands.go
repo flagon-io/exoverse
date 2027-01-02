@@ -133,7 +133,7 @@ type Place struct {
 }
 
 // shops are those around a tile, the closest first: only a few of each trade, since nobody drives past six of them.
-func (s *Service) shops(ctx context.Context, a Anchor, t Tile, e, so int) ([]Place, error) {
+func (s *Service) shops(a Anchor, t Tile, e, so int) []Place {
 	east, _ := t.Sides(a.Turn)
 	long := hypot(east)
 	all := []Place{}
@@ -146,24 +146,6 @@ func (s *Service) shops(ctx context.Context, a Anchor, t Tile, e, so int) ([]Pla
 			tiles[k] = s.errandsOn(a, n, far(i, j) < 5)
 		}
 	})
-	// where a Bureau has moved in, nothing is sold anymore
-	var names []string
-	for i := -reach; i <= reach; i++ {
-		for j := -reach; j <= reach; j++ {
-			if n, ok := t.Step(i, j); ok {
-				names = append(names, n.String())
-			}
-		}
-	}
-	offices, err := s.someBureaus(ctx, "tile = ANY($1)", names)
-	if err != nil {
-		return nil, err
-	}
-	closed := func(i, j int, p Point) bool {
-		n, _ := t.Step(i, j)
-		f := n.Frame(a.Turn)
-		return slices.ContainsFunc(offices, func(b bureau) bool { return b.Tile == n && geo.Dist(f.ToPlan(b.At), p) < 30 })
-	}
 	for i := -reach; i <= reach; i++ {
 		for j := -reach; j <= reach; j++ {
 			known := tiles[(i+reach)*wide+j+reach]
@@ -171,9 +153,6 @@ func (s *Service) shops(ctx context.Context, a Anchor, t Tile, e, so int) ([]Pla
 				continue
 			}
 			for _, p := range known.shops {
-				if closed(i, j, p.At) {
-					continue
-				}
 				all = append(all, Place{p.ID, p.Name, p.Trade, p.Half, Where{E: e + i, S: so + j, X: p.At[0], Z: p.At[1]}, geo.Round(math.Hypot(float64(i), float64(j)) * long)})
 			}
 		}
@@ -198,7 +177,7 @@ func (s *Service) shops(ctx context.Context, a Anchor, t Tile, e, so int) ([]Pla
 		n := count[p.Trade]
 		count[p.Trade]++
 		return n >= 6 && p.Far >= long*2
-	}), nil
+	})
 }
 
 // drive is the way from one spot to another, corner by corner; empty where the streets of the map don't lead there.

@@ -178,8 +178,8 @@ export const capitol = (region: string): Maker => function* (s, { sound, back, h
     sound.door()
     if (!post || !out) return back ? back({ kind: 'hatch' }) : home({ kind: 'hatch' })
     // at the bottom of the front steps, with the whole of it before one
-    const [x, z] = turned(post.at.x, post.at.z, post.turn, [0, 21])
-    out({ ...post.at, x, z }, (-post.turn * Math.PI) / 180, post.capital!.city, { kind: 'hatch' })
+    const [x, z] = turned(post.at.x, post.at.z, post.turn!, [0, 21])
+    out({ ...post.at, x, z }, (-post.turn! * Math.PI) / 180, post.capital!.city, { kind: 'hatch' })
   }
   s.act(...FRONT.at, 8, 'E: leave by the front door', leaveBy, HALL.y)
 

@@ -8,7 +8,7 @@ import (
 	"github.com/flagon-io/exoverse/internal/saved"
 )
 
-// Save writes down the land and what stands on it. Bureaus aren't in it: they are chosen again, the same ones as a rule.
+// Save writes down the land and what stands on it. Bureaus aren't in it: each is written down again with its gas station.
 func (s *Service) Save(ctx context.Context, w *saved.World) (err error) {
 	if w.Claims, err = database.All[saved.Claim](ctx, s.db.Q(ctx), "SELECT plot, tile, outline::text, account, (extract(epoch FROM created_at) * 1000)::bigint FROM world.claims ORDER BY created_at, plot"); err != nil {
 		return err

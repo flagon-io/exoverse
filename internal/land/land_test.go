@@ -105,8 +105,7 @@ func TestTheSameTownAsTheClient(t *testing.T) {
 			Of      Point
 			Outline []Point
 		}
-		Bureau jsontext.Value
-		Near   []struct {
+		Near []struct {
 			P         Point
 			X, Z, Far float64
 		}
@@ -143,11 +142,6 @@ func TestTheSameTownAsTheClient(t *testing.T) {
 				want, _ := json.Marshal(corners(c.Guessed[i].Outline))
 				agree(t, fmt.Sprintf("lot %d", i), corners(g.Outline), want, 0.002)
 			}
-			var site any
-			if s, ok := SiteBureau(m, Point{800, 800}, nil, here); ok {
-				site = s
-			}
-			agree(t, "bureau", site, c.Bureau, 1e-6)
 			for _, n := range c.Near {
 				if b, ok := NearestRoad(m.Roads, n.P); !ok || geo.Dist(b.At, Point{n.X, n.Z}) > 1e-6 || math.Abs(b.Far-n.Far) > 1e-6 {
 					t.Errorf("the road near %v: %v, want %v", n.P, b, n)
@@ -170,29 +164,6 @@ func TestTheSameTownAsTheClient(t *testing.T) {
 			agree(t, "measured", Measured([]Point{{0, 0}, {100, 3}, {220, 0}, {400, 20}}, []Point{{60, 6}, {150, 9}, {260, 5}}), c.Measured, 0.002)
 			agree(t, "without", Without([]Point{{0, -900}, {3, -100}, {2, 400}, {60, 700}}, [3]float64{20, -300, 300}, func(p Point) Point { return p }), c.Without, 0.002)
 		})
-	}
-}
-
-func TestWhatADistrictIsKnownFor(t *testing.T) {
-	var c struct {
-		All   []Element
-		Known []struct {
-			ID       int64
-			Kind     string
-			Name     string
-			Lat, Lon float64
-			Fame     int
-		}
-	}
-	load(t, "known.json", &c)
-	got := KnownPlaces(c.All)
-	if len(got) != len(c.Known) {
-		t.Fatalf("%d places, want %d", len(got), len(c.Known))
-	}
-	for i, k := range c.Known {
-		if g := got[i]; g.ID != k.ID || g.Kind != k.Kind || g.Name != k.Name || g.Fame != k.Fame || g.Lat != k.Lat || g.Lon != k.Lon {
-			t.Errorf("%d: %+v, want %+v", i, g, k)
-		}
 	}
 }
 

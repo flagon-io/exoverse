@@ -21,14 +21,18 @@ import (
 // Nobody can tell from a username where somebody lives, unless they chose to say so. All of this looks at what goes over the line and into
 // the answers, since anybody can read those, whatever the game makes of them.
 
-// bureau stands a Visitors' Bureau at a spot, so that strangers can meet there.
-func (p *place) bureau(at geo.LatLon) {
+// sight stands something famous at a spot, so that strangers can meet there. It is nothing but a name, and takes hardly any room.
+func (p *place) sight(at geo.LatLon) {
 	p.t.Helper()
-	raw, err := json.Marshal(map[string]any{"at": at, "turn": 0, "mark": nil, "region": ""})
-	if err != nil {
+	q := p.app.db.Q(p.t.Context())
+	if _, err := q.Exec(p.t.Context(), "INSERT INTO world.models (id, body, faces, low, high, state) VALUES ('nothing', '', 0, '{0,0,0}', '{0,0,0}', 'in') ON CONFLICT DO NOTHING"); err != nil {
 		p.t.Fatal(err)
 	}
-	if _, err := p.app.db.Q(p.t.Context()).Exec(p.t.Context(), "INSERT INTO world.bureaus (district, id, tile, body) VALUES ($1, $1, $2, $3)", fmt.Sprintf("test %v", at), geo.TileOf(at).String(), raw); err != nil {
+	if _, err := q.Exec(p.t.Context(), "INSERT INTO world.works (id, model, name, lat, lon) VALUES ($1, 'nothing', 'The Spot', $2, $3)", fmt.Sprintf("own-%v", at), at.Lat, at.Lon); err != nil {
+		p.t.Fatal(err)
+	}
+	// it is known for a second what stands there, unless somebody has changed it
+	if _, err := p.app.homes.Works(p.t.Context()); err != nil {
 		p.t.Fatal(err)
 	}
 }
@@ -38,11 +42,11 @@ func (p *place) meets(tiles ...int) {
 	p.t.Helper()
 	for _, e := range tiles {
 		t, _ := geo.TileOf(sea).Step(e, 0)
-		p.bureau(t.Corner())
+		p.sight(t.Corner())
 	}
 }
 
-// public is in front of a Bureau of the tests, and on is anywhere on the tile of the map. road is in the middle of its street, and next to the
+// public is in front of what is famous in the tests, and on is anywhere on the tile of the map. road is in the middle of its street, and next to the
 // houses.
 var (
 	public = on(900, 1100)
@@ -107,6 +111,38 @@ func (p *page) ship(at geo.LatLon, up bool) map[string]any {
 
 var onTheMoon = map[string]any{"out": map[string]any{"on": "moon", "at": []int{1, 2, 3}, "turn": []int{0, 0, 0, 1}, "pace": []int{0, 0, 0}, "power": 0}}
 
+// under is in the basement of some gas station.
+func under(id string) map[string]any {
+	return map[string]any{"out": map[string]any{"on": "bureau", "at": []int{1, 2, 3}, "turn": []int{0, 0, 0, 1}, "pace": []int{0, 0, 0}, "power": 0, "site": map[string]any{"id": "bureau " + id, "lat": 0, "lon": 0, "at": []int{0, 0, 0}, "yaw": 0, "aboard": false, "craft": nil}}}
+}
+
+// Which Bureau somebody is in says what town they live in. Only whoever is down there as well hears of them.
+func TestNobodyIsToldWhichBureauSomebodyIsIn(t *testing.T) {
+	aside(t)
+	c := casting(t)
+	c.ann.says(along(0), under("0123456789ab"))
+	c.stranger.says(along(1), under("ba9876543210"))
+	c.friend.says(along(2), onTheMoon)
+	c.fellow.says(road, nil)
+	still()
+	for _, p := range []*page{c.stranger, c.friend, c.fellow} {
+		p.never("she is in a Bureau, and they aren't", c.ann)
+		p.read()
+		for from, raw := range p.told(c.ann) {
+			if strings.Contains(string(raw), "0123456789ab") {
+				t.Errorf("%s is told which one in %s: %s", p.nameOf(), from, raw)
+			}
+		}
+	}
+	c.stranger.says(along(1), under("0123456789ab"))
+	still()
+	c.ann.says(along(0), under("0123456789ab")) // a page says so several times a second
+	c.stranger.hears("Ann", true)
+	c.ann.hears("Stranger", true)
+	c.ann.says(along(0), under("ffffffffffff"))
+	c.stranger.hears("Ann", false)
+}
+
 // read takes in what has come so far.
 func (p *page) read() {
 	for {
@@ -163,7 +199,7 @@ func still() { time.Sleep(400 * time.Millisecond) }
 func TestAStrangerNeverHearsWhoIsAtHome(t *testing.T) {
 	aside(t)
 	p := start(t, conf(t))
-	p.bureau(public)
+	p.sight(public)
 	host, ann, ben := p.enter("Host"), p.enter("Ann"), p.enter("Ben")
 	host.settle(0, 0)
 	ann.settle(2, 0)
@@ -211,7 +247,7 @@ func (c *cast) others() []*page {
 func casting(t *testing.T) *cast {
 	t.Helper()
 	p := start(t, conf(t))
-	p.bureau(public)
+	p.sight(public)
 	names := []string{"Ann", "Stranger", "Friend", "Keyed", "Fellow", "Mate", "Blocked"}
 	all := make([]*somebody, len(names))
 	p.enter("Host").settle(7, 0)
@@ -337,15 +373,15 @@ func TestOnlyThoseWhoSeeEachOtherTalk(t *testing.T) {
 		t.Errorf("a stranger on the street is told %q", got)
 	}
 	stand(public)
-	c.ann.types(http.StatusOK, "near", "at the Bureau")
+	c.ann.types(http.StatusOK, "near", "at the Spot")
 	for _, p := range c.others() {
 		got := strings.Join(p.heard(), "; ")
 		name := p.nameOf()
 		if street := strings.Contains(got, "on the street"); street != (name == "Mate") {
 			t.Errorf("%s heard her on the street: %v", name, street)
 		}
-		if bureau := strings.Contains(got, "at the Bureau"); bureau != (name != "Blocked") {
-			t.Errorf("%s heard her at the Bureau: %v", name, bureau)
+		if spot := strings.Contains(got, "at the Spot"); spot != (name != "Blocked") {
+			t.Errorf("%s heard her at the Spot: %v", name, spot)
 		}
 	}
 }
@@ -401,7 +437,7 @@ func TestNobodyIsFollowedHomeFromALandmark(t *testing.T) {
 			}
 			gone = gone || strings.Contains(raw, `"gone"`) && strings.Contains(raw, c.ann.id)
 		}
-		// the last they know of is in front of the Bureau
+		// the last they know of is in front of the Spot
 		var m struct {
 			Here struct{ At struct{ X, Z float64 } } `json:"here"`
 		}
@@ -435,7 +471,7 @@ func TestAShipSaysNothingOfWhereItBelongs(t *testing.T) {
 	for _, p := range c.others() {
 		p.says(public, nil)
 	}
-	// it stands at home, and she in front of the Bureau
+	// it stands at home, and she in front of the Spot
 	c.ann.says(public, c.ann.ship(home, false))
 	if here := c.stranger.hears("Ann", true); here["ship"] != nil {
 		t.Errorf("a stranger is told where her ship stands: %v", here)
@@ -491,7 +527,7 @@ func TestWhereStrangersCanMeet(t *testing.T) {
 	host, ann := p.enter("Host"), p.enter("Ann")
 	host.settle(0, 0)
 	ann.settle(4, 0)
-	p.bureau(on(590, 500)) // right in front of her
+	p.sight(on(590, 500)) // right in front of her
 	at := func(where geo.LatLon) bool {
 		t.Helper()
 		tile := geo.TileOf(where)
@@ -587,7 +623,7 @@ func TestWhatTheListsSayOfSomebody(t *testing.T) {
 		{"she walks down the street", road, nil, true, at{}, false},
 		{"she visits somebody", along(2), nil, true, at{}, false},
 		{"she is at a landmark", tower.at, nil, true, at{Place: tower.name}, true},
-		{"she is at a Visitors' Bureau", public, nil, true, at{Place: "visitors"}, false},
+		{"she is in a Visitors' Bureau", along(0), under("0123456789ab"), true, at{Out: "bureau"}, false},
 		{"she flies over the houses", on(200, 300), c.ann.ship(on(200, 300), true), true, at{}, false},
 		{"she is off the earth", along(0), onTheMoon, true, at{Out: "moon"}, false},
 	} {

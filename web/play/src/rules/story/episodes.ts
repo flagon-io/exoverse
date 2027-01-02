@@ -14,7 +14,7 @@ export const ACTS: { name: string; say: string; side?: true; /** How long what c
     { name: 'An ordinary day', say: 'Dishes, laundry, trash. Nothing happens. That is how it starts.' },
     { name: 'Unstable connection', say: 'One sock too many, and a router with manners.' },
     { name: 'The leaf blower', say: 'Something has emptied itself onto your lawn. You still have to rake it.', gets: [{ id: 'cutter', name: 'The cutter', say: 'Takes stones and plants apart, for everything you build' }, { id: 'lab', name: 'A lab of your own', say: 'Larger than your house, and not under it' }] },
-    { name: 'Tourist information', say: 'Every town has a Visitors’ Bureau. Nobody has ever seen a visitor.' },
+    { name: 'Tourist information', say: 'Every gas station has a door behind the coolers that says STAFF ONLY. Nobody has ever asked what the staff does in there.' },
     { name: 'Lost and Found', say: 'Where socks go, and how to follow one.' },
     { name: 'Two of a kind', say: 'Until lunch there was one of these.', gets: [{ id: 'gun', name: 'Your own portal gun', say: 'Tilda builds it for you. It shoots blue, to every place that has stamped your hand' }] },
   ] },

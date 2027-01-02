@@ -30,7 +30,7 @@ export function gapOut(a: OutAt, b: OutAt): number | null {
 }
 
 /** What somebody is at, in words, or null if all that is known is that they play somewhere. */
-export const placeOf = ({ place, home }: At): string | null => (place === 'visitors' ? 'At a Visitors’ Bureau' : place ? `At ${place}` : home ? 'At home' : null)
+export const placeOf = ({ place, home }: At): string | null => (place ? `At ${place}` : home ? 'At home' : null)
 
 /** Who of the party is on the map without being seen: where the server said last, and only if it may say where that is. */
 export const mapped = (people: Member[], self: string | undefined, seen: (id: string) => boolean) => people.flatMap(({ id, at }) => (id !== self && at?.spot && !seen(id) ? [{ id, spot: at.spot }] : []))

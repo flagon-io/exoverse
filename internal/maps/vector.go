@@ -4,7 +4,6 @@ import (
 	"encoding/json/v2"
 	"maps"
 	"math"
-	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -196,41 +195,6 @@ func onEarth(ring []point, earth func(point) LatLon) []LatLon {
 		out[i] = earth(p)
 	}
 	return out
-}
-
-var marks = []struct {
-	key string
-	is  *regexp.Regexp
-}{
-	{"amenity", regexp.MustCompile(`^(townhall|courthouse|library|theatre|arts_centre)$`)},
-	{"tourism", regexp.MustCompile(`^(museum|zoo|aquarium|theme_park)$`)},
-	{"historic", regexp.MustCompile(`^(monument|castle|ruins|fort)$`)},
-	{"man_made", regexp.MustCompile(`^(lighthouse|windmill|observatory)$`)},
-	{"leisure", regexp.MustCompile(`^stadium$`)},
-}
-
-// Marked is what could be the mark of a district on a block, tagged as on the map itself. It knows no encyclopedia, only what a place is.
-func (m *Maps) Marked(b Tile) ([]Element, error) {
-	all, err := m.featuresOn(b)
-	if err != nil {
-		return nil, err
-	}
-	earth := earthOf(b)
-	var out []Element
-	for _, f := range all {
-		kind, name := f.Text("subclass"), f.Text("name")
-		if f.Layer != "poi" || f.Type != 1 || name == "" || len(f.Rings) == 0 || len(f.Rings[0]) == 0 {
-			continue
-		}
-		for _, k := range marks {
-			if k.is.MatchString(kind) {
-				at := earth(f.Rings[0][0])
-				out = append(out, land.Dot("node", steady([]LatLon{at}), land.Tags{k.key: kind, "name": name}, at))
-				break
-			}
-		}
-	}
-	return out, nil
 }
 
 // sellers are the shops and the like that are only a dot on a block: most of those that share a building with others are.

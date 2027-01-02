@@ -57,12 +57,12 @@ export type WorldTile = MapTile & { east: Point; south: Point; lots: (Lot & { ou
 export type Standing = { id: string; at: Where; turn: number; high: number; /** For a capitol: what it is like, from its file. */ capital?: { region: string; building: Building }; /** The model that stands there in the place of ours. */ work?: Stood; /** It was put away, and nothing stands there. */ gone?: true }
 /** Such a model: what it is called unless it has the name of ours, the room it takes, whose work it is, and since when it is there. */
 export type Stood = { model: string; name?: string; clear: [x: number, z: number, r: number][]; pad: [half: number, deep: number]; credit: Credit; by?: string; since: number }
-/** A Visitors' Bureau, for whoever looks for one. turn: on the plan. next: what it stands next to. */
 /** Where a state or a country is run from: its building and its city. wide: feet along the front. drawn: which of the landmarks it is, or nothing. */
 export type Seat = { region: string; name: string; city: string; lat: number; lon: number; wide: number; /** Feet from its front to its back, and its turn: degrees clockwise from a front that looks south. */ deep: number; turn: number; drawn: string; /** The state or country, and what its hall is like inside. */ of: string; style: Building['style']; stone?: string; dome?: string; high?: number }
 /** A landmark that the tour goes to. */
 export type Sight = { id: string; at: Where; turn: number; /** Nothing stands there at the moment. */ gone?: true; /** How large it is, in feet, for a model that the game doesn't know. */ size?: number; /** For one that was added: what it is called, and where it is. */ name?: string; near?: string; country?: string }
-export type Post = { id: string; at: Where; turn: number; next: { name: string; kind: string; at: Where } | null; /** Feet from where one asked, as the crow flies. */ far: number; /** Where its door leads: the capital of the state or country. here: this is the counter under the capitol itself, and `at` is where one comes up in front of it. */ capital: { region: string; name: string; city: string; here: boolean; lines: string[]; building?: Building } | null }
+/** A Visitors' Bureau, for whoever looks for one: under which gas station it is, and by which road. turn: of a capitol, on the plan. */
+export type Post = { id: string; at: Where; turn?: number; name?: string; road?: string; /** Feet from where one asked, as the crow flies. */ far: number; /** Where its door leads: the capital of the state or country. here: this is the counter under the capitol itself, and `at` is where one comes up in front of it. */ capital: { region: string; name: string; city: string; here: boolean; lines: string[]; building?: Building } | null }
 /** A place where the world is worn thin, which anybody can put a tap on. next: what it stands next to, if it stands next to anything. */
 export type Worn = { id: string; kind: 'wet' | 'hot'; at: Where; turn: number; next: string; /** Feet from where one asked, as the crow flies. */ far: number }
 /** A shop around here, under the name that is ours. */
@@ -84,7 +84,7 @@ export type Household = Lives & { people: Asker[]; asked: Asker[]; links: number
 export type Tie = 'friend' | 'asked' | 'asks' | 'blocked'
 /**
  * Where somebody is while they play, as far as one may know. Nothing in it: that they play, and no more. spot: for whoever may know where they live,
- * and at a landmark. out: what they are close to, off the earth. place: the name of a landmark, or "visitors" for a Visitors' Bureau. apart: one would
+ * and at a landmark. out: what they are close to, off the earth. place: the name of a landmark. apart: one would
  * see them, but the place is full, and they are in another copy of it.
  */
 export type At = { spot?: Where; out?: string; place?: string; home?: boolean; apart?: boolean }

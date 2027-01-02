@@ -1807,7 +1807,7 @@ export function buildNeighborhood(theme: Theme, grid: Grid | null, changed: () =
         const held = t.held.find((h) => h.plot === found.id)
         // it may stand on the next tile, if the lot is on both
         const free = held ? undefined : loaded().flatMap((n) => { const [u, v] = place(n.e, n.s); return n.free.filter((l) => { const [p, q] = middle(l.outline); return inside(outline, p + u, q + v) }) })[0]
-        return { id: found.id, outline, acres: Math.abs(area(found.outline)) / 43_560, of: held?.name ?? null, since: held?.since, made: held?.made ?? free?.made, unclaimed: free?.id, whose: held && (held.home || held.who === me()?.id) ? 'mine' : held ? 'neighbor' : free || t.buildings.some((q) => inside(found.outline, ...middle(q.outline))) ? 'neighbor' : 'empty' }
+        return { id: found.id, outline, why: found.why, acres: Math.abs(area(found.outline)) / 43_560, of: held?.name ?? null, since: held?.since, made: held?.made ?? free?.made, unclaimed: free?.id, whose: held && (held.home || held.who === me()?.id) ? 'mine' : held ? 'neighbor' : free || t.buildings.some((q) => inside(found.outline, ...middle(q.outline))) ? 'neighbor' : 'empty' }
       }
       return null
     },

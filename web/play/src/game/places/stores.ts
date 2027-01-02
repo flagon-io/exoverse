@@ -14,7 +14,7 @@ import { ALL_PETS, PETS } from '@/rules/people/pets'
 import { hallOf } from '@/rules/play/bowling'
 import type { Point } from '@/rules/home/plan'
 import { aroundOf, dice, doorOf, rough } from '@/rules/base/rough'
-import { type Fixture, furnish, type Store, storeOf } from '@/rules/things/stores'
+import { type Fixture, furnish, staffDoor, type Store, storeOf } from '@/rules/things/stores'
 import { type Article, type ArticleId, articleOf, roomFor, shopNumber, STOCK, stockNow } from '@/rules/things/stock'
 import type { Building } from '@/rules/earth/tile'
 import { blocks, type Place as Chair, placesOf, type Ways, waysIn, wayTo } from '@/rules/people/waiter'
@@ -41,6 +41,7 @@ import { hob } from '@/game/work/cooking'
 import type { Visited } from '@/state/visited'
 import { type Bench, cupOf, machine, mealOf, packed, type Served, startServing, type Table } from '@/game/work/serving'
 import { openTill, type Row } from '@/state/till'
+import { letsDown, toBureau } from './bureaus'
 import { board } from './towns'
 import { scrapped } from '@/scene/things/wares'
 
@@ -70,7 +71,7 @@ const TALL = 5.7
 /** Whoever is at the till of a shop. */
 type Till = { person: Person; made: T.BufferGeometry[]; till: Fixture; aim: { x: number; y: number; z: number; mid: number }; talk: number; wave: number; said: number; serving: ReturnType<typeof startServing>; bench: Bench; /** Where one sits at a table, and is served, and the ways there. */ chairs: Chair[]; ways: () => Ways; /** Where a cup would stand in something else. */ stands: number[]; brews?: ReturnType<typeof machine> }
 /** Every one of them has a till, or is a bar and looks after itself: see bars.ts. */
-type Up = { id: number; trade: Trade; brand: Brand; s: Store; /** It is a room in something larger, which has its own walls and lamps. */ kept?: true; at: Where; group: T.Group; live: T.Group; spot: Point } & ({ desk: Till; /** Lanes at the back, if there is room for them. */ alley?: AlleyRoom; bar?: undefined } | { bar: BarRoom; desk?: undefined; alley?: undefined })
+type Up = { id: number; trade: Trade; brand: Brand; s: Store; /** It is a room in something larger, which has its own walls and lamps. */ kept?: true; /** The number of the Bureau under it, for a gas station. */ below?: string; at: Where; group: T.Group; live: T.Group; spot: Point } & ({ desk: Till; /** Lanes at the back, if there is room for them. */ alley?: AlleyRoom; bar?: undefined } | { bar: BarRoom; desk?: undefined; alley?: undefined })
 
 const said = ({ say }: Brand) => (/[.!?…]$/.test(say) ? say : `${say}.`)
 /** Where there is a machine on the counter. */
@@ -104,6 +105,17 @@ function draw(s: Store, trade: Trade, brand: Brand, all: Fixture[], seed: number
   sheet([l, -0.35], [r, -0.35], h, H, wall)
   for (const x of [l, r]) k.quad([x, 0.3, 0], [x, 0.3, -0.35], [x, h, -0.35], [x, h, 0], dark)
   for (const [x, z] of [[-W, -D], [W, -D], [-W, -0.35], [W, -0.35]]) k.s.line([x, 0.3, z], [x, H, z])
+  if (trade === 'fuel') {
+    // a door for the staff, and a thin line of blue under it that nobody ever asks about
+    const { u: at, w: wide, h: tall } = staffDoor(s)
+    const back = -D + 0.02
+    for (const e of [-1, 1]) k.box(at + e * (wide / 2 + 0.18), back + 0.1, 0.36, 0.3, 0.3, tall + 0.66, steel)
+    k.box(at, back + 0.1, wide + 0.72, 0.3, tall + 0.3, tall + 0.66, steel)
+    k.box(at, back + 0.06, wide, 0.14, 0.42, tall + 0.3, c('#8a5a36'))
+    k.box(at, back + 0.14, wide * 0.7, 0.05, 0.7, 1.7, steel)
+    k.box(at - wide * 0.36, back + 0.2, 0.22, 0.24, 3.5, 4.1, c('#e8b23a'))
+    k.box(at, back + 0.07, wide, 0.16, 0.31, 0.41, neon('#3f9dff'))
+  }
   // daylight in the windows beside the door
   const day = c('#cfe6ee')
   for (const [a, b] of [[-W + 1.5, l - 0.6], [r + 0.6, W - 1.5]]) for (let n = Math.max(0, Math.round((b - a) / 7)), i = 0; i < n; i++) k.quad([a + ((b - a) * i) / n + 0.2, 2, -0.42], [a + ((b - a) * (i + 1)) / n - 0.2, 2, -0.42], [a + ((b - a) * (i + 1)) / n - 0.2, h, -0.42], [a + ((b - a) * i) / n + 0.2, h, -0.42], day, true)
@@ -214,6 +226,8 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   let host: Up | null = null
   let [me, off] = [0, 0]
   let seat: { of: Up; at: Seat; table?: Chair } | null = null
+  /** Whose door for the staff one is looking at. */
+  let back: Up | null = null
   /** A chair one could sit down on. */
   let chair: Chair | null = null
   const none = new Set<number>()
@@ -265,7 +279,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     const kit = draw(s, trade, brand, all, b.id % 7919)
     if (hall) drawLanes(kit, hall, s, brand, s.d - BACK)
     openUp(b.id, true)
-    staff({ id: b.id, trade, brand, s, all }, kit, s.d - BACK + 0.35, hall)
+    staff({ id: b.id, trade, brand, s, all }, kit, s.d - BACK + 0.35, hall, false, b.bureau)
   }
   /** A room in something larger: what stands in it. */
   function keep(k: Kept & { s: Store }) {
@@ -274,7 +288,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     staff(k, kit, k.s.d, null, true)
   }
   /** Puts it up, with whoever works there and all they need for it. d: how deep it is. */
-  function staff({ id, trade, brand, s, all }: Kept & { s: Store }, kit: Kit, d: number, hall: ReturnType<typeof hallOf>, kept = false) {
+  function staff({ id, trade, brand, s, all }: Kept & { s: Store }, kit: Kit, d: number, hall: ReturnType<typeof hallOf>, kept = false, below?: string) {
     const no = Math.abs(id)
     const drawn = meshOf(kit.s.arrays(), faces, lines, true) as T.Mesh[]
     drawn[0].customDepthMaterial = shadow
@@ -290,6 +304,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     live.add(person.root)
     const say = (text: string, high: number, x: number, y: number, z: number) => { const o = board(text, high, brand.ink, brand.band); o.position.set(x, y, z); live.add(o) }
     say(ITEMS.plug.trades.includes(trade as never) && shopping(story()) ? 'SPARK PLUGS: ASK HERE' : 'PAY HERE, PLEASE', 0.8, till.x, Math.min(s.high - 0.7, 8.2), till.z)
+    if (trade === 'fuel' && !kept) { const o = board('STAFF ONLY', 0.56, '#3a4152', '#fff6e2'); o.position.set(staffDoor(s).u, 5.5, -s.d + BACK + 0.2); live.add(o) }
     const names = kept ? [] : AISLES[trade] ?? []
     const lanes = [...new Set(all.filter((f) => f.kind !== 'till' && f.d > f.w).map((f) => f.x))].sort((p, q) => p - q)
     const front = Math.max(...all.filter((f) => f.d > f.w).map((f) => f.z + f.d / 2))
@@ -315,7 +330,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     serving.lights(bench)
     let ways: Ways | null = null
     root.add(group, live)
-    const o: Up = { id, trade, brand, s, ...(kept && { kept: true as const }), at: hood.where(s.x, s.z), group, live, spot: [s.x, s.z], alley: hall ? startAlley({ hall, s, live, sound, id, paper }) : undefined, desk: { made: drawn.map((m) => m.geometry), person, till, aim: { x: 0, y: 0, z: 0, mid: 4.6 }, talk: 0, wave: 0, said: 0, serving, bench, brews, chairs: placesOf(all), ways: () => (ways ??= waysIn({ w: s.w, d }, blocks(all))), stands: brews || stove ? [] : [0, 1, 2, 3].map((i) => i * 0.5 - till.w * 0.38) } }
+    const o: Up = { id, trade, brand, s, ...(kept && { kept: true as const }), below, at: hood.where(s.x, s.z), group, live, spot: [s.x, s.z], alley: hall ? startAlley({ hall, s, live, sound, id, paper }) : undefined, desk: { made: drawn.map((m) => m.geometry), person, till, aim: { x: 0, y: 0, z: 0, mid: 4.6 }, talk: 0, wave: 0, said: 0, serving, bench, brews, chairs: placesOf(all), ways: () => (ways ??= waysIn({ w: s.w, d }, blocks(all))), stands: brews || stove ? [] : [0, 1, 2, 3].map((i) => i * 0.5 - till.w * 0.38) } }
     up.set(id, o)
   }
   function drop(o: Up) {
@@ -334,6 +349,13 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
   const local = (o: Up, x: number, z: number) => turned(0, 0, -o.s.turn, [x - o.spot[0], z - o.spot[1]])
   const holds = (o: Up, x: number, z: number) => { const [u, v] = local(o, x, z); return Math.abs(u) < o.s.w / 2 && v < 0 && v > -o.s.d }
 
+  /** Where the door for the staff is, and a step into the shop from it. */
+  const behind = (o: Up, off = 0) => turned(o.spot[0], o.spot[1], o.s.turn, [staffDoor(o.s).u, -o.s.d + BACK + off])
+  /** The gas station over a Bureau, if its street is here. */
+  function station(id: string) {
+    for (const c of hood.charts()) for (const b of c.buildings) if (b.bureau === id) { const s = roomOf(b, c); return { b, c, s: s && { ...s, x: s.x + c.at[0], z: s.z + c.at[1] } } }
+    return null
+  }
   /** The way to where somebody sits: past the tables, and then up to it from the side. */
   function tableOf(o: Up): Table | undefined {
     if (seat?.of !== o || !seat.table || !o.desk) return undefined
@@ -443,7 +465,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
         if (next && [...up.values()].filter((o) => !o.kept).length < ATONCE) (isBar(next.b.trade) ? pub(next.b, next.s, next.c) : build(next.b, next.s)), (moved = true)
         if (moved) pave()
       }
-      aim = atTill = chair = null
+      aim = atTill = chair = back = null
       heard = null
       host = [...up.values()].find((o) => holds(o, eyes.x, eyes.z)) ?? null
       for (const o of up.values()) {
@@ -486,6 +508,10 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
         const [x, z] = turned(spot[0], spot[1], o.s.turn, [d.till.x, d.till.z - 2.4])
         Object.assign(d.aim, { x, z })
         if (in_ && Math.hypot(d.till.x - u, d.till.z - v) < 13) atTill = o
+        if (in_ && !seat && o.below) {
+          const [x, z] = behind(o)
+          if (lookedAt(eyes, [{ x, y: 0, z, mid: 4.4, reach: 8 }], 8, () => true, 0.8)) { back = o; continue }
+        }
         if (in_ && seat?.of === o) aim = o
         else if (in_ && lookedAt(eyes, [{ ...d.aim, reach: 12 }], 12, () => true, 0.8)) aim = o
         else if (in_ && !seat && STOCK[o.trade]) {
@@ -543,6 +569,7 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
       return from ? { is, ...from } : null
     },
     hint(): { say: string; hint: string } | null {
+      if (back) return { say: 'Staff only', hint: letsDown() ? 'E to go in. There are stairs' : 'locked. Something hums, a long way down' }
       const bowls = host?.alley?.hint()
       if (bowls) return bowls
       const serving = host?.desk?.serving
@@ -559,6 +586,12 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     key(code: string): boolean {
       if (host?.alley?.key(code)) return true
       if (code !== 'KeyE') return false
+      if (back) {
+        if (letsDown()) return sound.door(), toBureau(back.below!, true), true
+        sound.rattle()
+        note('Locked. It says staff only, and it means it')
+        return true
+      }
       if (host?.desk?.serving.busy()) return host.desk.serving.finish(), true
       if (chair && host) return (seat = { of: host, at: chair, table: chair }), sound.click(), true
       if (!aim) return false
@@ -582,6 +615,22 @@ export function startStores(root: T.Object3D, hood: Neighborhood, sound: Sound, 
     },
     /** Where to go for a quest. */
     where: (): Point[] => (door ? [door] : to && !quiet('plug') ? [hood.scene(to.at)] : []),
+    /** The way down to a Bureau: the door of its shop, and for whoever is in there the one at the back. Null while its street isn't here. */
+    wayDown(id: string): Point | 'none' | null {
+      const o = [...up.values()].find((q) => q.below === id)
+      if (o && o === host) return behind(o, 1)
+      const at = station(id)
+      if (!at) return null
+      return at.s ? turned(at.s.x, at.s.z, at.s.turn, [at.s.door.u, 1]) : 'none'
+    },
+    /** Where somebody comes out who has come up the stairs of one, with the shop around them, or null if nobody gets into that one. */
+    wayUp(id: string): { x: number; z: number; turn: number } | null {
+      const at = station(id)
+      if (!at?.s) return null
+      if (!up.has(at.b.id)) { const far = [...up.values()].filter((o) => !o.kept); if (far.length >= ATONCE) drop(far[0]); build(at.b, at.s); pave() }
+      const [x, z] = behind(up.get(at.b.id)!, 2.6)
+      return { x, z, turn: at.s.turn }
+    },
     /** Where the doors around here are, for looking after them while this is being built. */
     doors: (x: number, z: number, most = 3000) => around(x, z, most).map(({ b, door, s }) => ({ id: b.id, trade: b.trade, door, turn: s.turn, w: Math.round(s.w), d: Math.round(s.d) })),
     /** Those that are drawn right now, for the same. */

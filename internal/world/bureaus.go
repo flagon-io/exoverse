@@ -8,10 +8,10 @@ import (
 	"math"
 	"net/http"
 	"slices"
+	"strconv"
 	"sync"
 	"time"
 
-	"github.com/flagon-io/exoverse/internal/content"
 	"github.com/flagon-io/exoverse/internal/database"
 	"github.com/flagon-io/exoverse/internal/geo"
 	"github.com/flagon-io/exoverse/internal/land"
@@ -19,24 +19,18 @@ import (
 	"github.com/flagon-io/exoverse/internal/web"
 )
 
-// The mark and the Visitors' Bureau of each district, chosen once from the open map and kept, so that neighbors have the same ones and
-// nothing moves later. Maps are asked for whole districts, never for a home.
+// The Visitors' Bureaus. There is one under every gas station one can walk into, behind a door that says it is for staff. It has the number of the
+// building it is under, and is written down the first time somebody's map has that building, so that a stamp on a hand still means something
+// when the map has changed. What it is like down there is the client's: src/game/places/bureau.ts.
 
-type mark struct {
-	Name string  `json:"name"`
-	Kind string  `json:"kind"`
-	Lat  float64 `json:"lat"`
-	Lon  float64 `json:"lon"`
-}
-
-// bureau is one. Turn: of the building, clockwise from one that faces south. Mark: what it stands next to, if there is anything to see
-// around there. Region: the state or country it is in, once that is known.
+// bureau is one. At: the middle of the station, Name what is over its door, and Road what it stands at. Region: the state or country it is in,
+// once that is known.
 type bureau struct {
 	ID     string  `json:"-"`
 	Tile   Tile    `json:"-"`
 	At     LatLon  `json:"at"`
-	Turn   float64 `json:"turn"`
-	Mark   *mark   `json:"mark"`
+	Name   string  `json:"name"`
+	Road   string  `json:"road"`
 	Region *string `json:"region"`
 }
 
@@ -65,37 +59,104 @@ func (s *Service) bureausOn(ctx context.Context, t Tile) ([]bureau, error) {
 	return s.someBureaus(ctx, "tile = $1", t.String())
 }
 
-// districtOf is the corner of the district a tile is in.
-func districtOf(t Tile) Tile {
-	return Tile{t[0] / land.District * land.District, t[1] / land.District * land.District}
-}
+const (
+	// oneStation is how far apart two buildings on two readings of the map can be and still be one station, in feet.
+	oneStation = 60.0
+	// closest is on how many tiles they are looked up for whoever asks.
+	closest = 6
+)
 
-// districts are the four that meet closest to a tile: whatever is near a home is in one of them.
-func districts(t Tile) []Tile {
-	const half = land.District / 2
-	first := districtOf(Tile{(t[0] - half + geo.N) % geo.N, max(0, t[1]-half)})
-	var out []Tile
-	for _, d := range [][2]int{{0, 0}, {1, 0}, {0, 1}, {1, 1}} {
-		if n, ok := first.Step(d[0]*land.District, d[1]*land.District); ok {
-			out = append(out, n)
+// blocks is how wide it is looked where there is none near, in tiles.
+var blocks = []int{32, 256}
+
+// stations are the Bureaus under what stands on a tile, one for each building that is a station. New ones are written down.
+func (s *Service) stations(ctx context.Context, t Tile, frame geo.Anchor, buildings []land.Building, roads []land.Road) ([]bureau, error) {
+	var found []land.Building
+	for _, b := range buildings {
+		if land.Station(b) {
+			found = append(found, b)
 		}
 	}
-	return out
+	if len(found) == 0 {
+		return nil, nil
+	}
+	known, err := s.bureausOn(ctx, t)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]bureau, len(found))
+	for i, b := range found {
+		mid := geo.Middle(b.Outline)
+		if j := slices.IndexFunc(known, func(o bureau) bool { return geo.Dist(frame.ToPlan(o.At), mid) < oneStation }); j >= 0 {
+			out[i] = known[j]
+			continue
+		}
+		o := bureau{ID: secret.Hash("bureau " + strconv.FormatInt(b.ID, 10))[:12], Tile: t, At: frame.ToEarth(mid), Name: land.Called(b), Road: land.RoadBy(roads, mid)}
+		if _, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO world.bureaus (id, tile, body) VALUES ($1, $2, $3) ON CONFLICT (id) DO NOTHING", o.ID, t.String(), o); err != nil {
+			return nil, err
+		}
+		out[i], known = o, append(known, o)
+	}
+	return out, nil
 }
 
-// drawnIn is what is drawn by hand, which comes first. A place of worship is not one to send tourists to, and a capitol has a counter of its
-// own, in the basement.
-func (s *Service) drawnIn(d Tile) []land.Known {
-	var all []land.Known
-	for _, l := range content.Earth().Landmarks {
-		if l.ID != "temple" && l.ID != "capitol" {
-			all = append(all, land.Known{Kind: "landmark", Name: l.Name, Lat: l.Lat, Lon: l.Lon, Fame: 30})
-		}
+// stationsOn is the same for whoever isn't there.
+func (s *Service) stationsOn(ctx context.Context, t Tile) ([]bureau, error) {
+	m, err := s.read(ctx, geo.Anchor{}, t)
+	if err != nil {
+		return nil, err
 	}
-	return within(d, all)
+	return s.stations(ctx, t, t.Frame(0), m.Buildings, m.Roads)
 }
-func within(d Tile, all []land.Known) []land.Known {
-	return slices.DeleteFunc(all, func(k land.Known) bool { return districtOf(geo.TileOf(k.LatLon)) != d })
+
+// pumps are the gas stations of a large block of the map, by where they are.
+type pumps struct {
+	sync.Mutex
+	all map[string][]LatLon
+}
+
+func (k *pumps) of(name string) ([]LatLon, bool) {
+	k.Lock()
+	defer k.Unlock()
+	all, ok := k.all[name]
+	return all, ok
+}
+func (k *pumps) keep(name string, all []LatLon) {
+	k.Lock()
+	defer k.Unlock()
+	if k.all == nil || len(k.all) > 200 {
+		k.all = map[string][]LatLon{}
+	}
+	k.all[name] = all
+}
+
+// fuelIn asks the map for those of a block, which is never just around somebody's home.
+func (s *Service) fuelIn(ctx context.Context, t Tile, wide int) ([]LatLon, error) {
+	c := Tile{t[0] / wide * wide, t[1] / wide * wide}
+	name := c.String() + " " + strconv.Itoa(wide)
+	if all, ok := s.pumps.of(name); ok {
+		return all, nil
+	}
+	err := s.maps.Queue(ctx, "bureaus", name, func() error {
+		a, b := Tile{c[0], c[1] + wide}.Corner(), Tile{c[0] + wide, c[1]}.Corner()
+		all, err := s.maps.Overpass(fmt.Sprintf(`[bbox:%.6f,%.6f,%.6f,%.6f];nwr["amenity"="fuel"];out center tags 3000;`, a.Lat, a.Lon, b.Lat, b.Lon), 20*time.Second)
+		if err != nil {
+			return err
+		}
+		out := []LatLon{}
+		for _, e := range all {
+			if at, ok := e.Middle(); ok {
+				out = append(out, at)
+			}
+		}
+		s.pumps.keep(name, out)
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	all, _ := s.pumps.of(name)
+	return all, nil
 }
 
 // regionAt is the state or country something is in, as far as there is a capital for it. Only the corner of a map tile is asked about.
@@ -116,28 +177,6 @@ func (s *Service) regionAt(t Tile) (string, error) {
 		}
 	}
 	return "", nil
-}
-
-// candidates are what the map knows in a district, from whoever answers.
-func (s *Service) candidates(d Tile) ([]land.Known, error) {
-	a, b := Tile{d[0], d[1] + land.District}.Corner(), Tile{d[0] + land.District, d[1]}.Corner()
-	all, err := s.maps.Overpass(fmt.Sprintf("[bbox:%.6f,%.6f,%.6f,%.6f];(%s);out center tags;", a.Lat, a.Lon, b.Lat, b.Lon, land.Marked), 20*time.Second)
-	if err != nil {
-		if !s.maps.Spare() {
-			return nil, err
-		}
-		s.log.Warn("taking the marks from the spare map", "error", web.Kind(err))
-		const n = land.District / 4
-		all = nil
-		for i := range n * n {
-			more, err := s.maps.Marked(Tile{d[0] + i%n*4, d[1] + i/n*4})
-			if err != nil {
-				return nil, err
-			}
-			all = append(all, more...)
-		}
-	}
-	return append(s.drawnIn(d), within(d, land.KnownPlaces(all))...), nil
 }
 
 type site struct {
@@ -229,81 +268,6 @@ func (s *Service) theirs(ctx context.Context, t Tile) ([][]Point, error) {
 	return out, err
 }
 
-func (s *Service) choose(ctx context.Context, d Tile) error {
-	keep := func(f *site, m *mark) error {
-		_, err := s.db.Q(ctx).Exec(ctx, "INSERT INTO world.bureaus (district, id, tile, body) VALUES ($1, $2, $3, $4) ON CONFLICT (district) DO NOTHING",
-			d.String(), secret.Hash("bureau " + d.String())[:12], f.tile.String(), bureau{At: f.at, Turn: f.turn, Mark: m})
-		return err
-	}
-	all, err := s.candidates(d)
-	if err != nil {
-		return err
-	}
-	// whoever goes to a capitol is at the next step already
-	all = slices.DeleteFunc(all, func(k land.Known) bool { return k.Kind == "capitol" })
-	// a shop that has closed, close to the best known places
-	for _, k := range all[:min(3, len(all))] {
-		for _, by := range [][2]int{{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
-			t, ok := geo.TileOf(k.LatLon).Step(by[0], by[1])
-			if !ok {
-				continue
-			}
-			f, err := s.room(ctx, t, k.LatLon, land.TakeOver)
-			if err != nil {
-				return err
-			}
-			if f != nil {
-				return keep(f, &mark{k.Name, k.Kind, k.Lat, k.Lon})
-			}
-		}
-	}
-	// there is none: beside a street that has room next to it
-	for _, k := range all[:min(5, len(all))] {
-		for _, by := range [][2]int{{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}} {
-			t, ok := geo.TileOf(k.LatLon).Step(by[0], by[1])
-			if !ok {
-				continue
-			}
-			f, err := s.room(ctx, t, k.LatLon, land.SiteBureau)
-			if err != nil {
-				return err
-			}
-			if f != nil {
-				return keep(f, &mark{k.Name, k.Kind, k.Lat, k.Lon})
-			}
-		}
-	}
-	// nothing to see around here: by itself on some street, from the middle of the district out
-	m := Tile{d[0] + land.District/2, d[1] + land.District/2}
-	for _, by := range [][2]int{{0, 0}, {-3, 0}, {3, 0}, {0, -3}, {0, 3}, {-5, -5}, {5, 5}, {5, -5}, {-5, 5}} {
-		t, ok := m.Step(by[0], by[1])
-		if !ok {
-			continue
-		}
-		f, err := s.room(ctx, t, t.Corner(), land.SiteBureau)
-		if err != nil {
-			return err
-		}
-		if f != nil {
-			return keep(f, nil)
-		}
-	}
-	return errors.New("no street in this district")
-}
-
-// settleBureau is that of a district, chosen now if nobody ever came here. Nil while the map can't be had, and where there is only sea.
-func (s *Service) settleBureau(ctx context.Context, d Tile) (*bureau, error) {
-	old, err := s.oneBureau(ctx, "district = $1", d.String())
-	if old != nil || err != nil {
-		return old, err
-	}
-	// whoever asked may leave; the next one is glad to have it. What goes wrong is in the log already
-	if s.maps.Queue(ctx, "bureaus", d.String(), func() error { return s.choose(context.WithoutCancel(ctx), d) }) != nil {
-		return nil, ctx.Err()
-	}
-	return s.oneBureau(ctx, "district = $1", d.String())
-}
-
 // regionOf is the state or country a Bureau is in. Asked once; while nobody answers, the closest capital has to do, and it is asked
 // again later.
 func (s *Service) regionOf(ctx context.Context, b *bureau) (string, error) {
@@ -365,19 +329,16 @@ func (s *Service) common(t Tile, place func(LatLon) Point) []land.Common {
 
 // ---------- for whoever looks for one ----------
 
-// Post is a Visitors' Bureau. Turn: on the plan. Next: what it stands next to. Far: feet from where one asked, as the crow flies.
+// Post is a Visitors' Bureau. At: the middle of the station it is under, and for a capitol where one comes up in front of it, looking by Turn.
+// Name and Road are those of the station. Far: feet from where one asked, as the crow flies.
 type Post struct {
 	ID      string  `json:"id"`
 	At      Where   `json:"at"`
 	Turn    float64 `json:"turn"`
-	Next    *next   `json:"next"`
+	Name    string  `json:"name"`
+	Road    string  `json:"road"`
 	Far     float64 `json:"far"`
 	Capital *seat   `json:"capital"`
-}
-type next struct {
-	Name string `json:"name"`
-	Kind string `json:"kind"`
-	At   Where  `json:"at"`
 }
 
 // seat is where its door leads: the capital of the state or country. Here: this is the counter in the capitol itself.
@@ -392,10 +353,7 @@ type seat struct {
 }
 
 func (s *Service) post(ctx context.Context, a Anchor, b *bureau, from *LatLon) (*Post, error) {
-	p := &Post{ID: b.ID, At: find(a, b.At), Turn: b.Turn + a.Turn}
-	if b.Mark != nil {
-		p.Next = &next{b.Mark.Name, b.Mark.Kind, find(a, LatLon{Lat: b.Mark.Lat, Lon: b.Mark.Lon})}
-	}
+	p := &Post{ID: b.ID, At: find(a, b.At), Name: b.Name, Road: b.Road}
 	if from != nil {
 		p.Far = geo.Round(hypot(Anchor{Lat: from.Lat, Lon: from.Lon}.ToPlan(b.At)))
 	}
@@ -407,7 +365,7 @@ func (s *Service) post(ctx context.Context, a Anchor, b *bureau, from *LatLon) (
 }
 
 // capitol is the counter of a state or a country, in the basement of its capitol. Its number is made from the region, as that of a Bureau is
-// from the district, and it has no building of its own: At is where one comes up again, at the bottom of the front steps.
+// from its building: At is where one comes up again, at the bottom of the front steps.
 func capitol(a Anchor, c land.Capital) *Post {
 	spot, turn := a.ToPlan(LatLon{Lat: c.At[0], Lon: c.At[1]}), a.Turn
 	if b := c.Building; b != nil {
@@ -422,26 +380,72 @@ func capitolID(region string) string { return secret.Hash("capitol " + region)[:
 // one can see the dome.
 const steps = 75
 
+// posts are the closest ones, wherever they are: what is known to be sold around here says where to look, and where there is no gas station for
+// miles the map is asked for the next.
 func (s *Service) posts(ctx context.Context, e, so int) ([]*Post, error) {
 	a, t, err := s.at(ctx, e, so)
 	if err != nil {
 		return nil, err
 	}
-	all := districts(t)
-	found, errs := make([]*Post, len(all)), make([]error, len(all))
-	from := t.Corner()
-	var wait sync.WaitGroup
-	for i, d := range all {
-		wait.Go(func() {
-			b, err := s.settleBureau(ctx, d)
-			if b != nil && err == nil {
-				found[i], err = s.post(ctx, a, b, &from)
-			}
-			errs[i] = err
-		})
+	var near []Tile
+	add := func(n Tile) {
+		if len(near) < closest && !slices.Contains(near, n) {
+			near = append(near, n)
+		}
 	}
-	wait.Wait()
-	out := slices.DeleteFunc(found, func(p *Post) bool { return p == nil })
+	for _, p := range s.shops(a, t, e, so) {
+		if n, ok := t.Step(p.At.E-e, p.At.S-so); ok && p.Trade == "fuel" {
+			add(n)
+		}
+	}
+	out, later := s.postsOn(ctx, a, t, near)
+	for _, wide := range blocks {
+		if len(out) > 0 || ctx.Err() != nil {
+			break
+		}
+		all, err := s.fuelIn(ctx, t, wide)
+		if err != nil {
+			later = errors.Join(later, err)
+			continue
+		}
+		from := t.Frame(0)
+		near = nil
+		for _, p := range slices.SortedStableFunc(slices.Values(all), func(p, q LatLon) int { return cmp.Compare(hypot(from.ToPlan(p)), hypot(from.ToPlan(q))) }) {
+			add(geo.TileOf(p))
+		}
+		more, err := s.postsOn(ctx, a, t, near)
+		out, later = more, errors.Join(later, err)
+	}
+	if len(out) == 0 && later != nil {
+		return nil, later
+	}
+	return out, nil
+}
+
+// postsOn are those on some tiles, the closest first. One tile that can't be read doesn't take the others with it.
+func (s *Service) postsOn(ctx context.Context, a Anchor, t Tile, on []Tile) ([]*Post, error) {
+	all, errs := make([][]*Post, len(on)), make([]error, len(on))
+	from := t.Corner()
+	together(len(on), func(i int) {
+		found, err := s.stationsOn(ctx, on[i])
+		if err != nil {
+			errs[i] = err
+			return
+		}
+		for j := range found {
+			// two parts of one station are over the same one
+			if slices.ContainsFunc(all[i], func(p *Post) bool { return p.ID == found[j].ID }) {
+				continue
+			}
+			p, err := s.post(ctx, a, &found[j], &from)
+			if err != nil {
+				errs[i] = err
+				return
+			}
+			all[i] = append(all[i], p)
+		}
+	})
+	out := append([]*Post{}, slices.Concat(all...)...)
 	slices.SortStableFunc(out, func(p, q *Post) int { return cmp.Compare(p.Far, q.Far) })
 	return out, errors.Join(errs...)
 }

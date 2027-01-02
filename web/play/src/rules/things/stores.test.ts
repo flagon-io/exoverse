@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Trade } from '../earth/brands'
 import { rect } from '../home/house'
 import { aroundOf, rough } from '../base/rough'
-import { furnish, storeOf } from './stores'
+import { furnish, staffDoor, storeOf } from './stores'
 import type { Area, Building, Road } from '../earth/tile'
 
 const road: Road = { line: [[-500, 120], [500, 120]], width: 40, kind: 'main' }
@@ -36,6 +36,14 @@ it.each(TRADES)('puts everything of a %s inside, apart from each other, with a w
       if (f.z + f.d / 2 > -5) expect(Math.abs(f.x - s.door.u) - f.w / 2).toBeGreaterThan(s.door.w / 2)
       for (const o of all) if (o !== f) expect(Math.abs(o.x - f.x) >= (o.w + f.w) / 2 || Math.abs(o.z - f.z) >= (o.d + f.d) / 2, `${trade} ${w} ${JSON.stringify([f, o])}`).toBe(true)
     }
+  }
+})
+it('keeps the door for the staff of a gas station free, and the way to it', () => {
+  for (const [w, d] of [[14, 14], [30, 24], [55, 25], [44, 60], [120, 90]]) {
+    const s = storeOf(rough(shop(w, d, 'fuel'), [road]))!
+    const { u, w: wide } = staffDoor(s)
+    expect(Math.abs(u) + wide / 2).toBeLessThan(s.w / 2)
+    for (const f of furnish(s, 'fuel', 5)) if (f.z - f.d / 2 < -s.d + 7) expect(Math.abs(f.x - u) - f.w / 2, `${w} ${d} ${f.kind}`).toBeGreaterThan(wide / 2 + 0.3)
   }
 })
 

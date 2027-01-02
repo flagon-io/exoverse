@@ -18,7 +18,7 @@ const BY: Record<string, Voice> = {
 /** Whoever can be met, and where, for the list. */
 export const PEOPLE: Record<string, { go: string; at: string }> = {
   [TILDA]: { go: 'Go and see Tilda', at: 'She is at yours, outside, in front of the house' },
-  [CLERK]: { go: 'Go and see the clerk', at: 'Any Visitors’ Bureau will do' },
+  [CLERK]: { go: 'Go and see the clerk', at: 'Any gas station will do: the door behind the coolers, and down' },
 }
 export const giver = (q: Quest) => q.from ?? TILDA
 export const voiceOf = (q: Quest): Voice => BY[q.id] ?? (PEOPLE[giver(q)] ? 'met' : 'page')

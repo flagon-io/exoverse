@@ -27,9 +27,9 @@ You wake up on an ordinary day. Dishes, laundry, trash. There is one sock too ma
 
 Your leaf blower breaks, and it hums the wrong note. That is what your neighbor Tilda has waited for: somebody who hears that. The screens were her. She steps out of a door outside that wasn't there this morning. She once got a portal to work for the government, saw what they wanted it for, and quit. She kept a portal gun: a gate that a person can carry, and nobody knows of it. It stays on her belt. **She lends you a cutter** out of her old field kit, and shows you a backyard with two moons. **And then she gives you her lab,** all of it, since nobody has ever looked at yours. You say where the way in goes, and from then on it is yours. At the back of it hangs a tarpaulin, and it says NOT YET.
 
-With it you get into the places that the government keeps behind closets: the Visitors' Bureau, where a clerk wears sunglasses indoors, and the Lost and Found. There you learn why things go missing on your street, and you bring something back. That is what Tilda has waited to see. Her hands shake by now, and **she builds you a portal gun of your own,** at the workbench in your lab. What is under the tarpaulin in your lab needs more than a lab has: three lines bring it power, water and a way out.
+With it you get into the places that the government keeps behind closets: the Visitors' Bureau under a gas station, where a clerk wears sunglasses indoors, and the Lost and Found. There you learn why things go missing on your street, and you bring something back. That is what Tilda has waited to see. Her hands shake by now, and **she builds you a portal gun of your own,** at the workbench in your lab. What is under the tarpaulin in your lab needs more than a lab has: three lines bring it power, water and a way out.
 
-> **So:** you have the only portal gun there is. It shoots blue, and blue only goes where a gate already stands and has your stamp. Something stands under a tarpaulin that she has never dared to finish. And the Bureau has a blue gate that goes everywhere.
+> **So:** you have the only portal gun there is. It shoots blue, and blue only goes where a gate already stands and has your stamp. Something stands under a tarpaulin that she has never dared to finish. And the Bureau has a blue gate that goes to your capitol.
 
 ### Two. The world
 
@@ -101,7 +101,7 @@ Tilda puts the gun in the middle of the table, where everybody can reach it. Nob
 |---|---|---|---|---|---|---|
 | 1 | 1, 2 | At home, doing chores | On foot | Pocket money. **Every screen says LOOK OUTSIDE** | Your lawn, a leaf blower, and who has been listening | Built |
 | 2 | 3 | At home, and in your lab | A hatch in your lawn, or wherever you like | **The cutter,** on loan from her old field kit. **The lab,** finished and equipped, and a hatch that you put wherever you like. The screens were her: your router hums back at her | Rock and fiber, which sell | Built |
-| 3 | 4 | At the Visitors' Bureau near you | By car | A stamp, a parking ticket for a ship on the moon, one glowing charge | The blue gate behind the counter | Built |
+| 3 | 4 | At the Visitors' Bureau, under any gas station | By car | A stamp, a parking ticket for a ship on the moon, one glowing charge | The blue gate behind the counter | Built |
 | 4 | 5, 6 | In the Lost and Found, then in your lab | The blue door bolted to the floor of the Bureau's closet | **A portal gun of your own,** which Tilda builds in your lab for having brought something back: it shoots blue, home and to any gate that has your stamp | The notebook | Built |
 | 4b | 7 | In a backyard with two moons, at three odd spots on your street, then in your lab | Tilda's door, then on foot | Three lines to the large machine under the tarpaulin: NOT YET | The machine, once the tarpaulin comes off | Built |
 | 5 | 8 to 19 | In your capital, then all over the earth | **The blue gate,** with a passport from episode 10 on | Copies nine to one of the same letter | Nine countries who all want to know who has a portal | Built but for two stops |
@@ -260,7 +260,7 @@ About 2 hours, all of it built.
 | 1 | An ordinary day | Chores | Gus. How to walk, carry and use | Morning light in your own kitchen | 20 min |
 | 2 | Unstable connection | One sock too many, a router, three screens | Somebody gets into your screens, and wants you to go outside | A screen that says LOOK OUTSIDE | 15 min |
 | 3 | The leaf blower | Rake, kick a leaf blower, go through her door, cut, put down a hatch, and step into a lab | Tilda, your neighbor, who used to work for the government, and guides you through every step. The only portal gun there is, at work and on her belt. She lends you a cutter, and gives you her lab. The screens were her | Two moons over what she says is Nevada | 35 min |
-| 4 | Tourist information | Drive to the Bureau, talk your way past the brooms | The clerk, a dull person in sunglasses. The Office's counter for the public. Visitors, whose? | A blue door in a closet | 20 min |
+| 4 | Tourist information | Drive to a gas station, and down the stairs behind the coolers | The clerk, a dull person in sunglasses. The Office's counter for the public. Visitors, whose? | A blue door in a closet | 20 min |
 | 5 | Lost and Found | Go through the closet behind the counter, find the twin of a sock by how it pulls | The keeper. The Office has a door to a place that is on no map, and keeps a mop next to it | A lake of single earrings | 20 min |
 | 6 | Two of a kind | Bring both socks to your lab, watch your own gun being built, and shoot a blue door to a place that has stamped your hand. **An episode of its own:** the closet is somebody else's door, the gun is yours, and goes where one was let in | **Tilda builds you a gun of your own** | One splinter of blue glass, in two | 10 min |
 
@@ -1315,7 +1315,7 @@ Asked for by the user on 2027-01-01: *"yes to the DC Office building, but let's 
 
 | Level | Where | Episode | What one finds |
 |---|---|---|---|
-| Local | The Visitors' Bureau near you | 4 | A counter, leaflets, and a closet |
+| Local | The Visitors' Bureau, under every gas station | 4 | A counter, leaflets, and a closet |
 | State | Your state's capitol, a satellite of the Office | 8 | All closets of the state lead here. They don't know either, and send you on |
 | Federal | **The Office of Short Distances,** in Washington | 8 | The gate itself, and who worked on it |
 | World | Nine countries | 9 to 19 | Everybody has a copy, and nobody has the original |
@@ -1472,7 +1472,7 @@ Later, once you have a gun of your own (quest `yard`, episode 7), she has a door
 
 ### Tourist information
 
-Every town has a Visitors' Bureau, and nobody has ever wondered whose visitors. It is the counter that the Office has for the public, and since 1951 it is also where [somebody else](#nobody-expects-aliens) has a very good view of us. Tilda sends you to yours. The clerk is a dull person in sunglasses, indoors, who never blinks, stamps with the wrong hand, and has a parking ticket for a ship on the moon.
+There is a Visitors' Bureau under every gas station, and nobody has ever wondered what is behind the door that says STAFF ONLY, or whose visitors. It is the counter that the Office has for the public, and since 1951 it is also where [somebody else](#nobody-expects-aliens) has a very good view of us. Tilda sends you to yours. The clerk is a dull person in sunglasses, indoors, who never blinks, stamps with the wrong hand, and has a parking ticket for a ship on the moon.
 Behind the counter is a second door, and behind that one a blue one, bolted to the floor.
 
 - **What you learn:** things from out there sell. The clerk buys a piece of what you found behind Tilda's house, and asks nothing.
@@ -2092,19 +2092,19 @@ There are three tiers, so that every home has one close by without anybody havin
 | Tier | Which | What stands there | What is inside |
 |---|---|---|---|
 | **Wonders** | The Eiffel Tower, the Colosseum, the pyramids and their like. A list that grows, a few at a time | A model made with care, inside and out | A story of its own, a door found nowhere else, a page in the Field Guide |
-| **Capitals** | The capitol of each state, the seat of each country, the great station or tower of a large city | A good model, or one put together from a kit of domes, columns and stairs in the shape the map gives | A Visitors' Bureau, and one thing that only this place has |
-| **Local marks** | The best-known place near each home: a courthouse, a lighthouse, a water tower, a stadium | What the map knows of it, and next to it a building that is the same everywhere | A Visitors' Bureau |
+| **Capitals** | The capitol of each state, the seat of each country, the great station or tower of a large city | A good model, or one put together from a kit of domes, columns and stairs in the shape the map gives | The Office's counter for the state, and one thing that only this place has |
+| **Local marks** | The best-known place near each home: a courthouse, a lighthouse, a water tower, a stadium | What the map knows of it | Whatever is there |
 
-**The Visitors' Bureau** is that building. It looks like tourist information: a counter, leaflets, a rack of postcards. It belongs to the Office of Short Distances, and that is true. Since 1951 somebody else has worked behind the counter as well, to see what we do with a gate, and [nobody knows that](#nobody-expects-aliens) until the Layover.
+**The Visitors' Bureau** is under every gas station (settled by the user on 2027-01-01, and built). Everybody passes one, so nobody has to be led to a far-off spot, and no building has to be made up for it. The door behind the coolers opens for whoever has been told about it; behind it are stairs, a storeroom, and a counter that looks like tourist information: a counter, leaflets, a rack of postcards. It belongs to the Office of Short Distances, and that is true. Since 1951 somebody else has worked behind the counter as well, to see what we do with a gate, and [nobody knows that](#nobody-expects-aliens) until the Layover.
 Once you have the cutter you notice the second door behind the counter.
 
 - **What it unlocks:** the blue door to the capital, jobs for the neighborhood, parts one can't make, and later a shuttle to the nearest station.
-- Every home gets one that makes sense for its distance: a drive, not a trip. The story sends everybody to theirs once, right after the workbench.
-- It is one building in a few sizes, made once. New rooms and jobs in it turn up in all of them at the same time.
+- The story sends everybody to one right after the workbench. Any of them will do, and the marker leads to the closest that can be walked into.
+- It is one place, made once. New rooms and jobs in it turn up in all of them at the same time. Each keeps its own number and its own stamp, and whoever is in the same one sees each other.
 
 ### Hub and spokes
 
-There are far too many towns and counties to make each one special, and only a few hundred capitals. So every local Bureau is the same small building, and its blue door leads to one place: the basement of the capitol of the state it is in (built).
+There are far too many towns and counties to make each one special, and only a few hundred capitals. So every local Bureau is the same inside, and its blue door leads to one place: the basement of the capitol of the state it is in (built).
 
 Settled by the user on 2027-01-01, and built:
 
@@ -2114,7 +2114,7 @@ Settled by the user on 2027-01-01, and built:
 - **The departures go back** to every Bureau one has a stamp from.
 - **From capitol to capitol goes Tilda's machine.** An ordinary blue door has one fixed end. She built one that can be switched: larger, louder, with a lever that one picks the city with. It was her step from the door to the gun. The clerks call it the thing that came without a form. All of them work from the start.
 - **Washington is one of them,** and always stands first in the list as *Washington DC*.
-- **A Bureau takes over a real building,** best a gas station or a shop, and never a lot that somebody could claim. The grounds of a capitol can't be claimed either, and no house is drawn on them.
+- **The lot of a gas station can't be claimed,** as there is a Bureau under it. The grounds of a capitol can't be claimed either, and no house is drawn on them.
 
 - **The capital is the hub.** The good building is there, and everything that only this region has: its own lines, jobs, a landmark one can enter.
 - **Going there takes a charge, going back is free,** to every Bureau of the region that you have a stamp from. So the way there is worth something, and nobody is ever stranded.
@@ -2122,9 +2122,9 @@ Settled by the user on 2027-01-01, and built:
 - **A capital is one small file** in `content/capitals/`: where it is, what its building looks like, and what the clerk there says. Anybody can add or improve one without writing code ([how](../content/README.md)).
 
 **How a place is chosen.** The server looks through open map data around a home for what is marked as a monument, an attraction, a seat of government, a tower and so on. It counts how well known
-each one is, for example by whether an encyclopedia has a page about it, and weighs that against the distance. The answer is kept, so neighbors get the same one. Where there is nothing, a Bureau stands by itself at a crossroads, on land that is nobody's lot.
+each one is, for example by whether an encyclopedia has a page about it, and weighs that against the distance. The answer is kept, so neighbors get the same one.
 
-**What is there today (built):** twenty-five landmarks at their real places, among them the Eiffel Tower, the Colosseum, the pyramids, Big Ben, the National Archives, Mount Rushmore and one state capitol. They can be seen for miles; one can walk into the Archives, the reading room of the Library of Congress and the hall behind Rushmore. The capitols of the American states are put together from a kit, by the sizes on the map, and the other countries have their place but no building yet. Bureaus are real buildings that one walks into.
+**What is there today (built):** twenty-five landmarks at their real places, among them the Eiffel Tower, the Colosseum, the pyramids, Big Ben, the National Archives, Mount Rushmore and one state capitol. They can be seen for miles; one can walk into the Archives, the reading room of the Library of Congress and the hall behind Rushmore. The capitols of the American states are put together from a kit, by the sizes on the map, and the other countries have their place but no building yet. Bureaus are under the gas stations that the map knows.
 
 **What it takes:**
 
@@ -2797,7 +2797,7 @@ Players can't give each other goods or money yet.
 | 47 | Green portals for each other |
 | 57 | Allhours, where everybody meets |
 
-**You meet players where there is something to see:** at landmarks, capitols and Visitors' Bureaus, and off the earth. On your own street you are by yourself, with whoever lives with you and whoever you gave a key to ([why](server.md#who-hears-of-whom)).
+**You meet players where there is something to see:** at landmarks and capitols, in the same Visitors' Bureau, and off the earth. On your own street you are by yourself, with whoever lives with you and whoever you gave a key to ([why](server.md#who-hears-of-whom)).
 
 **You see players early, but not their doors.** A door only takes whoever has got that far: until you have made your own green, somebody else's is light on a wall, and you are told so.
 
@@ -2853,7 +2853,7 @@ The chain that is there now stays playable until each new piece takes its place.
 - **Nobody can link a username to a home unless that player shared it** (the user, January 1, 2027: "so we protect people, and make the game fun for real life"). Real streets and real homes stay. [Who hears of whom](server.md#who-hears-of-whom) is one rule on the server.
   - **Chosen over** friends and parties who see each other on any street. That is more fun, and the place where somebody vanishes each evening is their home.
   - **A stranger may ride along to somebody's home.** The pilot is told before landing, and it is up to them.
-  - **What is left:** whoever lives with somebody or ever had a key can tell others; a house can be recognized by who knows it in real life; and somebody last seen at a Bureau next to few houses lives in one of few.
+  - **What is left:** whoever lives with somebody or ever had a key can tell others; a house can be recognized by who knows it in real life; and somebody last seen at a landmark next to few houses lives in one of few.
 - **Under 18 one lives on a street that was picked** (the user, January 1, 2027). No address is asked for, and a teenager at home in the game says nothing about where they are. Living with somebody at a real address takes that person's invitation. Accounts from before are asked once how old they are ([how](server.md#how-old-somebody-is)).
 - **No standing line of keys** (December 2026). The screen names a key only for what is right in front of you. Everything else is on the controls page.
 - **One set of actions, for keys and controllers** (December 2026). A button of a controller is a key by another name, so no quest or toy needs to know about it. Hints are written with keys, and shown with buttons to whoever has them in their hands.

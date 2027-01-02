@@ -39,7 +39,19 @@ var sea = geo.LatLon{Lat: 10.001, Lon: -30.002}
 
 // flat is a map of the sea with a row of houses along a street, and services that know nothing else. at: where along the street the
 // houses begin, in feet from the corner of the tile, if not where they usually do.
-func flat(t testing.TB, at ...float64) string {
+func flat(t testing.TB, at ...float64) string { return town(t, nil, at...) }
+
+// outlined is a building on that map.
+func outlined(id int, tags map[string]string, q []geo.Point) map[string]any {
+	a, at := geo.TileOf(sea).Frame(0), []geo.LatLon{}
+	for _, p := range append(slices.Clone(q), q[0]) {
+		at = append(at, a.ToEarth(p))
+	}
+	return map[string]any{"type": "way", "id": id, "tags": tags, "geometry": at}
+}
+
+// town is the same with more on it.
+func town(t testing.TB, more []any, at ...float64) string {
 	if len(at) == 0 {
 		for i := range 8 {
 			at = append(at, 100+float64(i)*110)
@@ -57,7 +69,7 @@ func flat(t testing.TB, at ...float64) string {
 	for i, x := range at {
 		all = append(all, line(10+i, map[string]string{"building": "house"}, append(geo.Rect(x, 500, 50, 40), geo.Point{x, 500})...))
 	}
-	raw, err := json.Marshal(map[string]any{"elements": all})
+	raw, err := json.Marshal(map[string]any{"elements": append(all, more...)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -1264,7 +1276,7 @@ func TestEverybodyHasAWorldAroundTheirOwnHome(t *testing.T) {
 	if id == "" || geo.Dist(one[id], two[id]) < 100 {
 		t.Fatalf("%q is at %v for one and at %v for the other", id, one[id], two[id])
 	}
-	p.bureau(public)
+	p.sight(public)
 	mine, theirs := host.opens(), friend.opens()
 	mine.says(public, nil)
 	theirs.says(public, nil)

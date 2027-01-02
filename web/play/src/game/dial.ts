@@ -7,13 +7,13 @@ import type { Where } from '@/rules/base/answers'
 import { BLUE, farthest, type Fluid, fluidFor, FLUIDS, goes, noPortal, type Reach, TANK } from '@/rules/things/fluids'
 import { groundOf } from '@/rules/space/footing'
 import { body, siteNamed } from '@/rules/space/planets'
-import { turned as turned_ } from '@/rules/home/house'
 import { LOST, past, type Story } from '@/rules/story/story'
 import { hud, letGo, note, playing, setHud, subscribe, voyaging } from '@/state/game'
 import { comeOut } from './lab/hatchgate'
 import { travel } from './portal'
 import { startAt } from '@/engine/base/start'
 import { deed, openTo, story } from '@/state/story'
+import { bureauSite } from '@/rules/places/bureau'
 import { capitolSite } from '@/rules/places/capitol'
 import { take } from '@/game/hands/tools'
 import { doors } from '@/state/palette'
@@ -77,12 +77,8 @@ export function aimAt(d: Dial) {
   setHud({ over: null })
 }
 
-/** A gate of a Bureau as somewhere to shoot at: one comes out at its front, a few steps from the door, and not in the closet. */
-export function toGate(name: string, id: string, at: Where, turn: number, /** For the gate under a capitol, which is no gate to come out in front of: of which region. */ region?: string): Dial {
-  if (region) return { name, reach: null, gate: id, to: { out: capitolSite(region) } }
-  const [x, z] = turned_(at.x, at.z, turn, [0, 21])
-  return { name, reach: null, gate: id, to: { at: { ...at, x, z }, yaw: (-turn * Math.PI) / 180 } }
-}
+/** A gate as somewhere to shoot at: one comes out of it, in the back room of a Bureau or under a capitol. region: of which, for that one. */
+export const toGate = (name: string, id: string, region?: string): Dial => ({ name, reach: null, gate: id, to: { out: region ? capitolSite(region) : bureauSite(id) } })
 /** Whether somebody could shoot blue at it: they have the gun, and it knows them. */
 export const knownTo = (s: Pick<Story, 'kit' | 'stamps'>, id?: string) => !!id && s.kit.includes('portalgun') && s.stamps.includes(id)
 

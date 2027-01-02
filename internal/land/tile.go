@@ -25,6 +25,8 @@ type Building struct {
 	Drive *Point `json:"drive,omitzero"`
 	// Trade is what is sold there.
 	Trade Trade `json:"trade,omitzero"`
+	// Bureau is the number of the one under it, for a gas station.
+	Bureau string `json:"bureau,omitzero"`
 	// Sign is what it says over the door (whose.go), Look how people build around there, and Joined that it shares a corner with another.
 	Sign   int    `json:"sign,omitzero"`
 	Look   string `json:"look,omitzero"`

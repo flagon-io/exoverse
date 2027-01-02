@@ -362,15 +362,6 @@ func (s *Service) freeFor(ctx context.Context, p *put) error {
 					return web.Refuse(http.StatusConflict, "There is a home on that spot")
 				}
 			}
-			offices, err := s.bureausOn(ctx, n)
-			if err != nil {
-				return err
-			}
-			for _, b := range offices {
-				if o := frame.ToPlan(b.At); geo.Close(box, land.BureauOn(Spot{X: o[0], Z: o[1], Turn: b.Turn}, 6), 0) {
-					return web.Refuse(http.StatusConflict, "There is a bureau on that spot")
-				}
-			}
 		}
 	}
 	for _, l := range s.nearby(at, famousFar) {

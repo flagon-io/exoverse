@@ -17,10 +17,11 @@ import (
 // Who hears of whom. All of it is decided here, by what the server knows, and never by what a page says it may.
 //
 // A username that shows up in front of a house says who lives there. So on the earth strangers only hear of each other where there is
-// something public: a landmark, a Visitors' Bureau, a capitol. Friends and a party are no exception, since somebody who is seen everywhere
+// something public: a landmark or a capitol. Friends and a party are no exception, since somebody who is seen everywhere
 // but at home has told where that is by the gap. Whoever may know somebody's home hears of them wherever they go, and that goes one way: a key
 // says nothing about the home of whoever got it. On the ground of a home that two both know they hear of each other if they belong
-// together. Whoever sits in one ship does, and off the earth everybody.
+// together. Whoever sits in one ship does, and off the earth everybody, except in a Visitors' Bureau: which one somebody is in says what town they
+// live in, so only whoever is in the same one hears of them.
 
 const (
 	gangway = 300.0           // feet between somebody and the ship they get into: it may have taken off by the time that is heard
@@ -29,6 +30,8 @@ const (
 	trusts  = 5 * time.Minute // and from when on nothing is, if nobody can say
 	retries = 5 * time.Second
 	asks    = 8 // tiles that are asked about at once
+
+	bureau = "bureau" // where somebody is who is in any of them: see src/rules/places/bureau.ts
 )
 
 // lies is what kind of ground something is on, as the server of whoever it belongs to knows it.
@@ -160,7 +163,7 @@ func (a spot) feet(b spot) float64 {
 // other one anywhere.
 func close(a, b *where, high bool) bool {
 	if a.Out != nil || b.Out != nil {
-		return a.Out != nil && b.Out != nil
+		return a.Out != nil && b.Out != nil && (a.Out.On != bureau && b.Out.On != bureau || a.Out.Site != nil && b.Out.Site != nil && a.Out.Site.ID == b.Out.Site.ID)
 	}
 	e, so := a.At.tile().Steps(b.At.tile())
 	far := max(e, -e, so, -so)

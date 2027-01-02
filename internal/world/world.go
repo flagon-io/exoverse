@@ -55,6 +55,7 @@ type Service struct {
 	edges     edges
 	errands   errands
 	sold      sold
+	pumps     pumps
 	level     levels
 	plans     shelf[*drawn]
 	facades   shelf[facade]

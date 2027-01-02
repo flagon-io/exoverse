@@ -218,7 +218,7 @@ As of December 31, 2026. Game and site are online with sign-ups closed. The code
 - [ ] **Connecting an AI, further:** try it with Claude on the web, Cursor and VS Code once a server is public (Claude Code works) and buttons that open the app ([how](docs/bring-your-home.md#building-with-an-ai))
 - [ ] **Our own copy of the map.** The great map comes from files that are meant for looking at. Before there are many players it needs one of ours ([how, and what it costs](docs/server.md#where-the-map-comes-from))
 - [ ] **Controllers** ([how](docs/controller.md), `src/rules/base/pad.ts`, `src/engine/input/pad.ts`): any that a browser knows, for all of the game and its menus, with hints that show its buttons and a page of settings. Built and played with a made-up one; no real one has been tried. The public site says so only after that
-- [ ] **Thumbs** (`src/rules/base/thumb.ts`): try all of it on a real phone. Walking, menus, shops, comics, talking and the Editor were looked at in a browser that pretends to be one, upright and on its side. Right click has no button there yet, so a door of the portal gun can’t be closed
+- [ ] **Thumbs** (`src/rules/base/thumb.ts`): try all of it on a real phone. Walking, menus, shops, comics, talking and the Editor were looked at in a browser that pretends to be one, upright and on its side. On a phone on its side three quests reach down over the chat button. Right click has no button there yet, so a door of the portal gun can’t be closed
 
 ## Speed and quality
 

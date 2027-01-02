@@ -8,7 +8,6 @@ import (
 	"github.com/flagon-io/exoverse/internal/clients/homes"
 	"github.com/flagon-io/exoverse/internal/database"
 	"github.com/flagon-io/exoverse/internal/geo"
-	"github.com/flagon-io/exoverse/internal/land"
 )
 
 // Where strangers meet, and who may know where who lives. Everywhere else on the earth nobody hears of anybody who didn't give them a key:
@@ -37,17 +36,7 @@ func (s *Service) Meeting(ctx context.Context, t Tile) (*homes.Meeting, error) {
 			}
 		}
 	}
-	for n := range tilesBy(t) {
-		all, err := s.bureausOn(ctx, n)
-		if err != nil {
-			return nil, err
-		}
-		for _, b := range all {
-			p := frame.ToPlan(b.At)
-			g.Areas = append(g.Areas, land.BureauOn(Spot{X: p[0], Z: p[1], Turn: b.Turn}, inFront))
-		}
-	}
-	if len(g.Rounds)+len(g.Areas) == 0 {
+	if len(g.Rounds) == 0 {
 		return g, nil
 	}
 	// what somebody has around here, also where it reaches over the edge

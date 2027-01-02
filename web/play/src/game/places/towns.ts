@@ -22,7 +22,9 @@ import { under } from '@/game/lab/under'
 import { eighty } from './eighty'
 import { weekend } from './weekend'
 import { ward } from './ward'
+import { bureau } from './bureau'
 import { capitol } from './capitol'
+import { bureauOf } from '@/rules/places/bureau'
 import { regionOf } from '@/rules/places/capitol'
 import { draft } from '@/universes/draft/inside'
 import { dunes } from './dunes'
@@ -256,7 +258,8 @@ export const startTown = (scene: T.Object3D, site: Site, land: Land, around: Aro
 /** The same, a little at a time. */
 export function* layTown(scene: T.Object3D, site: Site, land: Land, around: Around) {
   const region = regionOf(site.id)
-  const make = region ? capitol(region) : MAKERS[site.id] ?? (INNS.some((i) => i.id === site.id) ? inn(site) : null)
+  const under = bureauOf(site.id)
+  const make = region ? capitol(region) : under ? bureau(under) : MAKERS[site.id] ?? (INNS.some((i) => i.id === site.id) ? inn(site) : null)
   if (!make) return null
   const s = stage(land, [...site.id].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) % 99_991)
   const steps = make(s, around)

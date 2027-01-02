@@ -10,7 +10,7 @@ import { useStory } from '@/state/story'
 const MOST = 40
 /** What a gate is called that is under a capitol, and of which region that is. */
 export const regionIn = (p: Post) => (p.capital?.here ? p.capital.region : undefined)
-export const nameOf = (p: Post) => (p.capital?.here ? `The capitol, ${cityOf(p.capital.region, p.capital.city)}` : (p.next?.name ?? 'A Bureau by the road'))
+export const nameOf = (p: Post) => (p.capital?.here ? `The capitol, ${cityOf(p.capital.region, p.capital.city)}` : ([p.name, p.road].filter(Boolean).join(', ') || 'A Bureau by the road'))
 /** The ones that know somebody, as soon as they have answered. Empty for whoever has no portal gun yet. */
 export function useGates(): { all: Post[] | null; wrong: string } {
   const { kit, stamps } = useStory()
@@ -38,9 +38,9 @@ export function Gates() {
         {shelves && <li><button onClick={() => aimAt(SHELVES)}><b>{SHELVES.name}</b><span>Behind every closet, in blue</span></button></li>}
         {all?.map((p) => (
           <li key={p.id}>
-            <button onClick={() => aimAt(toGate(nameOf(p), p.id, p.at, p.turn, regionIn(p)))}>
+            <button onClick={() => aimAt(toGate(nameOf(p), p.id, regionIn(p)))}>
               <b>{nameOf(p)}</b>
-              <span>{p.capital?.here ? `The counter under it, for all of ${p.capital.name}, in blue` : 'The Bureau next to it, in blue'}</span>
+              <span>{p.capital?.here ? `The counter under it, for all of ${p.capital.name}, in blue` : 'The Bureau under it, in blue'}</span>
             </button>
           </li>
         ))}

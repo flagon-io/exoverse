@@ -14,6 +14,17 @@ import (
 // ThinSquare is how many tiles the square is on a side that has one of each kind: about two miles.
 const ThinSquare = 8
 
+func has(key string, values ...string) func(Tags) bool {
+	return func(t Tags) bool { return oneOf(t[key], values...) }
+}
+
+// quiet is where nobody goes for fun: a prayer, a lesson, a hospital bed and a grave are left in peace.
+func quiet(t Tags) bool {
+	return t["military"] != "" || t["landuse"] == "cemetery" ||
+		oneOf(t["amenity"], "place_of_worship", "school", "kindergarten", "hospital", "clinic", "hospice", "prison", "grave_yard", "monastery", "shelter", "social_facility") ||
+		oneOf(t["building"], "church", "cathedral", "mosque", "synagogue", "temple", "chapel", "house", "residential", "apartments", "school", "hospital", "prison")
+}
+
 // ThinSize is the ground that the box on one takes. It stands right behind the curb, as such boxes do: farther back begin the fences.
 var ThinSize = Size{12, 7, 1, 3}
 
@@ -54,7 +65,7 @@ func WornPlaces(all []Element, kind string, middle LatLon) []Worn {
 	for _, e := range all {
 		at, ok := e.Middle()
 		// what is under the ground or in somebody's cellar is not a place to go to
-		if !ok || e.Tags["location"] == "underground" || e.Tags["location"] == "indoor" || e.Tags["tunnel"] != "" || e.Tags["intermittent"] == "yes" || quiet(Tags{"amenity": e.Tags["amenity"], "landuse": e.Tags["landuse"], "military": e.Tags["military"], "building": e.Tags["building"]}) {
+		if !ok || e.Tags["location"] == "underground" || e.Tags["location"] == "indoor" || e.Tags["tunnel"] != "" || e.Tags["intermittent"] == "yes" || quiet(e.Tags) {
 			continue
 		}
 		i := slices.IndexFunc(thinKinds, func(k thinKind) bool { return k.id == kind && k.is(e.Tags) })

@@ -51,6 +51,8 @@ const SHELVES: Trade[] = ['hardware', 'groceries', 'stuff', 'pharmacy', 'pets', 
 const TABLES: Trade[] = [...new Set<Trade>([...EATS, 'coffee', 'tea', 'bakery'])]
 /** Who keeps things cold at the back. */
 const COLD: Trade[] = ['groceries', 'fuel', 'corner', 'butcher', 'florist']
+/** The door behind which the staff of a gas station goes down to the storeroom: in the wall at the back, as far from the till as it gets. */
+export const staffDoor = (s: Pick<Store, 'w' | 'door'>) => ({ u: (s.door.u > 0 ? 1 : -1) * (s.w / 2 - 3.9), w: 3.6, h: 7.2 })
 /** What stands in it. The till is always there, and always first, and the way to it from the door is free. */
 export function furnish(s: Store, trade: Trade, seed: number): Fixture[] {
   if (isBar(trade)) return barroom(s, trade, seed)
@@ -65,14 +67,18 @@ export function furnish(s: Store, trade: Trade, seed: number): Fixture[] {
   // behind whoever stands at it
   const from = at - 9
   const back = -D + 1
-  if (from - back < 9) return out
+  // what is kept cold stands along the back, with a gap for the door of the staff at a gas station
+  const way_ = trade === 'fuel' ? staffDoor(s).u : 0
+  const [a0, b0] = [way_ < 0 ? way_ + 2.9 : -W + 2, way_ > 0 ? way_ - 2.9 : W - 2]
+  const wall = (kind: Fixture['kind']) => (b0 - a0 > 2 ? cut(a0, b0, 16).map(([a, b]): Fixture => ({ kind, x: (a + b) / 2, z: back + 1.1, w: b - a - 0.3, d: 2, h: Math.min(7.4, s.high - 1.4) })) : [])
+  if (from - back < 9) return trade === 'fuel' && at - back > 8 ? [...out, ...wall('cooler')] : out
   if (SHELVES.includes(trade) || trade === 'clothes') {
     const tall = trade === 'hardware' ? Math.min(10, s.high - 2.5) : trade === 'clothes' ? 4.6 : Math.min(6.2, s.high - 2)
     const deep = trade === 'hardware' ? 3.6 : 2.8
     const way = trade === 'hardware' ? 8 : 6.4
     const lanes = Math.max(1, Math.floor((s.w - 6 - way) / (deep + way)))
     // along the back, cold or not
-    out.push(...cut(-W + 2, W - 2, 16).map(([a, b]): Fixture => ({ kind: COLD.includes(trade) ? 'cooler' : trade === 'clothes' ? 'rack' : 'shelf', x: (a + b) / 2, z: back + 1.1, w: b - a - 0.3, d: 2, h: Math.min(7.4, s.high - 1.4) })))
+    out.push(...wall(COLD.includes(trade) ? 'cooler' : trade === 'clothes' ? 'rack' : 'shelf'))
     const long = from - (back + 2.4 + way)
     if (long < 6) return out
     const parts = cut(0, long, 34)

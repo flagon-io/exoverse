@@ -302,7 +302,7 @@ func TestItMakesNoDifferenceWhichOfTwoServersOneIsOn(t *testing.T) {
 	page = strings.ReplaceAll(page, " ", "-")
 	a, b, d := ann.play(), away.playAs(page), cleo.at(two).play()
 	for _, l := range []*line{a, b, d} {
-		l.stand(t, 0) // in front of the same Bureau
+		l.stand(t, 0) // in front of the same spot
 	}
 	is := func(kind, name string) func(m map[string]any) bool {
 		return func(m map[string]any) bool { return m["kind"] == kind && (name == "" || m["name"] == name) }

@@ -114,13 +114,14 @@ func TestNothingIsPutIntoTheNeighborsTower(t *testing.T) {
 		t.Fatal("the towers are the next tile's")
 	}
 	towers := Standing(all, plan)
-	s, ok := SiteBureau(m, Point{450, 300}, towers, here)
+	size := Size{44, 30, 5, 11}
+	s, ok := SiteOf(size, m, Point{450, 300}, towers, here)
 	if !ok {
 		t.Fatal("there is room to the west of them")
 	}
 	for _, q := range towers {
-		if geo.Close(BureauOn(s, 0), q, 0) {
-			t.Fatal("the Bureau stands in a tower", s)
+		if geo.Close(size.on(s, 0), q, 0) {
+			t.Fatal("it stands in a tower", s)
 		}
 	}
 }
@@ -158,37 +159,27 @@ func TestShopsUnderFlats(t *testing.T) {
 	}
 }
 
-// A Bureau moves into a shop: the gas station before the bakery next to it, with its front to the pumps, and never onto an empty lot.
-func TestTheBureauMovesIntoAGasStation(t *testing.T) {
-	pumps := Point{200, 260}
-	box := func(x, z, w, d float64) []Point {
-		return []Point{{x - w, z - d}, {x + w, z - d}, {x + w, z + d}, {x - w, z + d}}
+// The building of a gas station is one, and the roof over its pumps isn't. Its road is the closest that has a name.
+func TestAGasStationHasANameAndARoad(t *testing.T) {
+	shop := Building{ID: 8, Kind: "hall", Trade: "fuel", Outline: []Point{{0, 0}, {50, 0}, {50, 30}, {0, 30}}}
+	roof, bakery := shop, shop
+	roof.Kind, bakery.Trade = "roof", "bakery"
+	if !Station(shop) || Station(roof) || Station(bakery) {
+		t.Error("only the first of them is one to walk into")
 	}
-	m := Tile{
-		Roads: []Road{{Kind: "street", Width: 30, Line: []Point{{0, 320}, {600, 320}}}},
-		Buildings: []Building{
-			{ID: 1, Kind: "hall", Trade: "bakery", Outline: box(420, 200, 25, 20)},
-			{ID: 2, Kind: "hall", Trade: "fuel", Outline: box(200, 200, 25, 15), Pumps: &pumps},
-			{ID: 3, Kind: "roof", Trade: "fuel", Outline: box(200, 258, 20, 12)},
-			{ID: 4, Kind: "house", Outline: box(300, 200, 20, 15)},
-		},
+	if Called(shop) == "" {
+		t.Error("it has nothing over its door")
 	}
-	var taken [][]Point
-	for _, b := range m.Buildings {
-		taken = append(taken, b.Outline)
+	roads := []Road{
+		{Kind: "street", Line: []Point{{-100, 60}, {100, 60}}},
+		{Kind: "walk", Name: "The path", Line: []Point{{-100, 40}, {100, 40}}},
+		{Kind: "street", Name: "Side Street", Line: []Point{{200, -100}, {200, 200}}},
+		{Kind: "main", Name: "Main Street", Line: []Point{{-100, 90}, {100, 90}}},
 	}
-	everywhere := func(Point) bool { return true }
-	s, ok := TakeOver(m, Point{420, 100}, taken, everywhere)
-	if !ok || s != (Spot{200, 200, 0}) {
-		t.Fatal("not where the gas station was:", s, ok)
+	if got := RoadBy(roads, Point{25, 15}); got != "Main Street" {
+		t.Errorf("it stands at %q", got)
 	}
-	for i, gone := range []bool{false, true, true, false} {
-		if Cleared(m.Buildings[i], s) != gone {
-			t.Errorf("building %d: it should be %v that it is gone", i+1, gone)
-		}
-	}
-	m.Buildings, taken = m.Buildings[3:], taken[3:]
-	if s, ok := TakeOver(m, Point{420, 100}, taken, everywhere); ok {
-		t.Error("there is no shop, and it stands at", s)
+	if got := RoadBy(roads, Point{25, 900}); got != "" {
+		t.Errorf("out there it stands at %q", got)
 	}
 }

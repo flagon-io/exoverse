@@ -347,7 +347,7 @@
   {
    "good": "metal",
    "many": 16,
-   "why": "The roof of the Bureau is leaking. It is leaking last week’s rain"
+   "why": "The ceiling of the Bureau is leaking. It is leaking unleaded"
   },
   {
    "good": "goo",
@@ -6260,20 +6260,20 @@
    "id": "bureau",
    "chapter": "Tourist information",
    "name": "Tourist information",
-   "say": "Every town has a Visitors’ Bureau. Nobody has ever seen a visitor.",
+   "say": "Every gas station has a door behind the coolers that says STAFF ONLY. Nobody has ever asked what the staff does in there.",
    "after": [
     "bench"
    ],
    "hello": [
     "Good bench. Now you should see how it’s done with permission. The Office has a counter for the public, so that nobody asks where the rest of it is.",
-    "It’s called the Visitors’ Bureau. There is one near you, there is one near everybody. I worked upstairs for years, and nobody ever told me whose visitors.",
+    "It’s called the Visitors’ Bureau. There is one under every gas station. Door behind the coolers, STAFF ONLY, and down the stairs. I worked for them for years, and nobody ever told me whose visitors.",
     "And take that sock along, the one with the three heels. I don’t know whose it is either. But they have a form for everything, so they have one for that.",
     "Take the car, and be polite. And not a word about the gun. They have gates, and those are bolted to the floor. They don’t know that one can carry one.",
     "If you ever see a black door: no. We don’t do black. It isn’t even a door, it is damp, and I still have the receipt. And wash that hand afterwards."
    ],
    "steps": [
     {
-     "say": "Find the Visitors’ Bureau near you",
+     "say": "Go to a gas station. Behind the coolers is a door that says STAFF ONLY, and below it the Visitors’ Bureau",
      "on": [
       "stamp"
      ],

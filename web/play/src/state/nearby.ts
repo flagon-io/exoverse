@@ -12,7 +12,7 @@ import { STOCK } from '@/rules/things/stock'
 import { type Game, playing } from './game'
 import { call } from './live'
 
-export type Spot = { id: string; kind: Kind; trade?: Trade; name: string; say: string; can: string; /** What else one may look for it by. */ words: string; at: Where; /** The number of its gate, for a Bureau, and which way it looks. */ gate?: { id: string; turn: number }; /** From how close one is there, in feet. */ near: number }
+export type Spot = { id: string; kind: Kind; trade?: Trade; name: string; say: string; can: string; /** What else one may look for it by. */ words: string; at: Where; /** The number of its gate, for a Bureau. */ gate?: { id: string }; /** From how close one is there, in feet. */ near: number }
 
 const DOES: Partial<Record<Kind, string>> = { bar: 'Take a seat, choose a song, throw three darts', food: 'Order at the till and eat at a table', cafe: 'Order something, and take it along', bed: 'A lobby with chairs, and a counter' }
 const PLAY: Partial<Record<Trade, string>> = { bowling: 'Bowl ten frames for $6', cinema: 'Popcorn. The film is up to you', theater: 'Popcorn, and red velvet' }
@@ -38,7 +38,7 @@ function tell() {
 function gather(): Spot[] {
   const game = own.game
   if (!game) return []
-  const out: Spot[] = own.posts.map((p) => ({ id: `bureau ${p.id}`, kind: 'bureau', name: 'Visitors’ Bureau', say: 'Tourist information, supposedly', can: 'Ask at the counter', words: 'hub office leaflet door capital', at: p.at, near: 60, gate: { id: p.id, turn: p.turn } }))
+  const out: Spot[] = own.posts.map((p) => ({ id: `bureau ${p.id}`, kind: 'bureau', name: 'Visitors’ Bureau', say: `Under ${[p.name || 'a gas station', p.road].filter(Boolean).join(', ')}. The door is at the back of the shop`, can: 'Ask at the counter', words: 'hub office leaflet door capital', at: p.at, near: 60, gate: { id: p.id } }))
   // what is over the door, as far as that house is here already: no two bars have the same name
   const doors = new Map<Trade, { sign: number; at: Point }[]>()
   for (const c of game.hood.charts()) for (const b of c.buildings) {

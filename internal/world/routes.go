@@ -154,12 +154,8 @@ func (s *Service) Routes(mux *http.ServeMux) {
 		keep(w, "private, max-age=60")
 		return web.Answer(w, http.StatusOK, s.marks(a, t))
 	})
-	around("/api/world/shops", func(ctx context.Context, w http.ResponseWriter, a Anchor, t Tile, e, so int) error {
-		all, err := s.shops(ctx, a, t, e, so)
-		if err != nil {
-			return err
-		}
-		return web.Answer(w, http.StatusOK, all)
+	around("/api/world/shops", func(_ context.Context, w http.ResponseWriter, a Anchor, t Tile, e, so int) error {
+		return web.Answer(w, http.StatusOK, s.shops(a, t, e, so))
 	})
 	around("/api/world/horizon", func(_ context.Context, w http.ResponseWriter, a Anchor, t Tile, _, _ int) error {
 		all, err := s.mountains(a, t)
