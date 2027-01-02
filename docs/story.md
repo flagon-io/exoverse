@@ -78,9 +78,10 @@ Both in the hall in Antarctica, since that belongs to nobody. Asked for by the u
    - **Nobody walks through with a weapon.** That sentence is ours: the nine signed it in this room, and it is the one that everybody else copies down.
    - **The inn of a world is kept by somebody from another one.** So nobody guards only their own door. Most of them do it already: Wick, Obbin and Tansy all saw a lamp and stayed.
 6. **It costs each of them something.** The Registry loses its guards and its forms. The Office carries its gate up out of [the cellar in Washington](progression.md#the-office-in-washington). Lorrimer hands over the ledger, and has nothing left to sell.
-7. **Earth never had a landing, so it has no inn.** Then somebody looks around: a house that belongs to nobody, with a stove, a large table, and a chair too many. The hall in the snow is the inn of the earth. Everybody signs, the nine first this time. The chair says EARTH.
+7. **Not everybody signs.** Ferren, who wants them shut, has the better argument and doesn't sign. They stay for breakfast.
+8. **Earth never had a landing, so it has no inn.** Then somebody looks around: a house that belongs to nobody, with a stove, a large table, and people on the benches. The hall in the snow is the inn of the earth.
 
-**The last picture.** You light the lamp in the window. Tilda hands you a piece of old blue glass to look through, and far out a [pillar of light](#a-lamp-across-a-planet) goes up, and another, and then one after the other from world to world. Between them hangs what is left of the bridge, and it stays dark. Nobody needs it to. Then somebody knocks, although the lamp is lit.
+**The last picture.** You light the lamp in the window. Tilda hands you a piece of old blue glass to look through, and far out a [pillar of light](#a-lamp-across-a-planet) goes up, and another. Between them hangs what is left of the bridge, and it stays dark. Then somebody knocks, although the lamp is lit: it is a family who were told to look for it. At the end you write your name on the sheet of who sits up. [Step by step](progression.md#the-second-summit).
 
 **What does not change for you:** the gun is yours, and works as before, everywhere. Nobody takes anything away from a player at the end of a game.
 
@@ -194,7 +195,7 @@ Asked for by the user on 2026-12-29: *"We also should get soup a few times in th
 | 4 | **The old landing on Mars,** half under the dust. The steps go up to where nothing is anymore. In the inn the beds are made, the lamp is lit, the soup is on low, and nobody is there | That there were people on Mars, and what they did with it. And what happened to the bridge. The guest book has a last page: *"It held up every door there was. Then there was one more."* Once a lamp has been lit at another inn, somebody is there after all: **the Pell who stayed with the pot** (the user, 2026-12-29: *"there should be one or so that stayed behind"*). They say that the others went out to do something and won’t be long. What the others do they don’t say | built |
 | 5 | **An inn on the way to Eventually,** at the foot of a hill that isn't one | Who made the bridge | open |
 | 6 | **Umbra,** after the guard has sat down | That both sides had missed it | built |
-| 7 | **The second summit.** This time you carry the bowls | What it was always for | open |
+| 7 | **The second summit.** This time you carry the bowls | What it was always for | built |
 
 ## The first time on the moon
 

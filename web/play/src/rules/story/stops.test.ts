@@ -14,7 +14,7 @@ const at = (id: string, step = 0): Story => ({ ...NEW, begun: true, done: QUESTS
 
 it('has something to do, or something that happens by itself, for every step of the way', () => {
   // what the ship, the workbench and the notebook say by themselves
-  const ELSEWHERE = /^(mix:(?!two|three)|land:|made:|idea:|near:|sight:|eye:|real:|deep:|clear:|gap:|through:|slow:|ball:far$|look:opportunity$|bent$|bell:|spoon:|watch:|cut:oddium$|leash$|out:star$|back:galaxy$|red:same$|below:shelf$|eighty:in$|blue$|farewell:|chairs:)/
+  const ELSEWHERE = /^(mix:(?!two|three)|land:|made:|idea:|near:|sight:|eye:|real:|deep:|clear:|gap:|through:|slow:|ball:far$|look:opportunity$|bent$|bell:|spoon:|watch:|cut:oddium$|leash$|out:star$|back:galaxy$|red:same$|below:shelf$|eighty:in$|blue$|farewell:|chairs:|lamp:)/
   for (const q of [...WORLD, ...QUESTS.filter((q) => q.id === 'stones').map((q) => ({ ...q, steps: q.steps.slice(0, 1) })), ...MOON, ...PLANETS, ...CLOSER, ...GIANTS, ...BEYOND, ...FARTHER, ...OUTSIDE, ...BELOW, ...ASIDE]) for (const step of q.steps) for (const on of step.on) {
     const stops = STOPS.filter((s) => s.quest === q.id && s.tasks[on])
     expect([on, stops.length === 1 || on in TALKS || ELSEWHERE.test(on)]).toEqual([on, true])
@@ -63,7 +63,7 @@ it('goes through a stop from the first step to the last by what is due there', (
       const due = dueAt(now, s)
       // what happens by itself, like landing, is told; everything else has to be on offer
       const on = due?.all[0][0] ?? steps[stepOf(now, quest(s.quest)).i].on[0]
-      if (!due) expect(on).toMatch(/^(land:|ring:|rover:|look:|ball:|made:|idea:|bell:|door:|stone:|eighty:|mess:|brew:|opened$|calm$|bell$|logbook$|farewell:|chairs:)/)
+      if (!due) expect(on).toMatch(/^(land:|ring:|rover:|look:|ball:|made:|idea:|bell:|door:|stone:|eighty:|mess:|brew:|opened$|calm$|bell$|logbook$|farewell:|chairs:|lamp:|visit:concern$|fence:|river:)/)
       const next = tell(now, on)
       expect([s.quest, on, next.moved]).toEqual([s.quest, on, true])
       now = next.story

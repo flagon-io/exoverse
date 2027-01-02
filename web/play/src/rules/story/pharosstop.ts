@@ -11,7 +11,7 @@ export const PHAROS: Stop = {
     jar('copy', JAR[0] + 1.6, JAR[1], 'The jar that the light is on'),
     jar('ships', -20, NORTH), jar('athens', -10, NORTH), jar('laundry', -20, SOUTH), jar('late', -10, SOUTH),
   ],
-  folk: [],
+  folk: [{ id: 'librarian', name: 'The librarian from Alexandria', x: 186, z: 84, who: 38, lines: ['There is a new library, over there, and it is very beautiful. I look after what is still down here. It is quieter, and hardly anybody writes in the margins.', 'They made a copy of everything, and always kept the original. We still get letters about that.'] }],
   tasks: {
     'visit:pharos': { do: 'arrive' },
     'pharos:dive': { do: 'own', spot: [SPHINX.x, SPHINX.z + 9], y: DEEP },
@@ -23,5 +23,6 @@ export const PHAROS: Stop = {
       laundry: '“Not a book.” It is very well sealed. You leave it that way',
       late: '“Back in a week.” The lid has never been off',
     }, says: ['“From the ships. Three legs, two arms, no words. Author unknown. The owner has the copy.”', 'There is a sheet of lead in it, rolled up, and nothing else. You take that. The jar stays where it is.'] },
+    'pharos:tell': { do: 'talk', to: 'librarian', lines: ['You are dripping on the catalog. Here is a towel. Is that … it is. It is in very good shape, for a tragedy.', 'It stood right behind what we were proudest of: three plays from Athens, the originals. We had promised to give those back.', 'And this is the original as well, of course. It says so in the file: “The owner has the copy.” You may make a tracing. Nobody has ever asked before. They only ever asked for it back.'], options: ['There are nine of these.', 'Mine says COPY NINE. Yours says COPY FOUR.', 'It looks just like mine.'], replies: ['“Nine originals,” they say. “How generous of somebody.” They write it down under G.', '“Then somebody has written on ours,” they say. “That happens. People are terrible with books.”', '“Just like it?” they say. “Nothing is ever just like it. Lay them on top of each other, and look again.”'] },
   },
 }

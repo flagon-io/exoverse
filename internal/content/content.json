@@ -471,6 +471,18 @@
    ]
   },
   {
+   "id": "ferren",
+   "after": "chair",
+   "from": "Ferren, at the Layover",
+   "title": "I wanted you to hear it from me",
+   "text": [
+    "I have thought about what you told us. It was wrong, what was done to your neighbor. I have said so, and it is in writing.",
+    "But you have a door that no one can hold shut, and you made it in a basement. If you could, then somebody else will.",
+    "When we all meet in your hall there will be one item: to close every gate there is, everywhere, for good. It was done before, and it ended a war. I am the one who is going to ask for it.",
+    "I hope that you are eating properly."
+   ]
+  },
+  {
    "id": "lawn",
    "after": "trash",
    "from": "Your neighborhood association",
@@ -540,23 +552,86 @@
    }
   },
   {
-   "id": "knots",
-   "after": "row",
-   "from": "Four villages in the Andes",
-   "title": "Copy five. Please don’t untie it",
+   "id": "eight",
+   "after": "borrowed",
+   "from": "The clerk in London",
+   "title": "Copy eight. We say original",
    "text": [
-    "We never had any use for paper. Follow it with your fingers: a knot for ONE, a knot for THREE, and a long end that is tied to nothing.",
-    "We tie it again every year. So nobody can say how old it is, and we find the question a little rude."
+    "Good morning. One hears that there is a ninth, from 1776. That would be about the time of the recent unpleasantness. We do hope that you have settled in.",
+    "Ours is from 1215, so I dare say that yours was made from it. It is kept with the law, because it is one. Under the second line somebody has written what it says: THERE IS A CHARGE. We have built rather a lot on that.",
+    "You may come and look. You may not make a tracing. Not before the others have let you. What does Tokyo’s say? I am only asking.",
+    "Your friend has written for salt. It is enclosed. It is sea salt. It is the good one."
    ]
   },
   {
-   "id": "receipt",
-   "after": "souvenir",
+   "id": "seven",
+   "after": "borrowed",
+   "from": "The clerk from Tokyo",
+   "title": "Copy seven. It says so itself",
+   "text": [
+    "Number seven is in a box. The box is in a box. It was traced in the eighth century, and it is a copy. We have always said so. It is very restful.",
+    "Under the third line it says ONE OF THREE. We don’t know of what. Nobody has ever been allowed to make a tracing, and nobody has ever asked twice.",
+    "There is one more thing. It is about two words in your leaflet. I would prefer to say it in person.",
+    "The salt has been weighed. We have tried the others. It is the good one."
+   ]
+  },
+  {
+   "id": "six",
+   "after": "borrowed",
+   "from": "Somebody in line in Rome",
+   "title": "Is this about my ticket?",
+   "text": [
+    "Do you work there? Somebody has written to me for salt, and says that you know about old slips. Mine is a piece of a pot.",
+    "Under the last line it says BRING THIS WITH YOU. So I have brought it. I have been in this line since the year 80. I can’t let you have it, or I have to go to the back.",
+    "But come and look, whenever you like. I am easy to find. I haven’t moved.",
+    "The salt is from the man with the nuts. He says that it is the good one."
+   ]
+  },
+  {
+   "id": "five",
+   "after": "borrowed",
+   "from": "Four villages in the Andes",
+   "title": "Copy five. Please don’t untie it",
+   "text": [
+    "We never had any use for paper. Follow it with your fingers: a knot for ONE, a knot for THREE, and a long end that is tied to nothing. Something is held, it says, and nobody has come to hold the other end. This is only the beginning of it. The rest stays here.",
+    "We tie it again every year, so nobody can say how old it is. We find the question a little rude.",
+    "You can’t come now. Our bridge is made of grass, and it is the end of its year. Nobody goes over it who doesn’t have to. In June there is a new one.",
+    "The salt is pink. It comes out of the mountain like that. It is the good one."
+   ]
+  },
+  {
+   "id": "three",
+   "after": "borrowed",
+   "from": "The guard from Giza",
+   "title": "Copy three. Please come quietly",
+   "text": [
+    "I sit next to a door. Number three is behind it, and belongs to somebody who is asleep. I don’t wake him for letters.",
+    "Over the gray spot it says CALL FOR IT. We take that for a prayer, and are careful with it.",
+    "A piece of it is missing. I know who has it. They come every year with a heavy bag, and stand by the wall, and don’t dare. They won’t talk to me. I have a uniform. Perhaps they would talk to you.",
+    "The salt is from the desert. That was an ocean once. It is the good one."
+   ]
+  },
+  {
+   "id": "two",
+   "after": "borrowed",
    "from": "A tent in Uruk, second trench",
    "title": "Copy two. Mind the corner",
    "text": [
-    "It is five thousand years old, as large as a cookie, and signed by somebody who counted barley. It wasn’t with the treasure, the laws or the prayers. It was with the bills.",
-    "Under the marks is a line, for whoever comes to pick it up. It is empty."
+    "This is a cast. The real one is five thousand years old, as large as a cookie, and signed by somebody who counted barley. Everybody asks whether it was with the treasure, the laws or the prayers. It was with the bills.",
+    "Under the signs is a line, for whoever comes to pick something up. It is empty.",
+    "You can’t come now. The wind has filled in the trench, and we have to find it again first.",
+    "One thing bothers me. This is a form. Nobody makes up a form. They had it from somebody. Have you asked number one?",
+    "The salt is from our own field. It is why there is no city here any more. It isn’t the good one."
+   ]
+  },
+  {
+   "id": "steps",
+   "after": "hands",
+   "from": "Your neighborhood association",
+   "title": "About your front steps",
+   "text": [
+    "Dear neighbor, somebody has scattered salt on your front steps, because of the ice. There is no ice.",
+    "One of our members has tasted it. They say that it tastes of a gas station. They would like to know why you have that."
    ]
   },
   {
@@ -3284,7 +3359,7 @@
     "who": "Somebody in line",
     "says": "Whoever has a number in their hand is waiting for something",
     "thinks": "The show is a little late",
-    "after": "row"
+    "after": "borrowed"
    },
    {
     "id": "rent",
@@ -3933,6 +4008,7 @@
   "moment/the-window": 1,
   "moment/window-door": 1,
   "moment/window-lowered": 1,
+  "moment/tower-lunch": 1,
   "soup/oldmars": 1,
   "soup/proximab": 1,
   "soup/trappiste": 1,
@@ -3975,23 +4051,6 @@
   "who/dolores": [
    "downstairs"
   ]
- },
- "evening": {
-  "on": true,
-  "hours": {
-   "song": null,
-   "bowl": "song",
-   "bowls": "bowl",
-   "back": "bowls",
-   "door": "back",
-   "sock": "door",
-   "chair": "sock",
-   "told": "chair",
-   "rota": "chair",
-   "visit": "chair"
-  },
-  "after": "chair",
-  "enough": 150
  },
  "achievements": {
   "list": [
@@ -4066,13 +4125,13 @@
      "quest:lenses",
      "quest:hall",
      "quest:tower",
+     "quest:borrowed",
      "quest:seconds",
      "quest:henge",
      "quest:copy",
      "quest:row",
      "quest:opening",
      "quest:mess",
-     "quest:borrowed",
      "quest:souvenir",
      "quest:hands",
      "quest:orange",
@@ -4174,6 +4233,26 @@
     "until": "fold"
    },
    {
+    "id": "act-next-door",
+    "name": "Any other business",
+    "say": "Finish every quest of “Next door”",
+    "group": "story",
+    "icon": "door",
+    "of": [
+     "quest:chair",
+     "quest:gold"
+    ],
+    "steps": [
+     2
+    ],
+    "pays": [
+     {
+      "title": "On behalf of Earth"
+     }
+    ],
+    "until": "chair"
+   },
+   {
     "id": "act-on-the-side",
     "name": "Sidetracked",
     "say": "Finish every quest of “On the side”",
@@ -4198,7 +4277,7 @@
    {
     "id": "copies",
     "name": "Four opinions, one signature",
-    "say": "See the business with the very old letter through",
+    "say": "See the business with the very old slip of paper through",
     "group": "story",
     "icon": "story",
     "of": [
@@ -4222,20 +4301,19 @@
    {
     "id": "errandtour",
     "name": "Around the world by closet",
-    "say": "Do what the tour asks of you, in Paris, London, Stonehenge, Tokyo, Giza and Sydney",
+    "say": "Go and see those who have a copy, though they have only written: in London, at Stonehenge, in Tokyo, Rome and Giza",
     "group": "story",
     "icon": "earth",
     "of": [
-     "quest:tower",
      "quest:seconds",
      "quest:henge",
      "quest:copy",
-     "quest:souvenir",
-     "quest:orange"
+     "quest:row",
+     "quest:souvenir"
     ],
     "steps": [
-     3,
-     6
+     2,
+     5
     ],
     "pays": [
      null,
@@ -4243,7 +4321,7 @@
       "title": "Frequent stepper"
      }
     ],
-    "until": "tower"
+    "until": "borrowed"
    },
    {
     "id": "caretaker",
@@ -6821,22 +6899,19 @@
   {
    "id": "burglary",
    "chapter": "A very polite burglary",
-   "name": "Notice to leave",
+   "name": "Behind the letter",
    "after": [
     "office"
    ],
-   "from": "The clerk",
-   "say": "Head office has read the Declaration of Independence. It says that you are leaving. Nobody ever filed it, so no blue door will let you out of the country.",
+   "say": "The signs were once seen on a slip of paper, behind the Declaration of Independence. It hangs across the lawn from head office, and in all those years nobody has walked over.",
    "hello": [
-    "Behind the Declaration of Independence, says head office? Then you need it off the wall. That is good, because we need it as well.",
-    "You would like to go abroad one day. I would like that too. The door says no.",
-    "It is a matter of paperwork. In 1776 your people wrote to say that they are leaving. It is a very good letter. It was never filed, and nobody who hasn’t left can go abroad. So on paper you are all still in 1776.",
-    "We only need the original for a moment. It is in Washington, in a glass case, and tonight there is a party next to it. Here is a copy, from our machine. The machine makes the s look like an f. Nobody will notice, they did that too.",
-    "Every blue door has a tour on it now. Head office pays. Please be polite."
+    "Did you hear that? Across the lawn! They’ve known for years, and nobody walked over. I was there for six of them, and nobody told me. I never worked Fridays.",
+    "So, the Archives. The letter’s in a glass case, and tonight there’s a party next to it. We don’t touch the letter. We look behind it, we borrow what isn’t on any list, and we bring it back. Very politely.",
+    "You can still say no. I said I’d ask."
    ],
    "steps": [
     {
-     "say": "Take the tour from any blue door, to the National Archives in Washington",
+     "say": "Go to the National Archives in Washington. The tour from any blue door stops there",
      "on": [
       "visit:archives"
      ],
@@ -6870,17 +6945,17 @@
      "on": [
       "case:code"
      ],
-     "then": "The door is as thick as a mattress, and opens like a sigh"
+     "then": "The door is as thick as a mattress, and opens like a sigh. “August,” says Tilda in your ear. “I’d have been there in July”"
     },
     {
-     "say": "Press GOOD NIGHT. When the case comes down, leave the copy, and borrow the other one",
+     "say": "Press GOOD NIGHT. When the case comes down, open the back of it. Only the back",
      "on": [
       "case:swap"
      ],
-     "then": "The copy looks good. The copy looks better, to be honest: one can read it"
+     "then": "The letter stays where it is. Behind it is a slip the size of your hand, torn crookedly down one side. Four lines of signs, and you know them: they are on Tilda’s blue glass. In the corner somebody has written COPY NINE"
     },
     {
-     "say": "There is something on the back, and it is shy. Try something sour: the kitchen is across the hall",
+     "say": "There is something on the back of the slip as well, and it is shy. Try something sour: the kitchen is across the hall",
      "on": [
       "case:sour"
      ],
@@ -6891,14 +6966,14 @@
      "on": [
       "case:back"
      ],
-     "then": "It says “Original Declaration of Independence dated 4th July 1776”. That has always been there. The brown lines under it have not"
+     "then": "“A treasure,” says Tilda. “They had one line of it, and they thought of treasure. I like them already”"
     },
     {
      "say": "The only way out goes through the gift shop. It always does",
      "on": [
       "case:pay"
      ],
-     "then": "A receipt, for one poster. You fold it up small. One never knows"
+     "then": "A receipt, for one postcard. You fold it up small. One never knows"
     },
     {
      "say": "The guard at the shop door looks into every bag. So go behind the postcards, set your portal gun to a Bureau that has stamped your hand, and leave in blue. Or walk past, very slowly",
@@ -6906,7 +6981,7 @@
       "case:out",
       "blue"
      ],
-     "then": "You are out, with the most famous letter in the country, and a bag with handles. “Did you see that?” says somebody behind you. Somebody else drops a tray. By tomorrow it is going to be a rumor"
+     "then": "You are out, with the oldest thing in the building, in a small paper bag. “Did you see that?” says somebody behind you. Somebody else drops a tray. By tomorrow it is going to be a rumor"
     }
    ],
    "pays": {
@@ -6920,12 +6995,10 @@
    "after": [
     "burglary"
    ],
-   "from": "The clerk",
-   "say": "The back of the letter says: “Where we signed, let the clock strike once for every colony. Lift what the tower points at.”",
+   "say": "The back of the slip says: “Where we signed, let the clock strike once for every colony. Lift what the tower points at.”",
    "hello": [
-    "There was something on the back? There is always something on the back. That is why head office only reads the front.",
-    "“Where we signed”: that is Philadelphia. The hall is still there. The door is outside of it, on the lawn.",
-    "We have a clock there. It is a company clock: if you set it, the day follows. Please set it back afterwards. Or don’t, nobody has noticed the last time."
+    "“Where we signed”: that’s Philadelphia. The hall’s still there. The door is outside of it, on the lawn.",
+    "There’s a clock in the yard. It’s one of ours: if you set it, the day follows. That isn’t in the leaflet. Put it back afterwards. Or don’t, nobody noticed the last time."
    ],
    "steps": [
     {
@@ -6947,7 +7020,7 @@
      "on": [
       "shadow:lens"
      ],
-     "then": "Glasses, with three lenses: one red, one green, one blue. They were made for somebody with three eyes. You close a different one each time"
+     "then": "Glasses, with three lenses: one red, one green, one blue. They were made for somebody with three eyes. “A misprint,” says Tilda. She doesn’t sound sure. You close a different eye each time"
     }
    ],
    "pays": {
@@ -6961,11 +7034,10 @@
    "after": [
     "shadow"
    ],
-   "from": "The clerk",
    "say": "On the frame of the glasses it says: “For use in the room with eight sides”. That is a reading room, and it is across the street from the Capitol.",
    "hello": [
-    "A room with eight sides, and quiet? That is the Library of Congress. I go there on my day off. I have had one.",
-    "They will let you in with anything, as long as it is old and you whisper."
+    "Eight sides, and quiet? That’s the Library of Congress. I used to eat my lunch there. You’re not allowed to, so I only had soft things.",
+    "They’ll let you in with anything, as long as it’s old and you whisper. I’ll whisper too."
    ],
    "steps": [
     {
@@ -6976,26 +7048,26 @@
      "then": "One goes in under the stairs, as if one were a carriage"
     },
     {
-     "say": "Lay the letter under three lamps, and look at it through one lens after the other",
+     "say": "Lay the slip under three lamps, and look at it through one lens after the other",
      "on": [
       "lens:look"
      ],
      "many": 3,
-     "then": "Red, green, blue. Three thirds of a sentence: ASK THE ONE — WHO CARRIES THE EARTH — IN ONE HAND"
+     "then": "Three inks, from three different hands. Everybody who has kept this has added something. Together it says: ASK THE ONE — WHO CARRIES THE EARTH — IN ONE HAND"
     },
     {
      "say": "Eight figures stand around the room. Find the one that is meant",
      "on": [
       "lens:figure"
      ],
-     "then": "Science has the globe. Behind the globe there is a slip of paper: a call number, and nothing else"
+     "then": "Science has the globe. Behind the globe there is a card: a call number, and nothing else"
     },
     {
-     "say": "Take the slip to the round desk in the middle",
+     "say": "Take the card to the round desk in the middle",
      "on": [
       "lens:call"
      ],
-     "then": "“Behind the last head,” says the slip, on its other side. “Mount Rushmore, South Dakota. Bring a light”"
+     "then": "“Behind the last head,” it says on the other side of the card. “Mount Rushmore, South Dakota. Bring a light”"
     }
    ],
    "pays": {
@@ -7010,10 +7082,11 @@
     "lenses"
    ],
    "from": "The clerk",
-   "say": "There is a room behind the heads. It was cut into the rock in 1938 for papers like this one, and never finished. The heads have opinions about who goes in.",
+   "say": "There is a room behind the heads. It was cut into the rock in 1938 for papers that have to last, and never finished. The heads have opinions about who goes in.",
    "hello": [
-    "You say it is the most famous letter there is. Everybody who comes in here has one of those. I have a drawer for them.",
+    "I hear that you have something that says COPY NINE. Then it has to be filed. I am sorry. I did not make the rule. I only enjoy it.",
     "Behind the heads there is a hall for records. Your people began it in 1938, and stopped the next year, when the money was gone. Ours is in the back of it.",
+    "You will want to go abroad one day, too. The door asks for a purpose of travel, and you haven’t got one. They hand those out in the same place.",
     "You have to ask the heads. They are stone, so they are never in a hurry, and never of one opinion. Three out of four is enough."
    ],
    "steps": [
@@ -7040,32 +7113,32 @@
      "then": "One takes from the other, all the way down. Somebody has thought about how this would look"
     },
     {
-     "say": "Go in",
+     "say": "Go in, and find the treasure",
      "on": [
       "hall:in"
      ],
-     "then": "Drawers. All the way around, and all the way up. Nobody has ever thrown anything away, anywhere"
+     "then": "Drawers. All the way around, and all the way up. Nobody has ever thrown anything away, anywhere. There is no treasure. There is a bell"
     },
     {
-     "say": "Which counter takes a letter that says one is leaving?",
+     "say": "Which counter takes a slip that says COPY NINE?",
      "on": [
       "hall:section"
      ],
      "then": "The light over the counter goes on. It has been waiting to do that since 1939"
     },
     {
-     "say": "File it",
+     "say": "Hand it in",
      "on": [
       "hall:file"
      ],
-     "then": "STAMP. Out comes a passport with your name in it. The photo is from this morning. And on the letter it now says: COPY NINE OF NINE. FOR THE ORIGINAL, SEE OLDER"
+     "then": "STAMP. NINE OF NINE, it says now. FOR THE OTHER EIGHT, SEE OLDER. You get it back, with a tracing to keep, and a passport with your name in it. The photo is from this morning. PURPOSE OF TRAVEL: THE OTHER EIGHT"
     },
     {
-     "say": "Bring it back: there is a slot for RETURNS beside the round desk",
+     "say": "Now bring it back: there is a slot for RETURNS beside the round desk",
      "on": [
       "hall:return"
      ],
-     "then": "It is back in its case before you have let go of the slot. The copy lies in the tray. FILED, it says now, 250 years late"
+     "then": "It is behind the letter again before you have let go of the slot. Somewhere in Washington, somebody straightens a frame. You have the tracing, a passport, and eight to go"
     }
    ],
    "pays": {
@@ -7079,13 +7152,16 @@
    "id": "tower",
    "chapter": "The tower that stayed",
    "name": "Temporary",
+   "after": [
+    "hall"
+   ],
    "from": "The clerk",
-   "say": "The Eiffel Tower hears everything, even paper, if it hums. It was also only allowed to stay for twenty years, and somebody has come with a wrench.",
+   "say": "Whatever has those signs on it hums, and the Eiffel Tower hears everything. It was also only allowed to stay for twenty years, and somebody has come with a wrench.",
    "hello": [
     "Stamped! Then you are here, officially, and you may go. Everywhere. We are all very excited about it. This is how I look when I am.",
-    "Only one small thing. The stamp says COPY NINE. Of nine! You thought that it was the original. So did I. So did they.",
-    "Somebody had it before them, and somebody had it before that, and every one of them was sure that it began with them. Each can read one line of it, they say. The signs on top nobody can read. Head office would like to see number one. I would like to see their faces.",
-    "Copies hum, and there is a tower in Paris that hears them all. Quickly, please. It says in the leaflet “temporary, remove by 1909”, and they have sent somebody with a wrench."
+    "Nine of nine! So there are eight more. Nobody has ever asked where. Head office would like to know, and would like it to be somebody else who goes.",
+    "Whatever has those signs on it hums, as the blue glass does. Very low. And there is a tower in Paris that hears everything. That is the only reason why it is still there.",
+    "So please be quick. In our leaflet it says “temporary, remove by 1909”. Somebody has read the leaflet, and has gone there with a wrench."
    ],
    "steps": [
     {
@@ -7094,6 +7170,13 @@
       "visit:eiffel"
      ],
      "then": "You have seen it a thousand times. You have never seen it"
+    },
+    {
+     "say": "Tilda has a question. It isn’t about the tower",
+     "on": [
+      "tower:lunch"
+     ],
+     "then": "You hear her write it down"
     },
     {
      "say": "Pull the tags off its four feet: TO BE REMOVED",
@@ -7108,35 +7191,117 @@
      "on": [
       "tower:reason"
      ],
-     "then": "“Useful,” they write down. “It is not only beautiful. It is useful.” It seems to be a relief"
+     "then": "“Useful,” they write down. “It is not only beautiful. It is useful.” It seems to be a relief. You may have the hoist. It hangs in the middle. It was for taking things out"
+    },
+    {
+     "say": "The receiver is upstairs. Take the hoist to the second platform",
+     "on": [
+      "tower:up"
+     ],
+     "then": "Three hundred and seventy-seven feet, and all of it is holes. Paris lies down there as if somebody had combed it"
     },
     {
      "say": "Turn the old receiver until you hear what the tower hears",
      "on": [
       "tower:tune"
      ],
-     "then": "One note, very low. You know it. It is the one that blue doors hum. And behind it, much softer, eight more, from all over the world. You write down where from"
+     "then": "One note, very low. You know it: it is the one that blue doors hum. And behind it, much softer, eight more. London. Tokyo. Rome. Peru, high up. Giza. A desert in Iraq. An island in Indonesia. And one from the bottom of a harbor. You write it all down"
+    },
+    {
+     "say": "Your ear has clicked",
+     "on": [
+      "tower:company"
+     ],
+     "then": "She has asked, and she has waited for the answer. It is a small thing. You notice it all the same"
+    },
+    {
+     "say": "Wait for her. There is a bench, on the side with the river",
+     "on": [
+      "tower:wait"
+     ],
+     "then": "She has two sandwiches with her, and no breath"
+    },
+    {
+     "say": "Have lunch with Tilda, whatever time it is",
+     "on": [
+      "tower:why"
+     ],
+     "then": "It is a very good sandwich. Somewhere below, somebody is tightening a screw again"
+    },
+    {
+     "say": "She has put her sandwich down. Listen to her",
+     "on": [
+      "tower:told"
+     ],
+     "then": "You stay until there is nothing left to eat, and then for a while longer. “That’s all of it,” says Tilda. “That’s why I left. You’re the first one I’ve told.” And then the whole tower begins to glitter. It does that on the hour. It isn’t the hour"
     }
    ],
    "pays": {
     "cash": 120
-   },
+   }
+  },
+  {
+   "id": "borrowed",
+   "chapter": "The bottom of the harbor",
+   "name": "Fifteen talents",
    "after": [
-    "hall"
-   ]
+    "tower"
+   ],
+   "from": "The clerk",
+   "say": "Number four is in Alexandria, under water. The city once borrowed three great originals from Athens, for a fortune as a deposit. It sent back three lovely copies, and said that Athens could keep the money.",
+   "hello": [
+    "Eight! I have put eight pins into the map. I have never been so happy with a map.",
+    "Seven of them have somebody who sits in front of it, and one would have to ask. In writing. That takes until spring. But one hum comes from the bottom of the harbor in Alexandria. I have looked it up, and there is no form for the bottom of a harbor. So one may simply go.",
+    "Every ship that came in there had to hand over its books. They were copied, and the ship got the copy. So they had the original of everything, and it lies in the water now, with most of the lighthouse. Can you hold your breath? It makes a difference this time."
+   ],
+   "steps": [
+    {
+     "say": "Take the tour to Alexandria, to the fort at the end of the harbor",
+     "on": [
+      "visit:pharos"
+     ],
+     "then": "Here stood a lighthouse, over three hundred feet high, for one and a half thousand years. The fort is made of what was left of it"
+    },
+    {
+     "say": "Dive down to the stones. Follow the ones that were cut by hand",
+     "on": [
+      "pharos:dive"
+     ],
+     "then": "Blocks as large as buses, and a sphinx, with fish going in and out between its paws"
+    },
+    {
+     "say": "Turn the old mirror until the sun falls through the door in the rock",
+     "on": [
+      "pharos:light"
+     ],
+     "many": 3,
+     "then": "It goes from one to the next to the next, like it did for the ships. The last of it lands on a shelf"
+    },
+    {
+     "say": "Read the label on the jar, and bring up only what is written on it",
+     "on": [
+      "pharos:read"
+     ],
+     "then": "A sheet of lead, rolled up. COPY FOUR. The librarians had filed it under tragedies: “The one that was left behind”"
+    },
+    {
+     "say": "Somebody from the library is waiting up on the quay, with a towel. Show them what you have",
+     "on": [
+      "pharos:tell"
+     ],
+     "then": "You lay your new tracing on the one from Washington, and hold both against the sky. The same four lines, and the same torn edge. Only the gray smudge in the middle isn’t the same one, and in the third line there is a stroke too many. So somebody has copied it wrong. Or both of them have"
+    }
+   ],
+   "pays": {
+    "cash": 180
+   }
   },
   {
    "id": "seconds",
    "chapter": "Two stolen seconds",
    "name": "A pinch of pennies",
    "from": "The clerk in London",
-   "say": "Big Ben’s clock is set with old pennies on its pendulum. It is two seconds slow, and somebody has the pennies.",
-   "hello": [
-    "Good morning, this is the counter in London. I am told that you are calling about the recent unpleasantness. The one of 1776. We do hope that you have settled in.",
-    "You have a copy. How nice. Ours is from 1215, so I dare say that yours was made from it. Ours is the original, yes. It has always been.",
-    "I have had a tracing made for you, from the one in Salisbury. A crooked edge, some marks, and four words that nobody has ever been able to read. It needs a better light than we have. We are in London.",
-    "There is an older clock, out in the fields, and the light there is very good, once a day, on time. People will tell you that one can go back in time in it. One can, somewhere else, and one did. One went for a cup of tea. We do not speak of it. Only that our own clock is two seconds slow. Somebody has been at the pennies. Would you mind awfully?"
-   ],
+   "say": "Copy eight is in England, and it is a law. They would show it to you, but Big Ben is two seconds slow, and somebody has the pennies.",
    "steps": [
     {
      "say": "Take the tour to London",
@@ -7150,22 +7315,23 @@
      "on": [
       "clock:right"
      ],
-     "then": "Five pennies, two seconds. That is how they do it to this day. Nobody has found anything better"
+     "then": "Five pennies, two seconds. That is how they do it to this day. Nobody has found anything better. The mechanic gives you an envelope from the clerk: one photograph of number eight, and “a poor one, on purpose”"
     },
     {
      "say": "Ask the one with the empty tray where the pennies went",
      "on": [
       "clock:ask"
      ],
-     "then": "They took them to an older clock, out in the fields. That one needs no pennies"
+     "then": "They took them to an older clock, out in the fields. That one needs no pennies. It has the best light in England, though, and you have a very poor photograph"
     }
    ],
    "pays": {
     "cash": 80
    },
    "after": [
-    "tower"
-   ]
+    "borrowed"
+   ],
+   "spare": true
   },
   {
    "id": "henge",
@@ -7192,7 +7358,7 @@
      "on": [
       "henge:penny"
      ],
-     "then": "Five old pennies, warm from the sun. You hold the tracing up to it, and there it is, between the lines: COPY EIGHT, and THERE IS A CHARGE. They read that as a law, and built a country on it"
+     "then": "Five old pennies, warm from the sun. You hold the photograph up, and now one sees it: COPY EIGHT. Four lines, a crooked edge, a smudge. Under the second line somebody has written, in 1215, what they were sure that it says: THERE IS A CHARGE. They read that as a law, and built a country on it"
     }
    ],
    "pays": {
@@ -7200,18 +7366,15 @@
    },
    "after": [
     "seconds"
-   ]
+   ],
+   "spare": true
   },
   {
    "id": "copy",
    "chapter": "The copy",
    "name": "See Paris",
-   "from": "The clerk",
-   "say": "In the leaflet, all it says about Tokyo Tower is “see Paris”. The clerk in Tokyo has not slept since.",
-   "hello": [
-    "London had it from somebody older! They have asked me not to tell anybody. I have told everybody.",
-    "Number seven is in Tokyo. And they have written to us. Eleven pages, very polite. Not about the copy: about two words in the leaflet. Would you apologize first? You are good at it."
-   ],
+   "from": "The clerk from Tokyo",
+   "say": "Copy seven is in Tokyo, in a box in a box. In the leaflet, all it says about the tower there is “see Paris”. The clerk has not slept since.",
    "steps": [
     {
      "say": "Take the tour to Tokyo",
@@ -7225,33 +7388,30 @@
      "on": [
       "copy:sorry"
      ],
-     "then": "“Ten feet taller,” they say. “And lighter. A third of it was tanks once.” They have practiced this. Then they show you number seven. It was traced in the eighth century, hair by hair, and every mistake is marked in red. “It is a copy,” they say. “It is the only one that knows.”"
+     "then": "“Ten feet taller,” they say. “And lighter. A third of it was tanks once.” They have practiced this. Then they open a box, and the box in it. It was traced in the eighth century, hair by hair. “It is a copy,” they say. “It is the only one that knows”"
     },
     {
      "say": "The tower sings when the wind is right. Sing it back, so that it knows it was heard",
      "on": [
       "copy:song"
      ],
-     "then": "Paris hums one note, and Tokyo the next. Draw a line from each tower to where the hum comes from, and they cross in Rome. Next to one word of number seven it says, in red: this is a number, and nobody since has copied it right. ONE OF THREE. “I have never told anybody,” says the clerk. “But I don’t think that it is a law. I think that it is a receipt”"
+     "then": "Paris hums one note, and Tokyo the next. Under the third line of number seven it says, in red: ONE OF THREE. And next to the smudge: “This was already so. We have copied the hole as well.” “I have never told anybody,” says the clerk. “But I don’t think that it is a law. I think that it is a receipt”"
     }
    ],
    "pays": {
     "cash": 120
    },
    "after": [
-    "henge"
-   ]
+    "borrowed"
+   ],
+   "spare": true
   },
   {
    "id": "row",
    "chapter": "Gate fifty-two",
    "name": "Still in line",
-   "from": "The clerk",
-   "say": "Somebody at the Colosseum has been standing in line for a very long time. Since the year 80, they say. It gets hot in Rome, and people say things.",
-   "hello": [
-    "Number six is in Rome, and it is not even on paper. We lost a tourist there. They had a ticket for the opening. Would you look whether they are still in line?",
-    "The opening of what? Of the season, I suppose. It says so on the file. The file is made of clay."
-   ],
+   "from": "Somebody in line in Rome",
+   "say": "Copy six is in Rome, and somebody is holding it. They have been standing in line at the Colosseum since the year 80, they say. It gets hot there, and people say things.",
    "steps": [
     {
      "say": "Take the tour to Rome",
@@ -7265,7 +7425,7 @@
      "on": [
       "row:ticket"
      ],
-     "then": "Gate LII, it says on the piece of pottery. That is fifty-two. On the back are the marks that you know by now: COPY SIX, BRING THIS WITH YOU. In Rome they thought it was a ticket. It is a very good copy, or it is not a copy"
+     "then": "It is a piece of a pot. On the front it says gate LII, which is fifty-two. On the back are the signs, scratched in, and the crooked edge: COPY SIX, and under the last line BRING THIS WITH YOU. In Rome they thought that it was a ticket. Nobody has ever let them in with it"
     },
     {
      "say": "Find gate LII. The numbers are over the arches, on the tall side",
@@ -7307,20 +7467,22 @@
      "on": [
       "row:tell"
      ],
-     "then": "They press the ticket into your hand. It can’t be returned, they say. They have asked. Then they ask where one gets ice cream"
+     "then": "They have had a second ticket all along, for the seat next to theirs, with nothing on the back. They press it into your hand. It can’t be returned, they say. They have asked. Then they ask where one gets ice cream"
     }
    ],
    "pays": {
     "cash": 140
    },
    "after": [
-    "copy"
-   ]
+    "borrowed"
+   ],
+   "spare": true
   },
   {
    "id": "opening",
    "chapter": "Gate fifty-two",
    "name": "The opening",
+   "spare": true,
    "say": "In your lab there is a door that wasn’t there yesterday. It is black, with LII over it, and behind it somebody is cheering. Everybody says no, and there is a ticket.",
    "hello": [
     "No. Not that one. Black is for closets: the lab needs a room, so it grows one, and nobody has to go anywhere. We don’t do black with SEATS in it. You will break something in there, and nothing in there can be broken, so what is the point. Both of those. I’m not discussing it.",
@@ -7376,6 +7538,7 @@
    "id": "mess",
    "chapter": "Gate fifty-two",
    "name": "We don’t do black",
+   "spare": true,
    "after": [
     "opening"
    ],
@@ -7423,64 +7586,11 @@
    }
   },
   {
-   "id": "borrowed",
-   "chapter": "The souvenir",
-   "name": "Fifteen talents",
-   "from": "The clerk",
-   "say": "Number four is in Alexandria, under water. The city once borrowed three great originals from Athens, for a fortune as a deposit. It sent back three lovely copies, and said that Athens could keep the money.",
-   "hello": [
-    "Every ship that came into Alexandria had to hand over its books. They were copied. The ship got the copy.",
-    "So they had the original of everything, and they had yours. It lies in the harbor now, with most of the lighthouse. Can you hold your breath? It makes a difference this time."
-   ],
-   "steps": [
-    {
-     "say": "Take the tour to Alexandria, to the fort at the end of the harbor",
-     "on": [
-      "visit:pharos"
-     ],
-     "then": "Here stood a lighthouse, over three hundred feet high, for one and a half thousand years. The fort is made of what was left of it"
-    },
-    {
-     "say": "Dive down to the stones. Follow the ones that were cut by hand",
-     "on": [
-      "pharos:dive"
-     ],
-     "then": "Blocks as large as buses, and a sphinx, with fish going in and out between its paws"
-    },
-    {
-     "say": "Turn the old mirror until the sun falls through the door in the rock",
-     "on": [
-      "pharos:light"
-     ],
-     "many": 3,
-     "then": "It goes from one to the next to the next, like it did for the ships. The last of it lands on a shelf"
-    },
-    {
-     "say": "Read the label on the jar, and bring up only what is written on it",
-     "on": [
-      "pharos:read"
-     ],
-     "then": "Copy four, on a sheet of lead. The librarians had filed it under tragedies: “The one that was left behind”"
-    }
-   ],
-   "pays": {
-    "cash": 180
-   },
-   "after": [
-    "row"
-   ]
-  },
-  {
    "id": "souvenir",
    "chapter": "The souvenir",
    "name": "It does not fit in the suitcase",
-   "from": "The clerk",
-   "say": "A visitor took a stone home from Giza, has been ashamed of it for a very long time, and would like to put it back.",
-   "hello": [
-    "There is something for you in your mailbox. Gus wouldn’t bend it. I haven’t looked. I have looked.",
-    "Now number three. Somebody at the counter in Cairo is crying. They took a stone, years ago. It has not brought them any luck.",
-    "It is a tomb, so please go quietly. And have a look at the leaflet while you are there. It says that the Office built them. I have asked around. Nobody remembers doing it."
-   ],
+   "from": "The guard from Giza",
+   "say": "Copy three belongs to somebody who is asleep in Giza, and a piece of it is missing. A visitor took a stone home once, has been ashamed of it for a very long time, and would like to put it back.",
    "steps": [
     {
      "say": "Take the tour to Giza",
@@ -7494,7 +7604,7 @@
      "on": [
       "stone:take"
      ],
-     "then": "Long and flat, with one corner gone. Underneath, where the crews painted their names, somebody has painted the marks as well: COPY THREE"
+     "then": "Long and flat, with one corner gone. Underneath, where the crews painted their names, somebody has painted the signs as well: COPY THREE"
     },
     {
      "say": "Find the gap at the foot of the pyramid that it came out of",
@@ -7508,7 +7618,7 @@
      "on": [
       "stone:book"
      ],
-     "then": "It is signed at the bottom, L. F., with a small wheel. You cross that out as well. People. With ropes, bread, beer, and days off. Their own graves are right next to it, and that was an honor. One of them could read a little of the marks: CALL FOR IT, they say. They took it for a prayer, and were very careful with it"
+     "then": "It is signed at the bottom, L. F., with a small wheel. You cross that out as well. People. With ropes, bread, beer, and days off. Their own graves are right next to it, and that was an honor. The guard tells you what they have always read there, over the smudge: CALL FOR IT. They took it for a prayer, and were very careful with it"
     }
    ],
    "pays": {
@@ -7516,17 +7626,23 @@
    },
    "after": [
     "borrowed"
-   ]
+   ],
+   "spare": true
   },
   {
    "id": "hands",
    "chapter": "Hands",
    "name": "Number one",
+   "after": [
+    "borrowed"
+   ],
    "from": "The clerk",
    "say": "On Sulawesi people held their hands against the rock and blew paint around them, more than 50,000 years ago. For a long time Europe was sure that it had invented painting.",
    "hello": [
-    "Number one! I have waited for this. I have ironed my tie.",
-    "It is a cave on an island in Indonesia. The famous ones have people who look after them, and that is right: salt and smoke are taking the pictures off the rock. This one is small, and it is on nobody’s list. Take a small light. Touch nothing."
+    "Copied WRONG? I have asked around at the counter. Nobody has ever copied anything wrong. I have it in writing, twice, and it isn’t the same both times.",
+    "And now they write to us! Six letters, and each of them has the only original. They are in your mailbox. None of them lets go of it, and each of them would like to know what the others have got. You are welcome to go and look, all of them say so. It isn’t necessary. It would be polite.",
+    "But you have heard eight hums. One was in the harbor, and six have written. One has not. Number ONE has not. I have written to it, and the letter came back: NO DOOR.",
+    "It is a cave, on an island in Indonesia. If anybody has got it right, then that wall has. The famous ones there have people who look after them, as they should. This one is small, and on nobody’s list. Take a small light. Touch nothing."
    ],
    "steps": [
     {
@@ -7563,26 +7679,33 @@
      "on": [
       "cave:picture"
      ],
-     "then": "Somebody has painted a visitor, very exactly, the way one paints what nobody is going to believe. A small one, with one bare foot, and the foot has three heels. Behind them the moon, and a crooked line around all of it. That is the edge that everybody has copied"
+     "then": "COPY ONE. Somebody has painted a visitor, very exactly, the way one paints what nobody is going to believe. A small one, with one bare foot, and the foot has three heels. Next to them are the signs, and a crooked line goes around all of it. But water has been at the wall, and half of it has run. Nobody could copy it today"
+    },
+    {
+     "say": "There is something under the picture, and it is very small. Look closer",
+     "on": [
+      "cave:marks"
+     ],
+     "then": "Eight times somebody has stood here with a little light, and has copied what is on this wall. Not from each other: all of them from here. None of them could read it, and all of them could tell that it was important. And each of them was in a hurry, and got something else wrong. You leave no mark. You only count them once more"
     }
    ],
    "pays": {
     "cash": 250
-   },
-   "after": [
-    "souvenir"
-   ]
+   }
   },
   {
    "id": "orange",
    "chapter": "One orange",
    "name": "Peel",
+   "after": [
+    "hands"
+   ],
    "from": "The clerk",
-   "say": "All the roofs of the opera in Sydney are cut from one ball. You have nine crooked pieces of something as well.",
+   "say": "In the middle of each of the nine is a gray smudge, and no two of them are alike. Somebody in Sydney knows about round things that somebody has made flat.",
    "hello": [
-    "Your mailbox, please! The last ones are in it. Number ONE is in it. I am quite calm.",
-    "So those are all nine. Every one of them has a crooked edge, and they do not fit together. I have tried it on the floor.",
-    "Sydney had the same trouble, with a roof. For years! And then one of them saw that it is all one ball, in pieces. Somebody there is trying it with an orange. Take the nine along."
+    "Eight people stood in front of one wall, at different times, and every one of them took it home with a mistake in it. I have read your report three times. I have laminated it.",
+    "So the smudge in the middle is no smudge. It is something that nobody could draw. I have asked the other counters whether anybody knows that kind of trouble. Sydney does.",
+    "They once had a roof that nobody could build. Then somebody saw that all the pieces were cut out of one ball. There is somebody down there who has been trying it with an orange since. Take your two tracings along."
    ],
    "steps": [
     {
@@ -7605,28 +7728,28 @@
      "on": [
       "peel:whole"
      ],
-     "then": "One orange. Then you do it with nine crooked edges. They close. It is a ball, gray, with spots on it. It is a map, and it is not a map of the earth"
+     "then": "One orange. Flat it was a mess, and round it is an orange. You look at the smudge in the middle of number nine, and then at the one in number four. Somebody has drawn a ball there, and everybody has taken it for a stain. It is gray, with spots on it, and something is marked on it. Number nine has the left half of that, and number four doesn’t agree"
     }
    ],
    "pays": {
     "cash": 140
-   },
-   "after": [
-    "hands"
-   ]
+   }
   },
   {
    "id": "concern",
    "chapter": "To whom it may concern",
    "name": "One more chair",
+   "after": [
+    "orange"
+   ],
    "from": "The clerk",
-   "say": "Nine people each have one part of the same map of the moon, and each says that theirs is the original. Get all nine onto one table.",
+   "say": "Nine people each have the same old slip, each with another mistake in it, and each says that theirs is the original. Get all nine onto one table.",
    "hello": [
-    "It is a ball! Your nine tracings make a map of the moon, and there is something written on it that nobody can read. We need the nine originals, on top of each other, with a light behind them.",
-    "None of them has ever left its safe. Number one is a wall, so they are bringing a very good rubbing. And there is something else. Each of the nine has heard that somebody has a portal, one that can be carried. One steps in here, and steps out in somebody’s bedroom. We don’t comment on that. I’m not looking at your jacket while I don’t.",
+    "A ball, with something marked on it! And your two tracings can’t agree on what. But you have said it yourself: everybody was wrong somewhere else. So where one of them is wrong, eight are right. We need all nine, on top of each other, with a light behind them.",
+    "I have written to them. All of them have said yes, as soon as the others have. And there is something else. Each of the nine has heard that somebody has a portal, one that can be carried. One steps in here, and steps out in somebody’s bedroom. We don’t comment on that. I’m not looking at your jacket while I don’t.",
     "Why not the United Nations? They are good at it, and that is the trouble. Everything there gets written down, in six languages, for everybody to read. Nine places would have to say in public that they each have the only one. This meeting is in nobody’s calendar.",
     "Nobody will meet in anybody’s capital now. So we have asked for a room in Antarctica. No country has ever claimed that corner. I looked it up twice, since I did not believe it. Nobody there is anybody’s guest.",
-    "The room comes in crates. I am sure that it is easy. You will arrive in one of them. If anybody asks, you came by boat."
+    "The room comes in crates. I am sure that it is easy. You will arrive in one of them. If anybody asks, you came by boat. They are all bringing salt. I don’t know who has started that."
    ],
    "steps": [
     {
@@ -7671,7 +7794,7 @@
      "on": [
       "concern:chair"
      ],
-     "then": "It unfolds. It is a chair. Everybody is sitting, and there is one more. You look at the last picture of the instructions again: it is not a mistake. That is how it is drawn"
+     "then": "It unfolds. It is a chair. Everybody is sitting, and there is one more. You look at the last picture of the instructions again: it is not a mistake. That is how it is drawn. “Is there a lamp in the window?” says Tilda in your ear. There is. She doesn’t say why she wants to know"
     },
     {
      "say": "Uruk wants to write down what you have just done, on the back of the instructions. There are three gaps in the sentence. Fill them in so that all nine can say yes",
@@ -7681,11 +7804,11 @@
      "then": "“We lend what we have, all at the same moment, until lunch.” Nobody had to say that theirs is a copy. Nine hands go up"
     },
     {
-     "say": "Lay the nine originals on top of each other, over the lamp in the middle of the table",
+     "say": "Lay all nine on top of each other, over the lamp in the middle of the table, torn edge on torn edge",
      "on": [
       "concern:light"
      ],
-     "then": "Each of them has a smudge in the middle. Nine smudges on top of each other are a line that you can read: PLEASE CALL FOR IT HERE. Somebody has left something on the moon, and wants it picked up"
+     "then": "No two of them have the same mistake, so one after the other all of them go away. There is a small gray moon, with a cross on it, and a line of signs. The interpreter reads it out, a little too quickly for somebody who has never seen it before: PLEASE CALL FOR IT HERE"
     },
     {
      "say": "You have a headset for the interpreter. Go through its channels. The card explains eleven, and there are twelve",
@@ -7706,36 +7829,24 @@
      "on": [
       "concern:sign"
      ],
-     "then": "Nine names, and yours: ON BEHALF OF ALL CONCERNED. At the top somebody has written THE ASSEMBLY OF WHOM IT MAY CONCERN, and below the sentence its one rule: there is always one more chair than people. Behind the glass the interpreter writes it down as well. Twice. You are the only one without a copy, so they send you to the moon. Nobody asks for the headset back"
+     "then": "Nine names, and yours: ON BEHALF OF ALL CONCERNED. At the top somebody has written THE ASSEMBLY OF WHOM IT MAY CONCERN, and below the sentence its one rule: there is always one more chair than people. Behind the glass the interpreter writes it down as well. Twice. Now that everybody else has, everybody lets you make a tracing: nine sheets, and one clip. You are the only one without an original, so they send you to the moon. Nobody asks for the headset back. When you turn around to say thank you, there is a card in the glass box: BACK IN 5 MINUTES"
     }
    ],
    "pays": {
     "cash": 200
-   },
-   "after": [
-    "orange"
-   ]
+   }
   },
   {
    "id": "pin",
    "chapter": "The last pin",
    "name": "Hold at nine minutes",
    "after": [
-    "tower",
-    "seconds",
-    "henge",
-    "copy",
-    "row",
-    "borrowed",
-    "souvenir",
-    "hands",
-    "orange",
     "concern"
    ],
    "from": "The clerk",
    "say": "There is one more pin on the leaflet, and it is not on the map. It is pinned to the table next to the map. That is about where the moon would be.",
    "hello": [
-    "The MOON? Nine times, for fifty thousand years, everybody has copied a map of the moon. And every one of them put it in a safe, and nobody looked up.",
+    "The MOON? For fifty thousand years they have kept a picture of the moon. In a safe, in a box in a box, behind a law. And it was overhead the whole time. Nobody looked up.",
     "There is a pin on our leaflet that is not on the map. It is next to the map. I always thought somebody had missed.",
     "Ask in Florida. They know how one leaves the paper."
    ],
@@ -8518,7 +8629,7 @@
    "id": "claim",
    "chapter": "The Layover",
    "name": "Call for it",
-   "say": "You have a slip in nine pieces, and there is a counter for information. The sign says that somebody will be back in five minutes.",
+   "say": "You have a slip that nine people got wrong, and there is a counter for information. The sign says that somebody will be back in five minutes.",
    "after": [
     "layover",
     "pin"
@@ -8527,16 +8638,16 @@
    "hello": [
     "So now you know. I have wanted to say it since 1951, and there is no form for it.",
     "I am not here for the view. But it is a nice view, and I have grown used to the fries.",
-    "And you have the slip, all nine pieces. There is an information counter at the Layover for that. Somebody will be back in five minutes. They always will.",
+    "And you have the slip, all nine sheets of it. There is an information counter at the Layover for that. Somebody will be back in five minutes. They always will.",
     "Whatever it is, sign for it. In triplicate, if they let you."
    ],
    "steps": [
     {
-     "say": "Lay the nine copies on the information counter, edge on edge",
+     "say": "Lay the nine tracings on the information counter, edge on edge",
      "on": [
       "claim:slip"
      ],
-     "then": "Somebody small and neat looks at the edges, goes very still, and reaches under the counter. Out comes the other half of it. It fits. “We were about to put it with the umbrellas,” says Ferren. “The map? That is for parking. The little gray one is where you leave the ship. We were on Mars then, and moved here in 1976. Your robots kept looking in at the window”"
+     "then": "Somebody small and neat looks at the torn edge, goes very still, and reaches under the counter. Out comes the other half of it. It fits. “We were about to put it with the umbrellas,” says Ferren. “The map? That is for parking. The little gray one is where you leave the ship. We were on Mars then, and moved here in 1976. Your robots kept looking in at the window”"
     },
     {
      "say": "Ask what the number says. It is on your portal gun as well",
@@ -10014,6 +10125,411 @@
    }
   },
   {
+   "id": "gold",
+   "chapter": "Do not descale",
+   "name": "The last page",
+   "after": [
+    "chair",
+    "edge",
+    "blend"
+   ],
+   "from": "Tilda’s notebook",
+   "say": "Tilda is behind a fence, and no color that you have gets through it. There is one that nobody has made since the bridge.",
+   "hello": [
+    "The last page of her book is a recipe. “All six, as much of each as of the others. That’s what the bridge was. I only ever had the one.”",
+    "“Not in a clean pot. They have to have got along in there before.”",
+    "And at the bottom, smaller: “Sit up with it. It gets lonely around three.”"
+   ],
+   "steps": [
+    {
+     "say": "You never did descale the machine with the note on it. Open it, and look inside",
+     "on": [
+      "gold:look"
+     ],
+     "then": "Inside is a crust of everything that you have ever cooked in there, red and green, baked into each other until neither of them wins. So that is why"
+    },
+    {
+     "say": "At the taps: let the machine drink from all six, until each of them stands level with the brass ring. Then shut them",
+     "on": [
+      "gold:pour"
+     ],
+     "then": "As much of each as of the others. For a moment all of them get along, and nobody sneezes"
+    },
+    {
+     "say": "It has to cook for two nights, and it shouldn’t be by itself. Pull up the chair",
+     "on": [
+      "gold:night"
+     ],
+     "many": 2,
+     "then": "Toward morning the last of them stops pushing. The light in the room changes"
+    },
+    {
+     "say": "Hold your portal gun under the tap",
+     "on": [
+      "gold:fill"
+     ],
+     "then": "Your gun has always rattled a little. Now it lies still in your hand. There is enough in it for one door, and it will have to be a large one"
+    }
+   ]
+  },
+  {
+   "id": "exo",
+   "chapter": "Allhours",
+   "name": "It opens outward",
+   "after": [
+    "gold"
+   ],
+   "from": "Tilda’s notebook",
+   "say": "You have gold for one door. There is one fence, and you know where it is.",
+   "steps": [
+    {
+     "say": "Fly to the end of everything once more, straight ahead, and shoot at the fence from the nose of the ship",
+     "on": [
+      "fence:gold"
+     ],
+     "then": "This one doesn’t open by itself. It stands there, gold, and shines through to the other side, and waits. After a while somebody opens it"
+    },
+    {
+     "say": "Go in",
+     "on": [
+      "land:exo"
+     ],
+     "then": "A city. ALLHOURS, it says over the roofs. It has never closed, and every street has its own time of day"
+    },
+    {
+     "say": "Where midnight meets morning is a bar, the Half Past. Look who is sitting in it",
+     "on": [
+      "exo:tilda"
+     ],
+     "then": "Nobody says anything. One of the guards pushes the peanuts over"
+    },
+    {
+     "say": "Tilda is looking at her hands. Hear what she has to say",
+     "on": [
+      "exo:nearly"
+     ],
+     "then": "She asks whether anybody would like more peanuts. Nobody does, and she gets some"
+    },
+    {
+     "say": "The largest of the guards is looking into his glass. Sit with him for a moment",
+     "on": [
+      "exo:guard"
+     ],
+     "then": "He moves his stool a little, so that there is room for yours"
+    },
+    {
+     "say": "Tilda would like to know what is in the gun",
+     "on": [
+      "exo:gun"
+     ],
+     "then": "All four of them are quiet for a moment. “There,” says Tilda. “Salt”"
+    },
+    {
+     "say": "You could all be home before the glasses are empty. Tell her so",
+     "on": [
+      "exo:up"
+     ],
+     "then": "High over the great stage is one small window, with its light on. There is no stair"
+    }
+   ]
+  },
+  {
+   "id": "encore",
+   "chapter": "Everybody knows this one",
+   "name": "The whole song",
+   "after": [
+    "exo"
+   ],
+   "say": "Somebody does the lights up there, and people say that it takes the whole song to get up to them. Everybody here knows it.",
+   "steps": [
+    {
+     "say": "Ask around how it goes on. Three people, in three hours of the city",
+     "on": [
+      "song:ask"
+     ],
+     "many": 3,
+     "then": "They all stop at the same place, and laugh. There has to be more of it"
+    },
+    {
+     "say": "At the end of the pier the sun has been going down since they built it. One can think there. Sit down",
+     "on": [
+      "song:pier"
+     ],
+     "then": "It is the note that you put into a leaf blower. It is what every blue door hums. You have known it all along"
+    },
+    {
+     "say": "Tilda is waiting at the great stage. Sing it, as far as anybody can",
+     "on": [
+      "song:sing"
+     ],
+     "then": "The street joins in, and then the sky. It gets to the place where everybody stops. This time nobody laughs"
+    },
+    {
+     "say": "From high up, hoarse, as if it hadn’t been used in a long time, one voice hums two notes, and waits. You know how one does that",
+     "on": [
+      "song:back"
+     ],
+     "then": "A ladder comes down"
+    }
+   ]
+  },
+  {
+   "id": "booth",
+   "chapter": "After you",
+   "name": "It takes two",
+   "after": [
+    "encore"
+   ],
+   "say": "There is a light on up there, and somebody who knows what two notes are for.",
+   "steps": [
+    {
+     "say": "Climb up. Tilda is right behind you",
+     "on": [
+      "booth:up"
+     ],
+     "then": "One chair, one flask, and no particular time. A handle comes out of the wall, and there is a hand on it. The handle has worn down to fit"
+    },
+    {
+     "say": "Somebody has been up here for a long while. Listen to them",
+     "on": [
+      "booth:lull"
+     ],
+     "then": "Until after supper, it was supposed to be"
+    },
+    {
+     "say": "You have held one of those yourself. Tell them",
+     "on": [
+      "booth:let"
+     ],
+     "then": "They have wanted to open it for a long time. It takes two"
+    },
+    {
+     "say": "Put your hand next to theirs",
+     "on": [
+      "booth:open"
+     ],
+     "then": "You walk the handle around, slowly, so that nobody gets a fright. All along the edge of everything the fence folds up, and lies down flat. It doesn’t need holding like that"
+    },
+    {
+     "say": "From the front row one sees the whole stage. Lull has never sat there",
+     "on": [
+      "booth:row"
+     ],
+     "then": "“Oh,” says Lull. “It goes all the way to the back”"
+    }
+   ]
+  },
+  {
+   "id": "river",
+   "chapter": "After you",
+   "name": "The long way home",
+   "after": [
+    "booth"
+   ],
+   "say": "The gold went out behind you. It doesn’t matter, because there is no fence.",
+   "steps": [
+    {
+     "say": "There are six of you, and one ship. Tilda is counting seats, in front of the stage",
+     "on": [
+      "land:river"
+     ],
+     "then": "Somebody has to sit on the trash can. Tilda has asked you for one thing, and it is on the way"
+    },
+    {
+     "say": "Walk with her, to the last house by the river",
+     "on": [
+      "river:gate"
+     ],
+     "then": "It used to be an inn. There is a lamp on in the window, and somebody moves about behind it, with a ladle"
+    },
+    {
+     "say": "Stand with her",
+     "on": [
+      "river:lamp"
+     ],
+     "then": "The lamp goes out"
+    },
+    {
+     "say": "It is getting cold. Go back to the ship with her",
+     "on": [
+      "river:back"
+     ],
+     "then": "She doesn’t say anything until you are back at the ship. Then she says that it was a nice garden"
+    }
+   ]
+  },
+  {
+   "id": "lamp",
+   "chapter": "The same room",
+   "name": "Item one",
+   "after": [
+    "river"
+   ],
+   "from": "Hark",
+   "say": "There is one item on the agenda, and everybody has come for it.",
+   "hello": [
+    "“Dear all concerned.” That one is yours. I have only borrowed it.",
+    "They have all come, in ships, since no gate goes to your hall. I’m told that parking is a problem.",
+    "Your neighbor is back. How she got over that fence is a long story, and I’d rather that she told it. Bring her, and what she has built. They’ll ask for it."
+   ],
+   "steps": [
+    {
+     "say": "Take the tour to Antarctica",
+     "on": [
+      "visit:concern"
+     ],
+     "then": "A line of ships is standing on the ice, parked terribly. Next to the house is a sled with something tall on it, under a sheet that says WET PAINT. The Office has carried its gate up out of the cellar, so that it can be the first one to be shut"
+    },
+    {
+     "say": "Go into the hall",
+     "on": [
+      "lamp:in"
+     ],
+     "then": "On the front step Tilda stops, tuts, takes something gray out of your bag, and salts the ice"
+    },
+    {
+     "say": "Everybody has brought a chair, and no two are alike. Go around the table with the large pot",
+     "on": [
+      "lamp:soup"
+     ],
+     "many": 6,
+     "then": "Nobody is asked who they are. The one who wants all of it shut says thank you, and is annoyed about it"
+    },
+    {
+     "say": "Sit down. There is one item",
+     "on": [
+      "lamp:item"
+     ],
+     "then": "Every gate, on every world, tonight. But first everybody is to say what they have done with theirs"
+    },
+    {
+     "say": "They begin with us. Listen to it",
+     "on": [
+      "lamp:us"
+     ],
+     "then": "All nine of them are standing. Nobody has asked them to"
+    },
+    {
+     "say": "Somebody is standing in the door, with snow on his hat and a book under his arm. See what becomes of that",
+     "on": [
+      "lamp:book"
+     ],
+     "then": "It was only a village. He reads the name, and his voice isn’t charming when he does it. She lets him sit down"
+    },
+    {
+     "say": "The clerk has taken off the sunglasses, and has a list as well. It is about you",
+     "on": [
+      "lamp:you"
+     ],
+     "then": "The clerk writes down both"
+    },
+    {
+     "say": "Tilda asks you with her eyebrows, and waits. Put your portal gun on the table",
+     "on": [
+      "lamp:gun"
+     ],
+     "then": "Nobody picks it up. Ferren is looking at you"
+    },
+    {
+     "say": "Ferren would like to ask you something",
+     "on": [
+      "lamp:chairs"
+     ],
+     "then": "They like you. That is what makes it so bad"
+    },
+    {
+     "say": "It is a good argument, and nobody has a better one. Hear what the others say",
+     "on": [
+      "lamp:paper"
+     ],
+     "then": "Near midnight it is on one sheet of paper, with a lot crossed out. The pen has come around to you, and there is some room left at the bottom"
+    },
+    {
+     "say": "Write one more line on the sheet",
+     "on": [
+      "lamp:line"
+     ],
+     "then": "The worlds vote. Two hundred and eleven for the paper, eighty-four for shutting them. Ferren was one of the eighty-four. There is a gap between the names now, about as wide as a name"
+    },
+    {
+     "say": "The lamp has been in the window since you built the place. Light it",
+     "on": [
+      "lamp:light"
+     ],
+     "then": "It is lit. Somebody is home"
+    },
+    {
+     "say": "Tilda holds out a shard from an old window, blue, to look through",
+     "on": [
+      "lamp:glass"
+     ],
+     "then": "Through it the sky is black, and far out in it is a thread of light, straight up, where a whole world has its lamps on. Then there is another. Somebody knocks"
+    },
+    {
+     "say": "“It’s lit,” calls Tilda. “You can come in!” Open the door for them",
+     "on": [
+      "lamp:knock"
+     ],
+     "then": "It is a child with one shoe, and behind it two tired people with a map. They were told to look for the lamp, and until just now there wasn’t one"
+    },
+    {
+     "say": "You have had a sock in your pocket since the Layover. It is small, and has three heels",
+     "on": [
+      "lamp:sock"
+     ],
+     "then": "It fits"
+    },
+    {
+     "say": "You are left with the piece of paper that was around its foot. You have one of those as well. You never turned it over",
+     "on": [
+      "lamp:song"
+     ],
+     "then": "It gets to the end, and it sounds like putting something down. Outside, the gate stops humming. You had long ago stopped hearing it"
+    },
+    {
+     "say": "A small old one has gone straight to the stove, and it wants salt. Empty your pockets",
+     "on": [
+      "lamp:salt"
+     ],
+     "then": "“That’s salt,” she says. Tilda doesn’t say anything. It is the loudest that you have ever heard anybody not say anything"
+    },
+    {
+     "say": "It gets late, and then it gets early. Go around and put out the small lamps, and leave the one in the window",
+     "on": [
+      "lamp:dark"
+     ],
+     "many": 4,
+     "then": "It is four. Ferren is sitting by the stove, very straight, with their hands in their lap. “Would you mind,” they say, “waking me for breakfast?”"
+    },
+    {
+     "say": "There is one line left on the sheet by the door",
+     "on": [
+      "lamp:name"
+     ],
+     "then": "You write your name on it"
+    }
+   ]
+  },
+  {
+   "id": "neighbors",
+   "chapter": "The same room",
+   "name": "From next door",
+   "after": [
+    "lamp"
+   ],
+   "hush": true,
+   "say": "Somebody has practiced this.",
+   "steps": [
+    {
+     "say": "Say good morning",
+     "on": [
+      "neighbors:morning"
+     ],
+     "then": "There is one name on the list. It gets a tick"
+    }
+   ]
+  },
+  {
    "id": "spire",
    "chapter": "The pointy bit",
    "name": "Ninety minutes",
@@ -10360,11 +10876,11 @@
     "A very polite burglary",
     "Four opinions",
     "The tower that stayed",
+    "The bottom of the harbor",
     "Two stolen seconds",
     "The copy",
     "Gate fifty-two",
     "The souvenir",
-    "The first name",
     "Hands",
     "One orange",
     "To whom it may concern",

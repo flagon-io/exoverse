@@ -407,7 +407,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   const treats = startTreats(sound)
   /** What one drinks, and where one sits: at home, or at a bar. */
   const sips = startHolding(() => v.scene, sound)
-  const seated = () => home_.seat() ?? stores.seat()
+  const seated = () => home_.seat() ?? stores.seat() ?? stops.seat()
   /** In a shop, whatever is in the hand comes first. Out on the street it is a cup of coffee, and everything else does. */
   const sipping = () => sips.full() && !!stores.within(w.x, w.z)
   heardBy((way, kind) => sound.pass(way, kind))
@@ -1115,8 +1115,8 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
   }
   /** For what plays by itself: where one stands, and being put down again. What the land adds comes on top of both. */
   const host = {
-    stood: () => (trip || driving || ghost || sail.aboard() || seated() || stores.seat() || !w.grounded ? null : { x: w.x, y: w.y + eyes(), z: w.z, yaw, pitch }),
-    put: (at: Stood) => { Object.assign(w, { x: at.x, y: at.y - eyes(), z: at.z, vx: 0, vy: 0, vz: 0 }); [yaw, pitch] = [at.yaw, at.pitch] },
+    stood: () => (trip || driving || ghost || sail.aboard() || home_.seat() || stores.seat() || !w.grounded ? null : stops.seat() ? { x: stops.seat()!.x, y: stops.seat()!.y - 2.75 * (wishes().tall / 5.8) + eyes(), z: stops.seat()!.z, yaw, pitch } : { x: w.x, y: w.y + eyes(), z: w.z, yaw, pitch }),
+    put: (at: Stood) => { if (!stops.seat()) Object.assign(w, { x: at.x, y: at.y - eyes(), z: at.z, vx: 0, vy: 0, vz: 0 }); [yaw, pitch] = [at.yaw, at.pitch] },
   }
   hostedBy(host)
   const unfilm = filmTwelve(sound)
@@ -1173,6 +1173,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
     jolt = 0
     const jump = !halt && (!!has('Space') )
     tillWalk(forward, right, seconds)
+    if ((forward || right || jump) && stops.seat()) { const by = stops.rise(); if (by) [w.x, w.z] = by, w.y += 1 }
     if ((forward || right || jump) && stores.seat()) { const by = stores.rise(); if (by) [w.x, w.z] = by }
     if (myself()?.looks && myself()!.looks !== looks) {
       const old = person
@@ -1313,7 +1314,7 @@ export function play(v: View, model: Model, hood: Neighborhood, { items, paper, 
         fell = 0
       } else if (seated()) {
         const s = seated()!
-        Object.assign(w, { vx: 0, vy: 0, vz: 0, grounded: true })
+        Object.assign(w, { vx: 0, vy: 0, vz: 0, grounded: true }, stops.seat() && { x: s.x, z: s.z })
         settled ??= { yaw: true }
         if (settled.yaw) {
           yaw = turnTo(yaw, s.yaw, 1 - Math.exp(-7 * seconds))

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ACHIEVEMENTS, award, beenTo, COUNTED, due, GROUPS, MARKS, passing, progress, tallyOf, titles, told, WALKS, WONDERS } from './achievements'
 import { after, type Deed } from './deeds'
-import { EVENING } from './evening'
-import { through } from './evening.fixture'
+import { through } from './through.fixture'
 import { LEARN } from '../lore/learnt'
 import { SHELF } from '../things/shop'
 import { NEW, open, QUESTS, type Story } from './story'
@@ -52,9 +51,8 @@ describe('the list', () => {
     expect(early.length).toBeGreaterThan(30)
     for (const a of early) expect(`${a.name} ${a.say} ${a.pays?.map((p) => p?.title)}`, a.id).not.toMatch(/alien|creature|species|layover|zorbo|exo\b|out there|people you have never/i)
   })
-  it('says nothing about one evening', () => {
+  it('says nothing about how it ends', () => {
     for (const a of ACHIEVEMENTS) expect(`${a.name} ${a.say}`, a.id).not.toMatch(/\bpells?\b|evening|hum it|the tune|come home|knock|secret|hidden/i)
-    for (const a of ACHIEVEMENTS) expect(a.of.filter((f) => f.startsWith('evening') || Object.keys(EVENING).includes(f)), a.id).toEqual([])
   })
   it('has walks that somebody can walk', () => {
     for (const w of WALKS) for (const [i, [name, lat, lon]] of w.spots.slice(1).entries()) {

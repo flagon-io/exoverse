@@ -553,17 +553,6 @@ func (d *Deed) UnmarshalJSON(raw []byte) error {
 		}
 		d.Learn = in.What
 		return known(rules.Lore[in.What] > 0, "thing to find out")
-	case "home":
-		var in struct {
-			Do   string `json:"do"`
-			What string `json:"what"`
-		}
-		if err := strict(&in); err != nil {
-			return err
-		}
-		d.Thing = in.What
-		_, part := rules.Evening.Hours[in.What]
-		return known(part, "part of an evening")
 	case "tap":
 		var in struct {
 			Do   string `json:"do"`
@@ -947,11 +936,6 @@ func after(s Story, d Deed, now int64) (*Outcome, bool) {
 			out.Story.Lore = map[string]int{}
 		}
 		out.Story.Lore[d.Learn]++
-	case "home":
-		if !s.due(d.Thing) {
-			return nil, false
-		}
-		out.Story.Evening = append(slices.Clone(s.Evening), d.Thing)
 	case "pin":
 		id, ok := s.idea(d.Pages)
 		if !ok {

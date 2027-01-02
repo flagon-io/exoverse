@@ -61,7 +61,7 @@ export function mainline() {
   }
   can({ do: 'begin' })
   for (const q of QUESTS.filter((o) => !o.soon)) {
-    if (!open(s).some((o) => o.id === q.id)) stuck.push(q.id)
+    if (!q.hush && !open(s).some((o) => o.id === q.id)) stuck.push(q.id)
     for (const t of q.steps) {
       if (!t.on.some((on) => reached(s, on))) stuck.push(`${q.id}: ${t.on[0]}`)
       for (let n = 0; n < (t.many ?? 1); n++) {

@@ -13,7 +13,7 @@ it('has somebody to meet for every quest that a person gives, or a thing that sa
     if (by === 'met') expect(PEOPLE[giver(q)], `${q.id}: nobody can be met`).toBeTruthy()
     // a page is only what somebody has written down
     if (by === 'page') expect(giver(q), q.id).toMatch(/notebook$/)
-    expect(saidBy(q), q.id).not.toMatch(by === 'telegram' || by === 'phone' || by === 'radio' ? /^(Tilda|The clerk|Gus)$/ : /^$/)
+    expect(saidBy(q), q.id).not.toMatch(by === 'ear' || by === 'telegram' || by === 'phone' || by === 'radio' ? /^(Tilda|The clerk|Gus)$/ : /^$/)
   }
   expect(told.some((q) => voiceOf(q) === 'met' && giver(q) === TILDA)).toBe(true)
   expect(told.some((q) => voiceOf(q) === 'met' && giver(q) === CLERK)).toBe(true)
@@ -39,6 +39,12 @@ it('holds nobody up who does it without having asked', () => {
 it('only tells what has come up', () => {
   expect(after(upTo('bench'), { do: 'tell', what: 'hear:chair', many: 1 }, 1)).toBeNull()
   expect(after(upTo('bench'), { do: 'tell', what: 'hear:yard', many: 1 }, 1)).toBeNull()
+})
+it('goes straight on from head office: Tilda is still in one’s ear', () => {
+  const s = upTo('burglary')
+  expect(news(s, 'ear').map((q) => q.id)).toEqual(['burglary'])
+  expect(goTo(s, open(s).find((q) => q.id === 'burglary')!)).toBeNull()
+  expect(saidBy(news(s, 'ear')[0])).toBe('Tilda, in your ear')
 })
 it('sends nobody to Tilda once she is gone', () => {
   const ids = QUESTS.map((q) => q.id)

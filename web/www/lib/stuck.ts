@@ -48,20 +48,26 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
     ] },
     { name: 'A very polite burglary', all: [
       { ask: 'The archivist won’t take the gloves off', hints: ['They would, if the gloves were about to be ruined.', 'Something at the party melts.', 'Bring the red candle. It makes fine sealing wax.'] },
-      { ask: 'The guard doesn’t let me through', hints: ['There are three ways: talk, dress up, or wait.', 'Tell the guard the truth: that it never arrived, and that you only want to mail it. Or put on the guide’s cap. Or slip through while the guard is looking at the shrimp.'] },
+      { ask: 'The guard doesn’t let me through', hints: ['There are three ways: talk, dress up, or wait.', 'Tell the guard the truth: that there is something behind it, and that you will bring it back. Or put on the guide’s cap. Or slip through while the guard is looking at the shrimp.'] },
       { ask: 'The door wants a date', hints: ['Not the one that everybody knows. Read the plaque next to the case.', 'On the fourth of July they only agreed on the words. When did they sign? Month first, then day.', '0802.'] },
-      { ask: 'There is something on the back, and I can’t see it', hints: ['Something sour. The kitchen is across the hall.', 'Pickles or lemons. After that it has to be warm, and warm isn’t hot.', 'The plate warmer. Not the oven.'] },
+      { ask: 'There is something on the back of the slip, and I can’t see it', hints: ['Something sour. The kitchen is across the hall.', 'Pickles or lemons. After that it has to be warm, and warm isn’t hot.', 'The plate warmer. Not the oven.'] },
       { ask: 'How do I get out of the gift shop?', hints: ['What does one do in a shop?', 'Pay for it. Then go behind the postcards and shoot a blue door home, or walk past the guard, very slowly.'] },
       { ask: 'Philadelphia: which stone?', hints: ['Let the clock strike once for every colony.', 'Turn it on, hour by hour, until it strikes thirteen. Then lift the stone that the tip of the shadow touches.'] },
-      { ask: 'The library: which figure?', hints: ['Lay the letter under all three lamps, and read the three lines one after the other.', 'Ask the one who carries the earth in one hand.', 'Science. And at the round desk: stone. A mountain doesn’t burn.'] },
+      { ask: 'The library: which figure?', hints: ['Lay the slip under all three lamps, and read the three lines one after the other.', 'Ask the one who carries the earth in one hand.', 'Science. And at the round desk: stone. A mountain doesn’t burn.'] },
     ] },
     { name: 'Four opinions', all: [
-      { ask: 'What do the heads want to hear?', hints: ['Each of them was somebody. Answer that one, and not all four. Three are enough.', 'The first cares about giving things back, the second about whether it is finished, the third about adventure, and the last about whom it is for.', 'You left a copy, and will give it back. It isn’t finished, it says “all”. Nobody got hurt, and there were stairs. It is for the people who come after.'] },
-      { ask: 'Which counter takes the letter?', hints: ['It isn’t a complaint, although there are twenty-seven in it. What does it say in one sentence?', 'We are leaving. So: Departures.'] },
+      { ask: 'What do the heads want to hear?', hints: ['Each of them was somebody. Answer that one, and not all four. Three are enough.', 'The first cares about giving things back, the second about whether it is finished, the third about adventure, and the last about whom it is for.', 'You left the big one where it was, and will bring the small one back. It isn’t finished, it says “all”. Nobody got hurt, and there were stairs. It is for the people who come after.'] },
+      { ask: 'Which counter takes the slip?', hints: ['It says what it is, in the corner.', 'COPY NINE. So: Copies.'] },
     ] },
     { name: 'The tower that stayed', all: [
       { ask: 'Why was it allowed to stay?', hints: ['Being pretty wasn’t enough.', 'It was useful. It is a very good antenna.'] },
+      { ask: 'How do I get up there?', hints: ['Not by the stairs, unless you want to. Somebody has hung up something of their own.', 'In the middle, between the four feet, hangs a hoist. Pull its lever. It goes once you have told them why the tower may stay.'] },
       { ask: 'The receiver only crackles', hints: ['Turn it one step at a time. It tells you when there is something behind the crackle.', 'It is a bit past the middle.'] },
+      { ask: 'And now?', hints: ['Somebody would like to know whether you want company. There is no wrong answer, and no hurry.', 'Sit down on the bench by the rail, on the side with the river.'] },
+    ] },
+    { name: 'The bottom of the harbor', all: [
+      { ask: 'The mirrors', hints: ['One after the other, from the light inward. Turn the first until the next one lights up.', 'The third one sends it through the door in the rock. Then read the jar that the light falls on.'] },
+      { ask: 'What is wrong with it?', hints: ['You have two now. Hold one next to the other.', 'Show both of them to the librarian. They don’t say the same.'] },
     ] },
     { name: 'Two stolen seconds', all: [
       { ask: 'How many pennies?', hints: ['Each one gives back two fifths of a second, and two seconds are missing.', 'Five.'] },
@@ -76,12 +82,12 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
       { ask: 'And block seven?', hints: ['V, and two more.', 'VII, in the lowest row.'] },
     ] },
     { name: 'The souvenir', all: [
-      { ask: 'Alexandria: the mirrors', hints: ['One after the other, from the light inward. Turn the first until the next one lights up.', 'The third one sends it through the door in the rock. Then read the jar that the light falls on.'] },
-      { ask: 'Giza: where does the stone go?', hints: ['It is long and flat, and it is missing a corner. So somewhere there is a corner without a stone.', 'The gap on the right, seen from the visitor: long, flat, and one corner of it is full.'] },
+      { ask: 'Where does the stone go?', hints: ['It is long and flat, and it is missing a corner. So somewhere there is a corner without a stone.', 'The gap on the right, seen from the visitor: long, flat, and one corner of it is full.'] },
       { ask: 'Who built them?', hints: ['Not lasers.', 'People, who were paid in bread and beer.'] },
     ] },
     { name: 'Hands', all: [
       { ask: 'It is too dark, or too bright', hints: ['They were painted by a very small light.', 'Turn off all of yours but the smallest one. Then go close to the wall.'] },
+      { ask: 'Who else has been here?', hints: ['Look at the picture first. Then look under it.', 'Eight small marks, in a row. One of them is a year.'] },
     ] },
     { name: 'One orange', all: [
       { ask: 'The pieces don’t fit', hints: ['You are trying it flat.', 'All of them are cut from the same ball. Put them together round.'] },
@@ -195,6 +201,26 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
   { act: 'Next door', episodes: [
     { name: 'Next, please', all: [
       { ask: 'Three gaps again', hints: ['You have written that sentence before.', 'Only the beginning is another one. Not who began it, and not that you are sorry. What does one say when one owes something?'] },
+    ] },
+    { name: 'Do not descale', all: [
+      { ask: 'The tubes never stay where I leave them', hints: ['No two of them run alike. The note on each tap says how.', 'Shut the orange one a little late, as it climbs back up, and the green one a little early. Look at the yellow one, or it stops.', 'The purple one boils off by itself. Do it last. And whoever took too much gets it back.'] },
+      { ask: 'Which one do I let out?', hints: ['One of them wants to be more than the others. Look into the round window.', 'It is red. It usually is.'] },
+    ] },
+    { name: 'Allhours', all: [
+      { ask: 'The fence still turns me around', hints: ['You don’t have to fly through it. Something in your gun has stopped rattling.', 'Fly at it as before. When the ship stops in front of it, press E.'] },
+    ] },
+    { name: 'Everybody knows this one', all: [
+      { ask: 'Whom do I ask?', hints: ['Not three people in the same street. They all know the same.', 'The city has three hours: midnight, morning, and the end of August. One in each.'] },
+      { ask: 'Two notes, and nobody says which', hints: ['You have hummed them before, at a gate that somebody had been watching for a very long time.', 'The first one is high, and the second is low. They are the first two of the song.'] },
+    ] },
+    { name: 'After you', all: [
+      { ask: 'The handle doesn’t turn', hints: ['It is an old handle, and there is somebody on the other side of it.', 'Press E, and wait until it has come to rest before you do it again. Whoever hurries gives somebody a fright.'] },
+      { ask: 'Can one knock?', hints: ['One can say so.', 'It comes to the same. It isn’t your door.'] },
+    ] },
+    { name: 'The same room', all: [
+      { ask: 'Everybody is talking, and nothing happens', hints: ['It is your turn. Somebody is looking at you.', 'Sit down at the table. Your chair is the free one, and most of it goes on from there.'] },
+      { ask: 'The stove isn’t happy with my salt', hints: ['There is more than one kind in your pockets. Keep emptying them.', 'The plainest one, last.'] },
+      { ask: 'There is still a small lamp on', hints: ['There are four: on both tables, and at two walls.', 'The large one in the window isn’t one of them. Leave that.'] },
     ] },
   ] },
   { act: 'On the side', episodes: [

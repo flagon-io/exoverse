@@ -49,6 +49,10 @@ export const LOOKS: Partial<Record<BodyId, Look>> = {
   capitol: { ground: '#8d8272', low: '#5f564c', light: '#b9ab94', sky: '#2b2a33', craters: 0, hills: 0, mountains: 0, rocks: '#8d8272', sun: '#ffe9c8', way: [0.2, 1, 0.16], air: ['#f3dfc0', '#9a8272'] },
   // tubes under a ceiling, and no day at all
   bureau: { ground: '#b9ad95', low: '#4a4552', light: '#d8ccb0', sky: '#241f2b', craters: 0, hills: 0, mountains: 0, rocks: '#b9ad95', sun: '#fff0d4', way: [0.14, 1, 0.2], air: ['#f6ead2', '#a08f88'] },
+  // lamps behind canvas, and snow outside
+  sameroom: { ground: '#8fa3cf', low: '#4a4552', light: '#d8ccb0', sky: '#131a3a', craters: 0, hills: 0, mountains: 0, rocks: '#8fa3cf', sun: '#ffe6c4', way: [0.2, 1, 0.3], air: ['#d8d2e6', '#8a7a86'] },
+  // the last of the light, over a river
+  river: { ground: '#4f6a5c', low: '#39505a', light: '#6b8468', sky: '#4a4a86', haze: [260, 1900], craters: 0, hills: 0, mountains: 0, rocks: '#55566e', sun: '#ffb98a', way: [-0.72, 0.34, -0.6], air: ['#a8a4dc', '#6a5a78'] },
   eighty: { ground: '#d9bf8f', low: '#c0a37e', light: '#ead7ae', sky: '#cfe9f0', haze: [900, 3600], craters: 0, hills: 0, mountains: 0, rocks: '#c0a37e', sun: '#fff1d2', way: [...SUN], air: ['#dcecff', '#dcbb8c'] },
   draft: { ground: '#fbf6e8', low: '#efe7d2', light: '#fffdf6', sky: '#f6f0df', haze: [500, 6000], craters: 0, hills: 6, mountains: 900, rocks: '#f3ecd9', sun: '#ffffff' },
 }
@@ -121,7 +125,7 @@ export function landOf(on: BodyId, seed: number, calm = 60): Land & { level: (pa
     }
     if (indoors(on)) return [0, 0]
     // all there is to stand on is built, and there is something under it
-    if (on === 'ward' || on === 'capitol' || on === 'bureau') return [0, 0]
+    if (on === 'ward' || on === 'capitol' || on === 'bureau' || on === 'sameroom' || on === 'river') return [0, 0]
     if (on === 'eighty') return [far > 0.001 ? -60 : 0, 0]
     if (on === 'below') return [bottom(x, z), 0]
     if (on === 'lost') {

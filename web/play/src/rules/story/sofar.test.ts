@@ -24,7 +24,9 @@ it('keeps out of it what one finds out later', () => {
   expect(upTo('layover')).not.toMatch(/alien|Layover|war\b|not from earth/i)
   expect(upTo('gone')).not.toMatch(/Tilda is gone/)
   expect(upTo('red')).not.toMatch(/\bred\b|hell/i)
-  expect([...BEATS, ...AIMS].map((b) => b.say).join(' ')).not.toMatch(/\bPells?\b|Ollum|gold/i)
+  expect(upTo('chair')).not.toMatch(/gold/i)
+  expect(upTo('encore')).not.toMatch(/Lull/)
+  expect([...BEATS, ...AIMS].map((b) => b.say).join(' ')).not.toMatch(/\bPells?\b|Ollum/i)
 })
 it('is short enough to be read in one go', () => {
   for (const b of BEATS) expect(b.say.length, b.after).toBeLessThan(420)

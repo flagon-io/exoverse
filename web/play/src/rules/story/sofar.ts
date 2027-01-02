@@ -14,11 +14,13 @@ export const BEATS: Beat[] = [
   { after: 'gun', say: 'So do two halves of blue glass. Tilda broke hers in two, and built you a portal gun of your own. It goes to every gate that has stamped your hand.' },
   { after: 'fed', say: 'You found three thin spots near your home, and hooked the machine under the tarpaulin up to them. Nobody has turned it on yet.' },
   { after: 'capital', say: 'There are signs on the blue glass in Tilda’s gun that nobody can read. She asked you to find out what they say.' },
-  { after: 'office', say: 'Head office is under a castle in Washington. They have the first gate in their cellar, and nobody there knows how it works. You have Tilda in your ear now. She promised to tell you everything from now on.' },
-  { after: 'hall', say: 'The same signs are on the back of the Declaration of Independence. It turned out to be a copy of something older. There are nine copies.' },
-  { after: 'row', say: 'You are following the copies back in time, from one place to the next. Each was sure that it had the first one: a law, a prayer, a ticket.' },
-  { after: 'hands', say: 'The oldest is on the wall of a cave, and fifty thousand years old. Somebody who wasn’t from here had been a guest there.' },
-  { after: 'concern', say: 'Put together, the nine are a map of the moon, and it says PLEASE CALL FOR IT HERE. Nine places that don’t trust each other put up a table in Antarctica to read it. Gus, who brings your mail, says that somebody out there has been listening for a long time.' },
+  { after: 'office', say: 'Head office is under a castle in Washington. They have the first gate in their cellar, and nobody there knows how it works. You have Tilda in your ear now. She promised to tell you everything from now on. Somebody there once saw the same signs on a slip of paper.' },
+  { after: 'hall', say: 'The slip was behind the Declaration of Independence: four lines of signs, torn down one side. It is the youngest of nine copies, and it says HELD FOR YOU. You brought it back, and kept a tracing.' },
+  { after: 'tower', say: 'The tower in Paris hears all nine copies hum, so you know where they are. Tilda came up to have lunch with you, and told you why she left the Office: eleven soldiers went through that first gate, into the hallway of somebody’s house.' },
+  { after: 'borrowed', say: 'You have brought up copy four from the harbor in Alexandria. It isn’t quite the same as yours: somebody has copied it wrong. Six others have written to you. Each has the only original, a law, a prayer, a ticket, and none of them lets go of it.' },
+  { after: 'hands', say: 'Number one is on the wall of a cave, and fifty thousand years old. Somebody who wasn’t from here had been a guest there. All the others were copied from that wall, each with another mistake, and since then water has taken half of it.' },
+  { after: 'orange', say: 'The smudge in the middle of the slip is a drawing of something round, with a mark on it. Two copies aren’t enough to see what it is.' },
+  { after: 'concern', say: 'All nine on top of each other, over a lamp, are right where each of them is wrong: it is the moon, with a cross on it, and PLEASE CALL FOR IT HERE. Nine places that don’t trust each other put up a table in Antarctica for that. Gus, who brings your mail, says that somebody out there has been listening for a long time.' },
   { after: 'launch', say: 'You rode along on somebody else’s rocket. At the pin on the map there was nothing to pick up, only an old ship.' },
   { after: 'ship', say: 'Tilda pulled the ship home through her portal, and the two of you fixed it with things from around the house. It flies on sunlight.' },
   { after: 'stones', say: 'Blue portals run on blue stones, in two halves: what goes into one comes out of the other. You found two halves on the moon, and they woke up the gate between it and your house. You also found a whole one, and that one goes wherever it is pointed.' },
@@ -40,6 +42,12 @@ export const BEATS: Beat[] = [
   { after: 'slow', say: 'At the diner by the black hole they had seen the child: half an hour ago there, a few months ago for everybody else. The child took the long way. Tilda and her guards had been in for coffee.' },
   { after: 'edge', say: 'There is a fence around everything, and whoever flies at it is turned around. The ship with the three guards got through, and so did one small bare foot. They are both on the other side. It would take another color.' },
   { after: 'chair', say: 'On Fallow, where the war stopped, you put your table next to theirs, and sat down on the empty chair. Next time they meet, it is about earth. They have put out a chair for Tilda.' },
+  { after: 'gold', say: 'The machine with the note on it has cooked gold for you: all six colors, as much of each as of the others. Nobody has made any since the bridge. It is enough for one door.' },
+  { after: 'exo', say: 'The fence opened, and behind it is a city that never closes. Tilda was sitting in a bar, with her three guards. The child’s family was there too, and waits at the fence to go home.' },
+  { after: 'encore', say: 'The note that every blue door hums is the beginning of a song that everybody knows, and nobody to the end. You sang it with Tilda, and somebody high up over the stage hummed back.' },
+  { after: 'booth', say: 'It was Lull. On the night of the peace everybody put up a fence, and one had to stay outside and hold it, until after supper. You told them that they could let go, and opened it together.' },
+  { after: 'river', say: 'On the way home Tilda stood in front of a house by a river. She had a paper in her hand, and then the lamp went out. She is at home again, and so is everybody else.' },
+  { after: 'lamp', say: 'In your hall every world there is voted on whether to close all gates for good. They are open.' },
 ]
 
 /** What one is after, until something is behind one. The first that still holds counts. */
@@ -54,8 +62,11 @@ export const AIMS: { until: string; say: string }[] = [
   { until: 'shot', say: 'You have a portal gun. Shoot something. Not the kettle.' },
   { until: 'fed', say: 'Feed the machine under the tarpaulin: a line out, water, and power.' },
   { until: 'hall', say: 'Find out what the signs on Tilda’s blue glass say. The oldest paper that has them is the best place to ask.' },
-  { until: 'orange', say: 'Find all nine copies, back to the first one, and read what they say.' },
-  { until: 'concern', say: 'Get the nine originals onto one table.' },
+  { until: 'tower', say: 'There are eight more copies of the slip. Find out where.' },
+  { until: 'borrowed', say: 'One of the eight lies at the bottom of a harbor, and nobody has to be asked. Get it.' },
+  { until: 'hands', say: 'No two copies are alike, so somebody has copied it wrong. Look at number one. The others like visitors, if you have the time.' },
+  { until: 'orange', say: 'In the middle of every copy is a smudge that nobody could draw. Find out what it was.' },
+  { until: 'concern', say: 'Each of the nine is wrong somewhere else. Get all of them onto one table, on top of each other.' },
   { until: 'launch', say: 'Something is waiting to be picked up, on the moon. Get up there.' },
   { until: 'ship', say: 'Get the old ship home, and make it fly.' },
   { until: 'far', say: 'Whatever was left on the moon has been put away. Find out who else was up here.' },
@@ -69,8 +80,14 @@ export const AIMS: { until: string; say: string }[] = [
   { until: 'slow', say: 'The ship with the guards went on, and so did the child. Stay behind them.' },
   { until: 'edge', say: 'Take the long way, to the end of everything.' },
   { until: 'chair', say: 'Tilda is behind the fence, and no color you have goes there. Hear what the ones out there have to say about it.' },
+  { until: 'gold', say: 'One color is missing. The last page of Tilda’s notebook is a recipe for it.' },
+  { until: 'exo', say: 'You have gold for one door. Fly to the fence, and bring Tilda home.' },
+  { until: 'encore', say: 'Somebody up there can open the fence for everybody. It takes the whole song to get to them.' },
+  { until: 'booth', say: 'A ladder has come down. Go up, and see who it is.' },
+  { until: 'river', say: 'Home. Tilda has asked for one stop on the way.' },
+  { until: 'lamp', say: 'Everybody meets in your hall in Antarctica, and there is one item: to close every gate for good.' },
 ]
 export const soFar = (s: Pick<Story, 'done'>) => BEATS.filter((b) => past(s, b.after)).map((b) => b.say)
-/** Once there is nothing left to be after: what is still to come. */
-export const LAST = 'Tilda is past the edge, and one color is missing. That part is still being written.'
+/** Once there is nothing left to be after: nothing at all. */
+export const LAST = 'Nothing. The gates are open, and everybody is home. Go wherever you like.'
 export const aim = (s: Pick<Story, 'done'>) => AIMS.find((a) => !past(s, a.until))?.say ?? LAST

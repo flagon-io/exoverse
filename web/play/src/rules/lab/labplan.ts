@@ -120,7 +120,7 @@ export const REACH: Record<StationId, Point> = {
   gate: [0, 4.6], bench: [0, 6.6], store: [0, 4.6], machine: [0, 9.6], ring: [0, 9.6], taps: [0, 4.6], jar: [0, 3.8], finds: [0, 4.4], tank: [0, 5.6], screens: [0, 5], kettle: [0, 3.6], board: [0, 4],
 }
 const ASKED: [on: RegExp, at: StationId | DoorId][] = [
-  [/^(store|take)$/, 'store'], [/^(made|brew)(:|$)|^(bench:look|gun:take)$/, 'bench'], [/^(drained$|tarp(:|$)|still:)/, 'machine'], [/^(ring:.*|land:downstairs)$/, 'ring'],
+  [/^(store|take)$/, 'store'], [/^(made|brew)(:|$)|^(bench:look|gun:take)$/, 'bench'], [/^(drained$|tarp(:|$)|still:|gold:(look|night|fill)$)/, 'machine'], [/^gold:pour$/, 'taps'], [/^(ring:.*|land:downstairs)$/, 'ring'],
   [/^mother:/, 'mother'], [/^grow:/, 'greenhouse'], [/^mix:/, 'range'], [new RegExp(`^(${BEHIND.join('|')})$`), SEAT.id],
 ]
 /** Where in here one does what a step asks for, if it is in here. */

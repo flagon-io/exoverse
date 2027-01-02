@@ -17,6 +17,7 @@ const LIGHT: [sun: string, much: number, shade: string, much2: number, low: stri
   ['#fff3dc', 1.08, '#f3e2d2', 0.92, '#d9f0f5', '#4fa9e2', [0.1, 0.6, -0.8]], // a set with its lamps on
   ['#ffb070', 0.95, '#e08a68', 0.72, '#43307e', '#0b0f33', [0.2, 0.9, 0.3]], // the bar, last call
   ['#fff1cf', 1.12, '#f0dcc4', 0.88, '#d9f0f5', '#4fa9e2', [0.9, 0.5, 0.2]], // the bar, too early
+  ['#ffe6bc', 1.06, '#c79a92', 0.8, '#d8399a', '#2c1560', [-0.35, 0.8, 0.5]], // no hour at all: one lamp, high over the stage
 ]
 const color = (c: string, k = 1) => new T.Color(c).multiplyScalar(k)
 /** beat: how hard the last song hits right now. */
@@ -27,9 +28,10 @@ export const glow = (c: string, much = 1) => { const o = new T.Color(c).multiply
 export const pane = (u: number) => new T.Color(20 + u * 0.98, 0, 0)
 
 const HOUR = /* glsl */ `
-  uniform float hTime, hBeat; uniform vec3 hSun[8], hShade[8], hLow[8], hHigh[8], hFrom[8];
+  uniform float hTime, hBeat; uniform vec3 hSun[9], hShade[9], hLow[9], hHigh[9], hFrom[9];
   int hourAt(vec3 p) {
     if (abs(p.x) < 27.6 && p.z < -96.4 && p.z > -159.6 && p.y < 19.0) return p.x < 0.0 ? 6 : 7;
+    if (abs(p.x) < 13.0 && abs(p.z + 434.0) < 8.8 && p.y > 279.5 && p.y < 294.2) return 8;
     // the beach and the sea have one evening, however far one looks along them
     if (p.x > 366.0) return 2;
     if (p.z > 60.0) return p.z > 64.2 && p.z < 87.9 && abs(p.x) < 95.8 && p.y < 80.0 ? 5 : 4;

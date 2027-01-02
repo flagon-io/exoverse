@@ -72,7 +72,6 @@ type Story struct {
 	On      []string          `json:"on"`      // and what of it is on now
 	Ship    *Ship             `json:"ship"`    // nothing for one that has never been anywhere: it stands at home
 	Lore    map[string]int    `json:"lore"`    // what they have found out about everybody else, once they know that there is an everybody else
-	Evening []string          `json:"evening"` // what has happened of the last one: see evening.go
 	Green   int64             `json:"green"`   // when they first opened a green door, in seconds, or 0
 	Left    string            `json:"left"`    // what of theirs stands on the shelf Downstairs, for good
 	Seat    string            `json:"seat"`    // what is written on the chair on Fallow: "map", "blank", or nothing for whoever has yet to be asked
@@ -112,7 +111,7 @@ func New() Story {
 		Goods: Load{}, Tank: map[string]int{}, Stash: Load{}, Worn: map[string]Worn{}, Orders: Day{Done: []int{}}, Bowled: Day{Done: []int{}}, Season: Season{Spots: []string{}}, Spied: Spied{Spots: []string{}},
 		Garden: Grounds{}, Basket: map[string]int{}, Mother: Mother{Given: []string{}}, Hatch: map[string]Placed{}, Ideas: []string{}, Taps: map[string]Tap{},
 		Parcels: []Parcel{}, Things: map[string]int{}, Bag: map[string]int{}, Decor: []Decor{}, Bought: []string{}, On: []string{},
-		Lore: map[string]int{}, Evening: []string{}, Seen: []string{}, Tally: map[string]int{}, Won: map[string][]int64{},
+		Lore: map[string]int{}, Seen: []string{}, Tally: map[string]int{}, Won: map[string][]int64{},
 	}
 }
 
@@ -252,6 +251,16 @@ func (s Story) Open() (all []content.Quest) {
 	return all
 }
 
+// sudden is what begins without anybody having seen it coming: with its own first step, once it can.
+func (s Story) sudden(what string) (all []content.Quest) {
+	for _, q := range content.Get().Quests {
+		if _, begun := s.At[q.ID]; !begun && q.Hush && !q.Soon && s.Begun && !s.Past(q.ID) && slices.Contains(q.Steps[0].On, what) && !slices.ContainsFunc(q.After, func(id string) bool { return !s.Past(id) }) {
+			all = append(all, q)
+		}
+	}
+	return all
+}
+
 // thought says whether anybody would think of making a part yet.
 func (s Story) thought(p content.Part) bool {
 	return p.Quest == "" || s.Past(p.Quest) || slices.ContainsFunc(s.Open(), func(q content.Quest) bool { return q.ID == p.Quest })
@@ -358,7 +367,7 @@ func (o *Outcome) say(what string, many int) {
 	maps.Copy(at, s.At)
 	moved := false
 	var finished []content.Quest
-	for _, q := range before {
+	for _, q := range slices.Concat(before, s.sudden(what)) {
 		i, _ := s.StepOf(q)
 		if i < 0 || !slices.Contains(q.Steps[i].On, what) {
 			continue

@@ -21,7 +21,6 @@ import { ALL_BOUGHT, ALL_GEAR, ALL_STORES, boutiqueOf, GEAR_HERE, GRACE, OUT, SL
 import { ALL_ARTICLES, articleOf, ATONCE, BAG, OUT as SHOWN, SHOPS, STOCK, TRADING } from '../things/stock'
 import { BINS, DRAWERS, ERRANDS, PARTS, POCKETS, QUESTS, ROOM, START_CASH } from '../story/story'
 import { A_DAY, LAGS, PAYS, SEASONS } from '../season/calendar'
-import { AFTER, ENOUGH, EVENING, TONIGHT } from '../story/evening'
 import { ACTS } from '../story/episodes'
 import { LEARN } from '../lore/learnt'
 import { TOLD } from '../lore/tellers'
@@ -78,8 +77,6 @@ export const content = () => ({
   lore: LEARN,
   /** Who tells a comic, and after which quest each of its chapters. */
   tellers: TOLD,
-  /** The last evening: whether there is one yet, what has to have happened before each part of it, which quest comes before all of it, and how many places it takes. */
-  evening: { on: TONIGHT.on, hours: EVENING, after: AFTER, enough: ENOUGH },
   /** What one can achieve apart from the story, and what is written down for it. */
   achievements: achievements(),
   /** The numbers by which players are compared. */

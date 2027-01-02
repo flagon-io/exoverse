@@ -1,7 +1,8 @@
-/** What was held for somebody, and the paper for it. The paper has a back, and one day one thinks of looking at it: see rules/story/evening.ts. */
+/** What was held for somebody, and the paper for it. The paper has a back, and on the last evening one thinks of looking at it: see rules/story/kept.ts. */
 import { useState } from 'react'
-import { FORM, kept, OVERLEAF, TUNE } from '@/rules/story/evening'
-import { deed, useStory } from '@/state/story'
+import { kept } from '@/rules/story/kept'
+import { OVERLEAF, TUNE } from '@/rules/story/sameroom'
+import { useStory } from '@/state/story'
 
 /** How far up a note stands, by how high it is, on five lines that are 7 apart. */
 const STEPS = [196, 220, 246.9, 261.6, 293.7, 329.6, 349.2, 392, 440]
@@ -24,11 +25,10 @@ export function Kept() {
               <path d={[12, 19, 26, 33, 40].map((y) => `M2 ${y}H198`).join('')} />
               {TUNE.map((hz, i) => { const [x, y] = [18 + i * 20, 47 - STEPS.indexOf(hz) * 3.5]; return <g key={i}><ellipse cx={x} cy={y} rx={4.6} ry={3.4} transform={`rotate(-18 ${x} ${y})`} /><path d={y > 26 ? `M${x + 4.2} ${y}V${y - 20}` : `M${x - 4.2} ${y}V${y + 20}`} /></g> })}
             </svg>
-            {OVERLEAF.map((l) => <p key={l}>{l}</p>)}
-            <small>{FORM}</small>
+            <p>{OVERLEAF}</p>
           </blockquote>
         ) : <p>{k.say}</p>}
-        {k.turn && <button onClick={() => { turn(!over); if (!over) deed({ do: 'home', what: 'back' }) }}>{over ? 'Turn it back' : 'Turn it over'}</button>}
+        {k.back && <button onClick={() => turn(!over)}>{over ? 'Turn it back' : 'Turn it over'}</button>}
       </div>
     </li>
   ))

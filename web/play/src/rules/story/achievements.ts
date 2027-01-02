@@ -76,8 +76,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   // it only has one quest so far, and an achievement is never for one
   ...[chapter('Next door', 'Any other business', 'door', { title: 'On behalf of Earth' })].filter((a) => a.of.length > 1),
   chapter('On the side', 'Sidetracked', 'cup'),
-  { id: 'copies', name: 'Four opinions, one signature', say: 'See the business with the very old letter through', group: 'story', icon: 'story', of: quests('burglary', 'shadow', 'lenses', 'hall'), steps: [4], pays: [{ things: ['globe'] }], until: 'burglary' },
-  { id: 'errandtour', name: 'Around the world by closet', say: 'Do what the tour asks of you, in Paris, London, Stonehenge, Tokyo, Giza and Sydney', group: 'story', icon: 'earth', of: quests('tower', 'seconds', 'henge', 'copy', 'souvenir', 'orange'), steps: [3, 6], pays: [null, { title: 'Frequent stepper' }], until: 'tower' },
+  { id: 'copies', name: 'Four opinions, one signature', say: 'See the business with the very old slip of paper through', group: 'story', icon: 'story', of: quests('burglary', 'shadow', 'lenses', 'hall'), steps: [4], pays: [{ things: ['globe'] }], until: 'burglary' },
+  { id: 'errandtour', name: 'Around the world by closet', say: 'Go and see those who have a copy, though they have only written: in London, at Stonehenge, in Tokyo, Rome and Giza', group: 'story', icon: 'earth', of: quests('seconds', 'henge', 'copy', 'row', 'souvenir'), steps: [2, 5], pays: [null, { title: 'Frequent stepper' }], until: 'borrowed' },
   { id: 'caretaker', name: 'Caretaker of the moon', say: 'Fix the fender, finish the golf, dust the mirror, and be quiet on the far side', group: 'story', icon: 'moon', of: quests('tape', 'par', 'lost1', 'far'), steps: [2, 4], pays: [null, { things: ['rock'] }], until: 'tape' },
   { id: 'chapters', name: 'Page turner', say: 'Finish quests, any of them', group: 'story', icon: 'story', of: ['quests'], steps: [10, 25, 50, 69], pays: [null, { things: ['clock'] }, { title: 'Main character' }, { title: 'Nice' }] },
 

@@ -9,6 +9,7 @@ import type { Point } from '@/rules/home/plan'
 import { PLAIN } from '@/rules/people/looks'
 import { waitsFor } from '@/rules/people/voices'
 import { bureauSite } from '@/rules/places/bureau'
+import { SAME_ROOM } from '@/rules/story/sameroom'
 import { capitolSite } from '@/rules/places/capitol'
 import { LOST, open, past, stepOf } from '@/rules/story/story'
 import { hem, loft, stroke } from '@/engine/paint/clay'
@@ -33,6 +34,8 @@ export const toCapitol = (region: string, name: string, front = false) => { ente
 let entered = false
 /** Whether whoever comes to a capitol right now comes in by its front door. Only the first who asks is told. */
 export const byFront = () => { const yes = entered; entered = false; return yes }
+/** Into the hall in Antarctica, on the last evening. */
+export const toSameRoom = () => goes?.(SAME_ROOM, 'The same room', { kind: 'ink' })
 /** And under a gas station, by the number of the Bureau. stairs: down from the shop, and not by a blue door. */
 export const toBureau = (id: string, stairs = false) => { walked = stairs; goes?.(bureauSite(id), 'The Visitors’ Bureau', stairs ? { kind: 'hatch' } : undefined) }
 let walked = false

@@ -8,8 +8,9 @@ import { dice } from '@/rules/base/rough'
 import { made } from '@/engine/paint/finishes'
 import { still } from '@/scene/earth/land'
 import { earn, feat } from '@/state/purse'
-import { deed } from '@/state/story'
-import { TUNE } from '@/rules/story/evening'
+import { TUNE } from '@/rules/story/sameroom'
+import { wants } from '@/rules/story/story'
+import { did, story } from '@/state/story'
 import type { Corner, Solid } from '@/engine/paint/solid'
 import { bar, thing } from '@/scene/space/surface'
 import { type Around, pick, type Stage } from '@/game/places/towns'
@@ -127,9 +128,11 @@ export function* pit(s: Stage, { sound }: Around, p: Pile, signs: Sign[], live: 
     circle.visible = false
     loud = 3
     mood = hits >= 11 ? 1 : -1
-    if (hits >= 11) { earn('prize', hits * 8); feat('songs', 1); sound.chime(true); TUNE.forEach((hz, i) => s.later(0.8 + i * 0.5, () => sound.sing(hz / 2, i === 8 ? 4 : 1.2, 0.7))); deed({ do: 'home', what: 'song' }); say(`The whole sky hums it back to you, and stays on the last note. Coins fall out of somewhere  +$${hits * 8}`) } else { sound.thump(16); say(hits > 5 ? `It hums along, a little flat. Once more? (${hits} of ${MANY})` : `It folds its ears and looks at a cloud instead (${hits} of ${MANY})`) }
+    // the first time it is a duet, and it isn't about being good at it
+    if (hits >= 6 && wants(story(), 'song:sing')) { mood = 1; sound.chime(true); TUNE.slice(0, 7).forEach((hz, i) => s.later(0.8 + i * 0.5, () => { sound.sing(hz, 1.2, 0.5); sound.sing(hz / 2, 1.2, 0.7) })); feat('songs', 1); s.later(5.2, () => did('song:sing')); return }
+    if (hits >= 11) { earn('prize', hits * 8); feat('songs', 1); sound.chime(true); TUNE.forEach((hz, i) => s.later(0.8 + i * 0.5, () => sound.sing(hz / 2, i === 8 ? 4 : 1.2, 0.7))); say(`The whole sky hums it back to you, and stays on the last note. Coins fall out of somewhere  +$${hits * 8}`) } else { sound.thump(16); say(hits > 5 ? `It hums along, a little flat. Once more? (${hits} of ${MANY})` : `It folds its ears and looks at a cloud instead (${hits} of ${MANY})`) }
   })
-  s.act(0, Z + 9.6, 5, () => (song ? 'E on every beat: when the ring meets the other' : 'E: sing for them'), () => {
+  s.act(0, Z + 9.6, 5, () => (wants(story(), 'song:back') ? '' : song ? 'E on every beat: when the ring meets the other' : 'E: sing for them'), () => {
     if (!song) { song = { time: -BEAT * 2, hits: 0, last: -9, heard: -9 }; circle.visible = true; mood = 0; loud = 1.6; return say('Everybody goes quiet. The big one turns an ear') }
     const at = song.time / BEAT
     const beat = Math.round(at)
@@ -151,17 +154,17 @@ export function* pit(s: Stage, { sound }: Around, p: Pile, signs: Sign[], live: 
   for (const k of [-1, 1]) for (let i = 0; i < 22; i++) { const j = Math.floor(roll() * 7); fans.push({ i: live.add(looks[7 + Math.floor(roll() * 19)].p), x: k * (120 + j * 4.4), y: 2 + j * 2.1, z: -376 + roll() * 92, face: (k * Math.PI) / 2 - k * 0.5, lag: roll(), tall: 5 }) }
   s.turns.push((_, t) => { for (const f of fans) { const up = song ? hop * (1 - f.lag * 0.4) : Math.max(0, Math.sin(t * 5 + f.lag * 2.4)) ** 3 * 0.7; live.set(f.i, f.x, f.y + up * (f.tall > 10 ? 0.5 : 1.1), f.z, f.face + Math.sin(t * 0.8 + f.lag * 9) * 0.1, 1, 0.5 + 0.5 * Math.sin(t * 5 + f.lag * 2.4), 0, Math.sin(t * 2.5 + f.lag * 3) * 0.06) } })
   for (const f of fans) if (f.y === 0) s.wall(f.x, f.z, f.tall > 10 ? 6 : 1.8, f.tall > 10 ? 6 : 1.8, f.tall)
-  booth(p, signs)
+  booth(s.root, p, signs)
 }
 /** The one window with no hour in it at all. Nobody goes up there, and somebody is always in. */
-function booth(p: Pile, signs: Sign[]) {
+function booth(root: T.Object3D, p: Pile, signs: Sign[]) {
   const [y, z] = [SHOW.arch.y + SHOW.arch.r + 22, SHOW.arch.z + 4]
+  // white from below, with somebody in it, and nothing at all for whoever looks out
+  for (const [c, g] of [['#fbf8ff', new T.PlaneGeometry(25, 8.6).translate(0, y + 8.7, z + 9.1)], ['#15121f', new T.CircleGeometry(1.2, 20).translate(7, y + 7.4, z + 9.4)], ['#15121f', new T.PlaneGeometry(3.6, 2.4).translate(7, y + 5.6, z + 9.4)]] as const) { const o = new T.Mesh(g, still(new T.MeshBasicMaterial({ color: c, fog: false }))); o.raycast = () => {}; root.add(o) }
   p.put((q) => {
     const [white, black] = ['#fbf8ff', '#15121f'].map((c) => glow(c, 1))
-    box(q, -13, y, z - 9, 26, 15, 18, black); box(q, -14, y + 15, z - 10, 28, 1.6, 20, white); box(q, -14, y - 1.6, z - 10, 28, 1.6, 20, white)
-    sheet(q, -11, y + 4.4, z + 9.1, 22, 7, white); for (const x of [-4, 4]) box(q, x - 0.4, y + 4.4, z + 9, 0.8, 7, 0.4, black)
-    // whoever it is
-    orb(q, 7, y + 7.4, z + 9.3, 1.2, black, 10, 1); sheet(q, 5.2, y + 4.4, z + 9.4, 3.6, 2.4, black)
+    box(q, -13, y, z - 9, 26, 15, 0.5, black); for (const k of [-13, 12.5]) box(q, k, y, z - 9, 0.5, 15, 18, black); box(q, -13, y, z + 8.5, 26, 4.4, 0.5, black); box(q, -13, y + 13, z + 8.5, 26, 2, 0.5, black); box(q, -14, y + 15, z - 10, 28, 1.6, 20, white); box(q, -14, y - 1.6, z - 10, 28, 1.6, 20, white)
+    for (const x of [-4, 4]) box(q, x - 0.3, y + 4.4, z + 8.8, 0.6, 8.6, 0.4, black)
     for (const k of [-1, 1]) { bar(q, [k * 12, y - 1, z], [k * 30, y - 26, z - 4], 1, white); bar(q, [k * 12, y + 16, z], [k * 12, y + 34, z], 0.5, white) }
     for (let i = 0; i < 5; i++) { const x = -10 + i * 5; q.add(new T.CylinderGeometry(1.2, 1.7, 3, 10).rotateX(0.9).translate(x, y - 3, z + 9), black, 40); q.add(new T.CircleGeometry(1.5, 12).rotateX(0.9).translate(x, y - 4.1, z + 10.4), white, 90) }
   })

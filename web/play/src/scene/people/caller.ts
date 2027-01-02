@@ -1,6 +1,6 @@
-/** Somebody at one's own front door, on one morning and never again: see rules/story/evening.ts. They knock, wait, say what they have practiced, and walk home. */
+/** Somebody at one's own front door, on one morning and never again: see `neighbors` in rules/story/sameroom.ts. They knock, wait, say what they have practiced, and walk home. */
 import * as T from 'three'
-import { due, been } from '@/rules/story/evening'
+import { past } from '@/rules/story/story'
 import { turned } from '@/rules/home/house'
 import type { Point } from '@/rules/home/plan'
 import { walkable } from '@/rules/earth/roads'
@@ -11,7 +11,7 @@ import { note } from '@/state/game'
 import type { stepOf } from '@/game/work/doorstep'
 import type { Neighborhood } from '@/scene/earth/neighborhood'
 import type { startSound } from '@/engine/sound/sound'
-import { deed, speak, story } from '@/state/story'
+import { did, speak, story } from '@/state/story'
 import { NELLA, walking } from '@/scene/kit/coats'
 import { posed, type Troupe, troupe } from '@/scene/kit/kit'
 
@@ -59,7 +59,7 @@ export function startCaller(root: T.Object3D, sound: ReturnType<typeof startSoun
       if (code !== 'KeyE' || !aim || !who || who.said) return false
       who.said = true
       sound.mumble(false)
-      deed({ do: 'home', what: 'visit' })
+      did('neighbors:morning')
       speak('Somebody with gloves and a list', ['Good day. We are from next door.', 'I practiced that.'], () => note('There is one name on the list. It gets a tick', 'door'))
       return true
     },
@@ -71,7 +71,7 @@ export function startCaller(root: T.Object3D, sound: ReturnType<typeof startSoun
         if ((wait -= seconds) > 0) return
         wait = 3
         const now = hourHere()
-        if (now < MORNING[0] || now >= MORNING[1] || !due(story(), 'visit') || been(story(), 'visit')) return
+        if (now < MORNING[0] || now >= MORNING[1] || !past(story(), 'lamp') || past(story(), 'neighbors')) return
         const at = step()
         const far = Math.hypot(at.x - eyes.x, at.z - eyes.z)
         // nobody comes out of nowhere: not next to somebody, and not in front of their eyes

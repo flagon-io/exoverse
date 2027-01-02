@@ -11,7 +11,7 @@ import { ON_PACK, spent } from '@/rules/things/pack'
 import { note, press, setHud, useHud } from '@/state/game'
 import { Icon, type Picture, Sticker } from '@/ui/icons'
 import { usePurse } from '@/state/purse'
-import { deed, did, stow, useStory } from '@/state/story'
+import { calmed, deed, did, stow, useStory } from '@/state/story'
 import { useFirst } from '@/state/track'
 import { wayTo } from '@/rules/space/range'
 import { ALL_FLUIDS, BLUE, FLUIDS, noPortal, TANK } from '@/rules/things/fluids'
@@ -203,8 +203,11 @@ export function TitleCard({ wait }: { wait: boolean }) {
     set(at)
     if (at > was) show(at)
   }
-  useEffect(() => { if (!card || wait) return; const t = setTimeout(() => show(null), rough(card) && !rough(card - 1) ? 9000 : 5200); return () => clearTimeout(t) }, [card, wait])
-  if (!card || wait) return null
+  // what has just ended may still have something to look at, which says so a moment later
+  const [up, lift] = useState<number | null>(null)
+  useEffect(() => { if (!card || up === card) return; const t = setInterval(() => { if (!calmed()) lift(card) }, 500); return () => clearInterval(t) }, [card, up])
+  useEffect(() => { if (!card || wait || up !== card) return; const t = setTimeout(() => show(null), rough(card) && !rough(card - 1) ? 9000 : 5200); return () => clearTimeout(t) }, [card, wait, up])
+  if (!card || wait || up !== card) return null
   return <div className={rough(card) && !rough(card - 1) ? 'titlecard long' : 'titlecard'} role="status" key={card}><small>Episode {card}</small><b>{EPISODES[card - 1].name}</b><span>{EPISODES[card - 1].say}</span>{rough(card) && <em>{rough(card - 1) ? 'Still being worked on' : 'That was chapter one. From here on it is still being worked on, so expect a few rough edges'}</em>}</div>
 }
 

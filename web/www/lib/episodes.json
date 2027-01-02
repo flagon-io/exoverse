@@ -76,6 +76,10 @@
     "say": "It was only meant to be there for a while. Who isn’t?"
    },
    {
+    "name": "The bottom of the harbor",
+    "say": "They always gave back a lovely copy."
+   },
+   {
     "name": "Two stolen seconds",
     "say": "Somebody has been at the clock."
    },
@@ -90,11 +94,6 @@
    {
     "name": "The souvenir",
     "say": "Some things are not for taking home."
-   },
-   {
-    "name": "The first name",
-    "say": "It is not a king. It is somebody who counted.",
-    "soon": true
    },
    {
     "name": "Hands",
@@ -345,8 +344,7 @@
    },
    {
     "name": "Do not descale",
-    "say": "There is a note on the machine, in your own handwriting. You have never written it.",
-    "soon": true
+    "say": "There is a note on the machine, in your own handwriting. You have never written it."
    }
   ]
  },
@@ -356,23 +354,19 @@
   "episodes": [
    {
     "name": "Allhours",
-    "say": "It is on no chart. That is how you know you are there.",
-    "soon": true
+    "say": "It is on no chart. That is how you know you are there."
    },
    {
     "name": "Everybody knows this one",
-    "say": "One song, a whole city, and nobody who goes home.",
-    "soon": true
+    "say": "One song, a whole city, and nobody who goes home."
    },
    {
     "name": "After you",
-    "say": "It is only polite.",
-    "soon": true
+    "say": "It is only polite."
    },
    {
     "name": "The same room",
-    "say": "More chairs this time.",
-    "soon": true
+    "say": "More chairs this time."
    }
   ]
  },

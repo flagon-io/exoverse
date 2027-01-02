@@ -264,8 +264,8 @@ export function startTaken({ root, hood, paper, sound, kerb, others: along, fenc
         nod.time += seconds
         // hardly to be seen, and meant to be
         const k = Math.sin(nod.time * 5.4) * 0.3 * Math.max(0, 1 - nod.time / 1.9)
-        if (nod.way === 'no') her.on.p.head.rotation.y += k
-        else her.on.p.head.rotation.x += Math.abs(k) * -0.9
+        if (nod.way === 'no') her.on.p.neck.rotation.y += k
+        else her.on.p.neck.rotation.x += Math.abs(k) * -0.9
         if (nod.time > 1.9) nod = null
       }
       her.arm?.tick(gun === 'hers' ? HERS : undefined, seconds, pace, -0.75)

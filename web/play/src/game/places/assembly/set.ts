@@ -7,9 +7,10 @@ import * as T from 'three'
 import { against, ASIDES, BENCH, BENCH_ASKS, BOARD, BUILD, chairs, CHANNELS, DELEGATES, fits, NOES, type Pick3, PROMISE, seated, SIGN, SIGNING, TOGETHER, TOO_EARLY, TWELVE } from '@/rules/story/assembly'
 import { ARRIVE, CRATES, COUNT, DECK, doorOf, DRIFT, EMPTY, gapAt, type Gaps, GIVEN, goesInto, HOME, laid, lies, nextTo, NONE, onThree, penguinAt, placeAt, type Places, ROUND, route, slides, SNOWS, SPOTS, standing, TABLE, type Wall, WALLS, wallSolids, WIDE, wind } from '@/rules/places/hall'
 import { turned } from '@/rules/home/house'
+import { smudge } from '@/rules/places/cave'
 import { PLAIN } from '@/rules/people/looks'
 import type { Point } from '@/rules/home/plan'
-import { open as underWay, past, stepOf } from '@/rules/story/story'
+import { open as underWay, past, stepOf, wants } from '@/rules/story/story'
 import { addGround, type Bare, dropLot, moveLot } from '@/rules/play/walk'
 import { GUS } from '@/scene/people/cast'
 import { daylight, hourHere } from '@/scene/light/daylight'
@@ -22,12 +23,15 @@ import { buildPerson, type Person } from '@/scene/people/person'
 import { load, save } from '@/engine/base/storage'
 import { ask, did, speak, story } from '@/state/story'
 import { bar, scrap, thing } from '@/scene/space/surface'
+import { toSameRoom } from '@/game/places/bureaus'
 import { lit } from '@/game/places/towns'
+import { Pile } from '@/scene/kit/kit'
 import { timeOf } from '@/game/moments'
 import { closeTo, COMES, comesTo, gloveAt, SECONDS as FILM, SPEAKS } from '@/rules/story/channeltwelve'
 import { cue } from './cue'
 import { NINE } from './nine'
 import { aurora, booth, box, cable, cup, fire, folding, GLOW, heater, headset, kettle, lampOnTable, paint, pebble, penguin, piece, roof, screw, sheet, shovel, sled, snowball, stove, wall, weld } from './parts'
+import { covered, curtain, SHIPS, ships } from './parked'
 import { EDGE, floorOf, PALE, PINE, RUST } from './site'
 import { CARD, tally, wordBoard } from './wordboard'
 
@@ -55,6 +59,9 @@ type Actor = { id: string; name: string; p: Person; tall: number; x: number; z: 
 type Goal = { x: number; z: number; yaw: number | null; sits: boolean; /** Whoever talks to them stands somewhere else than it seems. */ stays?: boolean }
 type Pose = { at: T.Vector3; q: T.Quaternion }
 let made = 0
+
+/** Where the gate under the sheet stands. */
+const SHEETED: Point = [-30, 24]
 
 export function assemblySet(): Set {
   const id = `hall ${++made}`
@@ -132,6 +139,11 @@ export function assemblySet(): Set {
   const phones = headset()
   root.add(phones.root)
   const sledge = add(sled(), SPOTS.sled[0], 0.1, SPOTS.sled[1], 0.9)
+  // on the last evening everybody has come by ship, and the Office has brought its gate
+  const parked = add(new T.Group())
+  new Pile().put(ships()).build(parked)
+  const gate_ = add(covered(), SHEETED[0], 0.05, SHEETED[1], facing(SHEETED[0], SHEETED[1], ARRIVE.land) + PI)
+  const drape = add(curtain())
   const person = (key: string, name: string, role: Parameters<typeof buildPerson>[1], tall: number): Actor => { const p = buildPerson('#fff6e2', role, undefined, undefined, { thrifty: true }); root.add(p.root); return { id: key, name, p, tall, x: 0, z: 0, yaw: 0, way: [], to: '', sits: 0, talks: 0, said: 0 } }
   const nine = DELEGATES.map((d) => person(d.id, d.name, NINE[d.id], NINE[d.id].looks.tall ?? 5.8))
   const gus = person('gus', 'Gus', GUS, GUS.looks.tall ?? 5.8)
@@ -220,6 +232,8 @@ export function assemblySet(): Set {
   const solid = (name: string, all: Bare[] | null, h: Here) => { const n = `${id} ${name}`; if (all?.length) { addGround(n, all, h.spot); lots.add(n) } else if (lots.delete(n)) dropLot(n) }
   const post = (x: number, z: number, r: number, low: number, high: number): Bare => ({ kind: 'wall', outline: Array.from({ length: 10 }, (_, i): Point => [x + cos((i / 10) * PI * 2) * r, z + sin((i / 10) * PI * 2) * r]), low, high })
   const now = () => { const s = story(); if (past(s, 'concern')) return { i: OVER, now: 0 }; const q = underWay(s).find((o) => o.id === 'concern'); if (!q) return { i: -1, now: 0 }; const a = stepOf(s, q); return { i: a.i, now: a.now } }
+  /** Whether everybody has come, for the last time: from then on the hall is somewhere else, and larger. */
+  const tonight = () => past(story(), 'lamp') || (story().at.lamp?.length ?? 0) > 0
   const has = (what: string) => at.i > BUILDS || built.includes(what)
   const whole = () => gaps.every(Boolean) && !goes.size
   const actor = (key: string) => nine.find((a) => a.id === key)!
@@ -344,18 +358,23 @@ export function assemblySet(): Set {
     // ten chairs, and nine people
     cell(11, at.i > UNFOLDS, () => { ring(0, 0, 24); for (let i = 0; i < 10; i++) { const b = (i / 10) * PI * 2; const [x, y] = [sin(b) * 44, -cos(b) * 44]; p.strokeRect(x - 7, y - 7, 14, 14); if (i) ring(x, y, 4, '#2a2438') } })
   })
-  const drawPile = (n: number) => originals.draw(`${n}`, (p, w, hh, font) => {
+  const drawPile = (n: number) => originals.draw(`${n}`, (p, w, hh) => {
     p.fillStyle = '#ffe9b8'; p.fillRect(0, 0, w, hh)
     p.strokeStyle = '#d9b98a'; p.lineWidth = 2
     for (let i = 0; i < n; i++) { p.save(); p.translate(w / 2, hh / 2); p.rotate((i - 4) * 0.012); p.strokeRect(-w * 0.47, -hh * 0.46, w * 0.94, hh * 0.92); p.restore() }
-    // what is on each of them is only a smudge: a ninth of the strokes, here and there
-    p.beginPath()
-    const [nx, ny] = [36, 14]
-    for (let x = 0; x < nx; x++) for (let y = 0; y < ny; y++) if ((x * 5 + y * 7 + ((x * y) % 4)) % 9 < n) p.rect((x * w) / nx, (y * hh) / ny, w / nx + 0.6, hh / ny + 0.6)
-    p.save(); p.clip()
-    p.fillStyle = '#4a2f1e'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.font = `800 ${hh * 0.25}px ${font}`
-    ;['PLEASE CALL', 'FOR IT HERE'].forEach((t, i) => p.fillText(t, w / 2, hh * (0.36 + i * 0.3), w * 0.9))
-    p.restore()
+    // each of them is pale, and wrong somewhere. What they agree on gets dark, and the mistakes stay as pale as one sheet
+    p.strokeStyle = '#4a2f1e'; p.lineCap = p.lineJoin = 'round'
+    const tall = hh * 0.59
+    for (let i = 0; i < n; i++) {
+      p.globalAlpha = 0.17
+      p.fillStyle = '#8f8c98'; p.beginPath(); p.arc(w / 2, hh / 2 - 0.32 * tall, 0.36 * tall, 0, PI * 2); p.fill()
+      for (const { line, thick } of smudge(i)) {
+        p.lineWidth = thick * tall * 1.5; p.beginPath()
+        line.forEach(([x, y], k) => p[k ? 'lineTo' : 'moveTo'](w / 2 + x * tall * 1.42 * (y > -0.35 ? 0.704 : 1), hh / 2 - y * tall))
+        p.stroke()
+      }
+    }
+    p.globalAlpha = 1
   })
   const drawMinutes = () => minutes.draw(`${at.i > SIGNS}`, (p, w, hh, font) => {
     p.fillStyle = '#fff6e2'; p.fillRect(0, 0, w, hh)
@@ -432,6 +451,7 @@ export function assemblySet(): Set {
       }
     } else if (kind === 'bench') { gus.talks = 8; speak('Gus', BENCH.slice(0, -1), () => asks(BENCH.at(-1)!)) }
     else if (kind === 'sign') signs()
+    else if (kind === 'tonight') { if (wants(story(), 'lamp:in')) did('lamp:in'); s.door(); toSameRoom() }
     else return false
     return true
   }
@@ -516,6 +536,11 @@ export function assemblySet(): Set {
       if (news) solid('walls', wallSolids(gaps).map((s) => ({ kind: 'wall' as const, ...s })), h)
       if (first) solid('things', [post(SPOTS.heater[0], SPOTS.heater[1], 1.4, DECK, 3.6), post(SPOTS.stove[0], SPOTS.stove[1], 1.4, DECK, 3.4), post(hx, hz, 2.3, DECK, 8), post(-3.2, -10.6, 1.3, DECK, 3)], h)
       if (first || (at.i >= WORDS) !== lots.has(`${id} board`)) solid('board', at.i >= WORDS ? [post(bx, bz, 1.5, DECK, 7)] : null, h)
+      // on the last evening what is behind the door is a place of its own: game/places/sameroom.ts
+      const late = tonight()
+      if (first || late !== lots.has(`${id} tonight`)) solid('tonight', late ? [post(sin(doorOf(gaps)) * ROUND, cos(doorOf(gaps)) * ROUND, 2.6, 0, 8), post(SHEETED[0], SHEETED[1], 4.4, 0, 13), ...SHIPS.map(([x, z, r]) => post(x, z, r * 0.7, 0, r))] : null, h)
+      parked.visible = gate_.visible = drape.visible = late
+      if (late) { const g = doorOf(gaps); drape.position.set(sin(g) * (ROUND - 0.3), DECK, cos(g) * (ROUND - 0.3)); drape.rotation.y = g }
       if (first || (at.i >= PLACES) !== lots.has(`${id} table`)) solid('table', at.i >= PLACES ? [post(0, 0, 4.2, DECK, TABLE.high)] : null, h)
       if (holds && !inside(m)) h.ride(0, turned(0, 0, h.spot.turn, [blow.x * seconds, blow.z * seconds]))
 
@@ -527,7 +552,7 @@ export function assemblySet(): Set {
       const day = daylight()
       warm += ((up > 0.9 ? 0.12 + 0.5 * day.dark : 0.03) - warm) * (first ? 1 : 1 - exp(-2 * seconds))
       warmth(warm)
-      const lamps = up > 0.9 && (day.dark > 0.25 || at.i >= BENCHES)
+      const lamps = up > 0.9 && (day.dark > 0.25 || at.i >= BENCHES || tonight())
       GLOW.color.set(lamps ? '#ffd68a' : '#cfe4ee')
       // from inside one still sees out
       GLOW.opacity = lamps && !inside(m) ? 0.92 : 0.22
@@ -553,7 +578,7 @@ export function assemblySet(): Set {
       // ---------- everybody
       const cord = hot && !free
       nine.forEach((a, i) => {
-        a.p.root.visible = at.i >= 0
+        a.p.root.visible = at.i >= 0 && !tonight()
         const y = acts(a, goal(a, m), h, seconds)
         const seat = places.indexOf(a.id)
         const there = seat >= 0 && (!a.way.length || at.i >= WAITS)
@@ -657,7 +682,7 @@ export function assemblySet(): Set {
         const k = lay ? (lay.t - i * 0.5) / 0.9 : -1
         f.visible = k > 0 && k < 1
         if (!f.visible) return
-        f.position.set(nine[i].x, TOP + 0.9, nine[i].z).lerp(V(0, TABLE.high + 1.6, 0), ease(k)); f.position.y += sin(k * PI) * 0.8
+        f.position.set(nine[i].x, TOP + 0.9, nine[i].z).lerp(V(0, TABLE.high + 0.95, 0), ease(k)); f.position.y += sin(k * PI) * 0.35
         f.rotation.set(-PI / 2 + 0.6 * k, lay!.yaw, 0, 'YXZ')
       })
       const gate = doorOf(gaps)
@@ -756,12 +781,13 @@ export function assemblySet(): Set {
           if (at.i === WAITS && !wait.sits && wait.t < GIVEN) put('sit', 'A crate', 'E to sit down, and wait', CRATE)
           if (at.i === UNFOLDS && !part) put('part', 'One part that is left over', 'E to see what it is', SPOTS.left)
           if (at.i === WORDS) for (const g of [0, 1, 2]) { const x = (g - 1) * CARD; const t = easel.rotation.y; put(`word:${g}`, tally(NOES, pick, 9), tally(NOES, pick, 9), [bx + cos(t) * x, bz - sin(t) * x]) }
-          if (at.i === LIGHTS && !lay && off < 13) put('light', 'The lamp in the middle', 'E to ask for the nine originals', near(3))
+          if (at.i === LIGHTS && !lay && off < 13) put('light', 'The lamp in the middle', 'E to ask for all nine', near(3))
           if (at.i === DIALS && twelve === null) { if (channel < 0) put('dial', 'A headset for the interpreter', 'E to put it on', [phones.root.position.x, phones.root.position.z]); else put('dial', `Channel ${channel + 1} of ${CHANNELS.length}`, 'E for the next one', ahead(2)) }
           if (at.i === BENCHES) put('bench', 'A crate next to Gus', 'E to sit down', SPOTS.bench)
+          if (tonight()) put('tonight', 'The door of the hall', 'E to go in', [sin(doorOf(gaps)) * (ROUND + 1.6), cos(doorOf(gaps)) * (ROUND + 1.6)])
           if (at.i === SIGNS) put('sign', 'One sentence, in writing', 'E to hear what Giza has written', [sin(EMPTY_SEAT) * 3.4, cos(EMPTY_SEAT) * 3.4])
           // and somebody to talk to, unless there is something else to do just there
-          if (!busy && !count && !(at.i === UNFOLDS && !part) && ![WORDS, DIALS, SIGNS].includes(at.i)) for (const a of nine) if (hypot(a.x - m.x, a.z - m.z) < 8 && a.id !== shows && !(shows && places.includes(a.id))) put(`who:${a.id}`, a.name, at.i === PLACES && !places.includes(a.id) ? 'E to ask them along' : 'E to talk', [a.x, a.z])
+          if (!busy && !count && !(at.i === UNFOLDS && !part) && ![WORDS, DIALS, SIGNS].includes(at.i) && !tonight()) for (const a of nine) if (hypot(a.x - m.x, a.z - m.z) < 8 && a.id !== shows && !(shows && places.includes(a.id))) put(`who:${a.id}`, a.name, at.i === PLACES && !places.includes(a.id) ? 'E to ask them along' : 'E to talk', [a.x, a.z])
         }
       }
       first = false

@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import { useHud } from '@/state/game'
 import { covered, travelling } from '@/game/portal'
-import { speakUp, useStory } from '@/state/story'
+import { calmed, speakUp, useStory } from '@/state/story'
 
 export function Voices() {
   const s = useStory()
@@ -12,7 +12,7 @@ export function Voices() {
   useEffect(() => {
     if (!free) return
     // what one has just done is said first
-    const t = setTimeout(function look() { if (travelling() || covered()) return void (again = setTimeout(look, 700)); speakUp() }, 2200)
+    const t = setTimeout(function look() { if (travelling() || covered() || calmed()) return void (again = setTimeout(look, 700)); speakUp() }, 2200)
     let again: ReturnType<typeof setTimeout> | undefined
     return () => { clearTimeout(t); clearTimeout(again) }
   }, [s, free])

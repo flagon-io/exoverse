@@ -18,6 +18,7 @@ import { type Around, lit } from '@/game/places/towns'
 import { fill, glass } from '@/state/palette'
 import { letGo, setHud } from '@/state/game'
 import { story } from '@/state/story'
+import { pouring, startPour } from './gold'
 import { along, ease, lamp, noise, paint, run, seat } from './labkit'
 
 const [NAVY, DEEP, INK, BRASS, CREAM, STEEL, DRY] = ['#3a4478', '#262c52', '#1d1a2e', '#e0a549', '#f1e6cf', '#aeb9c9', '#4a5380'].map(paint)
@@ -129,6 +130,9 @@ export function buildTubes({ sound, eyes, root, hidden, bank, ring, say, alive }
     const off = all.map((o) => Math.abs(o - (at < all[0] - 1.6 || at > all[6] + 1.6 ? u : at)))
     return off.indexOf(Math.min(...off))
   }
+  // while gold is on, the machine drinks from them: up out of the tubes, along the pipe over them, and into its top
+  const UP = TUBES.map(({ u }): Corner[] => [world(u, TUBE.to, TUBE.z), world(u, OVER, TUBE.z), ...high[0], ...high[1], [high[1][1][0], HEAD.y, headZ], [headX, HEAD.y, headZ]])
+  let cooks: ReturnType<typeof startPour> | null = null
   const name = (i: number) => SHADES[TUBES[i].of].name.toLowerCase()
   const have = (i: number) => alive() && hasDrop(story(), TUBES[i].of)
   /** The one that is looked at, and for how much longer that counts: whoever asks for the hint doesn't do so in every frame. */
@@ -137,6 +141,7 @@ export function buildTubes({ sound, eyes, root, hidden, bank, ring, say, alive }
     hint(): string {
       const i = (seen = looked())
       still_ = 0.4
+      if (cooks) return i === 6 ? 'Empty. All six have somewhere else to be' : cooks.hint(TUBES[i].of)
       if (i === 6) return 'E: see what it is, and fill your gun with it'
       if (!alive()) return 'A row of taps, and nothing in the tubes. The machine isn’t running'
       if (!have(i)) return 'An empty tube'
@@ -144,6 +149,7 @@ export function buildTubes({ sound, eyes, root, hidden, bank, ring, say, alive }
     },
     press() {
       const i = looked()
+      if (cooks) return i === 6 ? sound.tock(0.3) : cooks.press(TUBES[i].of)
       if (i === 6) return sound.click(), letGo(), void setHud({ over: 'taps' })
       if (!have(i)) return sound.tock(0.3), say(alive() ? 'It turns, and nothing comes. There is nothing in its tube' : 'It turns, and nothing comes. The machine isn’t running')
       const { of } = TUBES[i]
@@ -154,27 +160,31 @@ export function buildTubes({ sound, eyes, root, hidden, bank, ring, say, alive }
       if (on && !runs(story(), [of])) say('It runs as far as the gap in the ring, and stops there')
     },
     tick(dt: number, time: number) {
+      if (pouring() !== !!cooks) { cooks = cooks ? null : startPour(sound); if (cooks) fill([]) }
+      cooks?.tick(dt, time, seen >= 0 && seen < 6 ? TUBES[seen].of : null)
       const open = glass()
       tubes.forEach((o, i) => {
         const full = have(i)
-        const flows = full && open.includes(o.of)
+        const own_ = cooks?.of(o.of)
+        const flows = own_ ? own_.open : full && open.includes(o.of)
         // one that is there already is full when one comes in. One that was only just made fills up in front of one's eyes
         const want = full ? (flows ? 0.8 : 0.93) : 0
-        o.high = o.high < 0 ? want : ease(o.high, want, want > o.high + 0.2 ? 0.7 : 1.6, dt)
+        o.high = own_ ? own_.high : o.high < 0 ? want : ease(o.high, want, want > o.high + 0.2 ? 0.7 : 1.6, dt)
         const high = o.high * (TUBE.to - TUBE.from)
         o.wet.visible = o.top.visible = high > 0.05
         o.wet.scale.y = Math.max(0.001, high)
         o.top.position.set(o.u, TUBE.from + high + Math.sin(time * 1.6 + i) * 0.04, TUBE.z)
-        o.on.visible = flows
-        o.off.visible = !flows
-        o.beads.forEach((b, n) => { b.visible = flows; if (flows) along(WAY[i], (time * 0.45 + n / 2) % 1, b.position) })
+        o.on.visible = flows && !own_
+        o.off.visible = !o.on.visible
+        o.beads.forEach((b, n) => { b.visible = flows; if (flows) along(own_ ? UP[i] : WAY[i], (time * 0.45 + n / 2) % 1, b.position) })
         o.air.forEach((b, n) => { const k = (time * (flows ? 0.34 : 0.07) + noise(i * 5 + n)) % 1; b.visible = o.high > 0.5; b.position.set(o.u + Math.sin(n * 2.4 + time * 0.7) * 0.3, TUBE.from + 0.3 + k * (high - 0.5), TUBE.z + 0.55) })
         o.tap.rotation.x = ease(o.tap.rotation.x, flows ? 0.95 : -0.18, 9, dt)
         o.tap.scale.setScalar(ease(o.tap.scale.x, seen === i ? 1.12 : 1, 12, dt))
         o.mine.visible = full
         o.plain.visible = !full
-        o.light.visible = flows
-        o.dark.visible = !flows
+        // while it cooks the lamp says that there is enough of it, and not that it runs
+        o.light.visible = own_ ? cooks!.good(o.of) : flows
+        o.dark.visible = !o.light.visible
       })
       if ((still_ -= dt) < 0) seen = -1
       const all = alive() ? mixes(story(), open.filter((d) => hasDrop(story(), d))) : null

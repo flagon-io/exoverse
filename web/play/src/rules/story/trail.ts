@@ -1,8 +1,8 @@
 /**
- * The rest of the trail of the nine copies: the places that hold a copy, and are not made yet. Everybody who was ever the center of the
- * world was sure to have the original, and each of them had it from somebody older. What it says, and what every one of them got wrong, is
- * in docs/progression.md, under "Nine copies". Only the quests: a stop for each comes with the place, and then its switch in BUILT is turned
- * on (journey.ts). Until then the copy comes by mail.
+ * The rest of the trail of the nine copies: the holders who have a quest of their own here, the one under water and the one in the cave first.
+ * Everybody who was ever the center of the world was sure to have the original, and all eight were copied from number one. What it says, and
+ * what every one of them took it for, is in docs/progression.md, under "Nine copies". Only the quests: a stop for each comes with the place, and
+ * then its switch in BUILT is turned on (journey.ts). Until then its holder has only written (mail.ts).
  */
 import type { Quest, Story } from './story'
 
@@ -14,14 +14,13 @@ const LONDON = 'The clerk in London'
 export const holders = (from: string): Record<'charter' | 'opening' | 'knots' | 'borrowed' | 'receipt' | 'hands', Quest> => ({
   charter: { id: 'charter', chapter: 'Two stolen seconds', name: 'A quiet word', from: LONDON,
     say: 'The best of the four letters of 1215 that are left lies in Salisbury, in a room with eight sides. It is evening, there is a choir, and one does not walk through a choir.',
-    hello: ['There you are. You are after the letter from 1215. There are four left, and Salisbury has the one that one can still read.', 'There is a rehearsal this evening. One only moves while they sing. When they breathe, one stands still. We are not animals.'],
     steps: [
       { say: 'Take the tour to Salisbury', on: ['visit:salisbury'], then: 'It has the tallest spire in the country, 404 feet of it. Nobody mentions that. They wait until you do' },
       { say: 'Cross the nave to the cloister. Walk while they sing, and stand still when they breathe', on: ['charter:cross'], then: 'The last note goes up into the roof, and takes its time coming down' },
       { say: 'Find the letter, in the room with eight sides', on: ['charter:read'], then: 'It is one sheet, written very small. A king had to promise that the law is for him as well. It did not last ten weeks, and it has lasted 800 years' },
-      { say: 'Lay your tracing over it, edge on edge', on: ['charter:trace'], then: 'Copy eight. The crooked edge fits. The words don’t, and you have to hold it against more light than there is in here' },
+      { say: 'Next to it lies copy eight. Hold the photograph from London against it', on: ['charter:trace'], then: 'It really is a very poor photograph. It wants more light than there is in here' },
     ], pays: { cash: 140 } },
-  opening: { id: 'opening', chapter: 'Gate fifty-two', name: 'The opening',
+  opening: { id: 'opening', chapter: 'Gate fifty-two', name: 'The opening', spare: true,
     say: 'In your lab there is a door that wasn’t there yesterday. It is black, with LII over it, and behind it somebody is cheering. Everybody says no, and there is a ticket.',
     hello: ['No. Not that one. Black is for closets: the lab needs a room, so it grows one, and nobody has to go anywhere. We don’t do black with SEATS in it. You will break something in there, and nothing in there can be broken, so what is the point. Both of those. I’m not discussing it.',
       'I went once, for a sandwich. I have had that sandwich four times now. It was not a good sandwich.',
@@ -36,40 +35,40 @@ export const holders = (from: string): Record<'charter' | 'opening' | 'knots' | 
     ], pays: { cash: 200 } },
   knots: { id: 'knots', chapter: 'The souvenir', name: 'Every June', from,
     say: 'In the Andes hangs a bridge made of grass. It is about five hundred years old, and it was made last June. It is both.',
-    hello: ['Copy five is not on paper. They had no use for paper. They had string: knots, thousands of them, and somebody who could read it with their fingers.', 'It gets handed on by runners, over a bridge. The bridge is made of grass. You go first.'],
     steps: [
       { say: 'Take the tour to Q’eswachaka, in Peru', on: ['visit:bridge'], then: 'Four villages twist it out of grass, every June, in three days. Then they cut the old one off and let the river have it' },
       { say: 'Help with one of the big ropes: pull when they pull', on: ['knots:pull'], many: 3, then: 'It is as thick as your leg, and it was a hillside last week' },
       { say: 'Take the cord from the runner, and bring it to the next one. Over the bridge, up the steps, before the horn sounds twice', on: ['knots:run'], then: 'You hand it on without stopping. That is the whole art of it. That way a message could go 150 miles in a day' },
       { say: 'Feel along the cord with the reader', on: ['knots:read'], then: 'A knot for ONE, a knot for THREE, and a long loose piece. “Something is held,” they say, “and nobody has come to hold the other end”' },
     ], pays: { cash: 160 } },
-  borrowed: { id: 'borrowed', chapter: 'The souvenir', name: 'Fifteen talents', from,
+  borrowed: { id: 'borrowed', chapter: 'The bottom of the harbor', name: 'Fifteen talents', after: ['tower'], from,
     say: 'Number four is in Alexandria, under water. The city once borrowed three great originals from Athens, for a fortune as a deposit. It sent back three lovely copies, and said that Athens could keep the money.',
-    hello: ['Every ship that came into Alexandria had to hand over its books. They were copied. The ship got the copy.', 'So they had the original of everything, and they had yours. It lies in the harbor now, with most of the lighthouse. Can you hold your breath? It makes a difference this time.'],
+    hello: ['Eight! I have put eight pins into the map. I have never been so happy with a map.', 'Seven of them have somebody who sits in front of it, and one would have to ask. In writing. That takes until spring. But one hum comes from the bottom of the harbor in Alexandria. I have looked it up, and there is no form for the bottom of a harbor. So one may simply go.', 'Every ship that came in there had to hand over its books. They were copied, and the ship got the copy. So they had the original of everything, and it lies in the water now, with most of the lighthouse. Can you hold your breath? It makes a difference this time.'],
     steps: [
       { say: 'Take the tour to Alexandria, to the fort at the end of the harbor', on: ['visit:pharos'], then: 'Here stood a lighthouse, over three hundred feet high, for one and a half thousand years. The fort is made of what was left of it' },
       { say: 'Dive down to the stones. Follow the ones that were cut by hand', on: ['pharos:dive'], then: 'Blocks as large as buses, and a sphinx, with fish going in and out between its paws' },
       { say: 'Turn the old mirror until the sun falls through the door in the rock', on: ['pharos:light'], many: 3, then: 'It goes from one to the next to the next, like it did for the ships. The last of it lands on a shelf' },
-      { say: 'Read the label on the jar, and bring up only what is written on it', on: ['pharos:read'], then: 'Copy four, on a sheet of lead. The librarians had filed it under tragedies: “The one that was left behind”' },
+      { say: 'Read the label on the jar, and bring up only what is written on it', on: ['pharos:read'], then: 'A sheet of lead, rolled up. COPY FOUR. The librarians had filed it under tragedies: “The one that was left behind”' },
+      { say: 'Somebody from the library is waiting up on the quay, with a towel. Show them what you have', on: ['pharos:tell'], then: 'You lay your new tracing on the one from Washington, and hold both against the sky. The same four lines, and the same torn edge. Only the gray smudge in the middle isn’t the same one, and in the third line there is a stroke too many. So somebody has copied it wrong. Or both of them have' },
     ], pays: { cash: 180 } },
-  receipt: { id: 'receipt', chapter: 'The first name', name: 'Barley, 37 months', from,
+  receipt: { id: 'receipt', chapter: 'The souvenir', name: 'Barley, 37 months', from,
     say: 'The oldest name that anybody has found in writing is perhaps not that of a king, or a hero, or a god. It is on a bill for barley.',
-    hello: ['Copy two is a piece of clay, about as large as a cookie, from Uruk. They had a city there when the rest of us had a hill.', 'It was somebody’s job to know who owes what. I have the greatest respect for that. Bring something to trade. They do not take cards.'],
     steps: [
       { say: 'Take the tour to Uruk, in the south of Iraq', on: ['visit:uruk'], then: 'It was the largest city in the world, five thousand years ago. The river has moved away since, and nobody told the city' },
       { say: 'The excavators have a guard dog, a teapot and a spare trowel. Trade your way from the one to the other until somebody shows you the clay', on: ['uruk:trade'], many: 3, then: 'Everybody thinks they have made the better deal. That is how one knows that it was a good one' },
-      { say: 'Roll the seal over wet clay, and look at the picture that comes out', on: ['uruk:seal'], then: 'The same marks, for the eighth time, and for the first time there is a line under them, where one signs' },
+      { say: 'Roll the seal over wet clay, and look at the picture that comes out', on: ['uruk:seal'], then: 'The same signs, and for the first time there is a line under them, where one signs' },
       { say: 'Find the shelf that it belongs on: sort it by what it is, not by what everybody has said it is', on: ['uruk:sort'], then: 'Not with the treasure, not with the laws, not with the prayers. It goes on the shelf with the receipts. It was a receipt all along, and only an accountant could tell' },
     ], pays: { cash: 180 } },
-  hands: { id: 'hands', chapter: 'Hands', name: 'Number one', from,
+  hands: { id: 'hands', chapter: 'Hands', name: 'Number one', after: ['borrowed'], from,
     say: 'On Sulawesi people held their hands against the rock and blew paint around them, more than 50,000 years ago. For a long time Europe was sure that it had invented painting.',
-    hello: ['Number one! I have waited for this. I have ironed my tie.', 'It is a cave on an island in Indonesia. The famous ones have people who look after them, and that is right: salt and smoke are taking the pictures off the rock. This one is small, and it is on nobody’s list. Take a small light. Touch nothing.'],
+    hello: ['Copied WRONG? I have asked around at the counter. Nobody has ever copied anything wrong. I have it in writing, twice, and it isn’t the same both times.', 'And now they write to us! Six letters, and each of them has the only original. They are in your mailbox. None of them lets go of it, and each of them would like to know what the others have got. You are welcome to go and look, all of them say so. It isn’t necessary. It would be polite.', 'But you have heard eight hums. One was in the harbor, and six have written. One has not. Number ONE has not. I have written to it, and the letter came back: NO DOOR.', 'It is a cave, on an island in Indonesia. If anybody has got it right, then that wall has. The famous ones there have people who look after them, as they should. This one is small, and on nobody’s list. Take a small light. Touch nothing.'],
     steps: [
       { say: 'Take the tour to Maros, on Sulawesi', on: ['visit:maros'], then: 'Towers of rock stand in the rice fields, with a forest on every one of them. It looks like a place that somebody would remember' },
       { say: 'Climb up to the cave', on: ['cave:climb'], then: 'It is cool in here, and very still. Somebody else’s fire has made the roof black' },
       { say: 'Put out all of your lights but the smallest', on: ['cave:dark'], then: 'It takes a moment. Then there are hands. All over the wall, up to where somebody had to be lifted' },
       { say: 'Look at them, one after the other', on: ['cave:hands'], many: 5, then: 'Large ones, small ones. A child’s. And one with a finger too many. There are people who have that. You count again' },
-      { say: 'Look at what is painted next to it', on: ['cave:picture'], then: 'Somebody has painted a visitor, very exactly, the way one paints what nobody is going to believe. A small one, with one bare foot, and the foot has three heels. Behind them the moon, and a crooked line around all of it. That is the edge that everybody has copied' },
+      { say: 'Look at what is painted next to it', on: ['cave:picture'], then: 'COPY ONE. Somebody has painted a visitor, very exactly, the way one paints what nobody is going to believe. A small one, with one bare foot, and the foot has three heels. Next to them are the signs, and a crooked line goes around all of it. But water has been at the wall, and half of it has run. Nobody could copy it today' },
+      { say: 'There is something under the picture, and it is very small. Look closer', on: ['cave:marks'], then: 'Eight times somebody has stood here with a little light, and has copied what is on this wall. Not from each other: all of them from here. None of them could read it, and all of them could tell that it was important. And each of them was in a hurry, and got something else wrong. You leave no mark. You only count them once more' },
     ], pays: { cash: 250 } },
 })
 
@@ -78,7 +77,7 @@ export const holders = (from: string): Record<'charter' | 'opening' | 'knots' | 
  * afterwards, putting it right makes it larger, and then nobody speaks of it again. It takes nothing away, nothing waits for it, and it
  * never is about Rome: the one with the chisel is the only sensible person in it. The rule for all of it is in docs/progression.md, under "Black".
  */
-export const MESS: Quest = { id: 'mess', chapter: 'Gate fifty-two', name: 'We don’t do black', after: ['opening'], until: ['weekend'],
+export const MESS: Quest = { id: 'mess', chapter: 'Gate fifty-two', name: 'We don’t do black', spare: true, after: ['opening'], until: ['weekend'],
   say: 'There is an old statue in the Forum. It is in every guidebook. It has your hat on.',
   hello: ['Did you touch anything? A ROPE? I said don’t – no. I said both. That one is on me.',
     'There is a statue of you in the Forum. It has always been there. I walked past there an hour ago and it had NOT always been there. This is what I mean. This is why we don’t.',

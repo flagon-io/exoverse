@@ -24,3 +24,8 @@ it('takes the thing one looks at over one that is closer by, and never small tal
   expect(meant(at(bench), [robot, bench], [], yes)).toEqual({ act: bench })
   expect(meant(at(robot), [robot], [], yes)).toEqual({ act: robot })
 })
+it('does what the story waits for before it talks to whoever sits there, but not from out of reach', () => {
+  const due = { x: -3, z: -9, r: 5, due: true as const }
+  expect(meant(at(cook, 0, -7), [menu, due], [cook], yes)).toEqual({ act: due })
+  expect(meant(at(cook), [due], [cook], yes)).toEqual({ folk: cook })
+})
