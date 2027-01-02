@@ -48,16 +48,16 @@ export const HELP: { act: string; episodes: { name: string; all: Stuck[] }[] }[]
     ] },
     { name: 'A very polite burglary', all: [
       { ask: 'The archivist won’t take the gloves off', hints: ['They would, if the gloves were about to be ruined.', 'Something at the party melts.', 'Bring the red candle. It makes fine sealing wax.'] },
-      { ask: 'The guard doesn’t let me through', hints: ['There are three ways: talk, dress up, or wait.', 'Tell the guard the truth: that it never arrived, and that you only want to mail it. Or put on the guide’s cap. Or slip through while the guard is looking at the shrimp.'] },
+      { ask: 'The guard doesn’t let me through', hints: ['There are three ways: talk, dress up, or wait.', 'Tell the guard the truth: that there is something behind it, and that you will bring it back. Or put on the guide’s cap. Or slip through while the guard is looking at the shrimp.'] },
       { ask: 'The door wants a date', hints: ['Not the one that everybody knows. Read the plaque next to the case.', 'On the fourth of July they only agreed on the words. When did they sign? Month first, then day.', '0802.'] },
-      { ask: 'There is something on the back, and I can’t see it', hints: ['Something sour. The kitchen is across the hall.', 'Pickles or lemons. After that it has to be warm, and warm isn’t hot.', 'The plate warmer. Not the oven.'] },
+      { ask: 'There is something on the back of the slip, and I can’t see it', hints: ['Something sour. The kitchen is across the hall.', 'Pickles or lemons. After that it has to be warm, and warm isn’t hot.', 'The plate warmer. Not the oven.'] },
       { ask: 'How do I get out of the gift shop?', hints: ['What does one do in a shop?', 'Pay for it. Then go behind the postcards and shoot a blue door home, or walk past the guard, very slowly.'] },
       { ask: 'Philadelphia: which stone?', hints: ['Let the clock strike once for every colony.', 'Turn it on, hour by hour, until it strikes thirteen. Then lift the stone that the tip of the shadow touches.'] },
-      { ask: 'The library: which figure?', hints: ['Lay the letter under all three lamps, and read the three lines one after the other.', 'Ask the one who carries the earth in one hand.', 'Science. And at the round desk: stone. A mountain doesn’t burn.'] },
+      { ask: 'The library: which figure?', hints: ['Lay the slip under all three lamps, and read the three lines one after the other.', 'Ask the one who carries the earth in one hand.', 'Science. And at the round desk: stone. A mountain doesn’t burn.'] },
     ] },
     { name: 'Four opinions', all: [
-      { ask: 'What do the heads want to hear?', hints: ['Each of them was somebody. Answer that one, and not all four. Three are enough.', 'The first cares about giving things back, the second about whether it is finished, the third about adventure, and the last about whom it is for.', 'You left a copy, and will give it back. It isn’t finished, it says “all”. Nobody got hurt, and there were stairs. It is for the people who come after.'] },
-      { ask: 'Which counter takes the letter?', hints: ['It isn’t a complaint, although there are twenty-seven in it. What does it say in one sentence?', 'We are leaving. So: Departures.'] },
+      { ask: 'What do the heads want to hear?', hints: ['Each of them was somebody. Answer that one, and not all four. Three are enough.', 'The first cares about giving things back, the second about whether it is finished, the third about adventure, and the last about whom it is for.', 'You left the big one where it was, and will bring the small one back. It isn’t finished, it says “all”. Nobody got hurt, and there were stairs. It is for the people who come after.'] },
+      { ask: 'Which counter takes the slip?', hints: ['It says what it is, in the corner.', 'COPY NINE. So: Copies.'] },
     ] },
     { name: 'The tower that stayed', all: [
       { ask: 'Why was it allowed to stay?', hints: ['Being pretty wasn’t enough.', 'It was useful. It is a very good antenna.'] },

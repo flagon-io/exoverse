@@ -6,7 +6,7 @@ import * as T from 'three'
 import { inside, rect } from '@/rules/home/house'
 import type { Mark } from '@/rules/earth/landmarks'
 import type { Point } from '@/rules/home/plan'
-import { ARCHIVES, CAGE, CASTLE, DEEP, HALL, LIBRARY, LIFT, RECORDS, TORCHES, UP } from '@/rules/places/sites'
+import { ARCHIVES, CAGE, CASTLE, DEEP, GATE, HALL, LIBRARY, LIFT, RECORDS, TORCHES, UP } from '@/rules/places/sites'
 import type { Kind, Prop } from '@/rules/story/stops'
 import { addGround, type Bare, dropLot, moveLot } from '@/rules/play/walk'
 import { daylight } from '@/scene/light/daylight'
@@ -52,7 +52,9 @@ function face(r: number) {
   const [h, m] = [[0.5, 0.1], [0.72, 0.06]].map(([l, w]) => { const n = lit((s) => box(s, 0, -r * 0.1, 0.24, r * w, r * l, 0.05, '#22262b')); g.add(n); return n })
   return { g, set: (hour: number) => { h.rotation.z = -((hour % 12) / 12) * PI * 2; m.rotation.z = -(hour % 1) * PI * 2 } }
 }
-type Mine = 'spot' | 'plaque' | 'item' | 'keypad' | 'button' | 'shaft' | 'sheet' | 'warmer' | 'clock' | 'glasses' | 'reader'
+/** The slip, flat, from its middle: three straight sides and one that somebody tore. */
+const TORN = () => new T.Shape([[-0.85, -1], [0.55, -1], [0.78, -0.72], [0.6, -0.45], [0.86, -0.2], [0.7, 0.12], [0.94, 0.38], [0.66, 0.66], [0.8, 1], [-0.85, 1]].map(([x, y]) => new T.Vector2(x, y)))
+type Mine = 'spot' | 'plaque' | 'item' | 'keypad' | 'button' | 'shaft' | 'slip' | 'warmer' | 'clock' | 'glasses' | 'reader'
 export const HUNTED: Record<Mine, (p: Prop) => Drawn> = {
   spot: () => ({ root: new T.Group(), mid: 4 }),
   plaque: () => ({ mid: 3.6, root: thing((s) => { tube(s, 0, 0, 0, 0.8, 0.2, '#8a6a3c'); tube(s, 0, 0.2, 0, 0.14, 3, '#c9a24e', 8); s.add(new T.BoxGeometry(3, 0.14, 2).rotateX(0.7).translate(0, 3.5, 0), paint('#8a6a3c'), 30); for (let i = 0; i < 6; i++) s.add(new T.BoxGeometry(i ? 2.3 - (i % 3) * 0.3 : 1.4, 0.03, i ? 0.1 : 0.18).translate(0, 0.09, -0.75 + i * 0.27).rotateX(0.7).translate(0, 3.5, 0), paint('#f3d79a'), 30) }) }),
@@ -68,20 +70,21 @@ export const HUNTED: Record<Mine, (p: Prop) => Drawn> = {
     const lift = thing((s) => {
       box(s, 0, 0, 0, 9, 0.5, 5.4, '#8f9aa0'); box(s, 0, 0.5, 0, 7.4, 2, 3.6, '#5a6b58'); box(s, 0, 2.5, 0, 7.8, 0.24, 4, '#d9a441')
       s.add(new T.BoxGeometry(3.6, 0.1, 2.6).rotateX(0.3).translate(0, 3.1, 0), paint('#efdcb4'), 30); for (let i = 0; i < 7; i++) s.add(new T.BoxGeometry(2.7 - (i % 3) * 0.3, 0.03, 0.07).translate(0, 0.08, -0.9 + i * 0.24).rotateX(0.3).translate(0, 3.1, 0), paint('#8a6248'), 30)
+      // what sticks out behind it, by a corner
+      s.add(new T.ExtrudeGeometry(TORN(), { depth: 0.03, bevelEnabled: false }).rotateZ(0.14).rotateX(-PI / 2).translate(1.25, 0.06, -0.8).rotateX(0.3).translate(0, 2.98, 0), paint('#d9bd84'), 30)
       for (const e of [-1, 1]) box(s, e * 5.3, 0, -3.4 + 0, 1, 0.7, 1, '#e8b83c'); tube(s, 0, 0.5, 0, 0.3, 0.01, '#33363f')
     })
     const glass = new T.Mesh(new T.BoxGeometry(7.2, 1.5, 3.6).translate(0, 3.4, 0), new T.MeshBasicMaterial({ color: '#bfe6df', transparent: true, opacity: 0.22, depthWrite: false }))
     lift.add(glass)
     return { root: new T.Group().add(lift), mid: 3, show: (n) => { lift.position.y = 0.1 + (1 - n) * 16; lift.visible = n > 0.01 } }
   },
-  sheet: () => {
-    const words = lit((s) => { for (let i = 0; i < 6; i++) box(s, 0.1 * (i % 2), 0.13, -0.9 + i * 0.34, 2.2 - (i % 3) * 0.3, 0.02, 0.09, '#8a5a2c')
-      // in the margin: a sign, and a scrap of tracing paper with a curved edge
-      s.add(new T.TorusGeometry(0.15, 0.03, 4, 14, PI * 1.5).rotateX(-PI / 2).translate(1.12, 0.15, 0.62), paint('#8a5a2c'), 60); box(s, 1.12, 0.13, 0.62, 0.05, 0.03, 0.5, '#8a5a2c'); box(s, 1.12, 0.13, 0.94, 0.3, 0.03, 0.05, '#8a5a2c')
-      const peel = new T.Shape().moveTo(0, -0.62).quadraticCurveTo(0.75, 0, 0, 0.62).quadraticCurveTo(0.22, 0, 0, -0.62)
-      s.add(new T.ExtrudeGeometry(peel, { depth: 0.02, bevelEnabled: false }).rotateX(-PI / 2).translate(1.3, 0.13, 0.5), paint('#fffaf0'), 30)
-    })
-    return { mid: 0.4, show: (n) => void (words.visible = n > 0), root: thing((s) => { box(s, 0, 0, 0, 3.6, 0.06, 3, '#fffaf0'); box(s, 0, 0.06, 0, 2.7, 0.06, 2.4, '#efdcb4'); box(s, -0.4, 0.13, 0.95, 1.4, 0.01, 0.06, '#c9ab84') }).add(words) }
+  slip: () => {
+    const words = lit((s) => { for (let i = 0; i < 6; i++) box(s, -0.12 + 0.05 * (i % 2), 0.13, -0.72 + i * 0.27, 1.16 - (i % 3) * 0.16, 0.015, 0.06, '#8a5a2c') })
+    return { mid: 0.4, show: (n) => void (words.visible = n > 0), root: thing((s) => {
+      // a towel, folded once, and on it a slip the size of a hand, torn down one side
+      box(s, 0, 0, 0, 3.4, 0.06, 2.8, '#fffaf0'); for (const z of [-1.1, 1.1]) box(s, 0, 0.06, z, 3.4, 0.01, 0.14, '#7fa3ac')
+      s.add(new T.ExtrudeGeometry(TORN(), { depth: 0.04, bevelEnabled: false }).rotateX(-PI / 2).translate(0, 0.07, 0), paint('#ecd7ab'), 30)
+    }).add(words) }
   },
   warmer: () => ({ mid: 1.6, root: thing((s) => { tube(s, 1, 0, 0, 0.5, 0.14, '#33363f'); s.add(new T.CylinderGeometry(0.07, 0.07, 3, 6).translate(1, 1.5, 0), paint('#c4ccd2'), 40); s.add(new T.CylinderGeometry(0.06, 0.06, 1, 6).rotateZ(PI / 2).translate(0.5, 3, 0), paint('#c4ccd2'), 40); s.add(new T.ConeGeometry(0.75, 0.8, 16, 1, true).translate(0, 2.6, 0), paint('#c9542f'), 40) }).add(lit((s) => { s.add(new T.CylinderGeometry(0.62, 0.62, 0.06, 16).translate(0, 2.24, 0), paint('#ffb04d'), 40) })) }),
   clock: (p) => {
@@ -128,7 +131,7 @@ export type Here = {
   /** Lifts whoever rides by so much. */
   ride: (dy: number, /** Or along, in the scene. */ along?: Point) => void
 }
-type Sounds = { door: () => void; hum: () => void; bell: () => void; fire: () => void; rock: () => void; /** One drop of water, somewhere in the back. */ drip?: () => void }
+type Sounds = { door: () => void; hum: () => void; bell: () => void; fire: () => void; rock: () => void; /** One drop of water, somewhere in the back. */ drip?: () => void; /** One note: how high, how long and how loud. */ sing?: (hz: number, seconds: number, loud: number) => void }
 type Door = { id: string; at: Bare; root: T.Group; open: (h: Here) => boolean; up: number; k: number; shut: boolean | null; rock?: boolean }
 export type Set = {
   root: T.Group
@@ -157,6 +160,30 @@ const flat = (w: number, h: number, d: number, c: string, trim: string, steel = 
   box(s, 0, 0, 0, w, h, d, c)
   if (steel) { box(s, 0, h * 0.45, 0, w - 0.6, 0.3, d + 0.16, trim); box(s, 0, 0, 0, 0.08, h, d + 0.1, '#33363f') } else for (const [y, k] of [[0.08, 0.34], [0.52, 0.4]]) box(s, 0, h * y, 0, w - 1.2, h * k, d + 0.14, trim)
 })
+/** What is asked on the floor of head office goes around in the tubes, from one department to the next, and around again. And the glass in the gate breathes. */
+function questions(root: T.Group, ticks: Set['tick'][]) {
+  const [x0, x1, z0, z1, y] = [-60, -3, -26.5, 8.4, DEEP + 10.7]
+  const [long, deep] = [x1 - x0, z1 - z0]
+  const all = ['#c9542f', '#3f8f6a', '#3f7fd0'].map((c) => { const o = thing((s) => { s.add(new T.CapsuleGeometry(0.5, 1.5, 4, 10).rotateZ(PI / 2), paint('#e8b83c'), 50); s.add(new T.CylinderGeometry(0.54, 0.54, 0.5, 12).rotateZ(PI / 2), paint(c), 40) }); lamplit(o); root.add(o); return o })
+  const around = (d: number): [number, number, number] => { d %= 2 * (long + deep); return d < long ? [x0 + d, z0, 0] : d < long + deep ? [x1, z0 + d - long, PI / 2] : d < 2 * long + deep ? [x1 - (d - long - deep), z1, 0] : [x0, z1 - (d - 2 * long - deep), PI / 2] }
+  const glow = new T.Mesh(new T.IcosahedronGeometry(1.9, 1), new T.MeshBasicMaterial({ color: '#7cc8ff', transparent: true, opacity: 0, depthWrite: false }))
+  root.add(put(glow, GATE.x + 1.1, DEEP + GATE.r + 1.2 + sin(-0.28) * GATE.r, GATE.z + cos(-0.28) * GATE.r))
+  let time = 0
+  ticks.push((h, seconds, sounds) => {
+    const below = h.me.y < DEEP + 10
+    for (const o of all) o.visible = below
+    if (!below) return
+    const was = time
+    time += seconds
+    all.forEach((o, i) => { const [x, z, turn] = around(time * 17 + (i * 2 * (long + deep)) / 3.3); put(o, x, y, z, turn) })
+    const breath = 0.5 - 0.5 * cos((time / BREATH) * PI * 2)
+    glow.material.opacity = 0.06 + breath * 0.2
+    glow.scale.setScalar(0.85 + breath * 0.25)
+    if (Math.floor(time / BREATH) !== Math.floor(was / BREATH) && h.me.x < -60) sounds.sing?.(98, BREATH, 0.22)
+  })
+}
+/** How many seconds the glass takes for it. */
+const BREATH = 5
 let made = 0
 export function buildSet(mark: Mark): Set | null {
   if (mark === 'launchpad') return launchSet()
@@ -220,6 +247,7 @@ export function buildSet(mark: Mark): Set | null {
     sheet.add(put(board('WET PAINT', 1.1, '#fff6e2', '#b3322a'), 0, 5.6, 0.5))
     sheet.rotation.y = -PI / 2
     door('paint', 58.9, lift.z, 0.8, 10, 0.5, 11, new T.Group().add(sheet), (h) => h.past('office:paint'))
+    questions(root, ticks)
     door('closet', 12, -3.5, 6, 0.6, DEEP, 7.6, flat(6, 7.6, 0.6, '#7d5540', '#8f6650'), (h) => h.past('office:past'))
     door('floor', -0.5, -9, 0.6, 8, DEEP, 8.4, across(flat(8, 8.4, 0.6, '#8f9aa0', '#3f7fd0', true)), (h) => h.past('office:sorry'))
     door('gate', -62.5, -9, 0.6, 8, DEEP, 8.4, across(flat(8, 8.4, 0.6, '#6b5d5a', '#d9a441', true)), (h) => h.past('office:ask'))

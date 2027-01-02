@@ -272,14 +272,14 @@ About 6½ hours, of which 5 are built. A caper per stop, not a list of sights, a
 
 *Why one goes:* the clerk would like to know why nine countries each say that theirs is the original.
 
-**One thread runs through it:** the letter of 1776 is the ninth copy of something, and the act goes back in time from copy to copy until it is the first. See [Nine copies](#nine-copies).
+**One thread runs through it:** a torn slip of paper, kept behind the letter of 1776, is the ninth copy of something, and the act goes back in time from copy to copy until it is the first. See [Nine copies](#nine-copies).
 
 | | Episode | Where | Copy | What one does | Who, and what one learns | The picture | About |
 |---|---|---|---|---|---|---|---|
 | 7 | Thin spots | Your own street, then your lab | | Pin pages to each other, three puzzles, three lines home | What everybody has noticed. Something in the wall of the lab clears its throat | Your street at dusk, with a line of light under it | 2 h, over some days |
 | 8 | The good buildings | Your state's capitol, then [the Office in Washington](#the-office-in-washington) | | Step through a closet, get a stamp, and be sent on to head office | The clerk there. All closets of a state lead here, and all states lead to Washington | A dome, from the bottom of its steps. Then nine red towers at dusk | 45 min |
-| 9 | A very polite burglary | The National Archives, then Independence Hall and the Library of Congress | 9 | A treasure hunt in three quests ([beat by beat](#the-archives-and-mount-rushmore)): a thumb in wax, past a guard by **talking, a guide's cap, or sneaking,** a date for a lock, a swap under the case, pickles and a warm lamp, the gift shop. Then a tower's shadow, and three lenses | The guard. The letter of 1776 was never filed, so no blue door lets you out of the country | One case with light on it, in a round, dark room | 45 min |
-| 10 | Four opinions | Mount Rushmore | 9 | Win an argument with stone through a telescope: three of four have to agree. Light one torch in the hall behind them, find the right counter, file the letter, and **send it back** | Four heads with opinions, a ranger who knows whose hills these are. What you get is a **passport**, and a stamp that says COPY NINE | The mountain from the terrace, in low sun | 25 min |
+| 9 | A very polite burglary | The National Archives, then Independence Hall and the Library of Congress | 9 | A treasure hunt in three quests ([beat by beat](#the-archives-and-mount-rushmore)): a thumb in wax, past a guard by **talking, a guide's cap, or sneaking,** a date for a lock, the back of a frame, pickles and a warm lamp, the gift shop. Then a tower's shadow, and three lenses | The guard. Tilda, in your ear. The letter is just what it says it is. Behind it is a torn slip with the signs on it, and COPY NINE | One case with light on it, in a round, dark room | 45 min |
+| 10 | Four opinions | Mount Rushmore | 9 | Win an argument with stone through a telescope: three of four have to agree. Light one torch in the hall behind them, find the right counter, have the slip stamped, and **send it back** | Four heads with opinions, a ranger who knows whose hills these are. What you get is a tracing, a **passport**, and a stamp: NINE OF NINE | The mountain from the terrace, in low sun | 25 min |
 | 11 | The tower that stayed | Eiffel Tower | | Pull four tags, talk somebody out of taking it down, tune a receiver | Somebody with a wrench. The tower hears every copy there is, and the hum from inside your lab | From between its feet, straight up | 20 min |
 | 12 | Two stolen seconds | Big Ben, [Salisbury](#5-salisbury-the-room-with-eight-sides), Stonehenge | 8 | Set a clock with pennies; cross a church only while the choir sings; hold a tracing against a sunrise | A very polite clerk, who calls 1776 "the recent unpleasantness". A clock mechanic, a penny thief. Stones hum too | Sunrise line over the lone stone | 30 min, 50 with Salisbury (new) |
 | 13 | The copy | Tokyo Tower | 7 | Apologize, then play back what the tower sings | The clerk from Tokyo, the first one who says that theirs is a copy, and is proud of how good it is. ONE OF THREE. The next note of the hum | Red and white, with the city around it | 20 min |
@@ -456,7 +456,7 @@ The stops on the planets have their machines and somebody to meet, and no inside
 
 Asked for by the user on 2026-12-28: the national treasure arc stays, "but I want to ensure that it omages that the US is not the capital of the world", one travels "back to England, and even further back, a whole history thing, to the point where we eventually find the aliens maybe".
 
-**The joke.** Everybody who was ever the center of the world was sure that it began with them, and each of them had it from somebody older. The letter of 1776 is the youngest copy. It gets stamped COPY NINE, and the act walks back to number one.
+**The joke.** Everybody who was ever the center of the world was sure that it began with them, and each of them had it from somebody older. The slip behind the letter of 1776 is the youngest copy. It gets stamped NINE OF NINE, and the act walks back to number one.
 
 **What it really is.** A claim ticket. Some fifty thousand years ago a family on a road trip, in a ship of their own, left a wet sock to dry at the Layover, and was going to pick it up on the way home. The slip was torn in two, one half went behind the counter, and they took the other half along. They came down on earth a little hard, with one foot bare. People there made room at the fire. When the ship flew again the child gave them the half to keep. Somebody painted it, crooked edge and all. It has been copied ever since, by people who could no longer read it and could tell that it was important. All of it says:
 
@@ -1335,7 +1335,7 @@ Asked for by the user on 2027-01-01: *"yes to the DC Office building, but let's 
 7. **Tilda's desk.** A sheet over it, a cup, a dried-out plant, and six years of reports. Under every one of them: *You should not use it for that.*
 8. Ask about the signs. "Not our department." Head office has one idea: the same signs were on a slip of paper, across the lawn, behind the Declaration of Independence.
 
-**Still to follow:** `burglary` only has a new first line for this. It is still about a letter that was never filed, and story-3 is about a slip of paper in the back of its frame.
+**The floor is hard at work.** Besides the three who get asked, nine people sit at their desks: five type, and four stamp, one of them READ. The questions go around in the brass tubes and never come out. The glass in the gate breathes, on the note that the tower in Paris hears two episodes later.
 
 **What it is good for later.** This is where she is taken from our side in chapter four, and one knows the room then. At [the second summit](story.md#two-summits-one-room) the Office carries its gate up out of this cellar.
 
@@ -1345,19 +1345,22 @@ Asked for by the user on 2027-01-01: *"yes to the DC Office building, but let's 
 
 An homage to the treasure-hunt film: its kind of beat, and none of its names, lines, characters or plot. Decided:
 
+- **The Declaration is no copy,** and nobody takes it. "The declaration being a copy makes no sense", said the user on 2027-01-01. Behind it is a slip the size of a hand, torn crookedly down one side, with the signs of the blue glass on it and COPY NINE in the corner. Whoever kept it could only tell what the first line says, HELD FOR YOU, and thought of treasure. So everything that follows is a treasure hunt, and at the end of it is a filing cabinet.
+- **It grows out of head office.** They know of the slip and never walked over. Tilda is still in one's ear, so she tells the three quests of episode 9 there and nobody is sent back to a clerk (`'ear'` in `voices.ts`). The clerk takes over when it has to be filed.
+- **Each who kept it has added something** in their own ink. That is why a slip from 1776 can know of a reading room from 1897 and of a mountain.
 - **Four quests:** `burglary`, `shadow` and `lenses` are episode 9, `hall` is episode 10. The rules are in `rules/story/hunt.ts`, what stands and is said at each stop in `rules/story/huntstops.ts`, the rooms in `rules/places/sites.ts`.
 - **Nothing has a clock that hurts.** The one that runs is the case: it goes up again after a while, and one presses the button once more. Whoever fails gets a joke and stands where they stood.
 - **Where a clock turns the day, the weather goes along:** clear, or there would be no shadow to follow. The map's own trees stay out of the yard in Philadelphia and off the mountain (`bare` in `landmarks.ts`).
 - **Every answer can be seen or heard nearby.** The date is on a plaque, and a guest at the party tells it again. The sour thing is what the cook talks about.
-- **One brings it back,** and pays for the poster on the way out. The receipt is what the slot for returns asks for.
-- **Copy nine of nine** is stamped on the filed letter. Everybody thinks theirs is the original.
+- **One brings it back,** and pays for it on the way out, as a postcard. The receipt is what the slot for returns asks for. What one keeps is a tracing: those are the nine that get put together later.
+- **Nine of nine** is stamped on the slip. The passport has a purpose of travel in it, which is why one can go abroad from then on: THE OTHER EIGHT.
 
 | Quest | What one does, in order |
 |---|---|
-| `burglary` | Up the steps, read the plaque. Get the archivist out of a glove with sealing wax. Past the guard: talk, a cap, or sneak. The lift, 0802 at the lab. GOOD NIGHT brings the case down: swap. Something sour from the kitchen, something warm. Pay for it in the gift shop, and out |
+| `burglary` | Up the steps, read the plaque. Get the archivist out of a glove with sealing wax. Past the guard: talk, a cap, or sneak. The lift, 0802 at the lab. GOOD NIGHT brings the case down: open the back of it, and only the back. Something sour from the kitchen, something warm. Pay for it in the gift shop, and out |
 | `shadow` | The clock in the yard turns the day. At thirteen the ball on the tower points at the stone. The five stones are worked out from the real sun (`shadowOf`) |
-| `lenses` | The letter under three lamps, one lens each. Find the figure that carries the earth. Bring the slip to the round desk |
-| `hall` | Three of four heads agree. Around the last one into the canyon. One torch lights all of them. The right one of four counters, the stamp, the passport, the slot for returns |
+| `lenses` | The slip under three lamps, one lens each. Find the figure that carries the earth. Bring the card behind it to the round desk |
+| `hall` | Three of four heads agree. Around the last one into the canyon. One torch lights all of them. The right one of four counters (originals, departures, copies, love letters), the stamp, the tracing, the passport, the slot for returns |
 
 What stands there, at the real coordinates and made by our own code (`scene/earth/famous/`):
 
@@ -2435,7 +2438,7 @@ Decided on 2026-12-28: **the first door is shown to you by a person, and it is s
 | 5 Lost and Found | The keeper holds the form with one hand, the pen with another, and waves with a third. You count again: two | That one has miscounted | The Office knows of places that are on no map |
 | 6 Thin spots | Tilda's hat. She had a night shift once, and saw half of something | That she is not well | Something hums, and it isn't pipes |
 | 7 The good buildings | A photo of the opening, in 1951. You know the clerk in it | That it runs in the family | It is the same moustache |
-| 9 Four opinions | COPY NINE, stamped on the most important letter of the country | That the Office can't count | There is an older one, and one before that |
+| 9 Four opinions | COPY NINE, on a slip behind the most important letter of the country | That it must be a treasure map | There is an older one, and one before that |
 | 8 to 12 | Paperwork that says "your people". Somebody has pennies out of a clock that is 4,500 years old | That head office is far away | Stones and towers hum the same tune |
 | 13 Gate fifty-two | Somebody in line "since the year 80". Below the sand a suitcase, with your number on the tag | That it is not a joke | Two numbers in the same letters, 1,900 years apart |
 | 15 The souvenir | The leaflet says that the Office built the pyramids. People did, and you correct it | That the Office thinks it is older than it can be | Who built them |
@@ -2842,7 +2845,7 @@ The chain that is there now stays playable until each new piece takes its place.
 - **The machine is called the Still.** It distills, it hums, and it sounds like moonshine.
 - **A person shows you the first door,** and everybody thinks that the government built it. Who was here first comes out at the Layover.
 - **The first trip to the moon is somebody else's rocket,** and one plays all of it.
-- **The letter of 1776 is copy nine.** The tour goes back in time from copy to copy, and the United States is the youngest of nine that were sure to be the first ([Nine copies](#nine-copies)). People made and wrote all of it. What was visited on earth was a holiday.
+- **The slip behind the letter of 1776 is copy nine.** The letter itself is the original, and nobody touches it. The tour goes back in time from copy to copy, and the United States is the youngest of nine that were sure to be the first ([Nine copies](#nine-copies)). People made and wrote all of it. What was visited on earth was a holiday.
 - **You help to found something, and it has one rule: there is always one more chair than people** ([all of it](#one-more-chair)). It begins in a room out of crates in Antarctica, two broken tables become one at Fallow, and in the end everybody sits in that first room.
 - **There are two summits in one room:** the first with people, the second with everybody ([why](story.md#two-summits-one-room)).
 - **Nobody out there knows of any color but blue,** and nobody but Tilda has ever built a gate that one can carry.

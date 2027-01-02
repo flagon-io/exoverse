@@ -53,7 +53,7 @@ it('lets one walk through the whole burglary, up the steps and out through the s
   go(w, [[1, 13], [1, 2], [6, -6]]), reaches(w, 'archives', 'night')
   go(w, [[5, -2]]), reaches(w, 'archives', 'lowered')
   go(w, [[1, 2], [1, 13], [63, 13], [63, 27], [54, 34]]), reaches(w, 'archives', 'pickles')
-  go(w, [[55, 28], [70, 30], [70, 35]]), reaches(w, 'archives', 'letter'), reaches(w, 'archives', 'warmer')
+  go(w, [[55, 28], [70, 30], [70, 35]]), reaches(w, 'archives', 'slip'), reaches(w, 'archives', 'warmer')
   go(w, [[63, 28], [63, 13], [-100, 13], [-100.5, 40], [-109, 60], [-107, 80.5]]), reaches(w, 'archives', 'cashier')
   go(w, [[-117, 78], [-119.5, 100], [-119.5, 118], [-119, 180]])
   expect(w.y).toBeLessThan(1)

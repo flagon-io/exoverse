@@ -157,6 +157,8 @@ function works(q: Stage, block: Blocker) {
   const desk = (x: number, z: number, n: number, way: 1 | -1) => {
     q.box(x, z, 8, 3, y + 2.7, y + 3, '#c79a66'); for (const e of [-1, 1]) q.box(x + e * 3, z, 1.8, 2.7, y, y + 2.7, '#8a6a4a'); q.box(x, z + way * 1.3, 8, 0.2, y + 0.6, y + 2.7, '#a67c4e')
     block(x, z, 8, 3, y, y + 3)
+    // a chair, but for those who are up because somebody has come to ask
+    if (!STANDS.has(`${x} ${z}`)) { const c = z - way * 2.65; q.box(x + (n % 2 ? 0.6 : 0), c, 1.9, 1.7, y + 1.6, y + 1.85, '#7a5538'); q.box(x + (n % 2 ? 0.6 : 0), c - way * 0.85, 1.9, 0.2, y + 1.85, y + 3.7, '#8a6446'); for (const e of [-1, 1]) for (const f of [-1, 1]) q.box(x + (n % 2 ? 0.6 : 0) + e * 0.75, c + f * 0.65, 0.2, 0.2, y, y + 1.6, '#5f4230') }
     // paper, in heaps that lean; a lamp; a phone; something to write on
     for (let i = 0; i < 9 + (n % 4) * 3; i++) q.box(x - 2.9 + dot(n * 9 + i) * 0.3, z + dot(n + i * 3) * 0.3 - 0.2, 1.4, 1.8, y + 3 + i * 0.16, y + 3.14 + i * 0.16, i % 4 ? '#fffaf0' : ['#e8c25c', '#c9542f', '#7fa3ac'][(n + i) % 3])
     q.drum(x + 2.9, z, 0.5, y + 3, y + 3.15, '#2f5f58', 10); q.drum(x + 2.9, z, 0.08, y + 3.15, y + 4.6, '#c9a24e', 6); q.box(x + 2.9, z, 1.7, 0.8, y + 4.6, y + 5.1, '#3f8f6a')
@@ -171,6 +173,8 @@ function works(q: Stage, block: Blocker) {
   for (const x of [-60, -3]) s.add(new T.CylinderGeometry(0.34, 0.34, 35, 8).rotateX(PI / 2).translate(x, y + 10.7, -9), paint('#d9a441'), 40)
   plate(q, 'THE GATE', -61.9, y + 9.6, -9, 1, 0.8); plate(q, 'ASK NEXT DOOR', -1.1, y + 9.6, -9, -1, 0.6)
 }
+/** The desks of the three departments that one asks. */
+const STANDS = new Set(['-14 -18.5', '-33 0', '-52 -18.5'])
 /** What is older than the castle. */
 function cellar(q: Stage, block: Blocker) {
   const { s } = q

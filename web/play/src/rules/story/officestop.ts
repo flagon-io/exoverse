@@ -14,6 +14,8 @@ const BEHIND: Record<(typeof SHEETS)[number]['id'], string> = {
   back: 'A chair, and a note: BACK SOON. The chair has given up on it',
   paint: '',
 }
+/** Who sits at the other desks: where the desk is, and on which side of it they are. */
+const desk = (id: string, name: string, x: number, z: number, side: 1 | -1, busy: 'type' | 'stamp', who: number, wears: Folk['wears'], ...lines: string[]): Folk => ({ id, name, x: x + (busy === 'type' ? 0.6 : 0), z: z + side * 2.7, y: DEEP, who, wears, busy, faces: side > 0 ? 0 : 180, lines })
 export const CASTLE_STOP: Stop = {
   on: { mark: 'castle' }, quest: 'office', name: 'Washington: the red castle', say: 'Closed for renovation. Please go in',
   land: [-5.5, 128], look: [-5.5, 40], door: [22, 112, 0],
@@ -34,7 +36,15 @@ export const CASTLE_STOP: Stop = {
     { id: 'openings', name: 'Somebody from Openings', x: -14, z: -22, y: DEEP, who: 15, wears: clerk('#c9784a', { cut: 'bun' }), lines: ['We open it. Nine to five, and until noon on Fridays.'] },
     { id: 'glassworks', name: 'Somebody from Glass', x: -33, z: 3.6, y: DEEP, who: 29, wears: clerk('#5b8fa8', { cut: 'short', eyewear: 'big' }), lines: ['It is the glass that does it. We polish it. I’m told that helps.'] },
     { id: 'stones', name: 'Somebody from Stones', x: -52, z: -22, y: DEEP, who: 73, wears: clerk('#7a8a5c', { cut: 'curls', hair: '#c9c2b4' }), lines: ['We dust the ring. Clockwise. Somebody tried the other way once, and there was a meeting.'] },
-    { id: 'typist', name: 'Somebody who is very busy', x: -14, z: 3.6, y: DEEP, who: 88, wears: clerk('#a86a8a', { cut: 'long' }), lines: ['I’m finding out how it works. I’m on page four thousand. So far it is a list of people to ask.'] },
+    desk('typist', 'Somebody who is very busy', -14, 0, 1, 'type', 88, clerk('#a86a8a', { cut: 'long' }), 'I’m finding out how it works. I’m on page four thousand. So far it is a list of people to ask.'),
+    desk('meetings', 'Somebody from Meetings', -52, 0, 1, 'type', 12, clerk('#d9a441', { cut: 'bun', eyewear: 'cat' }), 'There is a meeting at three. It is about the one at two.', 'We had to meet about what to call this department. It was close.'),
+    desk('answers', 'Somebody who types the answers', -33, 10.6, 1, 'type', 34, clerk('#6f8f6a', { cut: 'short' }), '“Thank you for your question.” I do forty of those before lunch.', 'The questions come by tube. Nobody has ever found out where one takes them out.'),
+    desk('sticky', 'Somebody with a broken key', -14, 10.6, 1, 'type', 55, clerk('#c9542f', { cut: 'curls' }), 'One of my keys sticks. I type around it. You would b surpris d.'),
+    desk('minutes', 'Somebody with a long report', -52, 10.6, 1, 'type', 66, clerk('#8a7ab0', { cut: 'long', eyewear: 'big' }), 'This is the report on why there was no report.', 'They want it by Friday. They have wanted it by Friday since spring.'),
+    desk('found', 'Somebody from Lost Property', -33, -18.5, -1, 'stamp', 9, clerk('#5b8fa8', { cut: 'short', hair: '#c9c2b4' }), 'Somebody lost one sock. Only one! We have a theory, and it is a very large theory.', 'We had a whole portal gun in here once. On paper.'),
+    desk('read', 'Somebody with a stamp that says READ', -52, -29, -1, 'stamp', 23, clerk('#b3322a', { cut: 'bun' }), 'I don’t read them. I do READ.', 'Six years of them came in on one day. I had to buy ink.'),
+    desk('urgent', 'Somebody with a stamp that says URGENT', -33, -29, -1, 'stamp', 77, clerk('#4f7f8f', { cut: 'curls' }), 'These have all been urgent since 1951. I do them again when it wears off.'),
+    desk('okay', 'Somebody with a stamp that says OK', -14, -29, -1, 'stamp', 44, clerk('#a9884a', { cut: 'short', eyewear: 'half' }), 'Mine only says OK. It took them eleven years to agree on that.'),
     { id: 'head', name: 'The head of head office', x: -98, z: 9, y: DEEP, who: 51, wears: { top: 'jacket', topColor: '#39415a', bottom: 'trousers', bottomColor: '#39415a', shoes: '#2f3440', hat: 'none', hair: '#c9c2b4', cut: 'short', eyewear: 'half', frame: '#d9a441' }, lines: ['We built it ourselves, you know. In 1951. It was in the ground at the time.', 'If you have come about the draft: that is the gate. It has always done that.'] },
   ],
   tasks: {

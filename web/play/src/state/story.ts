@@ -183,7 +183,7 @@ export function hearFrom(who: string): boolean {
 }
 /** Whatever one has along speaks up by itself, wherever one is: a page, a telegram, a phone. One after the other, as soon as nobody else is talking. */
 export function speakUp() {
-  const [first] = news(story(), 'here', 'page', 'telegram', 'phone', 'radio')
+  const [first] = news(story(), 'here', 'ear', 'page', 'telegram', 'phone', 'radio')
   if (!first || god() || hud().talk) return
   const by = voiceOf(first)
   tellAbout(saidBy(first), news(story(), by).filter((q) => giver(q) === giver(first)), by)

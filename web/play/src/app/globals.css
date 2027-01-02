@@ -859,8 +859,8 @@ body:has(.place, .titlecard, .big) .portal-say.done { visibility: hidden; }
 .talk:is([data-by="page"], [data-by="telegram"]) button { color: #2a1c33; }
 .talk[data-by="page"] { background: repeating-linear-gradient(#fbf1d4 0 28px, #cfd8e0 28px 30px); rotate: -0.6deg; }
 .talk[data-by="telegram"] p { font-family: ui-monospace, monospace; font-size: 18px; }
-.talk:is([data-by="phone"], [data-by="radio"]) { border: 3px solid #7cc8ff; }
-.talk:is([data-by="phone"], [data-by="radio"]) p { font-style: italic; }
+.talk:is([data-by="ear"], [data-by="phone"], [data-by="radio"]) { border: 3px solid #7cc8ff; }
+.talk:is([data-by="ear"], [data-by="phone"], [data-by="radio"]) p { font-style: italic; }
 .hud .talk:is([data-by="page"], [data-by="telegram"]) kbd { color: inherit; border-color: currentColor; }
 .talk p { margin: 0; font-size: 21px; line-height: 1.4; font-weight: 600; color: inherit; text-wrap: pretty; min-height: 2.8em; }
 .talk button { color: #fff; border-color: transparent; background: none; }

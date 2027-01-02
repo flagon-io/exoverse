@@ -27,13 +27,13 @@ const mailed = (place: Place, ...lines: string[]) => (BUILT[place] ? [] : lines)
 /** What is behind the door with LII over it, in the lab. It hangs on the side: whoever stays out of it misses nothing that the story needs. */
 const BLACK: Quest[] = BUILT.eighty ? [{ ...HOLDERS.opening, after: ['row'] }, MESS] : []
 /**
- * One thread around the world, and back in time: the letter of 1776 is copy nine of something, and everybody who had one was sure that
+ * One thread around the world, and back in time: the slip behind the letter of 1776 is copy nine of something, and everybody who had one was sure that
  * it began with them. Each is there once the one before is done, and those whose place is not made are left out.
  */
 const TRAIL: Quest[] = [
   { id: 'tower', chapter: 'The tower that stayed', name: 'Temporary', from: CLERK,
     say: 'The Eiffel Tower hears everything, even paper, if it hums. It was also only allowed to stay for twenty years, and somebody has come with a wrench.',
-    hello: ['Stamped! Then you are here, officially, and you may go. Everywhere. We are all very excited about it. This is how I look when I am.', 'Only one small thing. The stamp says COPY NINE. Of nine! You thought that it was the original. So did I. So did they.', 'Somebody had it before them, and somebody had it before that, and every one of them was sure that it began with them. Each can read one line of it, they say. The signs on top nobody can read. Head office would like to see number one. I would like to see their faces.', 'Copies hum, and there is a tower in Paris that hears them all. Quickly, please. It says in the leaflet “temporary, remove by 1909”, and they have sent somebody with a wrench.'],
+    hello: ['Stamped! Then you are here, officially, and you may go. Everywhere. We are all very excited about it. This is how I look when I am.', 'Only one small thing. It is the ninth of nine! So yours is the youngest. Your people kept it behind the thing they are proudest of, and thought that it had begun with them.', 'Somebody had it before them, and somebody had it before that, and every one of them was sure that it began with them. Each knows what one line of it says, and nobody knows more than that. Head office would like to see number one. I would like to see their faces.', 'Copies hum, and there is a tower in Paris that hears them all. Quickly, please. It says in the leaflet “temporary, remove by 1909”, and they have sent somebody with a wrench.'],
     steps: [
       { say: 'Take the tour to Paris', on: ['visit:eiffel'], then: 'You have seen it a thousand times. You have never seen it' },
       { say: 'Pull the tags off its four feet: TO BE REMOVED', on: ['tower:tag'], many: 4, then: 'Four tags, all signed the same: L. F., and a small wheel, drawn with one line. The one with the wrench counts them, twice' },

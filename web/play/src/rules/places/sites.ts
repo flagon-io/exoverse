@@ -128,7 +128,7 @@ export const RECORDS: Room[] = [
 export const TORCHES: [Corner3, Corner3][] = Array.from({ length: 6 }, (_, i) => { const z = HALL.z - 1 - (i * HALL.long) / 6; return [-1, 1].map((e): Corner3 => [HALL.x + e * (HALL.half - 2), LOW + 8.4, z]) as [Corner3, Corner3] })
 type Corner3 = [number, number, number]
 /** Where one hands something in, in the round room. */
-export const SECTIONS = ([['complaints', 'COMPLAINTS', -64], ['departures', 'DEPARTURES', -24], ['love', 'LOVE LETTERS', 24], ['weather', 'WEATHER', 64]] as const).map(([id, board, a]) => ({ id, board, x: VAULT.x + Math.sin((a * Math.PI) / 180) * 38, z: VAULT.z - Math.cos((a * Math.PI) / 180) * 38, turn: a }))
+export const SECTIONS = ([['originals', 'ORIGINALS', -64], ['departures', 'DEPARTURES', -24], ['copies', 'COPIES', 24], ['love', 'LOVE LETTERS', 64]] as const).map(([id, board, a]) => ({ id, board, x: VAULT.x + Math.sin((a * Math.PI) / 180) * 38, z: VAULT.z - Math.cos((a * Math.PI) / 180) * 38, turn: a }))
 
 // ---------- the Library of Congress ----------
 /** The reading room: eight sides, a hundred feet across, as it is. One comes in at the front, on the ground. */

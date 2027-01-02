@@ -21,9 +21,9 @@ import { PAD } from './launchstop'
 import type { Point } from '../home/plan'
 import { open, past, rode, type Quest, stepOf, type Story } from './story'
 
-export type Kind = 'case' | 'lamp' | 'cap' | 'telescope' | 'cabinet' | 'returns' | 'tag' | 'radio' | 'pennies' | 'penny' | 'plate' | 'cut' | 'stone' | 'square' | 'tall' | 'long' | 'book' | 'chimes' | 'peel' | 'table' | 'desk' | 'map' | 'fender' | 'mirror' | 'dish' | 'bolt' | 'form' | 'winch' | 'trunk' | 'spot' | 'plaque' | 'item' | 'keypad' | 'button' | 'shaft' | 'sheet' | 'warmer' | 'clock' | 'glasses' | 'box' | 'patch' | 'pair' | 'prints' | 'reader' | 'swipe' | 'here' | 'page' | 'blue'
+export type Kind = 'case' | 'lamp' | 'cap' | 'telescope' | 'cabinet' | 'returns' | 'tag' | 'radio' | 'pennies' | 'penny' | 'plate' | 'cut' | 'stone' | 'square' | 'tall' | 'long' | 'book' | 'chimes' | 'peel' | 'table' | 'desk' | 'map' | 'fender' | 'mirror' | 'dish' | 'bolt' | 'form' | 'winch' | 'trunk' | 'spot' | 'plaque' | 'item' | 'keypad' | 'button' | 'shaft' | 'slip' | 'warmer' | 'clock' | 'glasses' | 'box' | 'patch' | 'pair' | 'prints' | 'reader' | 'swipe' | 'here' | 'page' | 'blue'
 export type Prop = { id: string; kind: Kind; x: number; z: number; /** The floor it stands on, over the ground of the place or under it, where that isn't simply the ground. */ y?: number; /** Degrees clockwise, from looking to the front. */ turn?: number; /** What it is called. */ name: string; /** Letters on it. */ word?: string; /** Only there from the step that asks for this on, and until the one that asks for that is done. */ from?: string; until?: string }
-export type Folk = { id: string; name: string; x: number; z: number; y?: number; /** Who it is: somebody from here, by a number, or somebody from elsewhere. Or the one whom everybody knows by then. */ who: number | 'tilda' | { shape: string; skin: string; cloth: string; /** What they are among their own, where that shows: a guard has a cap and a badge. */ kind?: string }; /** What somebody from here has on for their work, instead of what they would wear. */ wears?: Partial<Looks>; /** The color of their gloves, over long sleeves. */ gloves?: string; /** Where they walk, one spot after the other and around again, and how fast. */ way?: Point[]; pace?: number; /** What they say if nobody has asked them anything. */ lines: string[]; /** Only while the story is between these steps. Whoever has been there stays until one leaves. */ from?: string; until?: string }
+export type Folk = { id: string; name: string; x: number; z: number; y?: number; /** Who it is: somebody from here, by a number, or somebody from elsewhere. Or the one whom everybody knows by then. */ who: number | 'tilda' | { shape: string; skin: string; cloth: string; /** What they are among their own, where that shows: a guard has a cap and a badge. */ kind?: string }; /** What somebody from here has on for their work, instead of what they would wear. */ wears?: Partial<Looks>; /** The color of their gloves, over long sleeves. */ gloves?: string; /** Where they walk, one spot after the other and around again, and how fast. */ way?: Point[]; pace?: number; /** What they do all day, sitting at their desk, and which way they look there. */ busy?: 'type' | 'stamp'; faces?: number; /** What they say if nobody has asked them anything. */ lines: string[]; /** Only while the story is between these steps. Whoever has been there stays until one leaves. */ from?: string; until?: string }
 export type Question = { at: string; who: string; lines: string[]; options: string[]; right: number; yes: string; no: string }
 export type Task =
   /** Somebody gets there. */
@@ -98,7 +98,7 @@ export const ARENA = {
   lift: { x: 65.6, z: 18.6, y: DEEP }, trunk: { x: 74.4, z: 18.8, y: DEEP, turn: 12 },
 }
 export const STOPS: Stop[] = [
-  // the hunt for the letter: see huntstops.ts
+  // the hunt for the slip of paper: see huntstops.ts
   CASTLE_STOP,
   ...HUNT,
   {

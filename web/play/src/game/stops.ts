@@ -252,6 +252,11 @@ const NOTES = [196, 246.9, 293.7, 392]
 const HUM = 98
 const DOOR = 'door'
 /** What a clock of the Office strikes, which counts from midnight. */
+/** How far somebody is let down who sits at a desk, and how high their keys are above that. */
+const [SEAT, KEYS] = [-0.75, 4.15]
+const hand = new T.Vector3()
+/** The backs of the hands up, the left one first, as over keys. */
+const FLAT = [-1.25, 1.25].map((a) => new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 0, 1), a))
 const STRIKES: Record<number, string> = { 10: 'ten', 11: 'eleven', 12: 'twelve', 13: 'thirteen', 14: 'fourteen' }
 
 /** Puts gloves on somebody with long sleeves: over all the skin of the arm that shows. */
@@ -285,6 +290,7 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     const who = ((number % 89) + 1) / 91
     // whoever is no longer in the book is a Longshanks
     const is = f.who === 'tilda' ? buildPerson(lie.paper, stop.quest === 'mess' ? UNCOVERED : COVERED) : alien && typeof f.who === 'object' ? buildAlien(f.who.shape in SPECIES ? (f.who.shape as Shape) : 'stilt', f.who.skin, f.who.cloth, undefined, undefined, f.who.kind) : dressed(buildPerson(lie.paper, f.wears ? { ...someone(who * 9973), ...f.wears } : who), f.gloves)
+    if (f.busy === 'stamp' && !alien) (is as Person).carry(thing((s) => { s.add(new T.CylinderGeometry(0.06, 0.08, 0.5, 8), paint('#8a5a3a'), 40); s.add(new T.BoxGeometry(0.5, 0.16, 0.34).translate(0, -0.32, 0), paint('#b3322a'), 30) }), 'fist')
     return { ...f, is, alien, to: 0, yaw: 0, pace: 0, talks: 0, said: -1 }
   })
   const set = lie.spot && 'mark' in stop.on ? buildSet(stop.on.mark) : null
@@ -456,7 +462,37 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
     } else if (f) chat(f)
     return true
   }
+  /** Somebody at a desk, who goes on with it until they are spoken to. */
+  function sits(f: Someone, seconds: number) {
+    const p = f.is as Person
+    f.talks = Math.max(0, f.talks - seconds)
+    f.yaw = ((f.faces ?? 0) * Math.PI) / 180
+    p.root.visible = !f.y || level(f.y)
+    if (!p.root.visible) return
+    put(p.root, f.x, floor(f) + SEAT - (lie.land?.(f.x, f.z) ?? 0), f.z, f.yaw)
+    // everybody in time of their own
+    const mine = f.x * 0.37 + f.z * 0.91
+    const [was, t] = [time - seconds + mine, time + mine]
+    p.sit()
+    p.talk(f.talks > 0)
+    const works = f.talks <= 0
+    const near = Math.max(0, 1 - Math.hypot(me.x - f.x, me.z - f.z) / 22)
+    if (f.busy === 'type') {
+      // a line of it, and then a pause to wonder what it was about
+      const at = (s: number) => (s % 6 < 4.2 ? s * 7 : 0)
+      const beat = works ? at(t) : 0
+      for (const i of [0, 1] as const) p.hand(i, hand.set((i ? 1 : -1) * 0.42, KEYS + (beat && Math.floor(beat) % 2 === i ? Math.abs(Math.sin(beat * Math.PI)) * 0.16 : 0.05), -1.6), FLAT[i])
+      if (near > 0 && beat && Math.floor(beat) !== Math.floor(at(was))) sound.tock(near * 0.12)
+    } else {
+      const s = works ? (t % 2.2) / 2.2 : 0
+      const up = Math.max(0, Math.sin(Math.min(1, s / 0.7) * Math.PI))
+      p.hand(1, hand.set(0.5 - up * 0.1, KEYS - 0.25 + up * 0.9, -1.5))
+      p.hand(0, hand.set(-0.6, KEYS - 0.5, -1.5), FLAT[0])
+      if (near > 0 && works && Math.floor(t / 2.2 + 0.3) !== Math.floor(was / 2.2 + 0.3)) sound.tock(near * 0.6)
+    }
+  }
   function moves(f: Someone, seconds: number, stays: boolean) {
+    if (f.busy && !f.alien) return sits(f, seconds)
     f.talks = Math.max(0, f.talks - seconds)
     let yaw = f.yaw
     const near = Math.hypot(me.x - f.x, me.z - f.z)
@@ -625,7 +661,7 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
       // the hills get there later than what stands on them
       if ((laid -= seconds) < 0) laid = 1.5, lay()
       tasks(seconds)
-      if (set) set.tick({ me: { x: me.x, z: me.z, y: me.y ?? 0, yaw: me.yaw }, spot: lie.spot!(), ground: lie.ground?.() ?? 0, land: lie.land, past: behind, ride: (dy, along) => lie.ride?.(dy, along) }, seconds, { door: () => sound.door(), hum: () => sound.tock(0.3), bell: () => sound.chime(false), fire: () => sound.scratch(), rock: () => { sound.clang(4); sound.thump(9) }, drip: () => sound.drip() })
+      if (set) set.tick({ me: { x: me.x, z: me.z, y: me.y ?? 0, yaw: me.yaw }, spot: lie.spot!(), ground: lie.ground?.() ?? 0, land: lie.land, past: behind, ride: (dy, along) => lie.ride?.(dy, along) }, seconds, { door: () => sound.door(), hum: () => sound.tock(0.3), bell: () => sound.chime(false), fire: () => sound.scratch(), rock: () => { sound.clang(4); sound.thump(9) }, drip: () => sound.drip(), sing: (hz, long, loud) => sound.sing(hz, long, loud) })
       const d = due()
       for (const p of props) p.is.root.visible = there(p.id) && !(p.kind === 'case' && low > 0.02)
       for (const p of props) {
@@ -634,7 +670,7 @@ export function runStop(stop: Stop, lie: Lie, sound: ReturnType<typeof startSoun
         else if (p.kind === 'table' || p.kind === 'fender') p.is.show!(story().done.includes(stop.quest) ? 1 : 0)
         else if (p.kind === 'shaft') p.is.show!(low)
         else if (p.kind === 'keypad') p.is.show!(+behind('case:code'))
-        else if (p.kind === 'sheet') p.is.show!(+behind('case:back'))
+        else if (p.kind === 'slip') p.is.show!(+behind('case:back'))
         else if (p.kind === 'clock') { const c = Object.values(stop.tasks).find((o) => o.do === 'shade'); if (c?.do === 'shade') p.is.show!(c.hours[hour]) }
         else if (p.is.show) p.is.show(t?.do === 'dial' ? dial / t.places : t?.do === 'weigh' ? many : t?.do === 'beat' ? (time % t.every) / t.every : 0)
       }
