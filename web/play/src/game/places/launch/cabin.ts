@@ -419,7 +419,7 @@ export function buildCabin(paper: string) {
         const to = talks && me ? atan2(-(me.x - c.base.x), -(me.z - c.base.z)) : c.turn
         const by = atan2(sin(to - c.turn), cos(to - c.turn))
         c.look += (max(-0.75, min(0.75, by)) - c.look) * (1 - Math.exp(-3 * seconds))
-        c.is.head.rotation.y = c.look
+        c.is.neck.rotation.y = c.look
         c.up += ((free && i !== 1 ? 0.16 + 0.05 * sin(time * 0.7 + i * 2) : 0) - c.up) * (1 - Math.exp(-0.9 * seconds))
         c.is.root.position.copy(c.base).add(new T.Vector3(0, c.up - max(0, f.g - 1) * 0.045, 0))
         c.is.root.rotation.set(free ? sin(time * 0.5 + i) * 0.04 : 0, c.turn + (free ? sin(time * 0.33 + i * 1.4) * 0.05 : 0), 0)
