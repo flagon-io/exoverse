@@ -4,7 +4,7 @@ import { rect } from '@/rules/home/house'
 import { LIBRARY, walls } from '@/rules/places/sites'
 import { made } from '@/engine/paint/finishes'
 import { type Kit, ringOf } from '@/scene/earth/landmarks'
-import { LAMP_PAINT, roomPaint, windowPaint } from '@/engine/paint/solid'
+import { type Corner, LAMP_PAINT, roomPaint, windowPaint } from '@/engine/paint/solid'
 import { balustrade, cos, paint, PI, pane, sash, sin, slab, type Wall, wallAt } from './build'
 import { corinthian } from './set'
 import { statue } from './statues'
@@ -34,13 +34,50 @@ export function library(k: Kit) {
     if (fine) for (let i = 0; i < half; i++) slab(k, at, -half + i * 2 + 0.5, -half + i * 2 + 1.4, TOP - 3.4, TOP - 2.4, 1.6, trim, false)
     balustrade(k, at, -half, half, TOP, 3.4, trim, fine ? 2.6 : 6, -0.4)
   }
-  const roof = (x0: number, x1: number, z0: number, z1: number, y = TOP) => k.s.flat(rect(x0, z0, x1 - x0, z1 - z0), () => y, paint('#8f9a94'))
+  const lead = paint('#8f9a94')
+  const roof = (x0: number, x1: number, z0: number, z1: number, y = TOP) => k.s.flat(rect(x0, z0, x1 - x0, z1 - z0), () => y, lead)
+  /** Copper that leans from all four sides to a ridge, with its seams. light: a long lantern of glass on the ridge, from and to. */
+  const hip = (x0: number, x1: number, z0: number, z1: number, y: number, high: number, light?: [number, number]) => {
+    const long = x1 - x0 >= z1 - z0
+    const [l0, l1, w0, w1] = long ? [x0, x1, z0, z1] : [z0, z1, x0, x1]
+    const at = (l: number, w: number, h: number): Corner => (long ? [l, h, w] : [w, h, l])
+    const [half, mid] = [(w1 - w0) / 2, (w0 + w1) / 2]
+    const [a, b] = [l0 + half, l1 - half]
+    const up = (...q: Corner[]) => { const [[ax, , az], [bx, , bz], [cx, , cz]] = q; const way = (bz - az) * (cx - ax) - (bx - ax) * (cz - az) > 0 ? q : q.toReversed(); k.s.triangles(way.slice(2).flatMap((c, i) => [way[0], way[i + 1], c]), copper) }
+    const top = y + high
+    for (const w of [w0, w1]) {
+      up(at(l0, w, y), at(l1, w, y), at(b, mid, top), at(a, mid, top))
+      k.s.line(at(l0, w, y), at(l1, w, y))
+      // a seam every so often, which ends at the ridge or where the corner comes down
+      const n = Math.round((l1 - l0) / 9)
+      for (let i = 1; i < n; i++) { const l = l0 + ((l1 - l0) * i) / n; const far = Math.min(1, (l - l0) / half, (l1 - l) / half); k.s.line(at(l, w, y + 0.05), at(l, w + (mid - w) * far, y + high * far + 0.05)) }
+    }
+    for (const [l, r] of [[l0, a], [l1, b]]) { up(at(l, w0, y), at(l, w1, y), at(r, mid, top)); k.s.line(at(l, w0, y), at(l, w1, y)); for (const w of [w0, w1]) k.s.line(at(l, w, y), at(r, mid, top)) }
+    k.s.line(at(a, mid, top), at(b, mid, top))
+    if (!light) return
+    const [m, n] = [(light[0] + light[1]) / 2, light[1] - light[0]]
+    const pan = (w: number, d: number, lo: number, hi: number, c: T.Color) => (long ? k.box(m, mid, n + w, d, lo, hi, c, true) : k.box(mid, m, d, n + w, lo, hi, c, true))
+    pan(0, 8, top - 3.6, top + 2.4, windowPaint(18)); pan(1.4, 9.4, top + 2.4, top + 3.2, copper)
+    for (let i = 0, c = Math.round(n / 12); i <= c; i++) { const l = light[0] + (n * i) / c; if (long) k.box(l, mid, 0.7, 8.6, top - 3.6, top + 2.4, trim); else k.box(mid, l, 8.6, 0.7, top - 3.6, top + 2.4, trim) }
+  }
+  /** A wall to a court: brick of a lighter kind, and plain windows. */
+  const pale = made('brick', '#e2d8c2')
+  const inner = (at: Wall, half: number, n: number, high = TOP) => {
+    pane(k, at, -half, half, 0, high, 0, pale)
+    k.s.line(at(-half, 0), at(-half, high)); k.s.line(at(half, 0), at(half, high))
+    for (let i = 0; i < n; i++) for (const [y, h] of [[7, 9], [25, 13], [47, 9]]) {
+      const u = ((i + 0.5) / n - 0.5) * 2 * half
+      pane(k, at, u - 3, u + 3, y - 0.6, y + h + 0.6, 0.15, trim, true); pane(k, at, u - 2.4, u + 2.4, y, y + h, 0.25, glass(), true)
+      pane(k, at, u - 3.5, u + 3.5, y - 1.3, y - 0.6, 0.4, trim, true)
+    }
+    slab(k, at, -half, half, 20, 21, 0.5, trim); slab(k, at, -half, half, high - 1.6, high, 1, trim)
+  }
   const solid = (x0: number, x1: number, z0: number, z1: number, high = TOP) => k.solid(rect(x0, z0, x1 - x0, z1 - z0), 0, high)
   // ---------- four wings around the round room, and a pavilion at each corner
   const [hw, back, front] = [226, -166, 150]
   for (const e of [-1, 1]) {
     face(wallAt(e * 116, front, 0), 64, 8); face(wallAt(e * 116, back, 2), 64, 6, false, false, false)
-    face(wallAt(e * hw, -8, e > 0 ? 1 : 3), 112, 12, false, false, false)
+    face(wallAt(e * hw, -8, e > 0 ? 1 : 3), 120, 12, false, false, false)
     for (const [z, way] of [[front + 7, 0], [back - 7, 2]] as const) {
       const cx = e * 206
       face(wallAt(cx, z, way), 27, 3, way === 0, false, way === 0); const s = way === 0 ? 1 : -1
@@ -50,19 +87,56 @@ export function library(k: Kit) {
       const mz = z - s * 23
       k.loft([ringOf(4, 32, 27, TOP + 1, cx, mz, 0.5), ringOf(4, 28, 23, TOP + 10, cx, mz, 0.5), ringOf(4, 9, 8, TOP + 17, cx, mz, 0.5), ringOf(4, 0.1, 0.1, TOP + 18, cx, mz, 0.5)], copper)
     }
-    solid(e > 0 ? 52 : -180, e > 0 ? 180 : -52, 96, front); solid(e > 0 ? 172 : -hw, e > 0 ? hw : -172, -120, 104)
-    roof(Math.min(e * 52, e * 180), Math.max(e * 52, e * 180), 96, front); roof(Math.min(e * 172, e * hw), Math.max(e * 172, e * hw), -120, 104)
+    const both = (from: number, to: number): [number, number] => (e > 0 ? [from, to] : [-to, -from])
+    solid(...both(52, 180), 96, front); solid(...both(172, hw), -128, 112)
+    roof(...both(52, 172), 96, front); roof(...both(172, hw), -128, 112); roof(...both(172, 180), 112, front); roof(...both(172, 180), back - 3, -128)
+    hip(...both(58, 220), 102, 144, TOP, 9, both(84, 150)); hip(...both(178, 220), -161, 144, TOP, 9, [-84, 66])
+    // what one sees of it from the courts
+    inner(wallAt(e * 112, 96, 2), 60, 7); inner(wallAt(e * 97, -112, 0), 75, 9)
+    const way = e > 0 ? 3 : 1
+    inner(wallAt(e * 172, 60, way), 36, 4); inner(wallAt(e * 172, -68, way), 44, 5)
+    pane(k, wallAt(e * 172, 0, way), -24, 24, 60, TOP, 0, pale)
+    // where the books are: a wing of them from the round room to each side
+    for (const [z, to] of [[24, 0], [-24, 2]] as const) inner(wallAt(e * 117, z, to), 55, 7, 62)
+    solid(...both(62, 172), -24, 24, 62); roof(...both(58, 172), -24, 24, 62); hip(...both(50, 168), -19, 19, 62, 8, both(86, 148))
+    inner(wallAt(e * 22, -87, e > 0 ? 1 : 3), 25, 3, 62)
+    // the courts: paved around a bed, with a basin in the middle of it, and two benches nobody is told about
+    const court = (q: [number, number][], x0: number, x1: number, z0: number, z1: number) => {
+      const on = (p: [number, number][]) => (e > 0 ? p : p.map(([x, z]): [number, number] => [-x, z]).reverse())
+      k.s.flat(on(q), () => 0.08, made('ashlar', '#c9c0ae', { size: 5 }))
+      const [x, z] = [(e * (x0 + x1)) / 2, (z0 + z1) / 2]
+      k.box(x, z, x1 - x0, z1 - z0, 0, 0.9, trim, true); k.box(x, z, x1 - x0 - 1.6, z1 - z0 - 1.6, 0.9, 1.15, paint('#8fc24a'))
+      k.drum(x, z, 6.5, 0.9, 2.6, trim, 16); k.drum(x, z, 5.7, 2.6, 2.7, paint('#6fb8c4'), 16); k.drum(x, z, 0.9, 2.6, 6, trim, 8, 0.5); k.drum(x, z, 2.4, 6, 6.6, trim, 12)
+      for (const i of [-1, 1]) for (const j of [-1, 1]) { const [a, c] = [x + (i * (x1 - x0)) / 3.2, z + (j * (z1 - z0)) / 3.6]; k.drum(a, c, 0.5, 1, 7, paint('#7a5a3c'), 7); k.s.add(new T.IcosahedronGeometry(4.6, 1).scale(1, 0.95, 1).translate(a, 9.6, c), paint(i * j > 0 ? '#4f9a4a' : '#5fae4e'), 30) }
+      for (const i of [-1, 1]) { k.box(x + i * 16, z1 + 4, 7, 1.8, 1.5, 1.9, paint('#a8713f'), true); for (const o of [-2.6, 2.6]) k.box(x + i * 16 + o, z1 + 4, 0.5, 1.5, 0, 1.5, bronze) }
+    }
+    court([[52, 36], [62, 26], [62, 24], [172, 24], [172, 96], [52, 96]], 80, 152, 40, 80)
+    court([[22, -112], [172, -112], [172, -24], [62, -24], [62, -26], [26, -62], [22, -62]], 76, 152, -92, -46)
   }
   face(wallAt(0, back - 3, 2), 52, 5, false, false, false)
-  solid(-180, 180, back, -112); roof(-180, 180, back - 3, -112)
+  solid(-180, 180, back, -112); roof(-172, 172, back - 3, -112); hip(-220, 220, -161, -119, TOP, 9, [-60, 60])
+  pane(k, wallAt(0, -112, 0), -22, 22, 60, TOP, 0, pale)
+  solid(-22, 22, -112, -62, 62); roof(-22, 22, -112, -58, 62); hip(-17, 17, -110, -50, 62, 7)
+  // the round room, as one sees it from the courts: eight sides of stone, and light from high up
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * PI * 2
+    const at: Wall = (u, y, d = 0) => [cos(a) * (62 + d) + sin(a) * u, y, sin(a) * (62 + d) - cos(a) * u]
+    const w = 62 * Math.tan(PI / 8)
+    if (i === 2) { pane(k, at, -w, -6.7, 0, 60, 0, stone); pane(k, at, 6.7, w, 0, 60, 0, stone); pane(k, at, -6.7, 6.7, 15, 60, 0, stone); continue }
+    pane(k, at, -w, w, 0, GROUND, 0, rough); pane(k, at, -w, w, GROUND, 60, 0, stone); k.s.line(at(w, 0), at(w, 60))
+    if (i % 2 === 0) continue
+    for (const u of [-15, 0, 15]) { sash(k, at, u, 6, 5, 8, { glass: glass(), trim, panes: [2, 2] }); sash(k, at, u, GROUND + 6, 7.5, 20, { glass: glass(), trim, round: true, panes: [2, 4], key: true }) }
+    for (const u of [-w + 1.4, -7.5, 7.5, w - 1.4]) slab(k, at, u - 1, u + 1, GROUND + 1, 58, 0.7, trim)
+    slab(k, at, -w, w, GROUND - 1.2, GROUND, 0.9, trim); slab(k, at, -w, w, 58, 60, 1.2, trim)
+  }
   // what connects the round room to the front
-  for (const e of [-1, 1]) { k.quad([e * 52, 0, 40], [e * 52, 0, 150], [e * 52, TOP, 150], [e * 52, TOP, 40], stone, true); solid(e > 0 ? 9 : -52, e > 0 ? 52 : -9, 58, 168) }
-  roof(-52, 52, 40, 168); k.solid(rect(-9, 54, 18, 114), 17, TOP)
+  for (const e of [-1, 1]) { inner(wallAt(e * 52, 66, e > 0 ? 1 : 3), 30, 4); solid(e > 0 ? 9 : -52, e > 0 ? 52 : -9, 58, 168) }
+  k.s.flat([[-52, 35.7], [-25.7, 62], [25.7, 62], [52, 35.7], [52, 140], [-52, 140]], () => TOP, lead); hip(-46, 46, 48, 138, TOP, 11, [66, 92]); k.solid(rect(-9, 54, 18, 114), 17, TOP)
   // ---------- the middle of the front: seven arches, columns in pairs, and round windows with somebody looking out of each
   const mid = wallAt(0, 168, 0)
   face(mid, 52, 7, true, true)
   for (const e of [-1, 1]) { const at = wallAt(e * 52, 159, e > 0 ? 1 : 3); pane(k, at, -9, 9, 0, GROUND, 0, rough); pane(k, at, -9, 9, GROUND, TOP + 12, 0, stone); sash(k, at, 0, GROUND + 5, 6, 13, { glass: glass(), trim, round: true, panes: [2, 4] }) }
-  pane(k, mid, -52, 52, TOP, TOP + 12, 0, stone, true); slab(k, mid, -53.5, 53.5, TOP + 11, TOP + 13, 2.4, trim); roof(-52, 52, 140, 168, TOP + 12)
+  pane(k, mid, -52, 52, TOP, TOP + 12, 0, stone, true); slab(k, mid, -53.5, 53.5, TOP + 11, TOP + 13, 2.4, trim); roof(-52, 52, 140, 168, TOP + 12); hip(-45, 45, 145, 161, TOP + 12, 4); pane(k, wallAt(0, 140, 2), -52, 52, TOP, TOP + 12, 0, stone, true)
   for (let i = 0; i < 7; i++) {
     const u = (i - 3) * 14.85
     const disc = (r: number, d: number, c: T.Color) => { for (let j = 0; j < 18; j++) { const p = (n: number) => mid(u + cos((n / 18) * PI * 2) * r, TOP + 5.6 + sin((n / 18) * PI * 2) * r, d); k.s.triangles([mid(u, TOP + 5.6, d), p(j), p(j + 1)], c); k.s.line(p(j), p(j + 1)) } }
@@ -92,7 +166,7 @@ export function library(k: Kit) {
   k.quad([-6.7, 15, 150], [6.7, 15, 150], [6.7, 15, z1], [-6.7, 15, z1], trim); k.quad([-6.7, 0.08, 150], [6.7, 0.08, 150], [6.7, 0.08, z1], [-6.7, 0.08, z1], paint('#b9ad9a'))
   // ---------- the dome
   const oct = (r: number, y: number) => ringOf(8, r / cos(PI / 8), r / cos(PI / 8), y, 0, 0, 0.5)
-  k.loft([oct(62, 60), oct(62, 82)], stone); k.loft([oct(64, 82), oct(64, 84)], trim)
+  k.loft([oct(62, 60), oct(62, 82)], stone); k.loft([oct(64, 82), oct(64, 84), oct(55, 84)], trim)
   k.loft([oct(56, 84), oct(56, 112)], stone); k.loft([oct(59.5, 112), oct(59.5, 114.6), oct(57, 114.6)], trim)
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * PI * 2
