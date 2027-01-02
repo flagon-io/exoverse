@@ -1,5 +1,5 @@
 /** Who or what E is about, of everything around somebody on foot: what they look at counts for more than what is closest. */
-export type Around = { x: number; z: number; /** From how far it can be used at all. */ r: number; /** Only small talk: whatever else is within reach comes first. */ idle?: true }
+export type Around = { x: number; z: number; /** From how far it can be used at all. */ r: number; /** Only small talk: whatever else is within reach comes first. */ idle?: true; /** What the story waits for: it comes before small talk with whoever stands there. */ due?: true }
 /** An arm and a counter: from this far one can talk to whoever one looks at, and from so close to anybody. */
 export const [TALK, CLOSE] = [15, 6.5]
 /** How far off the middle of the look something may be, in radians, and still be what is meant. */
@@ -17,6 +17,8 @@ const pull = (me: { x: number; z: number; yaw: number }, a: Around) => Math.hypo
 export function meant<A extends Around, F extends { x: number; z: number }>(me: { x: number; z: number; yaw: number }, acts: readonly A[], folk: readonly F[], seen: (f: F) => boolean): { act?: A; folk?: F } {
   const far = (o: { x: number; z: number }) => Math.hypot(o.x - me.x, o.z - me.z)
   const act = acts.filter((a) => far(a) < a.r).sort((a, b) => pull(me, a) - pull(me, b))[0] as A | undefined
+  const due = acts.filter((a) => a.due && far(a) < a.r).sort((a, b) => pull(me, a) - pull(me, b))[0] as A | undefined
+  if (due) return { act: due }
   const who = folk.filter((f) => far(f) < TALK && offLook(me, f) < MEANT).sort((a, b) => offLook(me, a) - offLook(me, b)).find(seen)
   if (who && (!act || offLook(me, who) < offLook(me, act))) return { folk: who }
   if (act) return { act }
