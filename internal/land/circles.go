@@ -2,17 +2,22 @@ package land
 
 import (
 	"math"
+	"regexp"
 	"slices"
 
 	"github.com/flagon-io/exoverse/internal/geo"
 )
 
 // circle is where a street ends in one to turn around in. The map only has a line that stops in the middle of it: how large it is, and
-// that there is one at all, is told by the sidewalk that goes around it, or by houses that stand around it and keep their distance.
+// that there is one at all, is told by the sidewalk that goes around it, by houses that stand around it or are turned to face it
+// and keep their distance, or by what the street is called.
 type circle struct {
 	at    Point
 	round float64 // from its middle to the gutter
 }
+
+// called is what a street with one at its end is named.
+var called = regexp.MustCompile(`(?i)\b(circle|court|cove|cul-de-sac|cir|ct|cv)\.?$`)
 
 const (
 	eyeful  = 90.0 // feet; no sidewalk around a circle is further from the end of its street
@@ -26,10 +31,10 @@ func apart(w [2]Point, p Point) float64 {
 }
 
 // turning looks for one at the end of a street. way: where the street goes on to there, one foot long. half: of its width.
-func turning(end, way Point, half float64, walks [][2]Point, others [][2]Point, houses [][]Point) (circle, bool) {
+func turning(end, way Point, half float64, named, even bool, walks [][2]Point, others [][2]Point, houses [][]Point) (circle, bool) {
 	c, ok := walkedAround(end, way, walks)
 	if !ok {
-		c, ok = builtAround(end, way, walks, houses)
+		c, ok = builtAround(end, way, named, even, walks, houses)
 	}
 	if !ok || c.round < half+8 {
 		return circle{}, false
@@ -63,7 +68,7 @@ func walkedAround(end, way Point, walks [][2]Point) (circle, bool) {
 			seen = append(seen, Point{end[0] + d[0]*far, end[1] + d[1]*far})
 		}
 	}
-	if len(seen) < 12 {
+	if len(seen) < 6 {
 		return circle{}, false
 	}
 	// the circle that fits them best, by least squares
@@ -89,15 +94,21 @@ func walkedAround(end, way Point, walks [][2]Point) (circle, bool) {
 	for _, p := range seen {
 		off += math.Abs(geo.Dist(p, mid)-wide) / float64(len(seen))
 	}
-	if off > wide*0.12 || geo.Dist(mid, end) > 30 {
+	// where it is only drawn on one side it has to be round without a doubt
+	most, aside := 0.12, 30.0
+	if len(seen) < 12 {
+		most, aside = 0.06, 15
+	}
+	if off > wide*most || geo.Dist(mid, end) > aside {
 		return circle{}, false
 	}
 	return circle{mid, min(60, wide-edge-grass-halfWalk)}, true
 }
 
-// builtAround is for where nobody drew a sidewalk: houses ahead and at both sides, and none of them close.
-func builtAround(end, way Point, walks [][2]Point, houses [][]Point) (circle, bool) {
-	least, sides := math.Inf(1), [3]bool{}
+// builtAround is for where nobody drew a sidewalk: no house is close, and they stand ahead and at both sides, or one is askew to the
+// street because it looks at the circle, or the street is called one.
+func builtAround(end, way Point, named, even bool, walks [][2]Point, houses [][]Point) (circle, bool) {
+	least, sides, askew := math.Inf(1), [3]bool{}, false
 	for _, q := range houses {
 		at, far := nearestOn(q, end)
 		least = min(least, far)
@@ -105,6 +116,7 @@ func builtAround(end, way Point, walks [][2]Point, houses [][]Point) (circle, bo
 			continue
 		}
 		on, by := (at[0]-end[0])*way[0]+(at[1]-end[1])*way[1], (at[1]-end[1])*way[0]-(at[0]-end[0])*way[1]
+		askew = askew || even && on > -far*0.5 && far < 100 && turnedFrom(q, way)
 		switch {
 		case on > far*0.7:
 			sides[1] = true
@@ -115,7 +127,7 @@ func builtAround(end, way Point, walks [][2]Point, houses [][]Point) (circle, bo
 		}
 	}
 	round := min(usually, least-16)
-	if sides != [3]bool{true, true, true} || round < 30 {
+	if !named && !askew && sides != [3]bool{true, true, true} || round < 30 {
 		return circle{}, false
 	}
 	// a sidewalk that goes past there, and not around, says that there is none
@@ -125,6 +137,18 @@ func builtAround(end, way Point, walks [][2]Point, houses [][]Point) (circle, bo
 		}
 	}
 	return circle{end, round}, true
+}
+
+// turnedFrom is whether the longest wall of a house neither goes along with a direction nor straight across it.
+func turnedFrom(q []Point, way Point) bool {
+	long, askew := 0.0, 0.0
+	for i := 1; i < len(q); i++ {
+		if l := geo.Dist(q[i-1], q[i]); l > long+0.5 {
+			x, z := (q[i][0]-q[i-1][0])/l, (q[i][1]-q[i-1][1])/l
+			long, askew = l, min(math.Abs(x*way[0]+z*way[1]), math.Abs(x*way[1]-z*way[0]))
+		}
+	}
+	return askew > 0.26 // 15 degrees
 }
 
 // ahead is how far one goes from p in a direction until one comes to the line from a to b.
@@ -143,12 +167,17 @@ func ahead(p, d, a, b Point) (float64, bool) {
 type ends struct {
 	streets, walks [][2]Point
 	houses         [][]Point // closed
+	// even: houses stand straight along their street there, unless they look at a circle. Old villages have no such order.
+	even bool
 }
 
 func endsOf(elements []Element, round func(LatLon) Point) *ends {
-	out := &ends{}
+	out, placed := &ends{}, false
 	for i := range elements {
 		e := &elements[i]
+		if !placed && len(e.Geometry) > 0 {
+			placed, out.even = true, LookAt(e.Geometry[0].Lat, e.Geometry[0].Lon) == "american"
+		}
 		if e.Tags["building"] != "" && len(e.Geometry) > 3 {
 			if q := geo2(e.Geometry, round); math.Abs(geo.Area(q)) >= 420 {
 				out.houses = append(out.houses, append(q, q[0]))
@@ -172,7 +201,7 @@ func endsOf(elements []Element, round func(LatLon) Point) *ends {
 }
 
 // at is the circle at the end of a street, if it stops there and has one.
-func (s *ends) at(g []Point, wide float64) (circle, bool) {
+func (s *ends) at(g []Point, wide float64, name string) (circle, bool) {
 	end, last := g[len(g)-1], g[len(g)-2]
 	l := geo.Dist(end, last)
 	if l < 0.5 {
@@ -187,11 +216,22 @@ func (s *ends) at(g []Point, wide float64) (circle, bool) {
 		}
 		return out
 	}
+	// the map cuts a street into pieces: the one before this is the same street, and not another
+	touches := func(w [2]Point) bool { return w[0] == g[0] || w[1] == g[0] }
+	all, on := near(s.streets), 0
+	for _, w := range all {
+		if touches(w) {
+			on++
+		}
+	}
 	var others [][2]Point
 	own := 0
-	for _, w := range near(s.streets) {
+	for _, w := range all {
 		if apart(w, end) < 3 {
 			own++
+		}
+		if on == 2 && touches(w) {
+			continue
 		}
 		if !slices.ContainsFunc(g, func(p Point) bool { return p == w[0] }) || !slices.ContainsFunc(g, func(p Point) bool { return p == w[1] }) {
 			others = append(others, w)
@@ -206,7 +246,7 @@ func (s *ends) at(g []Point, wide float64) (circle, bool) {
 			houses = append(houses, q)
 		}
 	}
-	return turning(end, Point{(end[0] - last[0]) / l, (end[1] - last[1]) / l}, wide/2, near(s.walks), others, houses)
+	return turning(end, Point{(end[0] - last[0]) / l, (end[1] - last[1]) / l}, wide/2, called.MatchString(name), s.even, near(s.walks), others, houses)
 }
 
 // into leads a street to the edge of a ring around the middle of its circle, and gives that ring, from there and back to there: a street

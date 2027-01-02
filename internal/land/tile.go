@@ -844,11 +844,6 @@ func read(elements, known []Element, place func(LatLon) Point, here func(Point) 
 		far := seen[len(seen)/2]
 		return max(min(geo.Round(usual*0.72), 22), min(geo.Round(usual*1.3), geo.Round(far-edge-grass-halfWalk)*2))
 	}
-	// the tile that a street stops in has the whole circle, and where the map is cut off no street stops
-	atEdge := func(p Point) bool {
-		const by = 6
-		return !here(Point{p[0] - by, p[1] - by}) || !here(Point{p[0] + by, p[1] - by}) || !here(Point{p[0] - by, p[1] + by}) || !here(Point{p[0] + by, p[1] + by})
-	}
 	var stops *ends
 	type address struct {
 		b      int
@@ -1012,7 +1007,8 @@ func read(elements, known []Element, place func(LatLon) Point, here func(Point) 
 			g = slices.Clone(g)
 			for range 2 {
 				slices.Reverse(g)
-				if c, ok := stops.at(g, feet); ok && !atEdge(g[len(g)-1]) {
+				// the tile that it stops in has the whole circle
+				if c, ok := stops.at(g, feet, t["name"]); ok && here(g[len(g)-1]) {
 					if line, ring := c.into(g); line != nil {
 						g = line
 						out.Roads = append(out.Roads, Road{Line: ring, Width: c.round, Kind: kind, Name: t["name"], Soft: soft, One: 1, Round: true})

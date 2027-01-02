@@ -1,6 +1,7 @@
 /**
  * The circles that streets end in, to turn around. The map only has a line that stops in the middle of one: how large it is, and that
- * there is one at all, is told by the sidewalk around it, or by houses that stand around it and keep their distance. The server reads
+ * there is one at all, is told by the sidewalk around it, by houses that stand around it or are turned to face it and keep
+ * their distance, or by what the street is called. The server reads
  * the map: this is the same as internal/land/circles.go, and the tests hold the two against each other.
  */
 import type { Point } from '../home/plan'
@@ -8,8 +9,10 @@ import type { Point } from '../home/plan'
 export type Circle = { at: Point; /** From its middle to the gutter. */ round: number }
 type Pair = [Point, Point]
 /** All there is to know to tell how streets end. houses: closed outlines, and only what is as large as one. */
-export type Ends = { streets: Pair[]; walks: Pair[]; houses: Point[][] }
+export type Ends = { streets: Pair[]; walks: Pair[]; houses: Point[][]; /** Houses stand straight along their street there, unless they look at a circle. Old villages have no such order. */ even: boolean }
 
+/** What a street with one at its end is named. */
+const CALLED = /\b(circle|court|cove|cul-de-sac|cir|ct|cv)\.?$/i
 const EYEFUL = 90 // feet; no sidewalk around a circle is further from the end of its street
 const USUALLY = 40 // from the middle to the gutter, where nothing else is known
 const FRONT = 120
@@ -36,7 +39,7 @@ function ahead(p: Point, d: Point, [a, b]: Pair): number | null {
 }
 
 /** The circle at the end of a street, if it stops there and has one. wide: how wide the street is. */
-export function circleAt(ends: Ends, g: Point[], wide: number): Circle | null {
+export function circleAt(ends: Ends, g: Point[], wide: number, name = ''): Circle | null {
   const [last, end] = g.slice(-2)
   const l = apart(end, last)
   if (l < 0.5) return null
@@ -45,13 +48,16 @@ export function circleAt(ends: Ends, g: Point[], wide: number): Circle | null {
   const streets = near(ends.streets)
   // it goes on, or joins another one
   if (streets.filter((w) => off(w, end) < 3).length !== 1) return null
+  // the map cuts a street into pieces: the one before this is the same street, and not another
+  const touches = ([a, b]: Pair) => [a, b].some((p) => p[0] === g[0][0] && p[1] === g[0][1])
+  const whole = streets.filter(touches).length === 2
   const own = (p: Point) => g.some((q) => q[0] === p[0] && q[1] === p[1])
   const houses = ends.houses.filter((q) => apart(q[0], end) < FRONT + 150)
   const walks = near(ends.walks)
   const way: Point = [(end[0] - last[0]) / l, (end[1] - last[1]) / l]
-  const c = walkedAround(end, way, walks) ?? builtAround(end, way, walks, houses)
+  const c = walkedAround(end, way, walks) ?? builtAround(end, way, CALLED.test(name), walks, houses, ends.even)
   if (!c || c.round < wide / 2 + 8) return null
-  if (streets.some((w) => !(own(w[0]) && own(w[1])) && off(w, c.at) < c.round + 6) || houses.some((q) => nearest(q, c.at).far < c.round + 6)) return null
+  if (streets.some((w) => !(whole && touches(w)) && !(own(w[0]) && own(w[1])) && off(w, c.at) < c.round + 6) || houses.some((q) => nearest(q, c.at).far < c.round + 6)) return null
   return { at: tenths(c.at), round: half(c.round) }
 }
 
@@ -66,7 +72,7 @@ function walkedAround(end: Point, way: Point, walks: Pair[]): Circle | null {
     if (far < EYEFUL) seen.push([end[0] + d[0] * far, end[1] + d[1] * far])
   }
   const n = seen.length
-  if (n < 12) return null
+  if (n < 6) return null
   // the circle that fits them best, by least squares
   const [mx, mz] = [0, 1].map((i) => seen.reduce((s, p) => s + p[i] / n, 0))
   let [uu, uv, vv, ur, vr] = [0, 0, 0, 0, 0]
@@ -79,13 +85,29 @@ function walkedAround(end: Point, way: Point, walks: Pair[]): Circle | null {
   if (Math.abs(by) < 1) return null
   const at: Point = [mx + (ur * vv - vr * uv) / by, mz + (vr * uu - ur * uv) / by]
   const wide = seen.reduce((s, p) => s + apart(p, at) / n, 0)
-  if (seen.reduce((s, p) => s + Math.abs(apart(p, at) - wide) / n, 0) > wide * 0.12 || apart(at, end) > 30) return null
+  // where it is only drawn on one side it has to be round without a doubt
+  const [most, aside] = n < 12 ? [0.06, 15] : [0.12, 30]
+  if (seen.reduce((s, p) => s + Math.abs(apart(p, at) - wide) / n, 0) > wide * most || apart(at, end) > aside) return null
   return { at, round: Math.min(60, wide - KERB) }
 }
 
-/** For where nobody drew a sidewalk: houses ahead and at both sides, and none of them close. */
-function builtAround(end: Point, way: Point, walks: Pair[], houses: Point[][]): Circle | null {
-  let least = Infinity
+/** Whether the longest wall of a house neither goes along with a direction nor straight across it. */
+function turnedFrom(q: Point[], way: Point): boolean {
+  let [long, askew] = [0, 0]
+  for (let i = 1; i < q.length; i++) {
+    const l = apart(q[i - 1], q[i])
+    if (l <= long + 0.5) continue
+    const [x, z] = [(q[i][0] - q[i - 1][0]) / l, (q[i][1] - q[i - 1][1]) / l]
+    ;[long, askew] = [l, Math.min(Math.abs(x * way[0] + z * way[1]), Math.abs(x * way[1] - z * way[0]))]
+  }
+  return askew > 0.26 // 15 degrees
+}
+/**
+ * For where nobody drew a sidewalk: no house is close, and they stand ahead and at both sides, or one is askew to the street because it
+ * looks at the circle, or the street is called one.
+ */
+function builtAround(end: Point, way: Point, named: boolean, walks: Pair[], houses: Point[][], even: boolean): Circle | null {
+  let [least, askew] = [Infinity, false]
   const sides = new Set<string>()
   for (const q of houses) {
     const { at, far } = nearest(q, end)
@@ -93,11 +115,12 @@ function builtAround(end: Point, way: Point, walks: Pair[], houses: Point[][]): 
     if (far > FRONT) continue
     const on = (at[0] - end[0]) * way[0] + (at[1] - end[1]) * way[1]
     const by = (at[1] - end[1]) * way[0] - (at[0] - end[0]) * way[1]
+    askew ||= even && on > -far * 0.5 && far < 100 && turnedFrom(q, way)
     if (on > far * 0.7) sides.add('ahead')
     else if (on > -far * 0.5) sides.add(by < 0 ? 'left' : 'right')
   }
   const round = Math.min(USUALLY, least - 16)
-  if (sides.size < 3 || round < 30) return null
+  if ((!named && !askew && sides.size < 3) || round < 30) return null
   // a sidewalk that goes past there, and not around, says that there is none
   if (walks.some((w) => { const far = off(w, end); return far > 4 && far < round + 4 })) return null
   return { at: end, round }

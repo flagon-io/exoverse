@@ -49,3 +49,13 @@ describe('a strip mall', () => {
     expect(row(200, 50, [[40, CAFE]], {}, { lat: 48.86, lon: 2.35 }).buildings.length).toBe(1)
   })
 })
+it('is a shop on the ground floor of a tower, and not the tower', () => {
+  // the map has towers of 350 feet with one floor in them
+  const { buildings } = row(120, 90, [[60, { shop: 'gift' }]], { building: 'office', height: '107', 'building:levels': '1' })
+  const b = buildings[0]
+  const r = rough(b, [], aroundOf(buildings, []))
+  expect(b.trade).toBe('souvenirs')
+  expect(r.town!.floors).toBeGreaterThan(20)
+  expect(r.shop!.h).toBeLessThan(15)
+  expect(r.shop!.w).toBeLessThan(50)
+})

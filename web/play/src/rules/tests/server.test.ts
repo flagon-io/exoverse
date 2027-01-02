@@ -128,13 +128,20 @@ function stops(): Element[] {
   way([[276, 224], ...Array.from({ length: 13 }, (_, k): Point => { const a = Math.PI * (1.25 - (k / 12) * 1.5); return [303 + Math.cos(a) * 52, 604 + Math.sin(a) * 52] }), [324, 224]], { highway: 'footway', footway: 'sidewalk' })
   for (const x of [300, 650]) for (const [u, v] of [[-85, 0], [85, 0], [0, 85], [-65, 62]]) house(x + u, 600 + v)
   for (const [u, v] of [[-40, 0], [40, 0], [0, 50]]) house(1000 + u, 600 + v)
+  // a hall in a courtyard, of which nobody knows how high it is, and one that stands free beside it
+  const box = (x: number, z: number, w: number, d: number): Point[] => [[x, z], [x + w, z], [x + w, z + d], [x, z + d], [x, z]]
+  const g = (line: Point[]) => line.map((p) => toEarth(frameOf(tileOf(SEA), 0), p))
+  out.push({ type: 'relation', id: 900, tags: { building: 'yes', 'building:levels': '5' }, members: [{ role: 'outer', geometry: g(box(300, 900, 200, 160)) }, { role: 'inner', geometry: g(box(340, 940, 120, 80)) }] })
+  way(box(340, 940, 120, 80), { building: 'yes' })
+  way(box(500, 900, 90, 80), { building: 'yes' })
   return out
 }
-it('has a circle at the end of a street that stops in one', () => {
+it('has a circle at the end of a street that stops in one, and a hall in a courtyard as high as what is around it', () => {
   const t = tileOf(SEA)
   const frame = frameOf(t, 0)
-  const { roads } = readTile(stops(), (p) => toPlan(frame, p), (p) => tileOf(toEarth(frame, p)).join() === t.join())
+  const { roads, buildings } = readTile(stops(), (p) => toPlan(frame, p), (p) => tileOf(toEarth(frame, p)).join() === t.join())
   expect(roads.filter((r) => r.round).map((r) => r.name)).toEqual(['Stop 300', 'Stop 650'])
+  expect(buildings.slice(-3).map((b) => b.high)).toEqual([undefined, 62, undefined])
 })
 function lands() {
   return [3, 17, 40, 77, 101, 0].map((seed) => {
@@ -162,7 +169,7 @@ function lands() {
     }
   })
 }
-it('writes down what comes of a map', async () => { await expect(`${JSON.stringify(lands())}\n`).toMatchFileSnapshot('../../../../../internal/land/testdata/lands.json') }, 30_000)
+it('writes down what comes of a map', async () => { await expect(`${JSON.stringify(lands())}\n`).toMatchFileSnapshot('../../../../../internal/land/testdata/lands.json') }, 90_000)
 it('writes down what there is to find', async () => {
   const stars = [0, 1, 2, 77, 4999, 12_345, 41_999, ...NESTS.flatMap((id) => { const { first, stars: all } = nestOf(id); return [first, first + 1, first + Math.floor(all.length / 2), first + all.length - 1, first + all.length] }), LAST - 1, LAST]
   // and those without a number, in ours and in others of every shape

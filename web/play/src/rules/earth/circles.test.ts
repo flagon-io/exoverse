@@ -10,7 +10,7 @@ const street: Point[] = [[0, -300], [0, -100], [0, 0]]
 const house = (x: number, z: number): Point[] => [[x - 15, z - 15], [x + 15, z - 15], [x + 15, z + 15], [x - 15, z + 15], [x - 15, z - 15]]
 /** A sidewalk that comes down one side, goes around the end of the street and up the other. */
 const loop = (x: number, z: number, r: number): Point[] => [[x - 24, -300], ...Array.from({ length: 13 }, (_, k): Point => { const a = Math.PI * (1.25 - (k / 12) * 1.5); return [x + Math.cos(a) * r, z + Math.sin(a) * r] }), [x + 24, -300]]
-const ends = (more: Partial<Ends> = {}): Ends => ({ streets: pairs(street), walks: [], houses: [], ...more })
+const ends = (more: Partial<Ends> = {}): Ends => ({ streets: pairs(street), walks: [], houses: [], even: true, ...more })
 const around = [house(-80, 0), house(80, 0), house(0, 80), house(60, 60)]
 
 it('is as large as the sidewalk around it says, and where that says', () => {
@@ -25,6 +25,19 @@ it('is told by the houses where nobody drew a sidewalk', () => {
   expect(circleAt(ends({ houses: [...around, house(-40, 0)] }), street, 30)).toBeNull()
   expect(circleAt(ends({ houses: around.slice(0, 2) }), street, 30)).toBeNull()
   expect(circleAt(ends({ houses: around, walks: pairs([[24, -300], [24, 300]]) }), street, 30)).toBeNull()
+})
+it('is told by a house that looks at it, and by what the street is called', () => {
+  const askew: Point[] = [[-95, 10], [-70, -15], [-50, 5], [-75, 30], [-95, 10]]
+  expect(circleAt(ends({ houses: [house(-80, -70), askew] }), street, 30)?.round).toBe(34)
+  expect(circleAt(ends({ houses: [house(-80, -70), askew], even: false }), street, 30)).toBeNull()
+  expect(circleAt(ends({ houses: [house(-80, -70)] }), street, 30)).toBeNull()
+  for (const [name, has] of [['Sea Circle', true], ['Gull Ct', true], ['Cove Street', false], ['Circle Drive', false]] as const) expect(!!circleAt(ends({ houses: [house(-80, -70)] }), street, 30, name)).toBe(has)
+})
+it('is there with a sidewalk on one side of it, and with the street cut into pieces', () => {
+  expect(circleAt(ends({ walks: pairs(loop(0, 0, 50).slice(6)) }), street, 30)!.round).toBeGreaterThan(35)
+  expect(circleAt(ends({ walks: pairs([[24, -300], [24, 0], [24, 300]]) }), street, 30)).toBeNull()
+  const last: Point[] = [[0, -35], [0, 0]]
+  expect(circleAt(ends({ streets: [...pairs([[0, -300], [0, -35]]), ...pairs(last)], houses: around }), last, 30)?.round).toBe(40)
 })
 it('is not where a street goes on, or another one is in the way', () => {
   for (const other of [[[0, 0], [0, 200]], [[-200, 0], [200, 0]], [[-200, 42], [200, 42]]] as Point[][]) expect(circleAt(ends({ streets: [...pairs(street), ...pairs(other)], houses: around }), street, 30)).toBeNull()
